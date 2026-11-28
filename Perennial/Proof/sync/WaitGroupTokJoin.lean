@@ -10,22 +10,33 @@ the counter's bound comes from the goroutines running, not from the number of
   collection of unknown size, or for as long as requests come, has no such
   bound; what bounds its counter is that each unit of it is a goroutine that
   has not yet called `Done`, and the model bounds the goroutines alive
-  (`threadBound GF ≤ 2^31`, a premise).
+  (`threadBound GF`).
 * Here each `Add(1)` deposits the caller's thread token in the counter's
   slot for the goroutine about to start (the caller gets a fresh one at its
   `go` statement, `wp_fork_tok_self`), and each `Done` takes one back (the one
-  the goroutine exits with). The counter is the number of deposited tokens,
-  so below `threadBound GF`.
+  the goroutine exits with). The counter is the number of deposited tokens
+  plus the number of slots lent out (below).
 * A goroutine may **lend** its slot's token (`lend_acc`): take the token out
   (to spend it on another thread-token-backed structure, e.g. the `Add` of a
   wait group of goroutines it starts) and leave a receipt `L` in the slot,
   and later refill the slot with a thread token and take the receipt back
   (`unlend_acc`). What `L` is, and why the lent slots still bound the counter,
-  is the client's: a persistent **lending law** (`lendLaw N L`, given at
-  `init`) says that `n` thread tokens and `b` receipts satisfy
-  `n + b < threadBound GF`, at a mask outside the join's namespace `N` (e.g.
-  by opening the invariant that holds the lent tokens). With no lending,
-  `L := False` (`lendLaw_false`).
+  is the client's: a persistent **lending law** (`lendLawCtr N L`, given at
+  `initCtr`) says that `n` thread tokens and `b` receipts satisfy
+  `n + b < 2 ^ 31`, at a mask outside the join's namespace `N` (e.g. by
+  opening the invariant that holds the lent tokens). The bound is the
+  counter's own: `WaitGroup.Add` needs the new counter below `2 ^ 31` (an
+  `int32`), and at an `Add` the counter after it is the deposited tokens, the
+  caller's included, plus the receipts. It is not `threadBound GF`: a client
+  whose receipts are at most `K` (e.g. exclusive per index `i < K`) and whose
+  thread bound leaves room for them (`threadBound GF + K ≤ 2 ^ 31`, from
+  `ThreadBoundLe GF (2 ^ 31 - K)`) gets the law from that bound on the
+  receipts alone (`lendLawCtr_of_bound`), without holding `K` thread tokens
+  for them.
+* The law against the thread bound, `lendLaw N L` (`n + b < threadBound GF`),
+  gives the counter's under `threadBound GF ≤ 2 ^ 31` (`lendLaw_ctr`), and
+  `init` takes it in that form. With no lending, `L := False`
+  (`lendLaw_false`, `lendLawCtr_false`).
 
 The specs are proved from `WaitGroup`'s specs, taken as hypotheses
 (`WaitGroup.wp_Add_of`, ...), as in `WaitGroupJoin`; `Results` applies them to
@@ -85,9 +96,19 @@ instance receipts_timeless (L : IProp GF) [Timeless L] (b : Nat) : Timeless (rec
   | zero => simp only [receipts]; infer_instance
   | succ b ih => simp only [receipts]; infer_instance
 
-/-- **The lending law**: `n` thread tokens and `b` receipts `L` (in the slots lent out) satisfy
-`n + b < threadBound GF`; at a mask outside the join's namespace `N`, so that it may open the
-invariant where the lent tokens are. -/
+/-- **The lending law**, at the counter's limit: `n` thread tokens and `b` receipts `L` (in the
+slots lent out) satisfy `n + b < 2 ^ 31`, the bound `WaitGroup.Add`'s counter must stay below; at a
+mask outside the join's namespace `N`, so that it may open the invariant where the lent tokens
+are. -/
+def lendLawCtr (N : Namespace) (L : IProp GF) : IProp GF :=
+  iprop(□ ∀ (n b : Nat), threadToks n -∗ receipts L b ={⊤ \ ↑N}=∗
+    ⌜n + b < 2 ^ 31⌝ ∗ threadToks n ∗ receipts L b)
+
+instance lendLawCtr_persistent (N : Namespace) (L : IProp GF) : Persistent (lendLawCtr N L) := by
+  unfold lendLawCtr; infer_instance
+
+/-- **The lending law against the thread bound**: `n + b < threadBound GF`. It gives `lendLawCtr`
+when `threadBound GF ≤ 2 ^ 31` (`lendLaw_ctr`). -/
 def lendLaw (N : Namespace) (L : IProp GF) : IProp GF :=
   iprop(□ ∀ (n b : Nat), threadToks n -∗ receipts L b ={⊤ \ ↑N}=∗
     ⌜n + b < threadBound GF⌝ ∗ threadToks n ∗ receipts L b)
@@ -108,8 +129,7 @@ def tjInv (γ : TokJoinNames) (L : IProp GF) : IProp GF :=
 
 /-- The join's wait group, invariant and lending law (persistent). -/
 def isTokJoin (N : Namespace) (L : IProp GF) (wg : Loc) (γ : TokJoinNames) : IProp GF :=
-  iprop(isWaitGroup wg γ.wgGn (N.@"wg") ∗ inv (N.@"inv") (tjInv γ L) ∗ lendLaw N L ∗
-    ⌜threadBound GF ≤ 2 ^ 31⌝)
+  iprop(isWaitGroup wg γ.wgGn (N.@"wg") ∗ inv (N.@"inv") (tjInv γ L) ∗ lendLawCtr N L)
 
 instance isTokJoin_persistent (N : Namespace) (L : IProp GF) (wg : Loc) (γ : TokJoinNames) :
     Persistent (isTokJoin N L wg γ) := by
@@ -148,10 +168,46 @@ theorem lendLaw_false (N : Namespace) : ⊢ lendLaw (GF := GF) N iprop(False) :=
     icases Hr with ⟨Hf, -⟩
     iexfalso; iexact Hf
 
-theorem init (N : Namespace) (L : IProp GF) (wg : Loc) (γwg : WaitGroupNames) (E : CoPset)
-    (Hb : threadBound GF ≤ 2 ^ 31) :
+/-- The law against the thread bound gives the counter's, when `threadBound GF ≤ 2 ^ 31`. -/
+theorem lendLaw_ctr (N : Namespace) (L : IProp GF) (Hb : threadBound GF ≤ 2 ^ 31) :
+    lendLaw N L ⊢ lendLawCtr N L := by
+  iintro #Hlaw
+  unfold lendLawCtr
+  imodintro
+  iintro %n %b Hn Hr
+  iunfold lendLaw at Hlaw
+  imod Hlaw $$ %n %b Hn Hr with ⟨%Hlt, Hn, Hr⟩
+  imodintro
+  iframe
+  ipureintro; omega
+
+/-- **The lending law from a bound on the receipts**: if at most `K` receipts `L` can coexist
+(e.g. each is exclusive per index `i < K`), shown at a mask outside `N`, and the thread bound leaves
+room for them (`threadBound GF + K ≤ 2 ^ 31`, which `ThreadBoundLe GF (2 ^ 31 - K)` gives), the
+counter's law holds: the `K` lent slots need no thread tokens of their own. -/
+theorem lendLawCtr_of_bound (N : Namespace) (L : IProp GF) (K : Nat)
+    (Hb : threadBound GF + K ≤ 2 ^ 31) :
+    iprop(□ ∀ b : Nat, receipts L b ={⊤ \ ↑N}=∗ ⌜b ≤ K⌝ ∗ receipts L b) ⊢ lendLawCtr N L := by
+  iintro #Hrc
+  unfold lendLawCtr
+  imodintro
+  iintro %n %b Hn Hr
+  ihave %Hn := threadToks_lt n $$ Hn
+  imod Hrc $$ %b Hr with ⟨%Hbk, Hr⟩
+  imodintro
+  iframe
+  ipureintro; omega
+
+/-- No lending, at the counter's limit. -/
+theorem lendLawCtr_false (N : Namespace) (Hb : threadBound GF ≤ 2 ^ 31) :
+    ⊢ lendLawCtr (GF := GF) N iprop(False) :=
+  (lendLaw_false N).trans (lendLaw_ctr N _ Hb)
+
+/-- **A fresh join**, from the wait group's ownership and the lending law at the counter's
+limit. -/
+theorem initCtr (N : Namespace) (L : IProp GF) (wg : Loc) (γwg : WaitGroupNames) (E : CoPset) :
     isWaitGroup (GF := GF) wg γwg (N.@"wg") ∗ ownWaitGroup γwg (W32 0) ∗
-      ownWaitGroupWaiters γwg 0 ∗ lendLaw N L ⊢ |={E}=> ownAdder N L wg 0 iprop(True) := by
+      ownWaitGroupWaiters γwg 0 ∗ lendLawCtr N L ⊢ |={E}=> ownAdder N L wg 0 iprop(True) := by
   iintro ⟨#His, Hctr, Hwait, #Hlaw⟩
   imod ownApropAuth_alloc (GF := GF) with ⟨%γap, Hap⟩
   imod ownTokAuth_alloc (GF := GF) with ⟨%γnd, Hnd⟩
@@ -183,7 +239,17 @@ theorem init (N : Namespace) (L : IProp GF) (wg : Loc) (γwg : WaitGroupNames) (
   · iintro _; itrivial
   unfold isTokJoin
   iframe #
-  ipureintro; exact Hb
+
+/-- A fresh join, the lending law against the thread bound (`threadBound GF ≤ 2 ^ 31`). -/
+theorem init (N : Namespace) (L : IProp GF) (wg : Loc) (γwg : WaitGroupNames) (E : CoPset)
+    (Hb : threadBound GF ≤ 2 ^ 31) :
+    isWaitGroup (GF := GF) wg γwg (N.@"wg") ∗ ownWaitGroup γwg (W32 0) ∗
+      ownWaitGroupWaiters γwg 0 ∗ lendLaw N L ⊢ |={E}=> ownAdder N L wg 0 iprop(True) := by
+  iintro ⟨#His, Hctr, Hwait, #Hlaw⟩
+  ihave #Hlaw' := lendLaw_ctr N L Hb $$ Hlaw
+  iapply initCtr N L wg γwg E
+  iframe #
+  iframe
 
 theorem ownAdder_wand (P' : IProp GF) (N : Namespace) (L : IProp GF) (wg : Loc) (n : Nat)
     (P : IProp GF) :
@@ -313,7 +379,7 @@ theorem WaitGroup.wp_Add_of
   icases Had with ⟨%γ, %P0, Hwait, Hap, Hadded, Himp, #Hj⟩
   ihave #Hj2 := Hj
   iunfold isTokJoin at Hj2
-  icases Hj2 with ⟨#Hwg, #Hinv, #Hlaw, %Hb⟩
+  icases Hj2 with ⟨#Hwg, #Hinv, #Hlaw⟩
   wp_apply_core wp_Add wg (W64 1) γ.wgGn (N.@"wg") $$ [] [-]
   · iframe #
   imod inv_acc (E := ⊤) (fun _ _ => CoPset.mem_full) $$ Hinv with ⟨Hi, Hclose⟩
@@ -327,7 +393,7 @@ theorem WaitGroup.wp_Add_of
     rw [LawfulSet.mem_diff] at hp ⊢
     exact ⟨hp.1, fun h => hp.2 (nclose_subseteq N "inv" p h)⟩
   imod fupd_mask_subseteq Hm with Hmask
-  iunfold lendLaw at Hlaw
+  iunfold lendLawCtr at Hlaw
   imod Hlaw $$ %(j + 1) %b Hjt Hrc with ⟨%Hlt, Hjt, Hrc⟩
   imod Hmask with -
   iapply fupd_mask_intro (wg_mask_ndot_ne N "wg" "inv" (by decide))
