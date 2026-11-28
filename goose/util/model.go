@@ -17,6 +17,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/mit-pdos/perennial/goose/declfilter"
 	"github.com/pkg/errors"
@@ -67,6 +68,9 @@ type Models struct {
 	// package path, the declaration filter of its config (TrustedType).
 	configDir string
 	trusted   map[string]declfilter.DeclFilter
+	// trustedMu guards trusted: goose translates packages concurrently
+	// (interface.go), and each translation may fill the cache.
+	trustedMu sync.Mutex
 }
 
 // TrustedType reports whether the config of o's package trusts the type
@@ -79,6 +83,8 @@ func (m *Models) TrustedType(o *types.TypeName) bool {
 		return false
 	}
 	path := o.Pkg().Path()
+	m.trustedMu.Lock()
+	defer m.trustedMu.Unlock()
 	df, ok := m.trusted[path]
 	if !ok {
 		if config, err := ReadConfig(m.configDir, path); err == nil {
