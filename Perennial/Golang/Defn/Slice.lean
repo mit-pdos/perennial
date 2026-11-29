@@ -168,7 +168,6 @@ class SliceSemantics [GoSemanticsFunctions] : Prop where
     FuncUnfold go.cap [st]
     (λ: "s", InternalSliceCap "s" : val)
 
-  append_underlying (t : go.GoType) : functions go.append [t] = functions go.append [underlying t]
   append_slice {st elem_type : go.GoType} [st ↓u go.SliceType elem_type] :
     FuncUnfold go.append [st]
     (λ: "s" "x",
@@ -216,7 +215,7 @@ export SliceSemantics (internal_len_step internal_cap_step internal_make_slice_s
   internal_dynamic_array_alloc_step slice_slice_step_pure fullSlice_slice_step_pure
   is_go_op_go_equals_slice_nil_l is_go_op_go_equals_slice_nil_r clear_slice copy_slice
   make3_slice is_go_op_pointer_plus make2_slice index_ref_slice index_slice len_slice cap_slice
-  append_underlying append_slice composite_literal_slice arrayIndexRef_0)
+  append_slice composite_literal_slice arrayIndexRef_0)
 
 end defs
 end go
