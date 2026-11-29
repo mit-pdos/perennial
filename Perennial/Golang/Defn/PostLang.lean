@@ -205,6 +205,9 @@ class IsGoStepPureDet (instr : GoInstruction) (args : val) (e : outParam Expr) :
 
 export IsGoStepPureDet (isGoStep_det isGoStep_pure_det)
 
+/-- `⟦instr, args⟧ ⤳[t] e`: a deterministic pure step with a tag that directs instance search
+(which rules the lifting rules such as `CoreSemantics.convert_underlying` find); it is not a
+semantic restriction: anyone may tag a step, so a lifting rule may be applied to any step. -/
 class IsGoStepPureDetTagged (t : Tag) (instr : GoInstruction) (args : val) (e : outParam Expr) :
     Prop where
   isGoStep_det_internal : IsGoStepPureDet instr args e
@@ -377,8 +380,14 @@ class CoreSemantics [GoSemanticsFunctions] : Prop where
   underlying_not_named {t : go.GoType} [NotNamed t] : t ↓u t
 
   -- Underlying-respecting instructions
+  /-- `T(x)` at types `from_`, `to` is the conversion at their underlying types, for a target
+  that is not an interface type. A conversion to an interface type is
+  `InterfaceSemantics.convert_to_interface`'s, whose result keeps `from_` itself as the dynamic
+  type (`any(N(x))` has dynamic type `N`), so it is not the conversion at the underlying types:
+  no rule lifts it. -/
   convert_underlying {from_ from_under to to_under : go.GoType} [from_ ↓u from_under]
-    [to ↓u to_under] (v : val) (e : Expr) [⟦Convert from_under to_under, v⟧ ⤳[under] e] :
+    [to ↓u to_under] [NotInterface to_under] (v : val) (e : Expr)
+    [⟦Convert from_under to_under, v⟧ ⤳[under] e] :
     ⟦Convert from_ to, v⟧ ⤳ e
   go_un_op_underlying (o : GoUnaryOperator) {t t_under : go.GoType} [t ↓u t_under] (v : val)
     (e : Expr) [⟦GoUnOp o t_under, v⟧ ⤳[under] e] : ⟦GoUnOp o t, v⟧ ⤳ e
