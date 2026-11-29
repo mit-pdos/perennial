@@ -3,8 +3,8 @@ The builtins on a named slice type `S` (`type S []E`) unfold by the slice rules,
 every type of underlying type `[]E` and name `S` itself in their closures (`append_slice`:
 `Slice S`, `FuncResolve go.len [S]`, ...). An equation `functions append [S] =
 functions append [[]E]` would equate two different closures and give `S = []E`, so the
-semantics has none (for `append`, `copy` and `clear`; `make` has one at map types only,
-`PredeclaredSemantics.make1_underlying`/`make2_underlying`). The proof of `False` below, at
+semantics has none (for `append`, `copy`, `clear` and `make`, whose rules all apply at any
+type of the right underlying type). The proof of `False` below, at
 `sort.IntSlice` (`type IntSlice []int`), must fail: `fail_if_success` errors if it goes through.
 -/
 module

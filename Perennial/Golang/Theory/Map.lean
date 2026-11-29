@@ -627,11 +627,12 @@ instance pure_wp_map_nil_lookup1 (key_type elem_type : go.GoType) (k : K)
     wp_pures
     iapply HΦ $$ Hlc
 
-theorem wp_map_make2 (len : w64) (key_type elem_type : go.GoType)
+theorem wp_map_make2 (len : w64) {t : go.GoType} (key_type elem_type : go.GoType)
+    [t ↓u go.MapType key_type elem_type]
     [TypeRepr key_type K] -- to automatically fill in `K`
     [TypedPointsto (GF := GF) V] [IntoValTyped (GF := GF) V elem_type] :
     {{ (True : IProp GF) }}
-      (App (Val #(functions go.make2 [go.MapType key_type elem_type])) (Val #len)) @ s; E
+      (App (Val #(functions go.make2 [t])) (Val #len)) @ s; E
     {{ (mref : Loc), RET #mref; mref ↦$ (∅ : GMap K V) }} := by
   wp_start
   wp_apply (wp_alloc_untyped _ (map.mapV_not_panic _ _)) with %l Hl
@@ -642,13 +643,14 @@ theorem wp_map_make2 (len : w64) (key_type elem_type : go.GoType)
   ipureintro
   exact ⟨rfl, List.nodup_nil, (fun _ h => nomatch h), fun k => rfl⟩
 
-theorem wp_map_make1 (key_type elem_type : go.GoType) [TypeRepr key_type K]
+theorem wp_map_make1 {t : go.GoType} (key_type elem_type : go.GoType)
+    [t ↓u go.MapType key_type elem_type] [TypeRepr key_type K]
     [TypedPointsto (GF := GF) V] [IntoValTyped (GF := GF) V elem_type] :
     {{ (True : IProp GF) }}
-      (App (Val #(functions go.make1 [go.MapType key_type elem_type])) (Val #())) @ s; E
+      (App (Val #(functions go.make1 [t])) (Val #())) @ s; E
     {{ (mref : Loc), RET #mref; mref ↦$ (∅ : GMap K V) }} := by
   wp_start
-  wp_apply (wp_map_make2 (K := K) (V := V) (W64 0) key_type elem_type) with %mref Hm
+  wp_apply (wp_map_make2 (K := K) (V := V) (W64 0) (t := t) key_type elem_type) with %mref Hm
   iapply HΦ $$ Hm
 
 /-- `InternalMapClone` (`maps.clone`, see `internal_map_clone_step`) of an interface holding the

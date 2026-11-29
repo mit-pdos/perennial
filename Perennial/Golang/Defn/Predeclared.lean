@@ -1269,21 +1269,6 @@ class PredeclaredSemantics [GoSemanticsFunctions] : Prop where
   cap_underlying (t : go.GoType) : functions cap [t] = functions cap [underlying t]
   delete_underlying (t : go.GoType) : functions delete [t] = functions delete [underlying t]
   make3_underlying (t : go.GoType) : functions make3 [t] = functions make3 [underlying t]
-  /-- `make(t, n)` at a type `t` whose underlying type is a map is `make` at that map type,
-  whose rule (`make2_map`) is stated at unnamed map types. Map types only: the rules at slice
-  and channel types (`make2_slice`, `make2_chan`) already apply at every type of that
-  underlying type, and `make2_slice`'s closure names the type itself, so an equation to the
-  underlying type there would equate two different closures. At any other type `make` has no
-  rule (stuck). -/
-  make2_underlying {t key_type elem_type : go.GoType} [t ↓u go.MapType key_type elem_type] :
-    functions make2 [t] = functions make2 [go.MapType key_type elem_type]
-  /-- `make(t)` at a type `t` whose underlying type is a map is `make` at that map type,
-  whose rule (`make1_map`) is stated at unnamed map types. Map types only: the rule at channel
-  types (`make1_chan`) already applies at every type of that underlying type and names the
-  type itself in its closure, so an equation to the underlying type there would equate two
-  different closures. At any other type `make` has no rule (stuck). -/
-  make1_underlying {t key_type elem_type : go.GoType} [t ↓u go.MapType key_type elem_type] :
-    functions make1 [t] = functions make1 [go.MapType key_type elem_type]
 
   /-- `min(x, y)` at a type `t`: two arguments only. A function value is a closure
   (`intoVal_unfold_func`) and `min.impl t n` is one only at `n = 2` (`LitPoison` otherwise), so
@@ -1372,7 +1357,7 @@ attribute [instance] PredeclaredSemantics.alloc_predeclared PredeclaredSemantics
 export PredeclaredSemantics (alloc_predeclared load_predeclared store_predeclared
   alloc_plain_scalar load_plain_scalar store_plain_scalar bytes_to
   predeclared_underlying plain_scalar_underlying len_underlying cap_underlying
-  delete_underlying make3_underlying make2_underlying make1_underlying min_unfold max_unfold panic_unfold
+  delete_underlying make3_underlying min_unfold max_unfold panic_unfold
   unsafe_sem comparable_bool go_eq_bool underlying_bool go_zero_val_bool go_unop_not_bool
   untypedInt_semantics int_semantics int64_semantics int32_semantics int16_semantics
   int8_semantics uint_semantics uint64_semantics uint32_semantics uint16_semantics
