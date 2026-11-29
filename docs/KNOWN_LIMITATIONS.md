@@ -84,12 +84,14 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 
 - **Field and element addresses through nil do not panic (unsound).** `&p.f`, `&a[i]` and
   slicing through a nil pointer are defined in the model (`structFieldRef_step`,
-  `index_ref_array`, `slice_array_step`, `fullSlice_array_step_pure`), while Go panics. So
+  `Golang/Defn/PostLang.lean:415-420`, with its FIXME; `index_ref_array`, `slice_array_step`,
+  `fullSlice_array_step_pure`, `Golang/Defn/Array.lean:92,141,150`), while Go panics. So
   `p.z` with `p` nil and `z` of zero size loads a value where Go panics. The fix makes
   every pure step through a field address need `l ≠ null`, so it touches many proofs.
+  (mit-pdos/perennial#638, item S9b.)
 
 - **Calling a nil function does not panic (unsound).** A nil function value is
-  `func.nil`, a lambda whose body is `Poison` (`GooseLang/Lang.lean`), and goose
+  `func.nil`, a lambda whose body is `Poison` (`GooseLang/Lang.lean:381`), and goose
   translates a call of a function value to a plain application. So the call returns
   `Poison` where Go panics, and a call whose result is discarded continues:
 
@@ -100,7 +102,20 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   ```
 
   Fix: make the application of `func.nil` stuck (a nil check in the translation of a
-  call of a function value, or a stuck body for `func.nil`).
+  call of a function value, or a stuck body for `func.nil`). (mit-pdos/perennial#638,
+  item S9a.)
+
+## Predeclared functions
+
+- **`min` and `max` with other than two arguments have no rule (incomplete, sound).** Go
+  allows one or more arguments (spec, "Min and max": `min(x)`, `max(x, y, 10)`). goose emits
+  `FuncResolve go.min [t, …]` with one type per argument (`goose/goose.go:1028-1040`), but
+  the semantics unfolds `min`/`max` only at two (`min_unfold`/`max_unfold`,
+  `Golang/Defn/Predeclared.lean:1273-1278`; `min.impl`/`max.impl`, lines 38-46, are closures
+  only at two), so `functions go.min [t]` is unspecified and a proof cannot get past such a
+  call. A rule at every arity made the semantics inconsistent (#718); the regression test is
+  `Perennial/Tests/MinMaxArity.lean`. Workaround in the Go code: nest two-argument calls
+  (`max(max(x, y), 10)`).
 
 ## Defer
 
@@ -430,6 +445,22 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
 
   An explicit conversion (`float64(x*y) + z`) prevents the fusion in Go; the model cannot
   tell the two apart.
+- **`min`/`max` on floats get NaN and negative zero wrong (unsound; issue pending).** Go's
+  spec ("Min and max") makes the result NaN if any argument is NaN, and `-0.0` smaller than
+  `0.0`. The model's `min.impl t 2` is `if x < y then x else y` and `max.impl t 2` is
+  `if x > y then x else y` (`Golang/Defn/Predeclared.lean:38-46`), at every type, and float
+  `<`/`>` are false on NaN and on `±0` (`lt_float64`, `gt_float64`, lines 1061-1065):
+
+  ```go
+  nan, negz := math.NaN(), math.Copysign(0, -1)
+  min(nan, 1.0)  // Go: NaN; model: 1
+  max(nan, 1.0)  // Go: NaN; model: 1
+  min(negz, 0.0) // Go: -0;  model: 0
+  max(0.0, negz) // Go: 0;   model: -0
+  ```
+
+  (the other argument orders agree). No translated code or proof uses `min`/`max` at a float
+  type today.
 - **Explicit conversion of a constant to a type parameter (differs from gc).** gc's explicit
   conversion `T(c)` of a constant `c` to a type parameter `T` converts `c` at its default
   type: an untyped float constant is rounded to `float64` first (as go/types records it). The
