@@ -48,9 +48,6 @@ func TestLayoutModelledOpaque(t *testing.T) {
 			t.Errorf("NumField(%s) = %d, Go %d", c.name, got, T.NumField())
 		}
 		for i := 0; i < T.NumField(); i++ {
-			if got := tq(reflectcore.QFieldName, c.tok, i); got != T.Field(i).Name {
-				t.Errorf("Field(%d).Name of %s = %v, Go %s", i, c.name, got, T.Field(i).Name)
-			}
 			if got := reflectcore.TypeFieldType(c.tok, i); got != reflectcore.Token(T.Field(i).Type) {
 				t.Errorf("Field(%d).Type of %s = %T, Go %v", i, c.name, got, T.Field(i).Type)
 			}
@@ -68,13 +65,6 @@ func TestLayoutModelledOpaque(t *testing.T) {
 	}
 	if got, ok := v.Interface().(MS); !ok || got != s {
 		t.Errorf("ValueOf(s).Interface() = %v", v.Interface())
-	}
-	// Value.Field(1)'s primitive: the address of field 1 of *MS, and of field 0 (a *Mutex)
-	if p, ok := reflectcore.FieldRefAt(&s, 1).(*int); !ok || p != &s.n {
-		t.Errorf("FieldRefAt(&s, 1) = %v", reflectcore.FieldRefAt(&s, 1))
-	}
-	if p, ok := reflectcore.FieldRefAt(&s, 0).(*Mutex); !ok || p != &s.mu {
-		t.Errorf("FieldRefAt(&s, 0) = %v", reflectcore.FieldRefAt(&s, 0))
 	}
 	// a pointer to a Mutex is not opaque: only the Mutex itself
 	if got := reflectcore.TypeKind(tk[*Mutex]()); got != int(reflect.Pointer) {
@@ -94,7 +84,6 @@ func TestLayoutModelledOpaque(t *testing.T) {
 		"Underlying(Mutex)":     func() { reflectcore.TypeUnderlying(tk[Mutex]()) },
 		"ValueOf(&s.mu).Elem()": func() { rm.ValueOf(&s).Elem(); rm.ValueOf(m).Elem() },
 		"ValueOf(Mutex{})":      func() { rm.ValueOf(Mutex{}) },
-		"FieldRefAt(&m, 0)":     func() { reflectcore.FieldRefAt(m, 0) },
 		"isZeroSize(MS) (struct{MS; *int})": func() {
 			rm.ValueOf(struct {
 				s MS

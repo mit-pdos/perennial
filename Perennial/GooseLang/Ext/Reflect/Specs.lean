@@ -1,7 +1,8 @@
 /-
 Iris reasoning principles for the reflection extension (`Ext/Reflect/Impl.lean`).
 
-* `reflect_interp`: no ghost state (the extension has no state).
+* `reflect_interp`: no ghost state (the extension has no state). Its crash interpretation is
+  `CrashInterp.lean`'s (a module of its own: this one is in `CrashAdequacy`'s import closure).
 * The functions of the ambient Go context that the specs are written in (`go.shapeArgs`,
   `go.shapesArgs`, `go.typeQuery`, `go.convertExposed`, `go.NotLayoutModelled`), with the lemmas
   that they are the extension's at the machine's type functions (`GoLocalContext.typeFns`).
@@ -56,12 +57,6 @@ variable [GooseExts] [GoLocalContext] [GoGlobalContext]
 /-- The type arguments that the shape `s` gives for a dispatch argument of dynamic type `d`. -/
 def shapeArgs : Shape → go.GoType → Option (List go.GoType)
   | .self, d => some [d]
-  | .slice, d => match underlying d with | go.SliceType e => some [d, e] | _ => none
-  | .map, d => match underlying d with | go.MapType k v => some [d, k, v] | _ => none
-  | .ptr, d => match underlying d with | go.PointerType e => some [d, e] | _ => none
-  | .chan c, d => match underlying d with
-    | go.ChannelType c' e => if c = c' then some [d, e] else none
-    | _ => none
   | .deref s, d => match d with | go.PointerType t => shapeArgs s t | _ => none
 
 /-- `shapeArgs` of each shape and dispatch type, concatenated; none if the lengths differ. -/
@@ -78,23 +73,11 @@ noncomputable def typeQuery (q : TypeQ) (t : go.GoType) (i : Int) : Option val :
   if layoutModelled t ∧ q ≠ .identByName then none else
   match q, underlying t with
   | .kind, u => (kindOf u).map fun k => #(W64 k)
-  | .numTypeArgs, _ => match t with
-    | go.Named _ args => some #(W64 args.length)
-    | _ => some #(W64 0)
   | .elem, go.PointerType e | .elem, go.SliceType e | .elem, go.ArrayType _ e
   | .elem, go.ChannelType _ e | .elem, go.MapType _ e => some #(tok e)
-  | .key, go.MapType k _ => some #(tok k)
   | .len, go.ArrayType n _ => some #(W64 n)
-  | .chanDir, go.ChannelType d _ => some #(W64 (chanDirOf d))
   | .numField, go.StructType fs => some #(W64 fs.length)
-  | .fieldName, go.StructType fs => (listAt fs i).map fun fd => #(fieldNameOf fd)
   | .fieldType, go.StructType fs => (listAt fs i).map fun fd => #(tok (fieldDeclType fd))
-  | .fieldEmbedded, go.StructType fs => (listAt fs i).map fun fd => #(isEmbeddedField fd)
-  | .numIn, go.FunctionType (go.Signature ins _ _) => some #(W64 ins.length)
-  | .inType, go.FunctionType (go.Signature ins _ _) => (listAt ins i).map fun e => #(tok e)
-  | .numOut, go.FunctionType (go.Signature _ _ outs) => some #(W64 outs.length)
-  | .outType, go.FunctionType (go.Signature _ _ outs) => (listAt outs i).map fun e => #(tok e)
-  | .variadic, go.FunctionType (go.Signature _ v _) => some #v
   | .underlying, u => some #(tok u)
   | .identByName, _ => some #(identByName t)
   | _, _ => none
@@ -160,16 +143,12 @@ variable [GooseExts] [GoGlobalContext]
 /-- The shape of a value (the inverse of `go.Shape.toVal`). -/
 def go.Shape.ofVal : val → Option go.Shape
   | PairV (LitV LitUnit) v => (go.Shape.ofVal v).map .deref
-  | LitV (LitInt n) =>
-    if n = 0 then some .self else if n = 1 then some .slice else if n = 2 then some .map
-    else if n = 3 then some .ptr else if n = 4 then some (.chan .recvonly)
-    else if n = 5 then some (.chan .sendonly) else if n = 6 then some (.chan .sendrecv) else none
+  | LitV (LitInt n) => if n = 0 then some .self else none
   | _ => none
 
 theorem go.Shape.ofVal_toVal (s : go.Shape) : go.Shape.ofVal s.toVal = some s := by
   induction s with
   | deref s ih => simp only [go.Shape.toVal, go.Shape.ofVal, ih, Option.map_some]
-  | chan c => cases c <;> simp only [go.Shape.toVal, go.Shape.ofVal] <;> decide
   | _ => simp only [go.Shape.toVal, go.Shape.ofVal] <;> decide
 
 theorem go.Shape.toVal_inj {s s' : go.Shape} (h : s.toVal = s'.toVal) : s = s' := by
@@ -238,8 +217,6 @@ end enc
 
 theorem go.TypeQ.ofOp_FuncResolveAt : go.TypeQ.ofOp "FuncResolveAt" = none := rfl
 theorem go.TypeQ.ofOp_ConvertAt : go.TypeQ.ofOp "ConvertAt" = none := rfl
-theorem go.TypeQ.ofOp_FieldRefAt : go.TypeQ.ofOp "FieldRefAt" = none := rfl
-theorem go.TypeQ.ofOp_ArraySliceAt : go.TypeQ.ofOp "ArraySliceAt" = none := rfl
 theorem go.TypeQ.ofOp_EqNilAt : go.TypeQ.ofOp "EqNilAt" = none := rfl
 
 /-! ## Specs -/
@@ -330,51 +307,6 @@ theorem wp_reflect_ConvertAt (t u : go.GoType) (w : val) (l : Loc)
   obtain ⟨rfl, rfl⟩ := go.mkOk_val_inj hv1
   obtain ⟨hu', -⟩ := go.mkOk_val_inj hv2
   cases hu'
-  rfl
-
-/-- `FieldRefAt`: `&(*p).f` boxed in `any`, for the `i`th field `f` of the struct type `st`. -/
-theorem wp_reflect_FieldRefAt (st : go.GoType) (fs : List go.field_decl) (l : Loc) (i : w64)
-    (fd : go.field_decl) (hst : underlying st = go.StructType fs)
-    (hm : go.layoutModelled st = false) (hl : l ≠ null) (hi : 0 ≤ sint.Z i)
-    (hfd : fs[sint.nat i]? = some fd) (hblank : go.isBlankField (go.fieldDeclName fd) = false)
-    (Φ : val → IProp GF) :
-    ▷ WP gl(Convert (go.PointerType (go.fieldDeclType fd)) go.any
-        (StructFieldRef st (go.fieldDeclName fd) (Val #l))) @ s; E {{ Φ }} ⊢
-      WP (ExternalOp reflectExtName "FieldRefAt"
-        (Val (PairV #(interface.mkOk (go.PointerType st) #l) #i))) @ s; E {{ Φ }} := by
-  apply wp_reflectStep _ _ _ rfl (by simp only [ReflectOpStep, go.TypeQ.ofOp_FieldRefAt]; exact ⟨st, fs, l, i, fd, rfl, hst, hm, hl, hi, hfd, hblank, rfl⟩)
-  intro e' Hst
-  simp only [ReflectOpStep, go.TypeQ.ofOp_FieldRefAt] at Hst
-  obtain ⟨st', fs', l', i', fd', hv, hst', -, -, -, hfd', -, rfl⟩ := Hst
-  injection hv with hv1 hv2
-  obtain ⟨hs, hl'⟩ := go.mkOk_val_inj hv1
-  cases hs
-  obtain rfl := go.intoVal_inj hl'
-  obtain rfl := go.intoVal_inj hv2
-  have : go.StructType fs = go.StructType fs' := hst.symm.trans hst'
-  cases this
-  rw [hfd] at hfd'
-  cases hfd'
-  rfl
-
-/-- `ArraySliceAt`: `(*p)[:]` boxed in `any`, for `p` a pointer to the array type `a`. -/
-theorem wp_reflect_ArraySliceAt (a e : go.GoType) (n : Int) (l : Loc)
-    (ha : underlying a = go.ArrayType n e) (hm : go.layoutModelled a = false) (hl : l ≠ null)
-    (Φ : val → IProp GF) :
-    ▷ WP gl(Convert (go.SliceType e) go.any
-        (Slice (go.ArrayType n e) (#l, #(W64 0), #(W64 n)))) @ s; E {{ Φ }} ⊢
-      WP (ExternalOp reflectExtName "ArraySliceAt"
-        (Val #(interface.mkOk (go.PointerType a) #l))) @ s; E {{ Φ }} := by
-  apply wp_reflectStep _ _ _ (GoGlobalContext.intoVal_not_panic _)
-    (by simp only [ReflectOpStep, go.TypeQ.ofOp_ArraySliceAt]; exact ⟨a, e, n, l, rfl, ha, hm, hl, rfl⟩)
-  intro e' Hst
-  simp only [ReflectOpStep, go.TypeQ.ofOp_ArraySliceAt] at Hst
-  obtain ⟨a', e'', n', l', hv, ha', -, -, rfl⟩ := Hst
-  obtain ⟨hs, hl'⟩ := go.mkOk_val_inj hv
-  cases hs
-  obtain rfl := go.intoVal_inj hl'
-  have : go.ArrayType n e = go.ArrayType n' e'' := ha.symm.trans ha'
-  cases this
   rfl
 
 /-- `EqNilAt`: `x == nil` at `x`'s dynamic type `t`, whose underlying type is nilable. -/

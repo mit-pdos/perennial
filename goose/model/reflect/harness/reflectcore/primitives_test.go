@@ -40,8 +40,21 @@ func TestShapeArgs(t *testing.T) {
 		{Shape{Kind: ShapeDeref, Inner: &Shape{Kind: ShapeSlice}}, reflect.TypeFor[*mySlice](), []reflect.Type{reflect.TypeFor[mySlice](), ty}},
 		{Shape{Kind: ShapeDeref, Inner: &Shape{Kind: ShapeMap}}, reflect.TypeFor[*map[int]bool](), []reflect.Type{reflect.TypeFor[map[int]bool](), ty, reflect.TypeFor[bool]()}},
 	}
+	deferred := func(s Shape) bool {
+		for ; s.Kind == ShapeDeref; s = *s.Inner {
+		}
+		return DeferredShape[s.Kind]
+	}
 	for _, c := range cases {
 		got, ok := ShapeArgs(c.s, c.d)
+		if deferred(c.s) {
+			// a deferred shape (notes/reflect-deferred.md): no type arguments; the case is kept
+			// for when the shape returns
+			if ok {
+				t.Errorf("ShapeArgs(%v, %v) = %v of a deferred shape", c.s, c.d, got)
+			}
+			continue
+		}
 		if !ok {
 			if c.want != nil {
 				t.Errorf("ShapeArgs(%v, %v) none, want %v", c.s, c.d, c.want)
@@ -54,10 +67,11 @@ func TestShapeArgs(t *testing.T) {
 	}
 	mustStuck(t, "FuncResolveAt on nil", func() { FuncResolveAt([]Shape{Self}, "f", nil) })
 	mustStuck(t, "FuncResolveAt arity", func() { FuncResolveAt([]Shape{Self, Self}, "f", 1) })
-	if got := FuncResolveAt([]Shape{Self, {Kind: ShapeSlice}}, "f", 1, mySlice(nil)); !reflect.DeepEqual(got,
-		[]reflect.Type{ty, reflect.TypeFor[mySlice](), ty}) {
+	if got := FuncResolveAt([]Shape{Self, DerefSelf}, "f", 1, (*mySlice)(nil)); !reflect.DeepEqual(got,
+		[]reflect.Type{ty, reflect.TypeFor[mySlice]()}) {
 		t.Errorf("FuncResolveAt two dispatch arguments: %v", got)
 	}
+	mustStuck(t, "FuncResolveAt deferred shape", func() { FuncResolveAt([]Shape{{Kind: ShapeSlice}}, "f", mySlice(nil)) })
 }
 
 // TokOf and Box (FuncResolveAt [self]) at the dynamic type are tokOf[T] and box[T] at the static
@@ -141,92 +155,6 @@ func TestLoadAllocPtrTok(t *testing.T) {
 	if got := Load(&n); got != nil {
 		t.Errorf("Load(*error) of nil = %#v", got)
 	}
-}
-
-// FieldRefAt(any(&s), i) is any(&s.f_i): the same address, so writes through it reach s, for
-// exported, unexported and embedded (value and pointer) fields and generic instances; stuck on
-// a blank field, an out-of-range index, a nil pointer, a named pointer type and a non-struct.
-func TestFieldRefAt(t *testing.T) {
-	s := S{A: 1, b: "b", Emb: Emb{2}, EmbP: &EmbP{3}, C: []int{4}, d: [2]byte{5, 6}}
-	want := []any{&s.A, &s.b, nil, &s.Emb, &s.EmbP, &s.C, &s.d}
-	for i, w := range want {
-		if w == nil {
-			mustStuck(t, "FieldRefAt blank field", func() { FieldRefAt(&s, i) })
-			continue
-		}
-		if got := FieldRefAt(&s, i); got != w {
-			t.Errorf("FieldRefAt(&s, %d) = %#v, want %#v", i, got, w)
-		}
-	}
-	*FieldRefAt(&s, 0).(*int) = 10
-	*FieldRefAt(&s, 1).(*string) = "bb"
-	FieldRefAt(&s, 3).(*Emb).X = 20
-	*FieldRefAt(&s, 4).(**EmbP) = &EmbP{30}
-	(*FieldRefAt(&s, 6).(*[2]byte))[1] = 60
-	if s.A != 10 || s.b != "bb" || s.X != 20 || s.Y != 30 || s.d[1] != 60 {
-		t.Errorf("writes through FieldRefAt did not reach s: %+v", s)
-	}
-	// the embedded field's own fields, through the embedded struct's address
-	if FieldRefAt(FieldRefAt(&s, 3), 0) != any(&s.X) {
-		t.Errorf("FieldRefAt of an embedded field's field")
-	}
-	g := Pair[string, []int]{"k", nil}
-	if FieldRefAt(&g, 1) != any(&g.V) {
-		t.Errorf("FieldRefAt of a generic instance")
-	}
-	var anon struct{ x, Y int }
-	if FieldRefAt(&anon, 1) != any(&anon.Y) {
-		t.Errorf("FieldRefAt of an unnamed struct")
-	}
-	mustStuck(t, "FieldRefAt index -1", func() { FieldRefAt(&s, -1) })
-	mustStuck(t, "FieldRefAt index n", func() { FieldRefAt(&s, 7) })
-	mustStuck(t, "FieldRefAt nil pointer", func() { FieldRefAt((*S)(nil), 0) })
-	mustStuck(t, "FieldRefAt named pointer", func() { FieldRefAt(PS1(&s), 0) })
-	mustStuck(t, "FieldRefAt non-struct", func() { FieldRefAt(&anInt, 0) })
-	mustStuck(t, "FieldRefAt struct value", func() { FieldRefAt(s, 0) })
-	mustStuck(t, "FieldRefAt nil", func() { FieldRefAt(nil, 0) })
-	mustStuck(t, "FieldRefAt empty struct", func() { FieldRefAt(&struct{}{}, 0) })
-}
-
-// ArraySliceAt(any(&a)) is any(a[:]): len = cap = n, the element addresses of a, writes reach a;
-// for n = 0 a non-nil empty slice, as Go's; stuck on nil and a non-array.
-func TestArraySliceAt(t *testing.T) {
-	a := [3]int{1, 2, 3}
-	s := ArraySliceAt(&a).([]int)
-	if len(s) != 3 || cap(s) != 3 || &s[0] != &a[0] || &s[2] != &a[2] {
-		t.Errorf("ArraySliceAt([3]int): %v len %d cap %d", s, len(s), cap(s))
-	}
-	s[1] = 20
-	if a[1] != 20 {
-		t.Errorf("write through ArraySliceAt did not reach the array")
-	}
-	ma := myArr{4, 5, 6}
-	if ms := ArraySliceAt(&ma).([]int); &ms[0] != &ma[0] || len(ms) != 3 {
-		t.Errorf("ArraySliceAt(myArr) = %v", ms)
-	}
-	one := [1]string{"x"}
-	if os := ArraySliceAt(&one).([]string); len(os) != 1 || cap(os) != 1 || &os[0] != &one[0] {
-		t.Errorf("ArraySliceAt([1]string) = %v", os)
-	}
-	var z [0]int
-	zs := ArraySliceAt(&z).([]int)
-	static := z[:]
-	if zs == nil || len(zs) != 0 || cap(zs) != 0 || static == nil {
-		t.Errorf("ArraySliceAt([0]int): nil %v, static nil %v", zs == nil, static == nil)
-	}
-	if unsafe.SliceData(zs) != unsafe.SliceData(static) {
-		t.Errorf("ArraySliceAt([0]int): another data pointer than z[:]")
-	}
-	type structs [2]struct{ X int }
-	var sa structs
-	ArraySliceAt(&sa).([]struct{ X int })[1].X = 7
-	if sa[1].X != 7 {
-		t.Errorf("ArraySliceAt of a named array of structs")
-	}
-	mustStuck(t, "ArraySliceAt nil", func() { ArraySliceAt((*[3]int)(nil)) })
-	mustStuck(t, "ArraySliceAt non-array", func() { ArraySliceAt(&anInt) })
-	mustStuck(t, "ArraySliceAt slice", func() { ArraySliceAt(&[]int{}) })
-	mustStuck(t, "ArraySliceAt array value", func() { ArraySliceAt(a) })
 }
 
 // EqNilAt(any(x)) is x == nil at x's type for pointer, slice, map, chan, func and unsafe.Pointer

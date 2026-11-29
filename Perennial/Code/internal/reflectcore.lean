@@ -45,12 +45,6 @@ noncomputable def AssertOk [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def ConvertAt [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.ConvertAt"
 
-noncomputable def FieldRefAt [GooseExts] [GoGlobalContext] : GoString :=
-  go!"internal/reflectcore.FieldRefAt"
-
-noncomputable def ArraySliceAt [GooseExts] [GoGlobalContext] : GoString :=
-  go!"internal/reflectcore.ArraySliceAt"
-
 noncomputable def EqNilAt [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.EqNilAt"
 
@@ -245,8 +239,6 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Store_unfold : FuncUnfold Store [] Store.impl
   AssertOk_unfold : FuncUnfold AssertOk [] AssertOk.impl
   ConvertAt_unfold : FuncUnfold ConvertAt [] ConvertAt.impl
-  FieldRefAt_unfold : FuncUnfold FieldRefAt [] FieldRefAt.impl
-  ArraySliceAt_unfold : FuncUnfold ArraySliceAt [] ArraySliceAt.impl
   EqNilAt_unfold : FuncUnfold EqNilAt [] EqNilAt.impl
   TypeKind_unfold : FuncUnfold TypeKind [] TypeKind.impl
   TypeElem_unfold : FuncUnfold TypeElem [] TypeElem.impl
@@ -271,8 +263,6 @@ attribute [instance] Assumptions.TokOf_unfold
   Assumptions.Store_unfold
   Assumptions.AssertOk_unfold
   Assumptions.ConvertAt_unfold
-  Assumptions.FieldRefAt_unfold
-  Assumptions.ArraySliceAt_unfold
   Assumptions.EqNilAt_unfold
   Assumptions.TypeKind_unfold
   Assumptions.TypeElem_unfold

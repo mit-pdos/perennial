@@ -42,40 +42,17 @@ example (e : go.GoType) : go.typeQuery .kind (go.PointerType e) 0 = some #(W64 2
 example (k v : go.GoType) : go.typeQuery .elem (go.MapType k v) 0 = some #(go.tok v) := by
   simp [go.typeQuery, go.is_underlying]
 
-example (k v : go.GoType) : go.typeQuery .key (go.MapType k v) 0 = some #(go.tok k) := by
-  simp [go.typeQuery, go.is_underlying]
-
 example (e : go.GoType) : go.typeQuery .len (go.ArrayType 3 e) 0 = some #(W64 3) := by
   simp [go.typeQuery, go.is_underlying]
 
-example (e : go.GoType) :
-    go.typeQuery .chanDir (go.ChannelType go.recvonly e) 0 = some #(W64 1) := by
-  simp [go.typeQuery, go.is_underlying, go.chanDirOf]
-
-/-- `struct { A int; _ int; T }`: field names `A`, `_`, `T`; `T` is embedded. -/
+/-- `struct { A int; _ int; T }`: three fields; field 0's type is `int`. -/
 example (t : go.GoType) :
     let st := go.StructType [go.FieldDecl go!"A" go.int, go.FieldDecl go!"_#1" go.int,
       go.EmbeddedField go!"T" t]
     go.typeQuery .numField st 0 = some #(W64 3) ∧
-    go.typeQuery .fieldName st 1 = some #go!"_" ∧
-    go.typeQuery .fieldName st 2 = some #go!"T" ∧
     go.typeQuery .fieldType st 0 = some #(go.tok go.int) ∧
-    go.typeQuery .fieldEmbedded st 2 = some #true ∧
-    go.typeQuery .fieldName st 3 = none := by
-  simp [go.typeQuery, go.is_underlying, go.listAt, go.fieldNameOf, go.isEmbeddedField,
-    go.fieldDeclName, go.fieldDeclType, go.isBlankField]
-
-/-- `func(int, ...string) bool`. -/
-example :
-    let ft := go.FunctionType (go.Signature [go.int, go.SliceType go.string] true [go.bool])
-    go.typeQuery .numIn ft 0 = some #(W64 2) ∧
-    go.typeQuery .inType ft 1 = some #(go.tok (go.SliceType go.string)) ∧
-    go.typeQuery .numOut ft 0 = some #(W64 1) ∧
-    go.typeQuery .variadic ft 0 = some #true := by
-  simp [go.typeQuery, go.is_underlying, go.listAt]
-
-example : go.typeQuery .numTypeArgs go.int 0 = some #(W64 0) := by
-  simp [go.typeQuery, go.int]
+    go.typeQuery .fieldType st 3 = none := by
+  simp [go.typeQuery, go.is_underlying, go.listAt, go.fieldDeclType]
 
 /-! ## Types a model changes (`go.layoutModelled`) are opaque
 
@@ -94,17 +71,14 @@ example : go.layoutModelled (go.Named go!"sync.Mutex" []) = false := by decide
 /-- The fields of `S`: `mu sync.copyChecker; n int`. -/
 abbrev sFields : List go.field_decl := [go.FieldDecl go!"mu" modelledTy, go.FieldDecl go!"n" go.int]
 
-/-- `Kind(S)`, `NumField(S)`, `Field(i).Name` and `Field(i).Type` answer as in Go, for a defined
+/-- `Kind(S)`, `NumField(S)` and `Field(i).Type` answer as in Go, for a defined
 `S` (not itself changed by a model) of underlying type `struct{ mu Mutex; n int }`. -/
 example (S : go.GoType) [S ↓u go.StructType sFields] (hS : go.layoutModelled S = false) :
     go.typeQuery .kind S 0 = some #(W64 25) ∧
     go.typeQuery .numField S 0 = some #(W64 2) ∧
-    go.typeQuery .fieldName S 0 = some #go!"mu" ∧
-    go.typeQuery .fieldName S 1 = some #go!"n" ∧
     go.typeQuery .fieldType S 0 = some #(go.tok modelledTy) ∧
     go.typeQuery .fieldType S 1 = some #(go.tok go.int) := by
-  simp [go.typeQuery, go.is_underlying, hS, go.listAt, go.fieldNameOf, go.fieldDeclName,
-    go.fieldDeclType, go.isBlankField]
+  simp [go.typeQuery, go.is_underlying, hS, go.listAt, go.fieldDeclType]
 
 /-- Every question about `Mutex` itself is stuck (none), except `identByName`, which reads only
 its name. -/

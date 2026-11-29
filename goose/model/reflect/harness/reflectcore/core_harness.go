@@ -57,6 +57,9 @@ var (
 // ShapeArgs is shapeArgs: the type arguments a dispatch argument of dynamic type d gives, or
 // false.
 func ShapeArgs(s Shape, d reflect.Type) ([]reflect.Type, bool) {
+	if DeferredShape[s.Kind] {
+		return nil, false
+	}
 	switch s.Kind {
 	case ShapeSelf:
 		return []reflect.Type{d}, true
@@ -222,47 +225,6 @@ func ConvertAt(x, t any) any {
 	return v.Interface()
 }
 
-// FieldRefAt is FieldRefAt: any(&(*p).f) for the i-th field f of p's struct type, p of dynamic
-// type the unnamed *S. Stuck: S not a struct, p nil, i out of range, f blank.
-func FieldRefAt(p any, i int) any {
-	s := target(p, "FieldRefAt")
-	if s.Kind() != reflect.Struct {
-		stuck("FieldRefAt: %v is not a struct type", s)
-	}
-	if LayoutModelled(s) {
-		stuck("FieldRefAt: %v is layoutModelled", s)
-	}
-	pv := reflect.ValueOf(p)
-	if pv.IsNil() {
-		stuck("FieldRefAt: nil pointer")
-	}
-	if i < 0 || i >= s.NumField() {
-		stuck("FieldRefAt: field %d of %v", i, s)
-	}
-	f := s.Field(i)
-	if f.Name == "_" {
-		stuck("FieldRefAt: blank field %d of %v", i, s)
-	}
-	return reflect.NewAt(f.Type, unsafe.Add(pv.UnsafePointer(), f.Offset)).Interface()
-}
-
-// ArraySliceAt is ArraySliceAt: any((*p)[:]) for p of dynamic type the unnamed *[n]E. Stuck: not
-// an array, p nil.
-func ArraySliceAt(p any) any {
-	a := target(p, "ArraySliceAt")
-	if a.Kind() != reflect.Array {
-		stuck("ArraySliceAt: %v is not an array type", a)
-	}
-	if LayoutModelled(a) {
-		stuck("ArraySliceAt: %v is layoutModelled", a)
-	}
-	pv := reflect.ValueOf(p)
-	if pv.IsNil() {
-		stuck("ArraySliceAt: nil pointer")
-	}
-	return pv.Elem().Slice(0, a.Len()).Interface()
-}
-
 func nilable(k reflect.Kind) bool {
 	switch k {
 	case reflect.Pointer, reflect.Slice, reflect.Map, reflect.Chan, reflect.Func, reflect.UnsafePointer:
@@ -329,6 +291,17 @@ var NoneInS0 = map[TypeQ]bool{
 	QNumMethod: true, QMethodId: true, QMethodType: true,
 }
 
+// Deferred are the TypeQuery rows that reflectExt no longer has (Perennial notes/reflect-deferred.md,
+// 2026-11-28: no stub emitted them); stuck until a stage re-adds one. Their cases below are kept,
+// so that re-adding a row is deleting it here.
+var Deferred = map[TypeQ]bool{
+	QNumTypeArgs: true, QKey: true, QChanDir: true, QFieldName: true, QFieldEmbedded: true,
+	QNumIn: true, QInType: true, QNumOut: true, QOutType: true, QVariadic: true,
+}
+
+// DeferredShape are the shapes that reflectExt no longer has (notes/reflect-deferred.md).
+var DeferredShape = map[ShapeKind]bool{ShapeSlice: true, ShapeMap: true, ShapePtr: true, ShapeChan: true}
+
 // ChanDirNum is the chanDir row's number of a direction: reflect.ChanDir's (RecvDir 1, SendDir 2,
 // BothDir 3).
 func ChanDirNum(d reflect.ChanDir) int { return int(d) }
@@ -363,6 +336,9 @@ func TypeQuery(q TypeQ, t any, i int) any {
 	T := target(t, "TypeQuery "+q.String())
 	if NoneInS0[q] {
 		stuck("TypeQuery %v: none in S0", q)
+	}
+	if Deferred[q] {
+		stuck("TypeQuery %v: deferred (notes/reflect-deferred.md)", q)
 	}
 	if q != QIdentByName && LayoutModelled(T) {
 		stuck("TypeQuery %v: %v is layoutModelled", q, T)

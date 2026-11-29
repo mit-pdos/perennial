@@ -65,17 +65,6 @@ func ConvertAt(x, t any) any {
 	panic("reflectcore: primitive stub")
 }
 
-// FieldRefAt is &(*p).f, a pointer-any to field i of the struct a
-// pointer-any p points to.
-func FieldRefAt(p any, i int) any {
-	panic("reflectcore: primitive stub")
-}
-
-// ArraySliceAt is (*p)[:] for a pointer-any p to an array.
-func ArraySliceAt(p any) any {
-	panic("reflectcore: primitive stub")
-}
-
 // EqNilAt is x == nil at x's dynamic type, a pointer, slice, map, channel,
 // function or unsafe.Pointer type.
 func EqNilAt(x any) bool {

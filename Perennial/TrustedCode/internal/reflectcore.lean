@@ -5,7 +5,7 @@ package): the reflection primitives of the Go models of `reflect`
 (`Perennial/Code/internal/reflectcore.toml`: a whole-package model of a path the standard library
 does not have). Each exported function is a primitive stub, one operation of the reflection
 extension (`ExternalOp reflectExtName o`, `Perennial/GooseLang/Ext/Reflect/Impl.lean`:
-`FuncResolveAt`, `ConvertAt`, `FieldRefAt`, `ArraySliceAt`, `EqNilAt`, `TypeQuery.<q>`); its Go
+`FuncResolveAt`, `ConvertAt`, `EqNilAt`, `TypeQuery.<q>`); its Go
 body is a placeholder. A `FuncResolveAt` stub instantiates one of the generic helpers of
 `helpers.go`, which goose translates, at its argument's dynamic type.
 -/
@@ -55,14 +55,6 @@ def AssertOk.impl : val :=
 /-- `ConvertAt(x, t)`: the operation `ConvertAt`. -/
 def ConvertAt.impl : val :=
   λ: "x" "t", ExternalOp reflectExtName "ConvertAt" ("x", "t")
-
-/-- `FieldRefAt(p, i)`: the operation `FieldRefAt`. -/
-def FieldRefAt.impl : val :=
-  λ: "p" "i", ExternalOp reflectExtName "FieldRefAt" ("p", "i")
-
-/-- `ArraySliceAt(p)`: the operation `ArraySliceAt`. -/
-def ArraySliceAt.impl : val :=
-  λ: "p", ExternalOp reflectExtName "ArraySliceAt" "p"
 
 /-- `EqNilAt(x)`: the operation `EqNilAt`. -/
 def EqNilAt.impl : val :=

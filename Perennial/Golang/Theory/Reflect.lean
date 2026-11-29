@@ -132,47 +132,6 @@ theorem wp_ConvertAt_interface {t u uu : go.GoType} [u ↓u uu] (hu : go.isInter
   iapply HΦ
   itrivial
 
-/-! ## `FieldRefAt` and `ArraySliceAt` -/
-
-/-- `FieldRefAt` of a non-null pointer to a struct and the index of a non-blank field. -/
-theorem wp_FieldRefAt {st : go.GoType} {fs : List go.field_decl} [st ↓u go.StructType fs]
-    [hm : go.NotLayoutModelled st]
-    {V : Type} [ZeroVal V] [TypeRepr (go.StructType fs) V] (l : Loc) (i : w64)
-    (fd : go.field_decl) (hl : l ≠ null) (hi : 0 ≤ sint.Z i) (hfd : fs[sint.nat i]? = some fd)
-    (hblank : go.isBlankField (go.fieldDeclName fd) = false) :
-    {{ (True : IProp GF) }}
-      (ExternalOp reflectExtName "FieldRefAt"
-        (Val (PairV #(interface.mkOk (go.PointerType st) #l) #i))) @ s; E
-    {{ RET #(interface.mkOk (go.PointerType (go.fieldDeclType fd))
-        #(structFieldRef V (go.fieldDeclName fd) l)); True }} := by
-  iintro %Φ _ HΦ
-  iapply wp_reflect_FieldRefAt st fs l i fd go.is_underlying hm.not_layout_modelled hl hi hfd
-    hblank
-  inext
-  wp_pures
-  iapply HΦ
-  itrivial
-
-/-- `ArraySliceAt` of a non-null pointer to an array: the slice of all its elements. -/
-theorem wp_ArraySliceAt {a e : go.GoType} {n : Int} [a ↓u go.ArrayType n e]
-    [hm : go.NotLayoutModelled a] {V : Type}
-    [ZeroVal V] [TypeRepr e V] (l : Loc) (hl : l ≠ null) (hn : 0 ≤ n ∧ n < 2 ^ 63) :
-    {{ (True : IProp GF) }}
-      (ExternalOp reflectExtName "ArraySliceAt" (Val #(interface.mkOk (go.PointerType a) #l)))
-        @ s; E
-    {{ RET #(interface.mkOk (go.SliceType e) #(slice.mk l (W64 n) (W64 n))); True }} := by
-  iintro %Φ _ HΦ
-  iapply wp_reflect_ArraySliceAt a e n l go.is_underlying hm.not_layout_modelled hl
-  inext
-  wp_pures
-  have hz : sint.Z (W64 n) = n := word.toInt_ofInt_eq n (by omega)
-  have h0 : sint.Z (W64 0) = 0 := rfl
-  simp only [h0, hz, Int.le_refl, hn.1, _root_.and_self, ↓reduceIte, go.arrayIndexRef_0,
-    show W64 n - W64 0 = W64 n from BitVec.sub_zero _]
-  wp_pures
-  iapply HΦ
-  itrivial
-
 /-! ## `EqNilAt` -/
 
 theorem wp_EqNilAt_pointer {t e : go.GoType} [t ↓u go.PointerType e]
