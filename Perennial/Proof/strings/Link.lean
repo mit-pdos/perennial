@@ -154,7 +154,7 @@ theorem strings.wp_TrimPrefix : strings.TrimPrefix.spec (GF := GF) (hG := hG) :=
 theorem strings.wp_TrimSuffix : strings.TrimSuffix.spec (GF := GF) (hG := hG) :=
   strings.TrimSuffix.wp_proof internal.stringslite.wp_TrimSuffix
 
-theorem strings.wp_initialize' : strings.initialize'.spec (GF := GF) (hG := hG) :=
+theorem strings.wp_initialize' [HasExt reflectExt] : strings.initialize'.spec (GF := GF) (hG := hG) :=
   strings.initialize'.wp_proof internal.stringslite.wp_initialize' io.wp_initialize' sync.wp_initialize' internal.bytealg.wp_initialize' unicode.utf8.wp_initialize' internal.gomodel.wp_initialize'
 
 end link

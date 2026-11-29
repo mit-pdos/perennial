@@ -1,4 +1,4 @@
-translate = ["*", "!choose"]
+translate = ["*", "!choose", "!unmodelled"]
 trusted = ["choose"]
 
 [model]

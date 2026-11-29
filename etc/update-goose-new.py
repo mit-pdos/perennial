@@ -332,6 +332,7 @@ def main():
             "./unsafememory/...",
             "./xpkgalias/...",
             "./modeloverlay",
+            "./modelwhole",
         )
 
     # goose/testdata/gokv is loaded through the examples module, which replaces
@@ -385,6 +386,7 @@ def main():
             "slices",
             "reflect",
             "internal/abi",
+            "internal/reflectlite",
             "strconv",
             "internal/strconv",
             "internal/stringslite",
@@ -403,8 +405,10 @@ def main():
             "fmt",
             "log",
             "encoding/binary",
-            # added by its Go model overlay (Perennial/Code/internal/gomodel.toml)
+            # added by their Go model overlays (Perennial/Code/internal/gomodel.toml,
+            # Perennial/Code/internal/reflectcore.toml)
             "internal/gomodel",
+            "internal/reflectcore",
             tags=std_tags,
         )
 

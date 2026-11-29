@@ -268,6 +268,46 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   type, `TypeOfEq`). Refusing such
   types would reject common code (`struct{ mu sync.Mutex; … }`); modelling it means
   qualifying field names everywhere.
+  Conversions inherit it: the model converts between `struct{ x int }` of two packages, and
+  between pointers to them (`is_convert_underlying_same`, `convert_pointer_same_underlying`,
+  which `reflect`'s `ConvertAt`, an operation of the reflection extension
+  `GooseLang/Ext/Reflect/Impl.lean`, reaches at run-time types), where Go rejects the conversion:
+  ```go
+  // package p: type T struct{ x int }; func Mk() any { return struct{ x int }{} }
+  // package q: type U struct{ x int }
+  _ = q.U(p.T{})           // compile error in Go (p.T's and q.U's fields are different names)
+  reflect.ValueOf(p.Mk()).Convert(reflect.TypeOf(q.U{})) // Go: panics; the model converts
+  ```
+  No proof reaches it (static conversions type-check, so goose never emits one between such
+  types; the reflection proofs do not convert such values). Goose would qualify unexported field
+  names (with their package) when a proof needs it. The same root cause as the type-assertion
+  gap reported on etcd-grove#40 (such anonymous struct types are one type in Lean); found with
+  the `Convert` narrowing of etcd-grove#59.
+- **`error` and `interface{ Error() string }` are one type (unsound).** In Go they are
+  different types (`error` is a predeclared defined type); the model has one
+  (`go.error` is `InterfaceType [Error() string]`), so a type assertion between types that
+  differ only there succeeds, and so does `TypeOfEq`; `reflect.TypeOf`'s identity (tokens are
+  compared by `==` of their dynamic types) inherits it:
+  ```go
+  var e any = (*error)(nil)
+  _, ok := e.(*interface{ Error() string }) // Go: false; the model: true
+  _ = reflect.TypeOf((*error)(nil)) == reflect.TypeOf((*interface{ Error() string })(nil)) // Go: false; the model: true
+  ```
+  Conversions inherit it: a composite type that names `error` is the same Lean type as the one
+  that names `interface{ Error() string }` there, so `convert_same`, `is_convert_underlying_same`,
+  `convert_pointer_same_underlying` and the channel rules convert between them, which
+  `reflect`'s `ConvertAt` reaches at run-time types:
+  ```go
+  type E = interface{ Error() string }
+  _ = []E([]error{})       // compile error in Go; also **error, map[int]error, func() error
+  _ = (<-chan E)(make(chan error))                          // compile error in Go
+  reflect.ValueOf([]error{}).Convert(reflect.TypeOf([]E{})) // Go: panics
+  ```
+  The type-assertion part predates `reflect`'s model. The conversion part is reached only through
+  `ConvertAt`, which builds conversions from run-time types: goose emits only conversions that
+  type-check, so no static conversion is between such types. The fix, `error` as a named
+  predeclared type, is its own semantics change, to make if a reflect-using proof needs
+  conversions through `error`-typed composites.
 - **Conversions that involve struct tags are stuck (incomplete, sound).** Every field
   declaration carries its tag (`go.field_decl.Field name type tag`, empty when absent;
   `go.FieldDecl name type` is the untagged shorthand), and goose writes the tags of an unnamed
@@ -335,6 +375,45 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   same bytes (`atomic.AddUint64(&u, 1)` and `atomic.AddUint32((*uint32)(unsafe.Pointer(&u)),
   1)`) get sequentially consistent byte semantics, which Intel does not promise when they
   are concurrent (assumption A3 of `docs/design/unsafe-memory.md`).
+
+## `reflect`
+
+`reflect` is a whole-package Go model (`goose/model/overlay/reflect`, from the real files) over
+the reflection primitives of `internal/reflectcore` (`TrustedCode/internal/reflectcore.lean`,
+the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
+
+- **Most of `reflect` has no behaviour yet (incomplete, sound).** Only `TypeOf`, `ValueOf`,
+  `Indirect`, `Kind.String`, `ChanDir.String`, `Type.Kind`, `Type.Elem` and
+  `Value.{Kind, Type, IsValid, IsNil, Elem, Interface, CanInterface, CanAddr, CanSet}` are
+  translated. Every other function and method, and every exported type other than `Kind`,
+  `ChanDir`, `Type`, `Value` and `ValueError`, is names-only (`unmodelled.go`, excluded by `translate`
+  in `Perennial/Code/reflect.toml`): a call has no semantics, so no proof gets past it.
+  - `Type.String` is names-only, so `Type.Elem` of a type with no element (real: `panic("reflect:
+    Elem of invalid type " + t.String())`) does not reach its panic.
+  - `valueMethodName` is names-only (real's walks the stack with `runtime.Callers`; `reflect`
+    does not import `runtime`, whose initializer is not modelled), so the panics of
+    `flag.mustBe`, `mustBeExported` and `mustBeAssignable` are not reached either. The panics
+    with a literal method name (`Value.IsNil` and `Value.Elem` of a wrong kind, `Value.Type` and
+    `Value.Interface` of the zero Value) are modelled.
+  - Method values (`flagMethod`, from `Value.Method`) are not modelled: `Value.Type` and
+    `Value.Interface` of one are stuck.
+  - Reflection on `reflect`'s own `Type` values is stuck: real's are `*rtype` pointers, the
+    model's are `rtype` structs, so `TypeOf` and `ValueOf` of one (`TypeOf(TypeOf(0))`, or
+    `Elem` of an interface holding one) call `gomodel.Stuck` rather than report the model's
+    kind.
+- **`==` on `Value`s that hold indirect values is false where gc may say true (sound).** gc's
+  `Value ==` compares the implementation's fields, and for a value stored indirectly (a type that
+  is not one pointer word: not a pointer, map, channel, func or unsafe.Pointer, a one-element
+  array of one, or a struct whose last field is one and whose other fields are zero-size) the
+  data pointer depends on gc's allocation: two `ValueOf(x)` of the same small integer may share
+  `runtime.staticuint64s`. The model's `ValueOf` boxes each indirect value in a new variable, so
+  two such `Value`s are never `==`. The documentation of `Value` says that `==` does not compare
+  the underlying values. Direct pointers, channels and unsafe.Pointers compare as in gc.
+- **`==` on `Value`s that hold a func or a map directly panics (incomplete, sound).** A direct
+  `Value` holds its data itself in the field `ptr` (an `any`), where gc holds the data word. For
+  a func or a map (or a one-element array or struct of one), `ptr`'s dynamic type is not
+  comparable, so `ValueOf(f) == ValueOf(f)`, or such a `Value` as a map key, is the run-time
+  panic of comparing an uncomparable interface (stuck), where gc compares the words.
 
 ## Floats
 

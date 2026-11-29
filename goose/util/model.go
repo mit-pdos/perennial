@@ -17,6 +17,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/mit-pdos/perennial/goose/declfilter"
 	"github.com/pkg/errors"
@@ -42,6 +43,8 @@ const replaceDirective = "//gomodel:replace "
 type PackageModel struct {
 	PkgPath string
 	Config  declfilter.ModelConfig
+	// Translate is the package config's translate.
+	Translate []string
 	// Dir is the absolute model directory, Files its model files.
 	Dir   string
 	Files []string
@@ -57,8 +60,129 @@ type Models struct {
 	Overlay map[string][]byte
 	// Packages are the models, by import path.
 	Packages map[string]*PackageModel
-	// modelFiles are the absolute paths of all model files.
-	modelFiles map[string]bool
+	// layoutChanged are the types ("path.Name") of the models' packages
+	// whose layout (under gc on linux/amd64, and their underlying type)
+	// differs from the real declaration's (LayoutChanged).
+	layoutChanged map[string]bool
+	// configDir is the directory of the goose configs; trusted caches, by
+	// package path, the declaration filter of its config (TrustedType).
+	configDir string
+	trusted   map[string]declfilter.DeclFilter
+	// trustedMu guards trusted: goose translates packages concurrently
+	// (interface.go), and each translation may fill the cache.
+	trustedMu sync.Mutex
+}
+
+// TrustedType reports whether the config of o's package trusts the type
+// declaration o: its Lean definition, underlying type included, is a
+// trusted model (Perennial/TrustedCode), which may differ from the real
+// declaration (internal/sync.Mutex's is bool, sync.copyChecker's
+// unsafe.Pointer).
+func (m *Models) TrustedType(o *types.TypeName) bool {
+	if m == nil || m.configDir == "" || o.Pkg() == nil {
+		return false
+	}
+	path := o.Pkg().Path()
+	m.trustedMu.Lock()
+	defer m.trustedMu.Unlock()
+	df, ok := m.trusted[path]
+	if !ok {
+		if config, err := ReadConfig(m.configDir, path); err == nil {
+			df = declfilter.New(config)
+		}
+		m.trusted[path] = df
+	}
+	return df != nil && df.GetAction(o.Name()) == declfilter.Trust
+}
+
+// LayoutModelled reports whether a model changes the named type o, and
+// returns its name "path.Name": a type of a model's package whose layout
+// (layout) differs from the real declaration's (or that the real package does not
+// declare), or a type whose declaration a config trusts (TrustedType).
+// unsafe.Sizeof refuses such a type (LayoutChanged), and goose emits the
+// list as the Lean predicate go.layoutModelled (LayoutModelledLean), which
+// makes it opaque to reflection. goose refuses a type declared over one
+// (checkModelDecls): Go gives it the real type's underlying type, the
+// translation the model's, and the list does not name it.
+func (m *Models) LayoutModelled(o *types.TypeName) (string, bool) {
+	if m == nil || o.Pkg() == nil {
+		return "", false
+	}
+	name := o.Pkg().Path() + "." + o.Name()
+	return name, m.layoutChanged[name] || m.TrustedType(o)
+}
+
+// gcSizes are the sizes of gc on linux/amd64, the platform of the model.
+var gcSizes = types.SizesFor("gc", "amd64")
+
+// layout describes a type's layout under gc on linux/amd64: its size, its
+// alignment and its fields' offsets, and the underlying type it lays out
+// (its fields' names, types and tags, which reflection observes), except
+// for an interface type (its method set). A generic
+// type has no layout of its own: it is described by its definition.
+func layout(t *types.TypeName) string {
+	if n, ok := t.Type().(*types.Named); ok && n.TypeParams().Len() > 0 {
+		return "generic " + typeString(n.Underlying())
+	}
+	ty := t.Type()
+	s := fmt.Sprintf("size %d align %d", gcSizes.Sizeof(ty), gcSizes.Alignof(ty))
+	if st, ok := ty.Underlying().(*types.Struct); ok {
+		var fs []*types.Var
+		for i := range st.NumFields() {
+			fs = append(fs, st.Field(i))
+		}
+		s += fmt.Sprintf(" offsets %v", gcSizes.Offsetsof(fs))
+	}
+	if _, ok := ty.Underlying().(*types.Interface); ok {
+		// reflection does not observe an interface type's methods (TypeQuery has no
+		// numMethod row), and CheckAPI keeps its exported ones
+		return s + " interface"
+	}
+	return s + " " + typeString(ty.Underlying())
+}
+
+// LayoutChanged returns a type that t contains (t itself, a field's type
+// or an array's element type, transitively) whose layout a model changes
+// (LayoutModelled): a named type of a model's package whose size,
+// alignment, field offsets under gc on linux/amd64 or underlying type
+// differ from the real declaration's (or that the real package does not
+// declare), or a type whose declaration a config trusts. unsafe.Sizeof, Alignof and Offsetof
+// of such a type are not the model's layout, so goose refuses them.
+func (m *Models) LayoutChanged(t types.Type) (string, bool) {
+	if m == nil {
+		return "", false
+	}
+	seen := make(map[types.Type]bool)
+	var find func(t types.Type) (string, bool)
+	find = func(t types.Type) (string, bool) {
+		t = types.Unalias(t)
+		if seen[t] {
+			return "", false
+		}
+		seen[t] = true
+		switch t := t.(type) {
+		case *types.Named:
+			if n, ok := m.LayoutModelled(t.Obj()); ok {
+				return n, true
+			}
+			for i := range t.TypeArgs().Len() {
+				if n, ok := find(t.TypeArgs().At(i)); ok {
+					return n, true
+				}
+			}
+			return find(t.Underlying())
+		case *types.Struct:
+			for i := range t.NumFields() {
+				if n, ok := find(t.Field(i).Type()); ok {
+					return n, true
+				}
+			}
+		case *types.Array:
+			return find(t.Elem())
+		}
+		return "", false
+	}
+	return find(t)
 }
 
 // ModelErrors are the config errors of the models of a load.
@@ -134,27 +258,17 @@ func (m *Models) merge(opts LoadOptions) (LoadOptions, error) {
 	return opts, nil
 }
 
-// Filter returns df, except that it translates the declarations of the
-// package that come from its model, other than the ones df trusts (the
-// model's primitive stubs).
-func (m *Models) Filter(pkg *packages.Package, df declfilter.DeclFilter) declfilter.DeclFilter {
-	if m == nil || m.Packages[pkg.PkgPath] == nil {
-		return df
+func (m *Models) pkgModel(path string) *PackageModel {
+	if m == nil {
+		return nil
 	}
-	names := make(map[string]bool)
-	for n := range modelDeclNames(pkg, m.modelFiles) {
-		if df.GetAction(n) != declfilter.Trust {
-			names[n] = true
-		}
-	}
-	return declfilter.WithTranslated(df, names)
+	return m.Packages[path]
 }
 
-// modelDeclNames returns the names (as the declaration filter sees them) of
-// the declarations of pkg whose position is in a model file.
-func modelDeclNames(pkg *packages.Package, files map[string]bool) map[string]bool {
+// declNames returns the names (as the declaration filter sees them) of the
+// declarations of pkg.
+func declNames(pkg *packages.Package) map[string]bool {
 	names := make(map[string]bool)
-	in := func(p token.Pos) bool { return files[pkg.Fset.Position(p).Filename] }
 	inits := 0
 	for _, f := range pkg.Syntax {
 		for _, d := range f.Decls {
@@ -165,19 +279,15 @@ func modelDeclNames(pkg *packages.Package, files map[string]bool) map[string]boo
 					name = fmt.Sprintf("init.%d", inits)
 					inits++
 				}
-				if in(d.Name.Pos()) {
-					names[name] = true
-				}
+				names[name] = true
 			case *ast.GenDecl:
 				for _, s := range d.Specs {
 					switch s := s.(type) {
 					case *ast.TypeSpec:
-						if in(s.Name.Pos()) {
-							names[s.Name.Name] = true
-						}
+						names[s.Name.Name] = true
 					case *ast.ValueSpec:
 						for _, n := range s.Names {
-							if in(n.Pos()) && n.Name != "_" {
+							if n.Name != "_" {
 								names[n.Name] = true
 							}
 						}
@@ -261,11 +371,12 @@ func (m *Models) WriteGoOverlay(opts LoadOptions, dir string) (string, error) {
 // overlay adds), the graph is computed again under the overlay until no new
 // model appears. It checks each model (the errors are listed in
 // declfilter.ModelConfig and here): the names of replaces both ways, the
-// splice, the overlaid package's type-checking, and that the model keeps
-// the real package's API (CheckAPI).
+// splice, the overlaid package's type-checking, the translate entries, and
+// that the model keeps the real package's API (CheckAPI).
 func BuildModels(modDir, configDir string, opts LoadOptions, patterns ...string) (*Models, error) {
 	m := &Models{Overlay: make(map[string][]byte), Packages: make(map[string]*PackageModel),
-		modelFiles: make(map[string]bool)}
+		layoutChanged: make(map[string]bool), configDir: configDir,
+		trusted: make(map[string]declfilter.DeclFilter)}
 	b := &builder{modDir: modDir, configDir: configDir, opts: opts, models: m,
 		real: make(map[string]*packages.Package)}
 	for iter := 0; ; iter++ {
@@ -294,14 +405,7 @@ func BuildModels(modDir, configDir string, opts LoadOptions, patterns ...string)
 			for _, e := range config.CheckModel() {
 				errs = append(errs, errors.Wrapf(e, "model of %s", p))
 			}
-			df := declfilter.New(config)
-			for _, n := range config.Model.Replaces {
-				if a := df.GetAction(n); n != "*" && (a == declfilter.Trust || a == declfilter.Skip) {
-					errs = append(errs, errors.Errorf("model of %s: replaces %q, which the config "+
-						"trusts or skips (a replaced declaration is translated)", p, n))
-				}
-			}
-			pm := &PackageModel{PkgPath: p, Config: *config.Model}
+			pm := &PackageModel{PkgPath: p, Config: *config.Model, Translate: config.ToTranslate}
 			m.Packages[p] = pm
 			newPkgs = append(newPkgs, pm)
 		}
@@ -539,7 +643,6 @@ func (b *builder) readModel(pm *PackageModel) ([]*modelFile, []error) {
 		}
 		mfs = append(mfs, mf)
 		pm.Files = append(pm.Files, path)
-		b.models.modelFiles[path] = true
 	}
 	if len(mfs) == 0 && len(errs) == 0 {
 		errs = append(errs, errors.Errorf("model directory %s has no model files", pm.Dir))
@@ -1245,8 +1348,11 @@ func firstBodyLine(fset *token.FileSet, b *builder, fn *ast.FuncDecl) string {
 	return strings.TrimSpace(string(src[start:end]))
 }
 
-// check type-checks the overlaid model packages and checks their API
-// against the real packages' (CheckAPI).
+// check type-checks the overlaid model packages, checks that each entry of
+// a model package's translate (but "*" and "!*") matches some declaration
+// of the overlaid package (a real one or the model's), records the types whose
+// layout the models change (LayoutChanged), and checks their API against
+// the real packages' (CheckAPI).
 func (b *builder) check() error {
 	merged, err := b.models.merge(b.opts)
 	if err != nil {
@@ -1278,7 +1384,41 @@ func (b *builder) check() error {
 			continue
 		}
 		pm := b.models.Packages[p.PkgPath]
+		if pm != nil {
+			names := declNames(p)
+			for _, e := range pm.Translate {
+				pat := strings.TrimPrefix(e, "!")
+				// "_" governs the package's `«_».init`, emitted whether or not
+				// it has blank variables
+				if pat == "*" || pat == "_" {
+					continue
+				}
+				matched := false
+				for n := range names {
+					matched = matched || declfilter.MatchesAny([]string{pat}, n)
+				}
+				if !matched {
+					errs = append(errs, errors.Errorf("model of %s: translate %q matches no declaration",
+						p.PkgPath, e))
+				}
+			}
+		}
 		real := b.real[p.PkgPath]
+		if pm != nil {
+			for _, name := range p.Types.Scope().Names() {
+				o, ok := p.Types.Scope().Lookup(name).(*types.TypeName)
+				if !ok || o.IsAlias() {
+					continue
+				}
+				var r *types.TypeName
+				if real != nil {
+					r, _ = real.Types.Scope().Lookup(name).(*types.TypeName)
+				}
+				if r == nil || r.IsAlias() || layout(r) != layout(o) {
+					b.models.layoutChanged[p.PkgPath+"."+name] = true
+				}
+			}
+		}
 		if pm == nil || real == nil {
 			continue
 		}
@@ -1386,8 +1526,12 @@ func unnamedParams(t types.Type) types.Type {
 // every named type of the real package keeps its method sets (of T and *T),
 // gaining only methods that added_methods lists, and every pattern there
 // matches an added method. For a whole-package model the checks are on the
-// names the model declares, and the methods of the real package it does not
-// declare may be missing.
+// exported names the model declares (the unexported ones are internal to
+// the model), the methods of the real package it does not declare may be
+// missing, unexported methods are not compared, and an exported interface
+// keeps its exported methods (its unexported ones, which no other package
+// can call or implement, may change, as long as it has some exactly when
+// the real one has).
 func CheckAPI(real, over *types.Package, config declfilter.ModelConfig) []error {
 	var errs []error
 	whole := config.WholePackage()
@@ -1403,6 +1547,9 @@ func CheckAPI(real, over *types.Package, config declfilter.ModelConfig) []error 
 			if _, isType := r.(*types.TypeName); !isType {
 				continue
 			}
+		}
+		if whole && !token.IsExported(name) {
+			continue
 		}
 		if o == nil {
 			if !whole {
@@ -1428,7 +1575,7 @@ func CheckAPI(real, over *types.Package, config declfilter.ModelConfig) []error 
 			}
 		case *types.TypeName:
 			if whole || replaced[name] {
-				errs = append(errs, checkType(name, r, o.(*types.TypeName))...)
+				errs = append(errs, checkType(name, r, o.(*types.TypeName), whole)...)
 			} else if !r.IsAlias() {
 				// a replaced type it embeds or contains may change what it
 				// promotes and whether it is comparable
@@ -1511,7 +1658,7 @@ func typeParams(t types.Type) string {
 	return "[" + strings.Join(s, ", ") + "]"
 }
 
-func checkType(name string, r, o *types.TypeName) []error {
+func checkType(name string, r, o *types.TypeName, whole bool) []error {
 	var errs []error
 	{
 		if r.IsAlias() != o.IsAlias() {
@@ -1529,9 +1676,17 @@ func checkType(name string, r, o *types.TypeName) []error {
 		}
 		_, rStruct := r.Type().Underlying().(*types.Struct)
 		_, oStruct := o.Type().Underlying().(*types.Struct)
+		ri, rIface := r.Type().Underlying().(*types.Interface)
+		oi, oIface := o.Type().Underlying().(*types.Interface)
 		switch {
 		case rStruct != oStruct:
 			errs = append(errs, errors.Errorf("%s: the model changes whether it is a struct", name))
+		case whole && rIface && oIface:
+			// the exported methods are compared by checkMethods
+			if hasUnexportedMethod(ri) != hasUnexportedMethod(oi) {
+				errs = append(errs, errors.Errorf("%s: the model changes whether the interface has "+
+					"unexported methods (whether other packages can implement it)", name))
+			}
 		case !rStruct && typeString(r.Type().Underlying()) != typeString(o.Type().Underlying()):
 			errs = append(errs, errors.Errorf("%s: underlying type %s, which the model changes to %s",
 				name, typeString(r.Type().Underlying()), typeString(o.Type().Underlying())))
@@ -1618,6 +1773,15 @@ func exportedFields(t types.Type) []string {
 	return out
 }
 
+func hasUnexportedMethod(t *types.Interface) bool {
+	for i := range t.NumMethods() {
+		if !t.Method(i).Exported() {
+			return true
+		}
+	}
+	return false
+}
+
 // methodEntry is a method of a method set: its type, and where it is
 // declared (receiver and embedding path).
 type methodEntry struct {
@@ -1639,7 +1803,8 @@ func methodSet(t types.Type) map[string]methodEntry {
 		if r := f.Signature().Recv(); r != nil {
 			recv = typeString(r.Type())
 		}
-		ms[f.Name()] = methodEntry{f.Type(), fmt.Sprintf("(declared on %s, at embedding path %v)", recv, sel.Index())}
+		path := sel.Index()
+		ms[f.Name()] = methodEntry{f.Type(), fmt.Sprintf("(declared on %s, at embedding path %v)", recv, path[:len(path)-1])}
 	}
 	return ms
 }
@@ -1673,6 +1838,9 @@ func checkMethods(name string, r, o *types.TypeName, config declfilter.ModelConf
 		for _, n := range names {
 			rs, inR := rm[n]
 			ovsig, inO := om[n]
+			if whole && !token.IsExported(n) {
+				continue
+			}
 			switch {
 			case inR && !inO:
 				if !whole {

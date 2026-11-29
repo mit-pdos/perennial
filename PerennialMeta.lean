@@ -34,6 +34,7 @@ public import Perennial.Golang.Defn.Defer
 public import Perennial.Golang.Defn.Exception
 public import Perennial.Golang.Defn.Float
 public import Perennial.Golang.Defn.Interface
+public import Perennial.Golang.Defn.LayoutModelled
 public import Perennial.Golang.Defn.Loop
 public import Perennial.Golang.Defn.Map
 public import Perennial.Golang.Defn.MethodSet
@@ -68,6 +69,7 @@ public import Perennial.Golang.Theory.PostLifting
 public import Perennial.Golang.Theory.Pre
 public import Perennial.Golang.Theory.Predeclared
 public import Perennial.Golang.Theory.ProofMode
+public import Perennial.Golang.Theory.Reflect
 public import Perennial.Golang.Theory.SimpAttr
 public import Perennial.Golang.Theory.Slice
 public import Perennial.Golang.Theory.String
@@ -87,6 +89,8 @@ public import Perennial.GooseLang.Ext.Grove.Impl
 public import Perennial.GooseLang.Ext.Grove.Specs
 public import Perennial.GooseLang.Ext.Net.Impl
 public import Perennial.GooseLang.Ext.Net.Specs
+public import Perennial.GooseLang.Ext.Reflect.Impl
+public import Perennial.GooseLang.Ext.Reflect.Specs
 public import Perennial.GooseLang.IPersist
 public import Perennial.GooseLang.Lang
 public import Perennial.GooseLang.Lifting

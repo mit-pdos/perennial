@@ -229,6 +229,37 @@ def main():
                         f"lower-case name", os.path.relpath(d, base))
                 seen[f.lower()] = f
 
+    # The extensions a result needs (`[HasExt X]` binders): those its proof file declares and,
+    # through its callees' results, those its callees' results need. A `variable` line holding
+    # only such binders is not copied into the Link's section: each result takes the binders it
+    # needs as its own, so that a result whose proof uses no extension does not take one (an
+    # instance-implicit section variable would be included in every theorem of the section).
+    EXT_BINDER = re.compile(r"\[HasExt [^\]]*\]")
+    proof_of = {n: v for ps in packages.values() for n, v in ps.items()}
+    ext_memo = {}
+
+    def ext_binders(n, stack=()):
+        if n in ext_memo:
+            return ext_memo[n]
+        if n in stack or n not in proof_of:
+            return []
+        _, hyps, ctx = proof_of[n]
+        out = []
+        for v in ctx:
+            if v.startswith("variable "):
+                for b in EXT_BINDER.findall(v):
+                    if b not in out:
+                        out.append(b)
+        for _, callee in hyps:
+            for b in ext_binders(callee, stack + (n,)):
+                if b not in out:
+                    out.append(b)
+        ext_memo[n] = out
+        return out
+
+    def ext_only(v):
+        return v.startswith("variable ") and EXT_BINDER.sub("", v[len("variable "):]).strip() == ""
+
     outputs = {}
     for pkg, proofs in sorted(packages.items()):
         if selected and pkg not in selected:
@@ -309,11 +340,13 @@ def main():
             else:
                 lines += [""]
             lines += ["section link"]
+            vs = [v for v in vs if not ext_only(v)]
             lines += vs
             for n in ns:
                 _, hyps, _ = proofs[n]
                 args = "".join(f" {link_arg(c, n)}" for _, c in hyps)
-                lines += ["", f"theorem {result_name(n)} : {n}.spec (GF := GF) (hG := hG) :=",
+                bs = "".join(f" {b}" for b in ext_binders(n) if not any(b in v for v in vs))
+                lines += ["", f"theorem {result_name(n)}{bs} : {n}.spec (GF := GF) (hG := hG) :=",
                           f"  {n}.wp_proof{args}"]
         lines += ["", "end link", "", "end Perennial", ""]
         outputs[os.path.join(PROOF, pkg, "Link.lean")] = "\n".join(lines)

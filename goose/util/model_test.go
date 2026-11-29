@@ -322,6 +322,12 @@ func (t *T) M() {}
 		{"trusted", "func F(x int) int { return 0 }", `"F"`, "", `replaces "F", which is also listed in trusted`},
 		{"star-and-names", "func F(x int) int { return 0 }", `"*", "F"`, "", `replaces "*" (a whole-package model) together with names`},
 		{"glob", "func F(x int) int { return 0 }", `"F*"`, "", `replaces "F*": a pattern`},
+		{"translate-unmatched", "func F(x int) int { return 0 }\nfunc G() {}", `"F"`, `translate = ["*", "!G", "!H*"]`,
+			`translate "!H*" matches no declaration`},
+		{"translate-replaced", "func F(x int) int { return 0 }", `"F"`, `translate = ["*", "!F"]`,
+			`replaces "F", which translate does not include`},
+		{"translate-trusted", "func F(x int) int { return 0 }\nfunc G() {}", `"F"`, `translate = ["F", "G"]` + "\ntrusted = [\"G\"]",
+			`trusted "G", which translate includes`},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			model := "package p\n\n" + c.model + "\n"
@@ -329,6 +335,10 @@ func (t *T) M() {}
 				model = "//go:build goose\n\npackage p\n\nfunc F(x int) int { return 0 }\n"
 			}
 			config := "[model]\ndir = \"model\"\nreplaces = [" + c.replaces + "]\n" + c.extra + "\n"
+			if strings.HasPrefix(c.extra, "translate =") {
+				// a top-level key, before [model]
+				config = c.extra + "\n[model]\ndir = \"model\"\nreplaces = [" + c.replaces + "]\n"
+			}
 			if c.name == "trusted" {
 				config = "trusted = [\"F\"]\n" + config
 			}
@@ -376,6 +386,53 @@ func TestModelWholePackage(t *testing.T) {
 	}
 	if _, ok := models.Overlay[filepath.Join(root, "p", ModelFilePrefix+"m.go")]; !ok {
 		t.Errorf("no %sm.go in the overlay", ModelFilePrefix)
+	}
+}
+
+// TestModelWholePackageAPI: a whole-package model keeps the exported API;
+// its unexported declarations, the unexported methods of an interface that
+// has some, and the order of methods are its own.
+func TestModelWholePackageAPI(t *testing.T) {
+	const real = `package p
+
+type I interface {
+	M() int
+	m()
+}
+
+type impl struct{ x []int }
+
+func (*impl) M() int { return 0 }
+func (*impl) m()     {}
+
+type T struct{ X int }
+
+func (T) A() {}
+func (T) B() {}
+
+func h(x int) int { return x }
+`
+	for _, c := range []struct{ name, iface, want string }{
+		{"ok", "M() int\n\ttok() any", ""},
+		{"no-unexported", "M() int", "I: the model changes whether the interface has unexported methods"},
+		{"exported-method", "M() string\n\ttok() any", "I: method M of I has type"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			model := "package p\n\ntype I interface {\n\t" + c.iface + "\n}\n\n" +
+				"type impl struct{ t any }\n\nfunc (impl) M() int { return 0 }\nfunc (impl) tok() any { return nil }\n\n" +
+				"type T struct{ X int }\n\nfunc (T) B() {}\nfunc (T) A() {}\n\nfunc h() {}\n"
+			if c.name == "exported-method" {
+				model = strings.Replace(model, "func (impl) M() int { return 0 }", "func (impl) M() string { return \"\" }", 1)
+			}
+			root := modelModule(t, real, model, "[model]\ndir = \"model\"\nreplaces = [\"*\"]\n", nil)
+			_, err := buildModels(root, "./p")
+			switch {
+			case c.want == "" && err != nil:
+				t.Errorf("error %v, want none", err)
+			case c.want != "" && (err == nil || !strings.Contains(err.Error(), c.want)):
+				t.Errorf("error:\n%v\nwant it to contain %q", err, c.want)
+			}
+		})
 	}
 }
 
@@ -459,5 +516,62 @@ func TestModelRefusals(t *testing.T) {
 				t.Errorf("error:\n%v\nwant it to contain %q", err, c.want)
 			}
 		})
+	}
+}
+
+// TestModelLayoutChanged: the types whose layout a model changes (size,
+// offsets, or the fields' names and types, which reflection observes), the
+// types whose declaration the config trusts, and the types that contain
+// one (not through a pointer).
+func TestModelLayoutChanged(t *testing.T) {
+	root := modelModule(t, "package p\n\ntype T struct{ A, b int64 }\n\ntype U struct{ A int64; b int32 }\n\n"+
+		"type V struct{ A int64 }\n\ntype W uintptr\n",
+		"package p\n\ntype T struct{ A int64 }\n\ntype U struct{ A int64; c int32 }\n\ntype V struct{ A int64 }\n",
+		"translate = [\"T\", \"U\", \"V\"]\ntrusted = [\"W\"]\n\n[model]\ndir = \"model\"\nreplaces = [\"T\", \"U\", \"V\"]\n", nil)
+	models, err := buildModels(root, "./p")
+	if err != nil {
+		t.Fatal(err)
+	}
+	pkg := types.NewPackage("m/p", "p")
+	named := func(n string) types.Type {
+		return types.NewNamed(types.NewTypeName(0, pkg, n, nil), types.NewStruct(nil, nil), nil)
+	}
+	tt, ut, vt, wt := named("T"), named("U"), named("V"), named("W")
+	field := func(ty types.Type) types.Type {
+		return types.NewStruct([]*types.Var{types.NewField(0, nil, "x", ty, false)}, nil)
+	}
+	for _, c := range []struct {
+		ty   types.Type
+		want bool
+	}{
+		{tt, true}, {ut, true}, {vt, false}, {wt, true}, {types.NewArray(tt, 2), true},
+		{field(types.NewArray(tt, 1)), true}, {field(types.NewPointer(tt)), false}, {field(vt), false},
+		{field(wt), true},
+	} {
+		if _, got := models.LayoutChanged(c.ty); got != c.want {
+			t.Errorf("LayoutChanged(%v) = %v, want %v", c.ty, got, c.want)
+		}
+	}
+	cfg := filepath.Join(root, "cfg")
+	opts := LoadOptions{ModelRoot: root}
+	names, err := LayoutModelledNames(root, cfg, opts, nil, "./p")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := strings.Join(names, " "), "m/p.T m/p.U m/p.W"; got != want {
+		t.Errorf("LayoutModelledNames = %q, want %q", got, want)
+	}
+	if lean := string(LayoutModelledLean(names)); !strings.Contains(lean,
+		"go!\"m/p.T\",\n  go!\"m/p.U\",\n  go!\"m/p.W\"\n]") {
+		t.Errorf("LayoutModelledLean:\n%s", lean)
+	}
+	// a config with a trusted declaration that no package of the patterns has
+	writeTree(t, root, map[string]string{"cfg/m/q.toml": "trusted = [\"F\"]\n"})
+	if _, err := LayoutModelledNames(root, cfg, opts, nil, "./p"); err == nil ||
+		!strings.Contains(err.Error(), "q.toml") {
+		t.Errorf("LayoutModelledNames with an uncovered config: error %v", err)
+	}
+	if _, err := LayoutModelledNames(root, cfg, opts, []string{"m/q.toml"}, "./p"); err != nil {
+		t.Errorf("LayoutModelledNames with m/q.toml uncovered: %v", err)
 	}
 }

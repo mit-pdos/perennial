@@ -78,7 +78,7 @@ theorem bytes.wp_Equal : bytes.Equal.spec (GF := GF) (hG := hG) :=
 theorem bytes.wp_NewBuffer : bytes.NewBuffer.spec (GF := GF) (hG := hG) :=
   bytes.NewBuffer.wp_proof
 
-theorem bytes.wp_initialize' : bytes.initialize'.spec (GF := GF) (hG := hG) :=
+theorem bytes.wp_initialize' [HasExt reflectExt] : bytes.initialize'.spec (GF := GF) (hG := hG) :=
   bytes.initialize'.wp_proof errors.wp_initialize' io.wp_initialize' errors.wp_New
 
 end link

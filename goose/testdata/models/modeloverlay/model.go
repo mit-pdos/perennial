@@ -36,3 +36,9 @@ func bump(c *Counter) {
 func choose() bool {
 	return false
 }
+
+// unmodelled is an addition that translate excludes: translated names-only
+// (its name, no body), as an excluded real declaration is.
+func unmodelled() uint64 {
+	panic("unreachable")
+}
