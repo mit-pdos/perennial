@@ -17,6 +17,7 @@ public import Perennial.Proof.bytes.Buffer__tryGrowByReslice
 public import Perennial.Proof.bytes.Clone
 public import Perennial.Proof.bytes.Compare
 public import Perennial.Proof.bytes.Equal
+public import Perennial.Proof.bytes.HasPrefix
 public import Perennial.Proof.bytes.NewBuffer
 public import Perennial.Proof.bytes.growSlice
 public import Perennial.Proof.bytes.initialize
@@ -74,6 +75,9 @@ theorem bytes.wp_Compare : bytes.Compare.spec (GF := GF) (hG := hG) :=
 
 theorem bytes.wp_Equal : bytes.Equal.spec (GF := GF) (hG := hG) :=
   bytes.Equal.wp_proof
+
+theorem bytes.wp_HasPrefix : bytes.HasPrefix.spec (GF := GF) (hG := hG) :=
+  bytes.HasPrefix.wp_proof bytes.wp_Equal
 
 theorem bytes.wp_NewBuffer : bytes.NewBuffer.spec (GF := GF) (hG := hG) :=
   bytes.NewBuffer.wp_proof

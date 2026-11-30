@@ -2,6 +2,7 @@ translate = [
   "Clone",
   "Compare",
   "Equal",
+  "HasPrefix",
   "ErrTooLarge",
   "errNegativeRead",
   "errUnreadByte",
