@@ -118,8 +118,11 @@ instance notInterface_ChannelType (d : go.ChanDir) (t : go.GoType) :
 instance notInterface_UntypedType (n : go.TypeName) : go.NotInterface (go.UntypedType n) :=
   ⟨trivial⟩
 
-/-! The predeclared types other than `any` and `error` are not interface types (they are
-definitions, which instance search does not unfold to `go.Named`). -/
+/-! The named types `Golang/Defn` defines as constants are not interface types: Go's
+predeclared types other than `any` and `error` (which are interface types, reducible to
+`go.InterfaceType`), the untyped types, `unsafe.Pointer` and `go.prophId`. Each is a
+definition `go.Named …`, which instance search does not unfold, so `notInterface_Named` does
+not apply to it. -/
 instance notInterface_bool : go.NotInterface go.bool := ⟨trivial⟩
 instance notInterface_string : go.NotInterface go.string := ⟨trivial⟩
 instance notInterface_int : go.NotInterface go.int := ⟨trivial⟩

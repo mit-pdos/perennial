@@ -30,6 +30,11 @@ builtin then apply at the named type, and none relates a builtin at a named type
 at its underlying type. These four give no known contradiction today (their rules' closures
 do not name the type, unlike `append_slice`'s), but each is a statement at every type that the
 next rule to name its type in a closure would turn into a proof of `False`, as #719's did.
+(The step-rule counterpart, `CoreSemantics.convert_underlying`, lifted a conversion to an
+interface type, whose result names the type, from the underlying types to the named one; it
+now takes `[NotInterface to_under]`, leaving those conversions to `convert_to_interface`:
+#638 2b, `f5be43244`. These four equations are not step rules and that premise does not
+apply to them.)
 
 **Users.** None in Perennial (`git grep` at `fc87579a1`: only the declarations). In
 etcd-grove, `delete_underlying` is rewritten with in six proofs

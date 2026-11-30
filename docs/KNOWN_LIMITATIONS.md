@@ -84,7 +84,7 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 
 - **Field and element addresses through nil do not panic (unsound).** `&p.f`, `&a[i]` and
   slicing through a nil pointer are defined in the model (`structFieldRef_step`,
-  `Golang/Defn/PostLang.lean:415-420`, with its FIXME; `index_ref_array`, `slice_array_step`,
+  `Golang/Defn/PostLang.lean:424-429`, with its FIXME; `index_ref_array`, `slice_array_step`,
   `fullSlice_array_step_pure`, `Golang/Defn/Array.lean:92,141,150`), while Go panics. So
   `p.z` with `p` nil and `z` of zero size loads a value where Go panics. The fix makes
   every pure step through a field address need `l ≠ null`, so it touches many proofs.
