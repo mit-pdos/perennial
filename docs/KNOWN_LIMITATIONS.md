@@ -365,6 +365,32 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   `docs/design/unsafe-memory.md`), and an `unsafe.Add` whose result leaves the heap's range
   `[0, maxAddr]` is stuck (so the model never wraps an address, where gc would). The owner's decision of 2026-10-29: "If the real
   program runs into that problem, it'll be very obvious".
+- **Package-variable layout is the same on every machine and every incarnation (unsound,
+  accepted for now; perennial#721).**
+  - **The model:** a package variable's address is `globalAddr`
+    (`GoSemanticsFunctions`, `Golang/Defn/PostLang.lean:61-62`, reached through `go.Semantics`),
+    and `GlobalVarAddr v` steps to `#(globalAddr v)` (`PostLang.lean:422`). A distributed top-level
+    theorem fixes one `go.Semantics` for all its machines, and a crash keeps it, so every machine and
+    every restart places each package variable at the same address, and in the same relative layout.
+  - **gc:** the relative layout is fixed within one binary, but it differs between binaries. The
+    linker removes unreferenced variables and packs the rest, so different `main`s, versions or build
+    flags lay variables out differently. Under `-buildmode=pie` the absolute addresses also change
+    on every run.
+  - **How a program observes it:** a pointer moved past the end of one variable, compared with
+    another variable's address. `unsafe.Add(unsafe.Pointer(&G), 8) == unsafe.Pointer(&H)` is
+    `decide (globalAddr G +ₗ 8 = globalAddr H)` in the model, which is the same on every machine,
+    whereas in gc it depends on each binary's link. So two programs that exchange this bit and panic
+    when they disagree verify, but one of them panics in gc (go1.27.3 on linux/amd64, witness in
+    #721).
+  - **Not observable today:** numeric addresses. `uintptr` conversions are arbitrary
+    (`Predeclared.lean:905-906`), pointers can't be read as bytes, `fmt`'s `%p` and `reflect`'s
+    address accessors expose nothing, and no extension carries a `Loc`.
+  - **The invariant later rules must keep:** no rule may expose a `Loc`'s numeric value (a
+    deterministic `uintptr` conversion, `%p`, `reflect.Value.Pointer`/`UnsafeAddr`, a byte view of a
+    pointer) until `globalAddr` is per machine and per incarnation. With such a rule, the gap would
+    reach absolute addresses, and so restarts and ASLR.
+  - **The fixes** (per-machine `globalAddr`, or allocation provenance for pointer arithmetic) are
+    discussed in #721.
 - **Misaligned atomics are assumed not to tear (unsound, assumed).** The integer atomics
   (`LoadBytes`, `SwapBytes`, `AddBytes`, `CmpXchgBytes`, `GooseLang/Lang.lean`) act on their
   bytes in one atomic step at any address; alignment is not checked, so that typed points-tos
