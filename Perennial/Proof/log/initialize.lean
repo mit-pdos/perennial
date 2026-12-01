@@ -5,6 +5,8 @@ module
 
 public import Perennial.Spec.log.initialize
 public import Perennial.Spec.sync.initialize
+public import Perennial.Spec.sync.atomic.initialize
+public import Perennial.Spec.io.initialize
 
 @[expose] public section
 
@@ -22,7 +24,9 @@ variable [sem : go.Semantics]
 variable [package_sem : log.Assumptions]
 
 theorem log.initialize'.wp_proof
-    (wp_sync_initialize : sync.initialize'.spec (GF := GF) (hG := hG)) :
+    (wp_sync_initialize : sync.initialize'.spec (GF := GF) (hG := hG))
+    (wp_atomic_initialize : sync.atomic.initialize'.spec (GF := GF) (hG := hG))
+    (wp_io_initialize : io.initialize'.spec (GF := GF) (hG := hG)) :
     log.initialize'.spec (GF := GF) (hG := hG) := by
   intro get_is_pkg_init Hinit
   wp_start as Hown
@@ -31,7 +35,9 @@ theorem log.initialize'.wp_proof
   iintro Hown
   wp_auto
   wp_apply wp_GlobalAlloc (V := sync.Pool) bufferPool sync.Pool.ty as _
-  wp_apply wp_sync_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #Hsync⟩
+  wp_apply wp_atomic_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #Hatomic⟩
+  wp_apply wp_sync_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #Hsync⟩
+  wp_apply wp_io_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #Hio⟩
   -- std: its trusted initializer does nothing
   wp_call
   -- bufferPool
