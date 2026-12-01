@@ -103,7 +103,10 @@ What was implemented:
 * **`crypto/internal/fips140/check` is not translated** and cut from `drbg`'s imports: the smallest form
   for its printer (`check.go:104`). Its `init` returns at once with `Enabled` false; with `Enabled`
   (FIPS 140-3 mode) Go panics there (`purego`), and the model, which does not run it, is stuck in
-  `drbg`'s `init` (`CAST`'s model) instead: both failures, so cutting it adds no behaviour. Its
+  `drbg`'s `init` (`CAST`'s model) instead: both failures for a package that imports `crypto/rand`
+  (it is initialized after it). It does not close the older gap of `crypto/fips140`, whose config
+  cuts all imports: a package reaching `check` only through it runs on in the model where Go panics
+  (adversarial review, 2026-12-01; `docs/KNOWN_LIMITATIONS.md`, "crypto/rand"). Its
   imports' initializers (`hmac`, `sha256`, ... : self-tests through `CAST`, tables) are no-ops or
   package-local with FIPS 140-3 mode off.
 * **Trusted** (rung 5): `crypto/internal/fips140deps/godebug.Value.impl`, for `"#fips140"` only

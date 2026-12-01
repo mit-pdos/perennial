@@ -775,10 +775,30 @@ random source is a run the theorems count as safe. Other calls of the runtime's 
   `Reader` holds the package's own reader (`crypto.rand.isInitialized`); a program that assigns
   `crypto/rand.Reader` is outside the specs (Go's `Read` then ends the process on the replaced
   reader's error, a call of the unmodelled `fatal`, stuck).
-- **FIPS 140-3 mode is stuck, not a panic.** `crypto/internal/fips140/check`'s `init`, which with
-  `purego` panics in FIPS 140-3 mode, is not run by the model; the model is stuck in `drbg`'s
-  `init` instead (the Go model of `fips140.CAST`). Both are failures, so no theorem covers such a
-  run; the specs take `godebugFips140 = "" ∨ godebugFips140 = "off"` as a hypothesis.
+- **FIPS 140-3 mode is stuck, not a panic, through `crypto/rand`.** `crypto/internal/fips140/check`'s
+  `init`, which with `purego` panics in FIPS 140-3 mode, is not run by the model; a package that
+  imports `crypto/rand` is initialized after `crypto/rand`, so the model is stuck in `drbg`'s `init`
+  (the Go model of `fips140.CAST`) before it. The specs take
+  `godebugFips140 = "" ∨ godebugFips140 = "off"` as a hypothesis.
+- **FIPS 140-3 mode through `crypto/fips140` (unsound, open).** `crypto/fips140`'s config cuts all
+  its imports (`Perennial/Code/crypto/fips140.toml`), so neither `crypto/internal/fips140`'s nor
+  `check`'s `init` runs when a package reaches them only through `crypto/fips140` (or `crypto/sha1`,
+  `crypto/sha256`, ... , which import it). Go initializes `check` before any such package's `init`
+  and panics there with `fips140=on`, `only` or `debug` (and in `crypto/internal/fips140`'s `init` for
+  an unknown value); the model goes on. Witness (`-tags purego`, `GODEBUG=fips140=on`: Go panics,
+  the model reaches the exit, a safe end):
+  ```go
+  // package p
+  import ("crypto/fips140"; "os")
+  var _ = fips140.Enforced
+  func init() { os.Exit(0) }
+  // package main: import (_ "a/p"; "crypto/rand"); func main() { ... }
+  ```
+  (With `p` importing only `os`, Go initializes `p` before `check` and exits too: no divergence.)
+  A theorem about such a program holds only for runs with the setting unset or `off`, but does not
+  say so unless its proof needed the condition. The fix is for `crypto/fips140` to import
+  `crypto/internal/fips140` (and its initialization specs to take the condition). Found by the
+  adversarial review of the `crypto/rand` change (2026-12-01).
 - **Not modelled:** the one-minute timer of `sysrand.Read` and its message on standard error, and
   BoringCrypto builds (`README.md`, "Platform").
 

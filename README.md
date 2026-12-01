@@ -255,7 +255,9 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   the machines' initial state `godebugFips140 = "" ∨ godebugFips140 = "off"` as
   a hypothesis, written out. `check`'s `init` is not run; with FIPS 140-3 mode
   on, the model is stuck in `crypto/internal/fips140/drbg`'s `init` (the Go model
-  of `fips140.CAST`) where Go panics in `check`'s. The trusted initializer stands in for translating
+  of `fips140.CAST`) where Go panics in `check`'s. A package that reaches them only
+  through `crypto/fips140` runs neither (`docs/KNOWN_LIMITATIONS.md`, "crypto/rand":
+  unsound, open). The trusted initializer stands in for translating
   `internal/godebug` (by the user's decision, 2026-11-23), which goose
   translates but for four `go:linkname` hooks (`setUpdate`, whose model would
   have to hand it the environment, `registerMetric`, `setNewIncNonDefault`,
