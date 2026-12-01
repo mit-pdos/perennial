@@ -1,11 +1,22 @@
 
-translate = ["Ldate", "Ltime", "LstdFlags", "bufferPool"]
+translate = [
+  "Ldate",
+  "Ltime",
+  "LstdFlags",
+  "bufferPool",
+  # `New` and the setters it calls (Proof/log/New.lean); `Logger`'s fields need the imports
+  # `sync/atomic` and `io` below
+  "New",
+  "Logger.SetOutput",
+  "Logger.SetPrefix",
+  "Logger.SetFlags",
+]
 
 # `std` needs `os.Stderr` and `init.0` writes `log/internal`'s variable
 # (TrustedCode/log.lean)
 trusted = ["Printf", "Println", "std", "init.0"]
 
-imports = ["!*", "sync"]
+imports = ["!*", "sync", "sync/atomic", "io"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true
