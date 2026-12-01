@@ -499,6 +499,29 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
   `TrustedCode/crypto/fips140.lean` fixes its own GODEBUG setting for the run). A model of
   `Setenv` that lets `GODEBUG` change would make this entry unsound.
 
+## log
+
+- **`log.Printf` and `log.Println` do nothing: they read no operand and run no method of one
+  (unsound, accepted).** Go's `log.Printf(format, v...)` formats its operands with
+  `fmt.Appendf` before writing the line (`log/log.go`), and `fmt` reads each operand, through
+  pointers and into struct fields and slice elements at the verbs' depth, and calls an
+  operand's `Error`, `String`, `Format` or `GoString` method when it has one. The models
+  (`TrustedCode/log.lean`, `Printf.impl`, `Println.impl`) are `λ: "format" "vs", #()` and
+  `λ: "vs", #()`, so a proof over them needs no ownership of the printed values and never runs
+  those methods. A data race between a print and a write to a printed value, or a `String`
+  method that blocks or has an effect, can verify while Go races, blocks or does the effect
+  (a panic in such a method `fmt` recovers and prints as `%!v(PANIC=...)`):
+  ```go
+  type T struct{}
+  func (T) String() string { select {} }
+  func main() { log.Printf("%v", T{}); println("done") } // Go: never prints (fatal error: all goroutines are asleep - deadlock!, tested go1.27.3); the model: prints "done"
+  ```
+  Tolerated as a known limitation (2026-11-30): proofs about printing and logging are low
+  priority. A proof does rely on it: etcd-grove's dsverify craq challenge run `craq-s5-2`
+  proves `craq_remote_robust` through these models (etcd-grove issues 71 and 56). Proofs that
+  need the real behaviour state it as a trust-boundary spec that takes the operands'
+  ownership (etcd-grove's craq kit: `notes/axiom-review/dsv-fix6/log-logger-5.md`).
+
 ## Grove (`grove_ffi`)
 
 - **The process is assumed not to run out of file descriptors or similar resources
