@@ -691,6 +691,50 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
   (`Ext/Grove/Adequacy.lean`) is fail-stop, and a verified Grove program is verified only
   for executions without crashes.
 
+## The environment at launch
+
+- **A removed GODEBUG setting with its old value stops the program before it starts
+  (unsound, an unmodelled launch condition).** gc's runtime refuses to run a program whose
+  `GODEBUG` environment variable gives a removed setting the value that selected the old
+  behaviour. Go 1.27.3's removed settings and their old values are `x509sha1=1`,
+  `tlskyber=0`, `gotypesalias=0`, `tlsunsafeekm=1`, `tlsrsakex=1`, `tls3des=1`,
+  `tls10server=1`, `x509keypairleaf=0` and `asynctimerchan=1` or `2`
+  (`internal/godebugs.Removed`, [`src/internal/godebugs/table.go:102-112`](https://github.com/golang/go/blob/go1.27.3/src/internal/godebugs/table.go#L102-L112));
+  another value of a removed setting is accepted. At startup `parsegodebug`
+  ([`src/runtime/runtime1.go:521-534`](https://github.com/golang/go/blob/go1.27.3/src/runtime/runtime1.go#L521-L534),
+  called from `schedinit` through `parseRuntimeDebugVars`) records the first such setting, and
+  `runtime.main`
+  ([`src/runtime/proc.go:220-225`](https://github.com/golang/go/blob/go1.27.3/src/runtime/proc.go#L220-L225))
+  ends the process with a fatal error after the runtime's own initializers and before any
+  other package's (`proc.go:269`) or `main.main`. The same setting in `go.mod`'s `godebug`
+  lines is refused by `cmd/go` at build time, so only the environment reaches this. Witness
+  (go1.27.3, linux/amd64):
+  ```go
+  var x = initX()
+  func initX() int { fmt.Println("package initializer ran"); return 1 }
+  func main() { fmt.Println("main ran", x) }
+  ```
+  ```
+  $ GODEBUG=x509sha1=1 ./prog
+  fatal error: removed GODEBUG "x509sha1" set to old value "1" in environment (https://go.dev/doc/godebug#go-124)
+
+  goroutine 1 [running, locked to thread]:
+  runtime.fatal(...)
+  	.../src/runtime/panic.go:1267 +0x74
+  runtime.main()
+  	.../src/runtime/proc.go:224 +0x2aa
+  $ echo $?
+  2
+  ```
+  (`GODEBUG=x509sha1=0` prints both lines.) The model has no process environment and no such
+  outcome: a program starts with its package initializers. So every adequacy and robustness
+  result holds only for processes launched without such a setting in `GODEBUG`; launched
+  with one, a program verified not to panic still ends with this fatal error. Like the
+  `fips140` setting (`TrustedCode/crypto/fips140.lean`, `godebugFips140`; `README.md`,
+  "Environment premise (GODEBUG `fips140`)"), it is a fact about the launch environment, not
+  about the program; unlike it, it is not a premise any theorem names. No proof is known to depend on it.
+  Found by an axiom review of etcd-grove (its issue 76).
+
 ## Program exit
 
 Not unsound (the model has more executions than Go), but easy to misread. `syscall.Exit`, and
