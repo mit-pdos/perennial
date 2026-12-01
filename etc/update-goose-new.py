@@ -321,6 +321,7 @@ def main():
     if args.goose_examples:
         run_goose(
             path.join(goose_dir, "testdata/examples"),
+            "./cryptorand",
             "./filteredimport",
             "./skipvars",
             "./semantics",
@@ -364,7 +365,12 @@ def main():
             "crypto/fips140",
             "crypto/internal/boring",
             "crypto/internal/boring/sig",
+            "crypto/internal/fips140",
+            "crypto/internal/fips140/drbg",
+            "crypto/internal/fips140deps/godebug",
             "crypto/internal/fips140only",
+            "crypto/internal/rand",
+            "crypto/internal/sysrand",
             "crypto/rand",
             "crypto/sha1",
             "hash",

@@ -153,7 +153,9 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   (`etc/update-goose-new.py`), which selects the pure-Go code of the crypto
   packages (`crypto/sha1`'s `blockGeneric`, where the default build calls
   assembly) and changes no other package; build tags are those of a whole
-  build, so the results are about programs built with `-tags purego`.
+  build, so the results are about programs built with `-tags purego`. Goose
+  translates the build without `GOEXPERIMENT=boringcrypto` (`boring.Enabled` is
+  the constant `false`), so the results do not cover a BoringCrypto build.
   The Go semantics also assumes a 64-bit platform: the
   word-sized types `int`, `uint` and `uintptr` are 64-bit (values `w64`).
   `uintptr` (`go.UintptrSemantics`, `Perennial/Golang/Defn/Predeclared.lean`)
@@ -243,10 +245,17 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   of which nothing is proved. In mode `only`, `crypto/sha1.Sum` panics. A theorem whose
   proof needs the mode off names `GodebugFips140Off` (the setting is unset or
   `off`) as a hypothesis, and then covers only the runs with that setting; it is
-  the condition under which the untranslated initializers of
-  `crypto/internal/fips140` and `crypto/internal/fips140/check` do not panic
-  (with `purego`, FIPS 140-3 mode panics at start). The model makes no such
-  assumption itself. The trusted initializer stands in for translating
+  the condition under which the initializers of `crypto/internal/fips140` and
+  `crypto/internal/fips140/check` do not panic (with `purego`, FIPS 140-3 mode
+  panics at start). The model makes no such assumption itself. In
+  `crypto/rand`'s closure `crypto/internal/fips140`'s `init` is translated (over
+  the trusted `crypto/internal/fips140deps/godebug.Value`, which returns
+  `godebugFips140` or `""`), so the model runs it: `crypto/rand`'s
+  `initialize'.spec` (and those of the packages between) takes the condition on
+  the machines' initial state `godebugFips140 = "" ∨ godebugFips140 = "off"` as
+  a hypothesis, written out. `check`'s `init` is not run; with FIPS 140-3 mode
+  on, the model is stuck in `crypto/internal/fips140/drbg`'s `init` (the Go model
+  of `fips140.CAST`) where Go panics in `check`'s. The trusted initializer stands in for translating
   `internal/godebug` (by the user's decision, 2026-11-23), which goose
   translates but for four `go:linkname` hooks (`setUpdate`, whose model would
   have to hand it the environment, `registerMetric`, `setNewIncNonDefault`,
@@ -336,7 +345,7 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   convention the first variable's `init` carries all of it (its effects, any
   panic, and the variables it gives values to), each later one only what is
   left for its own variable (nothing, if the first did it all), and the first
-  one's docstring says so. **Accepted for now, to remove later:** four such
+  one's docstring says so. **Accepted for now, to remove later:** three such
   models are trusted although goose translates the real source, so the
   `review-trusted` rule R2 grades them REWORK; they were accepted (2026-10-19)
   to finish the standard library's init proofs, and later reviews and
@@ -349,11 +358,10 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   such as a goose hook for a package's model-only initialization),
   `log.std` (no-op; needs `os.Stderr`, so `os`'s initialization), `log`'s
   `init` (no-op; it writes `log/internal.DefaultOutput`, and no ownership of
-  another package's variable reaches an init proof: a program-logic gap), and
-  `crypto/rand.Reader` (stores a value of Go's dynamic type with a placeholder
-  inside; needs `crypto/internal/rand` and `drbg`, whose init runs a FIPS
-  self-test). (A fifth, `crypto/ed25519.cryptocustomrand`, is now a skip
-  entry: no translated code reads it.) A function of the same standing (R2
+  another package's variable reaches an init proof: a program-logic gap).
+  (Two more were translated away or skipped: `crypto/rand.Reader` is translated
+  over `crypto/internal/rand`, and `crypto/ed25519.cryptocustomrand` is a skip
+  entry, which no translated code reads.) A function of the same standing (R2
   REWORK, accepted 2026-11-23 to give `math/rand`'s top-level functions
   proved specs): `math/rand.globalRand`, Go's body with its
   `randautoseed.Value() == "0"` test (a `GODEBUG` read) replaced by the

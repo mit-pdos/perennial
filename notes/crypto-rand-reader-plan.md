@@ -1,7 +1,8 @@
 # `crypto/rand`'s reader: a plan (fix-semantics step 3, 2026-12-01)
 
-Untrusted documentation: the plan the fix-semantics process asks for. Nothing trusted changes before
-the user approves it. The goal (Upamanyu, 2026-12-01): give `crypto/rand.Reader` a `Read` method in
+Untrusted documentation: the plan the fix-semantics process asks for, approved by Upamanyu
+(2026-12-01) with the decisions of sections 4, 5 and 8, which replace the first draft where they
+differ. The goal (Upamanyu, 2026-12-01): give `crypto/rand.Reader` a `Read` method in
 the model, so that google/uuid v1.3.1 can be translated from its real code (`NewRandomFromReader`:
 `io.ReadFull(rander, uuid[:])`, `rander = rand.Reader`), with no `MODEL:` rewrite of `NewRandom`.
 
@@ -66,210 +67,175 @@ Config copies in a scratch directory, goose built from this branch, `-dir goose 
 | `internal/syscall/unix.GetRandom` | `vgetrandom` (`go:linkname`) and `syscall.Syscall` of `uintptr(unsafe.Pointer(...))`: **irreducible** (the `prlimit1` case) |
 | `sysrand.urandomRead` | over `os.Open`/`File.Read`: `os` is names-only (Case 33), so stuck |
 
-## 4. The plan (recommended: A)
+## 4. The plan, as decided (A; Upamanyu, 2026-12-01)
 
-### P0, a prerequisite item of its own: `print`/`println`
+The decisions (they replace the options this section first listed: P0, the `fatal` exit model, the
+`sysrand.read` overlay and the premise name):
 
-goose refuses `println`, which `sysrand.warnBlocked`, `fips140.CAST` and `check.init.0` call. The
-fix is rung 3: goose emits `FuncResolve go.println [t₁, …, tₖ]` like every builtin, and one rule
-makes the call evaluate to `#()` (standard error is not modelled, as for the standard streams in
-Case 33; Go's `println` cannot panic; a write that blocks is a prefix of the model's run). One goose
-branch, one rule, a semantics test. **Risk:** a rule at every arity made the semantics inconsistent
-for `min`/`max` (#718), so P0 gets its own fix-semantics plan, designed around that, before A's
-implementation. If the user prefers not to extend the semantics now: trust `sysrand.warnBlocked` as
-a no-op (rung 5; R2 grades it REWORK, so it would need the user's decision, as `crypto/sha1`'s
-`init.0` had), and leave `CAST`/`check.init.0` as in B below.
+1. **A: translate the real code** of `crypto/rand.{Read, Reader}`, `crypto/internal/rand`, `drbg` and
+   `crypto/internal/fips140`. Its initialization faithfully needs the `fips140` setting unset or
+   `off`. Such a condition is a condition on the machines' initial state, written plainly over
+   `crypto.fips140.godebugFips140` (`godebugFips140 = "" ∨ godebugFips140 = "off"`), with no
+   intermediate definition; a spec that needs it takes that equation as a hypothesis.
+2. **The one trusted model of the entropy source is a Go overlay of `sysrand.Read` itself** (not of
+   `read`): it fills `b` with arbitrary bytes, then returns or ends the process (`syscall.Exit(2)`,
+   which Perennial models as `AngelicExit`). It replaces Go's timer (`warnBlocked`, which only
+   prints), the kernel read, and the `fatal` on its failure.
+3. **`fatal` gets no model anywhere** (`crypto/rand`, `sysrand`, `fips140`): a call stays stuck. A
+   future `fatal` call might signal a bug, so there is no generic exit model for it.
+   `crypto/rand.Read`'s `fatal` (`rand.go:64`) is proved unreachable for the default reader;
+   `fips140`'s are reached only in FIPS 140-3 mode, which the condition excludes.
+4. **No `println` rule** (P0 dropped). With `Read` overlaid, `warnBlocked` is not needed.
+5. **`crypto/rand.Int`** stays as it is (a later item, over `math/big`).
 
-### A: translate down to the irreducible
+What was implemented:
 
-Translated (real Go, rung 2): `crypto/rand.{Read, Reader}`; `crypto/internal/rand.{reader,
-reader.Read, Reader, IsDefaultReader}`; `drbg.{Read, DefaultReader, testingReader, drbgInstance,
-drbgPool, init.0}`; `sysrand.{Read, warnBlocked, firstUse, testingOnlyFailRead}`;
-`fips140.{Enabled, debug, init.0, CAST, failfipscast, Supported}`; `check.{init.0, Verified, Linkinfo,
-zeroSum}`; `fips140deps/godebug` names-only. Each package's `imports` cut to what its translated
-bodies call (each cut initializer checked unobservable when implementing). `crypto/internal/rand`'s
-`cryptocustomrand = godebug.New("cryptocustomrand")` is a `[[skip]]` (reason: `New` is `return
-&Setting{name: name}`, an allocation; its one reader, `CustomReader`, is untranslated).
+* **Translated** (real Go): `crypto/rand.{Read, Reader}`; `crypto/internal/rand.{reader,
+  reader.Read, Reader, IsDefaultReader}`; `drbg.{Read, DefaultReader, testingReader, drbgInstance,
+  drbgPool, init.0, SeedSize, maxRequestSize}`; `fips140.{Enabled, debug, init.0}`; `strings.ContainsAny`
+  (`IndexAny(s, chars) >= 0`, for `CAST`'s name check).
+* **Go model overlays** (rung 4): `sysrand.Read` (decision 2) and `fips140.CAST`: Go's body up to its
+  `Enabled` check, the rest (the self-test, `fatal`, `println`) stuck. `CAST` is the smallest form for
+  the FIPS-mode printer `cast.go:54,87` with no `println` semantics: `drbg`'s `init` calls it, so it
+  cannot be left untranslated (a call would be stuck in every run). Its stuck point is a stub of the
+  model, `stuck`, trusted as `internal/gomodel.Stuck`'s model, because the go command lets
+  `crypto/internal/fips140` import only `crypto/internal/...` packages (not `internal/gomodel`).
+* **`crypto/internal/fips140/check` is not translated** and cut from `drbg`'s imports: the smallest form
+  for its printer (`check.go:104`). Its `init` returns at once with `Enabled` false; with `Enabled`
+  (FIPS 140-3 mode) Go panics there (`purego`), and the model, which does not run it, is stuck in
+  `drbg`'s `init` (`CAST`'s model) instead: both failures, so cutting it adds no behaviour. Its
+  imports' initializers (`hmac`, `sha256`, ... : self-tests through `CAST`, tables) are no-ops or
+  package-local with FIPS 140-3 mode off.
+* **Trusted** (rung 5): `crypto/internal/fips140deps/godebug.Value.impl`, for `"#fips140"` only
+  (`godebugFips140` or `""`, an arbitrary choice: a `#`-pattern that the caller's stack does not
+  match gives `""`), stuck for other names; `internal/godebug` stays untranslated (2026-11-23).
+* **Skipped variables**: `crypto/internal/rand.cryptocustomrand` (`godebug.New`, an allocation; its
+  reader `CustomReader` is not translated) and `fips140.failfipscast` (`godebug.Value` of an
+  undocumented name, which cannot panic; its readers, past `CAST`'s and `PCT`'s `Enabled` check, are
+  not translated).
+* **Removed from the trusted base**: `crypto/rand.Reader.init` and `internalReader.ty`.
 
-Trusted (the whole new trusted text, section 5):
+Consequence: `crypto/rand`'s initialization now runs `crypto/internal/fips140`'s, so
+`crypto.rand.initialize'.spec` (and `crypto/internal/{fips140, fips140/drbg, rand}`'s) take
+`godebugFips140 = "" ∨ godebugFips140 = "off"` as a hypothesis. Every top-level theorem over a
+program importing `crypto/rand` (swiftpaxos, through uuid) then names it.
 
-1. `fatal.impl` in `crypto/rand`, `crypto/internal/sysrand`, `crypto/internal/fips140`:
-   `AngelicExit`, as `syscall.Exit`.
-2. The Go model overlay of `sysrand.read` (rung 4).
-3. `crypto/internal/fips140deps/godebug.Value.impl` (rung 5), in place of `internal/godebug`.
+## 5. The trusted text, exactly
 
-Removed from the trusted base: `crypto/rand.Reader.init` and `internalReader.ty` (now translated).
-Kept: `crypto/rand.Int` (inherited, translates: section 8, Q4).
+`Perennial/TrustedCode/crypto/rand.lean`: `Reader.init` and `internalReader.ty` deleted (`Int.impl`
+kept).
 
-Why each rung:
-
-* `fatal` has no Go body. **Exit, not stuck.** Go ends the process (status 2, no deferred function,
-  no `recover`): the model's `AngelicExit` has that behaviour, so nothing is assumed. A stuck model
-  would make every caller unprovable, since the overlay's error is an arbitrary choice. A fatal error
-  then ends a run the theorems count as safe, as `os.Exit` does (README, "Program exit"): it is
-  reached only on a kernel RNG failure, a `testingReader`, or a replaced `Reader` that returns an
-  error (Go crashes there too). The user framed it as "a fault model can treat [it] as not covered":
-  with the exit, the spec the user prefers (`Read` fills `p`, returns `len(p), nil`) is provable,
-  because `wp_AngelicExit` proves every postcondition, and no assumption enters the model.
-* **`sysrand.read`, not `unix.GetRandom`.** R2's innermost irreducible unit is `GetRandom` (the
-  `prlimit1` shape). But a faithful `GetRandom` model returns `ENOSYS` too (a pre-3.17 kernel, a
-  seccomp filter), and then `read` takes the `/dev/urandom` fallback through `os`, which is stuck:
-  `Read` could not be proved. Excluding `ENOSYS` would be a reachable assumption (R3). `read` is the
-  lowest unit whose model gives a provable `Read` with no assumption: it is the platform's entropy
-  source, and both of its paths end in system calls. (Alternative A′: overlay `GetRandom`, plus an
-  opaque environment premise "getrandom is available", like `GodebugFips140Off`. It has less
-  trusted Go but one more premise in every top-level theorem: Q2.)
-* `godebug.Value`: `internal/godebug` stays untranslated, by the 2026-11-23 decision. The model of
-  the one function its translated callers reach is smaller than trusting `fips140.init.0` whole (the
-  `crypto/fips140.enabled.init` precedent): the switch, and its panic on an unknown value, stay
-  translated Go.
-
-Consequence (faithful, and the main thing to decide, Q1): `crypto/rand`'s initialization now runs
-`crypto/internal/fips140`'s and `check`'s initializers. Like Go's, they panic unless the setting is
-unset or `off`, so `crypto.rand.initialize'.spec` takes `GodebugFips140Off` as a premise. Today the
-model does not run them, and the README documents the gap: without the premise, a theorem claims "no
-panic" for purego runs with `fips140=on`, which panic at start. Every top-level theorem over a
-program importing `crypto/rand` (swiftpaxos, through uuid) then names `GodebugFips140Off`.
-
-### B (fallback): one overlay at `drbg.Read`
-
-Translate `crypto/rand.{Read, Reader}` and `crypto/internal/rand`. Write a Go model overlay of
-`drbg.Read` (write arbitrary bytes to `b`, or `fatal`), and keep `fips140`, `sysrand` and `check`
-out of the imports, as today. The trusted base is then one five-line overlay and `crypto/rand.fatal`,
-with no new semantics and no new premise. It keeps today's FIPS-mode gap, and R2 grades the overlay
-REWORK (`drbg.Read` translates), so landing it needs the user's explicit decision, recorded as
-`crypto/sha1`'s `init.0` was.
-
-## 5. The trusted text, exactly (A)
-
-`Perennial/TrustedCode/crypto/rand.lean` (and the same definition in new files
-`TrustedCode/crypto/internal/sysrand.lean`, `TrustedCode/crypto/internal/fips140.lean`, with "the
-package" for `crypto/rand`); `Reader.init` and `internalReader.ty` deleted:
-
-```lean
-/-- `fatal(s string)` (`//go:linkname fatal`, no Go body; the runtime's `fatal`): the process ends
-with status 2 after writing `fatal error: ` and `s` to standard error; no deferred function runs
-and `recover` cannot stop it. The model: `AngelicExit`, as `syscall.Exit.impl`; the message is not
-modelled. -/
-def fatal.impl : val :=
-  λ: "s",
-    AngelicExit #()
-```
-
-`goose/model/overlay/crypto/internal/sysrand/read.go` (`Perennial/Code/crypto/internal/sysrand.toml`:
-`[model] dir = "goose/model/overlay/crypto/internal/sysrand"`, `replaces = ["read"]`):
+`goose/model/overlay/crypto/internal/sysrand/rand.go` (`Perennial/Code/crypto/internal/sysrand.toml`:
+`[model] dir = "goose/model/overlay/crypto/internal/sysrand"`, `replaces = ["Read"]`):
 
 ```go
-// The Go model of crypto/internal/sysrand.read (Perennial/Code/crypto/internal/sysrand.toml,
-// [model]), spliced into rand_getrandom.go (linux, the platform Perennial translates) in place
-// of the real declaration.
-
-package sysrand
-
-import (
-	"errors"
-	"internal/gomodel"
-)
-
-// MODEL: read is the operating system's random source. Go's body calls the getrandom system
-// call (unix.GetRandom: the vDSO's vgetrandom, else syscall.Syscall) on chunks of b, retrying
-// on EINTR, and on ENOSYS reads /dev/urandom through os; neither system call, nor os's files,
-// has semantics. Go's read writes some of b's bytes (all of them when it returns nil), returns
-// nil or a non-nil error, or blocks; it cannot panic. The model writes an arbitrary byte to
-// every element of b, then returns nil or errors.New of an arbitrary string, an arbitrary
-// choice: each of Go's outcomes is one of the model's (an element Go leaves unwritten holds
-// its old value, one of the model's bytes; read's one caller, Read, uses an error only through
-// err != nil and err.Error()), and a read that blocks is a prefix of the model's run. The
-// bytes' distribution is not modelled.
-func read(b []byte) error {
+// MODEL: Read is the operating system's random source. [...] The model writes an arbitrary
+// byte to every element of b, then returns or ends the process with status 2 (syscall.Exit,
+// which, like fatal, runs no deferred function and cannot be recovered), an arbitrary choice:
+// each of Go's outcomes is one of the model's [...]. Not modelled: the bytes' distribution,
+// standard error.
+func Read(b []byte) {
 	for i := range b {
 		b[i] = byte(gomodel.ChooseUint64())
 	}
 	if gomodel.Choose() {
-		return errors.New(gomodel.ChooseString())
+		syscall.Exit(2)
 	}
-	return nil
 }
 ```
+
+`goose/model/overlay/crypto/internal/fips140/cast.go` (`Perennial/Code/crypto/internal/fips140.toml`:
+`[model] replaces = ["CAST"]`, `trusted = ["stuck"]`):
+
+```go
+// MODEL: CAST is Go's body up to its Enabled check; the rest [...] is stuck [...].
+func CAST(name string, f func() error) {
+	if strings.ContainsAny(name, ",#=:") {
+		panic("fips: invalid self-test name: " + name)
+	}
+	if !Enabled {
+		return
+	}
+	stuck()
+}
+
+func stuck() {
+	select {}
+}
+```
+
+`Perennial/TrustedCode/crypto/internal/fips140.lean`: `def stuck.impl : val := internal.gomodel.Stuck.impl`.
 
 `Perennial/TrustedCode/crypto/internal/fips140deps/godebug.lean`:
 
 ```lean
-/-- `Value(name string) string` (`return godebug.New(name).Value()`, over `internal/godebug`,
-not translated: see `crypto.fips140.godebugFips140`): the text of the run's GODEBUG setting
-`name` (a leading `#`: an undocumented setting, kept out of the metrics). For `"#fips140"` the
-model returns `crypto.fips140.godebugFips140`, the text, as Go does; for `"#failfipscast"` an
-arbitrary string (`arbitraryString`), which covers every setting; for any other name it is
-stuck, where Go returns the setting or, for a name `internal/godebugs` does not list, panics (no
-translated caller passes another name). Go's `Value` cannot panic on these two names. -/
 noncomputable def Value.impl : val :=
   λ: "name",
-    if: "name" =⟨go.string⟩ #(go!"#fips140") then #(crypto.fips140.godebugFips140)
-    else if: "name" =⟨go.string⟩ #(go!"#failfipscast") then App (Val arbitraryString) (Val #())
+    if: "name" =⟨go.string⟩ #(go!"#fips140")
+    then (if: ArbitraryInt =⟨go.int64⟩ #(W64 0)
+          then #crypto.fips140.godebugFips140
+          else #(go!""))
     else Panic "not modelled"
 ```
 
-The `.toml` changes: `crypto/rand.toml` `translate = ["!*", "Read", "Reader"]`, `trusted = ["Int",
-"fatal"]`; new `crypto/internal/{rand, sysrand, fips140}.toml`, `crypto/internal/fips140/{drbg,
-check}.toml`, `crypto/internal/fips140deps/godebug.toml` (the lists of section 4), and
-`etc/update-goose-new.py`'s package list. No step rule and no `GoInstruction` (P0 is separate).
+The `.toml` changes: `crypto/rand.toml` (`translate = ["!*", "Read", "Reader"]`, `trusted = ["Int"]`);
+new `crypto/internal/{rand, sysrand, fips140}.toml`, `crypto/internal/fips140/drbg.toml`,
+`crypto/internal/fips140deps/godebug.toml`; `strings.toml` gains `ContainsAny`; and
+`etc/update-goose-new.py`'s package list. No step rule, no `GoInstruction`.
 
-## 6. How the specs state it
+## 6. How the specs state it (as implemented)
 
-* `crypto.rand.isInitialized` names the reader: `globalAddr Reader ↦□ crypto.rand.defaultReader`,
-  where `defaultReader := interface.mkOk crypto.internal.rand.reader.ty #(zero reader)`. This is
-  the user's "only the package's own reader", as `wp_Int`: a persistent points-to, so no verified
-  program assigns `Reader`, while the model still runs one that does (`Read`'s other branch is
-  translated).
+* `crypto.rand.isInitialized`: `globalAddr Reader ↦□ crypto.internal.rand.defaultReader`, where
+  `defaultReader := interface.ok defaultReaderOk`, `defaultReaderOk := interface.mk reader.ty
+  #(zero_val reader)`: only the package's own reader, a persistent points-to (no verified program
+  assigns `Reader`; the model still runs one that does, `Read`'s other branch being translated).
 * `crypto.internal.rand.reader.Read.spec`: `{isPkgInit crypto/internal/rand ∗ p ↦* xs}
-  r.Read(p) {RET (len xs, nil); ∃ ys, ⌜ys.length = xs.length⌝ ∗ p ↦* ys}`, for every value `r`.
-* A proved law for `io` clients, `crypto.rand.Reader_readerOk : isPkgInit crypto/rand ⊢
-  io.readerOk defaultReaderOk (fun _ _ => True) (fun _ => emp) (fun _ _ => False)`. With
-  `E = False`, `io.ReadFull.spec`'s `readFullRes` gives `n = len(p)` and `err = nil`.
-* `crypto.rand.Read.spec`: `{isPkgInit crypto/rand ∗ p ↦* xs} Read(p) {RET (len xs, nil); ∃ ys,
-  ⌜ys.length = xs.length⌝ ∗ p ↦* ys}`.
-* Internal: `drbg.Read`, `sysrand.Read` (over time's `AfterFunc`/`Timer.Stop` specs and the
-  overlay's), `fips140.CAST` (`Enabled` false: returns), `IsDefaultReader` (true for the default
-  reader), `fatal.spec` (postcondition `False`, as `syscall.Exit.spec`), and the initializers' specs
-  (`fips140`'s and `check`'s with `⌜GodebugFips140Off⌝`; `isPkgInit` of `fips140` holds
-  `Enabled ↦□ false`, `drbg`'s `testingReader ↦□ nil`).
+  r.Read(p) {RET (p.len, nil); ∃ ys, ⌜ys.length = xs.length⌝ ∗ p ↦* ys}`, for every value `r`.
+* The law for `io` clients, `crypto.internal.rand.wp_defaultReader_readerOk : isPkgInit
+  crypto/internal/rand ⊢ io.readerOk defaultReaderOk (fun _ _ => True) (fun _ => emp)
+  (fun _ _ => False)` (`Results.lean`, over `reader.Read`'s spec). With `E = False`,
+  `io.ReadFull.spec`'s `readFullRes` gives `n = len(p)` and `err = nil`.
+* `crypto.rand.Read.spec`: `{isPkgInit crypto/rand ∗ b ↦* xs} Read(b) {RET (b.len, nil); ∃ ys,
+  ⌜ys.length = xs.length⌝ ∗ b ↦* ys}`: its `fatal` branch is unreachable, as the default reader's
+  branch sets no error.
+* Internal: `drbg.Read` (no testing reader, `Enabled` false), `sysrand.Read` (over
+  `gomodel.Choose`, `ChooseUint64` and `syscall.Exit`), `fips140.CAST` (a name with none of `,#=:`
+  and `Enabled` false: returns), `strings.ContainsAny`, `IsDefaultReader` (true for the default
+  reader), `fips140deps/godebug.Value` (for `"#fips140"`), and the initializers' specs
+  (`crypto/internal/{fips140, fips140/drbg, rand}`'s and `crypto/rand`'s take
+  `godebugFips140 = "" ∨ godebugFips140 = "off"`; `isPkgInit` of `fips140` holds `Enabled ↦□ false`,
+  `drbg`'s `testingReader ↦□ nil`, `crypto/internal/rand`'s `Reader ↦□ defaultReader`).
 * `crypto.rand.Int.spec` is unchanged.
 
-## 7. Tests and evidence
+## 7. Tests and evidence (as implemented)
 
-* Semantics witness (`Semantics-Witness:`): a goose example `goose/testdata/examples/cryptorand`
-  (`Fill` above, and `rand.Read` of a 16-byte slice), translated, with its proof in
-  `Perennial/Proof/.../cryptorand/` (each function verified panic-free).
+* Semantics witness (`Semantics-Witness:`): the goose example `goose/testdata/examples/cryptorand`
+  (`Fill`: `io.ReadFull(rand.Reader, b)` of a 16-byte slice; `Read`: `rand.Read` of one), translated,
+  with its proofs in `Perennial/Proof/github_com/mit_pdos/perennial/goose/testdata/examples/cryptorand/`
+  (both verified panic-free, under the `fips140` condition for the initialization).
   `Real-use: etcd-grove:github.com/google/uuid.NewRandomFromReader` (v1.3.1, translated in step 3).
-* Go evidence, `goose/model/cryptorand/` (tests beside the models, as `goose/model/runtime/exit_test.go`):
-  `TestReadFillsAll` (`rand.Read` and `rand.Reader.Read` return `len(p), nil` for sizes 0, 1, 16,
-  4096, 1<<20; Go's documentation, `rand.go`: "It never returns an error, and always fills b
-  entirely"); `TestFatalEndsProgram` (a subprocess with a replaced failing `Reader`: `fatal error:`,
-  status 2, no deferred function, no `recover`: the claim of `fatal.impl`);
-  `TestFips140PuregoPanicsAtStart` (a subprocess built `-tags purego` under each `fips140` setting:
-  panics at start but for unset and `off`: the claim behind translating `fips140.init.0`/`check.init.0`
-  and `GodebugFips140Off`). The overlay's coverage is structural (every byte string, either outcome).
-* `docs/KNOWN_LIMITATIONS.md`: "Program exit" gains the fatal errors modelled as an exit; a new
-  "crypto/rand" entry: the distribution and uniqueness are not modelled; the `/dev/urandom` fallback
-  and the kernel's errors are covered only as "some error, then exit"; a replaced `Reader` is
-  modelled but outside the specs; builds with `GOEXPERIMENT=boringcrypto` are not covered (goose
-  translates the build without it). README "Platform" says the last (beside `purego`), and
-  "Environment premise (GODEBUG fips140)" is updated: the initializers now run.
+* Go evidence, `goose/model/cryptorand/cryptorand_test.go`, passing on go1.26.11 and go1.27.3
+  (linux/amd64): `TestReadFillsAll` (`rand.Read`, `rand.Reader.Read` and `io.ReadFull(rand.Reader)`
+  return `len(p), nil` for sizes 0, 1, 16, 4096, 1<<20); `TestFatalEndsProgram` (a replaced failing
+  `Reader`: `fatal error:`, status 2, no deferred function, no `recover`: the runtime's `fatal`,
+  which `sysrand.fatal` is too, behaves as the overlay's `syscall.Exit(2)`); `TestFips140PuregoStart`
+  (built `-tags purego`: runs for unset and `off`, panics before `main` for `on`, `only`, `debug`
+  and an unknown value). The overlay's coverage is structural (every byte string, either outcome).
+* `docs/KNOWN_LIMITATIONS.md`: "Program exit" says `sysrand.Read`'s model exits; a new "crypto/rand"
+  section. README: "Platform" (no BoringCrypto build), "Environment premise (GODEBUG `fips140`)"
+  (the condition, `fips140`'s `init` now run) and the trusted-initializer list (`crypto/rand.Reader`
+  translated).
 
-## 8. Open questions
+## 8. Decisions (were the open questions)
 
-* **Q1 (main).** In A, `GodebugFips140Off` becomes a premise of `crypto/rand`'s initialization, so of
-  swiftpaxos's top-level theorem through uuid. This is faithful (Go panics at start otherwise), and
-  it closes today's documented gap for `crypto/rand`. Accept it, or choose B, which keeps the gap and
-  needs no premise?
-* **Q2.** The `sysrand.read` overlay (no premise), or A′: `unix.GetRandom` overlaid as R2's innermost
-  unit, plus an opaque environment premise that getrandom is available?
-* **Q3.** P0 (`println` in goose and the semantics) as its own preceding branch, or a trusted no-op
-  `warnBlocked` by the user's decision?
-* **Q4.** `crypto/rand.Int` is an inherited trusted entry that goose translates (over untranslated
-  `math/big` methods). Leave it for a separate item, as proposed?
-* **Q5.** Is the AngelicExit reading of `fatal` (a fatal error ends a run counted safe) the intended
-  "not covered"?
+* **Q1.** A, with the condition `godebugFips140 = "" ∨ godebugFips140 = "off"` on the initial state,
+  stated plainly (no `GodebugFips140Off` in new specs; the existing definition is left for
+  `crypto/sha1`'s specs).
+* **Q2.** Neither: the overlay is of `sysrand.Read` (decision 2), with no premise.
+* **Q3.** No P0 and no trusted `warnBlocked`: `Read`'s overlay replaces it; `CAST` is overlaid up to its
+  `Enabled` check and `check` is not translated (section 4).
+* **Q4.** `crypto/rand.Int` stays as it is.
+* **Q5.** No `AngelicExit` for `fatal`: it stays stuck; only `sysrand.Read`'s model exits.
 * Side note, outside this plan: `Golang/Defn/Predeclared.lean` has `def complex : GoString :=
   go!"close"`, which looks like a typo; nothing names `go.complex` today.
 
@@ -284,10 +250,11 @@ variables are translated if they are zero values or function values, or `[[skip]
 `NameSpace* = Must(Parse(const))`, whose initializers terminate without a panic and have no
 translated reader. Prove:
 
-* `NewRandom` over `io.ReadFull.spec` and `Reader_readerOk` (`rander ↦□ defaultReader`, from uuid's
+* `NewRandom` over `io.ReadFull.spec` and `wp_defaultReader_readerOk` (`rander ↦□ defaultReader`, from uuid's
   `isPkgInit`);
 * `New` over `Must`;
 * `UUID.ID` (`binary.BigEndian.Uint32(uuid[0:4])`).
 
-That retires `New`'s and `UUID.ID`'s axioms. Then bump the Perennial pin, and thread
-`GodebugFips140Off` (Q1) into the swiftpaxos statement.
+That retires `New`'s and `UUID.ID`'s axioms. Then bump the Perennial pin, and thread the condition
+`godebugFips140 = "" ∨ godebugFips140 = "off"` (Q1) into the swiftpaxos statement. `NewRandom`'s
+proof uses `crypto.internal.rand.wp_defaultReader_readerOk` (section 6).

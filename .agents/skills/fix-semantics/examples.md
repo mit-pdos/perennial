@@ -1708,3 +1708,40 @@ more defined than Go only shrinks trust, so it's inside what I decide. … Resta
 unnamed. Make the pointer rule apply only to unnamed pointer types; keep the `[under]` route
 only for identical underlying types." The diff goes to Upamanyu with the reflection packet's
 item 1.
+
+## Case 54 — ACCEPTED: `crypto/rand`'s reader, translated down to a Go model of `sysrand.Read` (branch `crypto-rand-reader/2026-12-01`)
+
+**Symptom.** Incomplete. `crypto/rand.Reader` was a trusted initializer storing an interface value
+of a type with no methods in the model (`crypto/internal/rand.reader`, untranslated), so
+`rand.Reader.Read(p)`, `io.ReadFull(rand.Reader, p)` and `rand.Read(p)` were stuck; google/uuid's
+`NewRandomFromReader` could not be translated from its real code.
+
+**Witness.** `goose/testdata/examples/cryptorand`: `io.ReadFull(rand.Reader, b)` and `rand.Read(b)`
+of a 16-byte `b`; Go (go1.26.11, `-tags purego`) returns `16, nil`.
+
+**Taken.** Translate the real code (`crypto/rand.{Read, Reader}`, `crypto/internal/rand`, `drbg.Read`
+and its `init`, `fips140`'s `init`, `strings.ContainsAny`), with: a Go model overlay of
+`crypto/internal/sysrand.Read` (arbitrary bytes into `b`, then return or `syscall.Exit(2)`), the one
+model of the entropy source; a Go model overlay of `fips140.CAST` (Go's body up to its `Enabled`
+check, then stuck, through a stub `stuck` trusted as `internal/gomodel.Stuck`'s model, since the go
+command lets `crypto/internal/fips140` import only `crypto/internal/...`); a trusted
+`fips140deps/godebug.Value.impl` for `"#fips140"` (`godebugFips140` or `""`); `check` not translated
+(FIPS 140-3 mode: the model is stuck in `drbg`'s `init` where Go panics in `check`'s); two skip
+entries (`cryptocustomrand`, `failfipscast`). `crypto/rand.Reader.init` and `internalReader.ty`
+removed. Cost: no goose branch, no semantics rule; two overlays (about 15 lines of Go), two
+trusted `.impl`s (about 10 lines of Lean). The initialization's specs take the condition on the
+initial state `godebugFips140 = "" ∨ godebugFips140 = "off"`.
+
+**Not taken.** P0, a `println` rule in goose and the semantics (a rule at every arity had made
+the semantics inconsistent for `min`/`max`, #718); a generic `AngelicExit` model of the runtime's
+`fatal`; an overlay of `sysrand.read` (which keeps Go's `fatal` reachable) or of `unix.GetRandom`
+with an availability premise; an overlay of `drbg.Read` (B: keeps the FIPS-mode gap of the
+untranslated initializers); a named premise `GodebugFips140Off` in the new specs.
+
+**Why.** Upamanyu (2026-12-01): plan A, translating the real code; such conditions are
+"conditions on the machines' initial state, written plainly over `crypto.fips140.godebugFips140`
+... with no intermediate definition"; the one trusted model of the entropy source is a Go
+overlay of `sysrand.Read` itself; `fatal` gets no model anywhere, because a future `fatal` call
+might signal a bug (a call stays stuck, and `crypto/rand.Read`'s is proved unreachable for the
+default reader); no `println` rule: find the smallest form for the FIPS-mode printers that needs
+none.

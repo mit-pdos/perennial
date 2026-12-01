@@ -758,6 +758,30 @@ Witness: `goose/model/runtime/exit_test.go` (`TestExitEndsProgram`: after `os.Ex
 the deferred function nor the other goroutine runs, status 3). `README.md`, "Program exit", says
 the same.
 
+The Go model of `crypto/internal/sysrand.Read` (`goose/model/overlay/crypto/internal/sysrand`)
+ends the process the same way (`syscall.Exit(2)`) where Go's `Read` ends it with a fatal error
+(the runtime's `fatal`: status 2, no deferred function, no `recover`;
+`goose/model/cryptorand/cryptorand_test.go`, `TestFatalEndsProgram`): a failed read of the kernel's
+random source is a run the theorems count as safe. Other calls of the runtime's `fatal`
+(`crypto/rand.fatal`, `crypto/internal/fips140.fatal`) have no model: a call is stuck.
+
+## crypto/rand
+
+- **The bytes are arbitrary.** The model of the kernel's random source (`sysrand.Read`) writes
+  an arbitrary byte to each element: their distribution, and the uniqueness of what is drawn
+  from them (a UUID, a key), are not modelled, so no theorem says anything about them.
+- **Only the default reader is specified.** `crypto/rand.Read` is translated with both of Go's
+  branches, but its spec (and `crypto/internal/rand.defaultReader_readerOk`) holds only while
+  `Reader` holds the package's own reader (`crypto.rand.isInitialized`); a program that assigns
+  `crypto/rand.Reader` is outside the specs (Go's `Read` then ends the process on the replaced
+  reader's error, a call of the unmodelled `fatal`, stuck).
+- **FIPS 140-3 mode is stuck, not a panic.** `crypto/internal/fips140/check`'s `init`, which with
+  `purego` panics in FIPS 140-3 mode, is not run by the model; the model is stuck in `drbg`'s
+  `init` instead (the Go model of `fips140.CAST`). Both are failures, so no theorem covers such a
+  run; the specs take `godebugFips140 = "" ∨ godebugFips140 = "off"` as a hypothesis.
+- **Not modelled:** the one-minute timer of `sysrand.Read` and its message on standard error, and
+  BoringCrypto builds (`README.md`, "Platform").
+
 ## The step bound of the adequacy theorems
 
 Not unsound, but hard to read. Every adequacy theorem (`goose_adequacy`,
