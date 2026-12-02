@@ -98,6 +98,27 @@ def directIfaceN : Nat → go.GoType → Option Bool
     | u => (go.kindOf u).map directKind
 
 
+/-- The kinds whose types are not comparable: `Func` (19), `Map` (21), `Slice` (23). -/
+def incomparableKind (k : Nat) : Bool := decide (k = 19 ∨ k = 21 ∨ k = 23)
+
+/-- `isComparable(t)` (the model's of `rtype.Comparable`, `internal/reflectlite/type.go`) for
+the type `t`, computed with at most `n` nested calls: none when `n` is too small, or a type it
+reaches is `go.layoutModelled` (its kind is stuck) or has no kind, or a struct's field count is
+not below `2^63` (the model's loop counter is a Go `int`).
+* an array: whether its element type is comparable (whatever its length);
+* a struct: whether all its fields' types are comparable;
+* another type: whether its kind is not an `incomparableKind`. -/
+def comparableN : Nat → go.GoType → Option Bool
+  | 0, _ => none
+  | n + 1, t =>
+    if go.layoutModelled t then none else
+    match underlying t with
+    | go.ArrayType _ e => comparableN n e
+    | go.StructType fs =>
+      if fs.length < 2 ^ 63 then allTrue (fs.map fun f => comparableN n (go.fieldDeclType f))
+      else none
+    | u => (go.kindOf u).map fun k => !incomparableKind k
+
 omit [GooseExts] [GoLocalContext] go_gctx [GoSemanticsFunctions] in
 /-- Only an array type has kind `Array`, and only a struct type kind `Struct`. -/
 theorem kindOf_ne_17_25 {u : go.GoType} {k : Nat} (hk : go.kindOf u = some k)
@@ -134,6 +155,26 @@ theorem notLayoutModelled_of_zeroSizeN {t : go.GoType} {n : Nat} {b : Bool}
   cases hm : go.layoutModelled t
   · rfl
   · rw [zeroSizeN_layoutModelled n hm] at h; cases h
+
+omit go_gctx in
+theorem comparableN_layoutModelled {t : go.GoType} (n : Nat) (h : go.layoutModelled t = true) :
+    comparableN n t = none := by
+  cases n <;> simp [comparableN, h]
+
+omit go_gctx in
+/-- A type with a `comparableN` is not `go.layoutModelled`. -/
+theorem notLayoutModelled_of_comparableN {t : go.GoType} {n : Nat} {b : Bool}
+    (h : comparableN n t = some b) : go.layoutModelled t = false := by
+  cases hm : go.layoutModelled t
+  · rfl
+  · rw [comparableN_layoutModelled n hm] at h; cases h
+
+omit go_gctx in
+/-- A pointer type is comparable. -/
+theorem comparableN_pointer (n : Nat) (T : go.GoType) [go.PointerType T ↓u go.PointerType T] :
+    comparableN (n + 1) (go.PointerType T) = some true := by
+  have h : underlying (go.PointerType T) = go.PointerType T := go.is_underlying
+  simp [comparableN, h, go.layoutModelled, go.kindOf, incomparableKind]
 
 omit go_gctx in
 /-- The type of a kind other than `Array` and `Struct`: `directIfaceN` is its kind's

@@ -78,11 +78,6 @@ func (t rtype) Out(i int) Type {
 	panic("unreachable")
 }
 
-func (t rtype) Comparable() bool {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 // value.go
 
 func (v Value) Len() int {

@@ -489,6 +489,48 @@ theorem ctxValue_mono (x : GoInterfaceOk) (k : GoInterface) (R R' : GoInterface 
   iapply ctxChain_mono k R R' h l x
   iexact Hch
 
+/-- Comparing a key with one of another dynamic type (or with `nil`) does not compare values. -/
+theorem keyEqOk_of_ty_ne (k key : GoInterface)
+    (hk : ∀ ki kk : GoInterfaceOk, k = GoInterface.ok ki → key = GoInterface.ok kk →
+      ki.ty ≠ kk.ty) :
+    ⊢ keyEqOk (GF := GF) k key := by
+  unfold keyEqOk
+  iintro !> %ki %kk %Φ %h
+  obtain ⟨h1 | h1, h2⟩ := h
+  · exact absurd h2 (hk ki kk h1.1 h1.2)
+  · exact absurd h2.symm (hk kk ki h1.1 h1.2)
+
+/-- Comparing two keys of the same dynamic type `t`, holding values `#a` and `#b` of a Lean type
+`V` (`#·` injective on it), does not panic when `t` is comparable and its `==` is equality of
+values (as for pointers, integers, strings, and structs of such fields; not floats). -/
+theorem keyEqOk_of_go_eq {V : Type} [DecidableEq V] (t : go.GoType) (a b : V)
+    (hinj : Function.Injective (intoVal (V := V)))
+    (hchk : ⟦CheckComparable t, #()⟧ ⤳ #())
+    (heq : ∀ x y : V, PureWp (GF := GF) True (App (Val (GoInstruction (GoOp GoEquals t)))
+      (Val (PairV #x #y))) (Val #(decide (x = y)))) :
+    ⊢ keyEqOk (GF := GF) (interface.mkOk t #a) (interface.mkOk t #b) := by
+  haveI := hchk
+  haveI := heq
+  have hdec : ∀ x y : V, decide ((#x : val) = #y) = decide (x = y) := by
+    intro x y
+    by_cases h : x = y
+    · subst h; simp
+    · have : ¬ (#x : val) = #y := fun e => h (hinj e)
+      simp [h, this]
+  unfold keyEqOk
+  iintro !> %ki %kk %Φ %h HΦ
+  obtain ⟨h1 | h1, -⟩ := h
+  · obtain ⟨h1a, h1b⟩ := h1
+    cases h1a; cases h1b
+    simp only [hdec]
+    wp_auto
+    iapply HΦ
+  · obtain ⟨h1a, h1b⟩ := h1
+    cases h1a; cases h1b
+    simp only [hdec]
+    wp_auto
+    iapply HΦ
+
 /-- **L1: `Background()` answers `nil` at every key.** -/
 theorem ctxValue_background (k : GoInterface) :
     ⊢ ctxValue (GF := GF) backgroundCtxVal k (· = interface.nil) := by

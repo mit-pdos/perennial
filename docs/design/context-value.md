@@ -88,9 +88,10 @@ instead of calling `value` again.
 - **L3, `*timerCtx`.** The same, through the embedded `cancelCtx`'s `Context` field (`tcc c`, which
   `timerCtx.cancel.spec` already reads read-only). The `Value` method is the promoted
   `(*cancelCtx).Value`.
-- **L4, `*valueCtx`** (for `WithValue`, which `lean` does not translate: `context.toml`'s
-  `!WithValue`). The law is stated over its fields, so that whatever produces a `valueCtx` (a
-  client's trust-boundary spec of `WithValue` today, a translation later) only states the fields:
+- **L4, `*valueCtx`** (for `WithValue`, translated with its body over the model of
+  `reflectlite`'s `rtype.Comparable`; `WithValue.spec` gives the three fields `↦□` for a non-nil
+  parent and a non-nil key of a comparable type, `comparableN`). The law is stated over its
+  fields, so that whatever produces a `valueCtx` only states the fields:
   `valueCtxFields p parent key val ∗ ⌜safe to compare k with key⌝ ∗ ⌜k = key → R val⌝ ∗
   (⌜k ≠ key⌝ -∗ ctxValue parent k R) ⊢ ctxValue (interface.mk (ptr valueCtx.ty) #p) k R`.
   - `valueCtxFields` is the three fields read-only, plus `key`'s comparability (`WithValue` panics
@@ -175,7 +176,9 @@ bug, with the user's sign-off. It is not part of this proposal.
   pointer value, so a non-`*int` key is what is needed and what every client key is.
 - L4's comparison premise `keyEqOk k key` is stated at the comparison's own step
   (`CheckComparable t ;; GoOp GoEquals t (v, v')`) for both orders, the form the interface rule
-  reduces `==` on two `any`s of the same dynamic type to.
+  reduces `==` on two `any`s of the same dynamic type to. `keyEqOk_of_ty_ne` gives it for keys of
+  different dynamic types, `keyEqOk_of_go_eq` for two keys of one type whose `==` is equality of
+  values.
 - The constructors' posts gain `ctxValueFrom parent ctx'` (`□ ∀ k R, ⌜notIntPtrKey k⌝ -∗ ctxValue
   parent k R -∗ ctxValue ctx' k R`): `WithCancel.spec`, `wp_WithCancel_any`,
   `wp_WithCancel_Background` (`parent = backgroundCtxVal`, with `ctxValue_background`),

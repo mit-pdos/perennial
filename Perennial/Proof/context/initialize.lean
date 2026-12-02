@@ -8,6 +8,7 @@ public import Perennial.Spec.time.initialize
 public import Perennial.Spec.sync.atomic.initialize
 public import Perennial.Spec.sync.initialize
 public import Perennial.Spec.errors.initialize
+public import Perennial.Spec.internal.reflectlite.initialize
 public import Perennial.Proof.context.NewErrorString
 
 @[expose] public section
@@ -31,6 +32,7 @@ theorem context.initialize'.wp_proof
     (wp_time_init : time.initialize'.spec (GF := GF) (hG := hG))
     (wp_atomic_init : sync.atomic.initialize'.spec (GF := GF) (hG := hG))
     (wp_sync_init : sync.initialize'.spec (GF := GF) (hG := hG))
+    (wp_reflectlite_init : internal.reflectlite.initialize'.spec (GF := GF) (hG := hG))
     (wp_errors_init : errors.initialize'.spec (GF := GF) (hG := hG)) :
     context.initialize'.spec (GF := GF) (hG := hG) :=
   fun get_is_pkg_init Hinit => by
@@ -44,9 +46,10 @@ theorem context.initialize'.wp_proof
   wp_apply wp_GlobalAlloc (V := sync.atomic.Int32) goroutines sync.atomic.Int32.ty as Hgo
   wp_apply wp_GlobalAlloc (V := GoInterface) DeadlineExceeded go.error as HDE
   wp_apply wp_GlobalAlloc (V := GoInterface) Canceled go.error as HC
-  wp_apply wp_time_init _ Hinit.2.2.2.2.1 $$ Hown as ⟨Hown, #H1⟩
-  wp_apply wp_atomic_init _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #H2⟩
-  wp_apply wp_sync_init _ Hinit.2.2.1 $$ Hown as ⟨Hown, #H3⟩
+  wp_apply wp_time_init _ Hinit.2.2.2.2.2.1 $$ Hown as ⟨Hown, #H1⟩
+  wp_apply wp_atomic_init _ Hinit.2.2.2.2.1 $$ Hown as ⟨Hown, #H2⟩
+  wp_apply wp_sync_init _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #H3⟩
+  wp_apply wp_reflectlite_init _ Hinit.2.2.1 $$ Hown as ⟨Hown, #H5⟩
   wp_apply wp_errors_init _ Hinit.2.1 $$ Hown as ⟨Hown, #H4⟩
   wp_apply wp_New_errorString as %x ⟨#Hs, _⟩
   wp_apply chan.wp_make1 (V := Unit) as %ch %γ ⟨#His_ch, %Hcap, Hch⟩

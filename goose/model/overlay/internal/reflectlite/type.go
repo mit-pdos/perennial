@@ -134,6 +134,32 @@ func (t rtype) Elem() Type {
 	return toType(elem(t.t))
 }
 
+// MODEL: real's is t.Equal != nil: gc gives a type an equality function
+// exactly when the Go spec makes the type comparable. A function, map or
+// slice type is not; an array type is when its element type is (whatever its
+// length); a struct type is when every field's type is (blank fields too);
+// a type of another kind (boolean, numeric, string, pointer, channel,
+// interface, unsafe.Pointer) is.
+func (t rtype) Comparable() bool {
+	return isComparable(t.t)
+}
+
+func isComparable(t any) bool {
+	switch Kind(reflectcore.TypeKind(t)) {
+	case abi.Func, abi.Map, abi.Slice:
+		return false
+	case abi.Array:
+		return isComparable(reflectcore.TypeElem(t))
+	case abi.Struct:
+		for i := 0; i < reflectcore.TypeNumField(t); i++ {
+			if !isComparable(reflectcore.TypeFieldType(t, i)) {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 // TypeOf returns the reflection Type that represents the dynamic type of i.
 // If i is a nil interface value, TypeOf returns nil.
 func TypeOf(i any) Type {

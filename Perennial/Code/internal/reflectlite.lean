@@ -100,6 +100,9 @@ noncomputable def toRType [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def elem [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectlite.elem"
 
+noncomputable def isComparable [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectlite.isComparable"
+
 noncomputable def TypeOf [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectlite.TypeOf"
 
@@ -230,10 +233,92 @@ noncomputable def rtype.Elem.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore Type'.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "$res0"))))))
 
+/-- MODEL: real's is t.Equal != nil: gc gives a type an equality function
+    exactly when the Go spec makes the type comparable. A function, map or
+    slice type is not; an array type is when its element type is (whatever its
+    length); a struct type is when every field's type is (blank fields too);
+    a type of another kind (boolean, numeric, string, pointer, channel,
+    interface, unsafe.Pointer) is.
+
+    go: type.go:143:16 -/
+noncomputable def rtype.Comparable.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc rtype.ty))) (Var "t"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef rtype.ty go!"t"))) (Var "t")))
+  (App (App (Val (GoInstruction (FuncResolve isComparable []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- go: type.go:147:6 -/
+noncomputable def isComparable.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (Var "t"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$sw" (App (Val (GoInstruction (Convert go.int Kind.ty))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0"))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val #(W8 23)))) (Val #true) (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val #(W8 21)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val #(W8 19))))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val #(W8 17))))
+  (Let "$r0" (Let "$a0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve isComparable []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val #(W8 25))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeNumField []))) (Val #())) (Var "$a0"))))))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeFieldType []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val (GoInstruction (FuncResolve isComparable []))) (Val #())) (Var "$a0"))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #())))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
 /-- TypeOf returns the reflection Type that represents the dynamic type of i.
     If i is a nil interface value, TypeOf returns nil.
 
-    go: type.go:139:6 -/
+    go: type.go:165:6 -/
 noncomputable def TypeOf.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "i"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Type'.ty))) (App (Val (GoInstruction (GoZeroVal Type'.ty))) (Val #())))
@@ -259,7 +344,7 @@ noncomputable def TypeOf.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "$res0")))))
 
-/-- go: type.go:149:16 -/
+/-- go: type.go:175:16 -/
 noncomputable def rtype.Implements.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam "u"
@@ -291,7 +376,7 @@ noncomputable def rtype.Implements.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
-/-- go: type.go:159:16 -/
+/-- go: type.go:185:16 -/
 noncomputable def rtype.AssignableTo.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam "u"
@@ -335,7 +420,7 @@ noncomputable def rtype.AssignableTo.impl [GooseExts] [GoGlobalContext] : val :=
     set with T's as real's merge walk over the two method tables does. An
     interface V is not modelled.
 
-    go: type.go:174:6 -/
+    go: type.go:200:6 -/
 noncomputable def implements.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "T"
   (Lam "V"
@@ -391,7 +476,7 @@ noncomputable def implements.impl [GooseExts] [GoGlobalContext] : val :=
     tags), and Interface, which are not modelled. Equal underlying types are
     not modelled.
 
-    go: type.go:201:6 -/
+    go: type.go:227:6 -/
 noncomputable def directlyAssignable.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "T"
   (Lam "V"
@@ -466,7 +551,7 @@ noncomputable def directlyAssignable.impl [GooseExts] [GoGlobalContext] : val :=
     that TypeIdentByName holds of and that is not the unnamed pointer type to
     its element type.
 
-    go: type.go:232:6 -/
+    go: type.go:258:6 -/
 noncomputable def isDefined.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -500,7 +585,7 @@ noncomputable def isDefined.impl [GooseExts] [GoGlobalContext] : val :=
     function takes care of ensuring that multiple *rtype for the same
     type are coalesced into a single Type.
 
-    go: type.go:244:6 -/
+    go: type.go:270:6 -/
 noncomputable def toType.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Type'.ty))) (App (Val (GoInstruction (GoZeroVal Type'.ty))) (Val #())))
@@ -533,7 +618,7 @@ noncomputable def toType.impl [GooseExts] [GoGlobalContext] : val :=
     fields are zero-size (a zero-size last field pads the struct). No type of
     the model is not-in-heap. (reflect's model has the same function.)
 
-    go: type.go:258:6 -/
+    go: type.go:284:6 -/
 noncomputable def isDirectIface.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -621,7 +706,7 @@ noncomputable def isDirectIface.impl [GooseExts] [GoGlobalContext] : val :=
 /-- MODEL: whether t's type has size zero: an array of length zero or of a
     zero-size element, or a struct of zero-size fields.
 
-    go: type.go:281:6 -/
+    go: type.go:307:6 -/
 noncomputable def isZeroSize.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -1461,12 +1546,15 @@ class rtype.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   method_set : go.MethodSetIs rtype.ty [(go!"AssignableTo", (some (go.signature.Signature [Type'.ty] false [go.bool]))), (go!"Comparable", (some (go.signature.Signature [] false [go.bool]))), (go!"Elem", (some (go.signature.Signature [] false [Type'.ty]))), (go!"Implements", (some (go.signature.Signature [Type'.ty] false [go.bool]))), (go!"In", (some (go.signature.Signature [go.int] false [Type'.ty]))), (go!"Key", (some (go.signature.Signature [] false [Type'.ty]))), (go!"Kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"Len", (some (go.signature.Signature [] false [go.int]))), (go!"Name", (some (go.signature.Signature [] false [go.string]))), (go!"NumField", (some (go.signature.Signature [] false [go.int]))), (go!"NumIn", (some (go.signature.Signature [] false [go.int]))), (go!"NumMethod", (some (go.signature.Signature [] false [go.int]))), (go!"NumOut", (some (go.signature.Signature [] false [go.int]))), (go!"Out", (some (go.signature.Signature [go.int] false [Type'.ty]))), (go!"PkgPath", (some (go.signature.Signature [] false [go.string]))), (go!"Size", (some (go.signature.Signature [] false [go.uintptr]))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"internal/reflectlite.tok", (some (go.signature.Signature [] false [go.any])))]
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType rtype.ty) [(go!"AssignableTo", (some (go.signature.Signature [Type'.ty] false [go.bool]))), (go!"Comparable", (some (go.signature.Signature [] false [go.bool]))), (go!"Elem", (some (go.signature.Signature [] false [Type'.ty]))), (go!"Implements", (some (go.signature.Signature [Type'.ty] false [go.bool]))), (go!"In", (some (go.signature.Signature [go.int] false [Type'.ty]))), (go!"Key", (some (go.signature.Signature [] false [Type'.ty]))), (go!"Kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"Len", (some (go.signature.Signature [] false [go.int]))), (go!"Name", (some (go.signature.Signature [] false [go.string]))), (go!"NumField", (some (go.signature.Signature [] false [go.int]))), (go!"NumIn", (some (go.signature.Signature [] false [go.int]))), (go!"NumMethod", (some (go.signature.Signature [] false [go.int]))), (go!"NumOut", (some (go.signature.Signature [] false [go.int]))), (go!"Out", (some (go.signature.Signature [go.int] false [Type'.ty]))), (go!"PkgPath", (some (go.signature.Signature [] false [go.string]))), (go!"Size", (some (go.signature.Signature [] false [go.uintptr]))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"internal/reflectlite.tok", (some (go.signature.Signature [] false [go.any])))]
   AssignableTo_unfold : MethodUnfold rtype.ty go!"AssignableTo" rtype.AssignableTo.impl
+  Comparable_unfold : MethodUnfold rtype.ty go!"Comparable" rtype.Comparable.impl
   Elem_unfold : MethodUnfold rtype.ty go!"Elem" rtype.Elem.impl
   Implements_unfold : MethodUnfold rtype.ty go!"Implements" rtype.Implements.impl
   Kind_unfold : MethodUnfold rtype.ty go!"Kind" rtype.Kind.impl
   tok_unfold : MethodUnfold rtype.ty go!"tok" rtype.tok.impl
   ptr_AssignableTo_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"AssignableTo" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve rtype.ty go!"AssignableTo"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
+  ptr_Comparable_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"Comparable" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve rtype.ty go!"Comparable"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
   ptr_Elem_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"Elem" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve rtype.ty go!"Elem"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
   ptr_Implements_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"Implements" (LamV "$r"
@@ -1483,11 +1571,13 @@ attribute [instance] rtype.TypeAssumptions.type_repr
   rtype.TypeAssumptions.method_set
   rtype.TypeAssumptions.ptr_method_set
   rtype.TypeAssumptions.AssignableTo_unfold
+  rtype.TypeAssumptions.Comparable_unfold
   rtype.TypeAssumptions.Elem_unfold
   rtype.TypeAssumptions.Implements_unfold
   rtype.TypeAssumptions.Kind_unfold
   rtype.TypeAssumptions.tok_unfold
   rtype.TypeAssumptions.ptr_AssignableTo_unfold
+  rtype.TypeAssumptions.ptr_Comparable_unfold
   rtype.TypeAssumptions.ptr_Elem_unfold
   rtype.TypeAssumptions.ptr_Implements_unfold
   rtype.TypeAssumptions.ptr_Kind_unfold
@@ -1694,6 +1784,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   ValueError_instance : ValueError.TypeAssumptions
   toRType_unfold : FuncUnfold toRType [] toRType.impl
   elem_unfold : FuncUnfold elem [] elem.impl
+  isComparable_unfold : FuncUnfold isComparable [] isComparable.impl
   TypeOf_unfold : FuncUnfold TypeOf [] TypeOf.impl
   implements_unfold : FuncUnfold implements [] implements.impl
   directlyAssignable_unfold : FuncUnfold directlyAssignable [] directlyAssignable.impl
@@ -1716,6 +1807,7 @@ attribute [instance] Assumptions.Type_instance
   Assumptions.ValueError_instance
   Assumptions.toRType_unfold
   Assumptions.elem_unfold
+  Assumptions.isComparable_unfold
   Assumptions.TypeOf_unfold
   Assumptions.implements_unfold
   Assumptions.directlyAssignable_unfold

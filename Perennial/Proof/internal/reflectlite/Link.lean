@@ -21,11 +21,13 @@ public import Perennial.Proof.internal.reflectlite.elem
 public import Perennial.Proof.internal.reflectlite.flag__kind
 public import Perennial.Proof.internal.reflectlite.implements
 public import Perennial.Proof.internal.reflectlite.initialize
+public import Perennial.Proof.internal.reflectlite.isComparable
 public import Perennial.Proof.internal.reflectlite.isDefined
 public import Perennial.Proof.internal.reflectlite.isDirectIface
 public import Perennial.Proof.internal.reflectlite.isZeroSize
 public import Perennial.Proof.internal.reflectlite.packEface
 public import Perennial.Proof.internal.reflectlite.rtype__AssignableTo
+public import Perennial.Proof.internal.reflectlite.rtype__Comparable
 public import Perennial.Proof.internal.reflectlite.rtype__Elem
 public import Perennial.Proof.internal.reflectlite.rtype__Implements
 public import Perennial.Proof.internal.reflectlite.rtype__Kind
@@ -40,6 +42,7 @@ namespace Perennial
 
 open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 open reflect (directIfaceN zeroSizeN allTrue directKind)
+open reflect (comparableN allTrue incomparableKind)
 
 section link
 variable [GooseExts] [GooseSemantics] [GooseInterp]
@@ -108,8 +111,14 @@ theorem internal.reflectlite.wp_elem [HasExt reflectExt] : internal.reflectlite.
 theorem internal.reflectlite.wp_initialize' : internal.reflectlite.initialize'.spec (GF := GF) (hG := hG) :=
   internal.reflectlite.initialize'.wp_proof internal.abi.wp_initialize' internal.gomodel.wp_initialize' internal.reflectcore.wp_initialize'
 
+theorem internal.reflectlite.wp_isComparable [HasExt reflectExt] : internal.reflectlite.isComparable.spec (GF := GF) (hG := hG) :=
+  internal.reflectlite.isComparable.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType
+
 theorem internal.reflectlite.rtype.wp_AssignableTo [HasExt reflectExt] : internal.reflectlite.rtype.AssignableTo.spec (GF := GF) (hG := hG) :=
   internal.reflectlite.rtype.AssignableTo.wp_proof internal.reflectlite.wp_directlyAssignable internal.reflectlite.wp_implements
+
+theorem internal.reflectlite.rtype.wp_Comparable [HasExt reflectExt] : internal.reflectlite.rtype.Comparable.spec (GF := GF) (hG := hG) :=
+  internal.reflectlite.rtype.Comparable.wp_proof internal.reflectlite.wp_isComparable
 
 theorem internal.reflectlite.wp_toType : internal.reflectlite.toType.spec (GF := GF) (hG := hG) :=
   internal.reflectlite.toType.wp_proof internal.reflectlite.wp_toRType

@@ -22,8 +22,8 @@ variable [package_sem : context.Assumptions]
 
 /-- `context`'s package initialization (`wp_initialize'`).
 
-The initializer allocates the package's variables, initializes `errors`, `sync`,
-`sync/atomic` and `time`, sets `Canceled = errors.New("context canceled")`,
+The initializer allocates the package's variables, initializes `errors`,
+`internal/reflectlite`, `sync`, `sync/atomic` and `time`, sets `Canceled = errors.New("context canceled")`,
 `DeadlineExceeded = deadlineExceededError{}` and `closedchan = make(chan struct{})`, and runs
 `init()`, which closes `closedchan`. It establishes `isInit` (the `goroutines` counter in an
 invariant, the fixed `closedchan` and `Canceled`, whose dynamic types `*errors.errorString` and
