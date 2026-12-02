@@ -72,7 +72,7 @@ theorem crypto.internal.sysrand.Read.wp_proof
       · itrivial
       wp_for HT
       wp_for_post
-      itrivial
+      iframe
 
 end proof
 
