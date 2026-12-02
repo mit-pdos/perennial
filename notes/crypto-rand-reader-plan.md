@@ -147,6 +147,10 @@ func Read(b []byte) {
 }
 ```
 
+(Superseded 2026-12-02, branch `sysrand-noexit`: the exit branch is an empty loop `for { }`, with
+`AngelicExit`'s executions, so that the overlay imports no `syscall` and a program may translate a
+`syscall` of its own beside `crypto/rand`; the current text is in `rand.go`.)
+
 `goose/model/overlay/crypto/internal/fips140/cast.go` (`Perennial/Code/crypto/internal/fips140.toml`:
 `[model] replaces = ["CAST"]`, `trusted = ["stuck"]`):
 
