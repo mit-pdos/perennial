@@ -1031,6 +1031,10 @@ func (suite *GoTestSuite) TestIndexGenericString() {
 	suite.Equal(true, testIndexGenericString())
 }
 
+func (suite *GoTestSuite) TestSliceNonIntBounds() {
+	suite.Equal(true, testSliceNonIntBounds())
+}
+
 func (suite *GoTestSuite) TestFooBarMutation() {
 	suite.Equal(true, testFooBarMutation())
 }

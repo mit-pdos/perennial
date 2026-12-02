@@ -464,12 +464,13 @@ func (ctx *Ctx) maybeHandleSpecialBuiltin(s *ast.CallExpr) (glang.Expr, bool) {
 			return glang.NewCallExpr(
 				glang.NewCallExpr(glang.VerbatimExpr("FuncResolve"),
 					glang.VerbatimExpr("go.make2"), glang.ListExpr{ty}, glang.Tt),
-				ctx.expr(s.Args[1])), true
+				ctx.exprIntoType(s.Args[1], types.Typ[types.Int])), true
 		case 3:
 			return glang.NewCallExpr(
 				glang.NewCallExpr(glang.VerbatimExpr("FuncResolve"),
 					glang.VerbatimExpr("go.make3"), glang.ListExpr{ty}, glang.Tt),
-				ctx.expr(s.Args[1]), ctx.expr(s.Args[2])), true
+				ctx.exprIntoType(s.Args[1], types.Typ[types.Int]),
+				ctx.exprIntoType(s.Args[2], types.Typ[types.Int])), true
 		default:
 			ctx.nope(s, "Too many or too few arguments to make")
 			return glang.CallExpr{}, true
@@ -887,19 +888,19 @@ func (ctx *Ctx) sliceExpr(e *ast.SliceExpr) glang.Expr {
 			glang.VerbatimExpr("go.len"), glang.ListExpr{ty}, glang.Tt, glang.IdentExpr("$s"))
 	}
 
+	intTy := types.Typ[types.Int]
 	if e.Low != nil {
-		lowExpr = ctx.expr(e.Low)
+		lowExpr = ctx.exprIntoType(e.Low, intTy)
 	}
 	if e.High != nil {
-		highExpr = ctx.expr(e.High)
+		highExpr = ctx.exprIntoType(e.High, intTy)
 	}
 	if e.Max != nil {
-		highExpr = ctx.expr(e.High)
 		return glang.LetExpr{
 			Names:   []string{"$s"},
 			ValExpr: x,
 			Cont: glang.NewCallExpr(glang.VerbatimExpr("FullSlice"), ty,
-				glang.TupleExpr{glang.IdentExpr("$s"), lowExpr, highExpr, ctx.expr(e.Max)}),
+				glang.TupleExpr{glang.IdentExpr("$s"), lowExpr, highExpr, ctx.exprIntoType(e.Max, intTy)}),
 		}
 	} else {
 		return glang.LetExpr{

@@ -193,3 +193,17 @@ func testIndexGenericNamedBytes() bool {
 func testIndexGenericString() bool {
 	return indexBytesOrString("abc", 0) == 'a' && indexBytesOrString("abc", 2) == 'c'
 }
+
+func testSliceNonIntBounds() bool {
+	x := make([]byte, uint32(6), uint8(8))
+	var lo uint32 = 1
+	var hi int8 = 4
+	var max uint16 = 7
+	y := x[lo:hi]
+	z := x[lo:hi:max]
+	s := "hello"[lo:hi]
+	a := [5]uint64{1, 2, 3, 4, 5}
+	w := a[lo:]
+	return len(x) == 6 && cap(x) == 8 && len(y) == 3 && cap(y) == 7 &&
+		cap(z) == 6 && s == "ell" && len(w) == 4 && w[0] == 2
+}
