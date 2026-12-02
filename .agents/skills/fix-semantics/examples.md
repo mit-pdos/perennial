@@ -1745,3 +1745,31 @@ overlay of `sysrand.Read` itself; `fatal` gets no model anywhere, because a futu
 might signal a bug (a call stays stuck, and `crypto/rand.Read`'s is proved unreachable for the
 default reader); no `println` rule: find the smallest form for the FIPS-mode printers that needs
 none.
+
+## Case 55 — ACCEPTED: the Go models' exit primitive, `internal/gomodel.Exit` (branch `gomodel-exit/2026-12-02`)
+
+**Symptom.** Not a semantics bug: the Go model of `crypto/internal/sysrand.Read` ended its exit
+branch with `for { }` (branch `sysrand-noexit`), because `syscall.Exit(2)` imported Perennial's
+`syscall`, whose translation collides in Lean with a program's own (etcd-grove's declares
+`Perennial.syscall.Exit.impl` too). The executions were `AngelicExit`'s, but the Go text read as a
+liveness bug.
+
+**Witness.** `Perennial/Proof/crypto/internal/sysrand/Read.lean` (the exit branch's WP, through
+`internal.gomodel.wp_Exit`); real use etcd-grove's raft through `crypto/rand`
+(`lockedRand.Intn`).
+
+**Taken.** An exit primitive in `internal/gomodel`: `syscallExit(code int)`, a body-less
+`go:linkname` to `syscall.Exit` (the symbol the runtime's `syscall_Exit` pushes; gomodel cannot
+import `syscall`, which imports it), trusted, with model `AngelicExit`; `Exit(code int)`, translated
+Go over it, which the models call. `syscall.Exit.impl` is defined as
+`internal.gomodel.syscallExit.impl` (the same Go function), so `AngelicExit` is written once. The
+overlay calls `gomodel.Exit(2)`. Cost: no goose branch, no semantics rule; one trusted `.impl`
+(two lines), which replaces `syscall.Exit`'s; gomodel now imports `unsafe` (for the linkname), so
+its `initialize'` initializes `unsafe`.
+
+**Not taken.** `for { }` (the executions are right but the Go says "spin"); a trusted `Exit` with a
+Go body (goose translates `Exit`'s body, so R2 puts the trust on the body-less `syscallExit`); a
+`select {}` Go body (blocks in gc where Go exits).
+
+**Why.** Upamanyu (2026-12-02): a spin loop in Go code reads as a liveness problem; the model should
+say "exit" explicitly.
