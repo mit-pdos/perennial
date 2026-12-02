@@ -386,6 +386,13 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   where `Put` may drop its value and `Get` may ignore the pool. That is more
   nondeterministic than gc's pools, victim cache and GC clearing. The one primitive stub,
   `poolModelAt` (`TrustedCode/sync.lean`), converts `local` back to `*poolModel`.
+* **`unique.Make`.** A Go model (`goose/model/overlay/unique`): one table, never cleared, of
+  the canonical `*T` of every value `Make` has been given (all types, as `any`), under a
+  `sync.Mutex`, searched with the type assertion `e.(*T)` and `==`; `Handle` and `Value` are
+  translated. Go's per-type concurrent maps of weak pointers (`abi.Type`, `unsafe`, runtime
+  cleanups) drop an entry only once no handle holding it is reachable, which no comparison can
+  observe, and the clone Go stores is equal to the value. `Make` of a value whose `==` panics (an
+  interface holding an incomparable dynamic type) is stuck, where Go panics.
 * **`sync.Mutex`.** Goose translates `sync.Mutex` (`struct { _ noCopy; mu isync.Mutex }`)
   and its methods, which forward to `internal/sync.Mutex`. That `Mutex` is Go's type,
   translated, and its `Lock`, `TryLock` and `Unlock` are a Go model

@@ -54,6 +54,16 @@
 #                                     also compared with the real assembly
 #                                     and gc's ROUNDSD, without the overlay
 #                                     (goose/model/difftests)
+#   unique   TestMakeClonesStrings, TestHandleUnsafeString
+#                                     Make's model stores value itself, not a
+#                                     clone of its strings: it keeps the string
+#                                     value was cut from alive, and shares the
+#                                     bytes of a string unsafe.String made over
+#                                     a buffer the test changes later (the
+#                                     semantics has no unsafe.String: a string
+#                                     is an immutable value there)
+#            TestMakeAllocs           allocation counts: the model's table
+#                                     holds value as an any
 # internal/stringslite has no tests; bytes, internal/bytealg and internal/sync
 # run in full.
 # runtime, syscall: models that are choices (gomodel.Choose/ChooseUint64/ChooseString),
@@ -125,7 +135,7 @@ with open(path, "w") as f:
 PY
 }
 "$OUT/goose" model-overlay -configdir "$ROOT/Perennial/Code" -dir . -tags purego -o "$OUT/ov" \
-  strings bytes errors internal/stringslite internal/bytealg internal/sync sync time math
+  strings bytes errors internal/stringslite internal/bytealg internal/sync sync time math unique
 drop_reflect "$OUT/ov/overlay.json"
 # the choice models, in an overlay of their own
 "$OUT/goose" model-overlay -configdir "$ROOT/Perennial/Code" -dir . -tags purego -o "$OUT/ovc" \
@@ -136,6 +146,7 @@ run() { go test -vet=off -timeout 600s -overlay "$OUT/ov/overlay.json" -tags pur
 run strings -skip '^(TestSplit|ExampleSplit|TestBuilderGrow|TestBuilderAllocs|TestBuilderGrowSizeclasses|TestReplace|TestBuilderCopyPanic)$'
 run errors -skip '^TestIs$'
 run sync -skip '^(TestMutexMisuse|TestPool|TestPoolGC|TestPoolRelease)$'
+run unique -skip '^(TestMakeClonesStrings|TestHandleUnsafeString|TestMakeAllocs)$'
 # the models' own tests (goose/model/overlaytests: Cond.Wait without a signal blocks, ...)
 run ./model/overlaytests/
 run bytes internal/stringslite internal/bytealg internal/sync

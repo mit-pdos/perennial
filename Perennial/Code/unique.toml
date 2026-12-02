@@ -1,0 +1,24 @@
+# Handle and Handle.Value are the real Go, translated; Make is a Go model (goose/model/overlay/unique,
+# [model] below; its MODEL: comment says why it has at least Go's behaviours), over a table of its
+# own (modelMu, modelHandles). The real map (uniqueMaps, canonMap, clone, cloneSeq: abi.Type, unsafe,
+# weak pointers, runtime cleanups) is not translated: the model replaces its only user.
+translate = ["!*", "Handle", "Handle.Value",
+  # the declaration the model replaces (its Go, translated)
+  "Make",
+  # the model's own state
+  "modelMu", "modelHandles"]
+
+imports = ["!*", "sync"]
+
+[[skip]]
+names = ["singleStringClone", "zero", "uniqueMaps"]
+reason = """
+`singleStringClone` is `cloneSeq{stringOffsets: []uintptr{0}}` (clone.go): a composite literal of a
+constant slice; cannot panic, no effect beyond the variable. `zero` (a uintptr) and `uniqueMaps` (an
+isync.HashTrieMap) have no initializer (their zero values). All three are read only by the real
+Make and the code it calls (clone, makeCloneSeq, canonMap), which the model replaces and which are
+not translated."""
+
+[model]
+dir = "goose/model/overlay/unique"
+replaces = ["Make"]

@@ -411,6 +411,8 @@ def main():
             "fmt",
             "log",
             "encoding/binary",
+            "unique",
+            "net/netip",
             # added by their Go model overlays (Perennial/Code/internal/gomodel.toml,
             # Perennial/Code/internal/reflectcore.toml)
             "internal/gomodel",

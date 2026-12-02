@@ -1,0 +1,15 @@
+# ParseAddr (any string: an Addr or a parseAddrError) and what it reaches: parseIPv4,
+# parseIPv4Fields, parseIPv6 (over internal/bytealg's IndexByteString and internal/byteorder's
+# BEUint64), AddrFrom4, AddrFrom16, IPv6Unspecified, the error's Error (over strconv.Quote); the
+# accessors Is4, Is6, Zone, WithZone; and the package variables z0, z4, z6noz, whose initializers
+# call unique.Make. The rest of the package (formatting, prefixes, AddrPort, the uint128 bit
+# operations, the marshalers) is not translated.
+translate = ["!*", "Addr", "addrDetail", "uint128", "parseAddrError", "parseAddrError.Error",
+  "z0", "z4", "z6noz",
+  "ParseAddr", "parseIPv4", "parseIPv4Fields", "parseIPv6",
+  "AddrFrom4", "AddrFrom16", "IPv6Unspecified",
+  "Addr.Is4", "Addr.Is6", "Addr.Zone", "Addr.WithZone"]
+imports = ["!*", "internal/bytealg", "internal/byteorder", "strconv", "unique"]
+
+# translate the definitions of all type declarations goose supports
+translate_types = true
