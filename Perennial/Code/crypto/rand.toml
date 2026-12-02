@@ -1,6 +1,8 @@
-translate = ["!*"]
-imports = ["!*", "math/big", "io"]
+# `Reader` (`= rand.Reader`, crypto/internal/rand's `reader{}`) and `Read` (the default reader's
+# `drbg.Read`, or `io.ReadFull` of a replaced `Reader`) are translated. `fatal` (`go:linkname` to
+# the runtime's `fatal`, no Go body) is not: a call is stuck.
+translate = ["!*", "Read", "Reader"]
+imports = ["!*", "math/big", "io", "crypto/internal/boring", "crypto/internal/fips140/drbg",
+  "crypto/internal/rand"]
 
-# `Reader`'s initial value is `crypto/internal/rand.Reader`, which is not translated
-# (TrustedCode/crypto/rand.lean)
-trusted = ["Int", "Reader"]
+trusted = ["Int"]

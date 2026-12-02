@@ -43,39 +43,6 @@ noncomputable def Int.impl : val :=
       else
         (FuncResolve math.big.NewInt [] #() (ArbitraryInt %⟨go.uint64⟩ "m"), #interface.nil)
 
-/-- The type of `Reader`'s initial value, `crypto/internal/rand`'s unexported `reader`
-(`type reader struct{ drbg.DefaultReader }`, with a `Read` method). `crypto/internal/rand` is
-not translated, so nothing gives this type's underlying type or methods. -/
-def internalReader.ty : go.GoType :=
-  go.GoType.Named go!"crypto/internal/rand.reader" []
-
-/-- The initializer of `Reader` (`crypto/rand/rand.go`):
-
-```go
-var Reader io.Reader = rand.Reader // crypto/internal/rand: var Reader io.Reader = reader{}
-```
-
-The model allocates `Reader` (an `io.Reader`, named by its string as goose names it, since
-this file comes before the generated code) and stores an interface value whose dynamic type
-is the one Go stores, `crypto/internal/rand.reader`, with `#()` in place of the `reader{}`
-value. `crypto/internal/rand` is not translated: goose translates `Reader`'s initializer as a
-load of `crypto/internal/rand.Reader`, but that package's `reader` embeds
-`crypto/internal/fips140/drbg.DefaultReader`, and `drbg`'s initialization runs the DRBG's
-FIPS self-test. Go's initializer only copies an interface value, so it cannot panic and has no
-other effect.
-
-The stored value cannot be told apart from Go's by a proof: it is non-nil and of the right
-dynamic type, as in Go (a nil check or a type switch sees what Go sees). Every operation that
-would inspect the `#()` (calling `Read`, comparing two such values) needs `reader`'s underlying
-type or methods, which nothing gives, so a proof cannot step it; asserting it to a non-empty
-interface type steps, but to an outcome fixed by the unspecified `methodSet`, which a proof
-cannot rely on either way. `Int` above does not read its reader. -/
-def Reader.init : val :=
-  λ: <>,
-    go.GlobalAlloc go!"crypto/rand.Reader" io.Reader.ty #() ;;
-    GlobalVarAddr go!"crypto/rand.Reader" #() <-[io.Reader.ty]
-      #(interface.mkOk internalReader.ty #())
-
 end code
 end crypto.rand
 

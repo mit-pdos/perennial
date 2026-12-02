@@ -20,9 +20,11 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : crypto.rand.Assumptions]
 
-/-- The package's `initialize'`: it establishes `crypto/rand`'s `isPkgInit`, the package's
-`Reader` (`isInitialized`). -/
+/-- The package's `initialize'`, for a run whose `fips140` GODEBUG setting is unset or `off`
+(`crypto/internal/fips140`'s and `drbg`'s initialization need it): it establishes
+`crypto/rand`'s `isPkgInit`, `Reader` holding the default reader (`isInitialized`). -/
 abbrev crypto.rand.initialize'.spec : Prop :=
+  crypto.fips140.godebugFips140 = go!"" ∨ crypto.fips140.godebugFips140 = go!"off" →
   ∀ (get_is_pkg_init : GoString → IProp GF),
   GetIsPkgInitProp pkg_id.crypto.rand get_is_pkg_init →
     {{ ownInitializing get_is_pkg_init }}

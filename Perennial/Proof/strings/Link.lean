@@ -21,6 +21,7 @@ public import Perennial.Proof.strings.Builder__copyCheck
 public import Perennial.Proof.strings.Builder__grow_
 public import Perennial.Proof.strings.Compare
 public import Perennial.Proof.strings.Contains
+public import Perennial.Proof.strings.ContainsAny
 public import Perennial.Proof.strings.Count
 public import Perennial.Proof.strings.Cut
 public import Perennial.Proof.strings.Fields
@@ -97,21 +98,6 @@ theorem strings.wp_Index : strings.Index.spec (GF := GF) (hG := hG) :=
 theorem strings.wp_Contains : strings.Contains.spec (GF := GF) (hG := hG) :=
   strings.Contains.wp_proof strings.wp_Index
 
-theorem strings.wp_Count : strings.Count.spec (GF := GF) (hG := hG) :=
-  strings.Count.wp_proof strings.wp_Index internal.bytealg.wp_CountString unicode.utf8.wp_RuneCountInString
-
-theorem strings.wp_Cut : strings.Cut.spec (GF := GF) (hG := hG) :=
-  strings.Cut.wp_proof internal.stringslite.wp_Cut
-
-theorem strings.wp_Fields : strings.Fields.spec (GF := GF) (hG := hG) :=
-  strings.Fields.wp_proof
-
-theorem strings.wp_HasPrefix : strings.HasPrefix.spec (GF := GF) (hG := hG) :=
-  strings.HasPrefix.wp_proof internal.stringslite.wp_HasPrefix
-
-theorem strings.wp_HasSuffix : strings.HasSuffix.spec (GF := GF) (hG := hG) :=
-  strings.HasSuffix.wp_proof internal.stringslite.wp_HasSuffix
-
 theorem strings.wp_IndexByte : strings.IndexByte.spec (GF := GF) (hG := hG) :=
   strings.IndexByte.wp_proof internal.stringslite.wp_IndexByte
 
@@ -126,6 +112,24 @@ theorem strings.asciiSet.wp_contains : strings.asciiSet.contains.spec (GF := GF)
 
 theorem strings.wp_IndexAny : strings.IndexAny.spec (GF := GF) (hG := hG) :=
   strings.IndexAny.wp_proof strings.wp_IndexRune strings.wp_makeASCIISet strings.asciiSet.wp_contains
+
+theorem strings.wp_ContainsAny : strings.ContainsAny.spec (GF := GF) (hG := hG) :=
+  strings.ContainsAny.wp_proof strings.wp_IndexAny
+
+theorem strings.wp_Count : strings.Count.spec (GF := GF) (hG := hG) :=
+  strings.Count.wp_proof strings.wp_Index internal.bytealg.wp_CountString unicode.utf8.wp_RuneCountInString
+
+theorem strings.wp_Cut : strings.Cut.spec (GF := GF) (hG := hG) :=
+  strings.Cut.wp_proof internal.stringslite.wp_Cut
+
+theorem strings.wp_Fields : strings.Fields.spec (GF := GF) (hG := hG) :=
+  strings.Fields.wp_proof
+
+theorem strings.wp_HasPrefix : strings.HasPrefix.spec (GF := GF) (hG := hG) :=
+  strings.HasPrefix.wp_proof internal.stringslite.wp_HasPrefix
+
+theorem strings.wp_HasSuffix : strings.HasSuffix.spec (GF := GF) (hG := hG) :=
+  strings.HasSuffix.wp_proof internal.stringslite.wp_HasSuffix
 
 theorem strings.wp_Join : strings.Join.spec (GF := GF) (hG := hG) :=
   strings.Join.wp_proof strings.Builder.wp_Grow strings.Builder.wp_WriteString strings.Builder.wp_String

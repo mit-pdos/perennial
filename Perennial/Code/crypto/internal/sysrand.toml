@@ -1,0 +1,11 @@
+# What `drbg.Read` reaches: `Read`, replaced by its Go model (goose/model/overlay/crypto/internal/sysrand,
+# whose MODEL: comment says why it has at least Go's behaviours): Go's `read` is the getrandom system
+# call (`unix.GetRandom`: the vDSO's vgetrandom, else `syscall.Syscall`) and, on ENOSYS,
+# /dev/urandom through `os`, and a failed read ends the process through `fatal` (`go:linkname` to the
+# runtime's `fatal`), none of which has semantics. `fatal`, `read` and the rest are not translated.
+translate = ["!*", "Read"]
+imports = ["!*", "internal/gomodel", "syscall"]
+
+[model]
+dir = "goose/model/overlay/crypto/internal/sysrand"
+replaces = ["Read"]

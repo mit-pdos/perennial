@@ -1,0 +1,5 @@
+# What `crypto/internal/fips140` reaches: `Value` (`return godebug.New(name).Value()`), trusted
+# (TrustedCode/crypto/internal/fips140deps/godebug.lean): `internal/godebug` is not translated.
+translate = ["!*"]
+imports = ["!*"]
+trusted = ["Value"]

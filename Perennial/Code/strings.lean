@@ -873,6 +873,26 @@ noncomputable def Contains.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
+/-- ContainsAny reports whether any Unicode code points in chars are within s.
+
+    go: strings.go:67:6 -/
+noncomputable def ContainsAny.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "chars"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "chars" (App (Val (GoInstruction (GoAlloc go.string))) (Var "chars"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (Var "s"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.string))) (Var "chars"))
+  (App (App (App (Val (GoInstruction (FuncResolve IndexAny []))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
 /-- LastIndex returns the index of the last instance of substr in s, or -1 if substr is not present in s.
 
     go: strings.go:82:6 -/
@@ -2331,6 +2351,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   NewReplacer_unfold : FuncUnfold NewReplacer [] NewReplacer.impl
   Count_unfold : FuncUnfold Count [] Count.impl
   Contains_unfold : FuncUnfold Contains [] Contains.impl
+  ContainsAny_unfold : FuncUnfold ContainsAny [] ContainsAny.impl
   LastIndex_unfold : FuncUnfold LastIndex [] LastIndex.impl
   IndexByte_unfold : FuncUnfold IndexByte [] IndexByte.impl
   IndexRune_unfold : FuncUnfold IndexRune [] IndexRune.impl
@@ -2371,6 +2392,7 @@ attribute [instance] Assumptions.Builder_instance
   Assumptions.NewReplacer_unfold
   Assumptions.Count_unfold
   Assumptions.Contains_unfold
+  Assumptions.ContainsAny_unfold
   Assumptions.LastIndex_unfold
   Assumptions.IndexByte_unfold
   Assumptions.IndexRune_unfold
