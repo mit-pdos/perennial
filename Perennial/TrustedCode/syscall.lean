@@ -29,15 +29,14 @@ noncomputable def runtime_envs.impl : val :=
 /-- `Exit(code int)` (`syscall.go`: `func Exit(code int)`, no Go body; the runtime provides it,
 `runtime.syscall_Exit`, which calls `exit`, the `exit_group` system call): the process ends with
 status `code`; no deferred function runs and no goroutine takes another step. The model:
-`AngelicExit`, which steps to itself for good, so the calling goroutine never returns (its
-deferred functions never run) and the code after the call is never reached. The other
-goroutines keep running in the model, where Go stops them: the model has more executions than
-Go, each of whose prefixes up to the exit is one of Go's (`goose/model/runtime/exit_test.go`).
-This is how the model ends a program in general: the goroutines left when `main` returns also
-keep running in it, where Go stops them. -/
+`internal/gomodel.syscallExit`'s (the same function, by its symbol), `AngelicExit`, which steps
+to itself for good, so the calling goroutine never returns (its deferred functions never run) and
+the code after the call is never reached. The other goroutines keep running in the model, where
+Go stops them: the model has more executions than Go, each of whose prefixes up to the exit is
+one of Go's (`goose/model/runtime/exit_test.go`). This is how the model ends a program in general:
+the goroutines left when `main` returns also keep running in it, where Go stops them. -/
 def Exit.impl : val :=
-  λ: "code",
-    AngelicExit #()
+  internal.gomodel.syscallExit.impl
 
 end code
 end syscall

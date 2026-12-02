@@ -176,4 +176,39 @@ PY
 go test -vet=off -timeout 300s -overlay "$OUT/alias-real.json" -run '^TestModelAlias$' fmt
 run_alias() { go test -vet=off -timeout 300s -overlay "$OUT/alias-model.json" -tags purego,goose -run '^TestModelAlias$' fmt; }
 run_alias
+# internal/gomodel.Exit's Go body (syscall.Exit, by a go:linkname to its symbol): under the overlay
+# of crypto/rand, with the sysrand.Read model's exit branch taken, the program ends with status 2
+# after "before", running no deferred function, no recover and nothing after Read
+"$OUT/goose" model-overlay -configdir "$ROOT/Perennial/Code" -dir . -tags purego -o "$OUT/ovrand" crypto/rand
+drop_reflect "$OUT/ovrand/overlay.json"
+mkdir -p "$OUT/exitprog"
+cat > "$OUT/exitprog/main.go" <<'GO'
+package main
+
+import "crypto/rand"
+
+func main() {
+	defer println("deferred")
+	defer func() { println("recovered", recover() != nil) }()
+	println("before")
+	rand.Read(make([]byte, 16))
+	println("returned")
+}
+GO
+printf 'module e\n\ngo 1.26\n' > "$OUT/exitprog/go.mod"
+python3 - "$(go env GOROOT)/src" "$OUT/ovrand/overlay.json" "$OUT" <<'PY'
+import json, sys
+src, ov, out = sys.argv[1:]
+m = json.load(open(ov))["Replace"]
+k = src + "/crypto/internal/sysrand/rand.go"
+model = open(m[k]).read()
+assert model.count("if gomodel.Choose() {") == 1, k
+open(out + "/sysrand_exit.go", "w").write(model.replace("if gomodel.Choose() {", "if true {"))
+m[k] = out + "/sysrand_exit.go"
+json.dump({"Replace": m}, open(out + "/ovrand-exit.json", "w"))
+PY
+(cd "$OUT/exitprog" && GOFLAGS= go build -tags purego,goose -overlay "$OUT/ovrand-exit.json" -o "$OUT/exitprog/e" .)
+status=0; "$OUT/exitprog/e" > "$OUT/exitprog/out" 2>&1 || status=$?
+[ "$status" = 2 ] && [ "$(cat "$OUT/exitprog/out")" = before ] || {
+  echo "model-tests: gomodel.Exit: status $status, output:"; cat "$OUT/exitprog/out"; exit 1; }
 echo "model-tests: ok"

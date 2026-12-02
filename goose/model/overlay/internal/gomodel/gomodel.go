@@ -1,13 +1,17 @@
-// Package gomodel is the Go models' choice, stuck and read-lock points: a
-// package that the overlay adds to the standard library
+// Package gomodel is the Go models' choice, stuck, exit and read-lock points:
+// a package that the overlay adds to the standard library
 // (Perennial/Code/internal/gomodel.toml, replaces = ["*"]), so that a model of
 // a standard-library package, which cannot import goose-lang/primitive, can
-// state each nondeterministic choice, each point where it has no behaviour and
-// each cell it makes read-only as a visible call. Each function is a primitive
-// stub: its GooseLang model is in Perennial/TrustedCode/internal/gomodel.lean,
-// and the Go body here only serves gc builds and differential tests, taking
-// the common case.
+// state each nondeterministic choice, each point where it has no behaviour,
+// each point where it ends the process and each cell it makes read-only as a
+// visible call. Each function of this file is a primitive stub: its GooseLang
+// model is in Perennial/TrustedCode/internal/gomodel.lean, and the Go body here
+// only serves gc builds and differential tests, taking the common case
+// (syscallExit has no Go body: it is the runtime's). The other files hold
+// translated Go over them.
 package gomodel
+
+import _ "unsafe" // go:linkname
 
 // Choose is an arbitrary boolean (GooseLang: any). In Go it is false.
 func Choose() bool {
@@ -29,6 +33,18 @@ func ChooseUint64() uint64 {
 func Stuck() {
 	select {}
 }
+
+// syscallExit is syscall.Exit (the runtime's syscall_Exit, which it pushes to
+// that name), referred to by its symbol, since internal/gomodel cannot import
+// syscall, which imports it: the process ends with status code; no deferred
+// function runs and no goroutine takes another step. GooseLang: AngelicExit,
+// which is also syscall.Exit's model (Perennial/TrustedCode/syscall.lean): the
+// calling goroutine never returns, while the other goroutines keep running,
+// where Go stops them (each prefix of a model run up to the exit is one of
+// Go's). The status is not modelled. The models call it through Exit.
+//
+//go:linkname syscallExit syscall.Exit
+func syscallExit(code int)
 
 // StartRead makes *p read-only from here on: GooseLang leaves a reader on the
 // heap cell at p for good (StartRead with no FinishRead), so later loads of

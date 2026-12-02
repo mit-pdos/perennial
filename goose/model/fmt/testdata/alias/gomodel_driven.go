@@ -4,6 +4,8 @@
 // out. etc/model-tests.sh puts it in place of gomodel.go for the fmt alias test only.
 package gomodel
 
+import _ "unsafe" // go:linkname
+
 var script []uint64
 
 // Drive makes the next calls of Choose and ChooseUint64 return the values of s, in order.
@@ -26,6 +28,11 @@ func ChooseUint64() uint64 { return next() }
 
 // Stuck has no behaviour (GooseLang: stuck). Here, it blocks forever.
 func Stuck() { select {} }
+
+// syscallExit is syscall.Exit, by its symbol (GooseLang: AngelicExit), as in gomodel.go.
+//
+//go:linkname syscallExit syscall.Exit
+func syscallExit(code int)
 
 // StartRead (GooseLang: makes *p read-only). Here, it does nothing.
 func StartRead[T any](p *T) {}

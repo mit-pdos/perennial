@@ -296,7 +296,8 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   Run-time panics of builtins (`Panic "msg"`) are stuck. See
   `docs/PERENNIAL_PROOF_REFERENCE.md`, "Panics".
 * **Program exit.** `os.Exit` is translated over `syscall.Exit`, whose trusted
-  model is `AngelicExit` (`TrustedCode/syscall.lean`): the calling goroutine
+  model is `AngelicExit` (`TrustedCode/syscall.lean`, which shares it with the
+  Go models' exit primitive `internal/gomodel.Exit`): the calling goroutine
   steps forever, so its deferred functions never run and its code after the call
   is unreachable (`syscall.Exit.spec` has postcondition `False`). The other
   goroutines keep running in the model, where Go stops them, as after `main`
