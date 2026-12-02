@@ -139,7 +139,9 @@ func (t rtype) Elem() Type {
 // slice type is not; an array type is when its element type is (whatever its
 // length); a struct type is when every field's type is (blank fields too);
 // a type of another kind (boolean, numeric, string, pointer, channel,
-// interface, unsafe.Pointer) is.
+// interface, unsafe.Pointer) is. On a type it reaches whose layout a model
+// changes (go.layoutModelled, which TypeKind treats as opaque) it is stuck
+// where Go returns: struct{ v reflect.Value } is comparable in Go.
 func (t rtype) Comparable() bool {
 	return isComparable(t.t)
 }
