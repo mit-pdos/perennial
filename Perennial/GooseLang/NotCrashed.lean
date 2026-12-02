@@ -266,7 +266,7 @@ theorem wp_ncfupd_post (e : Expr) (Φ : val → IProp GF) (h : toVal e = none) :
   isplitr
   · ipureintro; exact Hred
   iintro %e₂ %σ₂ %eₜ %Hstep Hcred
-  dsimp only [Nat.repeat]
+  dsimp only [step_fupdN]
   imod H $$ %e₂ %σ₂ %eₜ %Hstep Hcred with H
   iintro !> !>; imod H; iintro !>
   iapply step_fupdN_wand $$ H

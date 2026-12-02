@@ -186,7 +186,7 @@ theorem dist_preservation [G : GooseGlobalGS .hasLC GF] (R : Nat → GooseLocalG
       distInv R φ c' κs' := by
   induction H with
   | refl c =>
-    simp only [Nat.repeat, List.nil_append]
+    simp only [step_fupdN, List.nil_append]
     iintro Hσ _
     iapply fupd_mask_intro Std.LawfulSet.empty_subset
     iintro Hcl
@@ -713,7 +713,7 @@ theorem dist_crash_preservation [hPre : GooseGpreS GF] [G : GooseGlobalGS .hasLC
       |={∅}▷=>^[n] |={∅,⊤}=> distInv (crashFrame T es P) φ c' κs' := by
   induction H with
   | refl c =>
-    simp only [Nat.repeat, List.nil_append]
+    simp only [step_fupdN, List.nil_append]
     iintro Hσ _
     iapply fupd_mask_intro Std.LawfulSet.empty_subset
     iintro Hcl

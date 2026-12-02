@@ -23,11 +23,11 @@ set_option autoImplicit false
 noncomputable section
 
 namespace Perennial
-open Iris OFE CMRA BI ProofMode
+open Iris OFE ORA BI ProofMode
 
 section contribution
 variable {GF : BundledGFunctors} [AllG GF]
-variable {A : Type} [UCMRA A] [CMRA.Discrete A] {ea : Syntax.Cmra} [IsCmra (IProp GF) A ea]
+variable {A : Type} [UCMRA A] [ORA.Discrete A] {ea : Syntax.Cmra} [IsCmra (IProp GF) A ea]
 
 /-- The underlying (unital) camera `option (csum (positive * A) (excl unit))`. -/
 abbrev ContribT (A : Type) [UCMRA A] : Type := Option (Csum (positive × A) (Excl Unit))
@@ -39,7 +39,7 @@ abbrev contribCr : ContribT A := some (.inr (Excl.excl ()))
 
 def server (γ : GName) (n : Nat) (x : A) : IProp GF :=
   if n = 0 then
-    iprop(x ≡ UCMRA.unit ∗ own γ (Auth.auth (DFrac.own 1) (contribCr (A := A))) ∗
+    iprop(x ≡ UORA.unit ∗ own γ (Auth.auth (DFrac.own 1) (contribCr (A := A))) ∗
       own γ (Auth.frag (contribCr (A := A))))
   else own γ (Auth.auth (DFrac.own 1) (contribCl (positive.ofNat n) x))
 
@@ -48,15 +48,15 @@ def client (γ : GName) (x : A) : IProp GF :=
 
 /-! ### Concrete facts about the camera -/
 
-omit [CMRA.Discrete A] in
+omit [ORA.Discrete A] in
 theorem contribCl_op (p q : positive) (x y : A) :
     contribCl p x • contribCl q y = contribCl (p + q) (x • y) := rfl
 
-omit [CMRA.Discrete A] in
+omit [ORA.Discrete A] in
 theorem contribCl_valid (p : positive) (x : A) : ✓ contribCl p x ↔ ✓ x :=
   ⟨fun h => h.2, fun h => ⟨trivial, h⟩⟩
 
-omit [CMRA.Discrete A] in
+omit [ORA.Discrete A] in
 /-- Decomposition of `contribCl p x • z`. -/
 theorem contribCl_op_eq (p q : positive) (x y : A) (z : ContribT A)
     (h : contribCl q y = contribCl p x • z) :
@@ -67,7 +67,7 @@ theorem contribCl_op_eq (p q : positive) (x y : A) (z : ContribT A)
   · cases h
   · cases h
 
-omit [CMRA.Discrete A] in
+omit [ORA.Discrete A] in
 theorem contribCl_inc (p q : positive) (x y : A) (h : contribCl p x ≼ contribCl q y) :
     (q = p ∧ y = x) ∨ ∃ r, q = p + r ∧ x ≼ y := by
   obtain ⟨z, hz⟩ := h
@@ -78,11 +78,11 @@ theorem contribCl_inc (p q : positive) (x y : A) (h : contribCl p x ≼ contribC
 theorem positive_add_ne_self (p r : positive) : p + r ≠ p := by
   intro h; have := congrArg positive.pred h; simp at this; omega
 
-theorem own_valid_pure {B : Type} [CMRA B] [CMRA.Discrete B] {eb : Syntax.Cmra}
+theorem own_valid_pure {B : Type} [CMRA B] [ORA.Discrete B] {eb : Syntax.Cmra}
     [IsCmra (IProp GF) B eb] (γ : GName) (b : B) : own γ b ⊢ ⌜✓ b⌝ :=
-  (own_valid γ b).trans ((internalCmraValid_elim b).trans (pure_mono CMRA.discrete_valid))
+  (own_valid γ b).trans ((internalCmraValid_elim b).trans (pure_mono ORA.discrete_valid))
 
-theorem own_valid_pure_2 {B : Type} [CMRA B] [CMRA.Discrete B] {eb : Syntax.Cmra}
+theorem own_valid_pure_2 {B : Type} [CMRA B] [ORA.Discrete B] {eb : Syntax.Cmra}
     [IsCmra (IProp GF) B eb] (γ : GName) (b1 b2 : B) : own γ b1 ⊢ own γ b2 -∗ ⌜✓ (b1 • b2)⌝ :=
   wand_intro ((own_op γ b1 b2).2.trans (own_valid_pure γ _))
 
@@ -94,11 +94,11 @@ instance server_ne (γ : GName) (n : Nat) : NonExpansive (server (GF := GF) (A :
 instance client_ne (γ : GName) : NonExpansive (client (GF := GF) (A := A) γ) :=
   ⟨fun {_ x y} h => by cases OFE.Discrete.discrete h; exact .rfl⟩
 
-theorem contribution_init : ⊢ |==> ∃ γ, server (GF := GF) γ 0 (UCMRA.unit : A) := by
+theorem contribution_init : ⊢ |==> ∃ γ, server (GF := GF) γ 0 (UORA.unit : A) := by
   iapply (BIUpdate.mono ?_) $$ []
   rotate_left
   · iapply (own_alloc ((Auth.auth (DFrac.own 1) (contribCr (A := A))) • Auth.frag contribCr)
-      (Auth.auth_both_valid_2 trivial (CMRA.inc_refl _)))
+      (Auth.auth_both_valid_2 trivial (ORA.inc_refl _)))
   iintro ⟨%γ, H⟩
   icases (own_op γ _ _).1 $$ H with ⟨Ha, Hf⟩
   iexists γ
@@ -110,7 +110,7 @@ theorem contribution_init : ⊢ |==> ∃ γ, server (GF := GF) γ 0 (UCMRA.unit 
   · iexact Ha
   · iexact Hf
 
-theorem server_0_empty (γ : GName) (x : A) : server (GF := GF) γ 0 x ⊢ x ≡ UCMRA.unit := by
+theorem server_0_empty (γ : GName) (x : A) : server (GF := GF) γ 0 x ⊢ x ≡ UORA.unit := by
   unfold server
   simp only [↓reduceIte]
   iintro ⟨H, _⟩
@@ -135,7 +135,7 @@ theorem server_valid (γ : GName) (n : Nat) (x : A) : server (GF := GF) γ n x �
     ihave H := discrete_eq_mp $$ H
     icases H with %H
     ipureintro
-    subst H; exact UCMRA.unit_valid
+    subst H; exact UORA.unit_valid
   · iintro Hs
     icases (own_valid_pure γ _) $$ Hs with %Hv
     ipureintro
@@ -163,7 +163,7 @@ theorem server_agree (γ : GName) (n : Nat) (x y : A) :
     obtain ⟨hinc, _⟩ := Auth.auth_both_valid_discrete.mp Hv
     refine ⟨hn, ?_⟩
     rcases contribCl_inc _ _ _ _ hinc with ⟨_, h⟩ | ⟨r, _, h⟩
-    · subst h; exact CMRA.inc_refl _
+    · subst h; exact ORA.inc_refl _
     · exact h
 
 theorem server_agree' (γ : GName) (n : Nat) (x y : A) :
@@ -175,7 +175,7 @@ theorem server_1_agree' (γ : GName) (x y : A) :
   persistent_entails_left ((sep_mono_left (server_1_agree γ x y)).trans wand_elim_left)
 
 theorem alloc_client (γ : GName) (n : Nat) (x : A) :
-    server (GF := GF) γ n x ⊢ |==> (server γ (n + 1) x ∗ client γ (UCMRA.unit : A)) := by
+    server (GF := GF) γ n x ⊢ |==> (server γ (n + 1) x ∗ client γ (UORA.unit : A)) := by
   by_cases hn : n = 0
   · subst hn
     unfold server client
@@ -184,38 +184,38 @@ theorem alloc_client (γ : GName) (n : Nat) (x : A) :
     icases discrete_eq_mp $$ Hx with %Hx
     subst Hx
     have hlu : ((contribCr (A := A)), (contribCr (A := A))) ~l~>
-        (contribCl (positive.ofNat 1) UCMRA.unit, contribCl positive.one UCMRA.unit) :=
-      LocalUpdate.option (LocalUpdate.exclusive ⟨trivial, UCMRA.unit_valid⟩)
+        (contribCl (positive.ofNat 1) UORA.unit, contribCl positive.one UORA.unit) :=
+      LocalUpdate.option (LocalUpdate.exclusive ⟨trivial, UORA.unit_valid⟩)
     iapply (BIUpdate.mono (own_op γ _ _).1)
     iapply (own_update_2 γ _ _ _ (Auth.auth_update hlu)) $$ Ha Hf
   · unfold server client
     simp only [hn, ↓reduceIte, Nat.add_one_ne_zero]
-    have e1 : contribCl positive.one (UCMRA.unit : A) • contribCl (positive.ofNat n) x =
+    have e1 : contribCl positive.one (UORA.unit : A) • contribCl (positive.ofNat n) x =
         contribCl (positive.ofNat (n + 1)) x := by
-      rw [contribCl_op, UCMRA.unit_left_id]
+      rw [contribCl_op, UORA.unit_left_id]
       congr 3; ext; simp [positive.ofNat, positive.one]; omega
-    have hlu : (contribCl (positive.ofNat n) x, (UCMRA.unit : ContribT A)) ~l~>
-        (contribCl (positive.ofNat (n + 1)) x, contribCl positive.one (UCMRA.unit : A)) := by
-      have := LocalUpdate.op_discrete (contribCl (positive.ofNat n) x) UCMRA.unit
-        (contribCl positive.one (UCMRA.unit : A))
+    have hlu : (contribCl (positive.ofNat n) x, (UORA.unit : ContribT A)) ~l~>
+        (contribCl (positive.ofNat (n + 1)) x, contribCl positive.one (UORA.unit : A)) := by
+      have := LocalUpdate.op_discrete (contribCl (positive.ofNat n) x) UORA.unit
+        (contribCl positive.one (UORA.unit : A))
         (fun h => (contribCl_valid _ _).mpr (by
-          rw [UCMRA.unit_left_id]; exact (contribCl_valid _ _).mp h))
-      rwa [e1, CMRA.unit_right_id] at this
+          rw [UORA.unit_left_id]; exact (contribCl_valid _ _).mp h))
+      rwa [e1, ORA.unit_right_id] at this
     exact (own_update γ _ _ (Auth.auth_update_alloc hlu)).trans (BIUpdate.mono (own_op γ _ _).1)
 
 theorem dealloc_client (γ : GName) (n : Nat) (x : A) :
-    server (GF := GF) γ n x ⊢ client γ (UCMRA.unit : A) ==∗ server γ (n - 1) x := by
+    server (GF := GF) γ n x ⊢ client γ (UORA.unit : A) ==∗ server γ (n - 1) x := by
   iintro Hs Hc
   by_cases hn1 : n = 1
   · subst hn1
-    icases (server_1_agree' γ x UCMRA.unit) $$ [Hs Hc] with ⟨⟨Hs, Hc⟩, %Hx⟩
+    icases (server_1_agree' γ x UORA.unit) $$ [Hs Hc] with ⟨⟨Hs, Hc⟩, %Hx⟩
     · isplitl [Hs]
       · iexact Hs
       · iexact Hc
     subst Hx
     unfold server client
     simp only [Nat.one_ne_zero, ↓reduceIte, Nat.sub_self]
-    have hlu : (contribCl (positive.ofNat 1) (UCMRA.unit : A), contribCl positive.one (UCMRA.unit : A)) ~l~>
+    have hlu : (contribCl (positive.ofNat 1) (UORA.unit : A), contribCl positive.one (UORA.unit : A)) ~l~>
         ((contribCr (A := A)), (contribCr (A := A))) := by
       refine (LocalUpdate.discrete _ _ _ _).mpr fun mz _ he => ⟨trivial, ?_⟩
       rcases mz with _ | z
@@ -233,7 +233,7 @@ theorem dealloc_client (γ : GName) (n : Nat) (x : A) :
     isplitl [Ha]
     · iexact Ha
     · iexact Hf
-  · icases (server_agree' γ n x UCMRA.unit) $$ [Hs Hc] with ⟨⟨Hs, Hc⟩, %Hag⟩
+  · icases (server_agree' γ n x UORA.unit) $$ [Hs Hc] with ⟨⟨Hs, Hc⟩, %Hag⟩
     · isplitl [Hs]
       · iexact Hs
       · iexact Hc
@@ -241,22 +241,22 @@ theorem dealloc_client (γ : GName) (n : Nat) (x : A) :
     unfold server client
     have hn' : n - 1 ≠ 0 := by omega
     simp only [hn0, hn', ↓reduceIte]
-    have hlu : (contribCl (positive.ofNat n) x, contribCl positive.one (UCMRA.unit : A)) ~l~>
-        (contribCl (positive.ofNat (n - 1)) x, (UCMRA.unit : ContribT A)) := by
+    have hlu : (contribCl (positive.ofNat n) x, contribCl positive.one (UORA.unit : A)) ~l~>
+        (contribCl (positive.ofNat (n - 1)) x, (UORA.unit : ContribT A)) := by
       refine (LocalUpdate.discrete _ _ _ _).mpr fun mz hv he => ?_
       rcases mz with _ | z
       · exfalso
-        have he' : contribCl (positive.ofNat n) x = contribCl positive.one (UCMRA.unit : A) := he
+        have he' : contribCl (positive.ofNat n) x = contribCl positive.one (UORA.unit : A) := he
         have := congrArg (fun z : ContribT A => match z with
           | some (.inl (q, _)) => q.pred | _ => 0) he'
         simp [positive.ofNat, positive.one] at this; omega
       · rcases contribCl_op_eq _ _ _ _ z he with ⟨h1, _, _⟩ | ⟨r, w, hr, hw, rfl⟩
         · have := congrArg positive.pred h1; simp [positive.ofNat, positive.one] at this; omega
-        · rw [UCMRA.unit_left_id] at hw
+        · rw [UORA.unit_left_id] at hw
           subst hw
           refine ⟨(contribCl_valid _ _).mpr ((contribCl_valid _ _).mp hv), ?_⟩
-          show contribCl (positive.ofNat (n - 1)) x = (UCMRA.unit : ContribT A) • contribCl r x
-          rw [UCMRA.unit_left_id]
+          show contribCl (positive.ofNat (n - 1)) x = (UORA.unit : ContribT A) • contribCl r x
+          rw [UORA.unit_left_id]
           congr 3; ext
           have := congrArg positive.pred hr
           simp [positive.ofNat, positive.one] at this ⊢; omega
@@ -281,8 +281,8 @@ theorem update_client (γ : GName) (n : Nat) (x y x' y' : A) (Hup : (x, y) ~l~> 
 /-! ### Derived -/
 
 theorem contribution_init_pow (n : Nat) :
-    ⊢ |==> ∃ γ, server (GF := GF) γ n (UCMRA.unit : A) ∗
-      [∗list] _k ↦ P ∈ List.replicate n (client (GF := GF) γ (UCMRA.unit : A)), P := by
+    ⊢ |==> ∃ γ, server (GF := GF) γ n (UORA.unit : A) ∗
+      [∗list] _k ↦ P ∈ List.replicate n (client (GF := GF) γ (UORA.unit : A)), P := by
   induction n with
   | zero =>
     refine (contribution_init (GF := GF) (A := A)).trans (BIUpdate.mono (exists_mono fun γ => ?_))
@@ -293,12 +293,12 @@ theorem contribution_init_pow (n : Nat) :
     · istop; exact BigSepL.bigSepL_nil.2
   | succ n ih =>
     refine ih.trans ((BIUpdate.mono (exists_elim fun γ => ?_)).trans BIUpdate.trans)
-    refine (sep_mono_left (alloc_client γ n UCMRA.unit)).trans (bupd_frame_right.trans
+    refine (sep_mono_left (alloc_client γ n UORA.unit)).trans (bupd_frame_right.trans
       (BIUpdate.mono ?_))
     iintro ⟨⟨Hs, Hc⟩, Hl⟩
     iexists γ
-    rw [show List.replicate (n + 1) (client (GF := GF) γ (UCMRA.unit : A)) =
-      client γ UCMRA.unit :: List.replicate n (client γ UCMRA.unit) from rfl]
+    rw [show List.replicate (n + 1) (client (GF := GF) γ (UORA.unit : A)) =
+      client γ UORA.unit :: List.replicate n (client γ UORA.unit) from rfl]
     isplitl [Hs]
     · iexact Hs
     · iapply BigSepL.bigSepL_cons.2

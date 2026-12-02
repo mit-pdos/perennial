@@ -40,25 +40,22 @@ needs for `[groveExt]` (the network, the listened-on endpoints and the files sha
 the meta data slot, and the first two the slot of their ghost names; the TSC and the
 global time share the `MonoNat` slot). -/
 def groveGF : BundledGFunctors := fun
-  | 0 => ⟨AllURF, inferInstance⟩
-  | 1 => ⟨InvMapF, inferInstance⟩
-  | 2 => ⟨constOF CoPsetDisjL, inferInstance⟩
-  | 3 => ⟨constOF (DisjointLeibnizSet PosSet), inferInstance⟩
-  | 4 => ⟨Auth.AuthURF (constOF Credit), inferInstance⟩
-  | 5 => ⟨constOF (NaHeapUR Loc val), inferInstance⟩
-  | 6 => ⟨constOF (HeapView proph_id (Agree (DiscreteO (List val))) (GMap proph_id)), inferInstance⟩
-  | 7 => ⟨constOF (HeapView byte_string (Agree (DiscreteO (List w8))) (GMap byte_string)),
-      inferInstance⟩
-  | 8 => ⟨constOF (HeapView byte_string (Agree (DiscreteO GName)) (GMap byte_string)),
-      inferInstance⟩
-  | 9 => ⟨constOF MetaUR, inferInstance⟩
-  | 10 => ⟨GhostVarF (GMap GoString Bool), inferInstance⟩
-  | 11 => ⟨constOF (HeapView Endpoint (Agree (DiscreteO (GSet message))) (GMap Endpoint)),
-      inferInstance⟩
-  | 12 => ⟨constOF (HeapView Endpoint (Agree (DiscreteO GName)) (GMap Endpoint)), inferInstance⟩
-  | 13 => ⟨MonoNatRF, inferInstance⟩
-  | 14 => ⟨constOF (HeapView Endpoint (Agree (DiscreteO Bool)) (GMap Endpoint)), inferInstance⟩
-  | _ => ⟨constOF Unit, inferInstance⟩
+  | 0 => ⟨AllURF⟩
+  | 1 => ⟨InvMapF⟩
+  | 2 => ⟨constOF CoPsetDisjL⟩
+  | 3 => ⟨constOF (DisjointLeibnizSet PosSet)⟩
+  | 4 => ⟨Auth.AuthURF (constOF Credit)⟩
+  | 5 => ⟨constOF (NaHeapUR Loc val)⟩
+  | 6 => ⟨constOF (HeapView proph_id (Agree (DiscreteO (List val))) (GMap proph_id))⟩
+  | 7 => ⟨constOF (HeapView byte_string (Agree (DiscreteO (List w8))) (GMap byte_string))⟩
+  | 8 => ⟨constOF (HeapView byte_string (Agree (DiscreteO GName)) (GMap byte_string))⟩
+  | 9 => ⟨constOF MetaUR⟩
+  | 10 => ⟨GhostVarF (GMap GoString Bool)⟩
+  | 11 => ⟨constOF (HeapView Endpoint (Agree (DiscreteO (GSet message))) (GMap Endpoint))⟩
+  | 12 => ⟨constOF (HeapView Endpoint (Agree (DiscreteO GName)) (GMap Endpoint))⟩
+  | 13 => ⟨MonoNatRF⟩
+  | 14 => ⟨constOF (HeapView Endpoint (Agree (DiscreteO Bool)) (GMap Endpoint))⟩
+  | _ => ⟨constOF Unit⟩
 
 instance groveGpreS : GooseGpreS groveGF where
   goose_preG_iris := ⟨⟨⟨1, rfl⟩, ⟨2, rfl⟩, ⟨3, rfl⟩⟩, ⟨⟨4, rfl⟩⟩⟩

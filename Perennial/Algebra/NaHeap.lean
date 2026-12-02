@@ -27,7 +27,7 @@ noncomputable section
 
 namespace Perennial
 
-open Iris Iris.BI Iris.Algebra Iris.Std CMRA HeapView
+open Iris Iris.BI Iris.Algebra Iris.Std ORA HeapView
 
 /-- Lock state: `Cinl ()` while being written, `Cinr n` with `n` readers. The `Nat` CMRA is `(ℕ, +)`. -/
 abbrev LockStateR := Csum Unit Nat
@@ -90,7 +90,7 @@ instance lockStateR_total : IsTotal LockStateR where
 
 section cmra_facts
 variable {L V : Type} [DecidableEq L]
-example : CMRA.Discrete (NaHeapCmra V) := inferInstance
+example : ORA.Discrete (NaHeapCmra V) := inferInstance
 example : IsTotal (NaHeapCmra V) := inferInstance
 example : OFE.Discrete (NaHeapUR L V) := inferInstance
 example (x : NaHeapUR L V) : OFE.DiscreteE x := inferInstance
@@ -170,7 +170,7 @@ theorem na_heap_lookup_valid_1 {σ : GMap L (LK × V)} {l : L} {lk : LockState} 
 
 end cmra_facts
 
-instance nat_zero_coreId : CMRA.CoreId (0 : Nat) := ⟨rfl⟩
+instance nat_zero_coreId : ORA.CoreId (0 : Nat) := ⟨rfl⟩
 
 /-! ## Points-to facts -/
 

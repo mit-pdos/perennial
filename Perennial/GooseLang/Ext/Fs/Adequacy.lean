@@ -59,18 +59,18 @@ attribute [local instance] fsExts_hasFs
 `GooseGpreS` needs for `[fsExt]`, so that a client's adequacy theorem need not
 assume any. -/
 noncomputable def fsGF : BundledGFunctors := fun
-  | 0 => ⟨AllURF, inferInstance⟩
-  | 1 => ⟨InvMapF, inferInstance⟩
-  | 2 => ⟨constOF CoPsetDisjL, inferInstance⟩
-  | 3 => ⟨constOF (DisjointLeibnizSet PosSet), inferInstance⟩
-  | 4 => ⟨Auth.AuthURF (constOF Credit), inferInstance⟩
-  | 5 => ⟨constOF (NaHeapUR Loc val), inferInstance⟩
-  | 6 => ⟨constOF (HeapView proph_id (Agree (DiscreteO (List val))) (GMap proph_id)), inferInstance⟩
-  | 7 => ⟨constOF (HeapView GoString (Agree (DiscreteO (List w8))) (GMap GoString)), inferInstance⟩
-  | 8 => ⟨constOF (HeapView GoString (Agree (DiscreteO GName)) (GMap GoString)), inferInstance⟩
-  | 9 => ⟨constOF MetaUR, inferInstance⟩
-  | 10 => ⟨GhostVarF (GMap GoString Bool), inferInstance⟩
-  | _ => ⟨constOF Unit, inferInstance⟩
+  | 0 => ⟨AllURF⟩
+  | 1 => ⟨InvMapF⟩
+  | 2 => ⟨constOF CoPsetDisjL⟩
+  | 3 => ⟨constOF (DisjointLeibnizSet PosSet)⟩
+  | 4 => ⟨Auth.AuthURF (constOF Credit)⟩
+  | 5 => ⟨constOF (NaHeapUR Loc val)⟩
+  | 6 => ⟨constOF (HeapView proph_id (Agree (DiscreteO (List val))) (GMap proph_id))⟩
+  | 7 => ⟨constOF (HeapView GoString (Agree (DiscreteO (List w8))) (GMap GoString))⟩
+  | 8 => ⟨constOF (HeapView GoString (Agree (DiscreteO GName)) (GMap GoString))⟩
+  | 9 => ⟨constOF MetaUR⟩
+  | 10 => ⟨GhostVarF (GMap GoString Bool)⟩
+  | _ => ⟨constOF Unit⟩
 
 noncomputable instance fsGpreS : GooseGpreS fsGF where
   goose_preG_iris := ⟨⟨⟨1, rfl⟩, ⟨2, rfl⟩, ⟨3, rfl⟩⟩, ⟨⟨4, rfl⟩⟩⟩

@@ -17,7 +17,7 @@ public import Perennial.Ghost.Countable
 noncomputable section
 
 namespace Perennial
-open Iris BI OFE CMRA ProofMode COFE Agree Iris.Std
+open Iris BI OFE ORA ProofMode COFE Agree Iris.Std
 
 variable {GF : BundledGFunctors} [AllG GF]
 

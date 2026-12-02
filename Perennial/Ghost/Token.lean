@@ -11,7 +11,7 @@ public import Perennial.Ghost.Own
 noncomputable section
 
 namespace Perennial
-open Iris BI OFE CMRA ProofMode Excl
+open Iris BI OFE ORA ProofMode Excl
 
 variable {GF : BundledGFunctors} [AllG GF]
 
