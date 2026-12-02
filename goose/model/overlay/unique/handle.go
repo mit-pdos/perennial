@@ -4,7 +4,10 @@
 
 package unique
 
-import "sync"
+import (
+	"internal/gomodel"
+	"sync"
+)
 
 // modelMu protects modelHandles.
 var modelMu sync.Mutex
@@ -42,23 +45,26 @@ var modelHandles []any
 //     indistinguishable from value.
 //   - A zero-size T: all its values are equal, and Go returns one pointer for
 //     them all (&zero), the model one per type (the first Make's).
-//   - Values that == does not compare equal to themselves (a float NaN, at any
-//     depth): Go's map never finds such a key and inserts a new entry, the
-//     model's search never matches it and appends one: a new handle at every
-//     call in both.
-//   - Go panics (a runtime error, "hash of unhashable type") hashing a value
-//     whose == panics: an interface (at any depth) holding a dynamic type that
-//     is not comparable. The model's first statement compares value with
-//     itself, which panics for exactly those values (Go's == panics on them,
-//     "comparing uncomparable type"), before it takes the mutex. In GooseLang
-//     such a comparison is stuck (no rule steps CheckComparable at a type that
-//     is not comparable), which is less defined than Go's panic. The search's
-//     comparisons cannot panic: value is comparable, and so is every element's
-//     value of the same type T (each passed the same check).
+//   - Go hashes value (the type's hash function) and panics, with a runtime
+//     error, if an interface in it (at any depth reached without an
+//     indirection) holds a dynamic type that is not comparable. The model
+//     first compares value with itself and is stuck (gomodel.Stuck) unless
+//     it is equal to itself. If it is, every comparison in it was made (a
+//     struct's or an array's == stops only at an unequal element), so no
+//     interface in it holds an incomparable dynamic type and Go's hash does
+//     not panic; and the search's comparisons cannot panic: every element of
+//     the table of the same type T passed the same check. Where the check
+//     fails, Go either panics (an incomparable dynamic type, which value ==
+//     value may not reach: it stops at a NaN before it) or, for a value
+//     holding a float NaN (at any depth), returns a new handle (its map never
+//     finds such a key); the model has no behaviour there. Where value ==
+//     value itself panics (in GooseLang: is stuck), Go's hash panics too.
 //   - Make is safe for concurrent use in both: the model serializes the calls
 //     on modelMu, an interleaving of Go's lock-free map operations.
 func Make[T comparable](value T) Handle[T] {
-	_ = value == value
+	if value != value {
+		gomodel.Stuck()
+	}
 	modelMu.Lock()
 	for _, e := range modelHandles {
 		if p, ok := e.(*T); ok && *p == value {

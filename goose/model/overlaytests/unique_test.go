@@ -72,18 +72,14 @@ func TestUniqueTypes(t *testing.T) {
 	}
 }
 
-// Values == does not find equal to themselves get a new handle every time;
-// values == finds equal (+0 and -0) share one.
+// Values == finds equal (+0 and -0) share one handle. (A value not equal to
+// itself, a NaN, is where the model is stuck: unique_real_test.go.)
 func TestUniqueFloat(t *testing.T) {
-	nan := math.NaN()
-	if unique.Make(nan) == unique.Make(nan) {
-		t.Error("Make(NaN) == Make(NaN)")
-	}
-	if !math.IsNaN(unique.Make(nan).Value()) {
-		t.Error("Make(NaN).Value() is not NaN")
-	}
 	if unique.Make(0.0) != unique.Make(math.Copysign(0, -1)) {
 		t.Error("Make(+0) != Make(-0)")
+	}
+	if unique.Make(1.5) != unique.Make(1.5) || unique.Make(1.5).Value() != 1.5 {
+		t.Error("Make(1.5)")
 	}
 }
 

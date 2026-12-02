@@ -8,7 +8,7 @@ translate = ["!*", "Handle", "Handle.Value",
   # the model's own state
   "modelMu", "modelHandles"]
 
-imports = ["!*", "sync"]
+imports = ["!*", "sync", "internal/gomodel"]
 
 [[skip]]
 names = ["singleStringClone", "zero", "uniqueMaps"]

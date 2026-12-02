@@ -2,6 +2,7 @@
 module
 
 public import Perennial.Code.sync
+public import Perennial.Code.internal.gomodel
 public import Perennial.Golang.Defn
 
 @[expose] public section
@@ -154,29 +155,29 @@ noncomputable def Handle.Value.impl [GooseExts] [GoGlobalContext] (T : go.GoType
         indistinguishable from value.
       - A zero-size T: all its values are equal, and Go returns one pointer for
         them all (&zero), the model one per type (the first Make's).
-      - Values that == does not compare equal to themselves (a float NaN, at any
-        depth): Go's map never finds such a key and inserts a new entry, the
-        model's search never matches it and appends one: a new handle at every
-        call in both.
-      - Go panics (a runtime error, "hash of unhashable type") hashing a value
-        whose == panics: an interface (at any depth) holding a dynamic type that
-        is not comparable. The model's first statement compares value with
-        itself, which panics for exactly those values (Go's == panics on them,
-        "comparing uncomparable type"), before it takes the mutex. In GooseLang
-        such a comparison is stuck (no rule steps CheckComparable at a type that
-        is not comparable), which is less defined than Go's panic. The search's
-        comparisons cannot panic: value is comparable, and so is every element's
-        value of the same type T (each passed the same check).
+      - Go hashes value (the type's hash function) and panics, with a runtime
+        error, if an interface in it (at any depth reached without an
+        indirection) holds a dynamic type that is not comparable. The model
+        first compares value with itself and is stuck (gomodel.Stuck) unless
+        it is equal to itself. If it is, every comparison in it was made (a
+        struct's or an array's == stops only at an unequal element), so no
+        interface in it holds an incomparable dynamic type and Go's hash does
+        not panic; and the search's comparisons cannot panic: every element of
+        the table of the same type T passed the same check. Where the check
+        fails, Go either panics (an incomparable dynamic type, which value ==
+        value may not reach: it stops at a NaN before it) or, for a value
+        holding a float NaN (at any depth), returns a new handle (its map never
+        finds such a key); the model has no behaviour there. Where value ==
+        value itself panics (in GooseLang: is stuck), Go's hash panics too.
       - Make is safe for concurrent use in both: the model serializes the calls
         on modelMu, an interleaving of Go's lock-free map operations.
 
-    go: handle.go:60:6 -/
+    go: handle.go:64:6 -/
 noncomputable def Make.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
   (LamV "value"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc (Handle.ty T)))) (App (Val (GoInstruction (GoZeroVal (Handle.ty T)))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "value" (App (Val (GoInstruction (GoAlloc T))) (Var "value"))
-  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals T))) (Pair (App (Val (GoInstruction (GoLoad T))) (Var "value")) (App (Val (GoInstruction (GoLoad T))) (Var "value"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -245,8 +246,11 @@ noncomputable def Make.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val 
   (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "e") (Var "$value")))))))))))))
   (App (Val doExecute)
   (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Mutex.ty) go!"Lock"))) (App (Val (GoInstruction (GlobalVarAddr modelMu))) (Val #()))) (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals T))) (Pair (App (Val (GoInstruction (GoLoad T))) (Var "value")) (App (Val (GoInstruction (GoLoad T))) (Var "value"))))))
   (App (Val doExecute)
-  (Var "$r0"))))))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #())))
+  (App (Val doExecute)
+  (Val #()))))))
   (App (Val (GoInstruction (GoLoad (Handle.ty T)))) (Var "$res0")))))
 
 /-- The package variables goose does not translate (the `skip` entries of the package's
@@ -276,7 +280,7 @@ noncomputable def skipped' : List go.SkippedVar := [
   ⟨"unique.uniqueMaps", "`singleStringClone` is `cloneSeq{stringOffsets: []uintptr{0}}` (clone.go): a composite literal of a\nconstant slice; cannot panic, no effect beyond the variable. `zero` (a uintptr) and `uniqueMaps` (an\nisync.HashTrieMap) have no initializer (their zero values). All three are read only by the real\nMake and the code it calls (clone, makeCloneSeq, canonMap), which the model replaces and which are\nnot translated.", "var uniqueMaps isync.HashTrieMap[*abi.Type, any] // any is always a *uniqueMap[T]."⟩]
 
 noncomputable instance info' : PkgInfo pkg_id.unique where
-  pkgImportedPkgs := [pkg_id.sync]
+  pkgImportedPkgs := [pkg_id.sync, pkg_id.internal.gomodel]
 
 opaque «_».init [GooseExts] [GoGlobalContext] : val
 
@@ -286,8 +290,11 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val exceptionDo)
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
   (App (Val _root_.Perennial.sync.initialize') (Val #())))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.internal.gomodel.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val (go.GlobalAlloc modelMu _root_.Perennial.sync.Mutex.ty)) (Val #()))))))
   (App (Val doExecute)
@@ -457,6 +464,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   uniqueMap_instance : uniqueMap.TypeAssumptions
   Make_unfold : ∀ (T : go.GoType), FuncUnfold Make [T] (Make.impl T)
   import_sync_Assumption : _root_.Perennial.sync.Assumptions
+  import_gomodel_Assumption : _root_.Perennial.internal.gomodel.Assumptions
 
 attribute [instance] Assumptions.canonMap_instance
   Assumptions.node_instance
@@ -467,6 +475,7 @@ attribute [instance] Assumptions.canonMap_instance
   Assumptions.uniqueMap_instance
   Assumptions.Make_unfold
   Assumptions.import_sync_Assumption
+  Assumptions.import_gomodel_Assumption
 
 end unique
 

@@ -391,8 +391,9 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   `sync.Mutex`, searched with the type assertion `e.(*T)` and `==`; `Handle` and `Value` are
   translated. Go's per-type concurrent maps of weak pointers (`abi.Type`, `unsafe`, runtime
   cleanups) drop an entry only once no handle holding it is reachable, which no comparison can
-  observe, and the clone Go stores is equal to the value. `Make` of a value whose `==` panics (an
-  interface holding an incomparable dynamic type) is stuck, where Go panics.
+  observe, and the clone Go stores is equal to the value. `Make` is stuck on a value not `==` to
+  itself (one holding a float NaN, where Go returns a new handle per call, or an interface holding an
+  incomparable dynamic type, where Go panics).
 * **`sync.Mutex`.** Goose translates `sync.Mutex` (`struct { _ noCopy; mu isync.Mutex }`)
   and its methods, which forward to `internal/sync.Mutex`. That `Mutex` is Go's type,
   translated, and its `Lock`, `TryLock` and `Unlock` are a Go model
