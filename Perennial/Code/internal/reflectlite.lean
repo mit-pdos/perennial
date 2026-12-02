@@ -256,7 +256,10 @@ noncomputable def rtype.Comparable.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
-/-- go: type.go:147:6 -/
+/-- MODEL: whether t's type (t a token or pointer-any) is comparable, as
+    Comparable says.
+
+    go: type.go:149:6 -/
 noncomputable def isComparable.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -318,7 +321,7 @@ noncomputable def isComparable.impl [GooseExts] [GoGlobalContext] : val :=
 /-- TypeOf returns the reflection Type that represents the dynamic type of i.
     If i is a nil interface value, TypeOf returns nil.
 
-    go: type.go:165:6 -/
+    go: type.go:167:6 -/
 noncomputable def TypeOf.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "i"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Type'.ty))) (App (Val (GoInstruction (GoZeroVal Type'.ty))) (Val #())))
@@ -344,7 +347,7 @@ noncomputable def TypeOf.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "$res0")))))
 
-/-- go: type.go:175:16 -/
+/-- go: type.go:177:16 -/
 noncomputable def rtype.Implements.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam "u"
@@ -376,7 +379,7 @@ noncomputable def rtype.Implements.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
-/-- go: type.go:185:16 -/
+/-- go: type.go:187:16 -/
 noncomputable def rtype.AssignableTo.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam "u"
@@ -420,7 +423,7 @@ noncomputable def rtype.AssignableTo.impl [GooseExts] [GoGlobalContext] : val :=
     set with T's as real's merge walk over the two method tables does. An
     interface V is not modelled.
 
-    go: type.go:200:6 -/
+    go: type.go:202:6 -/
 noncomputable def implements.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "T"
   (Lam "V"
@@ -476,7 +479,7 @@ noncomputable def implements.impl [GooseExts] [GoGlobalContext] : val :=
     tags), and Interface, which are not modelled. Equal underlying types are
     not modelled.
 
-    go: type.go:227:6 -/
+    go: type.go:229:6 -/
 noncomputable def directlyAssignable.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "T"
   (Lam "V"
@@ -551,7 +554,7 @@ noncomputable def directlyAssignable.impl [GooseExts] [GoGlobalContext] : val :=
     that TypeIdentByName holds of and that is not the unnamed pointer type to
     its element type.
 
-    go: type.go:258:6 -/
+    go: type.go:260:6 -/
 noncomputable def isDefined.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -585,7 +588,7 @@ noncomputable def isDefined.impl [GooseExts] [GoGlobalContext] : val :=
     function takes care of ensuring that multiple *rtype for the same
     type are coalesced into a single Type.
 
-    go: type.go:270:6 -/
+    go: type.go:272:6 -/
 noncomputable def toType.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Type'.ty))) (App (Val (GoInstruction (GoZeroVal Type'.ty))) (Val #())))
@@ -618,7 +621,7 @@ noncomputable def toType.impl [GooseExts] [GoGlobalContext] : val :=
     fields are zero-size (a zero-size last field pads the struct). No type of
     the model is not-in-heap. (reflect's model has the same function.)
 
-    go: type.go:284:6 -/
+    go: type.go:286:6 -/
 noncomputable def isDirectIface.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -706,7 +709,7 @@ noncomputable def isDirectIface.impl [GooseExts] [GoGlobalContext] : val :=
 /-- MODEL: whether t's type has size zero: an array of length zero or of a
     zero-size element, or a struct of zero-size fields.
 
-    go: type.go:307:6 -/
+    go: type.go:309:6 -/
 noncomputable def isZeroSize.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))

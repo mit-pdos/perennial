@@ -144,6 +144,8 @@ func (t rtype) Comparable() bool {
 	return isComparable(t.t)
 }
 
+// MODEL: whether t's type (t a token or pointer-any) is comparable, as
+// Comparable says.
 func isComparable(t any) bool {
 	switch Kind(reflectcore.TypeKind(t)) {
 	case abi.Func, abi.Map, abi.Slice:
