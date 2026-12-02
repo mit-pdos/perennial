@@ -1,14 +1,16 @@
 /-
-`Context.Value` at keys other than `&cancelCtxKey` (`docs/design/context-value.md`; the file is not
-named after `value`, the Go function, which a proof file of its own would be).
+`Context.Value` at keys other than `&cancelCtxKey`, and at `&cancelCtxKey` through `*valueCtx`
+chains (`docs/design/context-value.md`; the file is not named after `value`, the Go function, which
+a proof file of its own would be).
 
 `ctxValue x k R` (persistent): both `x.Value(k)` and `context.value(x, k)` return a result
 satisfying `R`. It is a chain description (`ctxChain`) of the contexts `value` walks through
 from `x`: a `*cancelCtx` or a `*timerCtx` (at a key other than `&cancelCtxKey`), whose parent is
 read from its `Context` field; a `*valueCtx`, whose fields are given; and a root, `Background()`,
-`TODO()`, or a context of another type with its own `Value` spec. The laws (`ctxValue_background`,
-`ctxValue_todo`, `ctxValue_cancel`, `ctxValue_timer`, `ctxValue_valueCtx`, `ctxValue_other`)
-build it; `wp_value` and `ctxValue_Value` use it.
+`TODO()`, or a context of another type with its own `Value` spec; at `&cancelCtxKey`, also a
+`*cancelCtx` or a `*timerCtx`, where `value` stops. The laws (`ctxValue_background`,
+`ctxValue_todo`, `ctxValue_cancel`, `ctxValue_timer`, `ctxValue_valueCtx`, `ctxValue_other`,
+`ctxValue_cancel_key`, `ctxValue_timer_key`) build it; `wp_value` and `ctxValue_Value` use it.
 -/
 module
 
@@ -68,13 +70,20 @@ inductive CtxLink where
   | valCtx (p : Loc) (key val : GoInterface)
 
 /-- `x` is the head of the chain `l` of contexts `value(x, k)` walks, ending at a root whose
-answer satisfies `R` (persistent). -/
+answer satisfies `R` (persistent). The roots: `Background()` or `TODO()` (`nil`); a context of
+another type, with its own `Value` spec; or, at the key `&cancelCtxKey` only, a `*cancelCtx` `c`
+(which answers `c`) or a `*timerCtx` `c` (which answers its embedded `*cancelCtx`, `tcc c`). -/
 def ctxChain (k : GoInterface) (R : GoInterface → Prop) : GoInterfaceOk → List CtxLink → IProp GF
   | x, [] =>
       iprop(⌜(x = backgroundCtxVal ∨ x = todoCtxVal) ∧ R interface.nil⌝ ∨
         (⌜x.ty ∉ valueSpecialTypes⌝ ∗
           □ ∀ Φ : val → IProp GF, ▷ (∀ v : GoInterface, ⌜R v⌝ -∗ Φ #v) -∗
-            WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }}))
+            WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }}) ∨
+        ⌜k = cancelCtxKeyAny ∧ ∃ c : Loc,
+          (x = interface.mk (go.GoType.PointerType cancelCtx.ty) #c ∧
+            R (interface.mkOk (go.GoType.PointerType cancelCtx.ty) #c)) ∨
+          (x = interface.mk (go.GoType.PointerType timerCtx.ty) #c ∧
+            R (interface.mkOk (go.GoType.PointerType cancelCtx.ty) #(tcc c)))⌝)
   | x, .cancel c :: l =>
       iprop(⌜x = interface.mk (go.GoType.PointerType cancelCtx.ty) #c ∧ notIntPtrKey k⌝ ∗
         ∃ p : GoInterfaceOk, ctxField c ↦□ (interface.ok p : GoInterface) ∗ ctxChain k R p l)
@@ -183,7 +192,7 @@ theorem wp_value_chain (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
   cases l' with
   | nil =>
     iunfold ctxChain at Hch
-    icases Hch with (%hroot | ⟨%hty, #Hspec⟩)
+    icases Hch with (%hroot | ⟨%hty, #Hspec⟩ | %hcc)
     · obtain ⟨hy | hy, hR⟩ := hroot <;> subst hy
       · wp_auto
         wp_for_post
@@ -201,6 +210,15 @@ theorem wp_value_chain (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
       wp_auto
       wp_for_post
       iapply HΦ; ipureintro; exact hv
+    · obtain ⟨hk, c, ⟨hy, hR⟩ | ⟨hy, hR⟩⟩ := hcc <;> subst hk hy
+      · unfold cancelCtxKeyAny
+        wp_auto
+        wp_for_post
+        iapply HΦ; ipureintro; exact hR
+      · unfold cancelCtxKeyAny
+        wp_auto
+        wp_for_post
+        iapply HΦ; ipureintro; exact hR
   | cons a l' =>
     cases a with
     | cancel cc =>
@@ -302,7 +320,7 @@ theorem ctxChain_Value (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
   cases l with
   | nil =>
     iunfold ctxChain at Hch
-    icases Hch with (%hroot | ⟨%hty, #Hspec⟩)
+    icases Hch with (%hroot | ⟨%hty, #Hspec⟩ | %hcc)
     · obtain ⟨hy | hy, hR⟩ := hroot <;> subst hy
       · wp_method_call
         wp_auto
@@ -317,6 +335,17 @@ theorem ctxChain_Value (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
     · iapply Hspec
       inext
       iexact HΦ
+    · obtain ⟨hk, c, ⟨hy, hR⟩ | ⟨hy, hR⟩⟩ := hcc <;> subst hk hy
+      · unfold cancelCtxKeyAny
+        wp_method_call
+        wp_auto
+        iapply HΦ; ipureintro; exact hR
+      · unfold cancelCtxKeyAny
+        wp_method_call
+        wp_auto
+        wp_method_call
+        wp_auto
+        iapply HΦ; ipureintro; exact hR
   | cons a l =>
     cases a with
     | cancel cc =>
@@ -448,15 +477,19 @@ theorem ctxChain_mono (k : GoInterface) (R R' : GoInterface → Prop) (h : ∀ v
   induction l generalizing x with
   | nil =>
     simp only [ctxChain]
-    iintro (%hr | ⟨%hty, #Hs⟩)
+    iintro (%hr | ⟨%hty, #Hs⟩ | %hcc)
     · ileft; ipureintro; exact ⟨hr.1, h _ hr.2⟩
-    · iright; iframe %hty
+    · iright; ileft; iframe %hty
       imodintro
       iintro %Φ HΦ
       iapply Hs
       inext
       iintro %v %hv
       iapply HΦ; ipureintro; exact h v hv
+    · iright; iright; ipureintro
+      obtain ⟨hk, c, ⟨hy, hR⟩ | ⟨hy, hR⟩⟩ := hcc
+      · exact ⟨hk, c, Or.inl ⟨hy, h _ hR⟩⟩
+      · exact ⟨hk, c, Or.inr ⟨hy, h _ hR⟩⟩
   | cons a l ih =>
     cases a with
     | cancel c =>
@@ -612,9 +645,29 @@ theorem ctxValue_other (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface �
   unfold ctxValue
   iexists []
   simp only [ctxChain]
-  iright
+  iright; ileft
   iframe #
   ipureintro; exact hty
+
+/-- **A `*cancelCtx` `c` answers `c` at `&cancelCtxKey`.** -/
+theorem ctxValue_cancel_key (c : Loc) :
+    ⊢ ctxValue (GF := GF) (interface.mk (go.GoType.PointerType cancelCtx.ty) #c) cancelCtxKeyAny
+      (· = interface.mkOk (go.GoType.PointerType cancelCtx.ty) #c) := by
+  unfold ctxValue
+  iexists []
+  simp only [ctxChain]
+  iright; iright; ipureintro
+  exact ⟨by simp, c, Or.inl ⟨by simp, by simp⟩⟩
+
+/-- **A `*timerCtx` `c` answers its embedded `*cancelCtx` (`tcc c`) at `&cancelCtxKey`.** -/
+theorem ctxValue_timer_key (c : Loc) :
+    ⊢ ctxValue (GF := GF) (interface.mk (go.GoType.PointerType timerCtx.ty) #c) cancelCtxKeyAny
+      (· = interface.mkOk (go.GoType.PointerType cancelCtx.ty) #(tcc c)) := by
+  unfold ctxValue
+  iexists []
+  simp only [ctxChain]
+  iright; iright; ipureintro
+  exact ⟨by simp, c, Or.inr ⟨by simp, by simp⟩⟩
 
 /-- A `*cancelCtx` with parent `p` answers as `p` does. -/
 theorem ctxValueFrom_cancel (c : Loc) (p : GoInterfaceOk) :

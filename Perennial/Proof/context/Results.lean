@@ -7,8 +7,10 @@ three cases of `propagateCancel`'s spec (`wp_propagateCancel_background`, `_back
 `wp_WithCancel_ctx`, `wp_WithCancel_any`, `wp_WithCancel_Background`,
 `wp_WithCancel_Background_canceled`, `wp_WithCancel_TODO`), of the deadline constructors (`wp_WithDeadlineCause_Background`,
 `wp_WithDeadline_Background`, `wp_WithTimeout_Background`) and of `parentCancelCtx` (`wp_parentCancelCtx_self`,
-`wp_parentCancelCtx_timer`), the `atomic.Value` cells (`wp_done_Load`, ...) and the `isContext`s of
-`*cancelCtx` and `*timerCtx`: each the shared `_of` lemma applied to the linked results.
+`wp_parentCancelCtx_timer`, `wp_parentCancelCtx_inner`), the `atomic.Value` cells (`wp_done_Load`,
+...) and the `isContext`s of `*cancelCtx`, `*timerCtx` and `*valueCtx` (`isContext_valueCtx`,
+`isContext_valueCtx_notIntPtr`, and `WithValue`'s corollary `wp_WithValue_ctx`): each the shared
+`_of` lemma applied to the linked results.
 -/
 module
 
@@ -19,6 +21,7 @@ public import Perennial.Proof.context.TimerCtx
 public import Perennial.Proof.context.PropagateCancel
 public import Perennial.Proof.context.WithCancelGen
 public import Perennial.Proof.context.WithDeadlineBackground
+public import Perennial.Proof.context.ValueCtxContext
 
 @[expose] public section
 
@@ -460,6 +463,73 @@ theorem wp_WithTimeout_Background (tmo : time.Duration) :
     sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load time.wp_Until time.wp_AfterFunc
     cancelCtx.wp_Done cancelCtx.wp_Err cancelCtx.wp_Value cancelCtx.wp_propagateCancel
     timerCtx.wp_cancel tmo
+
+/-- `wp_parentCancelCtx_inner_of` applied to the linked results: `parentCancelCtx(x)` returns
+`x`'s innermost `*cancelCtx` (`innerCancelCtx`), once `x`'s Done channel is known and is not
+`closedchan`. -/
+theorem wp_parentCancelCtx_inner (x : GoInterfaceOk) (s : ContextDesc (IProp GF)) (ch cch : GoChan)
+    (hcch : ch ≠ cch) (Φ : val → IProp GF) :
+    isPkgInit (PROP := IProp GF) pkg_id.context ∗
+      □ (∀ Φ : val → IProp GF, True -∗
+        ▷ (∀ (ch : GoChan) (γch : ChanNames), isContextDone s ch γch -∗ Φ #ch) -∗
+        WP (App (Val #(methods x.ty go!"Done" x.v)) (Val #())) {{ Φ }}) ∗
+      innerCancelCtx x s ∗
+      dghostVar s.Done_gn.doneGn .discard (some ch) ∗ globalAddr context.closedchan ↦□ cch ⊢
+      ▷ (∀ (p : Loc) (γp : ContextNames) (Pp : IProp GF),
+          isCancelCtxOf p γp Pp -∗ □ (□ Pp -∗ s.PDone) -∗ Φ (PairV #p #true)) -∗
+      WP (App (Val (@! context.parentCancelCtx)) (Val #(interface.ok x))) {{ Φ }} :=
+  wp_parentCancelCtx_inner_of sync.atomic.Value.wp_Load x s ch cch hcch Φ
+
+/-- **A `*valueCtx` is a context** (`isContext_valueCtx_of` applied to the linked results): over a
+parent `p` that is a context with a known innermost `*cancelCtx`, with a key that is not
+`&cancelCtxKey` and compares with it without panicking, it has `p`'s descriptor and innermost
+`*cancelCtx`. -/
+theorem isContext_valueCtx (q : Loc) (p : GoInterfaceOk) (key v : GoInterface)
+    (s : ContextDesc (IProp GF)) (hk : key ≠ cancelCtxKeyAny) :
+    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext p s ∗ innerCancelCtx p s ∗
+      vctxField q ↦□ (interface.ok p : GoInterface) ∗
+      structFieldRef context.valueCtx go!"key" q ↦□ key ∗
+      structFieldRef context.valueCtx go!"val" q ↦□ v ∗
+      keyEqOk (GF := GF) cancelCtxKeyAny key ⊢
+      isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s ∗
+        innerCancelCtx (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s :=
+  isContext_valueCtx_of sync.atomic.Value.wp_Load q p key v s hk
+
+/-- `isContext_valueCtx` for a key that is no `*int` (`notIntPtrKey`). -/
+theorem isContext_valueCtx_notIntPtr (q : Loc) (p : GoInterfaceOk) (key v : GoInterface)
+    (s : ContextDesc (IProp GF)) (hk : notIntPtrKey key) :
+    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext p s ∗ innerCancelCtx p s ∗
+      vctxField q ↦□ (interface.ok p : GoInterface) ∗
+      structFieldRef context.valueCtx go!"key" q ↦□ key ∗
+      structFieldRef context.valueCtx go!"val" q ↦□ v ⊢
+      isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s ∗
+        innerCancelCtx (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s :=
+  isContext_valueCtx_notIntPtr_of sync.atomic.Value.wp_Load q p key v s hk
+
+/-- **`WithValue(parent, key, v)` over a context with a known innermost `*cancelCtx`**
+(`context.wp_WithValue` and `isContext_valueCtx_notIntPtr`): for a key that is no `*int`, the
+new `*valueCtx` is a context with the parent's descriptor and innermost `*cancelCtx`, and its
+fields are `WithValue`'s. -/
+theorem wp_WithValue_ctx [HasExt reflectExt] (parent key : GoInterfaceOk) (v : GoInterface)
+    (n : Nat) (hc : reflect.comparableN n key.ty = some true)
+    (hk : notIntPtrKey (GoInterface.ok key)) (s : ContextDesc (IProp GF)) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext parent s ∗
+        innerCancelCtx parent s }}
+      (App (App (App (Val (@! context.WithValue)) (Val #(GoInterface.ok parent)))
+        (Val #(GoInterface.ok key))) (Val #v))
+    {{ (q : Loc), RET #(interface.mkOk (go.GoType.PointerType context.valueCtx.ty) #q);
+        isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s ∗
+        innerCancelCtx (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s ∗
+        vctxField q ↦□ (GoInterface.ok parent) ∗
+        structFieldRef context.valueCtx go!"key" q ↦□ (GoInterface.ok key) ∗
+        structFieldRef context.valueCtx go!"val" q ↦□ v }} := by
+  iintro %Φ ⟨#Hpkg, #Hctx, #Hi⟩ HΦ
+  wp_apply context.wp_WithValue parent key v n hc $$ [$Hpkg] as %q ⟨#Hf, #Hk, #Hv⟩
+  ihave #Hq := isContext_valueCtx_notIntPtr q parent (GoInterface.ok key) v s hk $$
+    [$Hpkg $Hctx $Hi $Hf $Hk $Hv]
+  icases Hq with ⟨#Hqc, #Hqi⟩
+  iapply HΦ
+  iframe #
 
 end results
 
