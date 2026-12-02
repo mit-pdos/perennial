@@ -4,7 +4,7 @@
 # /dev/urandom through `os`, and a failed read ends the process through `fatal` (`go:linkname` to the
 # runtime's `fatal`), none of which has semantics. `fatal`, `read` and the rest are not translated.
 translate = ["!*", "Read"]
-imports = ["!*", "internal/gomodel", "syscall"]
+imports = ["!*", "internal/gomodel"]
 
 [model]
 dir = "goose/model/overlay/crypto/internal/sysrand"

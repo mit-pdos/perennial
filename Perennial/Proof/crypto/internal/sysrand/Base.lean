@@ -6,7 +6,6 @@ module
 
 public import Perennial.Proof.ProofPrelude
 public import Perennial.Proof.internal.gomodel.Base
-public import Perennial.Proof.syscall.Base
 public import Perennial.Code.crypto.internal.sysrand
 public import Perennial.GeneratedProof.crypto.internal.sysrand
 

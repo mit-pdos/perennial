@@ -3,7 +3,6 @@ module
 
 public import Perennial.Proof.ProofPrelude
 public import Perennial.GeneratedProof.internal.gomodel
-public import Perennial.GeneratedProof.syscall
 public import Perennial.Golang.Theory
 public import Perennial.Code.crypto.internal.sysrand
 

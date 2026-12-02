@@ -759,10 +759,12 @@ the deferred function nor the other goroutine runs, status 3). `README.md`, "Pro
 the same.
 
 The Go model of `crypto/internal/sysrand.Read` (`goose/model/overlay/crypto/internal/sysrand`)
-ends the process the same way (`syscall.Exit(2)`) where Go's `Read` ends it with a fatal error
+ends the process the same way where Go's `Read` ends it with a fatal error
 (the runtime's `fatal`: status 2, no deferred function, no `recover`;
 `goose/model/cryptorand/cryptorand_test.go`, `TestFatalEndsProgram`): a failed read of the kernel's
-random source is a run the theorems count as safe. Other calls of the runtime's `fatal`
+random source is a run the theorems count as safe. (The model's goroutine enters an empty loop:
+the executions of `AngelicExit`, without importing `syscall`, so that a program may translate a
+`syscall` of its own beside `crypto/rand`; until 2026-12-02 it called `syscall.Exit(2)`.) Other calls of the runtime's `fatal`
 (`crypto/rand.fatal`, `crypto/internal/fips140.fatal`) have no model: a call is stuck.
 
 ## crypto/rand

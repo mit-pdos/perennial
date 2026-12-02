@@ -5,7 +5,6 @@ package sysrand
 
 import (
 	"internal/gomodel"
-	"syscall"
 )
 
 // MODEL: Read is the operating system's random source. Go's Read starts, on its first call, a
@@ -16,16 +15,18 @@ import (
 // message to standard error and the process exits with status 2; no deferred function runs and
 // recover cannot stop it). Neither system call, nor fatal, has semantics. So Go's Read fills b
 // entirely and returns, or writes some of b and ends the process, or blocks; it cannot panic. The
-// model writes an arbitrary byte to every element of b, then returns or ends the process with
-// status 2 (syscall.Exit, which, like fatal, runs no deferred function and cannot be recovered),
+// model writes an arbitrary byte to every element of b, then returns or never returns (an empty
+// loop, the executions of syscall.Exit's model AngelicExit, without importing syscall: like fatal,
+// it runs no deferred function and cannot be recovered, and the code after it is never reached),
 // an arbitrary choice: each of Go's outcomes is one of the model's (an element Go leaves
 // unwritten holds its old value, one of the model's bytes), and a Read that blocks is a prefix of
-// a model run. Not modelled: the bytes' distribution, standard error.
+// a model run. Not modelled: the bytes' distribution, standard error, the exit status.
 func Read(b []byte) {
 	for i := range b {
 		b[i] = byte(gomodel.ChooseUint64())
 	}
 	if gomodel.Choose() {
-		syscall.Exit(2)
+		for {
+		}
 	}
 }

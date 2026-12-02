@@ -20,7 +20,7 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : crypto.internal.sysrand.Assumptions]
 
-/-- The package's `initialize'`: it initializes `syscall` and `internal/gomodel`. -/
+/-- The package's `initialize'`: it initializes `internal/gomodel`. -/
 abbrev crypto.internal.sysrand.initialize'.spec : Prop :=
   ∀ (get_is_pkg_init : GoString → IProp GF),
   GetIsPkgInitProp pkg_id.crypto.internal.sysrand get_is_pkg_init →

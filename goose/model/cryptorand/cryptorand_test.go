@@ -12,8 +12,9 @@ package cryptorand
 //   - TestFatalEndsProgram: the runtime's fatal, which crypto/rand.fatal and
 //     crypto/internal/sysrand.fatal both are (runtime/panic.go: rand_fatal,
 //     sysrand_fatal), ends the process with status 2, runs no deferred
-//     function, and recover does not stop it: the behaviour of syscall.Exit(2),
-//     which the sysrand.Read model calls on a failed read. (A failing kernel
+//     function, and recover does not stop it: the behaviour of syscall.Exit(2)'s
+//     model AngelicExit (the calling goroutine never returns), which the
+//     sysrand.Read model has on a failed read, an empty loop. (A failing kernel
 //     read cannot be provoked; a replaced Reader that fails reaches the same
 //     runtime function through crypto/rand.Read.)
 //   - TestFips140PuregoStart: a program importing crypto/rand starts for an

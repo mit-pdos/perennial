@@ -2,7 +2,6 @@
 module
 
 public import Perennial.Code.internal.gomodel
-public import Perennial.Code.syscall
 public import Perennial.Golang.Defn
 
 @[expose] public section
@@ -60,11 +59,12 @@ noncomputable def read [GooseExts] [GoGlobalContext] : GoString :=
     message to standard error and the process exits with status 2; no deferred function runs and
     recover cannot stop it). Neither system call, nor fatal, has semantics. So Go's Read fills b
     entirely and returns, or writes some of b and ends the process, or blocks; it cannot panic. The
-    model writes an arbitrary byte to every element of b, then returns or ends the process with
-    status 2 (syscall.Exit, which, like fatal, runs no deferred function and cannot be recovered),
+    model writes an arbitrary byte to every element of b, then returns or never returns (an empty
+    loop, the executions of syscall.Exit's model AngelicExit, without importing syscall: like fatal,
+    it runs no deferred function and cannot be recovered, and the code after it is never reached),
     an arbitrary choice: each of Go's outcomes is one of the model's (an element Go leaves
     unwritten holds its old value, one of the model's bytes), and a Read that blocks is a prefix of
-    a model run. Not modelled: the bytes' distribution, standard error.
+    a model run. Not modelled: the bytes' distribution, standard error, the exit status.
 
     go: rand.go:24:6 -/
 noncomputable def Read.impl [GooseExts] [GoGlobalContext] : val :=
@@ -73,9 +73,12 @@ noncomputable def Read.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (If (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
   (App (Val doExecute)
-  (Let "$a0" (Val #(W64 2))
-  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.syscall.Exit []))) (Val #())) (Var "$a0"))))
+  (Val #()))))
+  (Lam BAnon
+  (Val #())))
   (App (Val doExecute)
   (Val #())))))
   (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
@@ -92,7 +95,7 @@ noncomputable def Read.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))
 
 noncomputable instance info' : PkgInfo pkg_id.crypto.internal.sysrand where
-  pkgImportedPkgs := [pkg_id.internal.gomodel, pkg_id.syscall]
+  pkgImportedPkgs := [pkg_id.internal.gomodel]
 
 opaque «_».init [GooseExts] [GoGlobalContext] : val
 
@@ -100,20 +103,15 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (App (Val (package.init pkg_id.crypto.internal.sysrand)) (Lam BAnon
   (App (Val exceptionDo)
-  (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val _root_.Perennial.internal.gomodel.initialize') (Val #())))))
-  (App (Val doExecute)
-  (App (Val _root_.Perennial.syscall.initialize') (Val #()))))))))
+  (App (Val _root_.Perennial.internal.gomodel.initialize') (Val #())))))))
 
 class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   Read_unfold : FuncUnfold Read [] Read.impl
   import_gomodel_Assumption : _root_.Perennial.internal.gomodel.Assumptions
-  import_syscall_Assumption : _root_.Perennial.syscall.Assumptions
 
 attribute [instance] Assumptions.Read_unfold
   Assumptions.import_gomodel_Assumption
-  Assumptions.import_syscall_Assumption
 
 end crypto.internal.sysrand
 
