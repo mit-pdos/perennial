@@ -131,9 +131,32 @@ instance decEq : (t : Ty) → DecidableEq t.El
   | .list a => letI := decEq a; inferInstanceAs (DecidableEq (List a.El))
 end Syntax.Ty
 
+/-- A contractive resource functor whose algebras are classical (CMRAs): their order is the
+extension inclusion (`IsInc`). Every code denotes one, so that `IsCmra` can speak of the
+denotation's `CMRA` structure. -/
+class RFunctorCI (F : OFunctorPre) extends RFunctorContractive F where
+  inc [COFE α] [COFE β] : IsInc (F α β)
+
+/-- The unital counterpart of `RFunctorCI`. -/
+class URFunctorCI (F : OFunctorPre) extends URFunctorContractive F where
+  inc [COFE α] [COFE β] : IsInc (F α β)
+
+attribute [instance] RFunctorCI.inc URFunctorCI.inc
+
+instance (priority := low) RFunctorCI.ofIsInc (F : OFunctorPre) [RFunctorContractive F]
+    [h : ∀ α β [COFE α] [COFE β], IsInc (F α β)] : RFunctorCI F where
+  inc {α β} _ _ := h α β
+
+instance (priority := low) URFunctorCI.ofIsInc (F : OFunctorPre) [URFunctorContractive F]
+    [h : ∀ α β [COFE α] [COFE β], IsInc (F α β)] : URFunctorCI F where
+  inc {α β} _ _ := h α β
+
+instance (priority := low) RFunctorCI.affine (F : OFunctorPre) [RFunctorCI F] :
+    RFunctorAffine F := ⟨inferInstance⟩
+
 abbrev OFunctorB := Σ F : OFunctorPre.{0,0,0}, OFunctorContractive F
-abbrev RFunctorB := Σ F : OFunctorPre.{0,0,0}, RFunctorContractive F
-abbrev URFunctorB := Σ F : OFunctorPre.{0,0,0}, URFunctorContractive F
+abbrev RFunctorB := Σ F : OFunctorPre.{0,0,0}, RFunctorCI F
+abbrev URFunctorB := Σ F : OFunctorPre.{0,0,0}, URFunctorCI F
 
 /-! ## Positive naturals under addition -/
 
@@ -156,7 +179,7 @@ instance : Std.Commutative (α := positive) (· + ·) := ⟨fun _ _ => by ext; s
 instance : COFE positive := COFE.ofDiscrete positive
 instance : OFE.Discrete positive := ⟨id⟩
 instance : CMRA positive := PosCommMonoidLike.instCMRA
-instance : CMRA.Discrete positive := PosCommMonoidLike.instDiscrete
+instance : ORA.Discrete positive := PosCommMonoidLike.instDiscrete
 end positive
 
 def intO : Syntax.Ofe → OFunctorB
@@ -204,8 +227,8 @@ end
 
 instance : DecidableEq Syntax.Cmra := fun _ _ => Classical.propDecidable _
 
-instance (e : Syntax.Cmra) : RFunctorContractive (intF e).1 := (intF e).2
-instance (e : Syntax.Ucmra) : URFunctorContractive (intUF e).1 := (intUF e).2
+instance (e : Syntax.Cmra) : RFunctorCI (intF e).1 := (intF e).2
+instance (e : Syntax.Ucmra) : URFunctorCI (intUF e).1 := (intUF e).2
 
 /-- The universal functor: `∏ e, option (intF e)`. -/
 abbrev AllURF : OFunctorPre := DiscreteFunOF (fun e : Syntax.Cmra => OptionOF (intF e).1)
@@ -218,13 +241,13 @@ class AllG (GF : outParam BundledGFunctors) where
 attribute [reducible, instance] AllG.any_inG
 
 /-- A `BundledGFunctors` with the universal functor at slot 0. -/
-def «allΣ» : BundledGFunctors := BundledGFunctors.default.set 0 ⟨AllURF, inferInstance⟩
+def «allΣ» : BundledGFunctors := BundledGFunctors.default.set 0 ⟨AllURF⟩
 
 /-- `allG GF` for any `GF` that contains `allURF` at some slot. -/
-@[instance_reducible] def allGOfSlot {GF : BundledGFunctors} (τ : GType) (h : GF τ = ⟨AllURF, inferInstance⟩) :
-    AllG GF := ⟨⟨τ, h⟩⟩
+@[instance_reducible] def allGOfSlot {GF : BundledGFunctors} (τ : GType) (h : GF τ = ⟨AllURF⟩) :
+    AllG GF := ⟨{ τ := τ, transp := h }⟩
 
-theorem «allΣ_slot» : «allΣ» 0 = ⟨AllURF, inferInstance⟩ :=
+theorem «allΣ_slot» : «allΣ» 0 = ⟨AllURF⟩ :=
   (by simp [«allΣ», BundledGFunctors.set])
 
 @[instance_reducible] def «allG_allΣ» : AllG «allΣ» := allGOfSlot 0 «allΣ_slot»
@@ -335,7 +358,7 @@ end instances
 /-! ## Ownership -/
 
 section own
-open BI OFE CMRA
+open BI OFE ORA
 
 variable {GF : BundledGFunctors} [AllG GF]
 
@@ -398,7 +421,7 @@ theorem own_valid (γ : GName) (a : A) : own γ a ⊢ ✓ a := by
 
 instance own_timeless (γ : GName) (a : A) [DiscreteE a] : Timeless (own γ a) := by
   own_start H
-  haveI : ∀ i, DiscreteE (UCMRA.unit : Option ((intF i).1 (IProp GF) (IProp GF))) :=
+  haveI : ∀ i, DiscreteE (UORA.unit : Option ((intF i).1 (IProp GF) (IProp GF))) :=
     fun _ => Option.none_is_discrete
   infer_instance
 
@@ -407,7 +430,7 @@ instance own_core_persistent (γ : GName) (a : A) [CoreId a] : Persistent (own �
 
 private theorem singleton_le_self (r : AllURF.ap (IProp GF)) :
     discreteFunSingleton e (r e) ≼ r :=
-  ⟨discreteFunInsert e UCMRA.unit r, (discreteFunSingleton_op_insert CMRA.unit_right_id).symm⟩
+  ⟨discreteFunInsert e UORA.unit r, (discreteFunSingleton_op_insert ORA.unit_right_id).symm⟩
 
 private instance eval_ne (e : Syntax.Cmra) :
     NonExpansive (fun r : AllURF.ap (IProp GF) => r e) := ⟨fun _ _ _ h => h e⟩
@@ -491,19 +514,19 @@ theorem own_alloc_strong_dep (f : GName → A) (P : GName → Prop) (HP : PredIn
     (discreteFunSingleton_valid_iff _).mpr (Hf γ hγ)
 
 theorem own_unit {B : Type} [UCMRA B] {e : Syntax.Cmra} [HB : IsCmra (IProp GF) B e]
-    (γ : GName) : ⊢ |==> own γ (UCMRA.unit : B) := by
-  have hupd : (UCMRA.unit : Option ((intF e).1 (IProp GF) (IProp GF))) ~~> some (HB.to UCMRA.unit) := by
+    (γ : GName) : ⊢ |==> own γ (UORA.unit : B) := by
+  have hupd : (UORA.unit : Option ((intF e).1 (IProp GF) (IProp GF))) ~~> some (HB.to UORA.unit) := by
     intro n mz hv
     match mz with
     | none | some none =>
-      exact (HB.to_validN _).mpr UCMRA.unit_valid.validN
+      exact (HB.to_validN _).mpr UORA.unit_valid.validN
     | some (some c) =>
-      show ✓{n} (HB.to UCMRA.unit • c)
+      show ✓{n} (HB.to UORA.unit • c)
       have hc : ✓{n} c := hv
-      rw [show HB.to UCMRA.unit • c = HB.to (UCMRA.unit • HB.of c) by rw [HB.to_op, HB.to_of],
-        UCMRA.unit_left_id, HB.to_of]; exact hc
+      rw [show HB.to UORA.unit • c = HB.to (UORA.unit • HB.of c) by rw [HB.to_op, HB.to_of],
+        UORA.unit_left_id, HB.to_of]; exact hc
   rw [own_unfold]
-  exact (iOwn_unit (γ := γ) (ε := (UCMRA.unit : AllURF.ap (IProp GF)))).trans
+  exact (iOwn_unit (γ := γ) (ε := (UORA.unit : AllURF.ap (IProp GF)))).trans
     ((bupd_mono (iOwn_update (discreteFunSingleton_update_unit hupd))).trans bupd_trans)
 
 end own

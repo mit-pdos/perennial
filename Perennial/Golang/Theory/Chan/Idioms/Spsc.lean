@@ -120,7 +120,7 @@ theorem dghostVar_three_halves {A : Type} [Pos.Countable A] (γ : GName) (a b c 
   exfalso
   obtain ⟨Hbad, _⟩ := Hbad
   revert Hbad
-  simp only [CMRA.Valid, DFrac.op_own]
+  simp only [ORA.Valid, DFrac.op_own]
   intro h
   have : (1 : Rat) + 1 / 2 ≤ 1 := h
   grind
