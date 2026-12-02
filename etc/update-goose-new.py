@@ -399,6 +399,7 @@ def main():
             "internal/bytealg",
             "internal/byteorder",
             "strings",
+            "unicode",
             "unicode/utf8",
             "sync",
             "sync/atomic",

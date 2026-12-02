@@ -1,0 +1,109 @@
+# SimpleFold (letter.go) with what it reads: the tables asciiFold, caseOrbit and CaseRanges
+# (= _CaseRanges, tables.go), lookupCaseRange and convertCase (letter.go), and the constants
+# (letter.go, tables.go). Every other package variable is skipped, below.
+translate = ["SimpleFold", "lookupCaseRange", "convertCase",
+  "asciiFold", "caseOrbit", "CaseRanges", "_CaseRanges",
+  "MaxRune", "ReplacementChar", "MaxASCII", "MaxLatin1", "UpperCase", "LowerCase", "TitleCase",
+  "MaxCase", "UpperLower", "Version"]
+imports = ["!*"]
+
+# translate the definitions of all type declarations goose supports
+translate_types = true
+
+[[skip]]
+names = ["_C", "_Cc", "_Cf", "_Cn", "_Co", "_Cs", "_L", "_LC", "_Ll", "_Lm", "_Lo", "_Lt", "_Lu",
+  "_M", "_Mc", "_Me", "_Mn", "_N", "_Nd", "_Nl", "_No", "_P", "_Pc", "_Pd", "_Pe", "_Pf", "_Pi",
+  "_Po", "_Ps", "_S", "_Sc", "_Sk", "_Sm", "_So", "_Z", "_Zl", "_Zp", "_Zs", "_Adlam", "_Ahom",
+  "_Anatolian_Hieroglyphs", "_Arabic", "_Armenian", "_Avestan", "_Balinese", "_Bamum",
+  "_Bassa_Vah", "_Batak", "_Bengali", "_Bhaiksuki", "_Bopomofo", "_Brahmi", "_Braille",
+  "_Buginese", "_Buhid", "_Canadian_Aboriginal", "_Carian", "_Caucasian_Albanian", "_Chakma",
+  "_Cham", "_Cherokee", "_Chorasmian", "_Common", "_Coptic", "_Cuneiform", "_Cypriot",
+  "_Cypro_Minoan", "_Cyrillic", "_Deseret", "_Devanagari", "_Dives_Akuru", "_Dogra", "_Duployan",
+  "_Egyptian_Hieroglyphs", "_Elbasan", "_Elymaic", "_Ethiopic", "_Georgian", "_Glagolitic",
+  "_Gothic", "_Grantha", "_Greek", "_Gujarati", "_Gunjala_Gondi", "_Gurmukhi", "_Han", "_Hangul",
+  "_Hanifi_Rohingya", "_Hanunoo", "_Hatran", "_Hebrew", "_Hiragana", "_Imperial_Aramaic",
+  "_Inherited", "_Inscriptional_Pahlavi", "_Inscriptional_Parthian", "_Javanese", "_Kaithi",
+  "_Kannada", "_Katakana", "_Kawi", "_Kayah_Li", "_Kharoshthi", "_Khitan_Small_Script", "_Khmer",
+  "_Khojki", "_Khudawadi", "_Lao", "_Latin", "_Lepcha", "_Limbu", "_Linear_A", "_Linear_B",
+  "_Lisu", "_Lycian", "_Lydian", "_Mahajani", "_Makasar", "_Malayalam", "_Mandaic", "_Manichaean",
+  "_Marchen", "_Masaram_Gondi", "_Medefaidrin", "_Meetei_Mayek", "_Mende_Kikakui",
+  "_Meroitic_Cursive", "_Meroitic_Hieroglyphs", "_Miao", "_Modi", "_Mongolian", "_Mro", "_Multani",
+  "_Myanmar", "_Nabataean", "_Nag_Mundari", "_Nandinagari", "_New_Tai_Lue", "_Newa", "_Nko",
+  "_Nushu", "_Nyiakeng_Puachue_Hmong", "_Ogham", "_Ol_Chiki", "_Old_Hungarian", "_Old_Italic",
+  "_Old_North_Arabian", "_Old_Permic", "_Old_Persian", "_Old_Sogdian", "_Old_South_Arabian",
+  "_Old_Turkic", "_Old_Uyghur", "_Oriya", "_Osage", "_Osmanya", "_Pahawh_Hmong", "_Palmyrene",
+  "_Pau_Cin_Hau", "_Phags_Pa", "_Phoenician", "_Psalter_Pahlavi", "_Rejang", "_Runic",
+  "_Samaritan", "_Saurashtra", "_Sharada", "_Shavian", "_Siddham", "_SignWriting", "_Sinhala",
+  "_Sogdian", "_Sora_Sompeng", "_Soyombo", "_Sundanese", "_Syloti_Nagri", "_Syriac", "_Tagalog",
+  "_Tagbanwa", "_Tai_Le", "_Tai_Tham", "_Tai_Viet", "_Takri", "_Tamil", "_Tangsa", "_Tangut",
+  "_Telugu", "_Thaana", "_Thai", "_Tibetan", "_Tifinagh", "_Tirhuta", "_Toto", "_Ugaritic", "_Vai",
+  "_Vithkuqi", "_Wancho", "_Warang_Citi", "_Yezidi", "_Yi", "_Zanabazar_Square",
+  "_ASCII_Hex_Digit", "_Bidi_Control", "_Dash", "_Deprecated", "_Diacritic", "_Extender",
+  "_Hex_Digit", "_Hyphen", "_IDS_Binary_Operator", "_IDS_Trinary_Operator", "_Ideographic",
+  "_Join_Control", "_Logical_Order_Exception", "_Noncharacter_Code_Point", "_Other_Alphabetic",
+  "_Other_Default_Ignorable_Code_Point", "_Other_Grapheme_Extend", "_Other_ID_Continue",
+  "_Other_ID_Start", "_Other_Lowercase", "_Other_Math", "_Other_Uppercase", "_Pattern_Syntax",
+  "_Pattern_White_Space", "_Prepended_Concatenation_Mark", "_Quotation_Mark", "_Radical",
+  "_Regional_Indicator", "_Sentence_Terminal", "_Soft_Dotted", "_Terminal_Punctuation",
+  "_Unified_Ideograph", "_Variation_Selector", "_White_Space", "foldL", "foldLl", "foldLt",
+  "foldLu", "foldM", "foldMn", "foldCommon", "foldGreek", "foldInherited"]
+reason = """
+The range tables (tables.go): each initializer is `&RangeTable{...}`, a composite literal of
+integer constants (slice literals of `Range16`/`Range32` and `LatinOffset`), so it allocates,
+cannot panic and has no effect beyond the variable. Read only by untranslated code (`Is`, `In`,
+the category and script predicates, the maps below)."""
+
+[[skip]]
+names = ["TurkishCase", "AzeriCase", "Cc", "Cf", "Cn", "Co", "Cs", "Digit", "Nd", "LC", "Letter",
+  "L", "Lm", "Lo", "Lower", "Ll", "Mark", "M", "Mc", "Me", "Mn", "Nl", "No", "Number", "N",
+  "Other", "C", "Pc", "Pd", "Pe", "Pf", "Pi", "Po", "Ps", "Punct", "P", "Sc", "Sk", "Sm", "So",
+  "Space", "Z", "Symbol", "S", "Title", "Lt", "Upper", "Lu", "Zl", "Zp", "Zs", "Adlam", "Ahom",
+  "Anatolian_Hieroglyphs", "Arabic", "Armenian", "Avestan", "Balinese", "Bamum", "Bassa_Vah",
+  "Batak", "Bengali", "Bhaiksuki", "Bopomofo", "Brahmi", "Braille", "Buginese", "Buhid",
+  "Canadian_Aboriginal", "Carian", "Caucasian_Albanian", "Chakma", "Cham", "Cherokee",
+  "Chorasmian", "Common", "Coptic", "Cuneiform", "Cypriot", "Cypro_Minoan", "Cyrillic", "Deseret",
+  "Devanagari", "Dives_Akuru", "Dogra", "Duployan", "Egyptian_Hieroglyphs", "Elbasan", "Elymaic",
+  "Ethiopic", "Georgian", "Glagolitic", "Gothic", "Grantha", "Greek", "Gujarati", "Gunjala_Gondi",
+  "Gurmukhi", "Han", "Hangul", "Hanifi_Rohingya", "Hanunoo", "Hatran", "Hebrew", "Hiragana",
+  "Imperial_Aramaic", "Inherited", "Inscriptional_Pahlavi", "Inscriptional_Parthian", "Javanese",
+  "Kaithi", "Kannada", "Katakana", "Kawi", "Kayah_Li", "Kharoshthi", "Khitan_Small_Script",
+  "Khmer", "Khojki", "Khudawadi", "Lao", "Latin", "Lepcha", "Limbu", "Linear_A", "Linear_B",
+  "Lisu", "Lycian", "Lydian", "Mahajani", "Makasar", "Malayalam", "Mandaic", "Manichaean",
+  "Marchen", "Masaram_Gondi", "Medefaidrin", "Meetei_Mayek", "Mende_Kikakui", "Meroitic_Cursive",
+  "Meroitic_Hieroglyphs", "Miao", "Modi", "Mongolian", "Mro", "Multani", "Myanmar", "Nabataean",
+  "Nag_Mundari", "Nandinagari", "New_Tai_Lue", "Newa", "Nko", "Nushu", "Nyiakeng_Puachue_Hmong",
+  "Ogham", "Ol_Chiki", "Old_Hungarian", "Old_Italic", "Old_North_Arabian", "Old_Permic",
+  "Old_Persian", "Old_Sogdian", "Old_South_Arabian", "Old_Turkic", "Old_Uyghur", "Oriya", "Osage",
+  "Osmanya", "Pahawh_Hmong", "Palmyrene", "Pau_Cin_Hau", "Phags_Pa", "Phoenician",
+  "Psalter_Pahlavi", "Rejang", "Runic", "Samaritan", "Saurashtra", "Sharada", "Shavian", "Siddham",
+  "SignWriting", "Sinhala", "Sogdian", "Sora_Sompeng", "Soyombo", "Sundanese", "Syloti_Nagri",
+  "Syriac", "Tagalog", "Tagbanwa", "Tai_Le", "Tai_Tham", "Tai_Viet", "Takri", "Tamil", "Tangsa",
+  "Tangut", "Telugu", "Thaana", "Thai", "Tibetan", "Tifinagh", "Tirhuta", "Toto", "Ugaritic",
+  "Vai", "Vithkuqi", "Wancho", "Warang_Citi", "Yezidi", "Yi", "Zanabazar_Square",
+  "ASCII_Hex_Digit", "Bidi_Control", "Dash", "Deprecated", "Diacritic", "Extender", "Hex_Digit",
+  "Hyphen", "IDS_Binary_Operator", "IDS_Trinary_Operator", "Ideographic", "Join_Control",
+  "Logical_Order_Exception", "Noncharacter_Code_Point", "Other_Alphabetic",
+  "Other_Default_Ignorable_Code_Point", "Other_Grapheme_Extend", "Other_ID_Continue",
+  "Other_ID_Start", "Other_Lowercase", "Other_Math", "Other_Uppercase", "Pattern_Syntax",
+  "Pattern_White_Space", "Prepended_Concatenation_Mark", "Quotation_Mark", "Radical",
+  "Regional_Indicator", "STerm", "Sentence_Terminal", "Soft_Dotted", "Terminal_Punctuation",
+  "Unified_Ideograph", "Variation_Selector", "White_Space"]
+reason = """
+Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =
+_TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it
+terminates, cannot panic and has no effect beyond the variable. Read only by untranslated code."""
+
+[[skip]]
+names = ["Categories", "CategoryAliases", "Scripts", "Properties", "FoldCategory", "FoldScript"]
+reason = """
+The tables' indexes (tables.go): map literals from distinct string constants to skipped package
+variables (`map[string]*RangeTable`, `map[string]string`), so each allocates a map, cannot panic
+and has no effect beyond the variable. Read only by untranslated code."""
+
+[[skip]]
+names = ["GraphicRanges", "PrintRanges", "_TurkishCase", "properties"]
+reason = """
+Slice and array literals (graphic.go `[]*RangeTable{L, M, ...}` of skipped package variables;
+casetables.go `SpecialCase{CaseRange{...}, ...}` and tables.go `[MaxLatin1 + 1]uint8{...}` of
+constants), so each terminates, cannot panic and has no effect beyond the variable. Read only by
+untranslated code (`IsGraphic`, `IsPrint`, `SpecialCase.ToUpper`, the Latin-1 predicates)."""

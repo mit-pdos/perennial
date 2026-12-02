@@ -4,7 +4,7 @@ The proof of `unicode/utf8.decodeRuneInStringSlow`.
 module
 
 public import Perennial.Spec.unicode.utf8.decodeRuneInStringSlow
-public import Perennial.Proof.github_com.mit_pdos.perennial.goose.model.strings.Base
+public import Perennial.Proof.unicode.utf8.Decode
 
 @[expose] public section
 
@@ -22,6 +22,7 @@ variable [sem : go.Semantics]
 variable [package_sem : unicode.utf8.Assumptions]
 
 set_option maxRecDepth 100000 in
+set_option linter.unusedSimpArgs false in
 theorem unicode.utf8.decodeRuneInStringSlow.wp_proof :
     unicode.utf8.decodeRuneInStringSlow.spec (GF := GF) (hG := hG) := by
   intro s
@@ -33,10 +34,8 @@ theorem unicode.utf8.decodeRuneInStringSlow.wp_proof :
   wp_if_destruct
   · iapply HΦ
     ipureintro
-    left
-    refine ⟨?_, rfl⟩
-    apply List.eq_nil_of_length_eq_zero
-    word
+    have hs : s = [] := by apply List.eq_nil_of_length_eq_zero; word
+    exact ⟨Or.inl ⟨hs, rfl⟩, fun h => absurd hs h⟩
   obtain ⟨c, rest, rfl⟩ : ∃ c rest, s = c :: rest := by
     cases s with
     | nil => exact absurd (by decide) Hif
@@ -51,31 +50,36 @@ theorem unicode.utf8.decodeRuneInStringSlow.wp_proof :
     (unicode.utf8.firstVal.arr[(sint.Z (W64 (uint.Z c))).toNat]) (by word)
     (List.getElem?_eq_getElem hcl) $$ Hfirst with ⟨Hx, -⟩
   have hok := List.all_eq_true.mp unicode.utf8.firstVal_ok _ (List.getElem_mem hcl)
-  generalize unicode.utf8.firstVal.arr[(sint.Z (W64 (uint.Z c))).toNat] = x at hok ⊢
+  have hcls := unicode.utf8.firstVal_class_of c _ _ (unicode.utf8.idx_byte c) hcl rfl
+  generalize hxdef : unicode.utf8.firstVal.arr[(sint.Z (W64 (uint.Z c))).toNat] = x at hok hcls ⊢
+  clear hxdef hcl hci
+  have hx7 := unicode.utf8.toNat_and_7 x
   wp_auto
   wp_if_destruct
-  · iapply HΦ
-    ipureintro
-    right
-    refine ⟨List.cons_ne_nil _ _, by word, by simp; word⟩
-  have hx : 2 ≤ BitVec.toNat (x &&& W8 7) ∧ BitVec.toNat (x &&& W8 7) ≤ 4 := by
-    simp only [decide_eq_true_eq] at hok
-    rcases hok with h | h
-    · exfalso; apply Hif; word
-    · exact h
+  · iapply HΦ; ipureintro
+    refine ⟨Or.inr ⟨List.cons_ne_nil _ _, by word, by simp only [List.length_cons]; word⟩, fun _ => ?_⟩
+    simp only [show sint.nat (W64 1) = 1 from rfl, show sint.nat (W64 2) = 2 from rfl,
+      show sint.nat (W64 3) = 3 from rfl, show sint.nat (W64 4) = 4 from rfl]
+    exact unicode.utf8.slow_as c x rest hcls (by word)
+  have hxlt : x.toNat < 240 := by word
+  have hsz2 : 2 ≤ x.toNat % 8 := by have := hcls.2 hxlt; omega
   have hai : (sint.Z (W64 (uint.Z (x >>> W64 4)))).toNat < unicode.utf8.acceptRangesVal.arr.length := by
-    rw [show unicode.utf8.acceptRangesVal.arr.length = 16 from rfl]; word
+    rw [show unicode.utf8.acceptRangesVal.arr.length = 16 from rfl, unicode.utf8.idx_shr4]; omega
   rw [ite_eq_left (by word)]
   icases array_acc (globalAddr unicode.utf8.acceptRanges) (sint.Z (W64 (uint.Z (x >>> W64 4)))) _ _ _
     (unicode.utf8.acceptRangesVal.arr[(sint.Z (W64 (uint.Z (x >>> W64 4)))).toNat]) (by word)
     (List.getElem?_eq_getElem hai) $$ Hacc with ⟨Ha, -⟩
-  generalize unicode.utf8.acceptRangesVal.arr[(sint.Z (W64 (uint.Z (x >>> W64 4)))).toNat] = ar
+  have hacc := unicode.utf8.acceptVal_of x _ _ (unicode.utf8.idx_shr4 x) hai rfl
+  generalize hardef : unicode.utf8.acceptRangesVal.arr[(sint.Z (W64 (uint.Z (x >>> W64 4)))).toNat] = ar
+    at hacc ⊢
+  clear hardef hai hok
   wp_auto
   wp_if_destruct
-  · iapply HΦ
-    ipureintro
-    right
-    refine ⟨List.cons_ne_nil _ _, by word, by simp; word⟩
+  · iapply HΦ; ipureintro
+    refine ⟨Or.inr ⟨List.cons_ne_nil _ _, by word, by simp only [List.length_cons]; word⟩, fun _ => ?_⟩
+    simp only [show sint.nat (W64 1) = 1 from rfl, show sint.nat (W64 2) = 2 from rfl,
+      show sint.nat (W64 3) = 3 from rfl, show sint.nat (W64 4) = 4 from rfl]
+    exact unicode.utf8.slow_short c x rest hcls hxlt (by simp only [List.length_cons] at *; word)
   have hn : uint.Z (x &&& W8 7) ≤ (c :: rest).length := by
     have := Hif; simp only [List.length_cons] at this ⊢; word
   obtain ⟨c1, rest, rfl⟩ : ∃ c1 rest', rest = c1 :: rest' := by
@@ -84,25 +88,47 @@ theorem unicode.utf8.decodeRuneInStringSlow.wp_proof :
     | cons c1 rest' => exact ⟨c1, rest', rfl⟩
   wp_auto
   repeat' (first | wp_if_destruct | wp_auto)
-  all_goals try (iapply HΦ; ipureintro; right
-                 refine ⟨List.cons_ne_nil _ _, by word, by simp only [List.length_cons]; word⟩)
+  all_goals try (
+    iapply HΦ; ipureintro
+    refine ⟨Or.inr ⟨List.cons_ne_nil _ _, by word, by simp only [List.length_cons]; word⟩, fun _ => ?_⟩
+    simp only [show sint.nat (W64 1) = 1 from rfl, show sint.nat (W64 2) = 2 from rfl,
+      show sint.nat (W64 3) = 3 from rfl, show sint.nat (W64 4) = 4 from rfl]
+    first
+      | exact unicode.utf8.slow_bad1 c x c1 rest _ _ hcls hacc hxlt
+          (by simp only [List.length_cons] at *; word) (Classical.byContradiction fun hc => by simp only [not_or, Nat.not_lt] at hc; word)
+      | exact unicode.utf8.slow_ok2 c x c1 rest _ _ hcls hacc hxlt (by word) ⟨by word, by word⟩)
   obtain ⟨c2, rest, rfl⟩ : ∃ c2 rest', rest = c2 :: rest' := by
     cases rest with
     | nil => exfalso; simp only [List.length_cons, List.length_nil] at hn; word
     | cons c2 rest' => exact ⟨c2, rest', rfl⟩
   wp_auto
   repeat' (first | wp_if_destruct | wp_auto)
-  all_goals try (iapply HΦ; ipureintro; right
-                 refine ⟨List.cons_ne_nil _ _, by word, by simp only [List.length_cons]; word⟩)
+  all_goals try (
+    iapply HΦ; ipureintro
+    refine ⟨Or.inr ⟨List.cons_ne_nil _ _, by word, by simp only [List.length_cons]; word⟩, fun _ => ?_⟩
+    simp only [show sint.nat (W64 1) = 1 from rfl, show sint.nat (W64 2) = 2 from rfl,
+      show sint.nat (W64 3) = 3 from rfl, show sint.nat (W64 4) = 4 from rfl]
+    first
+      | exact unicode.utf8.slow_bad2 c x c1 c2 rest hcls hxlt (by word)
+          (Classical.byContradiction fun hc => by simp only [not_or, Nat.not_lt] at hc; word)
+      | exact unicode.utf8.slow_ok3 c x c1 c2 rest _ _ hcls hacc hxlt (by word) (by word)
+          ⟨by word, by word⟩ ⟨by word, by word⟩)
   obtain ⟨c3, rest, rfl⟩ : ∃ c3 rest', rest = c3 :: rest' := by
     cases rest with
     | nil => exfalso; simp only [List.length_cons, List.length_nil] at hn; word
     | cons c3 rest' => exact ⟨c3, rest', rfl⟩
   wp_auto
   repeat' (first | wp_if_destruct | wp_auto)
-  all_goals try (iapply HΦ; ipureintro; right
-                 refine ⟨List.cons_ne_nil _ _, by word, by simp only [List.length_cons]; word⟩)
-  all_goals done
+  all_goals try (
+    iapply HΦ; ipureintro
+    refine ⟨Or.inr ⟨List.cons_ne_nil _ _, by word, by simp only [List.length_cons]; word⟩, fun _ => ?_⟩
+    simp only [show sint.nat (W64 1) = 1 from rfl, show sint.nat (W64 2) = 2 from rfl,
+      show sint.nat (W64 3) = 3 from rfl, show sint.nat (W64 4) = 4 from rfl]
+    first
+      | exact unicode.utf8.slow_bad3 c x c1 c2 c3 rest hcls hxlt (by word)
+          (Classical.byContradiction fun hc => by simp only [not_or, Nat.not_lt] at hc; word)
+      | exact unicode.utf8.slow_ok4 c x c1 c2 c3 rest _ _ hcls hacc hxlt (by word)
+          ⟨by word, by word⟩ ⟨by word, by word⟩ ⟨by word, by word⟩)
 
 end proof
 

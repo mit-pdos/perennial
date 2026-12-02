@@ -24,6 +24,7 @@ public import Perennial.Proof.strings.Contains
 public import Perennial.Proof.strings.ContainsAny
 public import Perennial.Proof.strings.Count
 public import Perennial.Proof.strings.Cut
+public import Perennial.Proof.strings.EqualFold
 public import Perennial.Proof.strings.Fields
 public import Perennial.Proof.strings.HasPrefix
 public import Perennial.Proof.strings.HasSuffix
@@ -44,6 +45,7 @@ public import Perennial.Proof.strings.makeASCIISet
 public import Perennial.Proof.strings.trimLeftASCII
 public import Perennial.Proof.strings.trimLeftByte
 public import Perennial.Proof.sync.Link
+public import Perennial.Proof.unicode.Link
 public import Perennial.Proof.unicode.utf8.Link
 
 @[expose] public section
@@ -122,6 +124,9 @@ theorem strings.wp_Count : strings.Count.spec (GF := GF) (hG := hG) :=
 theorem strings.wp_Cut : strings.Cut.spec (GF := GF) (hG := hG) :=
   strings.Cut.wp_proof internal.stringslite.wp_Cut
 
+theorem strings.wp_EqualFold : strings.EqualFold.spec (GF := GF) (hG := hG) :=
+  strings.EqualFold.wp_proof unicode.utf8.wp_DecodeRuneInString unicode.wp_SimpleFold
+
 theorem strings.wp_Fields : strings.Fields.spec (GF := GF) (hG := hG) :=
   strings.Fields.wp_proof
 
@@ -159,7 +164,7 @@ theorem strings.wp_TrimSuffix : strings.TrimSuffix.spec (GF := GF) (hG := hG) :=
   strings.TrimSuffix.wp_proof internal.stringslite.wp_TrimSuffix
 
 theorem strings.wp_initialize' [HasExt reflectExt] : strings.initialize'.spec (GF := GF) (hG := hG) :=
-  strings.initialize'.wp_proof internal.stringslite.wp_initialize' io.wp_initialize' sync.wp_initialize' internal.bytealg.wp_initialize' unicode.utf8.wp_initialize' internal.gomodel.wp_initialize'
+  strings.initialize'.wp_proof internal.stringslite.wp_initialize' io.wp_initialize' sync.wp_initialize' internal.bytealg.wp_initialize' unicode.utf8.wp_initialize' unicode.wp_initialize' internal.gomodel.wp_initialize'
 
 end link
 

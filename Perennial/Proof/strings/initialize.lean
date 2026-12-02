@@ -9,6 +9,7 @@ public import Perennial.Spec.sync.initialize
 public import Perennial.Spec.io.initialize
 public import Perennial.Spec.internal.bytealg.initialize
 public import Perennial.Spec.unicode.utf8.initialize
+public import Perennial.Spec.unicode.initialize
 public import Perennial.Spec.internal.gomodel.initialize
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.model.strings.Base
 
@@ -33,6 +34,7 @@ theorem strings.initialize'.wp_proof
     (wp_sync_initialize : sync.initialize'.spec (GF := GF) (hG := hG))
     (wp_bytealg_initialize : internal.bytealg.initialize'.spec (GF := GF) (hG := hG))
     (wp_utf8_initialize : unicode.utf8.initialize'.spec (GF := GF) (hG := hG))
+    (wp_unicode_initialize : unicode.initialize'.spec (GF := GF) (hG := hG))
     (wp_gomodel_initialize : internal.gomodel.initialize'.spec (GF := GF) (hG := hG)) :
     strings.initialize'.spec (GF := GF) (hG := hG) := by
   intro get_is_pkg_init Hinit
@@ -42,8 +44,9 @@ theorem strings.initialize'.wp_proof
   iintro Hown
   wp_auto
   wp_apply wp_GlobalAlloc (V := GoArray w8 256) asciiSpace (go.ArrayType 256 go.uint8) with H
-  wp_apply wp_sync_initialize _ Hinit.2.2.2.2.2.2.1 $$ Hown as ⟨Hown, #Hsy⟩
-  wp_apply wp_io_initialize _ Hinit.2.2.2.2.2.1 $$ Hown as ⟨Hown, #Hio⟩
+  wp_apply wp_sync_initialize _ Hinit.2.2.2.2.2.2.2.1 $$ Hown as ⟨Hown, #Hsy⟩
+  wp_apply wp_io_initialize _ Hinit.2.2.2.2.2.2.1 $$ Hown as ⟨Hown, #Hio⟩
+  wp_apply wp_unicode_initialize _ Hinit.2.2.2.2.2.1 $$ Hown as ⟨Hown, #Huc⟩
   wp_apply wp_stringslite_initialize _ Hinit.2.2.2.2.1 $$ Hown as ⟨Hown, #Hsl⟩
   wp_apply wp_utf8_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #Hu8⟩
   wp_apply wp_bytealg_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #Hba⟩

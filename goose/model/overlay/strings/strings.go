@@ -1,10 +1,12 @@
-// The Go model of strings.Split (Perennial/Code/strings.toml, [model]),
-// spliced into strings.go in place of the real declaration.
+// The Go models of strings.Split, IndexRune and EqualFold
+// (Perennial/Code/strings.toml, [model]), spliced into strings.go in place of
+// the real declarations.
 
 package strings
 
 import (
 	"internal/gomodel"
+	"unicode"
 	"unicode/utf8"
 )
 
@@ -69,4 +71,93 @@ func IndexRune(s string, r rune) int {
 	default:
 		return Index(s, string(r))
 	}
+}
+
+// MODEL: EqualFold(s, t) is go1.26.11's, verbatim but for its goto: goose takes
+// no `goto`; this model replaces it with a flag and `break`. The ASCII loop's
+// `goto hasUnicode` jumps out of the loop and past `return len(s) == len(t)`;
+// here a `break` sets hasUnicode, and that return is taken only when
+// hasUnicode is unset. Like the goto, the break skips the loop's i++, so the
+// code after it sees the same i, s and t. Evidence:
+// goose/model/overlaytests/equalfold_test.go (the same checks pass on the real
+// EqualFold and on this model) and strings' own TestEqualFold under the
+// overlay (etc/model-tests.sh).
+func EqualFold(s, t string) bool {
+	// ASCII fast path
+	i := 0
+	hasUnicode := false
+	for n := min(len(s), len(t)); i < n; i++ {
+		sr := s[i]
+		tr := t[i]
+		if sr|tr >= utf8.RuneSelf {
+			hasUnicode = true
+			break
+		}
+
+		// Easy case.
+		if tr == sr {
+			continue
+		}
+
+		// Make sr < tr to simplify what follows.
+		if tr < sr {
+			tr, sr = sr, tr
+		}
+		// ASCII only, sr/tr must be upper/lower case
+		if 'A' <= sr && sr <= 'Z' && tr == sr+'a'-'A' {
+			continue
+		}
+		return false
+	}
+	if !hasUnicode {
+		// Check if we've exhausted both strings.
+		return len(s) == len(t)
+	}
+
+	s = s[i:]
+	t = t[i:]
+	for _, sr := range s {
+		// If t is exhausted the strings are not equal.
+		if len(t) == 0 {
+			return false
+		}
+
+		// Extract first rune from second string.
+		tr, size := utf8.DecodeRuneInString(t)
+		t = t[size:]
+
+		// If they match, keep going; if not, return false.
+
+		// Easy case.
+		if tr == sr {
+			continue
+		}
+
+		// Make sr < tr to simplify what follows.
+		if tr < sr {
+			tr, sr = sr, tr
+		}
+		// Fast check for ASCII.
+		if tr < utf8.RuneSelf {
+			// ASCII only, sr/tr must be upper/lower case
+			if 'A' <= sr && sr <= 'Z' && tr == sr+'a'-'A' {
+				continue
+			}
+			return false
+		}
+
+		// General case. SimpleFold(x) returns the next equivalent rune > x
+		// or wraps around to smaller values.
+		r := unicode.SimpleFold(sr)
+		for r != sr && r < tr {
+			r = unicode.SimpleFold(r)
+		}
+		if r == tr {
+			continue
+		}
+		return false
+	}
+
+	// First string is empty, so check if the second one is also empty.
+	return len(t) == 0
 }
