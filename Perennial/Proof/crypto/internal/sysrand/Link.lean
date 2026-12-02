@@ -23,7 +23,7 @@ variable [sem : go.Semantics]
 variable [package_sem : crypto.internal.sysrand.Assumptions]
 
 theorem crypto.internal.sysrand.wp_Read : crypto.internal.sysrand.Read.spec (GF := GF) (hG := hG) :=
-  crypto.internal.sysrand.Read.wp_proof internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64
+  crypto.internal.sysrand.Read.wp_proof internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64 internal.gomodel.wp_Exit
 
 theorem crypto.internal.sysrand.wp_initialize' : crypto.internal.sysrand.initialize'.spec (GF := GF) (hG := hG) :=
   crypto.internal.sysrand.initialize'.wp_proof internal.gomodel.wp_initialize'

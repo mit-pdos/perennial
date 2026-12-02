@@ -6,6 +6,7 @@ module
 public import Perennial.Spec.crypto.internal.sysrand.Read
 public import Perennial.Spec.internal.gomodel.Choose
 public import Perennial.Spec.internal.gomodel.ChooseUint64
+public import Perennial.Spec.internal.gomodel.Exit
 
 @[expose] public section
 
@@ -24,7 +25,8 @@ variable [package_sem : crypto.internal.sysrand.Assumptions]
 
 theorem crypto.internal.sysrand.Read.wp_proof
     (wp_Choose : internal.gomodel.Choose.spec (GF := GF) (hG := hG))
-    (wp_ChooseUint64 : internal.gomodel.ChooseUint64.spec (GF := GF) (hG := hG)) :
+    (wp_ChooseUint64 : internal.gomodel.ChooseUint64.spec (GF := GF) (hG := hG))
+    (wp_Exit : internal.gomodel.Exit.spec (GF := GF) (hG := hG)) :
     crypto.internal.sysrand.Read.spec (GF := GF) (hG := hG) := by
   intro b xs
   wp_start as Hb
@@ -58,7 +60,7 @@ theorem crypto.internal.sysrand.Read.wp_proof
     ipureintro
     simp only [List.length_set]
     word
-  · -- `if gomodel.Choose() { for { } }`
+  · -- `if gomodel.Choose() { gomodel.Exit(2) }`
     wp_apply wp_Choose as %c -
     cases c
     · wp_auto
@@ -67,12 +69,9 @@ theorem crypto.internal.sysrand.Read.wp_proof
       iframe
       ipureintro; exact Hj.2.2
     · wp_auto
-      -- `for { }`: the goroutine never returns
-      ihave HT : (True : IProp GF) $$ []
-      · itrivial
-      wp_for HT
-      wp_for_post
-      iframe
+      wp_apply wp_Exit as Hf
+      iexfalso
+      iexact Hf
 
 end proof
 

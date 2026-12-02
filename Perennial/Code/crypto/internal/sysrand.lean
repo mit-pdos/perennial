@@ -59,28 +59,23 @@ noncomputable def read [GooseExts] [GoGlobalContext] : GoString :=
     message to standard error and the process exits with status 2; no deferred function runs and
     recover cannot stop it). Neither system call, nor fatal, has semantics. So Go's Read fills b
     entirely and returns, or writes some of b and ends the process, or blocks; it cannot panic. The
-    model writes an arbitrary byte to every element of b, then, an arbitrary choice, returns or
-    ends the process: Go's fatal ends it with status 2, runs no deferred function, and recover
-    cannot stop it; the model's goroutine never returns (an empty loop: internal/gomodel has no exit
-    primitive, and the overlay imports no syscall, so that a program may translate a syscall of its
-    own) while the others keep running, which are AngelicExit's executions (syscall.Exit's model);
-    only the exit status is unobserved. Each of Go's outcomes is one of the model's (an element Go
-    leaves unwritten holds its old value, one of the model's bytes), and a Read that blocks is a
-    prefix of a model run. Not modelled: the bytes' distribution, standard error, the exit status.
+    model writes an arbitrary byte to every element of b, then returns or ends the process with
+    status 2 (gomodel.Exit, modelled as syscall.Exit is: like fatal, it runs no deferred function
+    and cannot be recovered; the model's other goroutines keep running, so a model run is one of
+    Go's up to the exit), an arbitrary choice: each of Go's outcomes is one of the model's (an
+    element Go leaves unwritten holds its old value, one of the model's bytes), and a Read that
+    blocks is a prefix of a model run. Not modelled: the bytes' distribution, standard error.
 
-    go: rand.go:26:6 -/
+    go: rand.go:24:6 -/
 noncomputable def Read.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "b"
   (Seq (App (Val exceptionDo)
   (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (If (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
-  (App (App (App (Val doFor) (Lam BAnon
-  (Val #true))) (Lam BAnon
   (App (Val doExecute)
-  (Val #()))))
-  (Lam BAnon
-  (Val #())))
+  (Let "$a0" (Val #(W64 2))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Exit []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
   (Val #())))))
   (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
