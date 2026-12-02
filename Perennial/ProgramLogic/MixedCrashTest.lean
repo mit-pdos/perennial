@@ -131,13 +131,13 @@ theorem mixed_safety_bounded [hPre : GooseGpreS GF] (N T : Nat) (p : GoString)
     isplitl []
     · iapply BigSepL.bigSepL_singleton.2
       unfold nodeStart
-      iintro %L %_ %_ _ Hgs
+      iintro %L %_ %_ %_ _ Hgs
       rw [H₀]
       imodintro
       iexact Hgs
     · iapply BigSepL.bigSepL_singleton.2
       unfold nodeWp nodeWpBody
-      iintro %L %_ %_ _ Hgs _
+      iintro %L %_ %_ %_ _ Hgs _
       imodintro
       letI : HeapGS .hasLC GF := ⟨G, L⟩
       iapply wp_checkInit p _ _ $$ Hgs
@@ -145,7 +145,7 @@ theorem mixed_safety_bounded [hPre : GooseGpreS GF] (N T : Nat) (p : GoString)
       ipureintro
       simp only [post, H₁, Option.getD_some, Nat.add_zero, decide_true]
   · -- every generation of node 0: it returns `false`, and the next one starts afresh
-    intro hG _ _ i e σ Hes _
+    intro hG _ _ i e σ Hes _ _
     obtain ⟨rfl, rfl, rfl⟩ : i = 0 ∧ e = checkInit p ∧ σ = σ₀ := by
       match i, Hes with
       | 0, Hes => cases Hes; exact ⟨rfl, rfl, rfl⟩
@@ -251,6 +251,7 @@ theorem allCrash_obligation_false [hPre : GooseGpreS GF] (N T : Nat) (hN : 2 < N
       threadBound GF = T →
       ∀ (i : Nat) (e : Expr) (σ : state), (crashing p σ₀ ++ stable p σ₁)[i]? = some (e, σ) →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ P i hG.goose_localGS -∗ threadTok ={⊤}=∗
         WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜post i v⌝ }} ∗
         ∀ L' : GooseLocalGS GF, crashed (hC := hG.goose_localGS.goose_crashGS) -∗

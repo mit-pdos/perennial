@@ -306,7 +306,7 @@ theorem gen_safety_bounded [GoGlobalContext] [hPre : GooseGpreS GF]
     ⟨trivial, trivial⟩ ⟨trivial, trivial⟩ (fun L => bootPre L) ?_ ?_
     n κs t2 σ2 b Hsteps Hbound Hthreads Hlive
   · -- the first generation: a new value
-    intro hG _ _ _
+    intro hG _ _ _ _
     iintro _ _ _
     imod saved_prop_alloc (GF := GF) iprop(True) (.own 1) DFrac.valid_own_one with ⟨%γ, Hv⟩
     imodintro
@@ -314,7 +314,7 @@ theorem gen_safety_bounded [GoGlobalContext] [hPre : GooseGpreS GF]
     iexists γ
     iexact Hv
   · -- every generation: `wp_gen`
-    intro hG _ _ _
+    intro hG _ _ _ _
     iintro HP _
     iapply wp_gen $$ HP
 

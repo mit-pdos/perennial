@@ -27,7 +27,8 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   local and global state (`state × GlobalState`) form the single iris-lean
   `State`, `CfgState`. A crash and restart of the node (`Crash`,
   `GooseLang/Lang.lean`) kills every thread, gives the restarted program an
-  arbitrary heap and a fresh Go runtime (no package initialized), and crashes
+  arbitrary heap and a fresh Go runtime (no package initialized) with the
+  environment it was launched with (`state.env`, `Crash.env`), and crashes
   each extension's local state by the extension's own relation
   (`ExtSemantics.crash`); the global state is kept. `goose_crash_adequacy`
   (`GooseLang/CrashAdequacy.lean`) is about executions with crashes
@@ -238,6 +239,19 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   semantics, only by a top-level statement that names `Sha256NoCollision ok` as a
   hypothesis (`GooseLang/Ext/Sha256/Adequacy.lean`). Only `crypto.sha256.is_hash_inj`
   needs it.
+* **The process environment (`state.env`).** Each machine's local state holds the
+  environment its program was launched with, `env : GoString → GoString`
+  (`GooseLang/Lang.lean`; for a real process, the value Go's `syscall.Getenv` reads), which
+  no step changes and a restart keeps (`Crash.env`, an assumption about the deployment: whatever
+  restarts a machine relaunches it with its launch environment). The step `GetEnv k` reads it
+  (`wp_GetEnv`; `goEnv k` under `HeapGS`, which the adequacy theorems equate with the node's
+  `σ.env k`). `syscall.Getenv` is a Go model over the primitive stub `envGet`
+  (`goose/model/overlay/syscall/env.go`, `TrustedCode/syscall.lean`), `os.Getenv` is
+  translated over it, and its spec returns `goEnv key`. A theorem whose proof needs a value
+  names it as a premise on the machines' initial states (`σ.env k = …`), and then covers only
+  the runs launched with it. Go's setters (`Setenv`, `Unsetenv`, `Clearenv`) are not
+  translated (a call is stuck); `syscall.runtime_envs`, and so `os.Environ`, stays an
+  arbitrary list, unrelated to `env`. Evidence: `goose/model/runtime/env_test.go`.
 * **Environment premise (GODEBUG `fips140`), opt-in.** `crypto/fips140`'s
   `enabled` (`godebug.New("fips140").Value() == "only"`) is a trusted
   initializer (`TrustedCode/crypto/fips140.lean`) over `godebugFips140`, an

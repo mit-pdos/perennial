@@ -190,7 +190,7 @@ theorem once_safe [GoGlobalContext] {GF : BundledGFunctors} [GooseGpreS GF] (N T
     (fun v => v = #()) (fun p h => intoVal_ne_PanicV () p h.symm) HinitG HinitL ?_ n κs t2 σ2 Hsteps Hbound
     Hthreads Hlive
   · exact ⟨H.2.1, H.2.2⟩
-  intro hG _ _ _
+  intro hG _ _ _ _
   iintro - Ht - -
   icases (show extsLocalStart (GF := GF) σ.world ⊢ onceTok (extLocalGS onceExt) from
     sep_elim_left) $$ Ht with Ht

@@ -62,6 +62,10 @@
 # Println are trusted, as on lean) but runs with its dependencies' models (fmt's, runtime's).
 # Run with their overlay (every package above runs with runtime's too):
 #   syscall  TestPrlimitFileLimit     prlimit1's model leaves the limit unchanged
+#            TestEnv, TestClearenv    Setenv/Clearenv, then Getenv: Getenv's model
+#                                     reads the launch environment (envGet), which
+#                                     no setter changes (in GooseLang a setter is
+#                                     stuck)
 #            TestDeathSignalSetuid    the child reports "start" with fmt.Println,
 #                                     whose model (pp.doPrintln, included as a
 #                                     dependency's) prints an empty string in gc
@@ -82,7 +86,12 @@
 #            (the child prints with fmt.Println): fmt's models, included as os's
 #            dependency's, print an empty string in gc; TestChown, TestFileChown,
 #            TestLchown (t.Log of a []int: testing formats it with fmt.Sprintln, whose
-#            model, pp.doPrintln, is stuck on a []int and blocks in gc)
+#            model, pp.doPrintln, is stuck on a []int and blocks in gc); TestClearenv,
+#            TestLookupEnv, TestUserCacheDirXDGConfigDirEnvVar,
+#            TestUserConfigDirXDGConfigDirEnvVar (Setenv, Unsetenv or Clearenv, then
+#            Getenv: syscall.Getenv's model reads the launch environment)
+#   goose/model/runtime  TestEnv* (the environment evidence, env_test.go): run with
+#            the overlay, it checks the model of Getenv and envGet's Go body
 #   sort     Example* (fmt.Print* output; one hangs where fmt's model is stuck)
 #   runtime/debug TestSetCrashOutput (the child's output is fmt's)
 # runtime's own tests are not run. (os.runtime_args, syscall.runtime_envs, runtime.callers and
@@ -145,9 +154,10 @@ run math -skip '^(TestExp|TestLog|TestLog10|TestLog2|TestPow|TestCosh|TestSinh|T
 # (math's internal symbols by linkname, which -checklinkname=0 allows)
 go test -vet=off -tags difftests -ldflags=-checklinkname=0 ./model/difftests/
 runc() { go test -vet=off -timeout 600s -overlay "$OUT/ovc/overlay.json" -tags purego,goose "$@"; }
-runc syscall -skip '^(TestPrlimitFileLimit|TestDeathSignalSetuid)$'
+runc syscall -skip '^(TestPrlimitFileLimit|TestDeathSignalSetuid|TestEnv|TestClearenv)$'
 runc log -skip '^(TestAll|TestCallDepth|ExampleLogger|ExampleLogger_Output|TestFlagAndPrefixSetting|TestUTCFlag|TestOutput)$'
-runc os -skip '^(TestReadAtNegativeOffset|TestWriteAtNegativeOffset|TestExecutable|TestGetppid|TestStatStdin|TestChown|TestFileChown|TestLchown|Example.*)$'
+runc os -skip '^(TestReadAtNegativeOffset|TestWriteAtNegativeOffset|TestExecutable|TestGetppid|TestStatStdin|TestChown|TestFileChown|TestLchown|TestClearenv|TestLookupEnv|TestUserCacheDirXDGConfigDirEnvVar|TestUserConfigDirXDGConfigDirEnvVar|Example.*)$'
+runc ./model/runtime/ -run '^TestEnv'
 runc sort -skip '^Example.*$'
 runcdebug() { runc runtime/debug -skip '^TestSetCrashOutput$'; }
 runcdebug

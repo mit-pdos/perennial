@@ -3,6 +3,7 @@ module
 
 public import Perennial.Proof.ProofPrelude
 public import Perennial.GeneratedProof.sync
+public import Perennial.GeneratedProof.sync.atomic
 public import Perennial.Golang.Theory
 public import Perennial.Code.internal.testlog
 
@@ -16,25 +17,6 @@ namespace Perennial
 open Iris Iris.BI
 noncomputable section
 namespace internal.testlog
-
-namespace Interface
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : internal.testlog.Assumptions]
-
-noncomputable instance Interface_typed_pointsto :
-    TypedPointsto (GF := GF) internal.testlog.Interface :=
-  sorry -- axiomatized type
-
-noncomputable instance Interface_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) internal.testlog.Interface internal.testlog.Interface.underlying :=
-  sorry -- axiomatized type
-
-end def_
-end Interface
 
 namespace «struct#03d5a6ce»
 section def_

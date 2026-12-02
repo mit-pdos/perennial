@@ -31,7 +31,7 @@ Notes:
   hands out a time receipt; `Fork` (`wp_fork_tok`, likewise by Löb induction)
   hands out a thread token and `ThreadExit` (`wp_ThreadExit`) takes one back.
 * The state interpretation consists of a local part (`naHeapCtx`, the
-  extensions' `Exts.localCtx`, `ownGoStateCtx`, `goLctx` equality) plus the
+  extensions' `Exts.localCtx`, `ownGoStateCtx`, the `goLctx` and `env` equalities) plus the
   global part (`Exts.globalCtx`, iris-lean's prophecy map `prophMapInterp`).
 * Each extension (`Ext.lean`) has its ghost state (`ExtInterp`); `HasExt E`
   says that the program's extensions include `E` with its semantics and ghost
@@ -739,6 +739,8 @@ class GooseLocalGS (GF : BundledGFunctors) where
   /-- the local ghost state of the extensions -/
   gooseExtsLocalGS : Exts.LocalGS exts GooseInterp.interps GF
   goose_go_local_context : GoLocalContext
+  /-- The process's environment (`state.env`), which no step changes. -/
+  goose_env : GoString → GoString
   goose_na_heapGS : NaHeapGS Loc val GF
   goose_go_stateGS : GoStateGS GF
   /-- Thread tokens, tied to the thread fuel of the bounded semantics;
@@ -762,6 +764,10 @@ attribute [reducible, instance] HeapGS.goose_globalGS HeapGS.goose_localGS
 
 export GooseGlobalGS (gooseInvGS gooseExtsGlobalGS)
 export GooseLocalGS (gooseExtsLocalGS goose_go_local_context)
+
+variable {hlc : HasLC} {GF : BundledGFunctors} in
+/-- The value of the key `k` in the environment of the process (`state.env`, `wp_GetEnv`). -/
+abbrev goEnv [hG : HeapGS hlc GF] (k : GoString) : GoString := hG.goose_localGS.goose_env k
 
 variable {hlc : HasLC} {GF : BundledGFunctors} in
 /-- The interpretation of the local states of the extensions. -/
@@ -790,7 +796,7 @@ def gooseStateInterp [G : GooseGlobalGS hlc GF] [L : GooseLocalGS GF]
   iprop(naHeapCtx tls σ.1.heap ∗
     extsLocalCtx σ.1.world ∗
     ownGoStateCtx σ.1.goState.packageState ∗
-    ⌜σ.1.goState.goLctx = L.goose_go_local_context⌝ ∗
+    ⌜σ.1.goState.goLctx = L.goose_go_local_context ∧ σ.1.env = L.goose_env⌝ ∗
     extsGlobalCtx σ.2.globalWorld ∗
     prophMapInterp κs σ.2.usedProphId)
 
@@ -1074,6 +1080,11 @@ theorem baseStep_ArbitraryInt_inv (h : BaseStep ArbitraryInt σ κ e' σ' efs) :
     ∃ x : w64, κ = [] ∧ e' = Val #x ∧ σ' = σ ∧ efs = [] := by
   cases h; exact ⟨_, rfl, rfl, rfl, rfl⟩
 
+theorem baseStep_GetEnv_inv {k : GoString}
+    (h : BaseStep (GetEnv (Val (LitV (LitString k)))) σ κ e' σ' efs) :
+    κ = [] ∧ e' = Val (LitV (LitString (σ.1.env k))) ∧ σ' = σ ∧ efs = [] := by
+  cases h; exact ⟨rfl, rfl, rfl, rfl⟩
+
 theorem baseStep_Fork_inv {e : Expr} (h : BaseStep (Fork e) σ κ e' σ' efs) :
     κ = [] ∧ e' = Val #() ∧ σ' = ({ σ.1 with threads := σ.1.threads + 1 }, σ.2) ∧
       efs = [Seq e ThreadExit] := by
@@ -1184,7 +1195,7 @@ theorem goose_stateInterp_eq (σ : CfgState) (ns : Nat) (κs : List Observation)
       iprop(naHeapCtx tls σ.1.heap ∗
         extsLocalCtx σ.1.world ∗
         ownGoStateCtx σ.1.goState.packageState ∗
-        ⌜σ.1.goState.goLctx = L.goose_go_local_context⌝ ∗
+        ⌜σ.1.goState.goLctx = L.goose_go_local_context ∧ σ.1.env = L.goose_env⌝ ∗
         extsGlobalCtx σ.2.globalWorld ∗
         prophMapInterp κs σ.2.usedProphId) := .rfl
 
@@ -1385,14 +1396,14 @@ theorem wp_extStep {X : GooseExt} [ExtSemantics X] [I : ExtInterp X] [hX : HasEx
   · ipureintro
     obtain ⟨e', h', σ', g', Hst⟩ := Hred
     exact ⟨[], e', _, [], BaseStep.ExternalOpS _ _ _ _ σ₁ _
-      ((extStep_named _ _ _ _ _).2 ⟨h', σ', g', by rw [Hlctx]; exact (HasExt.step_iff ..).2 Hst,
+      ((extStep_named _ _ _ _ _).2 ⟨h', σ', g', by rw [Hlctx.1]; exact (HasExt.step_iff ..).2 Hst,
         rfl⟩)⟩
   inext
   iintro %e₂ %σ₂ %eₜ %Hbs Hcred
   cases Hbs with
   | ExternalOpS _ _ _ _ _ _ Hst =>
   obtain ⟨h', σ', g', Hst', rfl⟩ := (extStep_named _ _ _ _ _).1 Hst
-  rw [Hlctx] at Hst'
+  rw [Hlctx.1] at Hst'
   imod H $$ %e₂ %h' %σ' %g' %((HasExt.step_iff ..).1 Hst') Hcred with ⟨Hheap, Hl, Hg, Hwp⟩
   imodintro
   isplitl [Hheap Hl Hg Hlclose Hgclose Hgs Hproph]
@@ -1473,6 +1484,36 @@ theorem wp_ArbitraryInt :
     · ipureintro; rfl
     iapply HΦ $$ %x
     itrivial
+
+/-- `GetEnv k` returns the value of `k` in the process's environment (`goEnv k` under `HeapGS`). -/
+theorem wp_GetEnv (k : GoString) :
+    {{ (True : IProp GF) }} (GetEnv (Val (LitV (LitString k)))) @ s; E
+    {{ RET (LitV (LitString (L.goose_env k))); True }} := by
+  iintro %Φ _ HΦ
+  iapply goose_wp_lift_atomic_base_step_no_fork rfl rfl (by not_unwinds)
+  iintro %σ₁ %ns %obs %obs' %nt Hσ
+  icases (goose_stateInterp_eq σ₁ ns (obs ++ obs') nt).mp $$ Hσ with
+    ⟨Hheap, Hext, Hgs, %Hlctx, Hgext, Hproph⟩
+  imodintro
+  isplitr
+  · ipureintro; exact ⟨[], _, σ₁, [], BaseStep.GetEnvS k σ₁⟩
+  inext
+  iintro %e₂ %σ₂ %eₜ %Hstep _
+  obtain ⟨rfl, rfl, rfl, rfl⟩ := baseStep_GetEnv_inv Hstep
+  imodintro
+  isplitr
+  · ipureintro; rfl
+  isplitl [Hheap Hext Hgs Hgext Hproph]
+  · iapply (goose_stateInterp_eq _ (ns + 1) obs' nt).mpr
+    dsimp only [List.nil_append]
+    iframe
+    ipureintro; exact Hlctx
+  iexists _
+  isplit
+  · ipureintro; rfl
+  rw [Hlctx.2]
+  iapply HΦ
+  itrivial
 
 theorem wp_load (l : Loc) (q : DFrac) (v : val) :
     {{ ▷ heapPointsto (GF := GF) l q v }} (Load (Val #l)) @ s; E
@@ -2091,7 +2132,7 @@ theorem wp_GoInstruction_preceipt (K : List EctxItem) (op : GoInstruction) (arg 
     ⟨Hheap, Hext, Hgs, %Hlctx, Hgext, Hproph⟩
   obtain ⟨e', s', h⟩ := Hok σ₁.1.goState.packageState
   have Hreal := HeadStep.base (not_unwinds_GoInstruction Harg)
-    (BaseStep.GoInstructionS op arg e' s' σ₁ (Hlctx ▸ h))
+    (BaseStep.GoInstructionS op arg e' s' σ₁ (Hlctx.1 ▸ h))
   have Hred : BaseStep.Reducible
       (App (Val (GoInstruction op)) (Val arg), ((σ₁, ⟨c, t⟩) : BcfgState)) := by
     cases c with
@@ -2112,7 +2153,7 @@ theorem wp_GoInstruction_preceipt (K : List EctxItem) (op : GoInstruction) (arg 
   | tick _ Hbs =>
     obtain ⟨s', Hgo, rfl, rfl, rfl⟩ :=
       baseStep_GoInstruction_inv (baseStep_of_headStep (not_unwinds_GoInstruction Harg) Hbs)
-    rw [Hlctx] at Hgo
+    rw [Hlctx.1] at Hgo
     imod Hclose
     imod receiptFuel_tick _ m $$ [Hc] with ⟨Hc, Hr, Hm'⟩
     · iframe Hc; iexact Hm

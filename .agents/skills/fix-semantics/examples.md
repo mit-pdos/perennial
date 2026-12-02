@@ -1773,3 +1773,42 @@ Go body (goose translates `Exit`'s body, so R2 puts the trust on the body-less `
 
 **Why.** Upamanyu (2026-12-02): a spin loop in Go code reads as a liveness problem; the model should
 say "exit" explicitly.
+
+## Case 56 — ACCEPTED: the process environment, `state.env` and `GetEnv` (branch `env-primitive/2026-12-02`)
+
+**Symptom.** Incomplete. The model had no process environment: `syscall.Getenv` and `os.Getenv`
+were names-only (a call is stuck), so a program's reading of its environment could only be
+axiomatized downstream (etcd-grove's `os.Getenv.wp_proof` over an opaque value for the whole run,
+which a model returning the machine's real value would contradict).
+
+**Witness.** `os.Getenv("GRPC_BINARY_LOG_FILTER")` in gRPC's `internal/binarylog.init` is stuck;
+in Go it returns the launch environment's value (`goose/model/runtime/env_test.go`).
+
+**Taken.** A field `env : GoString → GoString` of the core `state` (each machine's), with a docstring
+saying which function a real process has (the value of the first entry `k=…` that contains `=` with `k` before its first `=`, `""` otherwise,
+`""` for the empty key and keys containing `=`); one `PrimOp1`, `GetEnvOp`, and one rule,
+`GetEnvS : BaseStep (GetEnv #k) σg [] #(σg.1.env k) σg []`; one field of `Crash`,
+`env : σ'.env = σ.env` (a restart relaunches the program with the same environment: an assumption
+about the deployment, so said in its docstring). Ghost side:
+`GooseLocalGS.goose_env`, the state interpretation's pure conjunct extended to
+`σ.env = L.goose_env`, `goEnv`, `wp_GetEnv`, and every adequacy theorem hands its node proofs
+`hG.goose_localGS.goose_env = σ.env` next to the Go context. Go: `syscall.Getenv` a `MODEL:`
+(`envGet(key)`, `found` chosen when the value is `""`) over the primitive stub `envGet` (trusted,
+`λ: "key", GetEnv "key"`); `os.Getenv` translated from its real body, over
+`internal/testlog.Getenv` (translated: `logger` is nil for good, in testlog's `isPkgInit`) and the
+model. Cost: no goose branch; one semantics rule and one crash field; one trusted `.impl` (one
+line) and one Go model (three lines). Evidence: a re-exec test with crafted `envp`s (unset,
+`K=`, duplicates, values and keys with `=`, entries without `=`, the empty key; random
+environments) against `/proc/self/environ`, with the real Go and under the model overlay.
+
+**Not taken.** The environment as an extension's state (every program's extension list would need
+it, and a statement would read `(ExtIn ..).get σ.world`); `runtime_envs` as the primitive over a
+raw `envp : List GoString` (the statements would need a lookup definition); a `SetEnv` (nothing
+needs it, and the models that read `GODEBUG` once rely on it not changing); an arbitrary
+environment after a restart (a condition on the initial state would say nothing of the second
+boot); a Go model of `os.Getenv` (the real body translates, review-trusted R2).
+
+**Why.** Upamanyu (etcd-grove#81, 2026-12-02) approved the design: a core field, so a statement says
+`σ.env k` plainly; the restart rule `Crash.env` accepted because deployments relaunch with the same
+environment (etcd-grove's `examples/lib/robust/run.go`, `m.Start(r.cmd.Path, args, r.cmd.Env, …)`
+for every start), to be documented in the rule's docstring.

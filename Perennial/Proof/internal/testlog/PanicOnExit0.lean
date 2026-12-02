@@ -29,7 +29,8 @@ theorem internal.testlog.PanicOnExit0.wp_proof
     (wp_Unlock : sync.Mutex.Unlock.spec (GF := GF) (hG := hG)) :
     internal.testlog.PanicOnExit0.spec (GF := GF) (hG := hG) := by
   wp_start
-  ihave #Hmu := internal.testlog.isInit_access $$ Hpkg
+  ihave #Hi := internal.testlog.isInit_access $$ Hpkg
+  icases Hi with ⟨#Hmu, -⟩
   wp_auto
   wp_apply wp_with_defer as %defer Hdefer
   wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, Hval⟩

@@ -192,9 +192,9 @@ theorem syscall.initialize'.wp_proof
   wp_apply wp_GlobalAlloc as H16
   wp_apply wp_GlobalAlloc as H17
   wp_apply wp_GlobalAlloc as H18
-  wp_apply wp_gomodel_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #Hgomodel⟩
-  wp_apply wp_atomic_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #Hatomic⟩
-  wp_apply wp_sync_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #Hsync⟩
+  wp_apply wp_atomic_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #Hatomic⟩
+  wp_apply wp_sync_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #Hsync⟩
+  wp_apply wp_gomodel_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #Hgomodel⟩
   wp_func_call
   unfold runtime_envs.impl
   wp_auto

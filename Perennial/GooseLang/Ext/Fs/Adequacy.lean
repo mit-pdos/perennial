@@ -95,12 +95,14 @@ theorem fs_crash_adequacy [GoGlobalContext] {GF : BundledGFunctors}
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ ([∗map] f ↦ c ∈ extLocal fsExt σ.world, (f fs↦ c : IProp GF)) -∗
         ownGoState σ.goState.packageState ={⊤}=∗ P hG.goose_localGS)
     (Hwp : ∀ [hG : HeapGS .hasLC GF],
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ P hG.goose_localGS -∗ threadTok ={⊤}=∗
         WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ v⌝ }} ∗
         ∀ L' : GooseLocalGS GF, crashed (hC := hG.goose_localGS.goose_crashGS) -∗
@@ -115,17 +117,17 @@ theorem fs_crash_adequacy [GoGlobalContext] {GF : BundledGFunctors}
       (∀ e2, e2 ∈ t2 → ¬ UnrecoveredPanic e2) := by
   refine goose_crash_adequacy (GF := GF) N T e σ g φ hφ ⟨trivial, trivial⟩ ⟨trivial, trivial⟩ P
     ?_ ?_ n κs t2 σ2 b Hsteps Hbound Hthreads Hlive
-  · intro hG HN HT Hlctx
+  · intro hG HN HT Hlctx Henv
     -- the start resources of `[fsExt]` are the filesystem's
     have Hl : extsLocalStart (GF := GF) σ.world ⊢
         [∗map] f ↦ c ∈ extLocal fsExt σ.world, (f fs↦ c : IProp GF) :=
       sep_elim_left
     iintro _ Hfiles Hgs
-    iapply Hstart HN HT Hlctx $$ [Hfiles] Hgs
+    iapply Hstart HN HT Hlctx Henv $$ [Hfiles] Hgs
     iapply Hl $$ Hfiles
-  · intro hG HN HT Hlctx
+  · intro hG HN HT Hlctx Henv
     iintro HP Htok
-    imod Hwp HN HT Hlctx $$ HP Htok with ⟨Hwp, Hcrash⟩
+    imod Hwp HN HT Hlctx Henv $$ HP Htok with ⟨Hwp, Hcrash⟩
     imodintro
     iframe Hwp
     iintro %L' Hcr Hcs Hgs Hlc

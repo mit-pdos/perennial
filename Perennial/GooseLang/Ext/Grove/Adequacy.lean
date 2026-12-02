@@ -59,6 +59,7 @@ theorem grove_single_node_adequacy [GoGlobalContext] {GF : BundledGFunctors}
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ (([∗map] e ↦ ms ∈ (extGlobal groveExt g.globalWorld).groveNet, (e c↦ ms : IProp GF)) ∗
           [∗map] e ↦ b ∈ (extGlobal groveExt g.globalWorld).groveListen, (e l↦ b : IProp GF)) -∗
         ([∗map] f ↦ c ∈ (extLocal groveExt σ.world).groveNodeFiles, (f f↦ c : IProp GF)) -∗
@@ -72,7 +73,7 @@ theorem grove_single_node_adequacy [GoGlobalContext] {GF : BundledGFunctors}
       (∀ e2, e2 ∈ t2 → ¬ UnrecoveredPanic e2) := by
   refine goose_adequacy (GF := GF) N T e σ g φ hφ ⟨trivial, trivial⟩ ⟨trivial, trivial⟩ ?_ n κs t2 σ2
     Hsteps Hbound Hthreads Hlive
-  intro hG HN HT Hlctx
+  intro hG HN HT Hlctx Henv
   -- the start resources of `[groveExt]` are Grove's
   have Hg : extsGlobalStart (GF := GF) g.globalWorld ⊢
       ([∗map] e ↦ ms ∈ (extGlobal groveExt g.globalWorld).groveNet, (e c↦ ms : IProp GF)) ∗
@@ -82,7 +83,7 @@ theorem grove_single_node_adequacy [GoGlobalContext] {GF : BundledGFunctors}
       [∗map] f ↦ c ∈ (extLocal groveExt σ.world).groveNodeFiles, (f f↦ c : IProp GF) :=
     sep_elim_left
   iintro Hnet Hfiles Hgs Htok
-  iapply Hwp HN HT Hlctx $$ [Hnet] [Hfiles] Hgs Htok
+  iapply Hwp HN HT Hlctx Henv $$ [Hnet] [Hfiles] Hgs Htok
   · iapply Hg $$ Hnet
   · iapply Hl $$ Hfiles
 

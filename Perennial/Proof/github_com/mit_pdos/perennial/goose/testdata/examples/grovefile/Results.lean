@@ -94,12 +94,12 @@ theorem grovefile_safety_bounded [lctx : GoLocalContext] [sem : go.Semantics]
       (∀ e2, e2 ∈ t2 → ¬ UnrecoveredPanic e2) := by
   refine grove_single_node_adequacy (GF := GF) N T main σ g (fun v => v = #())
     (fun p h => intoVal_ne_PanicV () p h.symm) ?_ n κs t2 σ2 Hsteps Hbound Hthreads Hlive
-  intro hG _ _ Hlctx'
+  intro hG _ _ Hlctx' _
   -- the node's Go context is `lctx`, for which the Go semantics holds
   rw [Hlctx] at Hlctx'
-  obtain ⟨G, ⟨Lexts, Llctx, Lheap, Lgs, Lthr, Lcr⟩⟩ := hG
+  obtain ⟨G, ⟨Lexts, Llctx, Lenv, Lheap, Lgs, Lthr, Lcr⟩⟩ := hG
   subst Hlctx'
-  letI hG : HeapGS .hasLC GF := ⟨G, ⟨Lexts, Llctx, Lheap, Lgs, Lthr, Lcr⟩⟩
+  letI hG : HeapGS .hasLC GF := ⟨G, ⟨Lexts, Llctx, Lenv, Lheap, Lgs, Lthr, Lcr⟩⟩
   have Hne : pkg_id.github_com.mit_pdos.gokv.grove_ffi ≠
       pkg_id.github_com.mit_pdos.perennial.goose.testdata.examples.grovefile := by
     unfold pkg_id.github_com.mit_pdos.gokv.grove_ffi

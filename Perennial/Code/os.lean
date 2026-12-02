@@ -913,6 +913,41 @@ noncomputable def wrapSyscallError [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def tryLimitedReader [GooseExts] [GoGlobalContext] : GoString :=
   go!"os.tryLimitedReader"
 
+/-- Getenv retrieves the value of the environment variable named by the key.
+    It returns the value, which will be empty if the variable is not present.
+    To distinguish between an empty value and an unset value, use [LookupEnv].
+
+    go: env.go:101:6 -/
+noncomputable def Getenv.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "key"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.string))) (Var "key"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "key"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.syscall.Getenv []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.string))) (Var "v"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Var "$r1")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "v") (Var "$r0")))))))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "key"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.testlog.Getenv []))) (Val #())) (Var "$a0")))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")))))
+
 /-- go: error.go:30:6 -/
 noncomputable def errNoDeadline.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
@@ -2028,6 +2063,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   errSymlink_instance : errSymlink.TypeAssumptions
   File_instance : File.TypeAssumptions
   fileStat_instance : fileStat.TypeAssumptions
+  Getenv_unfold : FuncUnfold Getenv [] Getenv.impl
   errNoDeadline_unfold : FuncUnfold errNoDeadline [] errNoDeadline.impl
   errDeadlineExceeded_unfold : FuncUnfold errDeadlineExceeded [] errDeadlineExceeded.impl
   «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
@@ -2067,6 +2103,7 @@ attribute [instance] Assumptions.readdirMode_instance
   Assumptions.errSymlink_instance
   Assumptions.File_instance
   Assumptions.fileStat_instance
+  Assumptions.Getenv_unfold
   Assumptions.errNoDeadline_unfold
   Assumptions.errDeadlineExceeded_unfold
   Assumptions.«init.0_unfold»

@@ -1,6 +1,7 @@
 /-
 Trusted code for the Go `syscall` package, in namespace `syscall` (as the generated package): what
-its initializer runs that has no Go body (`runtime_envs`), and `Exit`. (`init.0` is translated, over
+its initializer runs that has no Go body (`runtime_envs`), `Exit`, and the environment primitive
+`envGet` (the Go model of `Getenv` reads it). (`init.0` is translated, over
 the Go model of the system call `prlimit1`, `goose/model/overlay/syscall`.)
 -/
 module
@@ -37,6 +38,13 @@ one of Go's (`goose/model/runtime/exit_test.go`). This is how the model ends a p
 the goroutines left when `main` returns also keep running in it, where Go stops them. -/
 def Exit.impl : val :=
   internal.gomodel.syscallExit.impl
+
+/-- `envGet(key string) string` (an addition of the Go model, `goose/model/overlay/syscall/env.go`,
+whose Go body is for gc builds only): the value of `key` in the environment the process was
+launched with, the GooseLang step `GetEnv` (`state.env key`: for a real process the value Go's
+`Getenv` reads, `Lang.lean`). -/
+def envGet.impl : val :=
+  λ: "key", GetEnv "key"
 
 end code
 end syscall
