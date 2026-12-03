@@ -251,6 +251,7 @@ class UntypedIntSemantics [GoSemanticsFunctions] : Prop where
   underlying_untyped_int : go.untypedInt ↓u go.untypedInt
   neg_untyped_int (v : Int) : ⟦GoUnOp GoNeg go.untypedInt, #v⟧ ⤳ #(-v)
   pos_untyped_int (v : Int) : ⟦GoUnOp GoPos go.untypedInt, #v⟧ ⤳ #v
+  complement_untyped_int (v : Int) : ⟦GoUnOp GoComplement go.untypedInt, #v⟧ ⤳ #(-v - 1)
 
   convert_untyped_int_to_int (v : Int) : ⟦Convert go.untypedInt go.int, #v⟧ ⤳[under] #(W64 v)
   convert_untyped_int_to_int64 (v : Int) : ⟦Convert go.untypedInt go.int64, #v⟧ ⤳[under] #(W64 v)
@@ -266,6 +267,7 @@ class UntypedIntSemantics [GoSemanticsFunctions] : Prop where
     ⟦Convert go.untypedInt go.string, #v⟧ ⤳[under] #(go.runeString v)
 
 attribute [instance] UntypedIntSemantics.underlying_untyped_int UntypedIntSemantics.neg_untyped_int UntypedIntSemantics.pos_untyped_int
+  UntypedIntSemantics.complement_untyped_int
   UntypedIntSemantics.convert_untyped_int_to_int UntypedIntSemantics.convert_untyped_int_to_int64
   UntypedIntSemantics.convert_untyped_int_to_int32 UntypedIntSemantics.convert_untyped_int_to_int16
   UntypedIntSemantics.convert_untyped_int_to_int8 UntypedIntSemantics.convert_untyped_int_to_uint
@@ -273,7 +275,8 @@ attribute [instance] UntypedIntSemantics.underlying_untyped_int UntypedIntSemant
   UntypedIntSemantics.convert_untyped_int_to_uint32
   UntypedIntSemantics.convert_untyped_int_to_uint16 UntypedIntSemantics.convert_untyped_int_to_uint8
   UntypedIntSemantics.convert_untyped_int_to_string
-export UntypedIntSemantics (underlying_untyped_int neg_untyped_int pos_untyped_int convert_untyped_int_to_int
+export UntypedIntSemantics (underlying_untyped_int neg_untyped_int pos_untyped_int
+  complement_untyped_int convert_untyped_int_to_int
   convert_untyped_int_to_int64 convert_untyped_int_to_int32 convert_untyped_int_to_int16
   convert_untyped_int_to_int8 convert_untyped_int_to_uint convert_untyped_int_to_uint64
   convert_untyped_int_to_uint32 convert_untyped_int_to_uint16 convert_untyped_int_to_uint8

@@ -1119,6 +1119,22 @@ func (suite *GoTestSuite) TestUnaryPlusFloat() {
 	suite.Equal(true, testUnaryPlusFloat())
 }
 
+func (suite *GoTestSuite) TestUntypedComplement() {
+	suite.Equal(true, testUntypedComplement())
+}
+
+func (suite *GoTestSuite) TestUntypedComplementLarge() {
+	suite.Equal(true, testUntypedComplementLarge())
+}
+
+func (suite *GoTestSuite) TestUntypedComplementMask() {
+	suite.Equal(true, testUntypedComplementMask())
+}
+
+func (suite *GoTestSuite) TestTypedComplement() {
+	suite.Equal(true, testTypedComplement())
+}
+
 func (suite *GoTestSuite) TestVariadicCall() {
 	suite.Equal(true, testVariadicCall())
 }

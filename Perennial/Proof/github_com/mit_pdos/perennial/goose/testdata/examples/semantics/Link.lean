@@ -140,6 +140,7 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeAssertionInterface
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchComplex
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchLastType
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypedComplement
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testU32Len
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testU32NewtypeLen
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testU32ToU64
@@ -148,6 +149,9 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnaryPlusFloat
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnaryPlusInt
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnaryPlusUntypedAndNamed
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplement
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplementLarge
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplementMask
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedFloatConstAtTypeParam
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedFloatConstToInt
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedFloatConvertAtTypeParam
@@ -583,6 +587,9 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testT
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testTypeSwitchLastType : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchLastType.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchLastType.wp_proof
 
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testTypedComplement : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypedComplement.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypedComplement.wp_proof
+
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testU32Len : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testU32Len.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testU32Len.wp_proof
 
@@ -606,6 +613,15 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testU
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testUnaryPlusUntypedAndNamed : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnaryPlusUntypedAndNamed.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnaryPlusUntypedAndNamed.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testUntypedComplement : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplement.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplement.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testUntypedComplementLarge : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplementLarge.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplementLarge.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testUntypedComplementMask : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplementMask.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplementMask.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testUntypedFloatConstAtTypeParam : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedFloatConstAtTypeParam.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedFloatConstAtTypeParam.wp_proof

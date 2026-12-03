@@ -1812,3 +1812,29 @@ boot); a Go model of `os.Getenv` (the real body translates, review-trusted R2).
 `σ.env k` plainly; the restart rule `Crash.env` accepted because deployments relaunch with the same
 environment (etcd-grove's `examples/lib/robust/run.go`, `m.Start(r.cmd.Path, args, r.cmd.Env, …)`
 for every start), to be documented in the rule's docstring.
+
+## Case 57 — ACCEPTED: unary `^` of an untyped integer constant (branch `untyped-complement/2026-12-03`)
+
+**Symptom.** Incomplete. goose translates `^c` of an untyped integer constant `c` as
+`GoUnOp GoComplement go.untypedInt` (it folds untyped binary expressions, not unary ones), but no rule
+stepped it, so grpc's `internal/mem` `SimpleBufferPool.Get` (`(size + goPageSize - 1) & ^(goPageSize - 1)`,
+at `int`) was stuck; found by etcd-grove's proof of grpc's buffer pools (etcd-grove #81).
+
+**Witness.** `func f() int { return ^0 }` is stuck; so is `(n + 4095) & ^4095` for an `int` `n`.
+
+**Taken.** `complement_untyped_int (v : Int) : ⟦GoUnOp GoComplement go.untypedInt, #v⟧ ⤳ #(-v - 1)` beside
+`neg_untyped_int`/`pos_untyped_int` (the Go spec: the mask of `^` is -1 for signed and untyped
+constants, so `^x = -1 ^ x = -x - 1`, exact at any size). One rule, no goose change; the typed
+`complement_*` rules are unchanged (at an unsigned type Go rejects the negative constant, so the
+conversion rules never see one there). Semantics tests `testUntypedComplement`,
+`testUntypedComplementLarge` (beyond 64 bits, through float64), `testUntypedComplementMask`,
+`testTypedComplement` (`untyped_complement.go`), all proved; Go evidence `untyped_complement_test.go`:
+go/types' constant evaluation of `^(x)` against `-x - 1` for small, 64-bit-boundary and 100- to
+500-bit constants, the compiler's folding, the page mask at `int`/`uint64`, and typed `^` at
+`uint8`/`int8`/`int64`/`uint64` unchanged.
+
+**Not taken.** Folding `^c` in goose (a goose branch for what is one rule in the semantics, as Case 49),
+or a `MODEL:` rewrite of grpc's code to `& -goPageSize`.
+
+**Why.** "A complement rule for untyped integer constants, mirroring `neg_untyped_int`" (approved via
+coordinator-E, etcd-grove #81).
