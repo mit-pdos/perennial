@@ -787,8 +787,10 @@ theorem wp_package_init_self (pkg_name : GoString) [PkgInfo pkg_name] (f x : Bin
             · have hne : k ∉ [pkg_name] := by
                 intro hm
                 rw [List.mem_singleton] at hm
-                subst hm
-                simp [hk] at hσ
+                rw [hm] at hk
+                have hk' : σ !! pkg_name = some true := hk
+                rw [hk'] at hσ
+                simp at hσ
               simp only [↓reduceIte]
               rw [pkgInitOff_ne _ _ _ hne]
               try exact .rfl) $$ Hinit
