@@ -421,7 +421,8 @@ theorem wp_propagateCancel_todo_any (c : Loc) (k : GoInterface)
 
 /-- `WithDeadlineCause(Background(), d, cause)` (`wp_WithDeadlineCause_Background_of` applied to
 the linked results): a context with no values, the deadline `d` and the Done proposition `True`,
-whose `cancel` needs nothing. -/
+whose `cancel` needs nothing, and whose innermost `*cancelCtx` is known (`innerCancelCtx`: a
+`*valueCtx` on it is a context, `wp_WithValue_ctx`). -/
 theorem wp_WithDeadlineCause_Background (d : time.Time) (cause : GoError) :
     {{ isPkgInit (PROP := IProp GF) pkg_id.context }}
       (App (App (App (Val (@! context.WithDeadlineCause)) (Val #(interface.ok backgroundCtxVal)))
@@ -430,7 +431,8 @@ theorem wp_WithDeadlineCause_Background (d : time.Time) (cause : GoError) :
         RET (PairV #(interface.ok ctx') #cancel);
         □ (∀ Φ : val → IProp GF, True -∗ ▷ (True -∗ Φ #()) -∗
           WP (App (Val #cancel) (Val #())) {{ Φ }}) ∗
-        isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' }} :=
+        isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' ∗
+          innerCancelCtx ctx' (bgDeadlineDesc d γ') }} :=
   wp_WithDeadlineCause_Background_of sync.Mutex.wp_Lock sync.Mutex.wp_Unlock
     sync.atomic.Value.wp_Load time.wp_Until time.wp_AfterFunc cancelCtx.wp_Done cancelCtx.wp_Err
     cancelCtx.wp_Value cancelCtx.wp_propagateCancel timerCtx.wp_cancel d cause
@@ -443,7 +445,8 @@ theorem wp_WithDeadline_Background (d : time.Time) :
         RET (PairV #(interface.ok ctx') #cancel);
         □ (∀ Φ : val → IProp GF, True -∗ ▷ (True -∗ Φ #()) -∗
           WP (App (Val #cancel) (Val #())) {{ Φ }}) ∗
-        isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' }} :=
+        isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' ∗
+          innerCancelCtx ctx' (bgDeadlineDesc d γ') }} :=
   wp_WithDeadline_Background_of sync.Mutex.wp_Lock sync.Mutex.wp_Unlock
     sync.atomic.Value.wp_Load time.wp_Until time.wp_AfterFunc cancelCtx.wp_Done cancelCtx.wp_Err
     cancelCtx.wp_Value cancelCtx.wp_propagateCancel timerCtx.wp_cancel d
@@ -458,7 +461,8 @@ theorem wp_WithTimeout_Background (tmo : time.Duration) :
         RET (PairV #(interface.ok ctx') #cancel);
         □ (∀ Φ : val → IProp GF, True -∗ ▷ (True -∗ Φ #()) -∗
           WP (App (Val #cancel) (Val #())) {{ Φ }}) ∗
-        isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' }} :=
+        isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' ∗
+          innerCancelCtx ctx' (bgDeadlineDesc d γ') }} :=
   wp_WithTimeout_Background_of time.Time.wp_Add time.wp_Now sync.Mutex.wp_Lock
     sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load time.wp_Until time.wp_AfterFunc
     cancelCtx.wp_Done cancelCtx.wp_Err cancelCtx.wp_Value cancelCtx.wp_propagateCancel
