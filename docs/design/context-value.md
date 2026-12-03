@@ -188,3 +188,42 @@ bug, with the user's sign-off. It is not part of this proposal.
   `ctxValue_background`, `ctxValue_todo`, `ctxValue_cancel`, `ctxValue_timer`, `ctxValue_valueCtx`,
   `ctxValue_other`, and `ctxValueFrom_cancel`, `ctxValueFrom_timer`.
 
+
+## 8. `*valueCtx` is a context (2026-12-02)
+
+Requested by etcd-grove (`metadata.AppendToOutgoingContext`'s post needs `isContext` of the new
+`*valueCtx`). Proofs only: no axiom, no trusted code.
+
+- **`isContext parent s` alone does not suffice.** Three of `isContext`'s clauses of the child are
+  its parent's (`Deadline`, `Done`, `Err` are promoted from the embedded `Context`; `"#HErrDone"`,
+  `"#HDoneFresh"`, `"#HClosedchan"` do not mention the context's value). But the child's
+  `Value(&cancelCtxKey)` is `value(parent, &cancelCtxKey)`, which does not call `parent.Value`: for
+  a `*cancelCtx` or a `*timerCtx` it returns the `*cancelCtx` it finds itself, and it walks a
+  `*valueCtx`'s fields. `isContext` specifies only the parent's methods (`"#HValue"`, and
+  `"#HParentCC"` the whole call `parentCancelCtx(parent)`), so neither the child's `"#HValue"` nor
+  its `"#HParentCC"` (whose `parentCancelCtx(child)` needs the `*cancelCtx` `value` finds to have
+  the child's Done channel) follows.
+- **The strengthening: `innerCancelCtx x s`** (`ValueCtxContext.lean`, persistent): `value(x,
+  &cancelCtxKey)` and `x.Value(&cancelCtxKey)` return a `*cancelCtx` `pc` (`ctxValue` at the key
+  `&cancelCtxKey`) with `s`'s ghost names (`isCancelCtxOf pc s.Done_gn Pp`) and `□ (□ Pp -∗
+  s.PDone)`. Laws: `innerCancelCtx_cancelCtx` (from `isCancelCtxCtx`, which `WithCancel.spec`,
+  `wp_WithCancel_ctx`, `wp_WithCancel_Background`, `_TODO` give), `innerCancelCtx_timer`,
+  `innerCancelCtx_valueCtx`, `innerCancelCtx_weaken`.
+- **`ctxChain` gains two roots at the key `&cancelCtxKey`**: a `*cancelCtx` `c` (answers `c`) and a
+  `*timerCtx` `c` (answers `tcc c`), where `value` stops (laws `ctxValue_cancel_key`,
+  `ctxValue_timer_key`). `ctxValue`'s meaning is unchanged (both `x.Value(k)` and `value(x, k)`
+  return a result satisfying `R`); it is now provable of more contexts. Every existing law,
+  `wp_value` and `ctxValue_Value` are unchanged in statement.
+- **Results**: `isContext_valueCtx` (key not `&cancelCtxKey`, `keyEqOk cancelCtxKeyAny key`),
+  `isContext_valueCtx_notIntPtr` (key no `*int`), both also giving the child's `innerCancelCtx`;
+  `wp_parentCancelCtx_inner`; and `wp_WithValue_ctx`, `WithValue` over `isContext parent s ∗
+  innerCancelCtx parent s`. No existing statement changes.
+- **Not done: `isParentCtx` widened to `*valueCtx` chains over `Background()`** (what would let a
+  client prove `WithCancel` over such a chain). `isParentCtx` is consumed by `removeChild`,
+  `cancelCtx.cancel` and `timerCtx.cancel`'s specs, so widening it means a new case in their proofs
+  (`Done()` of the chain is `nil`, by induction over it), a `propagateCancel` case for the chain
+  (it returns at `done == nil`), `Deadline()` of the chain (`Background()`'s), and adapting every
+  `unfold isParentCtx; ileft`/`iright` (fifteen here, more in clients). A separate change.
+- **Not done: `innerCancelCtx` in the deadline constructors' posts.** `WithDeadlineCause.spec`
+  etc. give only `isContext` of their `*timerCtx`; adding `innerCancelCtx` there changes their
+  posts (and every client's destructuring pattern). `innerCancelCtx_timer` is the law to use.
