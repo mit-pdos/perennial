@@ -19,67 +19,6 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 
 section pure
 
-/-- The hexadecimal digit of `d < 16`, uppercase if `upper`. -/
-def fmt.hexDigitByteB (upper : Bool) (d : Nat) : w8 :=
-  if upper then fmt.hexDigitByteU d else fmt.hexDigitByte d
-
-/-- The hexadecimal digits of `n`, uppercase if `upper`. -/
-def fmt.hexNatB (upper : Bool) (n : Nat) : GoString :=
-  if upper then fmt.hexNatU n else fmt.hexNat n
-
-theorem fmt.hexNatU_eq (n : Nat) :
-    fmt.hexNatU n = (if n < 16 then [] else fmt.hexNatU (n / 16)) ++ [fmt.hexDigitByteU (n % 16)] := by
-  rw [fmt.hexNatU]
-
-theorem fmt.hexNatU_of_lt {n : Nat} (h : n < 16) : fmt.hexNatU n = [fmt.hexDigitByteU n] := by
-  rw [fmt.hexNatU_eq, ite_eq_left h, Nat.mod_eq_of_lt h]; rfl
-
-theorem fmt.hexNatU_of_ge {n : Nat} (h : 16 ≤ n) :
-    fmt.hexNatU n = fmt.hexNatU (n / 16) ++ [fmt.hexDigitByteU (n % 16)] := by
-  rw [fmt.hexNatU_eq, ite_eq_right (by omega)]
-
-theorem fmt.hexNatU_ne_nil (n : Nat) : fmt.hexNatU n ≠ [] := by
-  rw [fmt.hexNatU_eq]; simp
-
-/-- The uppercase hexadecimal of `n < 16^k` has at most `k` digits (`k ≥ 1`). -/
-theorem fmt.length_hexNatU_le (n k : Nat) (hk : 1 ≤ k) (h : n < 16 ^ k) :
-    (fmt.hexNatU n).length ≤ k := by
-  induction n using Nat.strongRecOn generalizing k with
-  | _ n ih =>
-    by_cases hn : n < 16
-    · rw [fmt.hexNatU_of_lt hn]; simpa using hk
-    · rw [fmt.hexNatU_of_ge (by omega)]
-      obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
-      have hk' : 1 ≤ k' := by
-        rcases k' with _ | k'
-        · simp at h; omega
-        · omega
-      have h' : n / 16 < 16 ^ k' := by
-        rw [Nat.pow_succ] at h; exact Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm]; exact h)
-      have := ih (n / 16) (by omega) k' hk' h'
-      simp only [List.length_append, List.length_singleton]
-      omega
-
-theorem fmt.hexNatB_of_lt (upper : Bool) {n : Nat} (h : n < 16) :
-    fmt.hexNatB upper n = [fmt.hexDigitByteB upper n] := by
-  cases upper
-  · exact fmt.hexNat_of_lt h
-  · exact fmt.hexNatU_of_lt h
-
-theorem fmt.hexNatB_of_ge (upper : Bool) {n : Nat} (h : 16 ≤ n) :
-    fmt.hexNatB upper n = fmt.hexNatB upper (n / 16) ++ [fmt.hexDigitByteB upper (n % 16)] := by
-  cases upper
-  · exact fmt.hexNat_of_ge h
-  · exact fmt.hexNatU_of_ge h
-
-theorem fmt.hexNatB_ne_nil (upper : Bool) (n : Nat) : fmt.hexNatB upper n ≠ [] := by
-  cases upper
-  · exact fmt.hexNat_ne_nil n
-  · exact fmt.hexNatU_ne_nil n
-
-theorem fmt.digitsIn_16 (upper : Bool) (n : Nat) : fmt.digitsIn 16 upper n = fmt.hexNatB upper n := by
-  cases upper <;> rfl
-
 /-- Writing `c` just before the suffix `D` of a buffer. -/
 theorem fmt.take_append_set {α : Type} (xs D : List α) (k : Nat) (c : α) (hk : 1 ≤ k)
     (hk' : k ≤ xs.length) :

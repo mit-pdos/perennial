@@ -201,84 +201,155 @@ theorem wp_formatInt (neg : Bool) (mag width : w64) (hneg : neg = true → uint.
     rw [Hds, decimalNat_of_ge Hm, show uint.nat (m / W64 10) = uint.nat m / 10 by word]
     simp
 
-theorem hexadecimal_signedValue (neg : Bool) (mag : w64) (hneg : neg = true → uint.Z mag ≠ 0) :
-    hexadecimal (signedValue neg mag) =
-      (if neg then go!"-" ++ hexNat (uint.nat mag) else hexNat (uint.nat mag)) := by
-  cases neg
-  · have h : (uint.Z mag).natAbs = uint.nat mag := by word
-    simp only [hexadecimal, signedValue, Bool.false_eq_true, ↓reduceIte, h]
-    rw [ite_eq_right (by word)]
-  · have h : (-uint.Z mag).natAbs = uint.nat mag := by word
-    have := hneg rfl
-    simp only [hexadecimal, signedValue, ↓reduceIte, h]
-    rw [ite_eq_left (by word)]
-    rfl
+theorem widthPad_signedValue_false (upper : Bool) (w : Nat) (mag : w64) :
+    widthPad 16 upper w (signedValue false mag) = padZeros w (hexNatB upper (uint.nat mag)) := by
+  have h : (uint.Z mag).natAbs = uint.nat mag := by word
+  simp only [widthPad, signedValue, Bool.false_eq_true, ↓reduceIte, h, digitsIn_16]
+  rw [ite_eq_right (by word)]
 
-/-- The helper `fmt.formatHex` of the model of `Sprintf`: the lowercase hexadecimal of the integer
-of sign `neg` and magnitude `mag` (non-zero if `neg`). -/
-theorem wp_formatHex (neg : Bool) (mag : w64) (hneg : neg = true → uint.Z mag ≠ 0) :
+theorem widthPad_signedValue_true (upper : Bool) (w : Nat) (mag : w64) (hmag : uint.Z mag ≠ 0) :
+    widthPad 16 upper w (signedValue true mag) =
+      W8 45 :: padZeros (w - 1) (hexNatB upper (uint.nat mag)) := by
+  have h : (-uint.Z mag).natAbs = uint.nat mag := by word
+  simp only [widthPad, signedValue, ↓reduceIte, h, digitsIn_16]
+  rw [ite_eq_left (by word)]
+
+/-- The helper `fmt.hexNibble`: the hexadecimal digit of `d` (below 16). -/
+theorem wp_hexNibble (d : w8) (upper : Bool) (hd : uint.nat d < 16) :
     {{ (True : IProp GF) }}
-      (App (App (Val (@! formatHex)) (Val #neg)) (Val #mag))
-    {{ RET #(hexadecimal (signedValue neg mag)); True }} := by
+      (App (App (Val (@! hexNibble)) (Val #d)) (Val #upper))
+    {{ (r : w8), RET #r; ⌜r = hexNibbleByte upper (uint.nat d)⌝ }} := by
+  wp_start
+  wp_auto
+  wp_if_destruct
+  · iapply HΦ; ipureintro
+    unfold hexNibbleByte
+    rw [if_pos (by word)]
+    word
+  wp_if_destruct
+  · iapply HΦ; ipureintro
+    unfold hexNibbleByte
+    rw [if_neg (by word)]
+    try simp only [Bool.false_eq_true, ↓reduceIte]
+    word
+  · iapply HΦ; ipureintro
+    unfold hexNibbleByte
+    rw [if_neg (by word)]
+    try simp only [Bool.false_eq_true, ↓reduceIte]
+    word
+
+/-- The helper `fmt.formatHex` of the model of `Sprintf`: the hexadecimal of the integer of sign
+`neg` and magnitude `mag` (non-zero if `neg`), upper-case if `upper`, zero-padded to `width`. -/
+theorem wp_formatHex (neg : Bool) (mag width : w64) (upper : Bool)
+    (hneg : neg = true → uint.Z mag ≠ 0) (hw : 0 ≤ sint.Z width ∧ sint.Z width ≤ 1000000) :
+    {{ (True : IProp GF) }}
+      (App (App (App (App (Val (@! formatHex)) (Val #neg)) (Val #mag)) (Val #width)) (Val #upper))
+    {{ RET #(widthPad 16 upper (sint.nat width) (signedValue neg mag)); True }} := by
   wp_start
   wp_auto
   ihave IH : iprop(∃ (m : w64) (ds : GoString),
       "mag" ∷ mag_ptr ↦ m ∗
       "digits" ∷ digits_ptr ↦ ds ∗
-      "%Hds" ∷ ⌜hexNat (uint.nat mag) = hexNat (uint.nat m) ++ ds⌝) $$ [mag digits]
+      "%Hds" ∷ ⌜hexNatB upper (uint.nat mag) = hexNatB upper (uint.nat m) ++ ds⌝) $$ [mag digits]
   · iexists _, _
     iframe
     ipureintro
     simp [show zero_val GoString = [] from rfl]
   wp_for IH
-  have Hm16 : uint.nat m % 16 < 16 := Nat.mod_lt _ (by omega)
-  obtain ⟨db, Hdb⟩ : ∃ db, db = hexDigitByte (uint.nat m % 16) := ⟨_, rfl⟩
+  wp_apply (wp_hexNibble (W8 (uint.Z (m % W64 16))) upper (by word)) as %d %Hd
+  have Hdig : d = hexDigitByteB upper (uint.nat m % 16) := by
+    rw [Hd, hexNibbleByte_eq, show uint.nat (W8 (uint.Z (m % W64 16))) = uint.nat m % 16 by word]
+  subst Hdig
+  try wp_auto
+  wp_bind (App (Val (GoInstruction (CompositeLiteral (go.SliceType go.byte))))
+    (Val (LiteralValueV _)))
+  iapply wp_slice_literal (V := w8) (t := go.byte) [hexDigitByteB upper (uint.nat m % 16)]
+  wp_auto
+  rw [show go.arrayLiteralSize
+    [KeyedElement none (ElementExpression go.byte #(hexDigitByteB upper (uint.nat m % 16)))] = 1
+      from rfl]
+  isplitl []
+  · ipureintro; rfl
+  iintro %sl_ptr ⟨Hsl, -⟩
+  wp_apply wp_bytes_to_string $$ Hsl as -
   wp_if_destruct
-  -- the digit `d`, either way `hexDigitByte (m % 16)`
-  have Hdig : W8 48 + W8 (uint.Z (m % W64 16)) = hexDigitByte (uint.nat m % 16) := by
-    have : uint.nat m % 16 < 10 := by word
-    unfold hexDigitByte; rw [if_pos this]; word
-  rw [Hdig, ← Hdb]
-  clear Hdig Hif
-  rotate_left
-  have Hdig : W8 97 + (W8 (uint.Z (m % W64 16)) - W8 10) = hexDigitByte (uint.nat m % 16) := by
-    have : ¬ uint.nat m % 16 < 10 := by
-      intro h; apply Hif; word
-    unfold hexDigitByte; rw [if_neg this]; word
-  rw [Hdig, ← Hdb]
-  clear Hdig Hif
-  rotate_left
-  all_goals
-    wp_bind (App (Val (GoInstruction (CompositeLiteral (go.SliceType go.byte))))
-      (Val (LiteralValueV _)))
-    iapply wp_slice_literal (V := w8) (t := go.byte) [db]
-    wp_auto
-    rw [show go.arrayLiteralSize
-      [KeyedElement none (ElementExpression go.byte #db)] = 1 from rfl]
-    isplitl []
-    · ipureintro; rfl
-    iintro %sl_ptr ⟨Hsl, -⟩
-    wp_apply wp_bytes_to_string $$ Hsl as -
-    wp_if_destruct
-    · -- the last digit
-      wp_for_post
-      have Hm : uint.nat m < 16 := by
-        have := congrArg uint.Z Hif; word
-      have HD : hexNat (uint.nat mag) = [db] ++ ds := by
-        rw [Hds, hexNat_of_lt Hm, Nat.mod_eq_of_lt Hm] at *; rw [Hdb]
-      rw [← HD, hexadecimal_signedValue neg mag hneg]
-      cases neg <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> wp_auto <;> iapply HΦ <;>
+  · -- the last digit
+    wp_for_post
+    have Hm : uint.nat m < 16 := by
+      have := congrArg uint.Z Hif; word
+    have HD : hexNatB upper (uint.nat mag) = [hexDigitByteB upper (uint.nat m % 16)] ++ ds := by
+      rw [Hds, hexNatB_of_lt upper Hm, Nat.mod_eq_of_lt Hm]
+    rw [← HD]
+    generalize HDdef : hexNatB upper (uint.nat mag) = D
+    have HDlen : D.length ≤ 20 := by
+      rw [← HDdef]
+      have hmag : uint.nat mag < 16 ^ 16 := by word
+      cases upper
+      · exact Nat.le_trans (length_hexNat_le _ 16 (by omega) hmag) (by omega)
+      · exact Nat.le_trans (length_hexNatU_le _ 16 (by omega) hmag) (by omega)
+    -- the width without the sign
+    obtain ⟨w1, W, Hw1, HW, Hwc⟩ : ∃ (w1 : w64) (W : Nat),
+        (if neg then width - W64 1 else width) = w1 ∧
+        W = (if neg then sint.nat width - 1 else sint.nat width) ∧
+        ∀ n : Nat, n < 2 ^ 63 → (sint.Z (W64 n) < sint.Z w1 ↔ n < W) := by
+      refine ⟨_, _, rfl, rfl, ?_⟩
+      intro n hn
+      cases neg <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> (try word)
+    cases neg
+    all_goals
+      simp only [Bool.false_eq_true, ↓reduceIte] at Hw1 HW
+      subst Hw1
+      wp_auto
+      ihave IH2 : iprop(∃ (k : Nat),
+          "digits" ∷ digits_ptr ↦ (List.replicate k (W8 48) ++ D) ∗
+          "%Hk" ∷ ⌜k ≤ W - D.length⌝) $$ [digits]
+      · iexists 0; iframe; ipureintro; simp
+      wp_for IH2
+      wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %Hlen
+      wp_if_destruct
+      · -- one more `0`
+        have Hlt := (Hwc _ Hlen).1 (of_decide_eq_true (go.intoVal_inj Hif))
+        wp_for_post
+        iframe
+        iexists k + 1
+        have h48 : (48#8 : w8) = W8 48 := by decide
+        rw [h48, List.singleton_append,
+          show W8 48 :: (List.replicate k (W8 48) ++ D) = List.replicate (k + 1) (W8 48) ++ D from rfl]
+        iframe
+        ipureintro
+        simp only [List.length_append, List.length_replicate] at Hlt
+        omega
+      · have Hge : ¬ (List.replicate k (W8 48) ++ D).length < W := fun h =>
+          Hif (by rw [decide_eq_true ((Hwc _ Hlen).2 h)])
+        simp only [decide_eq_false (fun h => Hge ((Hwc _ Hlen).1 h)),
+          Bool.false_eq_true, ↓reduceIte]
+        have Hpad : List.replicate k (W8 48) ++ D = padZeros W D := by
+          unfold padZeros
+          simp only [List.length_append, List.length_replicate] at Hge
+          congr 2
+          omega
+        rw [Hpad]
+        wp_auto
+        rw [← HDdef]
+        first
+        | rw [widthPad_signedValue_false, ← HW]
+        | rw [widthPad_signedValue_true _ _ _ (hneg rfl), ← HW,
+            show ([45#8] ++ padZeros W (hexNatB upper (uint.nat mag))) =
+              W8 45 :: padZeros W (hexNatB upper (uint.nat mag)) from by
+                rw [show (45#8 : w8) = W8 45 by decide]; rfl]
+        iapply HΦ
         itrivial
-    · wp_for_post
-      iframe
-      iexists _, _
-      iframe
-      ipureintro
-      have Hm : 16 ≤ uint.nat m := by
-        have : m / W64 16 ≠ W64 0 := fun h => Hif (by rw [h])
-        word
-      rw [Hds, hexNat_of_ge Hm, show uint.nat (m / W64 16) = uint.nat m / 16 by word, Hdb]
-      simp
+    done
+  · wp_for_post
+    iframe
+    iexists _, _
+    iframe
+    ipureintro
+    have Hm : 16 ≤ uint.nat m := by
+      have : m / W64 16 ≠ W64 0 := fun h => Hif (by rw [h])
+      word
+    rw [Hds, hexNatB_of_ge upper Hm, show uint.nat (m / W64 16) = uint.nat m / 16 by word]
+    simp
 
 /-- The helper `fmt.intVerb` of the model of `Sprintf`: at the `%` at index `i` of `format`, the
 integer directive that follows, `parseIntVerb` of the format after the `%`, with the index after
@@ -498,6 +569,273 @@ theorem wp_intVerb (format : GoString) (i : w64)
       isplitl []
       · ipureintro; intro h; cases h
       · ipureintro; intro _; rw [Hnil]; rfl
+
+/-- The helper `fmt.hexVerb` of the model of `Sprintf`: at the `%` at index `i` of `format`, the
+hexadecimal directive that follows, `parseHexVerb` of the format after the `%`, with the index after
+it. -/
+theorem wp_hexVerb (format : GoString) (i : w64)
+    (Hi : 0 ≤ sint.Z i ∧ sint.Z i < (format.length : Int)) :
+    {{ (True : IProp GF) }}
+      (App (App (Val (@! hexVerb)) (Val #format)) (Val #i))
+    {{ (w : w64) (upper : Bool) (next : w64) (ok : Bool),
+        RET (PairV (PairV (PairV #w #upper) #next) #ok);
+        ⌜ok = true → parseHexVerb (format.drop (sint.nat i + 1)) =
+            some (upper, sint.nat w, format.drop (sint.nat next)) ∧
+          0 ≤ sint.Z w ∧ sint.Z w ≤ 1000000 ∧ sint.Z i < sint.Z next ∧
+          sint.Z next ≤ (format.length : Int)⌝ ∗
+        ⌜ok = false → parseHexVerb (format.drop (sint.nat i + 1)) = none⌝ }} := by
+  wp_start
+  wp_auto
+  wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %Hflen
+  wp_if_destruct
+  · -- a byte `c` after the `%`
+    have Hlt : sint.nat i + 1 < format.length := by word
+    obtain ⟨c, Hc, Hdrop⟩ : ∃ c, format[sint.nat i + 1]? = some c ∧
+        format.drop (sint.nat i + 1) = c :: format.drop (sint.nat i + 2) :=
+      ⟨_, List.getElem?_eq_getElem Hlt, List.drop_eq_getElem_cons Hlt⟩
+    have Hidx : format[sint.nat (i + W64 1)]? = some c := by
+      rw [show sint.nat (i + W64 1) = sint.nat i + 1 by word]; exact Hc
+    rw [if_pos (show 0 ≤ sint.Z (i + W64 1) by word), Hidx]
+    wp_auto
+    have Hdrop2 : sint.nat (i + W64 2) = sint.nat i + 2 := by word
+    by_cases hd : c = W8 120 ∨ c = W8 88
+    · -- `%x` or `%X`
+      rcases hd with h | h
+      · subst h
+        simp only [_root_.decide_true]
+        wp_auto
+        rw [if_pos (show 0 ≤ sint.Z (i + W64 1) by word), Hidx]
+        wp_auto
+        iapply HΦ
+        isplitl []
+        · ipureintro; intro _
+          rw [Hdrop, Hdrop2]
+          refine ⟨by simp (config := { decide := true }) [parseHexVerb] <;> rfl, by word, by word, by word,
+            by word⟩
+        · ipureintro; intro h; cases h
+      · subst h
+        rw [decide_eq_false (by decide)]
+        wp_auto
+        rw [if_pos (show 0 ≤ sint.Z (i + W64 1) by word), Hidx]
+        wp_auto
+        rw [if_pos (show 0 ≤ sint.Z (i + W64 1) by word), Hidx]
+        wp_auto
+        iapply HΦ
+        isplitl []
+        · ipureintro; intro _
+          rw [Hdrop, Hdrop2]
+          refine ⟨by simp (config := { decide := true }) [parseHexVerb] <;> rfl, by word, by word, by word,
+            by word⟩
+        · ipureintro; intro h; cases h
+    · rw [not_or] at hd
+      rw [decide_eq_false hd.1]
+      wp_auto
+      rw [if_pos (show 0 ≤ sint.Z (i + W64 1) by word), Hidx]
+      wp_auto
+      rw [decide_eq_false hd.2]
+      wp_auto
+      wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %-
+      rw [decide_eq_true Hif]
+      wp_auto
+      rw [if_pos (show 0 ≤ sint.Z (i + W64 1) by word), Hidx]
+      wp_auto
+      by_cases h0 : c = W8 48
+      · subst h0
+        simp only [_root_.decide_true]
+        wp_auto
+        ihave IH : iprop(∃ (jv wv : w64) (Wn : Nat),
+            "j" ∷ j_ptr ↦ jv ∗
+            "width" ∷ width_ptr ↦ wv ∗
+            "%Hinv" ∷ ⌜sint.Z wv = Wn ∧ Wn ≤ 10000009 ∧ sint.Z i + 2 ≤ sint.Z jv ∧
+              sint.Z jv ≤ format.length ∧
+              scanWidth 0 (format.drop (sint.nat i + 2)) =
+                scanWidth Wn (format.drop (sint.nat jv))⌝) $$ [j width]
+        · iexists _, _, 0
+          iframe
+          ipureintro
+          refine ⟨rfl, by omega, by word, by word, by rw [Hdrop2]⟩
+        wp_for IH
+        obtain ⟨HWn, HWb, Hj1, Hj2, Hscan⟩ := Hinv
+        wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %-
+        wp_if_destruct
+        rotate_left
+        have Hexit : scanWidth Wn (format.drop (sint.nat jv)) =
+            (Wn, format.drop (sint.nat jv)) := by
+          rw [List.drop_eq_nil_of_le (by word)]; rfl
+        rotate_right
+        have Hjlt : sint.nat jv < format.length := by word
+        obtain ⟨cj, Hcj, Hdropj⟩ : ∃ cj, format[sint.nat jv]? = some cj ∧
+            format.drop (sint.nat jv) = cj :: format.drop (sint.nat jv + 1) :=
+          ⟨_, List.getElem?_eq_getElem Hjlt, List.drop_eq_getElem_cons Hjlt⟩
+        rw [if_pos (show 0 ≤ sint.Z jv by word), Hcj]
+        wp_auto
+        wp_if_destruct
+        rotate_left
+        have Hexit : scanWidth Wn (format.drop (sint.nat jv)) =
+            (Wn, format.drop (sint.nat jv)) := by
+          rw [Hdropj, scanWidth, ite_eq_right (by rintro ⟨h1, -, -⟩; apply Hif; word)]
+        rotate_right
+        rw [if_pos (show 0 ≤ sint.Z jv by word), Hcj]
+        wp_auto
+        wp_if_destruct
+        rotate_left
+        have Hexit : scanWidth Wn (format.drop (sint.nat jv)) =
+            (Wn, format.drop (sint.nat jv)) := by
+          rw [Hdropj, scanWidth, ite_eq_right (by rintro ⟨-, h2, -⟩; apply Hif; word)]
+        rotate_right
+        by_cases Hwle : sint.Z wv ≤ sint.Z (W64 1000000)
+        rotate_left
+        have Hexit : scanWidth Wn (format.drop (sint.nat jv)) =
+            (Wn, format.drop (sint.nat jv)) := by
+          rw [Hdropj, scanWidth, ite_eq_right (by rintro ⟨-, -, h3⟩; apply Hwle; word)]
+        simp only [decide_eq_false Hwle, Bool.false_eq_true, ↓reduceIte]
+        rotate_right
+        simp only [decide_eq_true Hwle, ↓reduceIte]
+        -- a digit: the loop goes on
+        wp_auto
+        rw [if_pos (show 0 ≤ sint.Z jv by word), Hcj]
+        wp_auto
+        wp_for_post
+        iframe
+        iexists _, _, Wn * 10 + (uint.nat cj - 48)
+        iframe
+        ipureintro
+        refine ⟨by word, by word, by word, by word, ?_⟩
+        rw [Hscan, Hdropj, scanWidth, ite_eq_left ⟨by word, by word, by word⟩,
+          show sint.nat (jv + W64 1) = sint.nat jv + 1 by word]
+        -- the end of the width: the four ways out of the loop
+        all_goals
+          have Hsc : scanWidth 0 (format.drop (sint.nat i + 2)) =
+              (Wn, format.drop (sint.nat jv)) := Hscan.trans Hexit
+          have Hparse : parseHexVerb (format.drop (sint.nat i + 1)) =
+              (match format.drop (sint.nat jv) with
+                | d :: rest =>
+                  if (d :: rest).length < (format.drop (sint.nat i + 2)).length ∧
+                    (d = W8 120 ∨ d = W8 88) ∧ Wn ≤ 1000000 then some (decide (d = W8 88), Wn, rest)
+                  else none
+                | [] => none) := by
+            rw [Hdrop, parseHexVerb, ite_eq_right (by rintro (h | h) <;> simp_all),
+              ite_eq_left rfl, Hsc]
+            generalize format.drop (sint.nat jv) = l
+            cases l <;> rfl
+          clear Hexit Hscan Hsc
+          (try wp_auto)
+          wp_if_destruct
+          · -- a digit was read
+            wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %-
+            wp_if_destruct
+            · have Hk : sint.nat jv < format.length := by word
+              obtain ⟨ck, Hck, Hdropk⟩ : ∃ ck, format[sint.nat jv]? = some ck ∧
+                  format.drop (sint.nat jv) = ck :: format.drop (sint.nat jv + 1) :=
+                ⟨_, List.getElem?_eq_getElem Hk, List.drop_eq_getElem_cons Hk⟩
+              rw [if_pos (show 0 ≤ sint.Z jv by word), Hck]
+              wp_auto
+              by_cases hck : ck = W8 120 ∨ ck = W8 88
+              · rcases hck with hck | hck
+                · subst hck
+                  simp only [_root_.decide_true]
+                  wp_auto
+                  by_cases Hwle' : sint.Z wv ≤ sint.Z (W64 1000000)
+                  · simp only [decide_eq_true Hwle']
+                    wp_auto
+                    rw [if_pos (show 0 ≤ sint.Z jv by word), Hck]
+                    wp_auto
+                    iapply HΦ
+                    isplitl []
+                    · ipureintro; intro _
+                      refine ⟨?_, by word, by word, by word, by word⟩
+                      rw [Hparse, Hdropk]
+                      dsimp only
+                      rw [ite_eq_left ⟨by simp; word, by decide, by word⟩,
+                        show sint.nat (jv + W64 1) = sint.nat jv + 1 by word,
+                        show sint.nat wv = Wn by word]
+                      try simp (config := { decide := true })
+                    · ipureintro; intro h; cases h
+                  · simp only [decide_eq_false Hwle']
+                    wp_auto
+                    iapply HΦ
+                    isplitl []
+                    · ipureintro; intro h; cases h
+                    · ipureintro; intro _
+                      rw [Hparse, Hdropk]
+                      dsimp only
+                      rw [ite_eq_right (by rintro ⟨-, -, h⟩; apply Hwle'; word)]
+                · subst hck
+                  rw [decide_eq_false (by decide)]
+                  wp_auto
+                  rw [if_pos (show 0 ≤ sint.Z jv by word), Hck]
+                  wp_auto
+                  by_cases Hwle' : sint.Z wv ≤ sint.Z (W64 1000000)
+                  · simp only [decide_eq_true Hwle']
+                    wp_auto
+                    rw [if_pos (show 0 ≤ sint.Z jv by word), Hck]
+                    wp_auto
+                    iapply HΦ
+                    isplitl []
+                    · ipureintro; intro _
+                      refine ⟨?_, by word, by word, by word, by word⟩
+                      rw [Hparse, Hdropk]
+                      dsimp only
+                      rw [ite_eq_left ⟨by simp; word, by decide, by word⟩,
+                        show sint.nat (jv + W64 1) = sint.nat jv + 1 by word,
+                        show sint.nat wv = Wn by word]
+                      try simp (config := { decide := true })
+                    · ipureintro; intro h; cases h
+                  · simp only [decide_eq_false Hwle']
+                    wp_auto
+                    iapply HΦ
+                    isplitl []
+                    · ipureintro; intro h; cases h
+                    · ipureintro; intro _
+                      rw [Hparse, Hdropk]
+                      dsimp only
+                      rw [ite_eq_right (by rintro ⟨-, -, h⟩; apply Hwle'; word)]
+              · rw [not_or] at hck
+                rw [decide_eq_false hck.1]
+                wp_auto
+                rw [if_pos (show 0 ≤ sint.Z jv by word), Hck]
+                wp_auto
+                rw [decide_eq_false hck.2]
+                wp_auto
+                iapply HΦ
+                isplitl []
+                · ipureintro; intro h; cases h
+                · ipureintro; intro _
+                  rw [Hparse, Hdropk]
+                  dsimp only
+                  rw [ite_eq_right (by rintro ⟨-, h | h, -⟩ <;> simp_all)]
+            · iapply HΦ
+              isplitl []
+              · ipureintro; intro h; cases h
+              · ipureintro; intro _
+                rw [Hparse, List.drop_eq_nil_of_le (by word)]
+          · -- no digit
+            iapply HΦ
+            isplitl []
+            · ipureintro; intro h; cases h
+            · ipureintro; intro _
+              rw [Hparse, show sint.nat jv = sint.nat i + 2 by word]
+              split
+              · rw [ite_eq_right (by rintro ⟨h, -, -⟩; simp_all)]
+              · rfl
+      · rw [decide_eq_false h0]
+        wp_auto
+        iapply HΦ
+        isplitl []
+        · ipureintro; intro h; cases h
+        · ipureintro; intro _
+          rw [Hdrop]
+          simp only [parseHexVerb, hd.1, hd.2, h0, _root_.or_self, ↓reduceIte]
+  · -- a trailing `%`
+    have Hnil : format.drop (sint.nat i + 1) = [] := List.drop_eq_nil_of_le (by word)
+    wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %-
+    wp_if_destruct
+    · exfalso; word
+    · iapply HΦ
+      isplitl []
+      · ipureintro; intro h; cases h
+      · ipureintro; intro _; rw [Hnil]; rfl
+
 
 set_option maxRecDepth 100000 in
 /-- The helper `fmt.intArg` of the model of `Sprintf`: the sign and magnitude of the integer an
@@ -1111,14 +1449,14 @@ theorem not_simpleDirective (f : GoString) (x : GoInterface) (args : List GoInte
     (h2 : (f.head? ≠ some (W8 115) ∧ f.head? ≠ some (W8 118)) ∨
       ∀ ii, x = interface.ok ii → ¬ IsStrArgType ii.ty)
     (h3 : parseIntVerb f = none ∨ ∀ ii, x = interface.ok ii → ¬ IsIntArgType ii.ty)
-    (h4 : f.head? ≠ some (W8 120) ∨ ∀ ii, x = interface.ok ii → ¬ IsIntArgType ii.ty) :
+    (h4 : parseHexVerb f = none ∨ ∀ ii, x = interface.ok ii → ¬ IsIntArgType ii.ty) :
     ¬ SimpleDirective f (x :: args) := by
   cases f with
   | nil => simp [SimpleDirective]
   | cons c f =>
     simp only [SimpleDirective, List.cons.injEq]
     rintro (h | ⟨hc, ii, rest, ⟨rfl, -⟩, hty⟩ | ⟨hp, ii, rest, ⟨rfl, -⟩, hty⟩ |
-      ⟨hc, ii, rest, ⟨rfl, -⟩, hty⟩)
+      ⟨hx, ii, rest, ⟨rfl, -⟩, hty⟩)
     · exact h1 (by simp [h])
     · rcases h2 with ⟨h2s, h2v⟩ | h2
       · rcases hc with hc | hc
@@ -1129,7 +1467,7 @@ theorem not_simpleDirective (f : GoString) (x : GoInterface) (args : List GoInte
       · rw [h3] at hp; simp at hp
       · exact h3 ii rfl hty
     · rcases h4 with h4 | h4
-      · exact h4 (by simp [hc])
+      · rw [h4] at hx; simp at hx
       · exact h4 ii rfl hty
 
 omit [GooseSemantics] in
@@ -1151,7 +1489,7 @@ theorem wp_formatArg (B : GoInterface → Option Lent) (format : GoString) (i : 
     (Hi : 0 ≤ sint.Z i ∧ sint.Z i < (format.length : Int))
     (Hx : ((format.drop (sint.nat i + 1)).head? = some (W8 115) ∨
         (format.drop (sint.nat i + 1)).head? = some (W8 118) ∨
-        (format.drop (sint.nat i + 1)).head? = some (W8 120) ∨
+        (parseHexVerb (format.drop (sint.nat i + 1))).isSome ∨
         (parseIntVerb (format.drop (sint.nat i + 1))).isSome) →
       ∀ ii, x = interface.ok ii → ArgWf ii) :
     {{ (True : IProp GF) }}
@@ -1182,8 +1520,8 @@ theorem wp_formatArg (B : GoInterface → Option Lent) (format : GoString) (i : 
       simp only [_root_.decide_true]
       have Hnp : parseIntVerb (format.drop (sint.nat i + 1)) = none := by
         rw [Hdrop]; simp [parseIntVerb]
-      have Hnx : (format.drop (sint.nat i + 1)).head? ≠ some (W8 120) := by
-        rw [Hdrop]; simp only [List.head?_cons, ne_eq, Option.some.injEq]; decide
+      have Hnx : parseHexVerb (format.drop (sint.nat i + 1)) = none := by
+        rw [Hdrop]; simp [parseHexVerb]
       wp_auto
       wp_apply wp_strArg x (Hx (.inl (by rw [Hdrop]; rfl))) as %sx %oks ⟨%Hs1, %Hs2⟩
       cases oks
@@ -1222,43 +1560,10 @@ theorem wp_formatArg (B : GoInterface → Option Lent) (format : GoString) (i : 
               (format.drop (sint.nat i + 1)).head? ≠ some (W8 118)) ∨
               ∀ ii, x = interface.ok ii → ¬ IsStrArgType ii.ty :=
             .inr (Hs2 rfl)
-          wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %-
-          rw [decide_eq_true Hif]
-          wp_auto
-          rw [if_pos (show 0 ≤ sint.Z (i + W64 1) by word), Hidx]
-          wp_auto
-          by_cases hx : c = W8 120
-          · -- `%x`
-            subst hx
-            simp only [_root_.decide_true]
-            have Hnp : parseIntVerb (format.drop (sint.nat i + 1)) = none := by
-              rw [Hdrop]; simp [parseIntVerb]
+          wp_apply wp_hexVerb format i Hi as %hw %hup %hnext %hok ⟨%Hh1, %Hh2⟩
+          cases hok
+          · have Hnx : parseHexVerb (format.drop (sint.nat i + 1)) = none := Hh2 rfl
             wp_auto
-            wp_apply wp_anyIntArg _ (Hx (.inr (.inr (.inl (by rw [Hdrop]; rfl))))) as %neg %mag %ok2 ⟨%Ha1, %Ha2⟩
-            cases ok2
-            · wp_auto
-              iapply HΦ
-              isplitl []
-              · ipureintro; intro h; cases h
-              · ipureintro; intro _ hp args
-                exact not_simpleDirective _ _ _ hp H2 (.inl Hnp) (.inr (Ha2 rfl))
-            · obtain ⟨ii, hxi, Hval, Hmag⟩ := Ha1 rfl
-              cases hxi
-              wp_auto
-              wp_apply wp_formatHex neg mag Hmag
-              iapply HΦ
-              isplitl []
-              · ipureintro; intro _
-                refine ⟨by word, by word, fun args r hr => ?_,
-                  auxStep_simple format _ _ (W8 120) (.inr (.inr (.inl rfl))) (by rw [Hdrop, Hdrop2])⟩
-                rw [Hdrop2] at hr
-                rw [Hdrop]
-                exact SprintfOutB.hex _ _ _ _ _ Hval hr
-              · ipureintro; intro h; cases h
-          · rw [decide_eq_false hx]
-            wp_auto
-            have Hnx : (format.drop (sint.nat i + 1)).head? ≠ some (W8 120) := by
-              rw [Hdrop]; simpa using hx
             wp_apply wp_intVerb format i Hi as %w %next %ok ⟨%Hv1, %Hv2⟩
             cases ok
             · wp_auto
@@ -1287,6 +1592,30 @@ theorem wp_formatArg (B : GoInterface → Option Lent) (format : GoString) (i : 
                   exact ⟨Hn1, Hn2, fun args r hr => SprintfOutB.int _ _ _ _ _ _ _ Hparse Hval hr,
                     auxStep_int format (sint.nat i) (sint.nat next) _ Hparse⟩
                 · ipureintro; intro h; cases h
+          · obtain ⟨Hhp, Hw1, Hw2, Hn1, Hn2⟩ := Hh1 rfl
+            have Hnp : parseIntVerb (format.drop (sint.nat i + 1)) = none := by
+              cases hpi : parseIntVerb (format.drop (sint.nat i + 1)) with
+              | none => rfl
+              | some pp => rw [parseHexVerb_none_of_parseIntVerb hpi] at Hhp; cases Hhp
+            wp_auto
+            wp_apply wp_anyIntArg _ (Hx (.inr (.inr (.inl (by rw [Hhp]; rfl))))) as %neg %mag %ok2 ⟨%Ha1, %Ha2⟩
+            cases ok2
+            · wp_auto
+              iapply HΦ
+              isplitl []
+              · ipureintro; intro h; cases h
+              · ipureintro; intro _ hp args
+                exact not_simpleDirective _ _ _ hp H2 (.inl Hnp) (.inr (Ha2 rfl))
+            · obtain ⟨ii, hxi, Hval, Hmag⟩ := Ha1 rfl
+              cases hxi
+              wp_auto
+              wp_apply wp_formatHex neg mag hw hup Hmag ⟨Hw1, Hw2⟩
+              iapply HΦ
+              isplitl []
+              · ipureintro; intro _
+                exact ⟨Hn1, Hn2, fun args r hr => SprintfOutB.hex _ _ _ _ _ _ _ _ Hhp Hval hr,
+                  auxStep_hex format (sint.nat i) (sint.nat hnext) _ _ Hhp⟩
+              · ipureintro; intro h; cases h
         · obtain ⟨ii, rfl, Hval⟩ := Hs1 rfl
           wp_auto
           iapply HΦ
@@ -1304,43 +1633,10 @@ theorem wp_formatArg (B : GoInterface → Option Lent) (format : GoString) (i : 
             (format.drop (sint.nat i + 1)).head? ≠ some (W8 118)) ∨
             ∀ ii, x = interface.ok ii → ¬ IsStrArgType ii.ty :=
           .inl ⟨Hns, by rw [Hdrop]; simpa using hv⟩
-        wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %-
-        rw [decide_eq_true Hif]
-        wp_auto
-        rw [if_pos (show 0 ≤ sint.Z (i + W64 1) by word), Hidx]
-        wp_auto
-        by_cases hx : c = W8 120
-        · -- `%x`
-          subst hx
-          simp only [_root_.decide_true]
-          have Hnp : parseIntVerb (format.drop (sint.nat i + 1)) = none := by
-            rw [Hdrop]; simp [parseIntVerb]
+        wp_apply wp_hexVerb format i Hi as %hw %hup %hnext %hok ⟨%Hh1, %Hh2⟩
+        cases hok
+        · have Hnx : parseHexVerb (format.drop (sint.nat i + 1)) = none := Hh2 rfl
           wp_auto
-          wp_apply wp_anyIntArg _ (Hx (.inr (.inr (.inl (by rw [Hdrop]; rfl))))) as %neg %mag %ok2 ⟨%Ha1, %Ha2⟩
-          cases ok2
-          · wp_auto
-            iapply HΦ
-            isplitl []
-            · ipureintro; intro h; cases h
-            · ipureintro; intro _ hp args
-              exact not_simpleDirective _ _ _ hp H2 (.inl Hnp) (.inr (Ha2 rfl))
-          · obtain ⟨ii, hxi, Hval, Hmag⟩ := Ha1 rfl
-            cases hxi
-            wp_auto
-            wp_apply wp_formatHex neg mag Hmag
-            iapply HΦ
-            isplitl []
-            · ipureintro; intro _
-              refine ⟨by word, by word, fun args r hr => ?_,
-                auxStep_simple format _ _ (W8 120) (.inr (.inr (.inl rfl))) (by rw [Hdrop, Hdrop2])⟩
-              rw [Hdrop2] at hr
-              rw [Hdrop]
-              exact SprintfOutB.hex _ _ _ _ _ Hval hr
-            · ipureintro; intro h; cases h
-        · rw [decide_eq_false hx]
-          wp_auto
-          have Hnx : (format.drop (sint.nat i + 1)).head? ≠ some (W8 120) := by
-            rw [Hdrop]; simpa using hx
           wp_apply wp_intVerb format i Hi as %w %next %ok ⟨%Hv1, %Hv2⟩
           cases ok
           · wp_auto
@@ -1367,49 +1663,96 @@ theorem wp_formatArg (B : GoInterface → Option Lent) (format : GoString) (i : 
               isplitl []
               · ipureintro; intro _
                 exact ⟨Hn1, Hn2, fun args r hr => SprintfOutB.int _ _ _ _ _ _ _ Hparse Hval hr,
-                    auxStep_int format (sint.nat i) (sint.nat next) _ Hparse⟩
+                  auxStep_int format (sint.nat i) (sint.nat next) _ Hparse⟩
               · ipureintro; intro h; cases h
+        · obtain ⟨Hhp, Hw1, Hw2, Hn1, Hn2⟩ := Hh1 rfl
+          have Hnp : parseIntVerb (format.drop (sint.nat i + 1)) = none := by
+            cases hpi : parseIntVerb (format.drop (sint.nat i + 1)) with
+            | none => rfl
+            | some pp => rw [parseHexVerb_none_of_parseIntVerb hpi] at Hhp; cases Hhp
+          wp_auto
+          wp_apply wp_anyIntArg _ (Hx (.inr (.inr (.inl (by rw [Hhp]; rfl))))) as %neg %mag %ok2 ⟨%Ha1, %Ha2⟩
+          cases ok2
+          · wp_auto
+            iapply HΦ
+            isplitl []
+            · ipureintro; intro h; cases h
+            · ipureintro; intro _ hp args
+              exact not_simpleDirective _ _ _ hp H2 (.inl Hnp) (.inr (Ha2 rfl))
+          · obtain ⟨ii, hxi, Hval, Hmag⟩ := Ha1 rfl
+            cases hxi
+            wp_auto
+            wp_apply wp_formatHex neg mag hw hup Hmag ⟨Hw1, Hw2⟩
+            iapply HΦ
+            isplitl []
+            · ipureintro; intro _
+              exact ⟨Hn1, Hn2, fun args r hr => SprintfOutB.hex _ _ _ _ _ _ _ _ Hhp Hval hr,
+                auxStep_hex format (sint.nat i) (sint.nat hnext) _ _ Hhp⟩
+            · ipureintro; intro h; cases h
 
   · (try wp_auto)
     have H2 : ((format.drop (sint.nat i + 1)).head? ≠ some (W8 115) ∧
         (format.drop (sint.nat i + 1)).head? ≠ some (W8 118)) ∨
         ∀ ii, x = interface.ok ii → ¬ IsStrArgType ii.ty := by
       left; rw [List.drop_eq_nil_of_le (by word)]; simp
-    have Hnx : (format.drop (sint.nat i + 1)).head? ≠ some (W8 120) := by
-      rw [List.drop_eq_nil_of_le (by word)]; simp
     wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %-
     wp_if_destruct
     · exfalso; word
-    wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %-
-    wp_if_destruct
-    · exfalso; word
-    wp_apply wp_intVerb format i Hi as %w %next %ok ⟨%Hv1, %Hv2⟩
-    cases ok
-    · wp_auto
-      iapply HΦ
-      isplitl []
-      · ipureintro; intro h; cases h
-      · ipureintro; intro _ hp args
-        exact not_simpleDirective _ _ _ hp H2 (.inl (Hv2 rfl)) (.inl Hnx)
-    · obtain ⟨Hparse, Hw1, Hw2, Hn1, Hn2⟩ := Hv1 rfl
+    wp_apply wp_hexVerb format i Hi as %hw %hup %hnext %hok ⟨%Hh1, %Hh2⟩
+    cases hok
+    · have Hnx : parseHexVerb (format.drop (sint.nat i + 1)) = none := Hh2 rfl
       wp_auto
-      wp_apply wp_anyIntArg x (Hx (.inr (.inr (.inr (by rw [Hparse]; rfl))))) as %neg %mag %ok2 ⟨%Ha1, %Ha2⟩
+      wp_apply wp_intVerb format i Hi as %w %next %ok ⟨%Hv1, %Hv2⟩
+      cases ok
+      · wp_auto
+        iapply HΦ
+        isplitl []
+        · ipureintro; intro h; cases h
+        · ipureintro; intro _ hp args
+          exact not_simpleDirective _ _ _ hp H2 (.inl (Hv2 rfl)) (.inl Hnx)
+      · obtain ⟨Hparse, Hw1, Hw2, Hn1, Hn2⟩ := Hv1 rfl
+        wp_auto
+        wp_apply wp_anyIntArg _ (Hx (.inr (.inr (.inr (by rw [Hparse]; rfl))))) as %neg %mag %ok2 ⟨%Ha1, %Ha2⟩
+        cases ok2
+        · wp_auto
+          iapply HΦ
+          isplitl []
+          · ipureintro; intro h; cases h
+          · ipureintro; intro _ hp args
+            exact not_simpleDirective _ _ _ hp H2 (.inr (Ha2 rfl)) (.inl Hnx)
+        · obtain ⟨ii, hxi, Hval, Hmag⟩ := Ha1 rfl
+          cases hxi
+          wp_auto
+          wp_apply wp_formatInt neg mag w Hmag ⟨Hw1, Hw2⟩
+          iapply HΦ
+          isplitl []
+          · ipureintro; intro _
+            exact ⟨Hn1, Hn2, fun args r hr => SprintfOutB.int _ _ _ _ _ _ _ Hparse Hval hr,
+              auxStep_int format (sint.nat i) (sint.nat next) _ Hparse⟩
+          · ipureintro; intro h; cases h
+    · obtain ⟨Hhp, Hw1, Hw2, Hn1, Hn2⟩ := Hh1 rfl
+      have Hnp : parseIntVerb (format.drop (sint.nat i + 1)) = none := by
+        cases hpi : parseIntVerb (format.drop (sint.nat i + 1)) with
+        | none => rfl
+        | some pp => rw [parseHexVerb_none_of_parseIntVerb hpi] at Hhp; cases Hhp
+      wp_auto
+      wp_apply wp_anyIntArg _ (Hx (.inr (.inr (.inl (by rw [Hhp]; rfl))))) as %neg %mag %ok2 ⟨%Ha1, %Ha2⟩
       cases ok2
       · wp_auto
         iapply HΦ
         isplitl []
         · ipureintro; intro h; cases h
         · ipureintro; intro _ hp args
-          exact not_simpleDirective _ _ _ hp H2 (.inr (Ha2 rfl)) (.inl Hnx)
+          exact not_simpleDirective _ _ _ hp H2 (.inl Hnp) (.inr (Ha2 rfl))
       · obtain ⟨ii, hxi, Hval, Hmag⟩ := Ha1 rfl
         cases hxi
         wp_auto
-        wp_apply wp_formatInt neg mag w Hmag ⟨Hw1, Hw2⟩
+        wp_apply wp_formatHex neg mag hw hup Hmag ⟨Hw1, Hw2⟩
         iapply HΦ
         isplitl []
         · ipureintro; intro _
-          exact ⟨Hn1, Hn2, fun args r hr => SprintfOutB.int _ _ _ _ _ _ _ Hparse Hval hr,
-                    auxStep_int format (sint.nat i) (sint.nat next) _ Hparse⟩
+          exact ⟨Hn1, Hn2, fun args r hr => SprintfOutB.hex _ _ _ _ _ _ _ _ Hhp Hval hr,
+            auxStep_hex format (sint.nat i) (sint.nat hnext) _ _ Hhp⟩
         · ipureintro; intro h; cases h
 
 end wps

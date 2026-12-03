@@ -459,12 +459,12 @@ theorem wp_doPrintfB
               · rw [h] at h'; cases h'; exact hi
             ihave %HxWf : iprop(⌜((format.drop (sint.nat n + 1)).head? = some (W8 115) ∨
                 (format.drop (sint.nat n + 1)).head? = some (W8 118) ∨
-                (format.drop (sint.nat n + 1)).head? = some (W8 120) ∨
+                (parseHexVerb (format.drop (sint.nat n + 1))).isSome ∨
                 (parseIntVerb (format.drop (sint.nat n + 1))).isSome) →
                 ∀ ii, x = interface.ok ii → ArgWf ii⌝) $$ [Hargs]
             · by_cases hcond : ((format.drop (sint.nat n + 1)).head? = some (W8 115) ∨
                   (format.drop (sint.nat n + 1)).head? = some (W8 118) ∨
-                  (format.drop (sint.nat n + 1)).head? = some (W8 120) ∨
+                  (parseHexVerb (format.drop (sint.nat n + 1))).isSome ∨
                   (parseIntVerb (format.drop (sint.nat n + 1))).isSome)
               · obtain ⟨rest, hstep⟩ := auxStepF_of_cond _ hcond
                 icases Hargs with (%Hwf | ⟨%ds, %Hds, Hds⟩)
@@ -618,10 +618,10 @@ theorem wp_doPrintfB
             exact .other _ _ _ (by simp [SimpleDirective]) (by simp [BytesSimple]) (by simp [StringsSimple])
           · have HxWf : ((format.drop (sint.nat n + 1)).head? = some (W8 115) ∨
                 (format.drop (sint.nat n + 1)).head? = some (W8 118) ∨
-                (format.drop (sint.nat n + 1)).head? = some (W8 120) ∨
+                (parseHexVerb (format.drop (sint.nat n + 1))).isSome ∨
                 (parseIntVerb (format.drop (sint.nat n + 1))).isSome) →
                 ∀ ii, x = interface.ok ii → ArgWf ii := by
-              rw [hdn]; simp [parseIntVerb]
+              rw [hdn]; simp [parseIntVerb, parseHexVerb]
             wp_auto
             simp only [show 0 ≤ sint.Z k ∧ sint.Z k < sint.Z sl.len from ⟨Hk.1, by word⟩,
               _root_.and_self, ↓reduceIte]

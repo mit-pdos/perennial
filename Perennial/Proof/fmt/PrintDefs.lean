@@ -128,28 +128,6 @@ zero padding (0 for none): `decimalPad w z` or `hexPad w z`. -/
 def intOut (base : Nat) (w : Nat) (z : Int) : GoString :=
   if base = 16 then hexPad w z else decimalPad w z
 
-/-- The uppercase hexadecimal digit of `d < 16`: `'0' + d` below 10, `'A' + (d - 10)` above. -/
-def hexDigitByteU (d : Nat) : w8 := if d < 10 then W8 (48 + d) else W8 (65 + (d - 10))
-
-/-- The uppercase hexadecimal digits of `n`, most significant first, without leading zeros. -/
-def hexNatU (n : Nat) : GoString :=
-  (if n < 16 then [] else hexNatU (n / 16)) ++ [hexDigitByteU (n % 16)]
-termination_by n
-decreasing_by omega
-
-/-- The digits of `n` in base `base`: hexadecimal for 16 (uppercase if `upper`), decimal
-otherwise. -/
-def digitsIn (base : Nat) (upper : Bool) (n : Nat) : GoString :=
-  if base = 16 then (if upper then hexNatU n else hexNat n) else decimalNat n
-
-/-- What `fmtInteger` writes for the width `w` of zero padding (`%0Nd`; 0 for none): the digits
-of `z` in base `base` (`digitsIn`) with leading zeros up to width `w`, the sign of a negative `z`
-before the zeros (and counted in the width). `intOut base w z` for lowercase digits
-(`widthPad_false`). -/
-def widthPad (base : Nat) (upper : Bool) (w : Nat) (z : Int) : GoString :=
-  if z < 0 then W8 45 :: padZeros (w - 1) (digitsIn base upper z.natAbs)
-  else padZeros w (digitsIn base upper z.natAbs)
-
 /-- What `fmtInteger` writes for the precision `p` (`%.Pd`): the digits of `z` in base `base`
 (`digitsIn`) with leading zeros up to `p` digits, the sign of a negative `z` before them; nothing
 for `z = 0` at precision 0. -/
