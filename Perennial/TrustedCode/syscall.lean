@@ -41,10 +41,12 @@ def Exit.impl : val :=
 
 /-- `envGet(key string) string` (an addition of the Go model, `goose/model/overlay/syscall/env.go`,
 whose Go body is for gc builds only): the value of `key` in the environment the process was
-launched with, the GooseLang step `GetEnv` (`state.env key`: for a real process the value Go's
-`Getenv` reads, `Lang.lean`). -/
+launched with: the operation `Getenv` of the extension named `os`, by name (`ExternalOp "os"
+"Getenv"`). The environment is not in core GooseLang: it is the per-machine state of an OS extension
+(etcd-grove's Linux extension `fsExt`, whose name is `os`), which says what value a real process
+has. Without such an extension the call is stuck. -/
 def envGet.impl : val :=
-  λ: "key", GetEnv "key"
+  λ: "key", ExternalOp "os" "Getenv" "key"
 
 end code
 end syscall

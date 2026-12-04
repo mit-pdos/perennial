@@ -26,7 +26,9 @@ it is fixed when `internal/godebug` first records it, at the latest by the first
 (`crypto/internal/fips140`'s initializer, which runs before `crypto/fips140`'s), so an
 `os.Setenv("GODEBUG", ...)` that runs earlier can still set it, and none that runs later can.
 
-The model has no process environment, so the value is opaque: nothing is known or proved about
+The setting combines the binary's default GODEBUG (`go.mod`, `//go:debug`) with the launch
+environment, and the environment lives in an OS extension (etcd-grove's `fsExt`), not in Perennial,
+so the value is opaque here: nothing is known or proved about
 it, and a theorem about a program holds for every value it could be. A theorem that needs a
 particular value takes it as a premise (`GodebugFips140Off`). -/
 opaque godebugFips140 : GoString

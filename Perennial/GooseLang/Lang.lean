@@ -109,8 +109,6 @@ inductive PrimOp1 where
   | LoadBytesOp (w : Nat)
   /-- start a panic with the given value (the body of `go.panic`) -/
   | RaiseOp
-  /-- the value of a key in the process's environment (`state.env`) -/
-  | GetEnvOp
 deriving DecidableEq
 
 inductive PrimOp2 where
@@ -342,8 +340,6 @@ abbrev Panic (s : String) : Expr := Primitive0 (.PanicOp s)
 /-- `Raise e`: a panic with the value of `e` (it steps to `PanicV v`). -/
 abbrev Raise (e : Expr) : Expr := Primitive1 .RaiseOp e
 abbrev ArbitraryInt : Expr := Primitive0 .ArbitraryIntOp
-/-- `GetEnv k`: the value of the key `k` in the process's environment, `state.env k`. -/
-abbrev GetEnv (e : Expr) : Expr := Primitive1 .GetEnvOp e
 /-- The last step of a forked thread (`ForkS` spawns `Seq e ThreadExit`): a no-op
 that decrements the thread count `state.threads`. -/
 abbrev ThreadExit : Expr := Primitive0 .ThreadExitOp
@@ -526,17 +522,6 @@ structure state where
   (`BoundedLang.lean`) and the adequacy theorems bound it: see "thread tokens"
   in `Threads.lean`. -/
   threads : Nat
-  /-- The process's environment, as the kernel handed it to the process at launch (`envp`). For
-  a real process it is the value Go's `syscall.Getenv` reads: for a non-empty key `k` that contains
-  no `=`, `env k` is the text after the first `=` of the first entry that contains `=` and whose
-  text before its first `=` is `k` (Go's `copyenv` keeps the first of duplicate keys and ignores
-  entries without `=`), and `""` when there is none; for
-  any other key, `""`. Unset and set-to-empty are not told apart (`os.Getenv` does not tell them
-  apart either). No step changes it: Go's setters (`os.Setenv`/`Unsetenv`/`Clearenv`, `syscall`'s)
-  have no translation or model, so a program reaching one is stuck; a restart keeps it
-  (`Crash.env`). The semantics allows any function, including ones no real `envp` produces: a
-  theorem over every `env` covers every real one. -/
-  env : GoString → GoString
 
 /-- The state shared by all nodes, not specific to any of them. -/
 structure GlobalState where
@@ -544,7 +529,7 @@ structure GlobalState where
   globalWorld : ExtsGlobalState exts
   usedProphId : GSet proph_id
 
-instance : Inhabited state := ⟨⟨∅, default, default, 1, fun _ => []⟩⟩
+instance : Inhabited state := ⟨⟨∅, default, default, 1⟩⟩
 instance : Inhabited GlobalState := ⟨⟨default, ∅⟩⟩
 
 /-- The state of the iris-lean language: the local and the global state. -/
@@ -694,9 +679,7 @@ the local state before the crash to the one the restart begins with:
 * the Go runtime restarts: the local context `goLctx` (the semantics of the Go
   instructions) is the same, and no package is initialized;
 * each extension's local state crashes by the extension's `ExtSemantics.crash`;
-* the only thread is the restarted main thread;
-* the environment `env` is the same: the machine's program is relaunched with the environment
-  it was first launched with.
+* the only thread is the restarted main thread.
 
 A crash does not change the global state. -/
 
@@ -712,10 +695,6 @@ structure Crash [GooseExts] [GooseSemantics] (σ σ' : state) : Prop where
   packageState : σ'.goState.packageState = ∅
   world : ExtsCrash exts GooseSemantics.sems σ.world σ'.world
   threads : σ'.threads = 1
-  /-- A restart relaunches the machine's program with the environment it was launched with: an
-  assumption about the deployment (whatever restarts the machine relaunches it with its launch
-  environment), not a property of Go. -/
-  env : σ'.env = σ.env
 
 /-! ## Evaluation contexts and substitution -/
 
@@ -937,8 +916,6 @@ inductive BaseStep : Expr → CfgState → List Observation → Expr → CfgStat
   | ThreadExitS σg :
       BaseStep ThreadExit σg [] (Val #()) ({ σg.1 with threads := σg.1.threads - 1 }, σg.2) []
   | ArbitraryIntS (x : w64) σg : BaseStep ArbitraryInt σg [] (Val #x) σg []
-  | GetEnvS (k : GoString) σg :
-      BaseStep (GetEnv (Val (LitV (LitString k)))) σg [] (Val (LitV (LitString (σg.1.env k)))) σg []
   | AllocS v l σg :
       IsFresh σg l →
       BaseStep (Alloc (Val v)) σg [] (Val #l) (stateInitHeap l v σg.1, σg.2) []

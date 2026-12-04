@@ -1,7 +1,6 @@
 /-
 The proofs of the Go `syscall` package: the shared definitions (`Base`, its `isPkgInit`) and the
-linked results (`Link`), `syscall.wp_initialize'`, `syscall.wp_Exit`, `syscall.wp_envGet`,
-`syscall.wp_Getenv`.
+linked results (`Link`), `syscall.wp_initialize'`, `syscall.wp_Exit`.
 -/
 module
 

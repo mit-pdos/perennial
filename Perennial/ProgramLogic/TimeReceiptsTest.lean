@@ -121,7 +121,6 @@ example [GooseGpreS GF] (T : Nat) (e : Expr) (σ : state) (g : GlobalState) (φ 
     (Hwp : ∀ [hG : HeapGS .hasLC GF],
       receiptBound GF ≤ 2 ^ 64 →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗
@@ -132,7 +131,7 @@ example [GooseGpreS GF] (T : Nat) (e : Expr) (σ : state) (g : GlobalState) (φ 
     (∀ v t2', t2 = Val v :: t2' → φ v) ∧ (∀ e2, e2 ∈ t2 → RealNotStuck e2 σ2) ∧
       (∀ e2, e2 ∈ t2 → ¬ UnrecoveredPanic e2) :=
   goose_adequacy (2 ^ 64) T e σ g φ hφ Hinitg Hinit
-    (@fun hG HN _ Hlctx Henv => Hwp (hG := hG) (Nat.le_of_eq HN) Hlctx Henv) n κs t2 σ2 Hsteps Hn
+    (@fun hG HN _ Hlctx => Hwp (hG := hG) (Nat.le_of_eq HN) Hlctx) n κs t2 σ2 Hsteps Hn
     Hthreads Hlive
 
 end adequacy
