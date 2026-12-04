@@ -89,6 +89,7 @@ theorem reflect.Value.grow.wp_proof
     exact hs'
   · simp only [hgt, decide_false, Bool.true_eq_false]
     try wp_auto
+    ihave Hcap := ownSliceCap_ownSliceCapZeroFrom _ $$ Hcap
     iapply HΦ
     iframe
     ipureintro

@@ -38,42 +38,101 @@ theorem internal.reflectcore.sliceGrow.wp_proof :
   · ipureintro; word
   rw [show sint.nat (W64 0) = 0 from rfl, List.drop_zero]
   ihave %Hfl := ownSlice_len _ _ _ $$ Hfull
-  simp only [slice.slice, List.length_append] at Hfl
+  ihave %Hsl2l := ownSlice_len _ _ _ $$ Hsl2
+  simp only [List.length_replicate] at Hsl2l
+  have hF := slice_prefix_len (V := V) s s.cap
+  rw [hF.1, List.length_append] at Hfl
   have hk : (sint.nat (n - (s.cap - s.len)) : Int) = sint.Z n - (sint.Z s.cap - sint.Z s.len) := by
     word
-  wp_apply wp_slice_append (V := V) (slice.slice s V (W64 0) s.cap) (xs ++ vs_cap) sl2 _
-    (DFrac.own 1) $$ [Hfull Hcap Hsl2] as %s' ⟨Hs', Hcap', _⟩
-  · iframe
-  ihave %Hlen' := ownSlice_len _ _ _ $$ Hs'
-  ihave %Hcwf' := ownSliceCap_wf _ _ $$ Hcap'
-  simp only [List.length_append, List.length_replicate] at Hlen'
-  wp_auto
-  have hb : 0 ≤ sint.Z (W64 0) ∧ sint.Z (W64 0) ≤ sint.Z s.len ∧ sint.Z s.len ≤ sint.Z s'.cap := by
-    refine ⟨by word, by word, ?_⟩; word
-  simp only [hb, and_self, ↓reduceIte]
-  icases ownSlice_slice_with_cap (W64 0) s.len s' _ ⟨by word, by word, by word⟩ $$ [Hs' Hcap'] with
-    ⟨_, Hs'', Hcap''⟩
-  · iframe
-  wp_auto
-  have hsub : subslice (sint.nat (W64 0)) (sint.nat s.len)
-      (xs ++ vs_cap ++ List.replicate (sint.nat (n - (s.cap - s.len))) (zero_val V)) = xs := by
-    rw [show sint.nat (W64 0) = 0 from rfl, subslice_def, List.drop_zero, List.append_assoc,
-      List.take_append_of_le_length (by omega), ← Hlen.1, List.take_length]
-  rw [hsub]
-  ispecialize HΦ $$ %(slice.slice s' V (W64 0) s.len)
-  iapply HΦ
-  iframe Hq Hs'' Hcap''
-  ipureintro
-  simp only [slice.slice]
-  constructor
-  · word
-  · have hfl : (xs.length : Int) + vs_cap.length = sint.Z s.cap := by
-      have := Hfl.1; word
-    have hxl : (xs.length : Int) = sint.Z s.len := by have := Hlen.1; word
-    have hsl : sint.Z s'.len = xs.length + vs_cap.length + (sint.Z n - (sint.Z s.cap - sint.Z s.len)) := by
-      have := Hlen'.1; word
-    have : sint.Z (s'.cap - W64 0) = sint.Z s'.cap := by word
+  have hxl : (xs.length : Int) = sint.Z s.len := by have := Hlen.1; word
+  have hxv : xs.length + vs_cap.length = sint.nat s.cap := Hfl.1
+  have hsl2 : sint.Z sl2.len = sint.Z n - (sint.Z s.cap - sint.Z s.len) := by
+    have := Hsl2l.1; word
+  -- `append(s[:cap(s)], make([]T, k)...)` with `k > 0` reallocates: its capacity is zero
+  wp_bind (App (App (Val #(functions go.append [go.SliceType T]))
+    (Val #(slice.slice s V (W64 0) s.cap))) (Val #sl2))
+  iapply wp_slice_append_grow (V := V) (t := T) (slice.slice s V (W64 0) s.cap) sl2 _
+    ⟨by rw [hF.1]; omega, by omega⟩ (by rw [hF.1, hF.2]; omega)
+  iintro %nsl %Hoverflow Hnew Hnew_cap
+  ihave %Hnl := ownSlice_len _ _ _ $$ Hnew
+  ihave %Hzwf := ownSliceCapZero_wf _ _ $$ Hnew_cap
+  simp only [List.length_replicate] at Hnl
+  rw [hF.1] at Hoverflow Hnl
+  rw [hF.1]
+  have hN : sint.nat (s.cap + sl2.len) = sint.nat s.cap + sint.nat sl2.len := by word
+  have hnl : nsl.len = s.cap + sl2.len := by word
+  wp_apply wp_slice_copy nsl _ (slice.slice s V (W64 0) s.cap) (xs ++ vs_cap) (DFrac.own 1)
+    $$ [Hnew Hfull] with %n' ⟨%Hn', Hnew, _⟩
+  · iframe Hnew Hfull
+  isplitl []
+  · ipureintro; exact isPanic_intoVal _
+  have hL : (xs ++ vs_cap).take
+        (List.replicate (sint.nat (s.cap + sl2.len)) (zero_val V)).length ++
+      (List.replicate (sint.nat (s.cap + sl2.len)) (zero_val V)).drop (xs ++ vs_cap).length =
+      xs ++ vs_cap ++ List.replicate (sint.nat sl2.len) (zero_val V) := by
+    rw [List.length_replicate,
+      List.take_of_length_le (l := xs ++ vs_cap) (i := sint.nat (s.cap + sl2.len))
+        (by rw [List.length_append]; omega),
+      List.drop_replicate, List.length_append]
+    congr 2; omega
+  rw [hL]
+  icases (ownSlice_slice s.cap (s.cap + sl2.len) nsl _ _ ⟨by omega, by word, by word⟩).1 $$ Hnew
+    with ⟨Hnew1, Hnew2, _⟩
+  wp_apply +noauto wp_slice_copy _ _ sl2 _ (DFrac.own 1) $$ [Hnew2 Hsl2] with %n'' ⟨%Hn'', Hnew2, _⟩
+  · iframe Hnew2 Hsl2
+  have hcp : ∀ (a b : List V), a.length = b.length → b.take a.length ++ a.drop b.length = b := by
+    intro a b h
+    rw [h, List.take_length, List.drop_of_length_le (l := a) (i := b.length) (by omega),
+      List.append_nil]
+  have hsub : (subslice (sint.nat s.cap) (sint.nat (s.cap + sl2.len))
+      (xs ++ vs_cap ++ List.replicate (sint.nat sl2.len) (zero_val V))).length =
+      (List.replicate (sint.nat (n - (s.cap - s.len))) (zero_val V)).length := by
+    simp only [subslice, List.length_drop, List.length_take, List.length_append,
+      List.length_replicate]
     omega
+  rw [hcp _ _ hsub]
+  have h1 : (xs ++ vs_cap ++ List.replicate (sint.nat sl2.len) (zero_val V)).take (sint.nat s.cap) =
+      xs ++ vs_cap := by
+    have : (xs ++ vs_cap).length = sint.nat s.cap := by rw [List.length_append]; omega
+    rw [← this, List.take_left]
+  rw [h1]
+  isplitl []
+  · ipureintro; exact isPanic_intoVal _
+  imodintro
+  wp_auto
+  have hb : 0 ≤ sint.Z (W64 0) ∧ sint.Z (W64 0) ≤ sint.Z s.len ∧ sint.Z s.len ≤ sint.Z nsl.cap := by
+    refine ⟨by word, by word, ?_⟩; rw [hnl] at Hzwf; word
+  simp only [hb, and_self, ↓reduceIte]
+  wp_auto
+  -- the old elements up to `cap(s)`, then the zero capacity
+  icases (ownSlice_split s.len nsl (DFrac.own 1) (xs ++ vs_cap) (W64 0) s.cap
+    ⟨by word, by word, by omega⟩).1 $$ Hnew1 with ⟨Hxs, Hvs⟩
+  have hk0 : sint.nat s.len - sint.nat (W64 0) = xs.length := by
+    rw [Hlen.1]; rfl
+  rw [hk0, List.take_left, List.drop_left]
+  have ea := ownSliceCapZero_absorb (GF := GF) (V := V) s.cap nsl (DFrac.own 1)
+    ⟨by omega, by rw [hnl]; word⟩
+  rw [hnl, show sint.nat (s.cap + sl2.len - s.cap) = sint.nat (n - (s.cap - s.len)) by word] at ea
+  ihave Hz := ea $$ [Hnew2 Hnew_cap]
+  · iframe Hnew2 Hnew_cap
+  ispecialize HΦ $$ %(slice.slice nsl V (W64 0) s.len)
+  iapply HΦ
+  iframe Hq Hxs
+  have hS := slice_prefix_len (V := V) nsl s.len
+  isplitl [Hvs Hz]
+  · rw [ownSliceCapZeroFrom_unseal]; unfold ownSliceCapZeroFromDef
+    rw [hS.1, hS.2, slice_slice_zero nsl s.len s.len s.cap (by omega),
+      slice_slice_zero nsl s.len (W64 0) s.cap (by word)]
+    isplitl []
+    · ipureintro; rw [hnl] at Hzwf; refine ⟨by omega, by omega, ?_⟩; word
+    isplitl [Hvs]
+    · iexists vs_cap; iexact Hvs
+    iexact Hz
+  ipureintro
+  rw [hS.1, hS.2]
+  refine ⟨rfl, ?_⟩
+  rw [hnl] at Hzwf
+  word
 
 end proof
 

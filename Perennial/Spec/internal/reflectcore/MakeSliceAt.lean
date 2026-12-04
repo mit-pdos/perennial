@@ -31,7 +31,7 @@ abbrev internal.reflectcore.MakeSliceAt.spec : Prop :=
         (Val #n)) (Val #c))
     {{ (sl : GoSlice), RET #(interface.mkOk (go.SliceType T) #sl);
         sl ↦* (List.replicate (sint.nat n) (zero_val V)) ∗
-        ownSliceCap V sl (DFrac.own 1) ∗ ⌜sl.cap = c⌝ }}
+        ownSliceCapZero V sl (DFrac.own 1) ∗ ⌜sl.cap = c⌝ }}
 
 end spec
 

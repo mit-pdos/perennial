@@ -23,7 +23,8 @@ variable [package_sem : reflect.Assumptions]
 /-- `v.Grow(n)` of an addressable, not read-only `Value` of kind `Slice` (23) of a slice type
 `S` (underlying `[]E`), the variable `q` holding the slice `s` of elements `xs`, for `0 ≤ n` and
 `len(s)+n` not overflowing (the model's panics "negative len" and "slice overflow" excluded):
-`*q` becomes a slice `s'` of the same elements with room for `n` more (`Value.grow`). -/
+`*q` becomes a slice `s'` of the same elements with room for `n` more, its capacity zero past
+`cap(s)` (`Value.grow`). -/
 abbrev reflect.Value.Grow.spec : Prop :=
   ∀ {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V] {S E : go.GoType}
     [S ↓u go.SliceType E] [go.NotLayoutModelled S] [IntoValTyped (GF := GF) V E]
@@ -34,7 +35,7 @@ abbrev reflect.Value.Grow.spec : Prop :=
     {{ isPkgInit (PROP := IProp GF) pkg_id.reflect ∗ q ↦ s ∗ s ↦* xs ∗
         ownSliceCap V s (DFrac.own 1) }}
       (App (Val (v @!! Value.ty @!! go!"Grow")) (Val #n))
-    {{ (s' : GoSlice), RET #(); q ↦ s' ∗ s' ↦* xs ∗ ownSliceCap V s' (DFrac.own 1) ∗
+    {{ (s' : GoSlice), RET #(); q ↦ s' ∗ s' ↦* xs ∗ ownSliceCapZeroFrom V s' s.cap (DFrac.own 1) ∗
         ⌜s'.len = s.len ∧ sint.Z s.len + sint.Z n ≤ sint.Z s'.cap⌝ }}
 
 end spec
