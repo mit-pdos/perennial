@@ -11,7 +11,13 @@ public import Perennial.Proof.internal.reflectcore.Box
 public import Perennial.Proof.internal.reflectcore.ConvertAt
 public import Perennial.Proof.internal.reflectcore.EqNilAt
 public import Perennial.Proof.internal.reflectcore.Load
+public import Perennial.Proof.internal.reflectcore.MakeSliceAt
 public import Perennial.Proof.internal.reflectcore.PtrTok
+public import Perennial.Proof.internal.reflectcore.SliceCap
+public import Perennial.Proof.internal.reflectcore.SliceGrow
+public import Perennial.Proof.internal.reflectcore.SliceIndex
+public import Perennial.Proof.internal.reflectcore.SliceLen
+public import Perennial.Proof.internal.reflectcore.SliceSetLen
 public import Perennial.Proof.internal.reflectcore.Store
 public import Perennial.Proof.internal.reflectcore.TokOf
 public import Perennial.Proof.internal.reflectcore.TypeElem
@@ -26,7 +32,13 @@ public import Perennial.Proof.internal.reflectcore.assertOk_
 public import Perennial.Proof.internal.reflectcore.box_
 public import Perennial.Proof.internal.reflectcore.initialize
 public import Perennial.Proof.internal.reflectcore.load_
+public import Perennial.Proof.internal.reflectcore.makeSlice
 public import Perennial.Proof.internal.reflectcore.ptrTok_
+public import Perennial.Proof.internal.reflectcore.sliceCap_
+public import Perennial.Proof.internal.reflectcore.sliceGrow_
+public import Perennial.Proof.internal.reflectcore.sliceIndex_
+public import Perennial.Proof.internal.reflectcore.sliceLen_
+public import Perennial.Proof.internal.reflectcore.sliceSetLen_
 public import Perennial.Proof.internal.reflectcore.store_
 public import Perennial.Proof.internal.reflectcore.tokOf_
 
@@ -73,11 +85,47 @@ theorem internal.reflectcore.wp_load : internal.reflectcore.load.spec (GF := GF)
 theorem internal.reflectcore.wp_Load [HasExt reflectExt] : internal.reflectcore.Load.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.Load.wp_proof internal.reflectcore.wp_load
 
+theorem internal.reflectcore.wp_makeSlice : internal.reflectcore.makeSlice.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.makeSlice.wp_proof
+
+theorem internal.reflectcore.wp_MakeSliceAt [HasExt reflectExt] : internal.reflectcore.MakeSliceAt.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.MakeSliceAt.wp_proof internal.reflectcore.wp_makeSlice
+
 theorem internal.reflectcore.wp_ptrTok : internal.reflectcore.ptrTok.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.ptrTok.wp_proof
 
 theorem internal.reflectcore.wp_PtrTok [HasExt reflectExt] : internal.reflectcore.PtrTok.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.PtrTok.wp_proof internal.reflectcore.wp_ptrTok
+
+theorem internal.reflectcore.wp_sliceCap : internal.reflectcore.sliceCap.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.sliceCap.wp_proof
+
+theorem internal.reflectcore.wp_SliceCap [HasExt reflectExt] : internal.reflectcore.SliceCap.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.SliceCap.wp_proof internal.reflectcore.wp_sliceCap
+
+theorem internal.reflectcore.wp_sliceGrow : internal.reflectcore.sliceGrow.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.sliceGrow.wp_proof
+
+theorem internal.reflectcore.wp_SliceGrow [HasExt reflectExt] : internal.reflectcore.SliceGrow.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.SliceGrow.wp_proof internal.reflectcore.wp_sliceGrow
+
+theorem internal.reflectcore.wp_sliceIndex : internal.reflectcore.sliceIndex.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.sliceIndex.wp_proof
+
+theorem internal.reflectcore.wp_SliceIndex [HasExt reflectExt] : internal.reflectcore.SliceIndex.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.SliceIndex.wp_proof internal.reflectcore.wp_sliceIndex
+
+theorem internal.reflectcore.wp_sliceLen : internal.reflectcore.sliceLen.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.sliceLen.wp_proof
+
+theorem internal.reflectcore.wp_SliceLen [HasExt reflectExt] : internal.reflectcore.SliceLen.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.SliceLen.wp_proof internal.reflectcore.wp_sliceLen
+
+theorem internal.reflectcore.wp_sliceSetLen : internal.reflectcore.sliceSetLen.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.sliceSetLen.wp_proof
+
+theorem internal.reflectcore.wp_SliceSetLen [HasExt reflectExt] : internal.reflectcore.SliceSetLen.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.SliceSetLen.wp_proof internal.reflectcore.wp_sliceSetLen
 
 theorem internal.reflectcore.wp_store : internal.reflectcore.store.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.store.wp_proof
