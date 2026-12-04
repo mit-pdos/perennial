@@ -611,7 +611,8 @@ func Append(s Value, x ...Value) Value {
 // for the specified slice type, length, and capacity.
 //
 // MODEL: unsafe_NewArray and the slice header are MakeSliceAt at the element
-// type, converted to typ (ConvertAt), in a new variable (Box).
+// type, converted to typ (ConvertAt), in a new variable (Box). typ.(*rtype)
+// is typeTok.
 func MakeSlice(typ Type, len, cap int) Value {
 	if typ.Kind() != Slice {
 		panic("reflect.MakeSlice of non-slice type")
@@ -626,7 +627,7 @@ func MakeSlice(typ Type, len, cap int) Value {
 		panic("reflect.MakeSlice: len > cap")
 	}
 
-	t := typ.tok()
+	t := typeTok(typ)
 	s := reflectcore.ConvertAt(reflectcore.MakeSliceAt(reflectcore.TypeElem(t), len, cap), t)
 	return Value{t, reflectcore.Box(s), flagIndir | flag(Slice)}
 }
@@ -637,15 +638,15 @@ func MakeSlice(typ Type, len, cap int) Value {
 // For example, Zero(TypeOf(42)) returns a Value with Kind [Int] and value 0.
 // The returned value is neither addressable nor settable.
 //
-// MODEL: an indirect zero Value holds a new zero variable (Alloc) for every
-// size, where real shares runtime.zeroVal below abi.ZeroValSize: the Value is
-// not addressable, so nothing writes through it. A direct one holds the zero
-// value itself, where real's data word is nil.
+// MODEL: typ.(*rtype) is typeTok. An indirect zero Value holds a new zero
+// variable (Alloc) for every size, where real shares runtime.zeroVal below
+// abi.ZeroValSize: the Value is not addressable, so nothing writes through
+// it. A direct one holds the zero value itself, where real's data word is nil.
 func Zero(typ Type) Value {
 	if typ == nil {
 		panic("reflect: Zero(nil)")
 	}
-	t := typ.tok()
+	t := typeTok(typ)
 	fl := flag(reflectcore.TypeKind(t))
 	if !isDirectIface(t) {
 		return Value{t, reflectcore.Alloc(t), fl | flagIndir}
@@ -656,17 +657,31 @@ func Zero(typ Type) Value {
 // New returns a Value representing a pointer to a new zero value
 // for the specified type. That is, the returned Value's Type is [PointerTo](typ).
 //
-// MODEL: ptrTo is PtrTok and unsafe_New is Alloc. No type of the model is
-// not-in-heap, so the pointer type is direct and real's check never panics.
+// MODEL: typ.(*rtype) is typeTok, ptrTo is PtrTok and unsafe_New is Alloc.
+// No type of the model is not-in-heap, so the pointer type is direct and
+// real's check never panics.
 func New(typ Type) Value {
 	if typ == nil {
 		panic("reflect: New(nil)")
 	}
-	t := typ.tok()
+	t := typeTok(typ)
 	pt := reflectcore.PtrTok(t)
 	ptr := reflectcore.Alloc(t)
 	fl := flag(Pointer)
 	return Value{pt, ptr, fl}
+}
+
+// typeTok is real's typ.(*rtype) of a non-nil Type, as the token of its type.
+//
+// MODEL: an addition. Real's assertion panics on any other implementation of
+// Type (a struct embedding a Type has the promoted methods); the model's
+// rtype is not a pointer type, so the panic's text would differ: stuck.
+func typeTok(typ Type) any {
+	rt, ok := typ.(rtype)
+	if !ok {
+		gomodel.Stuck()
+	}
+	return rt.tok()
 }
 
 // assignTo returns a value v that can be assigned directly to dst.

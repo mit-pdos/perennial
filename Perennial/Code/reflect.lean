@@ -390,6 +390,9 @@ noncomputable def Zero [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def New [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.New"
 
+noncomputable def typeTok [GooseExts] [GoGlobalContext] : GoString :=
+  go!"reflect.typeTok"
+
 /-- Force slow panicking path not inlined, so it won't add to the
     inlining budget of the caller.
     TODO: undo when the inliner is no longer bottom-up only.
@@ -405,7 +408,7 @@ noncomputable def flag.panicNotMap.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType flag.ty) go!"mustBe"))) (Var "f")) (Var "$a0"))))))
   (Val #()))))
 
-/-- go: type.go:342:16 -/
+/-- go: type.go:343:16 -/
 noncomputable def rtype.tok.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam BAnon
@@ -422,7 +425,7 @@ noncomputable def rtype.tok.impl [GooseExts] [GoGlobalContext] : val :=
 
 /-- String returns the name of k.
 
-    go: type.go:356:15 -/
+    go: type.go:357:15 -/
 noncomputable def Kind.String.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "k"
   (Lam BAnon
@@ -449,7 +452,7 @@ noncomputable def Kind.String.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))
 
-/-- go: type.go:393:16 -/
+/-- go: type.go:394:16 -/
 noncomputable def rtype.Kind.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam BAnon
@@ -465,7 +468,7 @@ noncomputable def rtype.Kind.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore Kind.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad Kind.ty))) (Var "$res0"))))))
 
-/-- go: type.go:395:6 -/
+/-- go: type.go:396:6 -/
 noncomputable def toRType.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc rtype.ty))) (App (Val (GoInstruction (GoZeroVal rtype.ty))) (Val #())))
@@ -483,7 +486,7 @@ noncomputable def toRType.impl [GooseExts] [GoGlobalContext] : val :=
 /-- MODEL: the element type of an array, channel, map, pointer or slice type
     (abi.Type.Elem), else real's panic.
 
-    go: type.go:401:6 -/
+    go: type.go:402:6 -/
 noncomputable def elem.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
@@ -508,7 +511,7 @@ noncomputable def elem.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")))))
 
-/-- go: type.go:409:16 -/
+/-- go: type.go:410:16 -/
 noncomputable def rtype.Elem.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam BAnon
@@ -525,7 +528,7 @@ noncomputable def rtype.Elem.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore Type'.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "$res0"))))))
 
-/-- go: type.go:413:18 -/
+/-- go: type.go:414:18 -/
 noncomputable def ChanDir.String.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "d"
   (Lam BAnon
@@ -569,7 +572,7 @@ noncomputable def ChanDir.String.impl [GooseExts] [GoGlobalContext] : val :=
 /-- TypeOf returns the reflection [Type] that represents the dynamic type of i.
     If i is a nil interface value, TypeOf returns nil.
 
-    go: type.go:427:6 -/
+    go: type.go:428:6 -/
 noncomputable def TypeOf.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "i"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Type'.ty))) (App (Val (GoInstruction (GoZeroVal Type'.ty))) (Val #())))
@@ -595,7 +598,7 @@ noncomputable def TypeOf.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "$res0")))))
 
-/-- go: type.go:436:6 -/
+/-- go: type.go:437:6 -/
 noncomputable def stringFor.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
@@ -616,7 +619,7 @@ noncomputable def stringFor.impl [GooseExts] [GoGlobalContext] : val :=
     function takes care of ensuring that multiple *rtype for the same
     type are coalesced into a single Type.
 
-    go: type.go:445:6 -/
+    go: type.go:446:6 -/
 noncomputable def toType.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Type'.ty))) (App (Val (GoInstruction (GoZeroVal Type'.ty))) (Val #())))
@@ -649,7 +652,7 @@ noncomputable def toType.impl [GooseExts] [GoGlobalContext] : val :=
     fields are zero-size (a zero-size last field pads the struct). No type of
     the model is not-in-heap.
 
-    go: type.go:459:6 -/
+    go: type.go:460:6 -/
 noncomputable def isDirectIface.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -737,7 +740,7 @@ noncomputable def isDirectIface.impl [GooseExts] [GoGlobalContext] : val :=
 /-- MODEL: whether t's type has size zero: an array of length zero or of a
     zero-size element, or a struct of zero-size fields.
 
-    go: type.go:482:6 -/
+    go: type.go:483:6 -/
 noncomputable def isZeroSize.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -804,7 +807,7 @@ noncomputable def isZeroSize.impl [GooseExts] [GoGlobalContext] : val :=
     set with T's as real's merge walk over the two method tables does. An
     interface V is not modelled.
 
-    go: type.go:503:6 -/
+    go: type.go:504:6 -/
 noncomputable def implements.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "T"
   (Lam "V"
@@ -859,7 +862,7 @@ noncomputable def implements.impl [GooseExts] [GoGlobalContext] : val :=
     type's has no field tags), and Interface, which are not modelled. Equal
     underlying types are not modelled.
 
-    go: type.go:529:6 -/
+    go: type.go:530:6 -/
 noncomputable def directlyAssignable.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "T"
   (Lam "V"
@@ -934,7 +937,7 @@ noncomputable def directlyAssignable.impl [GooseExts] [GoGlobalContext] : val :=
     arguments: one that TypeIdentByName holds of and that is not the unnamed
     pointer type to its element type.
 
-    go: type.go:560:6 -/
+    go: type.go:561:6 -/
 noncomputable def isDefined.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -969,7 +972,7 @@ noncomputable def isDefined.impl [GooseExts] [GoGlobalContext] : val :=
     underlying type) of an element type for which it holds, as Go's identity
     of such types is that of their element types (and lengths).
 
-    go: type.go:573:6 -/
+    go: type.go:574:6 -/
 noncomputable def tokIdent.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -2414,9 +2417,10 @@ noncomputable def Append.impl [GooseExts] [GoGlobalContext] : val :=
     for the specified slice type, length, and capacity.
 
     MODEL: unsafe_NewArray and the slice header are MakeSliceAt at the element
-    type, converted to typ (ConvertAt), in a new variable (Box).
+    type, converted to typ (ConvertAt), in a new variable (Box). typ.(*rtype)
+    is typeTok.
 
-    go: value.go:615:6 -/
+    go: value.go:616:6 -/
 noncomputable def MakeSlice.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "typ"
   (Lam "len"
@@ -2430,7 +2434,8 @@ noncomputable def MakeSlice.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve Type'.ty go!"tok"))) (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ"))) (Val #()))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ"))
+  (App (App (Val (GoInstruction (FuncResolve typeTok []))) (Val #())) (Var "$a0")))
   (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$a0" (Let "$a0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
@@ -2488,19 +2493,20 @@ noncomputable def MakeSlice.impl [GooseExts] [GoGlobalContext] : val :=
     For example, Zero(TypeOf(42)) returns a Value with Kind [Int] and value 0.
     The returned value is neither addressable nor settable.
 
-    MODEL: an indirect zero Value holds a new zero variable (Alloc) for every
-    size, where real shares runtime.zeroVal below abi.ZeroValSize: the Value is
-    not addressable, so nothing writes through it. A direct one holds the zero
-    value itself, where real's data word is nil.
+    MODEL: typ.(*rtype) is typeTok. An indirect zero Value holds a new zero
+    variable (Alloc) for every size, where real shares runtime.zeroVal below
+    abi.ZeroValSize: the Value is not addressable, so nothing writes through
+    it. A direct one holds the zero value itself, where real's data word is nil.
 
-    go: value.go:644:6 -/
+    go: value.go:645:6 -/
 noncomputable def Zero.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "typ"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "typ" (App (Val (GoInstruction (GoAlloc Type'.ty))) (Var "typ"))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve Type'.ty go!"tok"))) (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ"))) (Val #()))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ"))
+  (App (App (Val (GoInstruction (FuncResolve typeTok []))) (Val #())) (Var "$a0")))
   (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (Convert go.int flag.ty))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
@@ -2548,17 +2554,19 @@ noncomputable def Zero.impl [GooseExts] [GoGlobalContext] : val :=
 /-- New returns a Value representing a pointer to a new zero value
     for the specified type. That is, the returned Value's Type is [PointerTo](typ).
 
-    MODEL: ptrTo is PtrTok and unsafe_New is Alloc. No type of the model is
-    not-in-heap, so the pointer type is direct and real's check never panics.
+    MODEL: typ.(*rtype) is typeTok, ptrTo is PtrTok and unsafe_New is Alloc.
+    No type of the model is not-in-heap, so the pointer type is direct and
+    real's check never panics.
 
-    go: value.go:661:6 -/
+    go: value.go:663:6 -/
 noncomputable def New.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "typ"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "typ" (App (Val (GoInstruction (GoAlloc Type'.ty))) (Var "typ"))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve Type'.ty go!"tok"))) (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ"))) (Val #()))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ"))
+  (App (App (Val (GoInstruction (FuncResolve typeTok []))) (Val #())) (Var "$a0")))
   (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
@@ -2597,6 +2605,45 @@ noncomputable def New.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0")))))
 
+/-- typeTok is real's typ.(*rtype) of a non-nil Type, as the token of its type.
+
+    MODEL: an addition. Real's assertion panics on any other implementation of
+    Type (a struct embedding a Type has the promoted methods); the model's
+    rtype is not a pointer type, so the panic's text would differ: stuck.
+
+    go: value.go:679:6 -/
+noncomputable def typeTok.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "typ"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "typ" (App (Val (GoInstruction (GoAlloc Type'.ty))) (Var "typ"))
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 rtype.ty))) (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "rt" (App (Val (GoInstruction (GoAlloc rtype.ty))) (App (Val (GoInstruction (GoZeroVal rtype.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType rtype.ty) go!"tok"))) (Var "rt")) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok")))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #())))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore rtype.ty))) (Pair (Var "rt") (Var "$r0"))))))))))))))
+  (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")))))
+
 /-- assignTo returns a value v that can be assigned directly to dst.
     It panics if v is not assignable to dst.
     For a conversion to an interface type, target, if not nil,
@@ -2607,7 +2654,7 @@ noncomputable def New.impl [GooseExts] [GoGlobalContext] : val :=
     unsafe_New is Alloc, and the store of x into *target (or ifaceE2I) is
     Store.
 
-    go: value.go:681:16 -/
+    go: value.go:696:16 -/
 noncomputable def Value.assignTo.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam "context"
@@ -3365,6 +3412,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   MakeSlice_unfold : FuncUnfold MakeSlice [] MakeSlice.impl
   Zero_unfold : FuncUnfold Zero [] Zero.impl
   New_unfold : FuncUnfold New [] New.impl
+  typeTok_unfold : FuncUnfold typeTok [] typeTok.impl
   import_gomodel_Assumption : _root_.Perennial.internal.gomodel.Assumptions
   import_reflectcore_Assumption : _root_.Perennial.internal.reflectcore.Assumptions
   import_iter_Assumption : _root_.Perennial.iter.Assumptions
@@ -3408,6 +3456,7 @@ attribute [instance] Assumptions.Type_instance
   Assumptions.MakeSlice_unfold
   Assumptions.Zero_unfold
   Assumptions.New_unfold
+  Assumptions.typeTok_unfold
   Assumptions.import_gomodel_Assumption
   Assumptions.import_reflectcore_Assumption
   Assumptions.import_iter_Assumption

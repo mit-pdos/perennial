@@ -271,10 +271,11 @@ type Type interface {
 	CanSeq2() bool
 
 	// MODEL: the unexported methods common and uncommon are replaced by tok.
-	// An interface type is never a value's dynamic type, and only the
-	// package's own rtype implements Type in either (so the model's
-	// AssignableTo and Implements answer as real's); reflection does not
-	// observe an interface's methods (no numMethod row).
+	// A type outside the package implements Type only by embedding a Type
+	// (promoting tok, as real promotes common and uncommon); where real
+	// asserts typ.(*rtype) the model asserts rtype (typeTok). An interface
+	// type is never a value's dynamic type; reflection does not observe an
+	// interface's methods (no numMethod row).
 	tok() any
 }
 

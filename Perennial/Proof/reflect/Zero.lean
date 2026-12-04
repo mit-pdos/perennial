@@ -4,6 +4,7 @@ The proof of `reflect.Zero`.
 module
 
 public import Perennial.Spec.reflect.Zero
+public import Perennial.Spec.reflect.typeTok
 public import Perennial.Spec.internal.reflectcore.TypeKind
 public import Perennial.Spec.reflect.isDirectIface
 public import Perennial.Spec.internal.reflectcore.Alloc
@@ -25,6 +26,7 @@ variable [sem : go.Semantics]
 variable [package_sem : reflect.Assumptions]
 
 theorem reflect.Zero.wp_proof
+    (wp_typeTok : reflect.typeTok.spec (GF := GF) (hG := hG))
     (wp_TypeKind : internal.reflectcore.TypeKind.spec (GF := GF) (hG := hG))
     (wp_isDirectIface : reflect.isDirectIface.spec (GF := GF) (hG := hG))
     (wp_Alloc : internal.reflectcore.Alloc.spec (GF := GF) (hG := hG))
@@ -33,9 +35,9 @@ theorem reflect.Zero.wp_proof
   constructor
   · intro V _ _ T u _ _ _ k n hk hd
     wp_start as #Hinit
-    wp_auto
-    wp_method_call; wp_call
-    wp_auto
+    try wp_auto
+    wp_apply wp_typeTok T
+    try wp_auto
     unfold go.tok
     wp_apply wp_TypeKind k null hk
     wp_apply wp_isDirectIface n T null false hd
@@ -44,9 +46,9 @@ theorem reflect.Zero.wp_proof
     iexact Hq
   · intro V _ _ T u _ _ _ k n hk hd hi hn
     wp_start as #Hinit
-    wp_auto
-    wp_method_call; wp_call
-    wp_auto
+    try wp_auto
+    wp_apply wp_typeTok T
+    try wp_auto
     unfold go.tok
     wp_apply wp_TypeKind k null hk
     wp_apply wp_isDirectIface n T null true hd
