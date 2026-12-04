@@ -28,6 +28,13 @@ model function that calls it; then the trusted review (`.agents/skills/review-tr
 and `deref`; operations `FuncResolveAt`, `ConvertAt`, `EqNilAt`. These are what the stubs of
 `TrustedCode/internal/reflectcore.lean` emit, i.e. what the reflect/reflectlite models reach.
 
+**Slices without the `slice` shape (2026-12-04, branch `reflect-new-set`).** `reflect`'s `MakeSlice`,
+`Append`, `Value.{Len,Cap,Index,SetLen,Grow}` on slices are modelled without re-adding the shape:
+the stubs `MakeSliceAt`, `SliceLen`, `SliceCap`, `SliceIndex`, `SliceSetLen`, `SliceGrow` dispatch
+on the element type's token with the existing `[deref self]` shape, and the model passes the slice
+variable as `*[]E` (`Value.slicePtr`: `ConvertAt` of `*S` to `*underlying(S)`, which the existing
+pointer conversion covers). So the `slice` shape stays deferred: nothing needs it.
+
 ## What each removed item is for
 
 | Item | `reflect` API it models | Stage | Real users (go1.27.3) |
