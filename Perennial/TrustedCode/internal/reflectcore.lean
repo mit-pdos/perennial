@@ -52,6 +52,30 @@ def Store.impl : val :=
 def AssertOk.impl : val :=
   λ: "t" "x", (ExternalOp reflectExtName "FuncResolveAt" (Val (go.funcAtArg go!"internal/reflectcore.assertOk" [.deref .self]), "t")) "x"
 
+/-- `MakeSliceAt(t, n, c)`: `makeSlice[T](n, c)` for `t`'s dynamic type `*T`. -/
+def MakeSliceAt.impl : val :=
+  λ: "t" "n" "c", (ExternalOp reflectExtName "FuncResolveAt" (Val (go.funcAtArg go!"internal/reflectcore.makeSlice" [.deref .self]), "t")) "n" "c"
+
+/-- `SliceLen(t, p)`: `sliceLen[T](p)` for `t`'s dynamic type `*T`. -/
+def SliceLen.impl : val :=
+  λ: "t" "p", (ExternalOp reflectExtName "FuncResolveAt" (Val (go.funcAtArg go!"internal/reflectcore.sliceLen" [.deref .self]), "t")) "p"
+
+/-- `SliceCap(t, p)`: `sliceCap[T](p)` for `t`'s dynamic type `*T`. -/
+def SliceCap.impl : val :=
+  λ: "t" "p", (ExternalOp reflectExtName "FuncResolveAt" (Val (go.funcAtArg go!"internal/reflectcore.sliceCap" [.deref .self]), "t")) "p"
+
+/-- `SliceIndex(t, p, i)`: `sliceIndex[T](p, i)` for `t`'s dynamic type `*T`. -/
+def SliceIndex.impl : val :=
+  λ: "t" "p" "i", (ExternalOp reflectExtName "FuncResolveAt" (Val (go.funcAtArg go!"internal/reflectcore.sliceIndex" [.deref .self]), "t")) "p" "i"
+
+/-- `SliceSetLen(t, p, n)`: `sliceSetLen[T](p, n)` for `t`'s dynamic type `*T`. -/
+def SliceSetLen.impl : val :=
+  λ: "t" "p" "n", (ExternalOp reflectExtName "FuncResolveAt" (Val (go.funcAtArg go!"internal/reflectcore.sliceSetLen" [.deref .self]), "t")) "p" "n"
+
+/-- `SliceGrow(t, p, n)`: `sliceGrow[T](p, n)` for `t`'s dynamic type `*T`. -/
+def SliceGrow.impl : val :=
+  λ: "t" "p" "n", (ExternalOp reflectExtName "FuncResolveAt" (Val (go.funcAtArg go!"internal/reflectcore.sliceGrow" [.deref .self]), "t")) "p" "n"
+
 /-- `ConvertAt(x, t)`: the operation `ConvertAt`. -/
 def ConvertAt.impl : val :=
   λ: "x" "t", ExternalOp reflectExtName "ConvertAt" ("x", "t")

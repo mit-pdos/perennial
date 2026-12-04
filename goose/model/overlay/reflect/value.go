@@ -412,3 +412,300 @@ func ValueOf(i any) Value {
 	}
 	return unpackEface(i)
 }
+
+// slicePtr is v.ptr, a pointer-any to the slice v of type S, as a
+// pointer-any of type *[]E for S's underlying type []E: the same variable.
+//
+// MODEL: an addition; real reads v.ptr as an *unsafeheader.Slice.
+func (v Value) slicePtr() any {
+	return reflectcore.ConvertAt(v.ptr, reflectcore.PtrTok(reflectcore.TypeUnderlying(v.typ())))
+}
+
+// Cap returns v's capacity.
+// It panics if v's Kind is not [Array], [Chan], [Slice] or pointer to [Array].
+func (v Value) Cap() int {
+	// capNonSlice is split out to keep Cap inlineable for slice kinds.
+	if v.kind() == Slice {
+		return reflectcore.SliceCap(reflectcore.TypeElem(v.typ()), v.slicePtr())
+	}
+	return v.capNonSlice()
+}
+
+// MODEL: a channel's capacity is not modelled.
+func (v Value) capNonSlice() int {
+	k := v.kind()
+	switch k {
+	case Array:
+		return reflectcore.TypeLen(v.typ())
+	case Chan:
+		gomodel.Stuck()
+	case Ptr:
+		if Kind(reflectcore.TypeKind(reflectcore.TypeElem(v.typ()))) == Array {
+			return reflectcore.TypeLen(reflectcore.TypeElem(v.typ()))
+		}
+		panic("reflect: call of reflect.Value.Cap on ptr to non-array Value")
+	}
+	panic(&ValueError{"reflect.Value.Cap", v.kind()})
+}
+
+// Index returns v's i'th element.
+// It panics if v's Kind is not [Array], [Slice], or [String] or i is out of range.
+//
+// MODEL: an element of an array or a string is not modelled; arrayAt is
+// SliceIndex, the element's address typed *E in any.
+func (v Value) Index(i int) Value {
+	switch v.kind() {
+	case Array:
+		gomodel.Stuck()
+
+	case Slice:
+		// Element flag same as Elem of Pointer.
+		// Addressable, indirect, possibly read-only.
+		typ := reflectcore.TypeElem(v.typ())
+		s := v.slicePtr()
+		if uint(i) >= uint(reflectcore.SliceLen(typ, s)) {
+			panic("reflect: slice index out of range")
+		}
+		val := reflectcore.SliceIndex(typ, s, i)
+		fl := flagAddr | flagIndir | v.flag.ro() | flag(reflectcore.TypeKind(typ))
+		return Value{typ, val, fl}
+
+	case String:
+		gomodel.Stuck()
+	}
+	panic(&ValueError{"reflect.Value.Index", v.kind()})
+}
+
+// Len returns v's length.
+// It panics if v's Kind is not [Array], [Chan], [Map], [Slice], [String], or pointer to [Array].
+func (v Value) Len() int {
+	// lenNonSlice is split out to keep Len inlineable for slice kinds.
+	if v.kind() == Slice {
+		return reflectcore.SliceLen(reflectcore.TypeElem(v.typ()), v.slicePtr())
+	}
+	return v.lenNonSlice()
+}
+
+// MODEL: the length of a channel, a map or a string is not modelled.
+func (v Value) lenNonSlice() int {
+	switch k := v.kind(); k {
+	case Array:
+		return reflectcore.TypeLen(v.typ())
+	case Chan, Map, String:
+		gomodel.Stuck()
+	case Ptr:
+		if Kind(reflectcore.TypeKind(reflectcore.TypeElem(v.typ()))) == Array {
+			return reflectcore.TypeLen(reflectcore.TypeElem(v.typ()))
+		}
+		panic("reflect: call of reflect.Value.Len on ptr to non-array Value")
+	}
+	panic(&ValueError{"reflect.Value.Len", v.kind()})
+}
+
+// Set assigns x to the value v.
+// It panics if [Value.CanSet] returns false.
+// As in Go, x's value must be assignable to v's type and
+// must not be derived from an unexported field.
+//
+// MODEL: typedmemmove, typedmemclr and the store of the data word are Store
+// (Zero's indirect Value holds a new zero variable, not zeroVal: the store is
+// the same).
+func (v Value) Set(x Value) {
+	v.mustBeAssignable()
+	x.mustBeExported() // do not let unexported x leak
+	var target any
+	if v.kind() == Interface {
+		target = v.ptr
+	}
+	x = x.assignTo("reflect.Set", v.typ(), target)
+	if x.flag&flagIndir != 0 {
+		reflectcore.Store(v.ptr, reflectcore.Load(x.ptr))
+	} else {
+		reflectcore.Store(v.ptr, x.ptr)
+	}
+}
+
+// SetLen sets v's length to n.
+// It panics if v's Kind is not [Slice], or if n is negative or
+// greater than the capacity of the slice,
+// or if [Value.CanSet] returns false.
+//
+// MODEL: the store of s.Len is SliceSetLen.
+func (v Value) SetLen(n int) {
+	v.mustBeAssignable()
+	v.mustBe(Slice)
+	t := reflectcore.TypeElem(v.typ())
+	s := v.slicePtr()
+	if uint(n) > uint(reflectcore.SliceCap(t, s)) {
+		panic("reflect: slice length out of range in SetLen")
+	}
+	reflectcore.SliceSetLen(t, s, n)
+}
+
+// Grow increases the slice's capacity, if necessary, to guarantee space for
+// another n elements. After Grow(n), at least n elements can be appended
+// to the slice without another allocation.
+//
+// It panics if v's Kind is not a [Slice], or if n is negative or too large to
+// allocate the memory, or if [Value.CanSet] returns false.
+func (v Value) Grow(n int) {
+	v.mustBeAssignable()
+	v.mustBe(Slice)
+	v.grow(n)
+}
+
+// grow is identical to Grow but does not check for assignability.
+//
+// MODEL: growslice (reflect_growslice: slices.Grow, for len+n > cap) is
+// SliceGrow.
+func (v Value) grow(n int) {
+	t := reflectcore.TypeElem(v.typ())
+	p := v.slicePtr()
+	switch {
+	case n < 0:
+		panic("reflect.Value.Grow: negative len")
+	case reflectcore.SliceLen(t, p)+n < 0:
+		panic("reflect.Value.Grow: slice overflow")
+	case reflectcore.SliceLen(t, p)+n > reflectcore.SliceCap(t, p):
+		reflectcore.SliceGrow(t, p, n)
+	}
+}
+
+// extendSlice extends a slice by n elements.
+//
+// Unlike Value.grow, which modifies the slice in place and
+// does not change the length of the slice in place,
+// extendSlice returns a new slice value with the length
+// incremented by the number of specified elements.
+//
+// MODEL: the shallow copy of the slice header is a new variable holding v's
+// slice (Box of Load); s.Len += n is SliceSetLen.
+func (v Value) extendSlice(n int) Value {
+	v.mustBeExported()
+	v.mustBe(Slice)
+
+	// Shallow copy the slice header to avoid mutating the source slice.
+	v.ptr = reflectcore.Box(reflectcore.Load(v.ptr))
+	v.flag = flagIndir | flag(Slice) // equivalent flag to MakeSlice
+
+	v.grow(n) // fine to treat as assignable since we allocate a new slice header
+	t := reflectcore.TypeElem(v.typ())
+	s := v.slicePtr()
+	reflectcore.SliceSetLen(t, s, reflectcore.SliceLen(t, s)+n)
+	return v
+}
+
+// Append appends the values x to a slice s and returns the resulting slice.
+// As in Go, each x's value must be assignable to the slice's element type.
+func Append(s Value, x ...Value) Value {
+	s.mustBe(Slice)
+	n := s.Len()
+	s = s.extendSlice(len(x))
+	for i, v := range x {
+		s.Index(n + i).Set(v)
+	}
+	return s
+}
+
+// MakeSlice creates a new zero-initialized slice value
+// for the specified slice type, length, and capacity.
+//
+// MODEL: unsafe_NewArray and the slice header are MakeSliceAt at the element
+// type, converted to typ (ConvertAt), in a new variable (Box).
+func MakeSlice(typ Type, len, cap int) Value {
+	if typ.Kind() != Slice {
+		panic("reflect.MakeSlice of non-slice type")
+	}
+	if len < 0 {
+		panic("reflect.MakeSlice: negative len")
+	}
+	if cap < 0 {
+		panic("reflect.MakeSlice: negative cap")
+	}
+	if len > cap {
+		panic("reflect.MakeSlice: len > cap")
+	}
+
+	t := typ.tok()
+	s := reflectcore.ConvertAt(reflectcore.MakeSliceAt(reflectcore.TypeElem(t), len, cap), t)
+	return Value{t, reflectcore.Box(s), flagIndir | flag(Slice)}
+}
+
+// Zero returns a Value representing the zero value for the specified type.
+// The result is different from the zero value of the Value struct,
+// which represents no value at all.
+// For example, Zero(TypeOf(42)) returns a Value with Kind [Int] and value 0.
+// The returned value is neither addressable nor settable.
+//
+// MODEL: an indirect zero Value holds a new zero variable (Alloc) for every
+// size, where real shares runtime.zeroVal below abi.ZeroValSize: the Value is
+// not addressable, so nothing writes through it. A direct one holds the zero
+// value itself, where real's data word is nil.
+func Zero(typ Type) Value {
+	if typ == nil {
+		panic("reflect: Zero(nil)")
+	}
+	t := typ.tok()
+	fl := flag(reflectcore.TypeKind(t))
+	if !isDirectIface(t) {
+		return Value{t, reflectcore.Alloc(t), fl | flagIndir}
+	}
+	return Value{t, reflectcore.Load(reflectcore.Alloc(t)), fl}
+}
+
+// New returns a Value representing a pointer to a new zero value
+// for the specified type. That is, the returned Value's Type is [PointerTo](typ).
+//
+// MODEL: ptrTo is PtrTok and unsafe_New is Alloc. No type of the model is
+// not-in-heap, so the pointer type is direct and real's check never panics.
+func New(typ Type) Value {
+	if typ == nil {
+		panic("reflect: New(nil)")
+	}
+	t := typ.tok()
+	pt := reflectcore.PtrTok(t)
+	ptr := reflectcore.Alloc(t)
+	fl := flag(Pointer)
+	return Value{pt, ptr, fl}
+}
+
+// assignTo returns a value v that can be assigned directly to dst.
+// It panics if v is not assignable to dst.
+// For a conversion to an interface type, target, if not nil,
+// is a suggested scratch space to use.
+// target must be initialized memory (or nil).
+//
+// MODEL: dst is a token and target a pointer-any to a dst, or nil;
+// unsafe_New is Alloc, and the store of x into *target (or ifaceE2I) is
+// Store.
+func (v Value) assignTo(context string, dst any, target any) Value {
+	if v.flag&flagMethod != 0 {
+		v = makeMethodValue(context, v)
+	}
+
+	switch {
+	case directlyAssignable(dst, v.typ()):
+		// Overwrite type so that they match.
+		// Same memory layout, so no harm done.
+		fl := v.flag&(flagAddr|flagIndir) | v.flag.ro()
+		fl |= flag(reflectcore.TypeKind(dst))
+		return Value{dst, v.ptr, fl}
+
+	case implements(dst, v.typ()):
+		if v.Kind() == Interface && v.IsNil() {
+			// A nil ReadWriter passed to nil Reader is OK,
+			// but using ifaceE2I below will panic.
+			// Avoid the panic by returning a nil dst (e.g., Reader) explicitly.
+			return Value{dst, nil, flag(Interface)}
+		}
+		x := valueInterface(v, false)
+		if target == nil {
+			target = reflectcore.Alloc(dst)
+		}
+		reflectcore.Store(target, x)
+		return Value{dst, target, flagIndir | flag(Interface)}
+	}
+
+	// Failed.
+	panic(context + ": value of type " + stringFor(v.typ()) + " is not assignable to type " + stringFor(dst))
+}

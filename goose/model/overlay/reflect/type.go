@@ -16,6 +16,7 @@
 package reflect
 
 import (
+	"internal/gomodel"
 	"internal/reflectcore"
 	"iter"
 	"strconv"
@@ -489,6 +490,93 @@ func isZeroSize(t any) bool {
 			}
 		}
 		return true
+	}
+	return false
+}
+
+// implements reports whether the type V implements the interface type T.
+//
+// MODEL: for a V that is not an interface type, whether the type assertion
+// of a value of type V (a zero one) to T succeeds, which compares V's method
+// set with T's as real's merge walk over the two method tables does. An
+// interface V is not modelled.
+func implements(T, V any) bool {
+	if Kind(reflectcore.TypeKind(T)) != Interface {
+		return false
+	}
+	if Kind(reflectcore.TypeKind(V)) == Interface {
+		gomodel.Stuck()
+	}
+	return reflectcore.AssertOk(T, reflectcore.Load(reflectcore.Alloc(V)))
+}
+
+// directlyAssignable reports whether a value x of type V can be directly
+// assigned (using memmove) to a value of type T.
+// https://golang.org/doc/go_spec.html#Assignability
+// Ignoring the interface rules (implemented elsewhere)
+// and the ideal constant rules (no ideal constants at run time).
+//
+// MODEL: decided only where tokens decide it. Equal tokens are the same type
+// where tokIdent holds; for another type they are not modelled. Two
+// different defined types are not assignable. For the other types of a
+// kind, an underlying type that differs (TypeUnderlying) is not identical:
+// real compares the parts of the types, which differ; except for the kinds
+// where real's haveIdenticalUnderlyingType is not type identity (Chan: a
+// bidirectional channel type, specialChannelAssignability; Func: it ignores
+// IsVariadic), or the underlying type is not Go's (Struct: a defined struct
+// type's has no field tags), and Interface, which are not modelled. Equal
+// underlying types are not modelled.
+func directlyAssignable(T, V any) bool {
+	// x's type V is identical to T?
+	if T == V {
+		if tokIdent(T) {
+			return true
+		}
+		gomodel.Stuck()
+	}
+
+	// Otherwise at least one of T and V must not be defined
+	// and they must have the same kind.
+	kind := Kind(reflectcore.TypeKind(T))
+	if isDefined(T) && isDefined(V) || kind != Kind(reflectcore.TypeKind(V)) {
+		return false
+	}
+
+	switch kind {
+	case Chan, Func, Interface, Struct:
+		gomodel.Stuck()
+	}
+	// x's type T and V must have identical underlying types.
+	if reflectcore.TypeUnderlying(T) != reflectcore.TypeUnderlying(V) {
+		return false
+	}
+	gomodel.Stuck()
+	panic("unreachable")
+}
+
+// MODEL: an addition: whether t's type is a defined type without type
+// arguments: one that TypeIdentByName holds of and that is not the unnamed
+// pointer type to its element type.
+func isDefined(t any) bool {
+	if !reflectcore.TypeIdentByName(t) {
+		return false
+	}
+	return Kind(reflectcore.TypeKind(t)) != Pointer || t != reflectcore.PtrTok(reflectcore.TypeElem(t))
+}
+
+// MODEL: an addition: whether equal tokens of t's type are Go's type
+// identity: for a defined type without type arguments or a pointer to one
+// (TypeIdentByName), for the empty interface (every empty interface type is
+// identical to it), and for an unnamed pointer, slice or array type (its own
+// underlying type) of an element type for which it holds, as Go's identity
+// of such types is that of their element types (and lengths).
+func tokIdent(t any) bool {
+	if reflectcore.TypeIdentByName(t) || t == any((*any)(nil)) {
+		return true
+	}
+	switch Kind(reflectcore.TypeKind(t)) {
+	case Pointer, Slice, Array:
+		return reflectcore.TypeUnderlying(t) == t && tokIdent(reflectcore.TypeElem(t))
 	}
 	return false
 }

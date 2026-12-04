@@ -276,6 +276,18 @@ noncomputable def isDirectIface [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def isZeroSize [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.isZeroSize"
 
+noncomputable def implements [GooseExts] [GoGlobalContext] : GoString :=
+  go!"reflect.implements"
+
+noncomputable def directlyAssignable [GooseExts] [GoGlobalContext] : GoString :=
+  go!"reflect.directlyAssignable"
+
+noncomputable def isDefined [GooseExts] [GoGlobalContext] : GoString :=
+  go!"reflect.isDefined"
+
+noncomputable def tokIdent [GooseExts] [GoGlobalContext] : GoString :=
+  go!"reflect.tokIdent"
+
 noncomputable def DeepEqual [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.DeepEqual"
 
@@ -315,9 +327,6 @@ noncomputable def ArrayOf [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def TypeAssert' [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.TypeAssert"
 
-noncomputable def Append [GooseExts] [GoGlobalContext] : GoString :=
-  go!"reflect.Append"
-
 noncomputable def AppendSlice [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.AppendSlice"
 
@@ -326,9 +335,6 @@ noncomputable def Copy [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def Select [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.Select"
-
-noncomputable def MakeSlice [GooseExts] [GoGlobalContext] : GoString :=
-  go!"reflect.MakeSlice"
 
 noncomputable def SliceAt [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.SliceAt"
@@ -341,12 +347,6 @@ noncomputable def MakeMap [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def MakeMapWithSize [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.MakeMapWithSize"
-
-noncomputable def Zero [GooseExts] [GoGlobalContext] : GoString :=
-  go!"reflect.Zero"
-
-noncomputable def New [GooseExts] [GoGlobalContext] : GoString :=
-  go!"reflect.New"
 
 noncomputable def NewAt [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.NewAt"
@@ -378,6 +378,18 @@ noncomputable def Indirect [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def ValueOf [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.ValueOf"
 
+noncomputable def Append [GooseExts] [GoGlobalContext] : GoString :=
+  go!"reflect.Append"
+
+noncomputable def MakeSlice [GooseExts] [GoGlobalContext] : GoString :=
+  go!"reflect.MakeSlice"
+
+noncomputable def Zero [GooseExts] [GoGlobalContext] : GoString :=
+  go!"reflect.Zero"
+
+noncomputable def New [GooseExts] [GoGlobalContext] : GoString :=
+  go!"reflect.New"
+
 /-- Force slow panicking path not inlined, so it won't add to the
     inlining budget of the caller.
     TODO: undo when the inliner is no longer bottom-up only.
@@ -393,7 +405,7 @@ noncomputable def flag.panicNotMap.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType flag.ty) go!"mustBe"))) (Var "f")) (Var "$a0"))))))
   (Val #()))))
 
-/-- go: type.go:341:16 -/
+/-- go: type.go:342:16 -/
 noncomputable def rtype.tok.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam BAnon
@@ -410,7 +422,7 @@ noncomputable def rtype.tok.impl [GooseExts] [GoGlobalContext] : val :=
 
 /-- String returns the name of k.
 
-    go: type.go:355:15 -/
+    go: type.go:356:15 -/
 noncomputable def Kind.String.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "k"
   (Lam BAnon
@@ -437,7 +449,7 @@ noncomputable def Kind.String.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))
 
-/-- go: type.go:392:16 -/
+/-- go: type.go:393:16 -/
 noncomputable def rtype.Kind.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam BAnon
@@ -453,7 +465,7 @@ noncomputable def rtype.Kind.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore Kind.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad Kind.ty))) (Var "$res0"))))))
 
-/-- go: type.go:394:6 -/
+/-- go: type.go:395:6 -/
 noncomputable def toRType.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc rtype.ty))) (App (Val (GoInstruction (GoZeroVal rtype.ty))) (Val #())))
@@ -471,7 +483,7 @@ noncomputable def toRType.impl [GooseExts] [GoGlobalContext] : val :=
 /-- MODEL: the element type of an array, channel, map, pointer or slice type
     (abi.Type.Elem), else real's panic.
 
-    go: type.go:400:6 -/
+    go: type.go:401:6 -/
 noncomputable def elem.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
@@ -496,7 +508,7 @@ noncomputable def elem.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")))))
 
-/-- go: type.go:408:16 -/
+/-- go: type.go:409:16 -/
 noncomputable def rtype.Elem.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam BAnon
@@ -513,7 +525,7 @@ noncomputable def rtype.Elem.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore Type'.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "$res0"))))))
 
-/-- go: type.go:412:18 -/
+/-- go: type.go:413:18 -/
 noncomputable def ChanDir.String.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "d"
   (Lam BAnon
@@ -557,7 +569,7 @@ noncomputable def ChanDir.String.impl [GooseExts] [GoGlobalContext] : val :=
 /-- TypeOf returns the reflection [Type] that represents the dynamic type of i.
     If i is a nil interface value, TypeOf returns nil.
 
-    go: type.go:426:6 -/
+    go: type.go:427:6 -/
 noncomputable def TypeOf.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "i"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Type'.ty))) (App (Val (GoInstruction (GoZeroVal Type'.ty))) (Val #())))
@@ -583,7 +595,7 @@ noncomputable def TypeOf.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "$res0")))))
 
-/-- go: type.go:435:6 -/
+/-- go: type.go:436:6 -/
 noncomputable def stringFor.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
@@ -604,7 +616,7 @@ noncomputable def stringFor.impl [GooseExts] [GoGlobalContext] : val :=
     function takes care of ensuring that multiple *rtype for the same
     type are coalesced into a single Type.
 
-    go: type.go:444:6 -/
+    go: type.go:445:6 -/
 noncomputable def toType.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Type'.ty))) (App (Val (GoInstruction (GoZeroVal Type'.ty))) (Val #())))
@@ -637,7 +649,7 @@ noncomputable def toType.impl [GooseExts] [GoGlobalContext] : val :=
     fields are zero-size (a zero-size last field pads the struct). No type of
     the model is not-in-heap.
 
-    go: type.go:458:6 -/
+    go: type.go:459:6 -/
 noncomputable def isDirectIface.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -725,7 +737,7 @@ noncomputable def isDirectIface.impl [GooseExts] [GoGlobalContext] : val :=
 /-- MODEL: whether t's type has size zero: an array of length zero or of a
     zero-size element, or a struct of zero-size fields.
 
-    go: type.go:481:6 -/
+    go: type.go:482:6 -/
 noncomputable def isZeroSize.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -783,6 +795,218 @@ noncomputable def isZeroSize.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0"))))))))
   (App (Val doExecute)
   (Val #()))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- implements reports whether the type V implements the interface type T.
+
+    MODEL: for a V that is not an interface type, whether the type assertion
+    of a value of type V (a zero one) to T succeeds, which compares V's method
+    set with T's as real's merge walk over the two method tables does. An
+    interface V is not modelled.
+
+    go: type.go:503:6 -/
+noncomputable def implements.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "T"
+  (Lam "V"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "V" (App (Val (GoInstruction (GoAlloc go.any))) (Var "V"))
+  (Let "T" (App (Val (GoInstruction (GoAlloc go.any))) (Var "T"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "T"))
+  (Let "$a1" (Let "$a0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "V"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Alloc []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Load []))) (Val #())) (Var "$a0")))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.AssertOk []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (Val (GoInstruction (Convert go.int Kind.ty))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "V"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0")))) (Val Interface))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #())))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (Val (GoInstruction (Convert go.int Kind.ty))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "T"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0")))) (Val Interface)))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- directlyAssignable reports whether a value x of type V can be directly
+    assigned (using memmove) to a value of type T.
+    https://golang.org/doc/go_spec.html#Assignability
+    Ignoring the interface rules (implemented elsewhere)
+    and the ideal constant rules (no ideal constants at run time).
+
+    MODEL: decided only where tokens decide it. Equal tokens are the same type
+    where tokIdent holds; for another type they are not modelled. Two
+    different defined types are not assignable. For the other types of a
+    kind, an underlying type that differs (TypeUnderlying) is not identical:
+    real compares the parts of the types, which differ; except for the kinds
+    where real's haveIdenticalUnderlyingType is not type identity (Chan: a
+    bidirectional channel type, specialChannelAssignability; Func: it ignores
+    IsVariadic), or the underlying type is not Go's (Struct: a defined struct
+    type's has no field tags), and Interface, which are not modelled. Equal
+    underlying types are not modelled.
+
+    go: type.go:529:6 -/
+noncomputable def directlyAssignable.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "T"
+  (Lam "V"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "V" (App (Val (GoInstruction (GoAlloc go.any))) (Var "V"))
+  (Let "T" (App (Val (GoInstruction (GoAlloc go.any))) (Var "T"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.int Kind.ty))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "T"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0"))))
+  (Let "kind" (App (Val (GoInstruction (GoAlloc Kind.ty))) (App (Val (GoInstruction (GoZeroVal Kind.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"unreachable")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "T"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeUnderlying []))) (Val #())) (Var "$a0"))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "V"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeUnderlying []))) (Val #())) (Var "$a0")))))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Let "$sw" (App (Val (GoInstruction (GoLoad Kind.ty))) (Var "kind"))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Struct))) (Val #true) (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Interface))) (Val #true) (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Func))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Chan))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #())))
+  (App (Val doExecute)
+  (Val #())))))))
+  (If (If (If (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "T"))
+  (App (App (Val (GoInstruction (FuncResolve isDefined []))) (Val #())) (Var "$a0"))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "V"))
+  (App (App (Val (GoInstruction (FuncResolve isDefined []))) (Val #())) (Var "$a0"))) (Val #false)) (Val #true) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (Val (GoInstruction (GoLoad Kind.ty))) (Var "kind")) (App (Val (GoInstruction (Convert go.int Kind.ty))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "V"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0"))))))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Kind.ty))) (Pair (Var "kind") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "T")) (App (Val (GoInstruction (GoLoad go.any))) (Var "V")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #())))))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "T"))
+  (App (App (Val (GoInstruction (FuncResolve tokIdent []))) (Val #())) (Var "$a0")))
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- MODEL: an addition: whether t's type is a defined type without type
+    arguments: one that TypeIdentByName holds of and that is not the unnamed
+    pointer type to its element type.
+
+    go: type.go:560:6 -/
+noncomputable def isDefined.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (Var "t"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (Val (GoInstruction (Convert go.int Kind.ty))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0")))) (Val Pointer)))) (Val #true) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "t")) (Let "$a0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.PtrTok []))) (Val #())) (Var "$a0")))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeIdentByName []))) (Val #())) (Var "$a0"))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- MODEL: an addition: whether equal tokens of t's type are Go's type
+    identity: for a defined type without type arguments or a pointer to one
+    (TypeIdentByName), for the empty interface (every empty interface type is
+    identical to it), and for an unnamed pointer, slice or array type (its own
+    underlying type) of an element type for which it holds, as Go's identity
+    of such types is that of their element types (and lengths).
+
+    go: type.go:573:6 -/
+noncomputable def tokIdent.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (Var "t"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$sw" (App (Val (GoInstruction (Convert go.int Kind.ty))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0"))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Array))) (Val #true) (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Slice'))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Pointer)))))
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeUnderlying []))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (GoLoad go.any))) (Var "t")))) (Let "$a0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve tokIdent []))) (Val #())) (Var "$a0"))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (If (If (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeIdentByName []))) (Val #())) (Var "$a0"))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "t")) (App (Val (GoInstruction (Convert (go.GoType.PointerType go.any) go.any))) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType go.any)))) (Val UntypedNil))))))
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: value.go:84:15 -/
@@ -1629,6 +1853,858 @@ noncomputable def ValueOf.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0")))))
 
+/-- slicePtr is v.ptr, a pointer-any to the slice v of type S, as a
+    pointer-any of type *[]E for S's underlying type []E: the same variable.
+
+    MODEL: an addition; real reads v.ptr as an *unsafeheader.Slice.
+
+    go: value.go:420:16 -/
+noncomputable def Value.slicePtr.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"ptr"))) (Var "v")))
+  (Let "$a1" (Let "$a0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeUnderlying []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.PtrTok []))) (Val #())) (Var "$a0")))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.ConvertAt []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))
+
+/-- Cap returns v's capacity.
+    It panics if v's Kind is not [Array], [Chan], [Slice] or pointer to [Array].
+
+    go: value.go:426:16 -/
+noncomputable def Value.Cap.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"capNonSlice"))) (Var "v")) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"kind"))) (Var "v")) (Val #())) (Val Slice'))))
+  (Let "$r0" (Let "$a0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (Let "$a1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"slicePtr"))) (Var "v")) (Val #()))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceCap []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
+/-- MODEL: a channel's capacity is not modelled.
+
+    go: value.go:435:16 -/
+noncomputable def Value.capNonSlice.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"kind"))) (Var "v")) (Val #()))
+  (Let "k" (App (Val (GoInstruction (GoAlloc Kind.ty))) (App (Val (GoInstruction (GoZeroVal Kind.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.PointerType ValueError.ty) (go.GoType.InterfaceType [])))) (App (Val (GoInstruction (GoAlloc ValueError.ty))) (Let "$v0" (Val #(go!"reflect.Value.Cap"))
+  (Let "$v1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"kind"))) (Var "v")) (Val #()))
+  (App (Val (GoInstruction (CompositeLiteral ValueError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression Kind.ty (Var "$v1")))]))))))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))))
+  (Let "$sw" (App (Val (GoInstruction (GoLoad Kind.ty))) (Var "k"))
+  (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Array)))
+  (Let "$r0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeLen []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))
+  (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Chan)))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #())))
+  (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Ptr)))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect: call of reflect.Value.Cap on ptr to non-array Value")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (Val (GoInstruction (Convert go.int Kind.ty))) (Let "$a0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0")))) (Val Array))))
+  (Let "$r0" (Let "$a0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeLen []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #())))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Kind.ty))) (Pair (Var "k") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
+/-- Index returns v's i'th element.
+    It panics if v's Kind is not [Array], [Slice], or [String] or i is out of range.
+
+    MODEL: an element of an array or a string is not modelled; arrayAt is
+    SliceIndex, the element's address typed *E in any.
+
+    go: value.go:456:16 -/
+noncomputable def Value.Index.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam "i"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (Var "i"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.PointerType ValueError.ty) (go.GoType.InterfaceType [])))) (App (Val (GoInstruction (GoAlloc ValueError.ty))) (Let "$v0" (Val #(go!"reflect.Value.Index"))
+  (Let "$v1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"kind"))) (Var "v")) (Val #()))
+  (App (Val (GoInstruction (CompositeLiteral ValueError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression Kind.ty (Var "$v1")))]))))))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))))
+  (Let "$sw" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"kind"))) (Var "v")) (Val #()))
+  (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Array)))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #())))
+  (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Slice')))
+  (Let "$r0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (Let "typ" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"slicePtr"))) (Var "v")) (Val #()))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "typ"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "s"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceIndex []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "val" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoOr flag.ty))) (Pair (App (Val (GoInstruction (GoOp GoOr flag.ty))) (Pair (App (Val (GoInstruction (GoOp GoOr flag.ty))) (Pair (Val flagAddr) (Val flagIndir))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType flag.ty) go!"ro"))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "v"))) (Val #())))) (App (Val (GoInstruction (Convert go.int flag.ty))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "typ"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0"))))))
+  (Let "fl" (App (Val (GoInstruction (GoAlloc flag.ty))) (App (Val (GoInstruction (GoZeroVal flag.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "typ"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.any))) (Var "val"))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad flag.ty))) (Var "fl"))
+  (App (Val (GoInstruction (CompositeLiteral Value.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$v0"))), (KeyedElement none (ElementExpression go.any (Var "$v1"))), (KeyedElement none (ElementExpression flag.ty (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore flag.ty))) (Pair (Var "fl") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "val") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))) (App (Val (GoInstruction (Convert go.int go.uint))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "typ"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "s"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceLen []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect: slice index out of range")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "typ") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val String)))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #())))
+  (App (Val doExecute)
+  (Val #()))))))))))
+  (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0"))))))
+
+/-- Len returns v's length.
+    It panics if v's Kind is not [Array], [Chan], [Map], [Slice], [String], or pointer to [Array].
+
+    go: value.go:481:16 -/
+noncomputable def Value.Len.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"lenNonSlice"))) (Var "v")) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"kind"))) (Var "v")) (Val #())) (Val Slice'))))
+  (Let "$r0" (Let "$a0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (Let "$a1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"slicePtr"))) (Var "v")) (Val #()))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceLen []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
+/-- MODEL: the length of a channel, a map or a string is not modelled.
+
+    go: value.go:490:16 -/
+noncomputable def Value.lenNonSlice.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.PointerType ValueError.ty) (go.GoType.InterfaceType [])))) (App (Val (GoInstruction (GoAlloc ValueError.ty))) (Let "$v0" (Val #(go!"reflect.Value.Len"))
+  (Let "$v1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"kind"))) (Var "v")) (Val #()))
+  (App (Val (GoInstruction (CompositeLiteral ValueError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression Kind.ty (Var "$v1")))]))))))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"kind"))) (Var "v")) (Val #()))
+  (Let "k" (App (Val (GoInstruction (GoAlloc Kind.ty))) (App (Val (GoInstruction (GoZeroVal Kind.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$sw" (App (Val (GoInstruction (GoLoad Kind.ty))) (Var "k"))
+  (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Array)))
+  (Let "$r0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeLen []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val String))) (Val #true) (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Map))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Chan)))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #())))
+  (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (Var "$sw") (Val Ptr)))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect: call of reflect.Value.Len on ptr to non-array Value")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (Val (GoInstruction (Convert go.int Kind.ty))) (Let "$a0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0")))) (Val Array))))
+  (Let "$r0" (Let "$a0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeLen []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Kind.ty))) (Pair (Var "k") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
+/-- Set assigns x to the value v.
+    It panics if [Value.CanSet] returns false.
+    As in Go, x's value must be assignable to v's type and
+    must not be derived from an unexported field.
+
+    MODEL: typedmemmove, typedmemclr and the store of the data word are Store
+    (Zero's indirect Value holds a new zero variable, not zeroVal: the store is
+    the same).
+
+    go: value.go:513:16 -/
+noncomputable def Value.Set.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam "x"
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "x"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "target" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (Val #(go!"reflect.Set"))
+  (Let "$a1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.any))) (Var "target"))
+  (App (App (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"assignTo"))) (Var "x")) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals flag.ty))) (Pair (App (Val (GoInstruction (GoOp GoAnd flag.ty))) (Pair (App (Val (GoInstruction (GoLoad flag.ty))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "x"))) (Val flagIndir))) (Val #(W64 0))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"ptr"))) (Var "v")))
+  (Let "$a1" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"ptr"))) (Var "x")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Load []))) (Val #())) (Var "$a0")))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Store []))) (Val #())) (Var "$a0")) (Var "$a1")))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"ptr"))) (Var "v")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"ptr"))) (Var "x")))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Store []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "x") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"kind"))) (Var "v")) (Val #())) (Val Interface))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"ptr"))) (Var "v")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "target") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"mustBeExported"))) (Var "x")) (Val #()))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"mustBeAssignable"))) (Var "v")) (Val #())))))))
+  (Val #()))))
+
+/-- SetLen sets v's length to n.
+    It panics if v's Kind is not [Slice], or if n is negative or
+    greater than the capacity of the slice,
+    or if [Value.CanSet] returns false.
+
+    MODEL: the store of s.Len is SliceSetLen.
+
+    go: value.go:534:16 -/
+noncomputable def Value.SetLen.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam "n"
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"slicePtr"))) (Var "v")) (Val #()))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "s"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceSetLen []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))) (App (Val (GoInstruction (Convert go.int go.uint))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "s"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceCap []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect: slice length out of range in SetLen")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "t") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Let "$a0" (Val Slice')
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"mustBe"))) (Var "v")) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"mustBeAssignable"))) (Var "v")) (Val #())))))))
+  (Val #()))))
+
+/-- Grow increases the slice's capacity, if necessary, to guarantee space for
+    another n elements. After Grow(n), at least n elements can be appended
+    to the slice without another allocation.
+
+    It panics if v's Kind is not a [Slice], or if n is negative or too large to
+    allocate the memory, or if [Value.CanSet] returns false.
+
+    go: value.go:551:16 -/
+noncomputable def Value.Grow.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam "n"
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"grow"))) (Var "v")) (Var "$a0"))))))
+  (App (Val doExecute)
+  (Let "$a0" (Val Slice')
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"mustBe"))) (Var "v")) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"mustBeAssignable"))) (Var "v")) (Val #())))))))
+  (Val #()))))
+
+/-- grow is identical to Grow but does not check for assignability.
+
+    MODEL: growslice (reflect_growslice: slices.Grow, for len+n > cap) is
+    SliceGrow.
+
+    go: value.go:561:16 -/
+noncomputable def Value.grow.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam "n"
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
+  (Let "$r0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"slicePtr"))) (Var "v")) (Val #()))
+  (Let "p" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$sw" (Val #true)
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 0))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect.Value.Grow: negative len")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "p"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceLen []))) (Val #())) (Var "$a0")) (Var "$a1")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))) (Val #(W64 0))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect.Value.Grow: slice overflow")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "p"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceLen []))) (Val #())) (Var "$a0")) (Var "$a1")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "p"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceCap []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "p"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceGrow []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))
+  (App (Val doExecute)
+  (Val #()))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "p") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "t") (Var "$r0"))))))))))
+  (Val #()))))
+
+/-- extendSlice extends a slice by n elements.
+
+    Unlike Value.grow, which modifies the slice in place and
+    does not change the length of the slice in place,
+    extendSlice returns a new slice value with the length
+    incremented by the number of specified elements.
+
+    MODEL: the shallow copy of the slice header is a new variable holding v's
+    slice (Box of Load); s.Len += n is SliceSetLen.
+
+    go: value.go:583:16 -/
+noncomputable def Value.extendSlice.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam "n"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"ptr"))) (Var "v")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Load []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Box []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoOr flag.ty))) (Pair (Val flagIndir) (App (Val (GoInstruction (Convert Kind.ty flag.ty))) (Val Slice'))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"slicePtr"))) (Var "v")) (Val #()))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "s"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "s"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceLen []))) (Val #())) (Var "$a0")) (Var "$a1")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.SliceSetLen []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "t") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"grow"))) (Var "v")) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore flag.ty))) (Pair (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "v")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (App (Val (GoInstruction (StructFieldRef Value.ty go!"ptr"))) (Var "v")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (Val Slice')
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"mustBe"))) (Var "v")) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"mustBeExported"))) (Var "v")) (Val #())))))))
+  (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0"))))))
+
+/-- Append appends the values x to a slice s and returns the resulting slice.
+    As in Go, each x's value must be assignable to the slice's element type.
+
+    go: value.go:600:6 -/
+noncomputable def Append.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "x"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "x" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType Value.ty)))) (Var "x"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "s"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"Len"))) (Var "s")) (Val #()))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Value.ty)))) (Var "x"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType Value.ty)]))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"extendSlice"))) (Var "s")) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad Value.ty))) (Var "s"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Value.ty)))) (Var "x"))
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val (slice.forRange Value.ty)) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))
+  (App (App (Val (GoInstruction (MethodResolve Value.ty go!"Set"))) (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"Index"))) (Var "s")) (Var "$a0")))) (Var "$a0"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$key")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "v") (Var "$value"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "s") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Let "$a0" (Val Slice')
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"mustBe"))) (Var "s")) (Var "$a0"))))))))
+  (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0"))))))
+
+/-- MakeSlice creates a new zero-initialized slice value
+    for the specified slice type, length, and capacity.
+
+    MODEL: unsafe_NewArray and the slice header are MakeSliceAt at the element
+    type, converted to typ (ConvertAt), in a new variable (Box).
+
+    go: value.go:615:6 -/
+noncomputable def MakeSlice.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "typ"
+  (Lam "len"
+  (Lam "cap"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "cap" (App (Val (GoInstruction (GoAlloc go.int))) (Var "cap"))
+  (Let "len" (App (Val (GoInstruction (GoAlloc go.int))) (Var "len"))
+  (Let "typ" (App (Val (GoInstruction (GoAlloc Type'.ty))) (Var "typ"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve Type'.ty go!"tok"))) (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ"))) (Val #()))
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (Let "$a0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "len"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "cap"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.MakeSliceAt []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.ConvertAt []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$v1" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Box []))) (Val #())) (Var "$a0")))
+  (Let "$v2" (App (Val (GoInstruction (GoOp GoOr flag.ty))) (Pair (Val flagIndir) (App (Val (GoInstruction (Convert Kind.ty flag.ty))) (Val Slice'))))
+  (App (Val (GoInstruction (CompositeLiteral Value.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$v0"))), (KeyedElement none (ElementExpression go.any (Var "$v1"))), (KeyedElement none (ElementExpression flag.ty (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "t") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "len")) (App (Val (GoInstruction (GoLoad go.int))) (Var "cap")))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect.MakeSlice: len > cap")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "cap")) (Val #(W64 0)))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect.MakeSlice: negative cap")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "len")) (Val #(W64 0)))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect.MakeSlice: negative len")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (App (Val (GoInstruction (MethodResolve Type'.ty go!"Kind"))) (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ"))) (Val #())) (Val Slice')))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect.MakeSlice of non-slice type")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))))
+  (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0")))))))
+
+/-- Zero returns a Value representing the zero value for the specified type.
+    The result is different from the zero value of the Value struct,
+    which represents no value at all.
+    For example, Zero(TypeOf(42)) returns a Value with Kind [Int] and value 0.
+    The returned value is neither addressable nor settable.
+
+    MODEL: an indirect zero Value holds a new zero variable (Alloc) for every
+    size, where real shares runtime.zeroVal below abi.ZeroValSize: the Value is
+    not addressable, so nothing writes through it. A direct one holds the zero
+    value itself, where real's data word is nil.
+
+    go: value.go:644:6 -/
+noncomputable def Zero.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "typ"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "typ" (App (Val (GoInstruction (GoAlloc Type'.ty))) (Var "typ"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve Type'.ty go!"tok"))) (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ"))) (Val #()))
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.int flag.ty))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0"))))
+  (Let "fl" (App (Val (GoInstruction (GoAlloc flag.ty))) (App (Val (GoInstruction (GoZeroVal flag.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$v1" (Let "$a0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Alloc []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Load []))) (Val #())) (Var "$a0")))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad flag.ty))) (Var "fl"))
+  (App (Val (GoInstruction (CompositeLiteral Value.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$v0"))), (KeyedElement none (ElementExpression go.any (Var "$v1"))), (KeyedElement none (ElementExpression flag.ty (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve isDirectIface []))) (Val #())) (Var "$a0"))))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (Let "$v1" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Alloc []))) (Val #())) (Var "$a0")))
+  (Let "$v2" (App (Val (GoInstruction (GoOp GoOr flag.ty))) (Pair (App (Val (GoInstruction (GoLoad flag.ty))) (Var "fl")) (Val flagIndir)))
+  (App (Val (GoInstruction (CompositeLiteral Value.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$v0"))), (KeyedElement none (ElementExpression go.any (Var "$v1"))), (KeyedElement none (ElementExpression flag.ty (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore flag.ty))) (Pair (Var "fl") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "t") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals Type'.ty))) (Pair (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ")) (App (Val (GoInstruction (Convert go.untypedNil Type'.ty))) (Val UntypedNil)))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect: Zero(nil)")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0")))))
+
+/-- New returns a Value representing a pointer to a new zero value
+    for the specified type. That is, the returned Value's Type is [PointerTo](typ).
+
+    MODEL: ptrTo is PtrTok and unsafe_New is Alloc. No type of the model is
+    not-in-heap, so the pointer type is direct and real's check never panics.
+
+    go: value.go:661:6 -/
+noncomputable def New.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "typ"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "typ" (App (Val (GoInstruction (GoAlloc Type'.ty))) (Var "typ"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve Type'.ty go!"tok"))) (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ"))) (Val #()))
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.PtrTok []))) (Val #())) (Var "$a0")))
+  (Let "pt" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "t"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Alloc []))) (Val #())) (Var "$a0")))
+  (Let "ptr" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert Kind.ty flag.ty))) (Val Pointer))
+  (Let "fl" (App (Val (GoInstruction (GoAlloc flag.ty))) (App (Val (GoInstruction (GoZeroVal flag.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "pt"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.any))) (Var "ptr"))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad flag.ty))) (Var "fl"))
+  (App (Val (GoInstruction (CompositeLiteral Value.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$v0"))), (KeyedElement none (ElementExpression go.any (Var "$v1"))), (KeyedElement none (ElementExpression flag.ty (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore flag.ty))) (Pair (Var "fl") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "ptr") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "pt") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "t") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals Type'.ty))) (Pair (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "typ")) (App (Val (GoInstruction (Convert go.untypedNil Type'.ty))) (Val UntypedNil)))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect: New(nil)")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0")))))
+
+/-- assignTo returns a value v that can be assigned directly to dst.
+    It panics if v is not assignable to dst.
+    For a conversion to an interface type, target, if not nil,
+    is a suggested scratch space to use.
+    target must be initialized memory (or nil).
+
+    MODEL: dst is a token and target a pointer-any to a dst, or nil;
+    unsafe_New is Alloc, and the store of x into *target (or ifaceE2I) is
+    Store.
+
+    go: value.go:681:16 -/
+noncomputable def Value.assignTo.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam "context"
+  (Lam "dst"
+  (Lam "target"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (Let "target" (App (Val (GoInstruction (GoAlloc go.any))) (Var "target"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc go.any))) (Var "dst"))
+  (Let "context" (App (Val (GoInstruction (GoAlloc go.string))) (Var "context"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "context")) (Val #(go!": value of type ")))) (Let "$a0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve stringFor []))) (Val #())) (Var "$a0"))))) (Val #(go!" is not assignable to type ")))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "dst"))
+  (App (App (Val (GoInstruction (FuncResolve stringFor []))) (Val #())) (Var "$a0"))))))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))))
+  (Let "$sw" (Val #true)
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "dst"))
+  (Let "$a1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (App (Val (GoInstruction (FuncResolve directlyAssignable []))) (Val #())) (Var "$a0")) (Var "$a1"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoOr flag.ty))) (Pair (App (Val (GoInstruction (GoOp GoAnd flag.ty))) (Pair (App (Val (GoInstruction (GoLoad flag.ty))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "v"))) (App (Val (GoInstruction (GoOp GoOr flag.ty))) (Pair (Val flagAddr) (Val flagIndir))))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType flag.ty) go!"ro"))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "v"))) (Val #()))))
+  (Let "fl" (App (Val (GoInstruction (GoAlloc flag.ty))) (App (Val (GoInstruction (GoZeroVal flag.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "dst"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"ptr"))) (Var "v")))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad flag.ty))) (Var "fl"))
+  (App (Val (GoInstruction (CompositeLiteral Value.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$v0"))), (KeyedElement none (ElementExpression go.any (Var "$v1"))), (KeyedElement none (ElementExpression flag.ty (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore flag.ty))) (Pair (Var "fl") (App (Val (GoInstruction (GoOp GoOr flag.ty))) (Pair (App (Val (GoInstruction (GoLoad flag.ty))) (Var "fl")) (App (Val (GoInstruction (Convert go.int flag.ty))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "dst"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0"))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore flag.ty))) (Pair (Var "fl") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "dst"))
+  (Let "$a1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"typ"))) (Var "v")) (Val #()))
+  (App (App (App (Val (GoInstruction (FuncResolve implements []))) (Val #())) (Var "$a0")) (Var "$a1"))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))
+  (Let "$a1" (Val #false)
+  (App (App (App (Val (GoInstruction (FuncResolve valueInterface []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "dst"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.any))) (Var "target"))
+  (Let "$v2" (App (Val (GoInstruction (GoOp GoOr flag.ty))) (Pair (Val flagIndir) (App (Val (GoInstruction (Convert Kind.ty flag.ty))) (Val Interface))))
+  (App (Val (GoInstruction (CompositeLiteral Value.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$v0"))), (KeyedElement none (ElementExpression go.any (Var "$v1"))), (KeyedElement none (ElementExpression flag.ty (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "target"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Store []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "target")) (App (Val (GoInstruction (Convert go.untypedNil go.any))) (Val UntypedNil)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "dst"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.Alloc []))) (Val #())) (Var "$a0")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "target") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0")))))))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"Kind"))) (Var "v")) (Val #())) (Val Interface))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Value.ty) go!"IsNil"))) (Var "v")) (Val #())) (Val #false))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "dst"))
+  (Let "$v1" (Val UntypedNil)
+  (Let "$v2" (App (Val (GoInstruction (Convert Kind.ty flag.ty))) (Val Interface))
+  (App (Val (GoInstruction (CompositeLiteral Value.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$v0"))), (KeyedElement none (ElementExpression go.untypedNil (Var "$v1"))), (KeyedElement none (ElementExpression flag.ty (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals flag.ty))) (Pair (App (Val (GoInstruction (GoOp GoAnd flag.ty))) (Pair (App (Val (GoInstruction (GoLoad flag.ty))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "v"))) (Val flagMethod))) (Val #(W64 0))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "context"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))
+  (App (App (App (Val (GoInstruction (FuncResolve makeMethodValue []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "v") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))))
+  (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0"))))))))
+
 noncomputable instance info' : PkgInfo pkg_id.reflect where
   pkgImportedPkgs := [pkg_id.internal.gomodel, pkg_id.internal.reflectcore, pkg_id.iter, pkg_id.strconv, pkg_id.«unsafe»]
 
@@ -2026,20 +3102,31 @@ class Value.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   set_ptr : ∀ (x : Value) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet Value.underlying go!"ptr") (PairV #x #y) (Val #(({ x with ptr' := y } : Value)))
   get_flag : ∀ (x : Value), go.IsGoStepPureDetTagged under (StructFieldGet Value.underlying go!"flag") #x (Val #(x.flag'))
   set_flag : ∀ (x : Value) (y : flag), go.IsGoStepPureDetTagged under (StructFieldSet Value.underlying go!"flag") (PairV #x #y) (Val #(({ x with flag' := y } : Value)))
-  method_set : go.MethodSetIs Value.ty [(go!"Addr", (some (go.signature.Signature [] false [Value.ty]))), (go!"Bool", (some (go.signature.Signature [] false [go.bool]))), (go!"Bytes", (some (go.signature.Signature [] false [(go.GoType.SliceType go.byte)]))), (go!"Call", (some (go.signature.Signature [(go.GoType.SliceType Value.ty)] false [(go.GoType.SliceType Value.ty)]))), (go!"CallSlice", (some (go.signature.Signature [(go.GoType.SliceType Value.ty)] false [(go.GoType.SliceType Value.ty)]))), (go!"CanAddr", (some (go.signature.Signature [] false [go.bool]))), (go!"CanComplex", (some (go.signature.Signature [] false [go.bool]))), (go!"CanConvert", (some (go.signature.Signature [Type'.ty] false [go.bool]))), (go!"CanFloat", (some (go.signature.Signature [] false [go.bool]))), (go!"CanInt", (some (go.signature.Signature [] false [go.bool]))), (go!"CanInterface", (some (go.signature.Signature [] false [go.bool]))), (go!"CanSet", (some (go.signature.Signature [] false [go.bool]))), (go!"CanUint", (some (go.signature.Signature [] false [go.bool]))), (go!"Cap", (some (go.signature.Signature [] false [go.int]))), (go!"Clear", (some (go.signature.Signature [] false []))), (go!"Close", (some (go.signature.Signature [] false []))), (go!"Comparable", (some (go.signature.Signature [] false [go.bool]))), (go!"Complex", (some (go.signature.Signature [] false [go.complex128]))), (go!"Convert", (some (go.signature.Signature [Type'.ty] false [Value.ty]))), (go!"Elem", (some (go.signature.Signature [] false [Value.ty]))), (go!"Equal", (some (go.signature.Signature [Value.ty] false [go.bool]))), (go!"Field", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"FieldByIndex", (some (go.signature.Signature [(go.GoType.SliceType go.int)] false [Value.ty]))), (go!"FieldByIndexErr", (some (go.signature.Signature [(go.GoType.SliceType go.int)] false [Value.ty, go.error]))), (go!"FieldByName", (some (go.signature.Signature [go.string] false [Value.ty]))), (go!"FieldByNameFunc", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [go.string] false [go.bool]))] false [Value.ty]))), (go!"Fields", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty StructField.ty Value.ty)]))), (go!"Float", (some (go.signature.Signature [] false [go.float64]))), (go!"Grow", (some (go.signature.Signature [go.int] false []))), (go!"Index", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"Int", (some (go.signature.Signature [] false [go.int64]))), (go!"Interface", (some (go.signature.Signature [] false [go.any]))), (go!"InterfaceData", (some (go.signature.Signature [] false [(go.GoType.ArrayType 2 go.uintptr)]))), (go!"IsNil", (some (go.signature.Signature [] false [go.bool]))), (go!"IsValid", (some (go.signature.Signature [] false [go.bool]))), (go!"IsZero", (some (go.signature.Signature [] false [go.bool]))), (go!"Kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"Len", (some (go.signature.Signature [] false [go.int]))), (go!"MapIndex", (some (go.signature.Signature [Value.ty] false [Value.ty]))), (go!"MapKeys", (some (go.signature.Signature [] false [(go.GoType.SliceType Value.ty)]))), (go!"MapRange", (some (go.signature.Signature [] false [(go.GoType.PointerType MapIter.ty)]))), (go!"Method", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"MethodByName", (some (go.signature.Signature [go.string] false [Value.ty]))), (go!"Methods", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty Method.ty Value.ty)]))), (go!"NumField", (some (go.signature.Signature [] false [go.int]))), (go!"NumMethod", (some (go.signature.Signature [] false [go.int]))), (go!"OverflowComplex", (some (go.signature.Signature [go.complex128] false [go.bool]))), (go!"OverflowFloat", (some (go.signature.Signature [go.float64] false [go.bool]))), (go!"OverflowInt", (some (go.signature.Signature [go.int64] false [go.bool]))), (go!"OverflowUint", (some (go.signature.Signature [go.uint64] false [go.bool]))), (go!"Pointer", (some (go.signature.Signature [] false [go.uintptr]))), (go!"Recv", (some (go.signature.Signature [] false [Value.ty, go.bool]))), (go!"Send", (some (go.signature.Signature [Value.ty] false []))), (go!"Seq", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq'.ty Value.ty)]))), (go!"Seq2", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty Value.ty Value.ty)]))), (go!"Set", (some (go.signature.Signature [Value.ty] false []))), (go!"SetBool", (some (go.signature.Signature [go.bool] false []))), (go!"SetBytes", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false []))), (go!"SetCap", (some (go.signature.Signature [go.int] false []))), (go!"SetComplex", (some (go.signature.Signature [go.complex128] false []))), (go!"SetFloat", (some (go.signature.Signature [go.float64] false []))), (go!"SetInt", (some (go.signature.Signature [go.int64] false []))), (go!"SetIterKey", (some (go.signature.Signature [(go.GoType.PointerType MapIter.ty)] false []))), (go!"SetIterValue", (some (go.signature.Signature [(go.GoType.PointerType MapIter.ty)] false []))), (go!"SetLen", (some (go.signature.Signature [go.int] false []))), (go!"SetMapIndex", (some (go.signature.Signature [Value.ty, Value.ty] false []))), (go!"SetPointer", (some (go.signature.Signature [«unsafe».Pointer] false []))), (go!"SetString", (some (go.signature.Signature [go.string] false []))), (go!"SetUint", (some (go.signature.Signature [go.uint64] false []))), (go!"SetZero", (some (go.signature.Signature [] false []))), (go!"Slice", (some (go.signature.Signature [go.int, go.int] false [Value.ty]))), (go!"Slice3", (some (go.signature.Signature [go.int, go.int, go.int] false [Value.ty]))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"TryRecv", (some (go.signature.Signature [] false [Value.ty, go.bool]))), (go!"TrySend", (some (go.signature.Signature [Value.ty] false [go.bool]))), (go!"Type", (some (go.signature.Signature [] false [Type'.ty]))), (go!"Uint", (some (go.signature.Signature [] false [go.uint64]))), (go!"UnsafeAddr", (some (go.signature.Signature [] false [go.uintptr]))), (go!"UnsafePointer", (some (go.signature.Signature [] false [«unsafe».Pointer]))), (go!"reflect.abiTypeSlow", (some (go.signature.Signature [] false [go.any]))), (go!"reflect.kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"reflect.mustBe", (some (go.signature.Signature [Kind.ty] false []))), (go!"reflect.mustBeAssignable", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeAssignableSlow", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeExported", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeExportedSlow", (some (go.signature.Signature [] false []))), (go!"reflect.panicNotMap", (some (go.signature.Signature [] false []))), (go!"reflect.ro", (some (go.signature.Signature [] false [flag.ty]))), (go!"reflect.typ", (some (go.signature.Signature [] false [go.any]))), (go!"reflect.typeSlow", (some (go.signature.Signature [] false [Type'.ty])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType Value.ty) [(go!"Addr", (some (go.signature.Signature [] false [Value.ty]))), (go!"Bool", (some (go.signature.Signature [] false [go.bool]))), (go!"Bytes", (some (go.signature.Signature [] false [(go.GoType.SliceType go.byte)]))), (go!"Call", (some (go.signature.Signature [(go.GoType.SliceType Value.ty)] false [(go.GoType.SliceType Value.ty)]))), (go!"CallSlice", (some (go.signature.Signature [(go.GoType.SliceType Value.ty)] false [(go.GoType.SliceType Value.ty)]))), (go!"CanAddr", (some (go.signature.Signature [] false [go.bool]))), (go!"CanComplex", (some (go.signature.Signature [] false [go.bool]))), (go!"CanConvert", (some (go.signature.Signature [Type'.ty] false [go.bool]))), (go!"CanFloat", (some (go.signature.Signature [] false [go.bool]))), (go!"CanInt", (some (go.signature.Signature [] false [go.bool]))), (go!"CanInterface", (some (go.signature.Signature [] false [go.bool]))), (go!"CanSet", (some (go.signature.Signature [] false [go.bool]))), (go!"CanUint", (some (go.signature.Signature [] false [go.bool]))), (go!"Cap", (some (go.signature.Signature [] false [go.int]))), (go!"Clear", (some (go.signature.Signature [] false []))), (go!"Close", (some (go.signature.Signature [] false []))), (go!"Comparable", (some (go.signature.Signature [] false [go.bool]))), (go!"Complex", (some (go.signature.Signature [] false [go.complex128]))), (go!"Convert", (some (go.signature.Signature [Type'.ty] false [Value.ty]))), (go!"Elem", (some (go.signature.Signature [] false [Value.ty]))), (go!"Equal", (some (go.signature.Signature [Value.ty] false [go.bool]))), (go!"Field", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"FieldByIndex", (some (go.signature.Signature [(go.GoType.SliceType go.int)] false [Value.ty]))), (go!"FieldByIndexErr", (some (go.signature.Signature [(go.GoType.SliceType go.int)] false [Value.ty, go.error]))), (go!"FieldByName", (some (go.signature.Signature [go.string] false [Value.ty]))), (go!"FieldByNameFunc", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [go.string] false [go.bool]))] false [Value.ty]))), (go!"Fields", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty StructField.ty Value.ty)]))), (go!"Float", (some (go.signature.Signature [] false [go.float64]))), (go!"Grow", (some (go.signature.Signature [go.int] false []))), (go!"Index", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"Int", (some (go.signature.Signature [] false [go.int64]))), (go!"Interface", (some (go.signature.Signature [] false [go.any]))), (go!"InterfaceData", (some (go.signature.Signature [] false [(go.GoType.ArrayType 2 go.uintptr)]))), (go!"IsNil", (some (go.signature.Signature [] false [go.bool]))), (go!"IsValid", (some (go.signature.Signature [] false [go.bool]))), (go!"IsZero", (some (go.signature.Signature [] false [go.bool]))), (go!"Kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"Len", (some (go.signature.Signature [] false [go.int]))), (go!"MapIndex", (some (go.signature.Signature [Value.ty] false [Value.ty]))), (go!"MapKeys", (some (go.signature.Signature [] false [(go.GoType.SliceType Value.ty)]))), (go!"MapRange", (some (go.signature.Signature [] false [(go.GoType.PointerType MapIter.ty)]))), (go!"Method", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"MethodByName", (some (go.signature.Signature [go.string] false [Value.ty]))), (go!"Methods", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty Method.ty Value.ty)]))), (go!"NumField", (some (go.signature.Signature [] false [go.int]))), (go!"NumMethod", (some (go.signature.Signature [] false [go.int]))), (go!"OverflowComplex", (some (go.signature.Signature [go.complex128] false [go.bool]))), (go!"OverflowFloat", (some (go.signature.Signature [go.float64] false [go.bool]))), (go!"OverflowInt", (some (go.signature.Signature [go.int64] false [go.bool]))), (go!"OverflowUint", (some (go.signature.Signature [go.uint64] false [go.bool]))), (go!"Pointer", (some (go.signature.Signature [] false [go.uintptr]))), (go!"Recv", (some (go.signature.Signature [] false [Value.ty, go.bool]))), (go!"Send", (some (go.signature.Signature [Value.ty] false []))), (go!"Seq", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq'.ty Value.ty)]))), (go!"Seq2", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty Value.ty Value.ty)]))), (go!"Set", (some (go.signature.Signature [Value.ty] false []))), (go!"SetBool", (some (go.signature.Signature [go.bool] false []))), (go!"SetBytes", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false []))), (go!"SetCap", (some (go.signature.Signature [go.int] false []))), (go!"SetComplex", (some (go.signature.Signature [go.complex128] false []))), (go!"SetFloat", (some (go.signature.Signature [go.float64] false []))), (go!"SetInt", (some (go.signature.Signature [go.int64] false []))), (go!"SetIterKey", (some (go.signature.Signature [(go.GoType.PointerType MapIter.ty)] false []))), (go!"SetIterValue", (some (go.signature.Signature [(go.GoType.PointerType MapIter.ty)] false []))), (go!"SetLen", (some (go.signature.Signature [go.int] false []))), (go!"SetMapIndex", (some (go.signature.Signature [Value.ty, Value.ty] false []))), (go!"SetPointer", (some (go.signature.Signature [«unsafe».Pointer] false []))), (go!"SetString", (some (go.signature.Signature [go.string] false []))), (go!"SetUint", (some (go.signature.Signature [go.uint64] false []))), (go!"SetZero", (some (go.signature.Signature [] false []))), (go!"Slice", (some (go.signature.Signature [go.int, go.int] false [Value.ty]))), (go!"Slice3", (some (go.signature.Signature [go.int, go.int, go.int] false [Value.ty]))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"TryRecv", (some (go.signature.Signature [] false [Value.ty, go.bool]))), (go!"TrySend", (some (go.signature.Signature [Value.ty] false [go.bool]))), (go!"Type", (some (go.signature.Signature [] false [Type'.ty]))), (go!"Uint", (some (go.signature.Signature [] false [go.uint64]))), (go!"UnsafeAddr", (some (go.signature.Signature [] false [go.uintptr]))), (go!"UnsafePointer", (some (go.signature.Signature [] false [«unsafe».Pointer]))), (go!"reflect.abiTypeSlow", (some (go.signature.Signature [] false [go.any]))), (go!"reflect.kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"reflect.mustBe", (some (go.signature.Signature [Kind.ty] false []))), (go!"reflect.mustBeAssignable", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeAssignableSlow", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeExported", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeExportedSlow", (some (go.signature.Signature [] false []))), (go!"reflect.panicNotMap", (some (go.signature.Signature [] false []))), (go!"reflect.ro", (some (go.signature.Signature [] false [flag.ty]))), (go!"reflect.typ", (some (go.signature.Signature [] false [go.any]))), (go!"reflect.typeSlow", (some (go.signature.Signature [] false [Type'.ty])))]
+  method_set : go.MethodSetIs Value.ty [(go!"Addr", (some (go.signature.Signature [] false [Value.ty]))), (go!"Bool", (some (go.signature.Signature [] false [go.bool]))), (go!"Bytes", (some (go.signature.Signature [] false [(go.GoType.SliceType go.byte)]))), (go!"Call", (some (go.signature.Signature [(go.GoType.SliceType Value.ty)] false [(go.GoType.SliceType Value.ty)]))), (go!"CallSlice", (some (go.signature.Signature [(go.GoType.SliceType Value.ty)] false [(go.GoType.SliceType Value.ty)]))), (go!"CanAddr", (some (go.signature.Signature [] false [go.bool]))), (go!"CanComplex", (some (go.signature.Signature [] false [go.bool]))), (go!"CanConvert", (some (go.signature.Signature [Type'.ty] false [go.bool]))), (go!"CanFloat", (some (go.signature.Signature [] false [go.bool]))), (go!"CanInt", (some (go.signature.Signature [] false [go.bool]))), (go!"CanInterface", (some (go.signature.Signature [] false [go.bool]))), (go!"CanSet", (some (go.signature.Signature [] false [go.bool]))), (go!"CanUint", (some (go.signature.Signature [] false [go.bool]))), (go!"Cap", (some (go.signature.Signature [] false [go.int]))), (go!"Clear", (some (go.signature.Signature [] false []))), (go!"Close", (some (go.signature.Signature [] false []))), (go!"Comparable", (some (go.signature.Signature [] false [go.bool]))), (go!"Complex", (some (go.signature.Signature [] false [go.complex128]))), (go!"Convert", (some (go.signature.Signature [Type'.ty] false [Value.ty]))), (go!"Elem", (some (go.signature.Signature [] false [Value.ty]))), (go!"Equal", (some (go.signature.Signature [Value.ty] false [go.bool]))), (go!"Field", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"FieldByIndex", (some (go.signature.Signature [(go.GoType.SliceType go.int)] false [Value.ty]))), (go!"FieldByIndexErr", (some (go.signature.Signature [(go.GoType.SliceType go.int)] false [Value.ty, go.error]))), (go!"FieldByName", (some (go.signature.Signature [go.string] false [Value.ty]))), (go!"FieldByNameFunc", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [go.string] false [go.bool]))] false [Value.ty]))), (go!"Fields", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty StructField.ty Value.ty)]))), (go!"Float", (some (go.signature.Signature [] false [go.float64]))), (go!"Grow", (some (go.signature.Signature [go.int] false []))), (go!"Index", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"Int", (some (go.signature.Signature [] false [go.int64]))), (go!"Interface", (some (go.signature.Signature [] false [go.any]))), (go!"InterfaceData", (some (go.signature.Signature [] false [(go.GoType.ArrayType 2 go.uintptr)]))), (go!"IsNil", (some (go.signature.Signature [] false [go.bool]))), (go!"IsValid", (some (go.signature.Signature [] false [go.bool]))), (go!"IsZero", (some (go.signature.Signature [] false [go.bool]))), (go!"Kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"Len", (some (go.signature.Signature [] false [go.int]))), (go!"MapIndex", (some (go.signature.Signature [Value.ty] false [Value.ty]))), (go!"MapKeys", (some (go.signature.Signature [] false [(go.GoType.SliceType Value.ty)]))), (go!"MapRange", (some (go.signature.Signature [] false [(go.GoType.PointerType MapIter.ty)]))), (go!"Method", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"MethodByName", (some (go.signature.Signature [go.string] false [Value.ty]))), (go!"Methods", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty Method.ty Value.ty)]))), (go!"NumField", (some (go.signature.Signature [] false [go.int]))), (go!"NumMethod", (some (go.signature.Signature [] false [go.int]))), (go!"OverflowComplex", (some (go.signature.Signature [go.complex128] false [go.bool]))), (go!"OverflowFloat", (some (go.signature.Signature [go.float64] false [go.bool]))), (go!"OverflowInt", (some (go.signature.Signature [go.int64] false [go.bool]))), (go!"OverflowUint", (some (go.signature.Signature [go.uint64] false [go.bool]))), (go!"Pointer", (some (go.signature.Signature [] false [go.uintptr]))), (go!"Recv", (some (go.signature.Signature [] false [Value.ty, go.bool]))), (go!"Send", (some (go.signature.Signature [Value.ty] false []))), (go!"Seq", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq'.ty Value.ty)]))), (go!"Seq2", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty Value.ty Value.ty)]))), (go!"Set", (some (go.signature.Signature [Value.ty] false []))), (go!"SetBool", (some (go.signature.Signature [go.bool] false []))), (go!"SetBytes", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false []))), (go!"SetCap", (some (go.signature.Signature [go.int] false []))), (go!"SetComplex", (some (go.signature.Signature [go.complex128] false []))), (go!"SetFloat", (some (go.signature.Signature [go.float64] false []))), (go!"SetInt", (some (go.signature.Signature [go.int64] false []))), (go!"SetIterKey", (some (go.signature.Signature [(go.GoType.PointerType MapIter.ty)] false []))), (go!"SetIterValue", (some (go.signature.Signature [(go.GoType.PointerType MapIter.ty)] false []))), (go!"SetLen", (some (go.signature.Signature [go.int] false []))), (go!"SetMapIndex", (some (go.signature.Signature [Value.ty, Value.ty] false []))), (go!"SetPointer", (some (go.signature.Signature [«unsafe».Pointer] false []))), (go!"SetString", (some (go.signature.Signature [go.string] false []))), (go!"SetUint", (some (go.signature.Signature [go.uint64] false []))), (go!"SetZero", (some (go.signature.Signature [] false []))), (go!"Slice", (some (go.signature.Signature [go.int, go.int] false [Value.ty]))), (go!"Slice3", (some (go.signature.Signature [go.int, go.int, go.int] false [Value.ty]))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"TryRecv", (some (go.signature.Signature [] false [Value.ty, go.bool]))), (go!"TrySend", (some (go.signature.Signature [Value.ty] false [go.bool]))), (go!"Type", (some (go.signature.Signature [] false [Type'.ty]))), (go!"Uint", (some (go.signature.Signature [] false [go.uint64]))), (go!"UnsafeAddr", (some (go.signature.Signature [] false [go.uintptr]))), (go!"UnsafePointer", (some (go.signature.Signature [] false [«unsafe».Pointer]))), (go!"reflect.abiTypeSlow", (some (go.signature.Signature [] false [go.any]))), (go!"reflect.assignTo", (some (go.signature.Signature [go.string, go.any, go.any] false [Value.ty]))), (go!"reflect.capNonSlice", (some (go.signature.Signature [] false [go.int]))), (go!"reflect.extendSlice", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"reflect.grow", (some (go.signature.Signature [go.int] false []))), (go!"reflect.kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"reflect.lenNonSlice", (some (go.signature.Signature [] false [go.int]))), (go!"reflect.mustBe", (some (go.signature.Signature [Kind.ty] false []))), (go!"reflect.mustBeAssignable", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeAssignableSlow", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeExported", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeExportedSlow", (some (go.signature.Signature [] false []))), (go!"reflect.panicNotMap", (some (go.signature.Signature [] false []))), (go!"reflect.ro", (some (go.signature.Signature [] false [flag.ty]))), (go!"reflect.slicePtr", (some (go.signature.Signature [] false [go.any]))), (go!"reflect.typ", (some (go.signature.Signature [] false [go.any]))), (go!"reflect.typeSlow", (some (go.signature.Signature [] false [Type'.ty])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType Value.ty) [(go!"Addr", (some (go.signature.Signature [] false [Value.ty]))), (go!"Bool", (some (go.signature.Signature [] false [go.bool]))), (go!"Bytes", (some (go.signature.Signature [] false [(go.GoType.SliceType go.byte)]))), (go!"Call", (some (go.signature.Signature [(go.GoType.SliceType Value.ty)] false [(go.GoType.SliceType Value.ty)]))), (go!"CallSlice", (some (go.signature.Signature [(go.GoType.SliceType Value.ty)] false [(go.GoType.SliceType Value.ty)]))), (go!"CanAddr", (some (go.signature.Signature [] false [go.bool]))), (go!"CanComplex", (some (go.signature.Signature [] false [go.bool]))), (go!"CanConvert", (some (go.signature.Signature [Type'.ty] false [go.bool]))), (go!"CanFloat", (some (go.signature.Signature [] false [go.bool]))), (go!"CanInt", (some (go.signature.Signature [] false [go.bool]))), (go!"CanInterface", (some (go.signature.Signature [] false [go.bool]))), (go!"CanSet", (some (go.signature.Signature [] false [go.bool]))), (go!"CanUint", (some (go.signature.Signature [] false [go.bool]))), (go!"Cap", (some (go.signature.Signature [] false [go.int]))), (go!"Clear", (some (go.signature.Signature [] false []))), (go!"Close", (some (go.signature.Signature [] false []))), (go!"Comparable", (some (go.signature.Signature [] false [go.bool]))), (go!"Complex", (some (go.signature.Signature [] false [go.complex128]))), (go!"Convert", (some (go.signature.Signature [Type'.ty] false [Value.ty]))), (go!"Elem", (some (go.signature.Signature [] false [Value.ty]))), (go!"Equal", (some (go.signature.Signature [Value.ty] false [go.bool]))), (go!"Field", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"FieldByIndex", (some (go.signature.Signature [(go.GoType.SliceType go.int)] false [Value.ty]))), (go!"FieldByIndexErr", (some (go.signature.Signature [(go.GoType.SliceType go.int)] false [Value.ty, go.error]))), (go!"FieldByName", (some (go.signature.Signature [go.string] false [Value.ty]))), (go!"FieldByNameFunc", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [go.string] false [go.bool]))] false [Value.ty]))), (go!"Fields", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty StructField.ty Value.ty)]))), (go!"Float", (some (go.signature.Signature [] false [go.float64]))), (go!"Grow", (some (go.signature.Signature [go.int] false []))), (go!"Index", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"Int", (some (go.signature.Signature [] false [go.int64]))), (go!"Interface", (some (go.signature.Signature [] false [go.any]))), (go!"InterfaceData", (some (go.signature.Signature [] false [(go.GoType.ArrayType 2 go.uintptr)]))), (go!"IsNil", (some (go.signature.Signature [] false [go.bool]))), (go!"IsValid", (some (go.signature.Signature [] false [go.bool]))), (go!"IsZero", (some (go.signature.Signature [] false [go.bool]))), (go!"Kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"Len", (some (go.signature.Signature [] false [go.int]))), (go!"MapIndex", (some (go.signature.Signature [Value.ty] false [Value.ty]))), (go!"MapKeys", (some (go.signature.Signature [] false [(go.GoType.SliceType Value.ty)]))), (go!"MapRange", (some (go.signature.Signature [] false [(go.GoType.PointerType MapIter.ty)]))), (go!"Method", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"MethodByName", (some (go.signature.Signature [go.string] false [Value.ty]))), (go!"Methods", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty Method.ty Value.ty)]))), (go!"NumField", (some (go.signature.Signature [] false [go.int]))), (go!"NumMethod", (some (go.signature.Signature [] false [go.int]))), (go!"OverflowComplex", (some (go.signature.Signature [go.complex128] false [go.bool]))), (go!"OverflowFloat", (some (go.signature.Signature [go.float64] false [go.bool]))), (go!"OverflowInt", (some (go.signature.Signature [go.int64] false [go.bool]))), (go!"OverflowUint", (some (go.signature.Signature [go.uint64] false [go.bool]))), (go!"Pointer", (some (go.signature.Signature [] false [go.uintptr]))), (go!"Recv", (some (go.signature.Signature [] false [Value.ty, go.bool]))), (go!"Send", (some (go.signature.Signature [Value.ty] false []))), (go!"Seq", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq'.ty Value.ty)]))), (go!"Seq2", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq2.ty Value.ty Value.ty)]))), (go!"Set", (some (go.signature.Signature [Value.ty] false []))), (go!"SetBool", (some (go.signature.Signature [go.bool] false []))), (go!"SetBytes", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false []))), (go!"SetCap", (some (go.signature.Signature [go.int] false []))), (go!"SetComplex", (some (go.signature.Signature [go.complex128] false []))), (go!"SetFloat", (some (go.signature.Signature [go.float64] false []))), (go!"SetInt", (some (go.signature.Signature [go.int64] false []))), (go!"SetIterKey", (some (go.signature.Signature [(go.GoType.PointerType MapIter.ty)] false []))), (go!"SetIterValue", (some (go.signature.Signature [(go.GoType.PointerType MapIter.ty)] false []))), (go!"SetLen", (some (go.signature.Signature [go.int] false []))), (go!"SetMapIndex", (some (go.signature.Signature [Value.ty, Value.ty] false []))), (go!"SetPointer", (some (go.signature.Signature [«unsafe».Pointer] false []))), (go!"SetString", (some (go.signature.Signature [go.string] false []))), (go!"SetUint", (some (go.signature.Signature [go.uint64] false []))), (go!"SetZero", (some (go.signature.Signature [] false []))), (go!"Slice", (some (go.signature.Signature [go.int, go.int] false [Value.ty]))), (go!"Slice3", (some (go.signature.Signature [go.int, go.int, go.int] false [Value.ty]))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"TryRecv", (some (go.signature.Signature [] false [Value.ty, go.bool]))), (go!"TrySend", (some (go.signature.Signature [Value.ty] false [go.bool]))), (go!"Type", (some (go.signature.Signature [] false [Type'.ty]))), (go!"Uint", (some (go.signature.Signature [] false [go.uint64]))), (go!"UnsafeAddr", (some (go.signature.Signature [] false [go.uintptr]))), (go!"UnsafePointer", (some (go.signature.Signature [] false [«unsafe».Pointer]))), (go!"reflect.abiTypeSlow", (some (go.signature.Signature [] false [go.any]))), (go!"reflect.assignTo", (some (go.signature.Signature [go.string, go.any, go.any] false [Value.ty]))), (go!"reflect.capNonSlice", (some (go.signature.Signature [] false [go.int]))), (go!"reflect.extendSlice", (some (go.signature.Signature [go.int] false [Value.ty]))), (go!"reflect.grow", (some (go.signature.Signature [go.int] false []))), (go!"reflect.kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"reflect.lenNonSlice", (some (go.signature.Signature [] false [go.int]))), (go!"reflect.mustBe", (some (go.signature.Signature [Kind.ty] false []))), (go!"reflect.mustBeAssignable", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeAssignableSlow", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeExported", (some (go.signature.Signature [] false []))), (go!"reflect.mustBeExportedSlow", (some (go.signature.Signature [] false []))), (go!"reflect.panicNotMap", (some (go.signature.Signature [] false []))), (go!"reflect.ro", (some (go.signature.Signature [] false [flag.ty]))), (go!"reflect.slicePtr", (some (go.signature.Signature [] false [go.any]))), (go!"reflect.typ", (some (go.signature.Signature [] false [go.any]))), (go!"reflect.typeSlow", (some (go.signature.Signature [] false [Type'.ty])))]
   CanAddr_unfold : MethodUnfold Value.ty go!"CanAddr" Value.CanAddr.impl
   CanInterface_unfold : MethodUnfold Value.ty go!"CanInterface" Value.CanInterface.impl
   CanSet_unfold : MethodUnfold Value.ty go!"CanSet" Value.CanSet.impl
+  Cap_unfold : MethodUnfold Value.ty go!"Cap" Value.Cap.impl
   Elem_unfold : MethodUnfold Value.ty go!"Elem" Value.Elem.impl
+  Grow_unfold : MethodUnfold Value.ty go!"Grow" Value.Grow.impl
+  Index_unfold : MethodUnfold Value.ty go!"Index" Value.Index.impl
   Interface_unfold : MethodUnfold Value.ty go!"Interface" Value.Interface.impl
   IsNil_unfold : MethodUnfold Value.ty go!"IsNil" Value.IsNil.impl
   IsValid_unfold : MethodUnfold Value.ty go!"IsValid" Value.IsValid.impl
   Kind_unfold : MethodUnfold Value.ty go!"Kind" Value.Kind.impl
+  Len_unfold : MethodUnfold Value.ty go!"Len" Value.Len.impl
+  Set_unfold : MethodUnfold Value.ty go!"Set" Value.Set.impl
+  SetLen_unfold : MethodUnfold Value.ty go!"SetLen" Value.SetLen.impl
   Type_unfold : MethodUnfold Value.ty go!"Type" Value.«Type».impl
   abiTypeSlow_unfold : MethodUnfold Value.ty go!"abiTypeSlow" Value.abiTypeSlow.impl
+  assignTo_unfold : MethodUnfold Value.ty go!"assignTo" Value.assignTo.impl
+  capNonSlice_unfold : MethodUnfold Value.ty go!"capNonSlice" Value.capNonSlice.impl
+  extendSlice_unfold : MethodUnfold Value.ty go!"extendSlice" Value.extendSlice.impl
+  grow_unfold : MethodUnfold Value.ty go!"grow" Value.grow.impl
   kind_unfold : MethodUnfold Value.ty go!"kind" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve flag.ty go!"kind"))) (App (Val (GoInstruction (StructFieldGet Value.ty go!"flag"))) (Var "$r"))))
+  lenNonSlice_unfold : MethodUnfold Value.ty go!"lenNonSlice" Value.lenNonSlice.impl
   mustBe_unfold : MethodUnfold Value.ty go!"mustBe" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve flag.ty go!"mustBe"))) (App (Val (GoInstruction (StructFieldGet Value.ty go!"flag"))) (Var "$r"))))
   mustBeAssignable_unfold : MethodUnfold Value.ty go!"mustBeAssignable" (LamV "$r"
@@ -2054,6 +3141,7 @@ class Value.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
 (App (Val (GoInstruction (MethodResolve flag.ty go!"panicNotMap"))) (App (Val (GoInstruction (StructFieldGet Value.ty go!"flag"))) (Var "$r"))))
   ro_unfold : MethodUnfold Value.ty go!"ro" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve flag.ty go!"ro"))) (App (Val (GoInstruction (StructFieldGet Value.ty go!"flag"))) (Var "$r"))))
+  slicePtr_unfold : MethodUnfold Value.ty go!"slicePtr" Value.slicePtr.impl
   typ_unfold : MethodUnfold Value.ty go!"typ" Value.typ.impl
   typeSlow_unfold : MethodUnfold Value.ty go!"typeSlow" Value.typeSlow.impl
   ptr_CanAddr_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"CanAddr" (LamV "$r"
@@ -2062,8 +3150,14 @@ class Value.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
 (App (Val (GoInstruction (MethodResolve Value.ty go!"CanInterface"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_CanSet_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"CanSet" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Value.ty go!"CanSet"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_Cap_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Cap" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"Cap"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_Elem_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Elem" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Value.ty go!"Elem"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_Grow_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Grow" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"Grow"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_Index_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Index" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"Index"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_Interface_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Interface" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Value.ty go!"Interface"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_IsNil_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"IsNil" (LamV "$r"
@@ -2072,12 +3166,28 @@ class Value.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
 (App (Val (GoInstruction (MethodResolve Value.ty go!"IsValid"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_Kind_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Kind" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Value.ty go!"Kind"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_Len_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Len" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"Len"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_Set_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Set" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"Set"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_SetLen_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"SetLen" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"SetLen"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_Type_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Type" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Value.ty go!"Type"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_abiTypeSlow_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"abiTypeSlow" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Value.ty go!"abiTypeSlow"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_assignTo_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"assignTo" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"assignTo"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_capNonSlice_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"capNonSlice" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"capNonSlice"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_extendSlice_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"extendSlice" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"extendSlice"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_grow_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"grow" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"grow"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_kind_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"kind" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType flag.ty) go!"kind"))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "$r"))))
+  ptr_lenNonSlice_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"lenNonSlice" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"lenNonSlice"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_mustBe_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"mustBe" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType flag.ty) go!"mustBe"))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "$r"))))
   ptr_mustBeAssignable_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"mustBeAssignable" (LamV "$r"
@@ -2092,6 +3202,8 @@ class Value.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType flag.ty) go!"panicNotMap"))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "$r"))))
   ptr_ro_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"ro" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType flag.ty) go!"ro"))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "$r"))))
+  ptr_slicePtr_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"slicePtr" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"slicePtr"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_typ_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"typ" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Value.ty go!"typ"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_typeSlow_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"typeSlow" (LamV "$r"
@@ -2110,14 +3222,25 @@ attribute [instance] Value.TypeAssumptions.type_repr
   Value.TypeAssumptions.CanAddr_unfold
   Value.TypeAssumptions.CanInterface_unfold
   Value.TypeAssumptions.CanSet_unfold
+  Value.TypeAssumptions.Cap_unfold
   Value.TypeAssumptions.Elem_unfold
+  Value.TypeAssumptions.Grow_unfold
+  Value.TypeAssumptions.Index_unfold
   Value.TypeAssumptions.Interface_unfold
   Value.TypeAssumptions.IsNil_unfold
   Value.TypeAssumptions.IsValid_unfold
   Value.TypeAssumptions.Kind_unfold
+  Value.TypeAssumptions.Len_unfold
+  Value.TypeAssumptions.Set_unfold
+  Value.TypeAssumptions.SetLen_unfold
   Value.TypeAssumptions.Type_unfold
   Value.TypeAssumptions.abiTypeSlow_unfold
+  Value.TypeAssumptions.assignTo_unfold
+  Value.TypeAssumptions.capNonSlice_unfold
+  Value.TypeAssumptions.extendSlice_unfold
+  Value.TypeAssumptions.grow_unfold
   Value.TypeAssumptions.kind_unfold
+  Value.TypeAssumptions.lenNonSlice_unfold
   Value.TypeAssumptions.mustBe_unfold
   Value.TypeAssumptions.mustBeAssignable_unfold
   Value.TypeAssumptions.mustBeAssignableSlow_unfold
@@ -2125,19 +3248,31 @@ attribute [instance] Value.TypeAssumptions.type_repr
   Value.TypeAssumptions.mustBeExportedSlow_unfold
   Value.TypeAssumptions.panicNotMap_unfold
   Value.TypeAssumptions.ro_unfold
+  Value.TypeAssumptions.slicePtr_unfold
   Value.TypeAssumptions.typ_unfold
   Value.TypeAssumptions.typeSlow_unfold
   Value.TypeAssumptions.ptr_CanAddr_unfold
   Value.TypeAssumptions.ptr_CanInterface_unfold
   Value.TypeAssumptions.ptr_CanSet_unfold
+  Value.TypeAssumptions.ptr_Cap_unfold
   Value.TypeAssumptions.ptr_Elem_unfold
+  Value.TypeAssumptions.ptr_Grow_unfold
+  Value.TypeAssumptions.ptr_Index_unfold
   Value.TypeAssumptions.ptr_Interface_unfold
   Value.TypeAssumptions.ptr_IsNil_unfold
   Value.TypeAssumptions.ptr_IsValid_unfold
   Value.TypeAssumptions.ptr_Kind_unfold
+  Value.TypeAssumptions.ptr_Len_unfold
+  Value.TypeAssumptions.ptr_Set_unfold
+  Value.TypeAssumptions.ptr_SetLen_unfold
   Value.TypeAssumptions.ptr_Type_unfold
   Value.TypeAssumptions.ptr_abiTypeSlow_unfold
+  Value.TypeAssumptions.ptr_assignTo_unfold
+  Value.TypeAssumptions.ptr_capNonSlice_unfold
+  Value.TypeAssumptions.ptr_extendSlice_unfold
+  Value.TypeAssumptions.ptr_grow_unfold
   Value.TypeAssumptions.ptr_kind_unfold
+  Value.TypeAssumptions.ptr_lenNonSlice_unfold
   Value.TypeAssumptions.ptr_mustBe_unfold
   Value.TypeAssumptions.ptr_mustBeAssignable_unfold
   Value.TypeAssumptions.ptr_mustBeAssignableSlow_unfold
@@ -2145,6 +3280,7 @@ attribute [instance] Value.TypeAssumptions.type_repr
   Value.TypeAssumptions.ptr_mustBeExportedSlow_unfold
   Value.TypeAssumptions.ptr_panicNotMap_unfold
   Value.TypeAssumptions.ptr_ro_unfold
+  Value.TypeAssumptions.ptr_slicePtr_unfold
   Value.TypeAssumptions.ptr_typ_unfold
   Value.TypeAssumptions.ptr_typeSlow_unfold
 
@@ -2214,6 +3350,10 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   toType_unfold : FuncUnfold toType [] toType.impl
   isDirectIface_unfold : FuncUnfold isDirectIface [] isDirectIface.impl
   isZeroSize_unfold : FuncUnfold isZeroSize [] isZeroSize.impl
+  implements_unfold : FuncUnfold implements [] implements.impl
+  directlyAssignable_unfold : FuncUnfold directlyAssignable [] directlyAssignable.impl
+  isDefined_unfold : FuncUnfold isDefined [] isDefined.impl
+  tokIdent_unfold : FuncUnfold tokIdent [] tokIdent.impl
   packEface_unfold : FuncUnfold packEface [] packEface.impl
   packEfaceData_unfold : FuncUnfold packEfaceData [] packEfaceData.impl
   unpackEface_unfold : FuncUnfold unpackEface [] unpackEface.impl
@@ -2221,6 +3361,10 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   packIfaceValueIntoEmptyIface_unfold : FuncUnfold packIfaceValueIntoEmptyIface [] packIfaceValueIntoEmptyIface.impl
   Indirect_unfold : FuncUnfold Indirect [] Indirect.impl
   ValueOf_unfold : FuncUnfold ValueOf [] ValueOf.impl
+  Append_unfold : FuncUnfold Append [] Append.impl
+  MakeSlice_unfold : FuncUnfold MakeSlice [] MakeSlice.impl
+  Zero_unfold : FuncUnfold Zero [] Zero.impl
+  New_unfold : FuncUnfold New [] New.impl
   import_gomodel_Assumption : _root_.Perennial.internal.gomodel.Assumptions
   import_reflectcore_Assumption : _root_.Perennial.internal.reflectcore.Assumptions
   import_iter_Assumption : _root_.Perennial.iter.Assumptions
@@ -2249,6 +3393,10 @@ attribute [instance] Assumptions.Type_instance
   Assumptions.toType_unfold
   Assumptions.isDirectIface_unfold
   Assumptions.isZeroSize_unfold
+  Assumptions.implements_unfold
+  Assumptions.directlyAssignable_unfold
+  Assumptions.isDefined_unfold
+  Assumptions.tokIdent_unfold
   Assumptions.packEface_unfold
   Assumptions.packEfaceData_unfold
   Assumptions.unpackEface_unfold
@@ -2256,6 +3404,10 @@ attribute [instance] Assumptions.Type_instance
   Assumptions.packIfaceValueIntoEmptyIface_unfold
   Assumptions.Indirect_unfold
   Assumptions.ValueOf_unfold
+  Assumptions.Append_unfold
+  Assumptions.MakeSlice_unfold
+  Assumptions.Zero_unfold
+  Assumptions.New_unfold
   Assumptions.import_gomodel_Assumption
   Assumptions.import_reflectcore_Assumption
   Assumptions.import_iter_Assumption

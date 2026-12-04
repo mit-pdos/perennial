@@ -42,6 +42,24 @@ noncomputable def Store [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def AssertOk [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.AssertOk"
 
+noncomputable def MakeSliceAt [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.MakeSliceAt"
+
+noncomputable def SliceLen [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.SliceLen"
+
+noncomputable def SliceCap [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.SliceCap"
+
+noncomputable def SliceIndex [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.SliceIndex"
+
+noncomputable def SliceSetLen [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.SliceSetLen"
+
+noncomputable def SliceGrow [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.SliceGrow"
+
 noncomputable def ConvertAt [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.ConvertAt"
 
@@ -89,6 +107,24 @@ noncomputable def store [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def assertOk [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.assertOk"
+
+noncomputable def makeSlice [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.makeSlice"
+
+noncomputable def sliceLen [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.sliceLen"
+
+noncomputable def sliceCap [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.sliceCap"
+
+noncomputable def sliceIndex [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.sliceIndex"
+
+noncomputable def sliceSetLen [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.sliceSetLen"
+
+noncomputable def sliceGrow [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.sliceGrow"
 
 /-- go: helpers.go:6:6 -/
 noncomputable def tokOf.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
@@ -218,6 +254,116 @@ noncomputable def assertOk.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : 
   (Var "$r0")))))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
+/-- go: helpers.go:42:6 -/
+noncomputable def makeSlice.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+  (LamV "n"
+  (Lam "c"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.int))) (Var "c"))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
+  (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.SliceType T) go.any))) (App (App (App (Val (GoInstruction (FuncResolve go.make3 [(go.GoType.SliceType T)]))) (Val #())) (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "c"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))
+
+/-- go: helpers.go:46:6 -/
+noncomputable def sliceLen.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+  (LamV "p"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc go.any))) (Var "p"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (App (Val (GoInstruction (TypeAssert (go.GoType.PointerType (go.GoType.SliceType T))))) (App (Val (GoInstruction (GoLoad go.any))) (Var "p"))))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType T)]))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
+
+/-- go: helpers.go:50:6 -/
+noncomputable def sliceCap.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+  (LamV "p"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc go.any))) (Var "p"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (App (Val (GoInstruction (TypeAssert (go.GoType.PointerType (go.GoType.SliceType T))))) (App (Val (GoInstruction (GoLoad go.any))) (Var "p"))))
+  (App (App (Val (GoInstruction (FuncResolve go.cap [(go.GoType.SliceType T)]))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
+
+/-- go: helpers.go:54:6 -/
+noncomputable def sliceIndex.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+  (LamV "p"
+  (Lam "i"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (Var "i"))
+  (Let "p" (App (Val (GoInstruction (GoAlloc go.any))) (Var "p"))
+  (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.PointerType T) go.any))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType T)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (App (Val (GoInstruction (TypeAssert (go.GoType.PointerType (go.GoType.SliceType T))))) (App (Val (GoInstruction (GoLoad go.any))) (Var "p")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))
+
+/-- go: helpers.go:58:6 -/
+noncomputable def sliceSetLen.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+  (LamV "p"
+  (Lam "n"
+  (Seq (App (Val exceptionDo)
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
+  (Let "p" (App (Val (GoInstruction (GoAlloc go.any))) (Var "p"))
+  (Let "$r0" (App (Val (GoInstruction (TypeAssert (go.GoType.PointerType (go.GoType.SliceType T))))) (App (Val (GoInstruction (GoLoad go.any))) (Var "p")))
+  (Let "q" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType (go.GoType.SliceType T))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType (go.GoType.SliceType T))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.SliceType T))))) (Var "q")))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType T)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType T)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.SliceType T))))) (Var "q")) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType (go.GoType.SliceType T))))) (Pair (Var "q") (Var "$r0"))))))))))
+  (Val #()))))
+
+/-- go: helpers.go:63:6 -/
+noncomputable def sliceGrow.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+  (LamV "p"
+  (Lam "n"
+  (Seq (App (Val exceptionDo)
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
+  (Let "p" (App (Val (GoInstruction (GoAlloc go.any))) (Var "p"))
+  (Let "$r0" (App (Val (GoInstruction (TypeAssert (go.GoType.PointerType (go.GoType.SliceType T))))) (App (Val (GoInstruction (GoLoad go.any))) (Var "p")))
+  (Let "q" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType (go.GoType.SliceType T))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType (go.GoType.SliceType T))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.SliceType T))))) (Var "q")))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType T)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType T)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "s"))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType T)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.cap [(go.GoType.SliceType T)]))) (Val #())) (Var "$a0"))))))
+  (Let "$a1" (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.SliceType T)]))) (Val #())) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.cap [(go.GoType.SliceType T)]))) (Val #())) (Var "$a0"))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType T)]))) (Val #())) (Var "$a0"))))))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType T)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType T)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType T)]))) (Val #())) (Var "$a0"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType T)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.SliceType T))))) (Var "q")) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType T)))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType (go.GoType.SliceType T))))) (Pair (Var "q") (Var "$r0"))))))))))
+  (Val #()))))
+
 noncomputable instance info' : PkgInfo pkg_id.internal.reflectcore where
   pkgImportedPkgs := []
 
@@ -238,6 +384,12 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   PtrTok_unfold : FuncUnfold PtrTok [] PtrTok.impl
   Store_unfold : FuncUnfold Store [] Store.impl
   AssertOk_unfold : FuncUnfold AssertOk [] AssertOk.impl
+  MakeSliceAt_unfold : FuncUnfold MakeSliceAt [] MakeSliceAt.impl
+  SliceLen_unfold : FuncUnfold SliceLen [] SliceLen.impl
+  SliceCap_unfold : FuncUnfold SliceCap [] SliceCap.impl
+  SliceIndex_unfold : FuncUnfold SliceIndex [] SliceIndex.impl
+  SliceSetLen_unfold : FuncUnfold SliceSetLen [] SliceSetLen.impl
+  SliceGrow_unfold : FuncUnfold SliceGrow [] SliceGrow.impl
   ConvertAt_unfold : FuncUnfold ConvertAt [] ConvertAt.impl
   EqNilAt_unfold : FuncUnfold EqNilAt [] EqNilAt.impl
   TypeKind_unfold : FuncUnfold TypeKind [] TypeKind.impl
@@ -254,6 +406,12 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   ptrTok_unfold : ∀ (T : go.GoType), FuncUnfold ptrTok [T] (ptrTok.impl T)
   store_unfold : ∀ (T : go.GoType), FuncUnfold store [T] (store.impl T)
   assertOk_unfold : ∀ (T : go.GoType), FuncUnfold assertOk [T] (assertOk.impl T)
+  makeSlice_unfold : ∀ (T : go.GoType), FuncUnfold makeSlice [T] (makeSlice.impl T)
+  sliceLen_unfold : ∀ (T : go.GoType), FuncUnfold sliceLen [T] (sliceLen.impl T)
+  sliceCap_unfold : ∀ (T : go.GoType), FuncUnfold sliceCap [T] (sliceCap.impl T)
+  sliceIndex_unfold : ∀ (T : go.GoType), FuncUnfold sliceIndex [T] (sliceIndex.impl T)
+  sliceSetLen_unfold : ∀ (T : go.GoType), FuncUnfold sliceSetLen [T] (sliceSetLen.impl T)
+  sliceGrow_unfold : ∀ (T : go.GoType), FuncUnfold sliceGrow [T] (sliceGrow.impl T)
 
 attribute [instance] Assumptions.TokOf_unfold
   Assumptions.Box_unfold
@@ -262,6 +420,12 @@ attribute [instance] Assumptions.TokOf_unfold
   Assumptions.PtrTok_unfold
   Assumptions.Store_unfold
   Assumptions.AssertOk_unfold
+  Assumptions.MakeSliceAt_unfold
+  Assumptions.SliceLen_unfold
+  Assumptions.SliceCap_unfold
+  Assumptions.SliceIndex_unfold
+  Assumptions.SliceSetLen_unfold
+  Assumptions.SliceGrow_unfold
   Assumptions.ConvertAt_unfold
   Assumptions.EqNilAt_unfold
   Assumptions.TypeKind_unfold
@@ -278,6 +442,12 @@ attribute [instance] Assumptions.TokOf_unfold
   Assumptions.ptrTok_unfold
   Assumptions.store_unfold
   Assumptions.assertOk_unfold
+  Assumptions.makeSlice_unfold
+  Assumptions.sliceLen_unfold
+  Assumptions.sliceCap_unfold
+  Assumptions.sliceIndex_unfold
+  Assumptions.sliceSetLen_unfold
+  Assumptions.sliceGrow_unfold
 
 end internal.reflectcore
 

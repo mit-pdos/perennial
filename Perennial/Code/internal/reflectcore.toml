@@ -3,8 +3,10 @@
 # primitives of the Go models of reflect. The exported functions are primitive
 # stubs, modelled in Perennial/TrustedCode/internal/reflectcore.lean; the
 # generic helpers they instantiate (helpers.go) are translated.
-translate = ["!*", "tokOf", "box", "load", "alloc", "ptrTok", "store", "assertOk"]
-trusted = ["TokOf", "Box", "Load", "Alloc", "PtrTok", "Store", "AssertOk", "ConvertAt",
+translate = ["!*", "tokOf", "box", "load", "alloc", "ptrTok", "store", "assertOk",
+  "makeSlice", "sliceLen", "sliceCap", "sliceIndex", "sliceSetLen", "sliceGrow"]
+trusted = ["TokOf", "Box", "Load", "Alloc", "PtrTok", "Store", "AssertOk",
+  "MakeSliceAt", "SliceLen", "SliceCap", "SliceIndex", "SliceSetLen", "SliceGrow", "ConvertAt",
   "EqNilAt", "TypeKind", "TypeElem", "TypeLen",
   "TypeNumField", "TypeFieldType", "TypeUnderlying", "TypeIdentByName"]
 

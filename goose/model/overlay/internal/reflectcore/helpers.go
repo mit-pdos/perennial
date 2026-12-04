@@ -38,3 +38,30 @@ func assertOk[T any](x any) bool {
 	_, ok := x.(T)
 	return ok
 }
+
+func makeSlice[T any](n int, c int) any {
+	return make([]T, n, c)
+}
+
+func sliceLen[T any](p any) int {
+	return len(*p.(*[]T))
+}
+
+func sliceCap[T any](p any) int {
+	return cap(*p.(*[]T))
+}
+
+func sliceIndex[T any](p any, i int) any {
+	return &(*p.(*[]T))[i]
+}
+
+func sliceSetLen[T any](p any, n int) {
+	q := p.(*[]T)
+	*q = (*q)[:n]
+}
+
+func sliceGrow[T any](p any, n int) {
+	q := p.(*[]T)
+	s := *q
+	*q = append(s[:cap(s)], make([]T, n-(cap(s)-len(s)))...)[:len(s)]
+}

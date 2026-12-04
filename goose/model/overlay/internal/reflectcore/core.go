@@ -59,6 +59,43 @@ func AssertOk(t, x any) bool {
 	panic("reflectcore: primitive stub")
 }
 
+// MakeSliceAt is make([]T, n, c), boxed in any, for t a token (or
+// pointer-any) of T: makeSlice at T.
+func MakeSliceAt(t any, n, c int) any {
+	panic("reflectcore: primitive stub")
+}
+
+// SliceLen is len(*p) for a pointer-any p of type *[]T, t a token (or
+// pointer-any) of T: sliceLen at T.
+func SliceLen(t, p any) int {
+	panic("reflectcore: primitive stub")
+}
+
+// SliceCap is cap(*p) for a pointer-any p of type *[]T, t a token (or
+// pointer-any) of T: sliceCap at T.
+func SliceCap(t, p any) int {
+	panic("reflectcore: primitive stub")
+}
+
+// SliceIndex is the pointer-any &(*p)[i] for a pointer-any p of type *[]T,
+// t a token (or pointer-any) of T: sliceIndex at T.
+func SliceIndex(t, p any, i int) any {
+	panic("reflectcore: primitive stub")
+}
+
+// SliceSetLen stores (*p)[:n] into *p for a pointer-any p of type *[]T, t a
+// token (or pointer-any) of T: sliceSetLen at T.
+func SliceSetLen(t, p any, n int) {
+	panic("reflectcore: primitive stub")
+}
+
+// SliceGrow stores slices.Grow(*p, n) into *p for a pointer-any p of type
+// *[]T, t a token (or pointer-any) of T, where len(*p)+n > cap(*p):
+// sliceGrow at T.
+func SliceGrow(t, p any, n int) {
+	panic("reflectcore: primitive stub")
+}
+
 // ConvertAt is the conversion U(x) of x's dynamic value to t's type U (t a
 // token or pointer-any of U), boxed in any.
 func ConvertAt(x, t any) any {

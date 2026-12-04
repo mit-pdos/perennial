@@ -412,11 +412,6 @@ func (v Value) CallSlice(in []Value) []Value {
 	panic("unreachable")
 }
 
-func (v Value) Cap() int {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (v Value) Close() {
 	gomodel.Stuck()
 }
@@ -466,11 +461,6 @@ func (v Value) Float() float64 {
 	panic("unreachable")
 }
 
-func (v Value) Index(i int) Value {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (v Value) CanInt() bool {
 	gomodel.Stuck()
 	panic("unreachable")
@@ -498,11 +488,6 @@ func (v Value) IsZero() bool {
 
 func (v Value) SetZero() {
 	gomodel.Stuck()
-}
-
-func (v Value) Len() int {
-	gomodel.Stuck()
-	panic("unreachable")
 }
 
 func (v Value) Method(i int) Value {
@@ -559,10 +544,6 @@ func (v Value) Send(x Value) {
 	gomodel.Stuck()
 }
 
-func (v Value) Set(x Value) {
-	gomodel.Stuck()
-}
-
 func (v Value) SetBool(x bool) {
 	gomodel.Stuck()
 }
@@ -580,10 +561,6 @@ func (v Value) SetFloat(x float64) {
 }
 
 func (v Value) SetInt(x int64) {
-	gomodel.Stuck()
-}
-
-func (v Value) SetLen(n int) {
 	gomodel.Stuck()
 }
 
@@ -669,17 +646,8 @@ type SliceHeader struct {
 	Cap  int
 }
 
-func (v Value) Grow(n int) {
-	gomodel.Stuck()
-}
-
 func (v Value) Clear() {
 	gomodel.Stuck()
-}
-
-func Append(s Value, x ...Value) Value {
-	gomodel.Stuck()
-	panic("unreachable")
 }
 
 func AppendSlice(s, t Value) Value {
@@ -712,11 +680,6 @@ func Select(cases []SelectCase) (chosen int, recv Value, recvOK bool) {
 	panic("unreachable")
 }
 
-func MakeSlice(typ Type, len, cap int) Value {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func SliceAt(typ Type, p unsafe.Pointer, n int) Value {
 	gomodel.Stuck()
 	panic("unreachable")
@@ -733,16 +696,6 @@ func MakeMap(typ Type) Value {
 }
 
 func MakeMapWithSize(typ Type, n int) Value {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func Zero(typ Type) Value {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func New(typ Type) Value {
 	gomodel.Stuck()
 	panic("unreachable")
 }

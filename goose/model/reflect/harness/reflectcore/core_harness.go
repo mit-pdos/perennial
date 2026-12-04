@@ -187,6 +187,95 @@ func AssertOk(t, x any) bool {
 	return assertible(x, e)
 }
 
+// slicePtrOf is p.(*[]e) of the slice helpers: the slice variable p points to; Go's failed
+// type assertion panic if p's dynamic type is not *[]e, Go's nil dereference if p is nil.
+func slicePtrOf(p any, e reflect.Type) reflect.Value {
+	want := reflect.PointerTo(reflect.SliceOf(e))
+	if p == nil || reflect.TypeOf(p) != want {
+		panic(fmt.Sprintf("interface conversion: interface {} is %v, not %v", reflect.TypeOf(p), want))
+	}
+	pv := reflect.ValueOf(p)
+	if pv.IsNil() {
+		nilDeref()
+	}
+	return pv.Elem()
+}
+
+// tooBig is stuck on an array of n elements of e that no machine has the memory for: the
+// model's allocation then loops (out of memory, GooseLang's Alloc), where Go panics.
+func tooBig(e reflect.Type, n int) {
+	if e.Size() != 0 && uint64(n) > (1<<40)/uint64(e.Size()) {
+		stuck("out of memory: %d elements of %v", n, e)
+	}
+}
+
+// MakeSliceAt is FuncResolveAt [deref self] makeSlice: makeSlice[T](n, c) = make([]T, n, c) for
+// t's dynamic type *T; Go's make panics where it does.
+func MakeSliceAt(t any, n, c int) any {
+	e := FuncResolveAt([]Shape{DerefSelf}, "makeSlice", t)[0]
+	if n < 0 {
+		panic("runtime error: makeslice: len out of range")
+	}
+	if c < n {
+		panic("runtime error: makeslice: cap out of range")
+	}
+	tooBig(e, c)
+	return reflect.MakeSlice(reflect.SliceOf(e), n, c).Interface()
+}
+
+// SliceLen is FuncResolveAt [deref self] sliceLen: sliceLen[T](p) = len(*p.(*[]T)) for t's
+// dynamic type *T.
+func SliceLen(t, p any) int {
+	e := FuncResolveAt([]Shape{DerefSelf}, "sliceLen", t)[0]
+	return slicePtrOf(p, e).Len()
+}
+
+// SliceCap is FuncResolveAt [deref self] sliceCap: sliceCap[T](p) = cap(*p.(*[]T)) for t's
+// dynamic type *T.
+func SliceCap(t, p any) int {
+	e := FuncResolveAt([]Shape{DerefSelf}, "sliceCap", t)[0]
+	return slicePtrOf(p, e).Cap()
+}
+
+// SliceIndex is FuncResolveAt [deref self] sliceIndex: sliceIndex[T](p, i) = &(*p.(*[]T))[i]
+// for t's dynamic type *T; Go's index panic out of range.
+func SliceIndex(t, p any, i int) any {
+	e := FuncResolveAt([]Shape{DerefSelf}, "sliceIndex", t)[0]
+	s := slicePtrOf(p, e)
+	if uint(i) >= uint(s.Len()) {
+		panic(fmt.Sprintf("runtime error: index out of range [%d] with length %d", i, s.Len()))
+	}
+	return s.Index(i).Addr().Interface()
+}
+
+// SliceSetLen is FuncResolveAt [deref self] sliceSetLen: sliceSetLen[T](p, n) =
+// *q = (*q)[:n] for q = p.(*[]T), t's dynamic type *T; Go's slice panic beyond the capacity.
+func SliceSetLen(t, p any, n int) {
+	e := FuncResolveAt([]Shape{DerefSelf}, "sliceSetLen", t)[0]
+	s := slicePtrOf(p, e)
+	if uint(n) > uint(s.Cap()) {
+		panic(fmt.Sprintf("runtime error: slice bounds out of range [:%d] with capacity %d", n, s.Cap()))
+	}
+	s.Set(s.Slice(0, n))
+}
+
+// SliceGrow is FuncResolveAt [deref self] sliceGrow: sliceGrow[T](p, n) =
+// *q = append(s[:cap(s)], make([]T, n-(cap(s)-len(s)))...)[:len(s)] for q = p.(*[]T), s = *q,
+// t's dynamic type *T: slices.Grow(s, n) where len(s)+n > cap(s).
+func SliceGrow(t, p any, n int) {
+	e := FuncResolveAt([]Shape{DerefSelf}, "sliceGrow", t)[0]
+	s := slicePtrOf(p, e)
+	k := n - (s.Cap() - s.Len())
+	if k < 0 {
+		panic("runtime error: makeslice: len out of range")
+	}
+	tooBig(e, s.Cap()+k)
+	l := s.Len()
+	full := s.Slice(0, s.Cap())
+	g := reflect.AppendSlice(full, reflect.MakeSlice(full.Type(), k, k))
+	s.Set(g.Slice(0, l))
+}
+
 // target is U for a token or pointer-any of dynamic type the unnamed *U; stuck otherwise.
 func target(t any, what string) reflect.Type {
 	if t == nil {
