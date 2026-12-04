@@ -261,6 +261,41 @@ instance isPkgInitSome_frame (p : Bool) (pkg_name : GoString) [IsPkgInitParam PR
       (isPkgInitSome (PROP := PROP) pkg_name) iprop(emp) where
   frame := sep_emp.1.trans (intuitionisticallyIf_elim.trans (isPkgInitSome_intro pkg_name x))
 
+/-! ### Packages known not initialized
+
+`pkgInitOff S g` is the table `g` with the packages of `S` mapped to `False`. Since
+`ownInitializing g` constrains the initialized packages through `g` (each has its `g p`),
+`ownInitializing (pkgInitOff S g)` is `ownInitializing g` and the knowledge that no package of
+`S` is initialized (`ownInitializing_off_lb`). Every `initialize'` spec quantifies over the table,
+so an import's initializer called at `pkgInitOff S g` keeps `S` uninitialized, its spec unchanged;
+its well-formedness at `pkgInitOff S g` holds when no package of `S` is in its import closure
+(`solve_pkg_init_off`). A package's own initializer runs its body at `pkgInitOff [pkg] g`
+(`wp_package_init_self`): it knows, through its imports' initializers, that it is not yet
+initialized, so that it can refute what holds only once it is (an init-time registry that its
+importer froze, for instance). -/
+
+/-- The table `g` with the packages of `S` not initialized (their fact `False`). -/
+def pkgInitOff (S : List GoString) (g : GoString → PROP) : GoString → PROP :=
+  fun p => if p ∈ S then iprop(False) else g p
+
+theorem pkgInitOff_ne (S : List GoString) (g : GoString → PROP) (p : GoString) (h : p ∉ S) :
+    pkgInitOff S g p = g p := by
+  unfold pkgInitOff; rw [if_neg h]
+
+theorem pkgInitOff_le (S : List GoString) (g : GoString → PROP) (p : GoString) :
+    pkgInitOff S g p ⊢ g p := by
+  unfold pkgInitOff
+  split
+  · exact false_elim
+  · exact .rfl
+
+theorem pkgInitOff_mem (S : List GoString) (g : GoString → PROP) (p : GoString) (h : p ∈ S) :
+    pkgInitOff S g p ⊢ iprop(False) := by
+  unfold pkgInitOff; rw [if_pos h]
+
+theorem pkgInitOff_nil (g : GoString → PROP) : pkgInitOff [] g = g := by
+  funext p; unfold pkgInitOff; simp
+
 end package_init_and_defined
 
 /-! ## Building `IsPkgInit` and `GetIsPkgInitWf` instances -/
@@ -334,6 +369,90 @@ elab "build_get_is_pkg_init_wf" : term <= ety => do
   mkAppOptM ``GetIsPkgInitWf.mk #[some prop, some bi, some pkg, some p]
 
 end builders
+
+/-! ## Well-formedness at a table with packages not initialized -/
+
+section pkg_init_off_wf
+open Lean Elab Tactic Meta
+
+/-- The conjuncts of a well-formedness `GetIsPkgInitProp pkg g` (as `build_get_is_pkg_init_wf`
+builds it: `g pkg = isPkgInit pkg ∧ GetIsPkgInitProp dep1 g ∧ … ∧ True`), its head unfolded. -/
+meta def pkgInitWfUnfold (e : Lean.Expr) : MetaM Lean.Expr := do
+  let e ← whnf (← instantiateMVars e)
+  unless e.isAppOfArity ``And 2 do
+    throwError "solve_pkg_init_off: not a well-formedness built by build_get_is_pkg_init_wf: {e}"
+  return e
+
+/-- `GetIsPkgInitProp pkg g` with its table replaced by `t`. -/
+meta def pkgInitWfAt (wf t : Lean.Expr) : MetaM Lean.Expr := do
+  let wf ← instantiateMVars wf
+  unless wf.isAppOfArity ``GetIsPkgInitProp 5 do
+    throwError "solve_pkg_init_off: not `GetIsPkgInitProp _ _`: {wf}"
+  return mkApp wf.appFn! t
+
+/-- A proof of `GetIsPkgInitProp pkg (pkgInitOff S g)` from `h : GetIsPkgInitProp pkg g` (`hTy`),
+each package of the closure once (`memo`): its equation by `pkgInitOff_ne` (the package not in
+`S`, by `decide`), its imports' recursively. -/
+meta partial def pkgInitOffWf (S g : Lean.Expr) (memo : IO.Ref (Std.HashMap Lean.Expr Lean.Expr))
+    (hTy h : Lean.Expr) : MetaM Lean.Expr := do
+  let hTy ← instantiateMVars hTy
+  let pkg := hTy.getArg! 2
+  if let some pf := (← memo.get)[pkg]? then return pf
+  let off ← mkAppM ``pkgInitOff #[S, g]
+  let src ← pkgInitWfUnfold hTy
+  let tgt ← pkgInitWfUnfold (← pkgInitWfAt hTy off)
+  -- the package's own equation
+  let notMem ← mkAppM ``Not #[← mkAppM ``Membership.mem #[S, pkg]]
+  let r ← withAtLeastTransparency .default <| whnf (← mkDecide notMem)
+  unless r.isConstOf ``true do
+    throwError "solve_pkg_init_off: {pkg} is in {S} (or its membership does not reduce): \
+      the closure contains a package to keep uninitialized"
+  let hNe ← mkAppM ``pkgInitOff_ne #[S, g, pkg, ← mkDecideProof notMem]
+  let hEq := mkApp3 (mkConst ``And.left) (src.getArg! 0) (src.getArg! 1) h
+  let pfEq ← mkAppM ``Eq.trans #[hNe, hEq]
+  -- the imports: `GetIsPkgInitProp dep g ∧ … ∧ True`
+  let rec deps (src tgt hs : Lean.Expr) : MetaM Lean.Expr := do
+    let src ← whnfR (← instantiateMVars src)
+    let tgt ← whnfR (← instantiateMVars tgt)
+    if tgt.isConstOf ``True then return mkConst ``True.intro
+    unless src.isAppOfArity ``And 2 && tgt.isAppOfArity ``And 2 do
+      throwError "solve_pkg_init_off: unexpected conjunct {tgt}"
+    let ha := mkApp3 (mkConst ``And.left) (src.getArg! 0) (src.getArg! 1) hs
+    let hb := mkApp3 (mkConst ``And.right) (src.getArg! 0) (src.getArg! 1) hs
+    let pa ← pkgInitOffWf S g memo (src.getArg! 0) ha
+    let pb ← deps (src.getArg! 1) (tgt.getArg! 1) hb
+    return mkApp4 (mkConst ``And.intro) (tgt.getArg! 0) (tgt.getArg! 1) pa pb
+  let hs := mkApp3 (mkConst ``And.right) (src.getArg! 0) (src.getArg! 1) h
+  let pfDeps ← deps (src.getArg! 1) (tgt.getArg! 1) hs
+  let pf := mkApp4 (mkConst ``And.intro) (tgt.getArg! 0) (tgt.getArg! 1) pfEq pfDeps
+  memo.modify (·.insert pkg pf)
+  return pf
+
+/-- `solve_pkg_init_off h`: prove a goal `GetIsPkgInitProp pkg (pkgInitOff S g)` from
+`h : GetIsPkgInitProp pkg g`, when no package of `S` is in `pkg`'s import closure (each by
+`decide`); fails naming the package of the closure that is in `S`. -/
+elab "solve_pkg_init_off " h:term : tactic => withMainContext do
+  let goal ← getMainGoal
+  let gTy ← instantiateMVars (← goal.getType)
+  unless gTy.isAppOfArity ``GetIsPkgInitProp 5 do
+    throwError "solve_pkg_init_off: the goal is not `GetIsPkgInitProp _ _`: {gTy}"
+  let off ← instantiateMVars (gTy.getArg! 4)
+  unless off.isAppOfArity ``pkgInitOff 4 do
+    throwError "solve_pkg_init_off: the table is not `pkgInitOff S g`: {off}"
+  let S := off.getArg! 2
+  let g := off.getArg! 3
+  let hE ← elabTerm h none
+  let hTy ← instantiateMVars (← inferType hE)
+  unless hTy.isAppOfArity ``GetIsPkgInitProp 5 do
+    throwError "solve_pkg_init_off: the hypothesis is not `GetIsPkgInitProp _ _`: {hTy}"
+  unless ← isDefEq (hTy.getArg! 4) g do
+    throwError "solve_pkg_init_off: the hypothesis is at table {hTy.getArg! 4}, not {g}"
+  let memo ← IO.mkRef ({} : Std.HashMap Lean.Expr Lean.Expr)
+  let pf ← pkgInitOffWf S g memo hTy hE
+  goal.assign pf
+  replaceMainGoal []
+
+end pkg_init_off_wf
 
 /-! ## Tactics for `isPkgInit` -/
 
@@ -540,5 +659,178 @@ theorem wp_package_init (pkg_name : GoString) [PkgInfo pkg_name] (f x : Binder) 
         iexact Hx
 
 end package_init
+
+/-! ## A package's own initializer knows it is not initialized -/
+
+/-- A package initialized in `σ` is above the singleton map. -/
+theorem pkgInitLe_singleton {σ : GMap GoString Bool} {p : GoString} (h : σ !! p = some true) :
+    pkgInitLe (GMap.singleton p true) σ := by
+  intro q hq
+  rw [GMap.lookup_singleton_iff] at hq
+  split at hq
+  · subst_vars; exact h
+  · cases hq
+
+section package_init_self
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+
+/-- In a map whose initialized packages have their facts in `pkgInitOff S g`, no package of `S`
+is initialized. For a holder of the unsealed `ownInitializing (pkgInitOff S g)`
+(`ownInitializing_unseal`), e.g. one that lends its `ownGoState σ` to an init-time invariant. -/
+theorem initsOff_not_inited (S : List GoString) (g : GoString → IProp GF) (σ : GMap GoString Bool) :
+    ([∗map] k ↦ b ∈ σ, if b then pkgInitOff S g k else iprop(True)) ⊢
+      ⌜∀ p ∈ S, σ !! p ≠ some true⌝ := by
+  by_cases hφ : ∀ p ∈ S, σ !! p ≠ some true
+  · iintro -; ipureintro; exact hφ
+  · have : ∃ p, p ∈ S ∧ σ !! p = some true := by
+      apply Classical.byContradiction
+      intro hn
+      apply hφ
+      intro p hp hσ
+      exact hn ⟨p, hp, hσ⟩
+    obtain ⟨p, hp, hσ⟩ := this
+    have hF : (if true = true then pkgInitOff S g p else iprop(True)) ⊢ iprop(False) := by
+      rw [if_pos rfl]; exact pkgInitOff_mem S g p hp
+    iintro H
+    ihave Hx := BigSepM.bigSepM_lookup (Φ := fun k (b : Bool) =>
+      if b then pkgInitOff S g k else iprop(True)) hσ $$ H
+    iexfalso
+    iapply hF $$ Hx
+
+/-- `ownInitializing (pkgInitOff S g)` is stronger than `ownInitializing g`. -/
+theorem ownInitializing_off_le (S : List GoString) (g : GoString → IProp GF) :
+    ownInitializing (pkgInitOff S g) ⊢ ownInitializing g := by
+  rw [ownInitializing_unseal]
+  unfold ownInitializingDef
+  iintro ⟨%σ, Hg, #Hinit⟩
+  iexists σ
+  iframe Hg
+  imodintro
+  iapply BigSepM.bigSepM_mono (Φ := fun k (b : Bool) =>
+    if b then pkgInitOff S g k else iprop(True)) (Ψ := fun k (b : Bool) =>
+    if b then g k else iprop(True)) (fun {k b} _ => by
+      cases b
+      · exact .rfl
+      · simp only [↓reduceIte]
+        exact pkgInitOff_le S g k) $$ Hinit
+
+/-- **No package of `S` is initialized**, with `ownInitializing (pkgInitOff S g)`: a lower bound
+`σ0` (`ownGoStateLb`, e.g. kept by whoever saw `σ0`'s packages initialized) has none of `S`
+initialized. -/
+theorem ownInitializing_off_lb (S : List GoString) (g : GoString → IProp GF)
+    (σ0 : GMap GoString Bool) :
+    ownInitializing (pkgInitOff S g) ∗ ownGoStateLb σ0 ⊢
+      ownInitializing (pkgInitOff S g) ∗ ⌜∀ p ∈ S, σ0 !! p ≠ some true⌝ := by
+  rw [ownInitializing_unseal]
+  unfold ownInitializingDef
+  iintro ⟨⟨%σ, Hg, #Hinit⟩, #Hlb⟩
+  ihave %Hle := ownGoStateLb_le σ0 σ $$ Hlb Hg
+  ihave %Hn := initsOff_not_inited S g σ $$ Hinit
+  isplitl [Hg]
+  · iexists σ
+    iframe Hg
+    imodintro; iexact Hinit
+  · ipureintro
+    intro p hp h0
+    exact Hn p hp (Hle p h0)
+
+variable [GoSemanticsFunctions] [go.PreSemantics]
+
+/-- **The initialization of a package, its body knowing the package is not initialized**:
+Perennial's `wp_package_init`, the body run (if at all) from
+`ownInitializing (pkgInitOff [pkg_name] g)`, and the caller told that the package is initialized
+afterwards (`ownGoStateLb` of the singleton). The body calls its imports' initializers at the table
+`pkgInitOff [pkg_name] g` (their well-formedness there: `solve_pkg_init_off`), and so still knows,
+after them, that its own package is not initialized (`ownInitializing_off_lb`,
+`initsOff_not_inited`). -/
+theorem wp_package_init_self (pkg_name : GoString) [PkgInfo pkg_name] (f x : Binder) (body : Expr)
+    (get_is_pkg_init : GoString → IProp GF) (isPkgInit : IProp GF) (Φ : val → IProp GF)
+    (heq : get_is_pkg_init pkg_name = isPkgInit) :
+    let init_func := RecV f x body
+    iprop(ownInitializing get_is_pkg_init ∗
+      (ownInitializing (pkgInitOff [pkg_name] get_is_pkg_init) -∗
+        WP (App (Val init_func) (Val #())) {{ v, ⌜v.isPanic = false⌝ ∗ □ isPkgInit ∗
+          ownInitializing get_is_pkg_init }}))
+    ⊢ iprop((ownInitializing get_is_pkg_init ∗ isPkgInit ∗
+        ownGoStateLb (GMap.singleton pkg_name true) -∗ Φ #()) -∗
+      WP (App (Val (package.init pkg_name)) (Val init_func)) {{ Φ }}) := by
+  intro init_func
+  have hinit : init_func.isPanic = false := rfl
+  clear_value init_func
+  subst heq
+  rw [ownInitializing_unseal, package.init_unseal]
+  unfold ownInitializingDef
+  iintro ⟨Hown, Hpre⟩ HΦ
+  wp_call
+  icases Hown with ⟨%σ, Hg, #Hinit⟩
+  wp_apply_core wp_PackageInitCheck pkg_name σ $$ Hg
+  iintro Hg
+  cases hσ : (σ !! pkg_name).getD false
+  · wp_pures
+    wp_apply_core wp_PackageInitStart pkg_name σ $$ Hg
+    iintro Hg
+    wp_pures
+    ihave Hpre := Hpre $$ [Hg]
+    · iexists (<[pkg_name := false]> σ)
+      iframe Hg
+      imodintro
+      iapply BigSepM.bigSepM_insert_elim $$ [] []
+      · simp only [Bool.false_eq_true, ↓reduceIte]
+        itrivial
+      · iapply BigSepM.bigSepM_mono (Φ := fun k (b : Bool) =>
+          if b then get_is_pkg_init k else iprop(True)) (Ψ := fun k (b : Bool) =>
+          if b then pkgInitOff [pkg_name] get_is_pkg_init k else iprop(True)) (fun {k b} hk => by
+            cases b
+            · exact .rfl
+            · have hne : k ∉ [pkg_name] := by
+                intro hm
+                rw [List.mem_singleton] at hm
+                rw [hm] at hk
+                have hk' : σ !! pkg_name = some true := hk
+                rw [hk'] at hσ
+                simp at hσ
+              simp only [↓reduceIte]
+              rw [pkgInitOff_ne _ _ _ hne]
+              try exact .rfl) $$ Hinit
+    wp_apply_core wp_wand $$ Hpre
+    iintro %_ ⟨%Hnp, #Hinitd, Hown⟩
+    icases Hown with ⟨%σ', Hg, #Hinit'⟩
+    wp_pures
+    wp_apply_core wp_PackageInitFinish pkg_name σ' $$ Hg
+    iintro Hg
+    ihave ⟨Hg, #Hlb⟩ := ownGoState_get_lb _ $$ Hg
+    iapply HΦ
+    iframe Hinitd
+    isplitl [Hg]
+    · iexists (<[pkg_name := true]> σ')
+      iframe Hg
+      imodintro
+      iapply BigSepM.bigSepM_insert_elim $$ [] Hinit'
+      simp only [↓reduceIte]
+      iexact Hinitd
+    · iapply ownGoStateLb_mono (pkgInitLe_singleton (GMap.lookup_insert σ' pkg_name true)) $$ Hlb
+  · wp_pures
+    cases hl : σ !! pkg_name with
+    | none => simp [hl] at hσ
+    | some b =>
+      simp [hl] at hσ
+      subst hσ
+      ihave Hx := BigSepM.bigSepM_lookup (Φ := fun k (b : Bool) =>
+        if b then get_is_pkg_init k else iprop(True)) hl $$ Hinit
+      ihave ⟨Hg, #Hlb⟩ := ownGoState_get_lb _ $$ Hg
+      iapply HΦ
+      isplitl [Hg]
+      · iexists σ
+        iframe Hg
+        imodintro
+        iexact Hinit
+      · isplitl []
+        · simp only [↓reduceIte]
+          iexact Hx
+        · iapply ownGoStateLb_mono (pkgInitLe_singleton hl) $$ Hlb
+
+end package_init_self
 
 end Perennial

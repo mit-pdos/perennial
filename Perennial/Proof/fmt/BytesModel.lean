@@ -1,6 +1,6 @@
 /-
 Specs of the helpers of the model printer of `fmt` (`goose/model/overlay/fmt/printmodel.go`) that
-format a `[]byte` argument: `hexNibble`, `quoteByte`, `quoteBytes` and `formatSlice`.
+format a `[]byte` argument: `quoteByte`, `quoteBytes` and `formatSlice`.
 -/
 module
 
@@ -23,30 +23,6 @@ variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : fmt.Assumptions]
-
-/-- The helper `fmt.hexNibble`: the hexadecimal digit of `d` (below 16). -/
-theorem wp_hexNibble (d : w8) (upper : Bool) (hd : uint.nat d < 16) :
-    {{ (True : IProp GF) }}
-      (App (App (Val (@! hexNibble)) (Val #d)) (Val #upper))
-    {{ (r : w8), RET #r; ⌜r = hexNibbleByte upper (uint.nat d)⌝ }} := by
-  wp_start
-  wp_auto
-  wp_if_destruct
-  · iapply HΦ; ipureintro
-    unfold hexNibbleByte
-    rw [if_pos (by word)]
-    word
-  wp_if_destruct
-  · iapply HΦ; ipureintro
-    unfold hexNibbleByte
-    rw [if_neg (by word)]
-    try simp only [Bool.false_eq_true, ↓reduceIte]
-    word
-  · iapply HΦ; ipureintro
-    unfold hexNibbleByte
-    rw [if_neg (by word)]
-    try simp only [Bool.false_eq_true, ↓reduceIte]
-    word
 
 omit package_sem in
 /-- A `[]byte` composite literal of one byte. -/

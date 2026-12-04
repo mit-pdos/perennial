@@ -59,15 +59,9 @@ def nil : GoMap := null
 end map
 
 class GoSemanticsFunctions [GooseExts] where
-  underlying : go.GoType → go.GoType
   globalAddr : GoString → Loc
   functions : GoString → List go.GoType → GoFunc
   methods : go.GoType → GoString → val → GoFunc
-
-  /-- The method set of a type: each method's id (its name, qualified by its package path if
-  it is unexported) and signature. Constrained by `go.MethodSetIs` facts
-  (`Golang/Defn/MethodSet.lean`). -/
-  methodSet : go.GoType → GMap GoString go.signature
 
   /-- This uses a Lean `Type` because there are multiple `go.GoType`s that have
   the same `Type` representation (e.g. uint64/int64, *X/*Y), but offsets are
@@ -78,8 +72,15 @@ class GoSemanticsFunctions [GooseExts] where
 
   arrayIndexRef (elem_type : Type) (i : Int) (l : Loc) : Loc
 
-export GoSemanticsFunctions (underlying globalAddr functions methods methodSet structFieldRef
-  arrayIndexRef)
+export GoSemanticsFunctions (globalAddr functions methods structFieldRef arrayIndexRef)
+
+/-- The underlying type of a type: the machine's `GoTypeFns.underlying`. -/
+abbrev underlying [GooseExts] [GoLocalContext] (t : go.GoType) : go.GoType :=
+  GoLocalContext.typeFns.underlying t
+
+/-- The method set of a type: the machine's `GoTypeFns.methodSet`. -/
+abbrev methodSet [GooseExts] [GoLocalContext] (t : go.GoType) : GMap GoString go.signature :=
+  GoLocalContext.typeFns.methodSet t
 
 /-- The class form of `GoSemanticsFunctions.TypeRepr` (`V` is an output). -/
 class TypeRepr [GooseExts] [GoSemanticsFunctions] (t : go.GoType) (V : outParam Type) [ZeroVal V] :
@@ -204,6 +205,9 @@ class IsGoStepPureDet (instr : GoInstruction) (args : val) (e : outParam Expr) :
 
 export IsGoStepPureDet (isGoStep_det isGoStep_pure_det)
 
+/-- `⟦instr, args⟧ ⤳[t] e`: a deterministic pure step with a tag that directs instance search
+(which rules the lifting rules such as `CoreSemantics.convert_underlying` find); it is not a
+semantic restriction: anyone may tag a step, so a lifting rule may be applied to any step. -/
 class IsGoStepPureDetTagged (t : Tag) (instr : GoInstruction) (args : val) (e : outParam Expr) :
     Prop where
   isGoStep_det_internal : IsGoStepPureDet instr args e
@@ -231,13 +235,13 @@ theorem tagged_steps (t : Tag) :
     ∀ instr args e, ⟦instr, args⟧ ⤳[t] e → ⟦instr, args⟧ ⤳ e := by
   intro _ _ _ h; exact h.isGoStep_det_internal
 
-class UnderlyingEq [GoSemanticsFunctions] (s : go.GoType) (t : outParam go.GoType) : Prop where
+class UnderlyingEq (s : go.GoType) (t : outParam go.GoType) : Prop where
   underlying_eq : underlying s = underlying t
 
 /-- This has a transitive instance, so only declare instances in a way that `t'`
 is strictly "more underlying" than `t`. An instance with `t = t'` will cause an
 infinite loop in typeclass search because of transitivity. -/
-class UnderlyingDirectedEq [GoSemanticsFunctions] (t : go.GoType) (t' : outParam go.GoType) :
+class UnderlyingDirectedEq (t : go.GoType) (t' : outParam go.GoType) :
     Prop where
   underlying_unfold : underlying t = underlying t'
 
@@ -247,7 +251,7 @@ class NotNamed (t : go.GoType) : Prop where
 class NotInterface (t : go.GoType) : Prop where
   not_interface : match t with | go.InterfaceType _ => False | _ => True
 
-class IsUnderlying [GoSemanticsFunctions] (t : go.GoType) (tunder : outParam go.GoType) : Prop where
+class IsUnderlying (t : go.GoType) (tunder : outParam go.GoType) : Prop where
   is_underlying : underlying t = tunder
 
 export UnderlyingEq (underlying_eq)
@@ -376,8 +380,14 @@ class CoreSemantics [GoSemanticsFunctions] : Prop where
   underlying_not_named {t : go.GoType} [NotNamed t] : t ↓u t
 
   -- Underlying-respecting instructions
+  /-- `T(x)` at types `from_`, `to` is the conversion at their underlying types, for a target
+  that is not an interface type. A conversion to an interface type is
+  `InterfaceSemantics.convert_to_interface`'s, whose result keeps `from_` itself as the dynamic
+  type (`any(N(x))` has dynamic type `N`), so it is not the conversion at the underlying types:
+  no rule lifts it. -/
   convert_underlying {from_ from_under to to_under : go.GoType} [from_ ↓u from_under]
-    [to ↓u to_under] (v : val) (e : Expr) [⟦Convert from_under to_under, v⟧ ⤳[under] e] :
+    [to ↓u to_under] [NotInterface to_under] (v : val) (e : Expr)
+    [⟦Convert from_under to_under, v⟧ ⤳[under] e] :
     ⟦Convert from_ to, v⟧ ⤳ e
   go_un_op_underlying (o : GoUnaryOperator) {t t_under : go.GoType} [t ↓u t_under] (v : val)
     (e : Expr) [⟦GoUnOp o t_under, v⟧ ⤳[under] e] : ⟦GoUnOp o t, v⟧ ⤳ e
@@ -544,13 +554,13 @@ class CoreSemantics [GoSemanticsFunctions] : Prop where
 
   is_convert_underlying_same (t : go.GoType) (v : val) : ⟦Convert t t, v⟧ ⤳[under] v
   convert_same (t : go.GoType) (v : val) : ⟦Convert t t, v⟧ ⤳ v
-  /-- A conversion between (unnamed) pointer types whose base types have the same
+  /-- A conversion between unnamed pointer types whose base types have the same
   underlying type keeps the pointer (the Go spec's conversion rule "x's type and T are
   pointer types that are not named types, and their pointer base types are not type
   parameters but have identical underlying types"), e.g. `(*BTreeG[Item])(t)` for
   `t : *BTree` with `type BTree BTreeG[Item]`. -/
   convert_pointer_same_underlying {t1 t2 u : go.GoType} [t1 ↓u u] [t2 ↓u u] (l : Loc) :
-    ⟦Convert (go.PointerType t1) (go.PointerType t2), #l⟧ ⤳[under] #l
+    ⟦Convert (go.PointerType t1) (go.PointerType t2), #l⟧ ⤳ #l
 
 attribute [instance] CoreSemantics.basic_into_val_inj CoreSemantics.underlying_not_named
   CoreSemantics.convert_underlying CoreSemantics.go_un_op_underlying

@@ -1,6 +1,6 @@
 /-
 Trusted code for `internal/gomodel` (namespace `internal.gomodel`, as the generated package): the
-choice, stuck and read-lock points of the Go models of standard-library packages
+choice, stuck, exit and read-lock points of the Go models of standard-library packages
 (`goose/model/overlay/internal/gomodel/gomodel.go`). The package exists only in the model overlay
 (`Perennial/Code/internal/gomodel.toml`: a whole-package model of a path the standard library does
 not have), and each of its functions is a primitive stub: its Go body serves gc builds and
@@ -40,6 +40,18 @@ the shared stuck point of every Go model: a model outside the standard library, 
 definition. -/
 def Stuck.impl : val :=
   λ: <>, Panic "not modelled"
+
+/-- `syscallExit(code)` (`go:linkname` to `syscall.Exit`, no Go body: the runtime's
+`syscall_Exit`, the `exit_group` system call): the process ends with status `code`; no deferred
+function runs and no goroutine takes another step. The model: `AngelicExit`, which steps to itself
+for good, so the calling goroutine never returns (its deferred functions never run, `recover`
+cannot stop it) and the code after the call is never reached. The other goroutines keep running
+in the model, where Go stops them: each prefix of a model run up to the exit is one of Go's
+(`goose/model/runtime/exit_test.go`). The status is not modelled. It is also `syscall.Exit`'s model
+(`TrustedCode/syscall.lean`), the same Go function. -/
+def syscallExit.impl : val :=
+  λ: "code",
+    AngelicExit #()
 
 /-- `StartRead[T](p)`: from here on the heap cell at `p` is read-only. It leaves a reader on that
 cell for good (`StartRead` with no `FinishRead`), so later loads of it still step and stores to it

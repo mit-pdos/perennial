@@ -12,8 +12,9 @@ closed list of extensions (`GooseExts`, see `Perennial/GooseLang/Ext.lean`).
   the one the restart begins with (section "Crashes").
 * The base step is an inductive relation (`base_step`). An extension's step
   (`ExtSemantics.step`) is a plain relation, which sees and changes only the
-  heap and the extension's own state; `extStep` dispatches an `ExternalOp` to
-  the extension of its operation.
+  heap and the extension's own state, and also reads the machine's Go type
+  functions (`GoTypeFns`); `extStep` dispatches an `ExternalOp` to the
+  extension of its operation.
 * Panics: a panic outcome is a value, `PanicV p`, which unwinds every evaluation
   frame but that of `Catch e h k` (`Unwinds`); the head step relation `HeadStep`
   is the unwinding together with `base_step` on the redexes that do not unwind.
@@ -108,6 +109,8 @@ inductive PrimOp1 where
   | LoadBytesOp (w : Nat)
   /-- start a panic with the given value (the body of `go.panic`) -/
   | RaiseOp
+  /-- the value of a key in the process's environment (`state.env`) -/
+  | GetEnvOp
 deriving DecidableEq
 
 inductive PrimOp2 where
@@ -160,12 +163,6 @@ inductive GoInstruction where
   the same dynamic type (both `nil` counts as the same). Not a Go expression: goose never emits it;
   trusted models use it (the model of `sync/atomic.Value`). -/
   | TypeOfEq
-  /-- `errors.As`'s reflection on its target: given an error `err` and a target `*T` (an interface
-  value holding a pointer `l` to a `T`), whether `err`'s dynamic type is assignable to `T`
-  (`reflectlite.TypeOf(err).AssignableTo(T)`), storing `err` into `*l` if it is
-  (`reflectlite.ValueOf(target).Elem().Set(reflectlite.ValueOf(err))`). Not a Go expression: goose
-  never emits it; trusted models use it (the model of `errors.As`). -/
-  | AsAssign
   | PackageInitCheck (pkg_name : GoString)
   | PackageInitStart (pkg_name : GoString)
   | PackageInitFinish (pkg_name : GoString)
@@ -326,7 +323,7 @@ export GoOperator (GoEquals GoLt GoLe GoGt GoGe GoPlus GoSub GoMul GoDiv GoRemai
   GoOr GoXor GoBitClear GoShiftl GoShiftr)
 export GoUnaryOperator (GoPos GoNeg GoNot GoComplement)
 export GoInstruction (AngelicExit Convert GoOp GoUnOp CheckComparable GoLoad GoStore GoAlloc
-  GoPrealloc GoZeroVal FuncResolve MethodResolve TypeAssert TypeAssert2 TypeAssertUnderlying2 TypeOfEq AsAssign PackageInitCheck
+  GoPrealloc GoZeroVal FuncResolve MethodResolve TypeAssert TypeAssert2 TypeAssertUnderlying2 TypeOfEq PackageInitCheck
   PackageInitStart PackageInitFinish GlobalVarAddr StructFieldRef StructFieldGet StructFieldSet
   InternalSliceLen InternalSliceCap InternalDynamicArrayAlloc InternalMakeSlice IndexRef Index
   Slice FullSlice ArraySet ArrayLength InternalMapCheckKey InternalMapLookup InternalMapInsert
@@ -345,6 +342,8 @@ abbrev Panic (s : String) : Expr := Primitive0 (.PanicOp s)
 /-- `Raise e`: a panic with the value of `e` (it steps to `PanicV v`). -/
 abbrev Raise (e : Expr) : Expr := Primitive1 .RaiseOp e
 abbrev ArbitraryInt : Expr := Primitive0 .ArbitraryIntOp
+/-- `GetEnv k`: the value of the key `k` in the process's environment, `state.env k`. -/
+abbrev GetEnv (e : Expr) : Expr := Primitive1 .GetEnvOp e
 /-- The last step of a forked thread (`ForkS` spawns `Seq e ThreadExit`): a no-op
 that decrements the thread count `state.threads`. -/
 abbrev ThreadExit : Expr := Primitive0 .ThreadExitOp
@@ -419,10 +418,19 @@ theorem isPanic_ite [GooseExts] {c : Prop} [Decidable c] {a b : val} (ha : a.isP
     (#x : val) ≠ PanicV p := by
   intro h; have := isPanic_intoVal x; rw [h] at this; cases this
 
+/-- Go's functions on types: the underlying type of a type, and its method set. -/
+structure GoTypeFns where
+  underlying : go.GoType → go.GoType
+  /-- The method set of a type: each method's id (its name, qualified by its package path if
+  it is unexported) and signature. Constrained by `go.MethodSetIs` facts
+  (`Golang/Defn/MethodSet.lean`). -/
+  methodSet : go.GoType → GMap GoString go.signature
+
 /-- `GoLocalContext` contains several low-level Go functions for typed memory
-access, map updates, etc. -/
+access, map updates, etc., and Go's functions on types. -/
 class GoLocalContext [GooseExts] where
   is_go_step_pure : GoInstruction → val → Expr → Prop
+  typeFns : GoTypeFns
 
 export GoLocalContext (is_go_step_pure)
 
@@ -501,7 +509,7 @@ structure GoState where
   goLctx : GoLocalContext
   packageState : GMap GoString Bool
 
-instance : Inhabited GoLocalContext := ⟨⟨fun _ _ _ => False⟩⟩
+instance : Inhabited GoLocalContext := ⟨⟨fun _ _ _ => False, ⟨id, fun _ => ∅⟩⟩⟩
 instance : Inhabited GoState := ⟨⟨default, ∅⟩⟩
 
 /-- The state of a node (a machine): everything specific to it. -/
@@ -518,6 +526,17 @@ structure state where
   (`BoundedLang.lean`) and the adequacy theorems bound it: see "thread tokens"
   in `Threads.lean`. -/
   threads : Nat
+  /-- The process's environment, as the kernel handed it to the process at launch (`envp`). For
+  a real process it is the value Go's `syscall.Getenv` reads: for a non-empty key `k` that contains
+  no `=`, `env k` is the text after the first `=` of the first entry that contains `=` and whose
+  text before its first `=` is `k` (Go's `copyenv` keeps the first of duplicate keys and ignores
+  entries without `=`), and `""` when there is none; for
+  any other key, `""`. Unset and set-to-empty are not told apart (`os.Getenv` does not tell them
+  apart either). No step changes it: Go's setters (`os.Setenv`/`Unsetenv`/`Clearenv`, `syscall`'s)
+  have no translation or model, so a program reaching one is stuck; a restart keeps it
+  (`Crash.env`). The semantics allows any function, including ones no real `envp` produces: a
+  theorem over every `env` covers every real one. -/
+  env : GoString → GoString
 
 /-- The state shared by all nodes, not specific to any of them. -/
 structure GlobalState where
@@ -525,7 +544,7 @@ structure GlobalState where
   globalWorld : ExtsGlobalState exts
   usedProphId : GSet proph_id
 
-instance : Inhabited state := ⟨⟨∅, default, default, 1⟩⟩
+instance : Inhabited state := ⟨⟨∅, default, default, 1, fun _ => []⟩⟩
 instance : Inhabited GlobalState := ⟨⟨default, ∅⟩⟩
 
 /-- The state of the iris-lean language: the local and the global state. -/
@@ -545,10 +564,12 @@ def IsGoStep [GooseExts] [GoGlobalContext] [GoLocalContext]
   | _ => GoLocalContext.is_go_step_pure op arg e' ∧ s = s'
 
 /-- The semantics of the extension `E`, for any list of extensions containing
-it: `step o v h s g e' h' s' g'` says that the operation `o` of `E` applied to
+it: `step tf o v h s g e' h' s' g'` says that the operation `o` of `E` applied to
 `v`, with heap `h` and `E`'s local and global states `s` and `g`, can produce
-`e'`, heap `h'` and states `s'` and `g'`. A step changes nothing else (not the
-other extensions' states, nor the thread count). The step is generic over the
+`e'`, heap `h'` and states `s'` and `g'`, where `tf` is the machine's Go type functions
+(`GoTypeFns`: `underlying`, `methodSet`). Of the Go context it sees only these and, through
+`#`, `GoGlobalContext`; not `GoLocalContext.is_go_step_pure`. A step changes nothing else (not the other extensions' states, nor the
+thread count). The step is generic over the
 list of extensions, and does not depend on it: `E`'s own operations and values in
 `e'` are named by `E`'s name (`ExternalOp E.name op`, `extVal`). An operation name the
 extension does not define has no step.
@@ -562,7 +583,7 @@ top-level theorem assumes of the states its execution starts from (`ExtsInitLoca
 `ExtsInitGlobal`). They belong to the trusted semantics, not to the ghost state
 (`ExtInterp`, `Lifting.lean`), which a proof chooses. -/
 class ExtSemantics (E : GooseExt) where
-  step : ∀ [GooseExts] [GoGlobalContext], String → val →
+  step : ∀ [GooseExts] [GoGlobalContext], GoTypeFns → String → val →
     GMap Loc (NonAtomic val) → E.LocalState → E.GlobalState →
     Expr → GMap Loc (NonAtomic val) → E.LocalState → E.GlobalState → Prop
   crash : E.LocalState → E.LocalState → Prop
@@ -604,7 +625,8 @@ variable [GooseExts] [GooseSemantics] [GoGlobalContext]
 on the heap and its own state. -/
 def extStepAt {E : GooseExt} (m : ExtIn E exts) (o : String) (v : val) (σg : CfgState)
     (e' : Expr) (σg' : CfgState) : Prop :=
-  ∃ h' s' g', @ExtSemantics.step E (m.get GooseSemantics.sems) _ _ o v
+  ∃ h' s' g', @ExtSemantics.step E (m.get GooseSemantics.sems) _ _
+      σg.1.goState.goLctx.typeFns o v
       σg.1.heap (m.get σg.1.world) (m.get σg.2.globalWorld) e' h' s' g' ∧
     σg' = ({ σg.1 with heap := h', world := m.set σg.1.world s' },
       { σg.2 with globalWorld := m.set σg.2.globalWorld g' })
@@ -672,7 +694,9 @@ the local state before the crash to the one the restart begins with:
 * the Go runtime restarts: the local context `goLctx` (the semantics of the Go
   instructions) is the same, and no package is initialized;
 * each extension's local state crashes by the extension's `ExtSemantics.crash`;
-* the only thread is the restarted main thread.
+* the only thread is the restarted main thread;
+* the environment `env` is the same: the machine's program is relaunched with the environment
+  it was first launched with.
 
 A crash does not change the global state. -/
 
@@ -688,6 +712,10 @@ structure Crash [GooseExts] [GooseSemantics] (σ σ' : state) : Prop where
   packageState : σ'.goState.packageState = ∅
   world : ExtsCrash exts GooseSemantics.sems σ.world σ'.world
   threads : σ'.threads = 1
+  /-- A restart relaunches the machine's program with the environment it was launched with: an
+  assumption about the deployment (whatever restarts the machine relaunches it with its launch
+  environment), not a property of Go. -/
+  env : σ'.env = σ.env
 
 /-! ## Evaluation contexts and substitution -/
 
@@ -909,6 +937,8 @@ inductive BaseStep : Expr → CfgState → List Observation → Expr → CfgStat
   | ThreadExitS σg :
       BaseStep ThreadExit σg [] (Val #()) ({ σg.1 with threads := σg.1.threads - 1 }, σg.2) []
   | ArbitraryIntS (x : w64) σg : BaseStep ArbitraryInt σg [] (Val #x) σg []
+  | GetEnvS (k : GoString) σg :
+      BaseStep (GetEnv (Val (LitV (LitString k)))) σg [] (Val (LitV (LitString (σg.1.env k)))) σg []
   | AllocS v l σg :
       IsFresh σg l →
       BaseStep (Alloc (Val v)) σg [] (Val #l) (stateInitHeap l v σg.1, σg.2) []

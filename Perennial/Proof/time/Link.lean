@@ -374,7 +374,7 @@ theorem time.wp_Unix : time.Unix.spec (GF := GF) (hG := hG) :=
 theorem time.wp_Until : time.Until.spec (GF := GF) (hG := hG) :=
   time.Until.wp_proof time.wp_runtimeIsBubbled time.wp_runtimeNano time.wp_subMono time.wp_Now time.Time.wp_Sub
 
-theorem time.wp_initialize' : time.initialize'.spec (GF := GF) (hG := hG) :=
+theorem time.wp_initialize' [HasExt reflectExt] : time.initialize'.spec (GF := GF) (hG := hG) :=
   time.initialize'.wp_proof errors.wp_initialize' internal.gomodel.wp_initialize' sync.atomic.wp_initialize' errors.wp_New time.wp_runtimeNano
 
 end link

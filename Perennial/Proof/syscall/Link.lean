@@ -9,6 +9,8 @@ public import Perennial.Proof.internal.gomodel.Link
 public import Perennial.Proof.sync.Link
 public import Perennial.Proof.sync.atomic.Link
 public import Perennial.Proof.syscall.Exit
+public import Perennial.Proof.syscall.Getenv
+public import Perennial.Proof.syscall.envGet
 public import Perennial.Proof.syscall.initialize
 
 @[expose] public section
@@ -26,6 +28,12 @@ variable [package_sem : syscall.Assumptions]
 
 theorem syscall.wp_Exit : syscall.Exit.spec (GF := GF) (hG := hG) :=
   syscall.Exit.wp_proof
+
+theorem syscall.wp_envGet : syscall.envGet.spec (GF := GF) (hG := hG) :=
+  syscall.envGet.wp_proof
+
+theorem syscall.wp_Getenv : syscall.Getenv.spec (GF := GF) (hG := hG) :=
+  syscall.Getenv.wp_proof syscall.wp_envGet internal.gomodel.wp_Choose
 
 theorem syscall.wp_initialize' : syscall.initialize'.spec (GF := GF) (hG := hG) :=
   syscall.initialize'.wp_proof sync.wp_initialize' sync.wp_OnceFunc sync.atomic.wp_initialize' internal.gomodel.wp_initialize' internal.gomodel.wp_ChooseStrings internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64 sync.atomic.Pointer.wp_Store

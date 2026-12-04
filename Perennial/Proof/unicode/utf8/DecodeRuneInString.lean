@@ -5,7 +5,7 @@ module
 
 public import Perennial.Spec.unicode.utf8.DecodeRuneInString
 public import Perennial.Spec.unicode.utf8.decodeRuneInStringSlow
-public import Perennial.Proof.github_com.mit_pdos.perennial.goose.model.strings.Base
+public import Perennial.Proof.unicode.utf8.Decode
 
 @[expose] public section
 
@@ -31,20 +31,23 @@ theorem unicode.utf8.DecodeRuneInString.wp_proof
   wp_if_destruct
   · wp_apply wp_decodeRuneInStringSlow as %r %size %Hsz
     iapply HΦ; ipureintro
-    refine ⟨Hsz, fun c rest h _ => ?_⟩
+    refine ⟨Hsz.1, fun c rest h _ => ?_, Hsz.2⟩
     simp at h
   obtain ⟨c, rest, rfl⟩ := List.exists_cons_of_ne_nil Hif
   wp_auto
   wp_if_destruct
   · iapply HΦ; ipureintro
-    refine ⟨Or.inr ⟨List.cons_ne_nil _ _, by word, by simp only [List.length_cons]; word⟩, ?_⟩
-    intro c' rest' h _
-    simp only [List.cons.injEq] at h
-    obtain ⟨rfl, rfl⟩ := h
-    exact ⟨by simp [uint.nat], rfl⟩
+    refine ⟨Or.inr ⟨List.cons_ne_nil _ _, by word, by simp only [List.length_cons]; word⟩, ?_, ?_⟩
+    · intro c' rest' h _
+      simp only [List.cons.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨by simp [uint.nat], rfl⟩
+    · intro _
+      rw [unicode.utf8.decodeRune_ascii c rest (by word)]
+      exact ⟨by simp, by word⟩
   · wp_apply wp_decodeRuneInStringSlow as %r %size %Hsz
     iapply HΦ; ipureintro
-    refine ⟨Hsz, fun c' rest' h hc => ?_⟩
+    refine ⟨Hsz.1, fun c' rest' h hc => ?_, Hsz.2⟩
     simp only [List.cons.injEq] at h
     obtain ⟨rfl, rfl⟩ := h
     exact absurd (by word) Hif

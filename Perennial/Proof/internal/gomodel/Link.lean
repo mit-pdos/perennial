@@ -9,8 +9,11 @@ public import Perennial.Proof.internal.gomodel.Choose
 public import Perennial.Proof.internal.gomodel.ChooseString
 public import Perennial.Proof.internal.gomodel.ChooseStrings
 public import Perennial.Proof.internal.gomodel.ChooseUint64
+public import Perennial.Proof.internal.gomodel.Exit
 public import Perennial.Proof.internal.gomodel.StartRead
 public import Perennial.Proof.internal.gomodel.initialize
+public import Perennial.Proof.internal.gomodel.syscallExit
+public import Perennial.Proof.unsafe.Link
 
 @[expose] public section
 
@@ -37,11 +40,17 @@ theorem internal.gomodel.wp_ChooseString : internal.gomodel.ChooseString.spec (G
 theorem internal.gomodel.wp_ChooseStrings : internal.gomodel.ChooseStrings.spec (GF := GF) (hG := hG) :=
   internal.gomodel.ChooseStrings.wp_proof internal.gomodel.wp_Choose internal.gomodel.wp_ChooseString
 
+theorem internal.gomodel.wp_syscallExit : internal.gomodel.syscallExit.spec (GF := GF) (hG := hG) :=
+  internal.gomodel.syscallExit.wp_proof
+
+theorem internal.gomodel.wp_Exit : internal.gomodel.Exit.spec (GF := GF) (hG := hG) :=
+  internal.gomodel.Exit.wp_proof internal.gomodel.wp_syscallExit
+
 theorem internal.gomodel.wp_StartRead : internal.gomodel.StartRead.spec (GF := GF) (hG := hG) :=
   internal.gomodel.StartRead.wp_proof
 
 theorem internal.gomodel.wp_initialize' : internal.gomodel.initialize'.spec (GF := GF) (hG := hG) :=
-  internal.gomodel.initialize'.wp_proof
+  internal.gomodel.initialize'.wp_proof «unsafe».wp_initialize'
 
 end link
 

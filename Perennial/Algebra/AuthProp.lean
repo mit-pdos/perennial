@@ -16,7 +16,7 @@ public import Perennial.Ghost.SavedProp
 noncomputable section
 
 namespace Perennial
-open Iris BI OFE CMRA ProofMode
+open Iris BI OFE ORA ProofMode
 open Iris.Std (PartialMap LawfulPartialMap)
 
 section auth_prop

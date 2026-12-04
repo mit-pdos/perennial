@@ -1,0 +1,18 @@
+# What `crypto/internal/fips140/drbg` reaches: the mode (`Enabled`, `debug`, set by `init.0` from
+# the `fips140` GODEBUG setting, which panics on an unknown value) and `CAST`, replaced by its Go
+# model (goose/model/overlay/crypto/internal/fips140, whose MODEL: comment says why it has at least
+# Go's behaviours). `fatal` (`go:linkname` to the runtime's `fatal`, no Go body) is not translated.
+translate = ["!*", "Enabled", "debug", "init.0", "CAST"]
+imports = ["!*", "crypto/internal/fips140deps/godebug", "strings"]
+
+# `stuck`, an addition of the model: a primitive stub, internal/gomodel.Stuck's model
+# (TrustedCode/crypto/internal/fips140.lean).
+trusted = ["stuck"]
+
+[[skip]]
+names = ["failfipscast"]
+reason = "godebug.Value of a constant undocumented name (\"#failfipscast\"): reads the GODEBUG setting; cannot panic (an undocumented name is not looked up in internal/godebugs); no effect beyond the variable and internal/godebug's own cache; its readers (CAST and PCT, past their Enabled check) are not translated"
+
+[model]
+dir = "goose/model/overlay/crypto/internal/fips140"
+replaces = ["CAST"]

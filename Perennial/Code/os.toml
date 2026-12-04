@@ -15,7 +15,8 @@
 #   runtime poller and `SetFinalizer`.
 # * `runtime_beforeExit` (a `go:linkname` into the runtime's `os_beforeExit`, which `Exit` calls):
 #   nothing.
-# `Exit` is translated, over `syscall.Exit` (TrustedCode/syscall.lean).
+# `Exit` is translated, over `syscall.Exit` (TrustedCode/syscall.lean); `Getenv`, over
+# `internal/testlog.Getenv` and `syscall.Getenv` (a Go model, `goose/model/overlay/syscall`).
 # `Stdin` is skipped (below).
 translate = ["!*",
   "ErrProcessDone", "errProcessReleased", "ErrNoHandle",
@@ -27,7 +28,7 @@ translate = ["!*",
   "ErrNoDeadline", "ErrDeadlineExceeded", "errNoDeadline", "errDeadlineExceeded",
   "pollCopyFileRange", "pollSplice",
   "Args", "init.0",
-  "Exit",
+  "Exit", "Getenv",
 ]
 trusted = ["runtime_args", "Stdout", "Stderr", "runtime_beforeExit"]
 

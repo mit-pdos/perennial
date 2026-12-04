@@ -1,10 +1,12 @@
 /-
 Shared definitions of the proofs of `internal/testlog`: its `isPkgInit` (the flag `panicOnExit0`,
-which `os.Exit` reads through `PanicOnExit0`, is false under its mutex).
+which `os.Exit` reads through `PanicOnExit0`, is false under its mutex; the test logger `logger`,
+which `os.Getenv` reads through `Getenv`, is nil).
 -/
 module
 
 public import Perennial.Proof.sync.Base
+public import Perennial.Proof.sync.atomic.Base
 public import Perennial.Code.internal.testlog
 public import Perennial.GeneratedProof.internal.testlog
 
@@ -26,14 +28,16 @@ variable [sem : go.Semantics]
 variable [package_sem : internal.testlog.Assumptions]
 
 /-- The package-initialized state: `panicOnExit0.mu` is a mutex whose invariant holds
-`panicOnExit0.val ↦ false`. Only `SetPanicOnExit0` (not translated: the `testing` package calls it
-during a test run) sets the flag; a program verified with this fact never does. A test binary
-does, so there `os.Exit(0)` panics (`goose/model/runtime/exit_test.go`): the fact is about a
-program's start, not a test binary's. -/
+`panicOnExit0.val ↦ false`, and `logger` is nil for good. Only `SetPanicOnExit0` and `SetLogger`
+(not translated: the `testing` package calls them during a test run) set the flag and the logger;
+a program verified with this fact never does. A test binary does, so there `os.Exit(0)` panics
+(`goose/model/runtime/exit_test.go`) and `os.Getenv` reports its key to the test logger: the fact
+is about a program's start, not a test binary's. -/
 abbrev isInit : IProp GF :=
-  sync.isMutex (structFieldRef «struct#03d5a6ce» go!"mu" (globalAddr panicOnExit0))
-    (typedPointsto (structFieldRef «struct#03d5a6ce» go!"val" (globalAddr panicOnExit0)) false
-      (DFrac.own 1))
+  iprop(sync.isMutex (structFieldRef «struct#03d5a6ce» go!"mu" (globalAddr panicOnExit0))
+      (typedPointsto (structFieldRef «struct#03d5a6ce» go!"val" (globalAddr panicOnExit0)) false
+        (DFrac.own 1)) ∗
+    sync.atomic.ownPointer (T' := Interface) (globalAddr logger) DFrac.discard null)
 
 instance isPkgInit_inst : IsPkgInit (IProp GF) pkg_id.internal.testlog :=
   define_is_pkg_init isInit

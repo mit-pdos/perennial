@@ -251,6 +251,7 @@ class UntypedIntSemantics [GoSemanticsFunctions] : Prop where
   underlying_untyped_int : go.untypedInt ↓u go.untypedInt
   neg_untyped_int (v : Int) : ⟦GoUnOp GoNeg go.untypedInt, #v⟧ ⤳ #(-v)
   pos_untyped_int (v : Int) : ⟦GoUnOp GoPos go.untypedInt, #v⟧ ⤳ #v
+  complement_untyped_int (v : Int) : ⟦GoUnOp GoComplement go.untypedInt, #v⟧ ⤳ #(-v - 1)
 
   convert_untyped_int_to_int (v : Int) : ⟦Convert go.untypedInt go.int, #v⟧ ⤳[under] #(W64 v)
   convert_untyped_int_to_int64 (v : Int) : ⟦Convert go.untypedInt go.int64, #v⟧ ⤳[under] #(W64 v)
@@ -266,6 +267,7 @@ class UntypedIntSemantics [GoSemanticsFunctions] : Prop where
     ⟦Convert go.untypedInt go.string, #v⟧ ⤳[under] #(go.runeString v)
 
 attribute [instance] UntypedIntSemantics.underlying_untyped_int UntypedIntSemantics.neg_untyped_int UntypedIntSemantics.pos_untyped_int
+  UntypedIntSemantics.complement_untyped_int
   UntypedIntSemantics.convert_untyped_int_to_int UntypedIntSemantics.convert_untyped_int_to_int64
   UntypedIntSemantics.convert_untyped_int_to_int32 UntypedIntSemantics.convert_untyped_int_to_int16
   UntypedIntSemantics.convert_untyped_int_to_int8 UntypedIntSemantics.convert_untyped_int_to_uint
@@ -273,7 +275,8 @@ attribute [instance] UntypedIntSemantics.underlying_untyped_int UntypedIntSemant
   UntypedIntSemantics.convert_untyped_int_to_uint32
   UntypedIntSemantics.convert_untyped_int_to_uint16 UntypedIntSemantics.convert_untyped_int_to_uint8
   UntypedIntSemantics.convert_untyped_int_to_string
-export UntypedIntSemantics (underlying_untyped_int neg_untyped_int pos_untyped_int convert_untyped_int_to_int
+export UntypedIntSemantics (underlying_untyped_int neg_untyped_int pos_untyped_int
+  complement_untyped_int convert_untyped_int_to_int
   convert_untyped_int_to_int64 convert_untyped_int_to_int32 convert_untyped_int_to_int16
   convert_untyped_int_to_int8 convert_untyped_int_to_uint convert_untyped_int_to_uint64
   convert_untyped_int_to_uint32 convert_untyped_int_to_uint16 convert_untyped_int_to_uint8
@@ -1267,15 +1270,15 @@ class PredeclaredSemantics [GoSemanticsFunctions] : Prop where
 
   len_underlying (t : go.GoType) : functions len [t] = functions len [underlying t]
   cap_underlying (t : go.GoType) : functions cap [t] = functions cap [underlying t]
-  clear_underlying (t : go.GoType) : functions clear [t] = functions clear [underlying t]
-  copy_underlying (t : go.GoType) : functions copy [t] = functions copy [underlying t]
   delete_underlying (t : go.GoType) : functions delete [t] = functions delete [underlying t]
   make3_underlying (t : go.GoType) : functions make3 [t] = functions make3 [underlying t]
-  make2_underlying (t : go.GoType) : functions make2 [t] = functions make2 [underlying t]
-  make1_underlying (t : go.GoType) : functions make1 [t] = functions make1 [underlying t]
 
-  min_unfold (n : Nat) (t : go.GoType) : FuncUnfold min (List.replicate n t) (min.impl t n)
-  max_unfold (n : Nat) (t : go.GoType) : FuncUnfold max (List.replicate n t) (max.impl t n)
+  /-- `min(x, y)` at a type `t`: two arguments only. A function value is a closure
+  (`intoVal_unfold_func`) and `min.impl t n` is one only at `n = 2` (`LitPoison` otherwise), so
+  a call with another number of arguments has no rule (stuck). -/
+  min_unfold (t : go.GoType) : FuncUnfold min [t, t] (min.impl t 2)
+  /-- `max(x, y)` at a type `t`: two arguments only, as `min_unfold`. -/
+  max_unfold (t : go.GoType) : FuncUnfold max [t, t] (max.impl t 2)
   panic_unfold : FuncUnfold panic [] panic.impl
 
   [unsafe_sem : unsafe.Semantics]
@@ -1356,8 +1359,8 @@ attribute [instance] PredeclaredSemantics.alloc_predeclared PredeclaredSemantics
   PredeclaredSemantics.type_repr_empty_struct
 export PredeclaredSemantics (alloc_predeclared load_predeclared store_predeclared
   alloc_plain_scalar load_plain_scalar store_plain_scalar bytes_to
-  predeclared_underlying plain_scalar_underlying len_underlying cap_underlying clear_underlying copy_underlying
-  delete_underlying make3_underlying make2_underlying make1_underlying min_unfold max_unfold panic_unfold
+  predeclared_underlying plain_scalar_underlying len_underlying cap_underlying
+  delete_underlying make3_underlying min_unfold max_unfold panic_unfold
   unsafe_sem comparable_bool go_eq_bool underlying_bool go_zero_val_bool go_unop_not_bool
   untypedInt_semantics int_semantics int64_semantics int32_semantics int16_semantics
   int8_semantics uint_semantics uint64_semantics uint32_semantics uint16_semantics

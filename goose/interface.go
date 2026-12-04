@@ -90,13 +90,15 @@ func translatePackage(pkg *packages.Package, config declfilter.FilterConfig, con
 			"could not load package %v:\n%v", pkg.PkgPath,
 			pkgErrors(pkg.Errors))
 	}
-	ctx := NewPkgCtx(pkg, util.ExtendFilter(pkg, config, models.Filter(pkg, declfilter.New(config))))
+	ctx := NewPkgCtx(pkg, util.ExtendFilter(pkg, config, declfilter.New(config)))
 	ctx.configDir = configDir
 	f := ctx.initFile(pkg, config)
 	if errs := ctx.checkSkipConfig(pkg, config); len(errs) != 0 {
 		return f, errors.Wrap(MultipleErrors(errs), "conversion failed")
 	}
 	preDecls, decls, errs := ctx.files(pkg.Syntax)
+	errs = append(errs, ctx.checkModelLayouts(pkg.Syntax, models)...)
+	errs = append(errs, ctx.checkModelDecls(pkg.Syntax, models)...)
 
 	f.PreHeaderDecls = preDecls
 	f.Decls = decls

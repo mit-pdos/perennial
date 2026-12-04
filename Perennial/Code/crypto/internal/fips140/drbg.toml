@@ -1,0 +1,10 @@
+# What `crypto/internal/rand` reaches: `Read` (`fips140.Enabled` false: `sysrand.Read`; the CTR_DRBG
+# branch calls `Counter`'s methods and `getEntropy`, not translated: stuck), `DefaultReader`, the
+# variables `Read` reads, and `init.0` (the CTR_DRBG self-test, through `fips140.CAST`).
+translate = ["!*", "Read", "DefaultReader", "testingReader", "drbgInstance", "drbgPool", "init.0",
+  "SeedSize", "maxRequestSize"]
+imports = ["!*", "bytes", "crypto/internal/fips140", "crypto/internal/sysrand", "errors", "io", "sync",
+  "sync/atomic"]
+
+# translate the definitions of all type declarations goose supports
+translate_types = true

@@ -141,20 +141,45 @@ func formatInt(neg bool, mag uint64, width int) string {
 	return digits
 }
 
-func formatHex(neg bool, mag uint64) string {
+// hexVerb: at format[i], a '%': the hexadecimal directive that follows, %x or %X, or %0Nx or
+// %0NX with a width N of one or more digits, at most 10^6 (as intVerb reads %0Nd): its width (0
+// for none), whether its digits are upper-case (%X), and the index after it.
+func hexVerb(format string, i int) (int, bool, int, bool) {
+	if i+1 < len(format) && (format[i+1] == 'x' || format[i+1] == 'X') {
+		return 0, format[i+1] == 'X', i + 2, true
+	}
+	if i+1 < len(format) && format[i+1] == '0' {
+		j := i + 2
+		var width int
+		for j < len(format) && '0' <= format[j] && format[j] <= '9' && width <= 1000000 {
+			width = width*10 + int(format[j]-'0')
+			j++
+		}
+		if j > i+2 && j < len(format) && (format[j] == 'x' || format[j] == 'X') && width <= 1000000 {
+			return width, format[j] == 'X', j + 1, true
+		}
+	}
+	return 0, false, 0, false
+}
+
+// formatHex: the hexadecimal of the integer of sign neg and magnitude mag, its digits upper-case
+// if upper, zero-padded to width as fmtInteger pads it (the sign counted in the width, before the
+// zeros), as formatInt pads the decimal.
+func formatHex(neg bool, mag uint64, width int, upper bool) string {
 	var digits string
 	for {
-		d := byte(mag % 16)
-		if d < 10 {
-			d = '0' + d
-		} else {
-			d = 'a' + (d - 10)
-		}
+		d := hexNibble(byte(mag%16), upper)
 		digits = string([]byte{d}) + digits
 		mag = mag / 16
 		if mag == 0 {
 			break
 		}
+	}
+	if neg {
+		width--
+	}
+	for len(digits) < width {
+		digits = "0" + digits
 	}
 	if neg {
 		return "-" + digits
@@ -185,12 +210,12 @@ func formatArg(format string, i int, x any) (string, int, bool) {
 			return s, i + 2, true
 		}
 	}
-	if i+1 < len(format) && format[i+1] == 'x' {
+	if hw, upper, hnext, hok := hexVerb(format, i); hok {
 		neg, mag, ok := anyIntArg(x)
 		if !ok {
 			return "", 0, false
 		}
-		return formatHex(neg, mag), i + 2, true
+		return formatHex(neg, mag, hw, upper), hnext, true
 	}
 	width, next, ok := intVerb(format, i)
 	if !ok {

@@ -217,13 +217,15 @@ class MapSemantics [GoSemanticsFunctions] : Prop where
        InternalMapCheckKey key_type "k" ;;
        if: "m" =⟨go.MapType key_type elem_type⟩ #map.nil then #()
        else Store "m" (InternalMapDelete key_type (Read "m", "k")) : val)
-  make2_map (key_type elem_type : go.GoType) :
-    FuncUnfold go.make2 [go.MapType key_type elem_type]
+  /-- Applies at any type whose underlying type is a map. -/
+  make2_map {t key_type elem_type : go.GoType} [t ↓u go.MapType key_type elem_type] :
+    FuncUnfold go.make2 [t]
     (λ: "len",
        Alloc (InternalMapMake (GoZeroVal elem_type #())) : val)
-  make1_map (key_type elem_type : go.GoType) :
-    FuncUnfold go.make1 [go.MapType key_type elem_type]
-    (λ: <>, FuncResolve go.make2 [go.MapType key_type elem_type] #() #(W64 0) : val)
+  /-- Applies at any type whose underlying type is a map. -/
+  make1_map {t key_type elem_type : go.GoType} [t ↓u go.MapType key_type elem_type] :
+    FuncUnfold go.make1 [t]
+    (λ: <>, FuncResolve go.make2 [t] #() #(W64 0) : val)
   /-- Go's `len` works on any type whose underlying type is a map, so (like
   `len_slice`/`len_chan`) this takes `[t ↓u go.MapType key_type elem_type]`
   rather than only a literal `go.MapType key_type elem_type`; otherwise `len(m)`

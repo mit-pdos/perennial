@@ -1,0 +1,5 @@
+translate = ["!*", "counter", "counter.*", "W", "W.Get"]
+
+[model]
+dir = "goose/testdata/models/modelwhole"
+replaces = ["*"]

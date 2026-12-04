@@ -59,6 +59,7 @@ theorem goose_adequacy_init [hPre : GooseGpreS GF] (Hcompat : GooseInitCompat) (
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗
@@ -90,6 +91,7 @@ theorem goose_crash_adequacy_init [hPre : GooseGpreS GF] (Hcompat : GooseInitCom
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState ={⊤}=∗ P hG.goose_localGS)
@@ -97,6 +99,7 @@ theorem goose_crash_adequacy_init [hPre : GooseGpreS GF] (Hcompat : GooseInitCom
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ P hG.goose_localGS -∗ threadTok ={⊤}=∗
         WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ v⌝ }} ∗
         ∀ L' : GooseLocalGS GF, crashed (hC := hG.goose_localGS.goose_crashGS) -∗
@@ -171,6 +174,7 @@ theorem goose_dist_crash_adequacy_init [hPre : GooseGpreS GF] (Hcompat : GooseIn
       threadBound GF = T →
       ∀ (i : Nat) (e : Expr) (σ : state), es[i]? = some (e, σ) →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ P i hG.goose_localGS -∗ threadTok ={⊤}=∗
         WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ i v⌝ }} ∗
         ∀ L' : GooseLocalGS GF, crashed (hC := hG.goose_localGS.goose_crashGS) -∗
@@ -210,6 +214,7 @@ theorem goose_dist_mixed_crash_adequacy_init [hPre : GooseGpreS GF]
       threadBound GF = T →
       ∀ (i : Nat) (e : Expr) (σ : state), crashing[i]? = some (e, σ) →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ P i hG.goose_localGS -∗ threadTok ={⊤}=∗
         WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ i v⌝ }} ∗
         ∀ L' : GooseLocalGS GF, crashed (hC := hG.goose_localGS.goose_crashGS) -∗

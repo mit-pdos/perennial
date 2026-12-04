@@ -63,9 +63,10 @@ theorem fmt.SprintfOutB.strs_inv {B : GoInterface → Option fmt.Lent} {c : w8} 
     obtain ⟨hii, -⟩ := List.cons.inj hA
     cases hii
     exact absurd hz.isIntArgType hni
-  | hex _ ii' _ _ _ _ _ =>
-    have h2 := (List.cons.inj (List.cons.inj hF).2).1
-    rcases hc with rfl | rfl <;> exact absurd h2 (by decide)
+  | hex _ _ _ _ ii' _ _ _ _ hz _ =>
+    obtain ⟨hii, -⟩ := List.cons.inj hA
+    cases hii
+    exact absurd hz.isIntArgType hni
   | bytesS ii' _ _ _ _ hty' _ _ =>
     obtain ⟨hii, -⟩ := List.cons.inj hA
     cases hii

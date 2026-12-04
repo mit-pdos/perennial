@@ -4,6 +4,7 @@ The proof of `internal.gomodel.initialize'`.
 module
 
 public import Perennial.Spec.internal.gomodel.initialize
+public import Perennial.Spec.«unsafe».initialize
 
 @[expose] public section
 
@@ -20,7 +21,8 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : internal.gomodel.Assumptions]
 
-theorem internal.gomodel.initialize'.wp_proof :
+theorem internal.gomodel.initialize'.wp_proof
+    (wp_unsafe_initialize : «unsafe».initialize'.spec (GF := GF) (hG := hG)) :
     internal.gomodel.initialize'.spec (GF := GF) (hG := hG) := by
   intro get_is_pkg_init Hinit
   wp_start as Hown
@@ -28,6 +30,7 @@ theorem internal.gomodel.initialize'.wp_proof :
   iframe Hown
   iintro Hown
   wp_auto
+  wp_apply wp_unsafe_initialize _ Hinit.2.1 $$ Hown with ⟨Hown, #Hunsafe⟩
   iframe Hown
   is_pkg_init_finish
 

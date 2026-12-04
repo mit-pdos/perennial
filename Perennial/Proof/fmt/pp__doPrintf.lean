@@ -229,7 +229,7 @@ theorem fmt.pp.doPrintf.wp_proof
         _root_.and_self, ite_true, hsl]
       wp_auto
       wp_apply wp_DecodeRuneInString as %r %size %Hd
-      obtain ⟨rfl, rfl⟩ := Hd.2 _ _ rfl (by decide)
+      obtain ⟨rfl, rfl⟩ := Hd.2.1 _ _ rfl (by decide)
       rw [decide_eq_true (show true = decide (W32 (uint.nat (W8 37) : Int) = W32 37) by decide)]
       wp_auto
       wp_apply wp_writeByte $$ Hbuf as Hbuf
@@ -445,7 +445,7 @@ theorem fmt.pp.doPrintf.wp_proof
             _root_.and_self, ite_true, hslK]
           wp_auto
           wp_apply wp_DecodeRuneInString as %r %size %Hd
-          obtain ⟨rfl, rfl⟩ := Hd.2 _ _ rfl h128
+          obtain ⟨rfl, rfl⟩ := Hd.2.1 _ _ rfl h128
           obtain ⟨hw37, hw119, hw118⟩ := fmt.verb_runes (Or.inl (fmt.DirOk_verb hdok))
           have hanz : sint.Z argNum < sint.Z args_sl.len := by word
           rw [decide_eq_false (show ¬ (true = decide (W32 (uint.nat v : Int) = W32 37)) from
@@ -629,7 +629,7 @@ theorem fmt.pp.doPrintf.wp_proof
         _root_.and_self, ite_true, hslK]
       wp_auto
       wp_apply wp_DecodeRuneInString as %r %size %Hd
-      obtain ⟨rfl, rfl⟩ := Hd.2 _ _ rfl h128
+      obtain ⟨rfl, rfl⟩ := Hd.2.1 _ _ rfl h128
       obtain ⟨hw37, hw119, hw118⟩ := fmt.verb_runes hav
       have hanz : sint.Z argNum < sint.Z args_sl.len := by word
       rw [decide_eq_false (show ¬ (true = decide (W32 (uint.nat v : Int) = W32 37)) from

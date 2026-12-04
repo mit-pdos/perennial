@@ -84,12 +84,14 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 
 - **Field and element addresses through nil do not panic (unsound).** `&p.f`, `&a[i]` and
   slicing through a nil pointer are defined in the model (`structFieldRef_step`,
-  `index_ref_array`, `slice_array_step`, `fullSlice_array_step_pure`), while Go panics. So
+  `Golang/Defn/PostLang.lean:424-429`, with its FIXME; `index_ref_array`, `slice_array_step`,
+  `fullSlice_array_step_pure`, `Golang/Defn/Array.lean:92,141,150`), while Go panics. So
   `p.z` with `p` nil and `z` of zero size loads a value where Go panics. The fix makes
   every pure step through a field address need `l ≠ null`, so it touches many proofs.
+  (mit-pdos/perennial#638, item S9b.)
 
 - **Calling a nil function does not panic (unsound).** A nil function value is
-  `func.nil`, a lambda whose body is `Poison` (`GooseLang/Lang.lean`), and goose
+  `func.nil`, a lambda whose body is `Poison` (`GooseLang/Lang.lean:381`), and goose
   translates a call of a function value to a plain application. So the call returns
   `Poison` where Go panics, and a call whose result is discarded continues:
 
@@ -100,7 +102,20 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   ```
 
   Fix: make the application of `func.nil` stuck (a nil check in the translation of a
-  call of a function value, or a stuck body for `func.nil`).
+  call of a function value, or a stuck body for `func.nil`). (mit-pdos/perennial#638,
+  item S9a.)
+
+## Predeclared functions
+
+- **`min` and `max` with other than two arguments have no rule (incomplete, sound).** Go
+  allows one or more arguments (spec, "Min and max": `min(x)`, `max(x, y, 10)`). goose emits
+  `FuncResolve go.min [t, …]` with one type per argument (`goose/goose.go:1028-1040`), but
+  the semantics unfolds `min`/`max` only at two (`min_unfold`/`max_unfold`,
+  `Golang/Defn/Predeclared.lean:1273-1278`; `min.impl`/`max.impl`, lines 38-46, are closures
+  only at two), so `functions go.min [t]` is unspecified and a proof cannot get past such a
+  call. A rule at every arity made the semantics inconsistent (#718); the regression test is
+  `Perennial/Tests/MinMaxArity.lean`. Workaround in the Go code: nest two-argument calls
+  (`max(max(x, y), 10)`).
 
 ## Defer
 
@@ -268,6 +283,46 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   type, `TypeOfEq`). Refusing such
   types would reject common code (`struct{ mu sync.Mutex; … }`); modelling it means
   qualifying field names everywhere.
+  Conversions inherit it: the model converts between `struct{ x int }` of two packages, and
+  between pointers to them (`is_convert_underlying_same`, `convert_pointer_same_underlying`,
+  which `reflect`'s `ConvertAt`, an operation of the reflection extension
+  `GooseLang/Ext/Reflect/Impl.lean`, reaches at run-time types), where Go rejects the conversion:
+  ```go
+  // package p: type T struct{ x int }; func Mk() any { return struct{ x int }{} }
+  // package q: type U struct{ x int }
+  _ = q.U(p.T{})           // compile error in Go (p.T's and q.U's fields are different names)
+  reflect.ValueOf(p.Mk()).Convert(reflect.TypeOf(q.U{})) // Go: panics; the model converts
+  ```
+  No proof reaches it (static conversions type-check, so goose never emits one between such
+  types; the reflection proofs do not convert such values). Goose would qualify unexported field
+  names (with their package) when a proof needs it. The same root cause as the type-assertion
+  gap reported on etcd-grove#40 (such anonymous struct types are one type in Lean); found with
+  the `Convert` narrowing of etcd-grove#59.
+- **`error` and `interface{ Error() string }` are one type (unsound).** In Go they are
+  different types (`error` is a predeclared defined type); the model has one
+  (`go.error` is `InterfaceType [Error() string]`), so a type assertion between types that
+  differ only there succeeds, and so does `TypeOfEq`; `reflect.TypeOf`'s identity (tokens are
+  compared by `==` of their dynamic types) inherits it:
+  ```go
+  var e any = (*error)(nil)
+  _, ok := e.(*interface{ Error() string }) // Go: false; the model: true
+  _ = reflect.TypeOf((*error)(nil)) == reflect.TypeOf((*interface{ Error() string })(nil)) // Go: false; the model: true
+  ```
+  Conversions inherit it: a composite type that names `error` is the same Lean type as the one
+  that names `interface{ Error() string }` there, so `convert_same`, `is_convert_underlying_same`,
+  `convert_pointer_same_underlying` and the channel rules convert between them, which
+  `reflect`'s `ConvertAt` reaches at run-time types:
+  ```go
+  type E = interface{ Error() string }
+  _ = []E([]error{})       // compile error in Go; also **error, map[int]error, func() error
+  _ = (<-chan E)(make(chan error))                          // compile error in Go
+  reflect.ValueOf([]error{}).Convert(reflect.TypeOf([]E{})) // Go: panics
+  ```
+  The type-assertion part predates `reflect`'s model. The conversion part is reached only through
+  `ConvertAt`, which builds conversions from run-time types: goose emits only conversions that
+  type-check, so no static conversion is between such types. The fix, `error` as a named
+  predeclared type, is its own semantics change, to make if a reflect-using proof needs
+  conversions through `error`-typed composites.
 - **Conversions that involve struct tags are stuck (incomplete, sound).** Every field
   declaration carries its tag (`go.field_decl.Field name type tag`, empty when absent;
   `go.FieldDecl name type` is the untagged shorthand), and goose writes the tags of an unnamed
@@ -310,6 +365,32 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   `docs/design/unsafe-memory.md`), and an `unsafe.Add` whose result leaves the heap's range
   `[0, maxAddr]` is stuck (so the model never wraps an address, where gc would). The owner's decision of 2026-10-29: "If the real
   program runs into that problem, it'll be very obvious".
+- **Package-variable layout is the same on every machine and every incarnation (unsound,
+  accepted for now; perennial#721).**
+  - **The model:** a package variable's address is `globalAddr`
+    (`GoSemanticsFunctions`, `Golang/Defn/PostLang.lean:61-62`, reached through `go.Semantics`),
+    and `GlobalVarAddr v` steps to `#(globalAddr v)` (`PostLang.lean:422`). A distributed top-level
+    theorem fixes one `go.Semantics` for all its machines, and a crash keeps it, so every machine and
+    every restart places each package variable at the same address, and in the same relative layout.
+  - **gc:** the relative layout is fixed within one binary, but it differs between binaries. The
+    linker removes unreferenced variables and packs the rest, so different `main`s, versions or build
+    flags lay variables out differently. Under `-buildmode=pie` the absolute addresses also change
+    on every run.
+  - **How a program observes it:** a pointer moved past the end of one variable, compared with
+    another variable's address. `unsafe.Add(unsafe.Pointer(&G), 8) == unsafe.Pointer(&H)` is
+    `decide (globalAddr G +ₗ 8 = globalAddr H)` in the model, which is the same on every machine,
+    whereas in gc it depends on each binary's link. So two programs that exchange this bit and panic
+    when they disagree verify, but one of them panics in gc (go1.27.3 on linux/amd64, witness in
+    #721).
+  - **Not observable today:** numeric addresses. `uintptr` conversions are arbitrary
+    (`Predeclared.lean:905-906`), pointers can't be read as bytes, `fmt`'s `%p` and `reflect`'s
+    address accessors expose nothing, and no extension carries a `Loc`.
+  - **The invariant later rules must keep:** no rule may expose a `Loc`'s numeric value (a
+    deterministic `uintptr` conversion, `%p`, `reflect.Value.Pointer`/`UnsafeAddr`, a byte view of a
+    pointer) until `globalAddr` is per machine and per incarnation. With such a rule, the gap would
+    reach absolute addresses, and so restarts and ASLR.
+  - **The fixes** (per-machine `globalAddr`, or allocation provenance for pointer arithmetic) are
+    discussed in #721.
 - **Misaligned atomics are assumed not to tear (unsound, assumed).** The integer atomics
   (`LoadBytes`, `SwapBytes`, `AddBytes`, `CmpXchgBytes`, `GooseLang/Lang.lean`) act on their
   bytes in one atomic step at any address; alignment is not checked, so that typed points-tos
@@ -336,6 +417,45 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   1)`) get sequentially consistent byte semantics, which Intel does not promise when they
   are concurrent (assumption A3 of `docs/design/unsafe-memory.md`).
 
+## `reflect`
+
+`reflect` is a whole-package Go model (`goose/model/overlay/reflect`, from the real files) over
+the reflection primitives of `internal/reflectcore` (`TrustedCode/internal/reflectcore.lean`,
+the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
+
+- **Most of `reflect` has no behaviour yet (incomplete, sound).** Only `TypeOf`, `ValueOf`,
+  `Indirect`, `Kind.String`, `ChanDir.String`, `Type.Kind`, `Type.Elem` and
+  `Value.{Kind, Type, IsValid, IsNil, Elem, Interface, CanInterface, CanAddr, CanSet}` are
+  translated. Every other function and method, and every exported type other than `Kind`,
+  `ChanDir`, `Type`, `Value` and `ValueError`, is names-only (`unmodelled.go`, excluded by `translate`
+  in `Perennial/Code/reflect.toml`): a call has no semantics, so no proof gets past it.
+  - `Type.String` is names-only, so `Type.Elem` of a type with no element (real: `panic("reflect:
+    Elem of invalid type " + t.String())`) does not reach its panic.
+  - `valueMethodName` is names-only (real's walks the stack with `runtime.Callers`; `reflect`
+    does not import `runtime`, whose initializer is not modelled), so the panics of
+    `flag.mustBe`, `mustBeExported` and `mustBeAssignable` are not reached either. The panics
+    with a literal method name (`Value.IsNil` and `Value.Elem` of a wrong kind, `Value.Type` and
+    `Value.Interface` of the zero Value) are modelled.
+  - Method values (`flagMethod`, from `Value.Method`) are not modelled: `Value.Type` and
+    `Value.Interface` of one are stuck.
+  - Reflection on `reflect`'s own `Type` values is stuck: real's are `*rtype` pointers, the
+    model's are `rtype` structs, so `TypeOf` and `ValueOf` of one (`TypeOf(TypeOf(0))`, or
+    `Elem` of an interface holding one) call `gomodel.Stuck` rather than report the model's
+    kind.
+- **`==` on `Value`s that hold indirect values is false where gc may say true (sound).** gc's
+  `Value ==` compares the implementation's fields, and for a value stored indirectly (a type that
+  is not one pointer word: not a pointer, map, channel, func or unsafe.Pointer, a one-element
+  array of one, or a struct whose last field is one and whose other fields are zero-size) the
+  data pointer depends on gc's allocation: two `ValueOf(x)` of the same small integer may share
+  `runtime.staticuint64s`. The model's `ValueOf` boxes each indirect value in a new variable, so
+  two such `Value`s are never `==`. The documentation of `Value` says that `==` does not compare
+  the underlying values. Direct pointers, channels and unsafe.Pointers compare as in gc.
+- **`==` on `Value`s that hold a func or a map directly panics (incomplete, sound).** A direct
+  `Value` holds its data itself in the field `ptr` (an `any`), where gc holds the data word. For
+  a func or a map (or a one-element array or struct of one), `ptr`'s dynamic type is not
+  comparable, so `ValueOf(f) == ValueOf(f)`, or such a `Value` as a map key, is the run-time
+  panic of comparing an uncomparable interface (stuck), where gc compares the words.
+
 ## Floats
 
 - **Fused multiply-add (unsound).** The Go spec ("Floating-point operators") lets an
@@ -351,6 +471,22 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 
   An explicit conversion (`float64(x*y) + z`) prevents the fusion in Go; the model cannot
   tell the two apart.
+- **`min`/`max` on floats get NaN and negative zero wrong (unsound; issue pending).** Go's
+  spec ("Min and max") makes the result NaN if any argument is NaN, and `-0.0` smaller than
+  `0.0`. The model's `min.impl t 2` is `if x < y then x else y` and `max.impl t 2` is
+  `if x > y then x else y` (`Golang/Defn/Predeclared.lean:38-46`), at every type, and float
+  `<`/`>` are false on NaN and on `±0` (`lt_float64`, `gt_float64`, lines 1061-1065):
+
+  ```go
+  nan, negz := math.NaN(), math.Copysign(0, -1)
+  min(nan, 1.0)  // Go: NaN; model: 1
+  max(nan, 1.0)  // Go: NaN; model: 1
+  min(negz, 0.0) // Go: -0;  model: 0
+  max(0.0, negz) // Go: 0;   model: -0
+  ```
+
+  (the other argument orders agree). No translated code or proof uses `min`/`max` at a float
+  type today.
 - **Explicit conversion of a constant to a type parameter (differs from gc).** gc's explicit
   conversion `T(c)` of a constant `c` to a type parameter `T` converts `c` at its default
   type: an untyped float constant is rounded to `float64` first (as go/types records it). The
@@ -388,6 +524,29 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   runtime-provided setenv hook is to be stuck on the key `GODEBUG` (as
   `TrustedCode/crypto/fips140.lean` fixes its own GODEBUG setting for the run). A model of
   `Setenv` that lets `GODEBUG` change would make this entry unsound.
+
+## log
+
+- **`log.Printf` and `log.Println` do nothing: they read no operand and run no method of one
+  (unsound, accepted).** Go's `log.Printf(format, v...)` formats its operands with
+  `fmt.Appendf` before writing the line (`log/log.go`), and `fmt` reads each operand, through
+  pointers and into struct fields and slice elements at the verbs' depth, and calls an
+  operand's `Error`, `String`, `Format` or `GoString` method when it has one. The models
+  (`TrustedCode/log.lean`, `Printf.impl`, `Println.impl`) are `λ: "format" "vs", #()` and
+  `λ: "vs", #()`, so a proof over them needs no ownership of the printed values and never runs
+  those methods. A data race between a print and a write to a printed value, or a `String`
+  method that blocks or has an effect, can verify while Go races, blocks or does the effect
+  (a panic in such a method `fmt` recovers and prints as `%!v(PANIC=...)`):
+  ```go
+  type T struct{}
+  func (T) String() string { select {} }
+  func main() { log.Printf("%v", T{}); println("done") } // Go: never prints (fatal error: all goroutines are asleep - deadlock!, tested go1.27.3); the model: prints "done"
+  ```
+  Tolerated as a known limitation (2026-11-30): proofs about printing and logging are low
+  priority. A proof does rely on it: etcd-grove's dsverify craq challenge run `craq-s5-2`
+  proves `craq_remote_robust` through these models (etcd-grove issues 71 and 56). Proofs that
+  need the real behaviour state it as a trust-boundary spec that takes the operands'
+  ownership (etcd-grove's craq kit: `notes/axiom-review/dsv-fix6/log-logger-5.md`).
 
 ## Grove (`grove_ffi`)
 
@@ -532,6 +691,50 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   (`Ext/Grove/Adequacy.lean`) is fail-stop, and a verified Grove program is verified only
   for executions without crashes.
 
+## The environment at launch
+
+- **A removed GODEBUG setting with its old value stops the program before it starts
+  (unsound, an unmodelled launch condition).** gc's runtime refuses to run a program whose
+  `GODEBUG` environment variable gives a removed setting the value that selected the old
+  behaviour. Go 1.27.3's removed settings and their old values are `x509sha1=1`,
+  `tlskyber=0`, `gotypesalias=0`, `tlsunsafeekm=1`, `tlsrsakex=1`, `tls3des=1`,
+  `tls10server=1`, `x509keypairleaf=0` and `asynctimerchan=1` or `2`
+  (`internal/godebugs.Removed`, [`src/internal/godebugs/table.go:102-112`](https://github.com/golang/go/blob/go1.27.3/src/internal/godebugs/table.go#L102-L112));
+  another value of a removed setting is accepted. At startup `parsegodebug`
+  ([`src/runtime/runtime1.go:521-534`](https://github.com/golang/go/blob/go1.27.3/src/runtime/runtime1.go#L521-L534),
+  called from `schedinit` through `parseRuntimeDebugVars`) records the first such setting, and
+  `runtime.main`
+  ([`src/runtime/proc.go:220-225`](https://github.com/golang/go/blob/go1.27.3/src/runtime/proc.go#L220-L225))
+  ends the process with a fatal error after the runtime's own initializers and before any
+  other package's (`proc.go:269`) or `main.main`. The same setting in `go.mod`'s `godebug`
+  lines is refused by `cmd/go` at build time, so only the environment reaches this. Witness
+  (go1.27.3, linux/amd64):
+  ```go
+  var x = initX()
+  func initX() int { fmt.Println("package initializer ran"); return 1 }
+  func main() { fmt.Println("main ran", x) }
+  ```
+  ```
+  $ GODEBUG=x509sha1=1 ./prog
+  fatal error: removed GODEBUG "x509sha1" set to old value "1" in environment (https://go.dev/doc/godebug#go-124)
+
+  goroutine 1 [running, locked to thread]:
+  runtime.fatal(...)
+  	.../src/runtime/panic.go:1267 +0x74
+  runtime.main()
+  	.../src/runtime/proc.go:224 +0x2aa
+  $ echo $?
+  2
+  ```
+  (`GODEBUG=x509sha1=0` prints both lines.) The model has no process environment and no such
+  outcome: a program starts with its package initializers. So every adequacy and robustness
+  result holds only for processes launched without such a setting in `GODEBUG`; launched
+  with one, a program verified not to panic still ends with this fatal error. Like the
+  `fips140` setting (`TrustedCode/crypto/fips140.lean`, `godebugFips140`; `README.md`,
+  "Environment premise (GODEBUG `fips140`)"), it is a fact about the launch environment, not
+  about the program; unlike it, it is not a premise any theorem names. No proof is known to depend on it.
+  Found by an axiom review of etcd-grove (its issue 76).
+
 ## Program exit
 
 Not unsound (the model has more executions than Go), but easy to misread. `syscall.Exit`, and
@@ -554,6 +757,52 @@ forever:
 Witness: `goose/model/runtime/exit_test.go` (`TestExitEndsProgram`: after `os.Exit(3)` neither
 the deferred function nor the other goroutine runs, status 3). `README.md`, "Program exit", says
 the same.
+
+The Go model of `crypto/internal/sysrand.Read` (`goose/model/overlay/crypto/internal/sysrand`)
+ends the process the same way where Go's `Read` ends it with a fatal error
+(the runtime's `fatal`: status 2, no deferred function, no `recover`;
+`goose/model/cryptorand/cryptorand_test.go`, `TestFatalEndsProgram`): a failed read of the kernel's
+random source is a run the theorems count as safe. (The model calls `internal/gomodel.Exit(2)`,
+whose model is `syscall.Exit`'s, `AngelicExit`, so that the overlay imports no `syscall` and a
+program may translate a `syscall` of its own beside `crypto/rand`.) Other calls of the runtime's
+`fatal` (`crypto/rand.fatal`, `crypto/internal/fips140.fatal`) have no model: a call is stuck.
+
+## crypto/rand
+
+- **The bytes are arbitrary.** The model of the kernel's random source (`sysrand.Read`) writes
+  an arbitrary byte to each element: their distribution, and the uniqueness of what is drawn
+  from them (a UUID, a key), are not modelled, so no theorem says anything about them.
+- **Only the default reader is specified.** `crypto/rand.Read` is translated with both of Go's
+  branches, but its spec (and `crypto/internal/rand.defaultReader_readerOk`) holds only while
+  `Reader` holds the package's own reader (`crypto.rand.isInitialized`); a program that assigns
+  `crypto/rand.Reader` is outside the specs (Go's `Read` then ends the process on the replaced
+  reader's error, a call of the unmodelled `fatal`, stuck).
+- **FIPS 140-3 mode is stuck, not a panic, through `crypto/rand`.** `crypto/internal/fips140/check`'s
+  `init`, which with `purego` panics in FIPS 140-3 mode, is not run by the model; a package that
+  imports `crypto/rand` is initialized after `crypto/rand`, so the model is stuck in `drbg`'s `init`
+  (the Go model of `fips140.CAST`) before it. The specs take
+  `godebugFips140 = "" ∨ godebugFips140 = "off"` as a hypothesis.
+- **FIPS 140-3 mode through `crypto/fips140` (unsound, open).** `crypto/fips140`'s config cuts all
+  its imports (`Perennial/Code/crypto/fips140.toml`), so neither `crypto/internal/fips140`'s nor
+  `check`'s `init` runs when a package reaches them only through `crypto/fips140` (or `crypto/sha1`,
+  `crypto/sha256`, ... , which import it). Go initializes `check` before any such package's `init`
+  and panics there with `fips140=on`, `only` or `debug` (and in `crypto/internal/fips140`'s `init` for
+  an unknown value); the model goes on. Witness (`-tags purego`, `GODEBUG=fips140=on`: Go panics,
+  the model reaches the exit, a safe end):
+  ```go
+  // package p
+  import ("crypto/fips140"; "os")
+  var _ = fips140.Enforced
+  func init() { os.Exit(0) }
+  // package main: import (_ "a/p"; "crypto/rand"); func main() { ... }
+  ```
+  (With `p` importing only `os`, Go initializes `p` before `check` and exits too: no divergence.)
+  A theorem about such a program holds only for runs with the setting unset or `off`, but does not
+  say so unless its proof needed the condition. The fix is for `crypto/fips140` to import
+  `crypto/internal/fips140` (and its initialization specs to take the condition). Found by the
+  adversarial review of the `crypto/rand` change (2026-12-01).
+- **Not modelled:** the one-minute timer of `sysrand.Read` and its message on standard error, and
+  BoringCrypto builds (`README.md`, "Platform").
 
 ## The step bound of the adequacy theorems
 

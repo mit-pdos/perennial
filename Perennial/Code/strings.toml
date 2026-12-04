@@ -7,11 +7,13 @@
 # has no proof. `LastIndex`, `IndexByte` and `Cut` (over internal/stringslite and internal/bytealg).
 # `Index` (stringslite's), `IndexAny` (over `IndexRune` and the ASCII set), `IndexRune` (a Go model,
 # below) and `Count` (over `Index`, bytealg's `CountString` and utf8's `RuneCountInString`).
+# `EqualFold` (a Go model, below), over utf8's `DecodeRuneInString` and unicode's `SimpleFold`.
 translate = ["Builder", "Builder.*", "asciiSpace", "Compare", "HasPrefix", "HasSuffix", "Join", "maxInt", "TrimPrefix", "TrimSuffix", "NewReplacer",
   "LastIndex", "IndexByte", "Cut",
   "TrimLeft", "trimLeftByte", "trimLeftASCII", "makeASCIISet", "asciiSet.contains",
-  "Index", "IndexAny", "IndexRune", "Count", "Contains"]
-imports = ["!*", "internal/stringslite", "sync", "io", "internal/bytealg", "unicode/utf8", "internal/gomodel"]
+  "Index", "IndexAny", "IndexRune", "Count", "Contains", "ContainsAny", "Split",
+  "EqualFold"]
+imports = ["!*", "internal/stringslite", "sync", "io", "internal/bytealg", "unicode/utf8", "unicode", "internal/gomodel"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true
@@ -28,6 +30,7 @@ translate_types = true
 # `len(s) < 2^63-1`. gc cannot hold such a string (maxAlloc is 2^48). The model has no such
 # arithmetic; it is stuck on an empty `sep`. `IndexRune`
 # (its search for a non-ASCII rune is written with goto, which goose does not translate).
+# `EqualFold` (its ASCII loop leaves with a goto: the model breaks out with a flag).
 [model]
 dir = "goose/model/overlay/strings"
-replaces = ["Split", "Builder.copyCheck", "Builder.String", "Builder.Reset", "IndexRune"]
+replaces = ["Split", "Builder.copyCheck", "Builder.String", "Builder.Reset", "IndexRune", "EqualFold"]

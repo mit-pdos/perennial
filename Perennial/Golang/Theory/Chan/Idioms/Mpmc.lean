@@ -13,7 +13,7 @@ Notes:
   of `V` is `mset := gmap Pos positive` (untyped: a parameter `V` would break
   type class search for the `gmap` camera) (each `encode v` mapped to its positive
   multiplicity; canonical, so `=` is multiset equality), with union `•` and empty
-  `UCMRA.unit`; singletons are `msetSingleton v`, the multiset of a list is
+  `UORA.unit`; singletons are `msetSingleton v`, the multiset of a list is
   `listToMset`, and the union of a list of multisets is `msetSum`. The contribution camera is used at
   `A := Auth (gmap Pos positive)` (code `authR (gmapUR pos positiveR)`), and only
   fragments `◯ m` are stored (`msetFrag`).
@@ -37,7 +37,7 @@ noncomputable section
 
 namespace Perennial
 
-open Iris Iris.BI Iris.ProgramLogic Iris.Std OFE CMRA
+open Iris Iris.BI Iris.ProgramLogic Iris.Std OFE ORA
 
 /-! ## Multisets -/
 
@@ -49,24 +49,24 @@ variable {V : Type} [Pos.Countable V]
 
 def msetSingleton (v : V) : MSet := {[Pos.Countable.encode v := positive.one]}
 
-def listToMset (l : List V) : MSet := l.foldr (fun v acc => msetSingleton v • acc) UCMRA.unit
+def listToMset (l : List V) : MSet := l.foldr (fun v acc => msetSingleton v • acc) UORA.unit
 
 /-- `foldr (⊎) ∅`. -/
-def msetSum (ys : List (MSet)) : MSet := ys.foldr (· • ·) UCMRA.unit
+def msetSum (ys : List (MSet)) : MSet := ys.foldr (· • ·) UORA.unit
 
-instance mset_assoc : Std.Associative (α := MSet) (· • ·) := ⟨fun _ _ _ => CMRA.assoc.symm⟩
-instance mset_comm : Std.Commutative (α := MSet) (· • ·) := ⟨fun _ _ => CMRA.comm⟩
+instance mset_assoc : Std.Associative (α := MSet) (· • ·) := ⟨fun _ _ _ => ORA.assoc.symm⟩
+instance mset_comm : Std.Commutative (α := MSet) (· • ·) := ⟨fun _ _ => ORA.comm⟩
 
-@[simp] theorem mset_unit_r (a : MSet) : a • UCMRA.unit = a := CMRA.unit_right_id
-@[simp] theorem mset_unit_l (a : MSet) : UCMRA.unit • a = a := UCMRA.unit_left_id
+@[simp] theorem mset_unit_r (a : MSet) : a • UORA.unit = a := ORA.unit_right_id
+@[simp] theorem mset_unit_l (a : MSet) : UORA.unit • a = a := UORA.unit_left_id
 
 omit [Pos.Countable V] in
-@[simp] theorem msetSum_nil : msetSum ([] : List MSet) = UCMRA.unit := rfl
+@[simp] theorem msetSum_nil : msetSum ([] : List MSet) = UORA.unit := rfl
 omit [Pos.Countable V] in
 @[simp] theorem msetSum_cons (y : MSet) (ys : List MSet) : msetSum (y :: ys) = y • msetSum ys :=
   rfl
 
-@[simp] theorem listToMset_nil : listToMset ([] : List V) = UCMRA.unit := rfl
+@[simp] theorem listToMset_nil : listToMset ([] : List V) = UORA.unit := rfl
 @[simp] theorem listToMset_cons (v : V) (l : List V) :
     listToMset (v :: l) = msetSingleton v • listToMset l := rfl
 @[simp] theorem listToMset_app (l1 l2 : List V) :
@@ -86,7 +86,7 @@ abbrev msetFrag (m : MSet) : Auth (GMap Pos positive) := Auth.frag m
 theorem msetFrag_op (a b : MSet) : msetFrag (a • b) = msetFrag a • msetFrag b :=
   Auth.frag_op
 
-theorem msetFrag_unit : msetFrag (UCMRA.unit : MSet) = UCMRA.unit := rfl
+theorem msetFrag_unit : msetFrag (UORA.unit : MSet) = UORA.unit := rfl
 
 theorem msetFrag_inj {a b : MSet} (h : msetFrag a = msetFrag b) : a = b := Auth.frag_inj h
 
@@ -97,7 +97,7 @@ theorem mset_local_update (X Y Z : MSet) :
     (msetFrag X, msetFrag Y) ~l~> (msetFrag (X • Z), msetFrag (Y • Z)) := by
   have h := LocalUpdate.op_discrete (msetFrag X) (msetFrag Y) (msetFrag Z)
     (fun _ => by rw [← msetFrag_op]; exact msetFrag_valid _)
-  rwa [← msetFrag_op, ← msetFrag_op, CMRA.comm (x := Z), CMRA.comm (x := Z)] at h
+  rwa [← msetFrag_op, ← msetFrag_op, ORA.comm (x := Z), ORA.comm (x := Z)] at h
 
 end mset
 
@@ -121,7 +121,7 @@ theorem clients_own (γ : GName) (ys : List MSet) (hne : ys ≠ []) :
     | nil =>
       refine BigSepL.bigSepL_singleton.1.trans ?_
       unfold client
-      simp only [msetSum, List.foldr, List.length_cons, List.length_nil, CMRA.unit_right_id]
+      simp only [msetSum, List.foldr, List.length_cons, List.length_nil, ORA.unit_right_id]
       exact .rfl
     | cons y' ys' =>
       refine BigSepL.bigSepL_cons.1.trans ((sep_mono_right (ih (List.cons_ne_nil _ _))).trans ?_)
@@ -220,7 +220,7 @@ def inflightMset (s : ChanState V) : MSet :=
   | .Buffered buff => listToMset buff
   | .SndPending v | .SndCommit v => msetSingleton v
   | .Closed drain => listToMset drain
-  | _ => UCMRA.unit
+  | _ => UORA.unit
 
 /-- The `"Hclosed"` part of the MPMC invariant. -/
 def mpmcClosedPart (γ : MpmcNames) (s : ChanState V) : IProp GF :=
@@ -305,8 +305,8 @@ theorem start_mpmc (ch : Loc) (P : V → IProp GF) (R : MSet → IProp GF) (γ :
     (Hprod : n_prod > 0) (Hcons : n_cons > 0) :
     ⊢ isChan ch γ V -∗ ownChan γ V s ={⊤}=∗
       ∃ γmpmc, isMpmc γmpmc ch n_prod n_cons P R ∗
-        ([∗list] _k ↦ Q ∈ List.replicate n_prod (mpmcProducer γmpmc UCMRA.unit), Q) ∗
-        ([∗list] _k ↦ Q ∈ List.replicate n_cons (mpmcConsumer γmpmc UCMRA.unit), Q) := by
+        ([∗list] _k ↦ Q ∈ List.replicate n_prod (mpmcProducer γmpmc UORA.unit), Q) ∗
+        ([∗list] _k ↦ Q ∈ List.replicate n_cons (mpmcConsumer γmpmc UORA.unit), Q) := by
   have hs : s = .Buffered [] ∨ s = .Idle := by
     rcases s with (_ | ⟨_, _⟩) | _ | _ | _ | _ | _ | _ <;> simp_all
   iintro #Hch Hoc
@@ -319,7 +319,7 @@ theorem start_mpmc (ch : Loc) (P : V → IProp GF) (R : MSet → IProp GF) (γ :
   · inext
     rcases hs with rfl | rfl
     all_goals
-      iapply mpmcInv_intro ⟨γ, γsent, γrecv, γclosed⟩ n_prod n_cons P R _ UCMRA.unit UCMRA.unit
+      iapply mpmcInv_intro ⟨γ, γsent, γrecv, γclosed⟩ n_prod n_cons P R _ UORA.unit UORA.unit
         ⟨by simp [inflightMset], Hcons, Hprod⟩ $$ Hoc HsentAuth HrecvAuth [Hclosed] []
       · simp only [mpmcClosedPart]; iexact Hclosed
       · simp only [mpmcInvMatch]

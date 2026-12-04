@@ -660,12 +660,9 @@ gives its results (`sort.wp_Search`, `sort.wp_SearchInts`, `sort.wp_Find`, the
 ### Interfaces and method sets (`Golang/Defn/MethodSet.lean`, `Golang/Theory/TypeSet.lean`)
 
 A conversion to an interface, a type assertion `x.(I)` / `x.(I)` with `ok`, and
-`errors.As`'s target check depend on `go.typeSetContains t I`: whether the dynamic type
-`t` implements `I`. So does `errors.As`'s match (its Go model's one reflection operation,
-`AsAssign`, `go.InterfaceSemantics.as_assign_step`): an error matches an interface target type
-it implements; a non-interface target type `T`, only when its type is `T`, which the semantics
-decides for a named `T` or a pointer to one (`go.identByName`), or when the underlying types
-differ (no match); elsewhere it is stuck. Its method elements are decided by `methodSet t`, which the semantics
+`errors.As`'s target check and match (the model of `internal/reflectlite`'s `Implements` and
+`AssignableTo`, a type assertion through `internal/reflectcore.AssertOk`) depend on
+`go.typeSetContains t I`: whether the dynamic type `t` implements `I`. Its method elements are decided by `methodSet t`, which the semantics
 constrains by `go.MethodSetIs t ms` facts: goose emits, for every named type `T` of a
 translated package (translated, types-only or axiomatized alike), the method sets of `T`
 and `*T` as the Go type checker computes them (fields `method_set`, `ptr_method_set` of
@@ -1063,6 +1060,7 @@ theorem goose_adequacy [hPre : GooseGpreS GF] (N T : Nat)
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗
@@ -1081,9 +1079,15 @@ A client chooses `N` and discharges the premises its proof makes about it from
 
 ```
   goose_adequacy (2 ^ 64) T e σ g φ hφ Hinitg Hinit
-    (@fun hG HN _ Hlctx => Hwp (hG := hG) (Nat.le_of_eq HN) Hlctx) n κs t2 σ2 Hsteps Hn
+    (@fun hG HN _ Hlctx Henv => Hwp (hG := hG) (Nat.le_of_eq HN) Hlctx Henv) n κs t2 σ2 Hsteps Hn
     Hthreads Hlive
 ```
+
+Every adequacy theorem hands the WP of a node (of each generation, for the crash theorems) the
+node's Go context, `hG.goose_localGS.goose_go_local_context = σ.goState.goLctx`, and its
+environment, `hG.goose_localGS.goose_env = σ.env`: `goEnv k` (`Lifting.lean`), the value
+`GetEnv k` returns (`wp_GetEnv`; `os.Getenv`'s spec), is then `σ.env k`, so a theorem's premise on
+the machine's initial `σ.env` reaches the proof.
 
 where `Hwp` is the client's WP proof under the premise `receiptBound GF ≤ 2 ^ 64`.
 The result holds for executions of fewer than `2^64` steps. Since there is
@@ -1349,8 +1353,10 @@ and the example `Perennial/Proof/github_com/mit_pdos/perennial/goose/testdata/ex
 
 A crash kills every thread of the node and restarts it with a boot program;
 `Crash σ σ'` gives the restart's local state: any heap, the same Go context,
-no package initialized, one thread, and each extension's local state crashed
-by its `ExtSemantics.crash`. The global state is kept. There is no crash WP:
+no package initialized, one thread, the same environment (`Crash.env`: the
+machine's program is relaunched with the environment it was first launched
+with; an assumption about the deployment), and each extension's local state crashed by its
+`ExtSemantics.crash`. The global state is kept. There is no crash WP:
 each generation (the run between two crashes) is proved with the standard WP,
 under the shared `GooseGlobalGS` and its own `GooseLocalGS` (heap, package
 state, extensions' local ghost state, thread tokens, and the crash token:

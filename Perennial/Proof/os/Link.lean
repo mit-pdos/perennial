@@ -7,6 +7,7 @@ module
 
 public import Perennial.Proof.internal.testlog.Link
 public import Perennial.Proof.os.Exit
+public import Perennial.Proof.os.Getenv
 public import Perennial.Proof.syscall.Link
 
 @[expose] public section
@@ -24,6 +25,9 @@ variable [package_sem : os.Assumptions]
 
 theorem os.wp_Exit : os.Exit.spec (GF := GF) (hG := hG) :=
   os.Exit.wp_proof internal.testlog.wp_PanicOnExit0 syscall.wp_Exit
+
+theorem os.wp_Getenv : os.Getenv.spec (GF := GF) (hG := hG) :=
+  os.Getenv.wp_proof internal.testlog.wp_Getenv syscall.wp_Getenv
 
 end link
 

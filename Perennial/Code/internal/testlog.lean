@@ -2,6 +2,7 @@
 module
 
 public import Perennial.Code.sync
+public import Perennial.Code.sync.atomic
 public import Perennial.Golang.Defn
 
 @[expose] public section
@@ -39,8 +40,6 @@ noncomputable instance «equals_unfold_struct#03d5a6ce» [GooseExts] [GoGlobalCo
 
 @[reducible] noncomputable def «struct#03d5a6ce».underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType «struct#03d5a6ce».fields)
-
-opaque Interface.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
 noncomputable def panicOnExit0 [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/testlog.panicOnExit0"
@@ -99,8 +98,59 @@ noncomputable def PanicOnExit0.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Mutex.ty) go!"Lock"))) (App (Val (GoInstruction (StructFieldRef «struct#03d5a6ce».underlying go!"mu"))) (App (Val (GoInstruction (GlobalVarAddr panicOnExit0))) (Val #())))) (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
+/-- Logger returns the current test logger implementation.
+    It returns nil if there is no logger.
+
+    go: log.go:41:6 -/
+noncomputable def Logger.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Interface.ty))) (App (Val (GoInstruction (GoZeroVal Interface.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty Interface.ty)) go!"Load"))) (App (Val (GoInstruction (GlobalVarAddr logger))) (Val #()))) (Val #()))
+  (Let "impl" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Interface.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Interface.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad Interface.ty))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Interface.ty)))) (Var "impl")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Interface.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType Interface.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Interface.ty)))) (Var "impl")) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType Interface.ty)))) (Val UntypedNil)))))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil Interface.ty))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Interface.ty))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Interface.ty)))) (Pair (Var "impl") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad Interface.ty))) (Var "$res0")))))
+
+/-- Getenv calls Logger().Getenv, if a logger has been set.
+
+    go: log.go:50:6 -/
+noncomputable def Getenv.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "name"
+  (Seq (App (Val exceptionDo)
+  (Let "name" (App (Val (GoInstruction (GoAlloc go.string))) (Var "name"))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve Logger []))) (Val #())) (Val #()))
+  (Let "log" (App (Val (GoInstruction (GoAlloc Interface.ty))) (App (Val (GoInstruction (GoZeroVal Interface.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals Interface.ty))) (Pair (App (Val (GoInstruction (GoLoad Interface.ty))) (Var "log")) (App (Val (GoInstruction (Convert go.untypedNil Interface.ty))) (Val UntypedNil))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "name"))
+  (App (App (Val (GoInstruction (MethodResolve Interface.ty go!"Getenv"))) (App (Val (GoInstruction (GoLoad Interface.ty))) (Var "log"))) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Interface.ty))) (Pair (Var "log") (Var "$r0")))))))))
+  (Val #())))
+
 noncomputable instance info' : PkgInfo pkg_id.internal.testlog where
-  pkgImportedPkgs := [pkg_id.sync]
+  pkgImportedPkgs := [pkg_id.sync, pkg_id.sync.atomic]
 
 opaque «_».init [GooseExts] [GoGlobalContext] : val
 
@@ -109,27 +159,28 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val (package.init pkg_id.internal.testlog)) (Lam BAnon
   (App (Val exceptionDo)
   (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
   (App (Val _root_.Perennial.sync.initialize') (Val #())))))
   (App (Val doExecute)
-  (App (Val (go.GlobalAlloc panicOnExit0 «struct#03d5a6ce».underlying)) (Val #()))))))))
+  (App (Val _root_.Perennial.sync.atomic.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (go.GlobalAlloc panicOnExit0 «struct#03d5a6ce».underlying)) (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (go.GlobalAlloc logger (_root_.Perennial.sync.atomic.Pointer.ty Interface.ty))) (Val #()))))))))
 
-opaque Interface.nonempty_type : NonemptyType.{0}
-def Interface : Type := Interface.nonempty_type.type
-instance Interface.nonempty : Nonempty Interface := Interface.nonempty_type.property
-opaque Interface.zero_val : ZeroVal Interface := ⟨Classical.ofNonempty⟩
-attribute [instance] Interface.zero_val
+abbrev Interface [GooseExts] : Type := GoInterface
+
+@[reducible] noncomputable def Interface.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.InterfaceType [(go.InterfaceElem.MethodElem go!"Chdir" (go.signature.Signature [go.string] false [])), (go.InterfaceElem.MethodElem go!"Getenv" (go.signature.Signature [go.string] false [])), (go.InterfaceElem.MethodElem go!"Open" (go.signature.Signature [go.string] false [])), (go.InterfaceElem.MethodElem go!"Stat" (go.signature.Signature [go.string] false []))])
 
 class Interface.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying Interface.underlying Interface
   underlying : go.UnderlyingDirectedEq Interface.ty Interface.underlying
-  isUnderlying : go.IsUnderlying Interface.underlying Interface.underlying
   method_set : go.MethodSetIs Interface.ty [(go!"Chdir", (some (go.signature.Signature [go.string] false []))), (go!"Getenv", (some (go.signature.Signature [go.string] false []))), (go!"Open", (some (go.signature.Signature [go.string] false []))), (go!"Stat", (some (go.signature.Signature [go.string] false [])))]
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Interface.ty) []
 
-attribute [instance] Interface.TypeAssumptions.type_repr
-  Interface.TypeAssumptions.underlying
-  Interface.TypeAssumptions.isUnderlying
+attribute [instance] Interface.TypeAssumptions.underlying
   Interface.TypeAssumptions.method_set
   Interface.TypeAssumptions.ptr_method_set
 
@@ -158,12 +209,18 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Interface_instance : Interface.TypeAssumptions
   «struct#03d5a6ce_instance» : «struct#03d5a6ce».TypeAssumptions
   PanicOnExit0_unfold : FuncUnfold PanicOnExit0 [] PanicOnExit0.impl
+  Logger_unfold : FuncUnfold Logger [] Logger.impl
+  Getenv_unfold : FuncUnfold Getenv [] Getenv.impl
   import_sync_Assumption : _root_.Perennial.sync.Assumptions
+  import_atomic_Assumption : _root_.Perennial.sync.atomic.Assumptions
 
 attribute [instance] Assumptions.Interface_instance
   Assumptions.«struct#03d5a6ce_instance»
   Assumptions.PanicOnExit0_unfold
+  Assumptions.Logger_unfold
+  Assumptions.Getenv_unfold
   Assumptions.import_sync_Assumption
+  Assumptions.import_atomic_Assumption
 
 end internal.testlog
 

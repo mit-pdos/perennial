@@ -360,6 +360,9 @@ noncomputable def anyIntArg [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def formatInt [GooseExts] [GoGlobalContext] : GoString :=
   go!"fmt.formatInt"
 
+noncomputable def hexVerb [GooseExts] [GoGlobalContext] : GoString :=
+  go!"fmt.hexVerb"
+
 noncomputable def formatHex [GooseExts] [GoGlobalContext] : GoString :=
   go!"fmt.formatHex"
 
@@ -5927,15 +5930,128 @@ noncomputable def formatInt.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))))
   (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")))))))
 
-/-- go: printmodel.go:144:6 -/
+/-- hexVerb: at format[i], a '%': the hexadecimal directive that follows, %x or %X, or %0Nx or
+    %0NX with a width N of one or more digits, at most 10^6 (as intVerb reads %0Nd): its width (0
+    for none), whether its digits are upper-case (%X), and the index after it.
+
+    go: printmodel.go:147:6 -/
+noncomputable def hexVerb.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "format"
+  (Lam "i"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res1" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res2" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res3" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (Var "i"))
+  (Let "format" (App (Val (GoInstruction (GoAlloc go.string))) (Var "format"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (Val #false)
+  (Let "$r2" (Val #(W64 0))
+  (Let "$r3" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res3") (Var "$r3")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "format"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))) (Val #(W8 48)))) (Val #false)))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 2))))
+  (Let "j" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "width" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (If (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 2)))))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "format"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))) (Val #false)) (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (Val #(W8 120)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (Val #(W8 88))))) (Val #false)) (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "width")) (Val #(W64 1000000)))) (Val #false)))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "width"))
+  (Let "$r1" (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (Val #(W8 88))))
+  (Let "$r2" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))
+  (Let "$r3" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res3") (Var "$r3")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (If (If (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "format"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))) (App (Val (GoInstruction (GoOp GoLe go.byte))) (Pair (Val #(W8 48)) (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))) (Val #false)) (App (Val (GoInstruction (GoOp GoLe go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (Val #(W8 57)))) (Val #false)) (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "width")) (Val #(W64 1000000)))) (Val #false)))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoMul go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "width")) (Val #(W64 10)))) (App (Val (GoInstruction (Convert go.byte go.int))) (App (Val (GoInstruction (GoOp GoSub go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (Val #(W8 48)))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "width") (Var "$r0"))))))))
+  (Lam BAnon
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "format"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))) (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))) (Val #(W8 120)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))) (Val #(W8 88))))) (Val #false)))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))) (Val #(W8 88))))
+  (Let "$r2" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 2))))
+  (Let "$r3" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res3") (Var "$r3")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (Pair (Pair (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "$res2"))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res3"))))))))))
+
+/-- formatHex: the hexadecimal of the integer of sign neg and magnitude mag, its digits upper-case
+    if upper, zero-padded to width as fmtInteger pads it (the sign counted in the width, before the
+    zeros), as formatInt pads the decimal.
+
+    go: printmodel.go:168:6 -/
 noncomputable def formatHex.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "neg"
   (Lam "mag"
+  (Lam "width"
+  (Lam "upper"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
   (Seq (App (Val exceptionDo)
+  (Let "upper" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "upper"))
+  (Let "width" (App (Val (GoInstruction (GoAlloc go.int))) (Var "width"))
   (Let "mag" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "mag"))
   (Let "neg" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "neg"))
   (Let "digits" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.string))) (Var "digits"))
@@ -5954,10 +6070,24 @@ noncomputable def formatHex.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "digits"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "width")))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (Val #(go!"0")) (App (Val (GoInstruction (GoLoad go.string))) (Var "digits"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "digits") (Var "$r0")))))))
+  (Lam BAnon
+  (Val #()))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "width") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "width")) (Val #(W64 1)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (App (App (Val doFor) (Lam BAnon
   (Val #true))) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.byte))) (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mag")) (Val #(W64 16)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert go.uint64 go.byte))) (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mag")) (Val #(W64 16)))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "upper"))
+  (App (App (App (Val (GoInstruction (FuncResolve hexNibble []))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (Let "d" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
-  (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (App (Val (GoInstruction (Convert (go.GoType.SliceType go.byte) go.string))) (Let "$v0" (App (Val (GoInstruction (GoLoad go.byte))) (Var "d"))
   (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$v0")))])))) (App (Val (GoInstruction (GoLoad go.string))) (Var "digits"))))
@@ -5972,20 +6102,13 @@ noncomputable def formatHex.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mag") (Var "$r0"))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "digits") (Var "$r0"))))))))
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "d")) (Val #(W8 10)))))
-  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (Val #(W8 48)) (App (Val (GoInstruction (GoLoad go.byte))) (Var "d"))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "d") (Var "$r0")))))
-  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (Val #(W8 97)) (App (Val (GoInstruction (GoOp GoSub go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "d")) (Val #(W8 10))))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "d") (Var "$r0")))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "d") (Var "$r0")))))))))
   (Lam BAnon
-  (Val #()))))))))
-  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))
+  (Val #()))))))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))))
 
-/-- go: printmodel.go:165:6 -/
+/-- go: printmodel.go:190:6 -/
 noncomputable def strArg.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "x"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
@@ -6086,7 +6209,7 @@ noncomputable def strArg.impl [GooseExts] [GoGlobalContext] : val :=
   (Var "$r0"))))))))))))
   (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1")))))))
 
-/-- go: printmodel.go:178:6 -/
+/-- go: printmodel.go:203:6 -/
 noncomputable def formatArg.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "format"
   (Lam "i"
@@ -6195,8 +6318,26 @@ noncomputable def formatArg.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "next") (Var "$r1")))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "width") (Var "$r0")))))))))))))))))
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "format"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))) (Val #(W8 120)))) (Val #false)))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "format"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
+  (App (App (App (Val (GoInstruction (FuncResolve hexVerb []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Fst (Fst (Var "__p"))))
+  (Let "$ret1" (Snd (Fst (Fst (Var "__p"))))
+  (Let "$ret2" (Snd (Fst (Var "__p")))
+  (Let "$ret3" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "$r2" (Var "$ret2")
+  (Let "$r3" (Var "$ret3")
+  (Let "hok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "hnext" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "upper" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "hw" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "hok"))
   (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
   (App (App (Val (GoInstruction (FuncResolve anyIntArg []))) (Val #())) (Var "$a0")))
   (Let "$ret0" (Fst (Fst (Var "__p")))
@@ -6214,8 +6355,10 @@ noncomputable def formatArg.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mag"))
-  (App (App (App (Val (GoInstruction (FuncResolve formatHex []))) (Val #())) (Var "$a0")) (Var "$a1"))))
-  (Let "$r1" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 2))))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "hw"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.bool))) (Var "upper"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve formatHex []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad go.int))) (Var "hnext"))
   (Let "$r2" (Val #true)
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -6252,7 +6395,15 @@ noncomputable def formatArg.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "neg") (Var "$r0")))))))))))))))
   (App (Val doExecute)
-  (Val #()))))))
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "hok") (Var "$r3")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "hnext") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "upper") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "hw") (Var "$r0")))))))))))))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "format"))
   (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "format")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))) (Val #(W8 118)))) (Val #false)))
   (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
@@ -6324,7 +6475,7 @@ noncomputable def formatArg.impl [GooseExts] [GoGlobalContext] : val :=
 
 /-- hexNibble: the hexadecimal digit of d (below 16), lowercase or uppercase.
 
-    go: printmodel.go:207:6 -/
+    go: printmodel.go:232:6 -/
 noncomputable def hexNibble.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "d"
   (Lam "upper"
@@ -6364,7 +6515,7 @@ noncomputable def hexNibble.impl [GooseExts] [GoGlobalContext] : val :=
     \\, the bytes from 0x20 to 0x7E themselves, the escapes \a \b \f \n \r \t \v, and \xNN for the
     other control bytes and 0x7F. (Of a byte from 0x80 it gives \xNN too; quoteBytes never asks.)
 
-    go: printmodel.go:220:6 -/
+    go: printmodel.go:245:6 -/
 noncomputable def quoteByte.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "c"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
@@ -6484,7 +6635,7 @@ noncomputable def quoteByte.impl [GooseExts] [GoGlobalContext] : val :=
     table (IsPrint is true exactly from 0x20 to 0x7E). ok is false when a byte is not ASCII, where
     strconv decodes UTF-8 and consults its printable-rune tables.
 
-    go: printmodel.go:255:6 -/
+    go: printmodel.go:280:6 -/
 noncomputable def quoteBytes.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "b"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
@@ -6540,7 +6691,7 @@ noncomputable def quoteBytes.impl [GooseExts] [GoGlobalContext] : val :=
 /-- decBytes: %v and %d of b, as fmtBytes prints them: its bytes in decimal, separated by spaces,
     in brackets.
 
-    go: printmodel.go:268:6 -/
+    go: printmodel.go:293:6 -/
 noncomputable def decBytes.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "b"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
@@ -6585,7 +6736,7 @@ noncomputable def decBytes.impl [GooseExts] [GoGlobalContext] : val :=
 
 /-- hexBytes: %x (upper false) and %X of b, as fmtBytes prints them: two hexadecimal digits a byte.
 
-    go: printmodel.go:280:6 -/
+    go: printmodel.go:305:6 -/
 noncomputable def hexBytes.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "b"
   (Lam "upper"
@@ -6625,7 +6776,7 @@ noncomputable def hexBytes.impl [GooseExts] [GoGlobalContext] : val :=
 /-- joinStrings: %v and %s of ss, as printValue prints a []string: its elements (each by fmtS, the
     string itself), separated by spaces, in brackets.
 
-    go: printmodel.go:290:6 -/
+    go: printmodel.go:315:6 -/
 noncomputable def joinStrings.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "ss"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
@@ -6672,7 +6823,7 @@ noncomputable def joinStrings.impl [GooseExts] [GoGlobalContext] : val :=
     to call), if the directive is %s or %v without flags, width or precision (joinStrings). It reads
     every byte or element of x then, as Go does, and nothing otherwise.
 
-    go: printmodel.go:307:6 -/
+    go: printmodel.go:332:6 -/
 noncomputable def formatSlice.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "format"
   (Lam "i"
@@ -6935,7 +7086,7 @@ noncomputable def formatSlice.impl [GooseExts] [GoGlobalContext] : val :=
     not complex64, complex128 or []byte, which the model does not follow, nor reflect.Value, which
     printArg unwraps: visitArg is stuck on a Stringer with a CanInterface() bool method, as it has).
 
-    go: printmodel.go:348:6 -/
+    go: printmodel.go:373:6 -/
 noncomputable def isBasic.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "x"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -6965,7 +7116,7 @@ noncomputable def isBasic.impl [GooseExts] [GoGlobalContext] : val :=
 /-- isIntKind: whether x's dynamic type has an integer kind (one of Go's ten integer types as its
     underlying type; not uintptr).
 
-    go: printmodel.go:359:6 -/
+    go: printmodel.go:384:6 -/
 noncomputable def isIntKind.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "x"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -6991,7 +7142,7 @@ noncomputable def isIntKind.impl [GooseExts] [GoGlobalContext] : val :=
 
 /-- isStrKind: whether x's dynamic type has kind String.
 
-    go: printmodel.go:366:6 -/
+    go: printmodel.go:391:6 -/
 noncomputable def isStrKind.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "x"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -7009,7 +7160,7 @@ noncomputable def isStrKind.impl [GooseExts] [GoGlobalContext] : val :=
 /-- hasFmtMethod: whether x implements one of the interfaces handleMethods consults (Formatter,
     GoStringer, error, Stringer).
 
-    go: printmodel.go:372:6 -/
+    go: printmodel.go:397:6 -/
 noncomputable def hasFmtMethod.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "x"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -7115,7 +7266,7 @@ noncomputable def hasFmtMethod.impl [GooseExts] [GoGlobalContext] : val :=
     memory: nil, a predeclared basic type, or a type of integer or string kind that implements none
     of handleMethods' interfaces.
 
-    go: printmodel.go:391:6 -/
+    go: printmodel.go:416:6 -/
 noncomputable def inert.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "x"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -7175,7 +7326,7 @@ noncomputable def inert.impl [GooseExts] [GoGlobalContext] : val :=
 
 /-- allInert: whether every argument is inert.
 
-    go: printmodel.go:408:6 -/
+    go: printmodel.go:433:6 -/
 noncomputable def allInert.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "a"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -7218,7 +7369,7 @@ noncomputable def allInert.impl [GooseExts] [GoGlobalContext] : val :=
     ok is false where the model does not follow Go: a '*' width or precision, an argument index
     '[', or a width or precision of more than 7 digits.
 
-    go: printmodel.go:423:6 -/
+    go: printmodel.go:448:6 -/
 noncomputable def parseDirective.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "format"
   (Lam "i"
@@ -7392,7 +7543,7 @@ noncomputable def parseDirective.impl [GooseExts] [GoGlobalContext] : val :=
 /-- visitKind: printValue of x by its kind, without its methods: the model follows it for the
     integer and string kinds, which read no memory, and is not defined for the others.
 
-    go: printmodel.go:468:6 -/
+    go: printmodel.go:493:6 -/
 noncomputable def visitKind.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "x"
   (Seq (App (Val exceptionDo)
@@ -7421,7 +7572,7 @@ noncomputable def visitKind.impl [GooseExts] [GoGlobalContext] : val :=
     recovers a panic of the method and prints it ("%!v(PANIC=Error method: ...)"), then goes on; the
     model does not follow that: it is stuck there (notModelled), never panicking where Go recovers.
 
-    go: printmodel.go:483:6 -/
+    go: printmodel.go:508:6 -/
 noncomputable def callError.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "e"
   (Seq (App (Val wrapDeferRecover)
@@ -7449,7 +7600,7 @@ noncomputable def callError.impl [GooseExts] [GoGlobalContext] : val :=
 
 /-- callString calls s.String(), as callError calls Error().
 
-    go: printmodel.go:493:6 -/
+    go: printmodel.go:518:6 -/
 noncomputable def callString.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "s"
   (Seq (App (Val wrapDeferRecover)
@@ -7475,7 +7626,7 @@ noncomputable def callString.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Var "$oldf") (Val #()))))))))))))))
   (Val #())))
 
-/-- go: printmodel.go:502:6 -/
+/-- go: printmodel.go:527:6 -/
 noncomputable def visitArg.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "x"
   (Lam "verb"
@@ -7698,7 +7849,7 @@ noncomputable def visitArg.impl [GooseExts] [GoGlobalContext] : val :=
     the %w directives, and whether it gave up at a directive the model does not follow, every
     argument being inert.
 
-    go: printmodel.go:558:6 -/
+    go: printmodel.go:583:6 -/
 noncomputable def visitRest.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "b"
   (Lam "format"
@@ -7852,7 +8003,7 @@ noncomputable def visitRest.impl [GooseExts] [GoGlobalContext] : val :=
     a new capacity freely when it reallocates, these appends can leave b as Go's leaves its buffer,
     in content, backing array and capacity.
 
-    go: printmodel.go:598:6 -/
+    go: printmodel.go:623:6 -/
 noncomputable def writeArbitrary.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "b"
   (Seq (App (Val exceptionDo)
@@ -7877,7 +8028,7 @@ noncomputable def writeArbitrary.impl [GooseExts] [GoGlobalContext] : val :=
     then, before any method call; from there visitRest makes the calls Go makes, with arbitrary
     strings appended before each, and arbitrary strings end the output.
 
-    go: printmodel.go:611:6 -/
+    go: printmodel.go:636:6 -/
 noncomputable def doPrintf.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "b"
   (Lam "format"
@@ -8105,7 +8256,7 @@ noncomputable def doPrintf.impl [GooseExts] [GoGlobalContext] : val :=
     follow: parseDirective refuses '['). Where doPrintf gave up on a directive it does not follow,
     every argument being inert (none is an error), the error is any of the three, holding no error.
 
-    go: printmodel.go:665:6 -/
+    go: printmodel.go:690:6 -/
 noncomputable def errorfResult.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "s"
   (Lam "wrapped"
@@ -9141,6 +9292,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   namedIntArg_unfold : FuncUnfold namedIntArg [] namedIntArg.impl
   anyIntArg_unfold : FuncUnfold anyIntArg [] anyIntArg.impl
   formatInt_unfold : FuncUnfold formatInt [] formatInt.impl
+  hexVerb_unfold : FuncUnfold hexVerb [] hexVerb.impl
   formatHex_unfold : FuncUnfold formatHex [] formatHex.impl
   strArg_unfold : FuncUnfold strArg [] strArg.impl
   formatArg_unfold : FuncUnfold formatArg [] formatArg.impl
@@ -9221,6 +9373,7 @@ attribute [instance] Assumptions.wrapError_instance
   Assumptions.namedIntArg_unfold
   Assumptions.anyIntArg_unfold
   Assumptions.formatInt_unfold
+  Assumptions.hexVerb_unfold
   Assumptions.formatHex_unfold
   Assumptions.strArg_unfold
   Assumptions.formatArg_unfold

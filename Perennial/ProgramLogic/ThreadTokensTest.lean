@@ -168,6 +168,7 @@ example [GooseGpreS GF] (N : Nat) (e : Expr) (σ : state) (g : GlobalState) (φ 
     (Hwp : ∀ [hG : HeapGS .hasLC GF],
       threadBound GF ≤ 2 ^ 31 →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗
@@ -179,7 +180,7 @@ example [GooseGpreS GF] (N : Nat) (e : Expr) (σ : state) (g : GlobalState) (φ 
     (∀ v t2', t2 = Val v :: t2' → φ v) ∧ (∀ e2, e2 ∈ t2 → RealNotStuck e2 σ2) ∧
       (∀ e2, e2 ∈ t2 → ¬ UnrecoveredPanic e2) :=
   goose_adequacy N (2 ^ 31) e σ g φ hφ Hinitg Hinit
-    (@fun hG _ HT Hlctx => Hwp (hG := hG) (Nat.le_of_eq HT) Hlctx) n κs t2 σ2 Hsteps Hn
+    (@fun hG _ HT Hlctx Henv => Hwp (hG := hG) (Nat.le_of_eq HT) Hlctx Henv) n κs t2 σ2 Hsteps Hn
     Hthreads Hlive
 
 /-- The same with the bound as an instance (`ProgramLogic/Bounds.lean`): the WP proof assumes
@@ -191,6 +192,7 @@ example [GooseGpreS GF] (N : Nat) (e : Expr) (σ : state) (g : GlobalState) (φ 
     (Hinitg : extsInitgP g.globalWorld) (Hinit : extsInitP σ.world g.globalWorld)
     (Hwp : ∀ [hG : HeapGS .hasLC GF] [ThreadBoundLe GF (2 ^ 31)],
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗
@@ -202,7 +204,7 @@ example [GooseGpreS GF] (N : Nat) (e : Expr) (σ : state) (g : GlobalState) (φ 
     (∀ v t2', t2 = Val v :: t2' → φ v) ∧ (∀ e2, e2 ∈ t2 → RealNotStuck e2 σ2) ∧
       (∀ e2, e2 ∈ t2 → ¬ UnrecoveredPanic e2) :=
   goose_adequacy N (2 ^ 31) e σ g φ hφ Hinitg Hinit
-    (@fun hG _ HT Hlctx => @Hwp hG (ThreadBoundLe.of_eq HT) Hlctx) n κs t2 σ2 Hsteps Hn
+    (@fun hG _ HT Hlctx Henv => @Hwp hG (ThreadBoundLe.of_eq HT) Hlctx Henv) n κs t2 σ2 Hsteps Hn
     Hthreads Hlive
 
 /-- An instance at a smaller power of two meets a spec stated at a larger one (`pow_succ`). -/

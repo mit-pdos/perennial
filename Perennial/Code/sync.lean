@@ -860,7 +860,7 @@ noncomputable def Pool.Get.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.any)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"items"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s")))) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n")) (Val #(W64 1))))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"items"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s"))))
-  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.any)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n")) (Val #(W64 1)))))))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.any)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n")) (Val #(W64 1))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.any)))) (Pair (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"items"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s"))) (Var "$r0")))))))
   (App (Val doExecute)

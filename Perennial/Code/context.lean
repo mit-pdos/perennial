@@ -2,6 +2,7 @@
 module
 
 public import Perennial.Code.errors
+public import Perennial.Code.internal.reflectlite
 public import Perennial.Code.sync
 public import Perennial.Code.sync.atomic
 public import Perennial.Code.time
@@ -1645,6 +1646,63 @@ noncomputable def WithTimeoutCause.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore Context.ty))) (Pair (Var "$res0") (Var "$r0"))))))))))))))
   (Pair (App (Val (GoInstruction (GoLoad Context.ty))) (Var "$res0")) (App (Val (GoInstruction (GoLoad CancelFunc.ty))) (Var "$res1")))))))))
 
+/-- WithValue returns a derived context that points to the parent Context.
+    In the derived context, the value associated with key is val.
+
+    Use context Values only for request-scoped data that transits processes and
+    APIs, not for passing optional parameters to functions.
+
+    The provided key must be comparable and should not be of type
+    string or any other built-in type to avoid collisions between
+    packages using context. Users of WithValue should define their own
+    types for keys. To avoid allocating when assigning to an
+    interface{}, context keys often have concrete type
+    struct{}. Alternatively, exported context key variables' static
+    type should be a pointer or interface.
+
+    go: context.go:727:6 -/
+noncomputable def WithValue.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "parent"
+  (Lam "key"
+  (Lam "val"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Context.ty))) (App (Val (GoInstruction (GoZeroVal Context.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "val" (App (Val (GoInstruction (GoAlloc go.any))) (Var "val"))
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.any))) (Var "key"))
+  (Let "parent" (App (Val (GoInstruction (GoAlloc Context.ty))) (Var "parent"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.PointerType valueCtx.ty) Context.ty))) (App (Val (GoInstruction (GoAlloc valueCtx.ty))) (Let "$v0" (App (Val (GoInstruction (GoLoad Context.ty))) (Var "parent"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad go.any))) (Var "val"))
+  (App (Val (GoInstruction (CompositeLiteral valueCtx.ty))) (LiteralValue [(KeyedElement none (ElementExpression Context.ty (Var "$v0"))), (KeyedElement none (ElementExpression go.any (Var "$v1"))), (KeyedElement none (ElementExpression go.any (Var "$v2")))])))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Context.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.internal.reflectlite.Type'.ty go!"Comparable"))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectlite.TypeOf []))) (Val #())) (Var "$a0")))) (Val #())))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"key is not comparable")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "key")) (App (Val (GoInstruction (Convert go.untypedNil go.any))) (Val UntypedNil)))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"nil key")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals Context.ty))) (Pair (App (Val (GoInstruction (GoLoad Context.ty))) (Var "parent")) (App (Val (GoInstruction (Convert go.untypedNil Context.ty))) (Val UntypedNil)))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"cannot create context from nil parent")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))))
+  (App (Val (GoInstruction (GoLoad Context.ty))) (Var "$res0")))))))
+
 /-- go: context.go:762:20 -/
 noncomputable def valueCtx.String.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "c"
@@ -1796,12 +1854,13 @@ noncomputable def value.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))
 
 noncomputable instance info' : PkgInfo pkg_id.context where
-  pkgImportedPkgs := [pkg_id.errors, pkg_id.sync, pkg_id.sync.atomic, pkg_id.time]
+  pkgImportedPkgs := [pkg_id.errors, pkg_id.internal.reflectlite, pkg_id.sync, pkg_id.sync.atomic, pkg_id.time]
 
 noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (App (Val (package.init pkg_id.context)) (Lam BAnon
   (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1828,6 +1887,8 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.error))) (Pair (App (Val (GoInstruction (GlobalVarAddr Canceled))) (Val #())) (Var "$r0"))))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.errors.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.internal.reflectlite.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.sync.initialize') (Val #()))))))
   (App (Val doExecute)
@@ -2596,8 +2657,10 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   WithDeadlineCause_unfold : FuncUnfold WithDeadlineCause [] WithDeadlineCause.impl
   WithTimeout_unfold : FuncUnfold WithTimeout [] WithTimeout.impl
   WithTimeoutCause_unfold : FuncUnfold WithTimeoutCause [] WithTimeoutCause.impl
+  WithValue_unfold : FuncUnfold WithValue [] WithValue.impl
   value_unfold : FuncUnfold value [] value.impl
   import_errors_Assumption : _root_.Perennial.errors.Assumptions
+  import_reflectlite_Assumption : _root_.Perennial.internal.reflectlite.Assumptions
   import_sync_Assumption : _root_.Perennial.sync.Assumptions
   import_atomic_Assumption : _root_.Perennial.sync.atomic.Assumptions
   import_time_Assumption : _root_.Perennial.time.Assumptions
@@ -2633,8 +2696,10 @@ attribute [instance] Assumptions.Context_instance
   Assumptions.WithDeadlineCause_unfold
   Assumptions.WithTimeout_unfold
   Assumptions.WithTimeoutCause_unfold
+  Assumptions.WithValue_unfold
   Assumptions.value_unfold
   Assumptions.import_errors_Assumption
+  Assumptions.import_reflectlite_Assumption
   Assumptions.import_sync_Assumption
   Assumptions.import_atomic_Assumption
   Assumptions.import_time_Assumption

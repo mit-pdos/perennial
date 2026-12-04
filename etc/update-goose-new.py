@@ -321,6 +321,7 @@ def main():
     if args.goose_examples:
         run_goose(
             path.join(goose_dir, "testdata/examples"),
+            "./cryptorand",
             "./filteredimport",
             "./skipvars",
             "./semantics",
@@ -332,6 +333,7 @@ def main():
             "./unsafememory/...",
             "./xpkgalias/...",
             "./modeloverlay",
+            "./modelwhole",
         )
 
     # goose/testdata/gokv is loaded through the examples module, which replaces
@@ -363,7 +365,12 @@ def main():
             "crypto/fips140",
             "crypto/internal/boring",
             "crypto/internal/boring/sig",
+            "crypto/internal/fips140",
+            "crypto/internal/fips140/drbg",
+            "crypto/internal/fips140deps/godebug",
             "crypto/internal/fips140only",
+            "crypto/internal/rand",
+            "crypto/internal/sysrand",
             "crypto/rand",
             "crypto/sha1",
             "hash",
@@ -385,12 +392,14 @@ def main():
             "slices",
             "reflect",
             "internal/abi",
+            "internal/reflectlite",
             "strconv",
             "internal/strconv",
             "internal/stringslite",
             "internal/bytealg",
             "internal/byteorder",
             "strings",
+            "unicode",
             "unicode/utf8",
             "sync",
             "sync/atomic",
@@ -403,8 +412,10 @@ def main():
             "fmt",
             "log",
             "encoding/binary",
-            # added by its Go model overlay (Perennial/Code/internal/gomodel.toml)
+            # added by their Go model overlays (Perennial/Code/internal/gomodel.toml,
+            # Perennial/Code/internal/reflectcore.toml)
             "internal/gomodel",
+            "internal/reflectcore",
             tags=std_tags,
         )
 

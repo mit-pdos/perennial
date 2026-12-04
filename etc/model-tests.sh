@@ -62,6 +62,10 @@
 # Println are trusted, as on lean) but runs with its dependencies' models (fmt's, runtime's).
 # Run with their overlay (every package above runs with runtime's too):
 #   syscall  TestPrlimitFileLimit     prlimit1's model leaves the limit unchanged
+#            TestEnv, TestClearenv    Setenv/Clearenv, then Getenv: Getenv's model
+#                                     reads the launch environment (envGet), which
+#                                     no setter changes (in GooseLang a setter is
+#                                     stuck)
 #            TestDeathSignalSetuid    the child reports "start" with fmt.Println,
 #                                     whose model (pp.doPrintln, included as a
 #                                     dependency's) prints an empty string in gc
@@ -82,7 +86,12 @@
 #            (the child prints with fmt.Println): fmt's models, included as os's
 #            dependency's, print an empty string in gc; TestChown, TestFileChown,
 #            TestLchown (t.Log of a []int: testing formats it with fmt.Sprintln, whose
-#            model, pp.doPrintln, is stuck on a []int and blocks in gc)
+#            model, pp.doPrintln, is stuck on a []int and blocks in gc); TestClearenv,
+#            TestLookupEnv, TestUserCacheDirXDGConfigDirEnvVar,
+#            TestUserConfigDirXDGConfigDirEnvVar (Setenv, Unsetenv or Clearenv, then
+#            Getenv: syscall.Getenv's model reads the launch environment)
+#   goose/model/runtime  TestEnv* (the environment evidence, env_test.go): run with
+#            the overlay, it checks the model of Getenv and envGet's Go body
 #   sort     Example* (fmt.Print* output; one hangs where fmt's model is stuck)
 #   runtime/debug TestSetCrashOutput (the child's output is fmt's)
 # runtime's own tests are not run. (os.runtime_args, syscall.runtime_envs, runtime.callers and
@@ -99,6 +108,13 @@
 #            gomodel's choices driven (testdata/alias/gomodel_driven.go): the
 #            printer's buffer seen through a slice a writer kept.
 #
+# The overlay of a package's import graph includes the whole-package models of
+# internal/reflectlite (errors imports it) and reflect (encoding/json, imported
+# by the syscall and os tests), whose reflection primitives
+# (internal/reflectcore) have placeholder Go bodies that panic or block: the
+# script drops both from the overlay, so the tests run over the real packages
+# (the models' evidence is goose/model/reflect/harness).
+#
 # usage: etc/model-tests.sh
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -106,11 +122,24 @@ OUT=$(mktemp -d)
 trap 'rm -rf "$OUT"' EXIT
 cd "$ROOT/goose"
 go build -o "$OUT/goose" ./cmd/goose
+drop_reflect() {
+  python3 - "$1" "$(go env GOROOT)/src/internal/reflectlite/" "$(go env GOROOT)/src/reflect/" <<'PY'
+import json, sys
+path, drops = sys.argv[1], tuple(sys.argv[2:])
+with open(path) as f:
+    ov = json.load(f)
+ov["Replace"] = {k: v for k, v in ov["Replace"].items() if not k.startswith(drops)}
+with open(path, "w") as f:
+    json.dump(ov, f, indent="\t")
+PY
+}
 "$OUT/goose" model-overlay -configdir "$ROOT/Perennial/Code" -dir . -tags purego -o "$OUT/ov" \
   strings bytes errors internal/stringslite internal/bytealg internal/sync sync time math
+drop_reflect "$OUT/ov/overlay.json"
 # the choice models, in an overlay of their own
 "$OUT/goose" model-overlay -configdir "$ROOT/Perennial/Code" -dir . -tags purego -o "$OUT/ovc" \
   runtime syscall log
+drop_reflect "$OUT/ovc/overlay.json"
 # go vet does not find the overlay-added internal/gomodel (it changes into the package's directory)
 run() { go test -vet=off -timeout 600s -overlay "$OUT/ov/overlay.json" -tags purego,goose "$@"; }
 run strings -skip '^(TestSplit|ExampleSplit|TestBuilderGrow|TestBuilderAllocs|TestBuilderGrowSizeclasses|TestReplace|TestBuilderCopyPanic)$'
@@ -125,15 +154,17 @@ run math -skip '^(TestExp|TestLog|TestLog10|TestLog2|TestPow|TestCosh|TestSinh|T
 # (math's internal symbols by linkname, which -checklinkname=0 allows)
 go test -vet=off -tags difftests -ldflags=-checklinkname=0 ./model/difftests/
 runc() { go test -vet=off -timeout 600s -overlay "$OUT/ovc/overlay.json" -tags purego,goose "$@"; }
-runc syscall -skip '^(TestPrlimitFileLimit|TestDeathSignalSetuid)$'
+runc syscall -skip '^(TestPrlimitFileLimit|TestDeathSignalSetuid|TestEnv|TestClearenv)$'
 runc log -skip '^(TestAll|TestCallDepth|ExampleLogger|ExampleLogger_Output|TestFlagAndPrefixSetting|TestUTCFlag|TestOutput)$'
-runc os -skip '^(TestReadAtNegativeOffset|TestWriteAtNegativeOffset|TestExecutable|TestGetppid|TestStatStdin|TestChown|TestFileChown|TestLchown|Example.*)$'
+runc os -skip '^(TestReadAtNegativeOffset|TestWriteAtNegativeOffset|TestExecutable|TestGetppid|TestStatStdin|TestChown|TestFileChown|TestLchown|TestClearenv|TestLookupEnv|TestUserCacheDirXDGConfigDirEnvVar|TestUserConfigDirXDGConfigDirEnvVar|Example.*)$'
+runc ./model/runtime/ -run '^TestEnv'
 runc sort -skip '^Example.*$'
 runcdebug() { runc runtime/debug -skip '^TestSetCrashOutput$'; }
 runcdebug
 go build -overlay "$OUT/ovc/overlay.json" -tags purego,goose runtime internal/synctest
 # fmt: TestModelAlias, on the real fmt, then on its models with the driven gomodel
 "$OUT/goose" model-overlay -configdir "$ROOT/Perennial/Code" -dir . -tags purego -o "$OUT/ovfmt" fmt
+drop_reflect "$OUT/ovfmt/overlay.json"
 ALIAS="$ROOT/goose/model/fmt/testdata/alias"
 python3 - "$(go env GOROOT)/src" "$ALIAS" "$OUT/ovfmt/overlay.json" "$OUT" <<'PY'
 import json, sys
@@ -155,4 +186,39 @@ PY
 go test -vet=off -timeout 300s -overlay "$OUT/alias-real.json" -run '^TestModelAlias$' fmt
 run_alias() { go test -vet=off -timeout 300s -overlay "$OUT/alias-model.json" -tags purego,goose -run '^TestModelAlias$' fmt; }
 run_alias
+# internal/gomodel.Exit's Go body (syscall.Exit, by a go:linkname to its symbol): under the overlay
+# of crypto/rand, with the sysrand.Read model's exit branch taken, the program ends with status 2
+# after "before", running no deferred function, no recover and nothing after Read
+"$OUT/goose" model-overlay -configdir "$ROOT/Perennial/Code" -dir . -tags purego -o "$OUT/ovrand" crypto/rand
+drop_reflect "$OUT/ovrand/overlay.json"
+mkdir -p "$OUT/exitprog"
+cat > "$OUT/exitprog/main.go" <<'GO'
+package main
+
+import "crypto/rand"
+
+func main() {
+	defer println("deferred")
+	defer func() { println("recovered", recover() != nil) }()
+	println("before")
+	rand.Read(make([]byte, 16))
+	println("returned")
+}
+GO
+printf 'module e\n\ngo 1.26\n' > "$OUT/exitprog/go.mod"
+python3 - "$(go env GOROOT)/src" "$OUT/ovrand/overlay.json" "$OUT" <<'PY'
+import json, sys
+src, ov, out = sys.argv[1:]
+m = json.load(open(ov))["Replace"]
+k = src + "/crypto/internal/sysrand/rand.go"
+model = open(m[k]).read()
+assert model.count("if gomodel.Choose() {") == 1, k
+open(out + "/sysrand_exit.go", "w").write(model.replace("if gomodel.Choose() {", "if true {"))
+m[k] = out + "/sysrand_exit.go"
+json.dump({"Replace": m}, open(out + "/ovrand-exit.json", "w"))
+PY
+(cd "$OUT/exitprog" && GOFLAGS= go build -tags purego,goose -overlay "$OUT/ovrand-exit.json" -o "$OUT/exitprog/e" .)
+status=0; "$OUT/exitprog/e" > "$OUT/exitprog/out" 2>&1 || status=$?
+[ "$status" = 2 ] && [ "$(cat "$OUT/exitprog/out")" = before ] || {
+  echo "model-tests: gomodel.Exit: status $status, output:"; cat "$OUT/exitprog/out"; exit 1; }
 echo "model-tests: ok"

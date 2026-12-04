@@ -4,6 +4,7 @@ Shared definitions of the proofs of `internal/gomodel`: its `isPkgInit`.
 module
 
 public import Perennial.Proof.ProofPrelude
+public import Perennial.Proof.«unsafe».Base
 public import Perennial.Code.internal.gomodel
 public import Perennial.GeneratedProof.internal.gomodel
 

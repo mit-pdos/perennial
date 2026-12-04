@@ -12,6 +12,7 @@ public import Perennial.Proof.context.WithCancel
 public import Perennial.Proof.context.WithDeadline
 public import Perennial.Proof.context.WithDeadlineCause
 public import Perennial.Proof.context.WithTimeout
+public import Perennial.Proof.context.WithValue
 public import Perennial.Proof.context.cancelCtx__Done
 public import Perennial.Proof.context.cancelCtx__Err
 public import Perennial.Proof.context.cancelCtx__Value
@@ -23,6 +24,7 @@ public import Perennial.Proof.context.removeChild
 public import Perennial.Proof.context.timerCtx__cancel
 public import Perennial.Proof.context.withCancel_
 public import Perennial.Proof.errors.Link
+public import Perennial.Proof.internal.reflectlite.Link
 public import Perennial.Proof.sync.Link
 public import Perennial.Proof.sync.atomic.Link
 public import Perennial.Proof.time.Link
@@ -88,8 +90,11 @@ theorem context.wp_WithDeadline : context.WithDeadline.spec (GF := GF) (hG := hG
 theorem context.wp_WithTimeout : context.WithTimeout.spec (GF := GF) (hG := hG) :=
   context.WithTimeout.wp_proof time.Time.wp_Add time.wp_Now context.wp_WithDeadline
 
-theorem context.wp_initialize' : context.initialize'.spec (GF := GF) (hG := hG) :=
-  context.initialize'.wp_proof time.wp_initialize' sync.atomic.wp_initialize' sync.wp_initialize' errors.wp_initialize'
+theorem context.wp_WithValue [HasExt reflectExt] : context.WithValue.spec (GF := GF) (hG := hG) :=
+  context.WithValue.wp_proof internal.reflectlite.wp_TypeOf internal.reflectlite.rtype.wp_Comparable
+
+theorem context.wp_initialize' [HasExt reflectExt] : context.initialize'.spec (GF := GF) (hG := hG) :=
+  context.initialize'.wp_proof time.wp_initialize' sync.atomic.wp_initialize' sync.wp_initialize' internal.reflectlite.wp_initialize' errors.wp_initialize'
 
 end link
 

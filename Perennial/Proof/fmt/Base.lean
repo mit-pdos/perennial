@@ -298,6 +298,93 @@ example : hexadecimal 0x694d71ddd3a1f00d = go!"694d71ddd3a1f00d" := by
 example : hexadecimal (-2 ^ 63) = go!"-8000000000000000" := by
   simp [hexadecimal, hexNat_eq, hexDigitByte]
 
+/-! Upper-case hexadecimal digits, and the digits of an integer in base 10 or 16 zero-padded to a
+width, as Go's `fmtInteger` writes them. -/
+
+/-- The uppercase hexadecimal digit of `d < 16`: `'0' + d` below 10, `'A' + (d - 10)` above. -/
+def hexDigitByteU (d : Nat) : w8 := if d < 10 then W8 (48 + d) else W8 (65 + (d - 10))
+
+/-- The uppercase hexadecimal digits of `n`, most significant first, without leading zeros. -/
+def hexNatU (n : Nat) : GoString :=
+  (if n < 16 then [] else hexNatU (n / 16)) ++ [hexDigitByteU (n % 16)]
+termination_by n
+decreasing_by omega
+
+/-- The digits of `n` in base `base`: hexadecimal for 16 (uppercase if `upper`), decimal
+otherwise. -/
+def digitsIn (base : Nat) (upper : Bool) (n : Nat) : GoString :=
+  if base = 16 then (if upper then hexNatU n else hexNat n) else decimalNat n
+
+/-- What `fmtInteger` writes for the width `w` of zero padding (`%0Nd`; 0 for none): the digits
+of `z` in base `base` (`digitsIn`) with leading zeros up to width `w`, the sign of a negative `z`
+before the zeros (and counted in the width). `intOut base w z` for lowercase digits
+(`widthPad_false`). -/
+def widthPad (base : Nat) (upper : Bool) (w : Nat) (z : Int) : GoString :=
+  if z < 0 then W8 45 :: padZeros (w - 1) (digitsIn base upper z.natAbs)
+  else padZeros w (digitsIn base upper z.natAbs)
+
+
+/-- The hexadecimal digit of `d < 16`, uppercase if `upper`. -/
+def hexDigitByteB (upper : Bool) (d : Nat) : w8 :=
+  if upper then hexDigitByteU d else hexDigitByte d
+
+/-- The hexadecimal digits of `n`, uppercase if `upper`. -/
+def hexNatB (upper : Bool) (n : Nat) : GoString :=
+  if upper then hexNatU n else hexNat n
+
+theorem hexNatU_eq (n : Nat) :
+    hexNatU n = (if n < 16 then [] else hexNatU (n / 16)) ++ [hexDigitByteU (n % 16)] := by
+  rw [hexNatU]
+
+theorem hexNatU_of_lt {n : Nat} (h : n < 16) : hexNatU n = [hexDigitByteU n] := by
+  rw [hexNatU_eq, ite_eq_left h, Nat.mod_eq_of_lt h]; rfl
+
+theorem hexNatU_of_ge {n : Nat} (h : 16 ≤ n) :
+    hexNatU n = hexNatU (n / 16) ++ [hexDigitByteU (n % 16)] := by
+  rw [hexNatU_eq, ite_eq_right (by omega)]
+
+theorem hexNatU_ne_nil (n : Nat) : hexNatU n ≠ [] := by
+  rw [hexNatU_eq]; simp
+
+/-- The uppercase hexadecimal of `n < 16^k` has at most `k` digits (`k ≥ 1`). -/
+theorem length_hexNatU_le (n k : Nat) (hk : 1 ≤ k) (h : n < 16 ^ k) :
+    (hexNatU n).length ≤ k := by
+  induction n using Nat.strongRecOn generalizing k with
+  | _ n ih =>
+    by_cases hn : n < 16
+    · rw [hexNatU_of_lt hn]; simpa using hk
+    · rw [hexNatU_of_ge (by omega)]
+      obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+      have hk' : 1 ≤ k' := by
+        rcases k' with _ | k'
+        · simp at h; omega
+        · omega
+      have h' : n / 16 < 16 ^ k' := by
+        rw [Nat.pow_succ] at h; exact Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm]; exact h)
+      have := ih (n / 16) (by omega) k' hk' h'
+      simp only [List.length_append, List.length_singleton]
+      omega
+
+theorem hexNatB_of_lt (upper : Bool) {n : Nat} (h : n < 16) :
+    hexNatB upper n = [hexDigitByteB upper n] := by
+  cases upper
+  · exact hexNat_of_lt h
+  · exact hexNatU_of_lt h
+
+theorem hexNatB_of_ge (upper : Bool) {n : Nat} (h : 16 ≤ n) :
+    hexNatB upper n = hexNatB upper (n / 16) ++ [hexDigitByteB upper (n % 16)] := by
+  cases upper
+  · exact hexNat_of_ge h
+  · exact hexNatU_of_ge h
+
+theorem hexNatB_ne_nil (upper : Bool) (n : Nat) : hexNatB upper n ≠ [] := by
+  cases upper
+  · exact hexNat_ne_nil n
+  · exact hexNatU_ne_nil n
+
+theorem digitsIn_16 (upper : Bool) (n : Nat) : digitsIn 16 upper n = hexNatB upper n := by
+  cases upper <;> rfl
+
 /-! ## The output of `Sprintf`
 
 `SprintfOut format args out`: `out` is a possible result of the model printer's `doPrintf`
@@ -337,6 +424,70 @@ example : parseIntVerb go!"0d" = none := by decide
 example : parseIntVerb go!"05v" = none := by decide
 example : parseIntVerb go!"5d" = none := by decide
 
+/-- The hexadecimal directive at the start of `f` (the format after a `%`), as the model's `hexVerb`
+reads it: whether its digits are upper-case, its width, and the rest of the format. `%x` and `%X`
+have width 0; `%0Nx` and `%0NX` have a width `N` of one or more digits, at most `10^6`, read as
+`parseIntVerb` reads `%0Nd`'s. -/
+def parseHexVerb : GoString → Option (Bool × Nat × GoString)
+  | [] => none
+  | c :: f =>
+    if c = W8 120 ∨ c = W8 88 then some (decide (c = W8 88), 0, f)
+    else if c = W8 48 then
+      match scanWidth 0 f with
+      | (w, d :: rest) =>
+        if (d :: rest).length < f.length ∧ (d = W8 120 ∨ d = W8 88) ∧ w ≤ 1000000 then
+          some (decide (d = W8 88), w, rest)
+        else none
+      | (_, []) => none
+    else none
+
+/-! Tests of `parseHexVerb`. -/
+
+example : parseHexVerb go!"x" = some (false, 0, []) := by decide
+example : parseHexVerb go!"X/" = some (true, 0, go!"/") := by decide
+example : parseHexVerb go!"02X" = some (true, 2, []) := by decide
+example : parseHexVerb go!"016x-" = some (false, 16, go!"-") := by decide
+example : parseHexVerb go!"0x" = none := by decide
+example : parseHexVerb go!"02d" = none := by decide
+example : parseHexVerb go!"2X" = none := by decide
+
+/-- No directive is both an integer one and a hexadecimal one. -/
+theorem parseHexVerb_none_of_parseIntVerb {f : GoString} {p : Nat × GoString}
+    (h : parseIntVerb f = some p) : parseHexVerb f = none := by
+  cases f with
+  | nil => rfl
+  | cons c f =>
+    simp only [parseIntVerb] at h
+    simp only [parseHexVerb]
+    by_cases hdv : c = W8 100 ∨ c = W8 118
+    · have hx : ¬ (c = W8 120 ∨ c = W8 88) := by rcases hdv with rfl | rfl <;> decide
+      have h0 : c ≠ W8 48 := by rcases hdv with rfl | rfl <;> decide
+      simp only [hx, h0, ↓reduceIte]
+    · simp only [hdv, ↓reduceIte] at h
+      by_cases h0 : c = W8 48
+      · subst h0
+        have hx : ¬ ((W8 48 : w8) = W8 120 ∨ (W8 48 : w8) = W8 88) := by decide
+        simp only [↓reduceIte, hx] at h ⊢
+        revert h
+        generalize scanWidth 0 f = sw
+        obtain ⟨w, l⟩ := sw
+        cases l with
+        | nil => intro h; cases h
+        | cons d rest =>
+          simp only
+          intro h
+          by_cases hd : d = W8 100
+          · subst hd
+            have hx' : ¬ ((W8 100 : w8) = W8 120 ∨ (W8 100 : w8) = W8 88) := by decide
+            simp only [hx', false_and, and_false, ↓reduceIte]
+          · simp only [hd, false_and, and_false, ↓reduceIte] at h; cases h
+      · simp only [h0, ↓reduceIte] at h; cases h
+
+/-- `%x`'s output, `widthPad` in base 16 lowercase without width, is `hexadecimal`. -/
+theorem widthPad_hex_false_zero (z : Int) : widthPad 16 false 0 z = hexadecimal z := by
+  unfold widthPad hexadecimal digitsIn
+  split <;> simp [padZeros]
+
 /-- One of Go's ten (predeclared) integer types, which the model of `Sprintf` formats. -/
 def IsIntType [GooseExts] (t : go.GoType) : Prop :=
   t = go.int ∨ t = go.int64 ∨ t = go.int32 ∨ t = go.int16 ∨ t = go.int8 ∨
@@ -345,27 +496,27 @@ def IsIntType [GooseExts] (t : go.GoType) : Prop :=
 /-- `t` has none of the methods Go's formatting calls (`handleMethods`: `Format` of
 `fmt.Formatter`, `GoString` of `fmt.GoStringer`, `Error` of `error`, `String` of `fmt.Stringer`),
 whatever their signatures. -/
-def NoFmtMethods [GooseExts] [GoSemanticsFunctions] (t : go.GoType) : Prop :=
+def NoFmtMethods [GooseExts] [GoLocalContext] [GoSemanticsFunctions] (t : go.GoType) : Prop :=
   methodSet t !! go!"Format" = none ∧ methodSet t !! go!"GoString" = none ∧
   methodSet t !! go!"Error" = none ∧ methodSet t !! go!"String" = none
 
 /-- A type whose values the model of `Sprintf` formats as integers: one of Go's ten integer
 types, or a type whose underlying type is one of them and that has no formatting method
 (`NoFmtMethods`), such as `type LeaseID int64`. -/
-def IsIntArgType [GooseExts] [GoSemanticsFunctions] (t : go.GoType) : Prop :=
+def IsIntArgType [GooseExts] [GoLocalContext] [GoSemanticsFunctions] (t : go.GoType) : Prop :=
   IsIntType t ∨ (IsIntType (underlying t) ∧ NoFmtMethods t)
 
 /-- A type whose values the model of `Sprintf` formats as strings (`%s`, `%v`): `string`, or a
 type whose underlying type is `string` and that has no formatting method (`NoFmtMethods`), such
 as `type UID string`. (No integer type has `string` as its underlying type; `¬ IsIntType t` says
 so here, sparing the lemmas the semantics' facts about `underlying`.) -/
-def IsStrArgType [GooseExts] [GoSemanticsFunctions] (t : go.GoType) : Prop :=
+def IsStrArgType [GooseExts] [GoLocalContext] [GoSemanticsFunctions] (t : go.GoType) : Prop :=
   t = go.string ∨ (¬ IsIntType t ∧ underlying t = go.string ∧ NoFmtMethods t)
 
 /-- `StrArgValue ii x`: the interface `ii` holds the string `x`, of type `string` or of a named
 string type without formatting methods (whose values are those of `string`,
 `CoreSemantics.convert_underlying`). -/
-def StrArgValue [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] (ii : GoInterfaceOk)
+def StrArgValue [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] (ii : GoInterfaceOk)
     (x : GoString) : Prop :=
   IsStrArgType ii.ty ∧ ii.v = #x
 
@@ -373,7 +524,7 @@ def StrArgValue [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] (ii : GoInt
 (signed for `int`, ..., `int8`, unsigned for `uint`, ..., `uint8`), or of a type whose
 underlying type is one of them and that has no formatting method (`named`: its value is that of
 the underlying type, `CoreSemantics.convert_underlying`). -/
-inductive IntArgValue [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] :
+inductive IntArgValue [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] :
     GoInterfaceOk → Int → Prop
   | int (n : w64) : IntArgValue (interface.mk go.int #n) (sint.Z n)
   | int64 (n : w64) : IntArgValue (interface.mk go.int64 #n) (sint.Z n)
@@ -389,75 +540,75 @@ inductive IntArgValue [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] :
       ¬ IsIntType t → IsIntType (underlying t) → NoFmtMethods t →
       IntArgValue (interface.mk (underlying t) v) z → IntArgValue (interface.mk t v) z
 
-theorem IntArgValue.cast [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {ii : GoInterfaceOk} {z z' : Int}
+theorem IntArgValue.cast [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {ii : GoInterfaceOk} {z z' : Int}
     (h : IntArgValue ii z) (e : z = z') : IntArgValue ii z' := e ▸ h
 
 /-! Inversions of `IntArgValue`: the value of an interface of an integer type. -/
 
-theorem IntArgValue.of_int [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
+theorem IntArgValue.of_int [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
     (h : IntArgValue (interface.mk go.int v) z) : ∃ n : w64, v = #n ∧ z = sint.Z n := by
   generalize hii : interface.mk go.int v = ii at h
   cases h <;> simp only [GoInterfaceOk.mk.injEq] at hii <;> obtain ⟨hty, rfl⟩ := hii <;>
     first | exact ⟨_, rfl, rfl⟩ | (exfalso; subst hty; simp_all [IsIntType]; done) |
       (exfalso; simp [go.int, go.int32, go.int16, go.int8, go.uint, go.uint64, go.uint32, go.uint16, go.uint8] at hty)
 
-theorem IntArgValue.of_int64 [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
+theorem IntArgValue.of_int64 [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
     (h : IntArgValue (interface.mk go.int64 v) z) : ∃ n : w64, v = #n ∧ z = sint.Z n := by
   generalize hii : interface.mk go.int64 v = ii at h
   cases h <;> simp only [GoInterfaceOk.mk.injEq] at hii <;> obtain ⟨hty, rfl⟩ := hii <;>
     first | exact ⟨_, rfl, rfl⟩ | (exfalso; subst hty; simp_all [IsIntType]; done) |
       (exfalso; simp [go.int64, go.int32, go.int16, go.int8, go.uint, go.uint64, go.uint32, go.uint16, go.uint8] at hty)
 
-theorem IntArgValue.of_int32 [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
+theorem IntArgValue.of_int32 [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
     (h : IntArgValue (interface.mk go.int32 v) z) : ∃ n : w32, v = #n ∧ z = sint.Z n := by
   generalize hii : interface.mk go.int32 v = ii at h
   cases h <;> simp only [GoInterfaceOk.mk.injEq] at hii <;> obtain ⟨hty, rfl⟩ := hii <;>
     first | exact ⟨_, rfl, rfl⟩ | (exfalso; subst hty; simp_all [IsIntType]; done) |
       (exfalso; simp [go.int, go.int64, go.int32, go.int16, go.int8, go.uint, go.uint64, go.uint32, go.uint16, go.uint8] at hty)
 
-theorem IntArgValue.of_int16 [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
+theorem IntArgValue.of_int16 [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
     (h : IntArgValue (interface.mk go.int16 v) z) : ∃ n : w16, v = #n ∧ z = sint.Z n := by
   generalize hii : interface.mk go.int16 v = ii at h
   cases h <;> simp only [GoInterfaceOk.mk.injEq] at hii <;> obtain ⟨hty, rfl⟩ := hii <;>
     first | exact ⟨_, rfl, rfl⟩ | (exfalso; subst hty; simp_all [IsIntType]; done) |
       (exfalso; simp [go.int, go.int64, go.int32, go.int16, go.int8, go.uint, go.uint64, go.uint32, go.uint16, go.uint8] at hty)
 
-theorem IntArgValue.of_int8 [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
+theorem IntArgValue.of_int8 [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
     (h : IntArgValue (interface.mk go.int8 v) z) : ∃ n : w8, v = #n ∧ z = sint.Z n := by
   generalize hii : interface.mk go.int8 v = ii at h
   cases h <;> simp only [GoInterfaceOk.mk.injEq] at hii <;> obtain ⟨hty, rfl⟩ := hii <;>
     first | exact ⟨_, rfl, rfl⟩ | (exfalso; subst hty; simp_all [IsIntType]; done) |
       (exfalso; simp [go.int, go.int64, go.int32, go.int16, go.int8, go.uint, go.uint64, go.uint32, go.uint16, go.uint8] at hty)
 
-theorem IntArgValue.of_uint [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
+theorem IntArgValue.of_uint [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
     (h : IntArgValue (interface.mk go.uint v) z) : ∃ n : w64, v = #n ∧ z = uint.Z n := by
   generalize hii : interface.mk go.uint v = ii at h
   cases h <;> simp only [GoInterfaceOk.mk.injEq] at hii <;> obtain ⟨hty, rfl⟩ := hii <;>
     first | exact ⟨_, rfl, rfl⟩ | (exfalso; subst hty; simp_all [IsIntType]; done) |
       (exfalso; simp [go.int, go.int64, go.int32, go.int16, go.int8, go.uint, go.uint32, go.uint16, go.uint8] at hty)
 
-theorem IntArgValue.of_uint64 [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
+theorem IntArgValue.of_uint64 [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
     (h : IntArgValue (interface.mk go.uint64 v) z) : ∃ n : w64, v = #n ∧ z = uint.Z n := by
   generalize hii : interface.mk go.uint64 v = ii at h
   cases h <;> simp only [GoInterfaceOk.mk.injEq] at hii <;> obtain ⟨hty, rfl⟩ := hii <;>
     first | exact ⟨_, rfl, rfl⟩ | (exfalso; subst hty; simp_all [IsIntType]; done) |
       (exfalso; simp [go.int, go.int64, go.int32, go.int16, go.int8, go.uint64, go.uint32, go.uint16, go.uint8] at hty)
 
-theorem IntArgValue.of_uint32 [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
+theorem IntArgValue.of_uint32 [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
     (h : IntArgValue (interface.mk go.uint32 v) z) : ∃ n : w32, v = #n ∧ z = uint.Z n := by
   generalize hii : interface.mk go.uint32 v = ii at h
   cases h <;> simp only [GoInterfaceOk.mk.injEq] at hii <;> obtain ⟨hty, rfl⟩ := hii <;>
     first | exact ⟨_, rfl, rfl⟩ | (exfalso; subst hty; simp_all [IsIntType]; done) |
       (exfalso; simp [go.int, go.int64, go.int32, go.int16, go.int8, go.uint, go.uint64, go.uint32, go.uint16, go.uint8] at hty)
 
-theorem IntArgValue.of_uint16 [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
+theorem IntArgValue.of_uint16 [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
     (h : IntArgValue (interface.mk go.uint16 v) z) : ∃ n : w16, v = #n ∧ z = uint.Z n := by
   generalize hii : interface.mk go.uint16 v = ii at h
   cases h <;> simp only [GoInterfaceOk.mk.injEq] at hii <;> obtain ⟨hty, rfl⟩ := hii <;>
     first | exact ⟨_, rfl, rfl⟩ | (exfalso; subst hty; simp_all [IsIntType]; done) |
       (exfalso; simp [go.int, go.int64, go.int32, go.int16, go.int8, go.uint, go.uint64, go.uint32, go.uint16, go.uint8] at hty)
 
-theorem IntArgValue.of_uint8 [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
+theorem IntArgValue.of_uint8 [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {v : val} {z : Int}
     (h : IntArgValue (interface.mk go.uint8 v) z) : ∃ n : w8, v = #n ∧ z = uint.Z n := by
   generalize hii : interface.mk go.uint8 v = ii at h
   cases h <;> simp only [GoInterfaceOk.mk.injEq] at hii <;> obtain ⟨hty, rfl⟩ := hii <;>
@@ -466,24 +617,26 @@ theorem IntArgValue.of_uint8 [GooseExts] [GoGlobalContext] [GoSemanticsFunctions
 
 /-- At `%` followed by `f`, with arguments `args` left: whether the model formats the directive
 (`%%`, `%s` or `%v` of an interface holding a string (`IsStrArgType`), an integer directive, `parseIntVerb`, of an
-interface holding an integer, or `%x` of an interface holding an integer); at any other
-directive the rest of the output is arbitrary. -/
-def SimpleDirective [GooseExts] [GoSemanticsFunctions] : GoString → List GoInterface → Prop
+interface holding an integer, or a hexadecimal directive, `parseHexVerb`, of an interface holding an
+integer); at any other directive the rest of the output is arbitrary. -/
+def SimpleDirective [GooseExts] [GoLocalContext] [GoSemanticsFunctions] : GoString → List GoInterface → Prop
   | c :: f, args =>
       c = W8 37 ∨
       ((c = W8 115 ∨ c = W8 118) ∧ ∃ ii rest, args = interface.ok ii :: rest ∧ IsStrArgType ii.ty) ∨
       ((parseIntVerb (c :: f)).isSome ∧
         ∃ ii rest, args = interface.ok ii :: rest ∧ IsIntArgType ii.ty) ∨
-      (c = W8 120 ∧ ∃ ii rest, args = interface.ok ii :: rest ∧ IsIntArgType ii.ty)
+      ((parseHexVerb (c :: f)).isSome ∧
+        ∃ ii rest, args = interface.ok ii :: rest ∧ IsIntArgType ii.ty)
   | [], _ => False
 
 /-- `SprintfOut format args out`: `out` is a possible result of `fmt.Sprintf(format, args...)`,
 as the model of `Sprintf` formats it. Bytes other than `%` are copied, `%%` gives `%`, `%s` and
 `%v` with an interface holding a string (`StrArgValue`) next give that string, `%d`, `%v` and `%0Nd` with an interface
-holding an integer next give its (zero-padded) decimal, `%x` with an interface holding an integer
-next gives its hexadecimal; at any other directive, and after the
+holding an integer next give its (zero-padded) decimal, `%x`, `%X`, `%0Nx` and `%0NX` with an
+interface holding an integer next give its (zero-padded, upper-case for `X`) hexadecimal; at any
+other directive, and after the
 format if arguments remain unused, the rest of the output is arbitrary. -/
-inductive SprintfOut [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] :
+inductive SprintfOut [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] :
     GoString → List GoInterface → GoString → Prop
   /-- The end of the format, every argument used: nothing more. -/
   | done : SprintfOut [] [] []
@@ -513,11 +666,14 @@ inductive SprintfOut [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] :
       (out : GoString) :
       parseIntVerb f = some (w, rest) → IntArgValue ii z → SprintfOut rest args out →
       SprintfOut (W8 37 :: f) (interface.ok ii :: args) (decimalPad w z ++ out)
-  /-- `%x` of an interface holding the integer `z` gives `hexadecimal z` (lowercase, no `0x`, a
-  `-` if negative), and consumes the argument. -/
-  | hex (f : GoString) (ii : GoInterfaceOk) (z : Int) (args : List GoInterface) (out : GoString) :
-      IntArgValue ii z → SprintfOut f args out →
-      SprintfOut (W8 37 :: W8 120 :: f) (interface.ok ii :: args) (hexadecimal z ++ out)
+  /-- A hexadecimal directive of width `w` (`%x`, `%X`: 0; `%0Nx`, `%0NX`: `N`), upper-case for `X`,
+  of an interface holding the integer `z` gives `widthPad 16 upper w z` (no `0x`; a `-` if negative,
+  before the zeros and counted in the width; `hexadecimal z` for `%x`, `widthPad_hex_false_zero`),
+  and consumes the argument. -/
+  | hex (f rest : GoString) (upper : Bool) (w : Nat) (ii : GoInterfaceOk) (z : Int)
+      (args : List GoInterface) (out : GoString) :
+      parseHexVerb f = some (upper, w, rest) → IntArgValue ii z → SprintfOut rest args out →
+      SprintfOut (W8 37 :: f) (interface.ok ii :: args) (widthPad 16 upper w z ++ out)
   /-- Any other directive (or a trailing lone `%`): the rest of the output is arbitrary. -/
   | other (f : GoString) (args : List GoInterface) (junk : GoString) :
       ¬ SimpleDirective f args → SprintfOut (W8 37 :: f) args junk
@@ -559,6 +715,25 @@ def bytesDec (bs : GoString) : GoString :=
 /-- `%x` (`upper` false) and `%X` of a `[]byte` holding `bs`: two hexadecimal digits a byte. -/
 def bytesHex (upper : Bool) (bs : GoString) : GoString :=
   bs.flatMap fun c => [hexNibbleByte upper (uint.nat c / 16), hexNibbleByte upper (uint.nat c % 16)]
+
+theorem hexNibbleByte_eq (upper : Bool) (d : Nat) : hexNibbleByte upper d = hexDigitByteB upper d := by
+  unfold hexNibbleByte hexDigitByteB hexDigitByteU hexDigitByte
+  cases upper <;> simp
+
+/-- `%02X` (`upper`) and `%02x` of a byte: its two hexadecimal digits, as `%X` and `%x` write each
+byte of a `[]byte` (`bytesHex`). -/
+theorem widthPad_hex_two_byte (upper : Bool) (b : w8) :
+    widthPad 16 upper 2 (uint.Z b) = bytesHex upper [b] := by
+  have hb : uint.nat b < 256 := by word
+  have hz : ¬ uint.Z b < 0 := by word
+  have hn : (uint.Z b).natAbs = uint.nat b := by word
+  simp only [widthPad, hz, ↓reduceIte, hn, digitsIn_16, bytesHex, List.flatMap_cons,
+    List.flatMap_nil, List.append_nil, hexNibbleByte_eq]
+  by_cases h16 : uint.nat b < 16
+  · rw [hexNatB_of_lt upper h16, Nat.div_eq_of_lt h16, Nat.mod_eq_of_lt h16]
+    simp [padZeros, hexDigitByteB, hexDigitByteU, hexDigitByte]
+  · rw [hexNatB_of_ge upper (by omega), hexNatB_of_lt upper (by omega)]
+    simp [padZeros]
 
 /-- One byte below `0x80` as `strconv.Quote` writes it inside the quotes: `\"` and `\\`, the bytes
 from `0x20` to `0x7E` themselves, `\a \b \f \n \r \t \v`, and `\xNN` for the other control bytes and
@@ -609,7 +784,7 @@ bytes `bs` the caller lends (`B x = some (.bytes bs)`): `%s` gives `bs`, `%v` an
 whose elements `ss` the caller lends (`B x = some (.strings ss)`): `%s` and `%v` give
 `stringsJoin ss`; any other directive of either (flags, width, precision, `%q` of a byte from
 `0x80`, `%q` of a `[]string`, ...) makes the rest of the output arbitrary. -/
-inductive SprintfOutB [GooseExts] [GoGlobalContext] [GoSemanticsFunctions]
+inductive SprintfOutB [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions]
     (B : GoInterface → Option Lent) : GoString → List GoInterface → GoString → Prop
   | done : SprintfOutB B [] [] []
   | extra (a : GoInterface) (args : List GoInterface) (junk : GoString) :
@@ -630,9 +805,10 @@ inductive SprintfOutB [GooseExts] [GoGlobalContext] [GoSemanticsFunctions]
       (out : GoString) :
       parseIntVerb f = some (w, rest) → IntArgValue ii z → SprintfOutB B rest args out →
       SprintfOutB B (W8 37 :: f) (interface.ok ii :: args) (decimalPad w z ++ out)
-  | hex (f : GoString) (ii : GoInterfaceOk) (z : Int) (args : List GoInterface) (out : GoString) :
-      IntArgValue ii z → SprintfOutB B f args out →
-      SprintfOutB B (W8 37 :: W8 120 :: f) (interface.ok ii :: args) (hexadecimal z ++ out)
+  | hex (f rest : GoString) (upper : Bool) (w : Nat) (ii : GoInterfaceOk) (z : Int)
+      (args : List GoInterface) (out : GoString) :
+      parseHexVerb f = some (upper, w, rest) → IntArgValue ii z → SprintfOutB B rest args out →
+      SprintfOutB B (W8 37 :: f) (interface.ok ii :: args) (widthPad 16 upper w z ++ out)
   /-- `%s` of a lent `[]byte` gives its bytes. -/
   | bytesS (ii : GoInterfaceOk) (bs f : GoString) (args : List GoInterface) (out : GoString) :
       ii.ty = go.SliceType go.byte → B (interface.ok ii) = some (.bytes bs) → SprintfOutB B f args out →
@@ -665,7 +841,7 @@ inductive SprintfOutB [GooseExts] [GoGlobalContext] [GoSemanticsFunctions]
       SprintfOutB B (W8 37 :: f) args junk
 
 /-- With no bytes lent, `SprintfOutB` is `SprintfOut`. -/
-theorem SprintfOutB.toSprintfOut [GooseExts] [GoGlobalContext] [GoSemanticsFunctions]
+theorem SprintfOutB.toSprintfOut [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions]
     {f : GoString} {args : List GoInterface} {out : GoString}
     (h : SprintfOutB (fun _ => none) f args out) : SprintfOut f args out := by
   induction h with
@@ -676,7 +852,7 @@ theorem SprintfOutB.toSprintfOut [GooseExts] [GoGlobalContext] [GoSemanticsFunct
   | str ii x f args out hv _ ih => exact .str ii x f args out hv ih
   | strV ii x f args out hv _ ih => exact .strV ii x f args out hv ih
   | int f rest w ii z args out hp hv _ ih => exact .int f rest w ii z args out hp hv ih
-  | hex f ii z args out hv _ ih => exact .hex f ii z args out hv ih
+  | hex f rest upper w ii z args out hp hv _ ih => exact .hex f rest upper w ii z args out hp hv ih
   | bytesS _ _ _ _ _ _ hB => cases hB
   | bytesV _ _ _ _ _ _ _ _ hB => cases hB
   | bytesX _ _ _ _ _ _ _ hB => cases hB
@@ -685,7 +861,7 @@ theorem SprintfOutB.toSprintfOut [GooseExts] [GoGlobalContext] [GoSemanticsFunct
   | other f args junk hs _ _ => exact .other f args junk hs
 
 section bytes_inv
-variable [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] {B : GoInterface → Option Lent}
+variable [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] {B : GoInterface → Option Lent}
 
 theorem SprintfOutB.done_inv {out : GoString} (h : SprintfOutB B [] [] out) : out = [] := by
   cases h
@@ -736,6 +912,12 @@ theorem SprintfOutB.bytesQ_inv {ii : GoInterfaceOk} {bs f : GoString} {args : Li
     obtain ⟨-, rfl⟩ := hF
     revert hp
     simp [parseIntVerb]
+  case hex f0 rest upper w ii0 z args0 out0 hp _ _ =>
+    exfalso
+    simp only [List.cons.injEq] at hF
+    obtain ⟨-, rfl⟩ := hF
+    revert hp
+    simp [parseHexVerb]
   case bytesV c0 ii0 bs0 f0 args0 out0 hc _ _ _ =>
     exfalso
     simp only [List.cons.injEq] at hF
@@ -745,7 +927,7 @@ theorem SprintfOutB.bytesQ_inv {ii : GoInterfaceOk} {bs f : GoString} {args : Li
     simp only [List.cons.injEq] at hF
     cases upper <;> exact absurd hF.2.1 (by decide)
   all_goals exfalso
-  all_goals simp_all (config := { decide := true }) [parseIntVerb]
+  all_goals simp_all (config := { decide := true })
 
 /-- `Sprintf("%q", b)` of a lent `[]byte` `b` of ASCII bytes is `quoteASCII bs`. -/
 theorem SprintfOutB.q_ascii {ii : GoInterfaceOk} {bs : GoString} {out : GoString}
@@ -780,17 +962,17 @@ size (Go's typing guarantees it; a `GoInterface` does not); and the type is a pr
 type (`IsBasicType`), a named integer type without formatting methods (`IsIntArgType`), or a
 named string type without formatting methods holding a string (`IsStrArgType`), so that Go
 calls no method of the argument while formatting it. -/
-def ArgWf [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] (ii : GoInterfaceOk) : Prop :=
+def ArgWf [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] (ii : GoInterfaceOk) : Prop :=
   (ii.ty = go.string → ∃ x : GoString, ii.v = #x) ∧ (IsIntArgType ii.ty → ∃ z, IntArgValue ii z) ∧
   (IsBasicType ii.ty ∨ IsIntArgType ii.ty ∨ (IsStrArgType ii.ty ∧ ∃ x : GoString, ii.v = #x))
 
 /-- Every argument is `nil` or well-formed (`ArgWf`): what `wp_Sprintf`, `wp_Errorf` and
 `wp_Printf` need of the arguments. -/
-def ArgsWf [GooseExts] [GoGlobalContext] [GoSemanticsFunctions] (args : List GoInterface) : Prop :=
+def ArgsWf [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] (args : List GoInterface) : Prop :=
   ∀ ii, interface.ok ii ∈ args → ArgWf ii
 
 section prefix_lemmas
-variable [GooseExts] [GoGlobalContext] [GoSemanticsFunctions]
+variable [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions]
 
 theorem StringArgsWf.nil : StringArgsWf ([] : List GoInterface) := by
   intro ii h; simp at h
@@ -963,9 +1145,14 @@ theorem SprintfOut.strArg_inv [go.IntoValInj GoString] {c : w8} {ii : GoInterfac
     rcases hc with rfl | rfl
     · simp [parseIntVerb] at hp
     · exact absurd hz.isIntArgType (hni rfl)
-  | hex =>
-    have h2 := (List.cons.inj (List.cons.inj hF).2).1
-    rcases hc with rfl | rfl <;> exact absurd h2 (by decide)
+  | hex f'' rest' upper' w' ii' z' args' out' hp hz h' =>
+    obtain ⟨-, hf⟩ := List.cons.inj hF
+    subst hf
+    obtain ⟨hii, -⟩ := List.cons.inj hA
+    cases hii
+    rcases hc with rfl | rfl
+    · simp [parseHexVerb] at hp
+    · exact absurd hz.isIntArgType (hni rfl)
   | other _ _ _ hnot =>
     obtain ⟨-, hf⟩ := List.cons.inj hF
     subst hf
@@ -1037,10 +1224,11 @@ theorem SprintfOut.int_inv [go.string ↓u go.string] {f rest : GoString} {w : N
     obtain ⟨rfl, rfl⟩ := hp'
     rw [huniq z' hz']
     exact ⟨out', rfl, h'⟩
-  | hex f' =>
+  | hex f' rest' upper' w' ii' z' args' out' hp' =>
     simp only [List.cons.injEq] at hF
     obtain ⟨-, rfl⟩ := hF
-    simp [parseIntVerb] at hp
+    rw [parseHexVerb_none_of_parseIntVerb hp] at hp'
+    cases hp'
   | other _ _ _ hnot =>
     simp only [List.cons.injEq] at hF
     obtain ⟨-, rfl⟩ := hF
@@ -1051,12 +1239,15 @@ theorem SprintfOut.int_inv [go.string ↓u go.string] {f rest : GoString} {w : N
     | cons c f =>
       exact Or.inr (Or.inr (Or.inl ⟨by rw [hp]; rfl, _, _, rfl, hz.isIntArgType⟩))
 
-theorem SprintfOut.hex_inv {f : GoString} {ii : GoInterfaceOk} {z : Int}
-    {args : List GoInterface} {out : GoString}
-    (hz : IntArgValue ii z) (huniq : ∀ z', IntArgValue ii z' → z' = z)
-    (h : SprintfOut (W8 37 :: W8 120 :: f) (interface.ok ii :: args) out) :
-    ∃ out', out = hexadecimal z ++ out' ∧ SprintfOut f args out' := by
-  generalize hF : W8 37 :: W8 120 :: f = F at h
+/-- A hexadecimal directive (`parseHexVerb`: `%x`, `%X`, `%0Nx`, `%0NX`) of an interface holding
+the integer `z` gives `widthPad 16 upper w z`, and consumes the argument. -/
+theorem SprintfOut.hexW_inv {f rest : GoString} {upper : Bool} {w : Nat} {ii : GoInterfaceOk}
+    {z : Int} {args : List GoInterface} {out : GoString}
+    (hp : parseHexVerb f = some (upper, w, rest)) (hz : IntArgValue ii z)
+    (huniq : ∀ z', IntArgValue ii z' → z' = z)
+    (h : SprintfOut (W8 37 :: f) (interface.ok ii :: args) out) :
+    ∃ out', out = widthPad 16 upper w z ++ out' ∧ SprintfOut rest args out' := by
+  generalize hF : W8 37 :: f = F at h
   generalize hA : interface.ok ii :: args = A at h
   cases h with
   | done => cases hF
@@ -1064,9 +1255,68 @@ theorem SprintfOut.hex_inv {f : GoString} {ii : GoInterfaceOk} {z : Int}
   | byte _ _ _ _ hc _ =>
     simp only [List.cons.injEq] at hF
     exact absurd hF.1.symm hc
-  | percent =>
+  | percent f' =>
     simp only [List.cons.injEq] at hF
-    exact absurd hF.2.1 (by decide)
+    obtain ⟨-, rfl⟩ := hF
+    simp [parseHexVerb] at hp
+  | str ii' y f' =>
+    simp only [List.cons.injEq] at hF
+    obtain ⟨-, rfl⟩ := hF
+    simp [parseHexVerb] at hp
+  | strV ii' y f' =>
+    simp only [List.cons.injEq] at hF
+    obtain ⟨-, rfl⟩ := hF
+    simp [parseHexVerb] at hp
+  | int f' rest' w' ii' z' args' out' hp' =>
+    simp only [List.cons.injEq] at hF
+    obtain ⟨-, rfl⟩ := hF
+    rw [parseHexVerb_none_of_parseIntVerb hp'] at hp
+    cases hp
+  | hex f' rest' upper' w' ii' z' args' out' hp' hz' h' =>
+    simp only [List.cons.injEq] at hF hA
+    obtain ⟨-, rfl⟩ := hF
+    obtain ⟨hii, rfl⟩ := hA
+    cases hii
+    rw [hp] at hp'
+    simp only [Option.some.injEq, Prod.mk.injEq] at hp'
+    obtain ⟨rfl, rfl, rfl⟩ := hp'
+    rw [huniq z' hz']
+    exact ⟨out', rfl, h'⟩
+  | other _ _ _ hnot =>
+    simp only [List.cons.injEq] at hF
+    obtain ⟨-, rfl⟩ := hF
+    subst hA
+    refine absurd ?_ hnot
+    cases f with
+    | nil => simp [parseHexVerb] at hp
+    | cons c f =>
+      exact Or.inr (Or.inr (Or.inr ⟨by rw [hp]; rfl, _, _, rfl, hz.isIntArgType⟩))
+
+/-- `%x` of an interface holding the integer `z` gives `hexadecimal z`. -/
+theorem SprintfOut.hex_inv {f : GoString} {ii : GoInterfaceOk} {z : Int}
+    {args : List GoInterface} {out : GoString}
+    (hz : IntArgValue ii z) (huniq : ∀ z', IntArgValue ii z' → z' = z)
+    (h : SprintfOut (W8 37 :: W8 120 :: f) (interface.ok ii :: args) out) :
+    ∃ out', out = hexadecimal z ++ out' ∧ SprintfOut f args out' := by
+  have hp : parseHexVerb (W8 120 :: f) = some (false, 0, f) := by simp [parseHexVerb]
+  rw [← widthPad_hex_false_zero]
+  exact SprintfOut.hexW_inv hp hz huniq h
+
+/-- `%%` gives `%`. -/
+theorem SprintfOut.percent_inv {f : GoString} {args : List GoInterface} {out : GoString}
+    (h : SprintfOut (W8 37 :: W8 37 :: f) args out) :
+    ∃ out', out = W8 37 :: out' ∧ SprintfOut f args out' := by
+  generalize hF : W8 37 :: W8 37 :: f = F at h
+  cases h with
+  | done => cases hF
+  | extra => cases hF
+  | byte _ _ _ _ hc _ =>
+    simp only [List.cons.injEq] at hF
+    exact absurd hF.1.symm hc
+  | percent f' args' out' h' =>
+    simp only [List.cons.injEq] at hF
+    obtain ⟨-, -, rfl⟩ := hF
+    exact ⟨out', rfl, h'⟩
   | str =>
     simp only [List.cons.injEq] at hF
     exact absurd hF.2.1 (by decide)
@@ -1077,18 +1327,14 @@ theorem SprintfOut.hex_inv {f : GoString} {ii : GoInterfaceOk} {z : Int}
     simp only [List.cons.injEq] at hF
     obtain ⟨-, rfl⟩ := hF
     simp [parseIntVerb] at hp
-  | hex f' ii' z' args' out' hz' h' =>
-    simp only [List.cons.injEq] at hF hA
-    obtain ⟨-, -, rfl⟩ := hF
-    obtain ⟨hii, rfl⟩ := hA
-    cases hii
-    rw [huniq z' hz']
-    exact ⟨out', rfl, h'⟩
+  | hex f' _ _ _ _ _ _ _ hp =>
+    simp only [List.cons.injEq] at hF
+    obtain ⟨-, rfl⟩ := hF
+    simp [parseHexVerb] at hp
   | other _ _ _ hnot =>
     simp only [List.cons.injEq] at hF
     obtain ⟨-, rfl⟩ := hF
-    subst hA
-    exact absurd (Or.inr (Or.inr (Or.inr ⟨rfl, _, _, rfl, hz.isIntArgType⟩))) hnot
+    exact absurd (Or.inl rfl) hnot
 
 /-- The integer an `IntArgValue` holds has magnitude below `2^64`. -/
 theorem IntArgValue.natAbs_lt {ii : GoInterfaceOk} {z : Int} (h : IntArgValue ii z) :
@@ -1148,6 +1394,24 @@ theorem SprintfOut.str_05d_uint16 [go.IntoValInj GoString] [go.IntoValInj w16] [
     (IntArgValue.uniq_uint16 n) h1
   rw [SprintfOut.done_inv h2, decimalPad_of_nonneg _ (by word)]
   simp
+
+theorem IntArgValue.uniq_uint8 [go.IntoValInj w8] (n : w8) :
+    ∀ z', IntArgValue (interface.mk go.uint8 #n) z' → z' = uint.Z n := by
+  intro z' h
+  obtain ⟨n', hv, rfl⟩ := IntArgValue.of_uint8 h
+  rw [go.intoVal_inj hv]
+
+/-- `Sprintf("%%%02X", b)` for a byte `b` (a percent-encoded byte) is exactly `%` then the two
+upper-case hexadecimal digits of `b`. -/
+theorem SprintfOut.pct_02X_uint8 [go.IntoValInj w8] (b : w8) (out : GoString)
+    (h : SprintfOut go!"%%%02X" [interface.mkOk go.uint8 #b] out) :
+    out = W8 37 :: bytesHex true [b] := by
+  have hfmt : go!"%%%02X" = W8 37 :: W8 37 :: W8 37 :: [W8 48, W8 50, W8 88] := rfl
+  rw [hfmt] at h
+  obtain ⟨o1, rfl, h1⟩ := SprintfOut.percent_inv h
+  obtain ⟨o2, rfl, h2⟩ := SprintfOut.hexW_inv (upper := true) (w := 2) (rest := []) (by decide)
+    (IntArgValue.uint8 b) (IntArgValue.uniq_uint8 b) h1
+  rw [SprintfOut.done_inv h2, widthPad_hex_two_byte, List.append_nil]
 
 /-- `Sprintf("%s/%016d", x, n)` for a string `x` and a non-negative `int` `n` is exactly `x/` then
 `n` in decimal with leading zeros up to 16 digits. -/

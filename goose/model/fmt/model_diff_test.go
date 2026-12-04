@@ -70,6 +70,8 @@ var testFormats = []string{
 	"%d %s", "%v%", "%.3s", "%5.2v", "%*d", "%[1]v", "%[2]v %[1]v", "%01234567d", "%012345678d",
 	"%.d", "%x.", "x%.", "%é", "%\xff", "%#x", "% d", "%+d", "%e", "%c", "%t", "%.5.d", "%v %d %s",
 	"%-w", "%+w", "%v %v %v",
+	// hexadecimal of integers: upper-case and zero-padded widths
+	"%02X", "%02x", "%04X", "%0X", "%00x", "%%%02X", "%016X-%x", "%02Xz",
 	// []byte: fmtBytes's verbs, with flags, width and precision the model does not follow
 	"%#q", "%+q", "% x", "%#X", "%5s", "%.1s", "%#v", "%q %q", "%x %s",
 }
@@ -441,6 +443,41 @@ func TestModelStringsExact(t *testing.T) {
 			t.Errorf("Sprintf(%q, []string{\"a\"}): the model's %q, not arbitrary", format, out)
 		}
 	}
+}
+
+// The model formats %x, %X, %0Nx and %0NX of an integer exactly: every byte value and the
+// extremes of each integer type, at widths from none to 20 (and one far wider), as Go's fmtInteger
+// formats them (the digits' case, zero padding after the sign, the sign counted in the width).
+func TestModelHexExact(t *testing.T) {
+	var args []any
+	for c := 0; c < 256; c++ {
+		args = append(args, byte(c))
+	}
+	args = append(args, 0, 1, -1, 255, -255, 4096, -4096,
+		int8(-128), int8(127), int16(-32768), int16(32767), int32(-1<<31), int32(1<<31-1),
+		int64(-1<<63), int64(1<<63-1), int(-1<<63), int(1<<63-1),
+		uint8(255), uint16(65535), uint32(1<<32-1), uint64(1<<64-1), uint(1<<64-1),
+		plainInt(-0xabc), plainInt(0xdef))
+	var formats []string
+	for _, verb := range []string{"x", "X"} {
+		formats = append(formats, "%"+verb, "<%"+verb+">", "%%%"+verb)
+		for w := 0; w <= 20; w++ {
+			formats = append(formats, fmt.Sprintf("%%0%d%s", w, verb), fmt.Sprintf("%%00%d%s|", w, verb))
+		}
+		formats = append(formats, "%01000"+verb)
+	}
+	n := 0
+	for _, format := range formats {
+		for _, x := range args {
+			got := fmt.Sprintf(format, x)
+			out := modelSprintf(format, x)
+			if out != got {
+				t.Errorf("Sprintf(%q, %T(%v)) = %q, the model's %q", format, x, x, got, out)
+			}
+			n++
+		}
+	}
+	t.Logf("%d calls compared", n)
 }
 
 // recWriter records each Write: its bytes, as a call, then returns its fixed results.

@@ -442,7 +442,8 @@ def config_go_dir(path):
 
 # --------------------------------------------------------------- Go model overlays
 def model_table(text):
-    """The `[model]` table of a goose config: {"dir", "replaces", "added_methods"}, or None."""
+    """The `[model]` table of a goose config: {"dir", "replaces", "added_methods"}, or
+    None."""
     m = parse_config(text).get("model") if text else None
     if not isinstance(m, dict):
         return None
@@ -671,7 +672,9 @@ def fmt_model(t):
 def report_model(cpath, rev_old, rev_new, changed_paths):
     """The `[model]` section of one goose config: the table before and after; for every
     replaced declaration that is new or changed, the model's Go source next to the real
-    one; every addition, and which ones are primitive stubs (also in `trusted`)."""
+    one; every addition, and which ones are primitive stubs (also in `trusted`); and the
+    model declarations the config's `translate` excludes, which goose translates
+    names-only."""
     old_txt, new_txt = file_at(rev_old, cpath), file_at(rev_new, cpath)
     old, new = model_table(old_txt), model_table(new_txt)
     pkg, gocwd = config_pkg(cpath, rev_new), config_go_dir(cpath)
@@ -685,7 +688,9 @@ def report_model(cpath, rev_old, rev_new, changed_paths):
         print("- the model overlay is removed: every real declaration is goose's translation "
               "(or trusted/axiomatized by the config) again\n")
         return
-    trusted = goose_lists(new_txt).get("trusted", [])
+    lists = goose_lists(new_txt)
+    trusted = lists.get("trusted", [])
+    translate = lists.get("translate") or ["*"]
     nd = model_decls(rev_new, new["dir"])
     od = model_decls(rev_old, old["dir"]) if old else {}
     files = model_files(rev_new, new["dir"])
@@ -702,8 +707,10 @@ def report_model(cpath, rev_old, rev_new, changed_paths):
     for n in sorted(rep_old - rep_new - {"*"}):
         print(f"- no longer replaced: `{n}` (the real declaration is back)")
     stubs = lambda n: pattern_contains(trusted, n)
+    # translate governs model declarations as real ones: excluded and not trusted is names-only
+    names_only = lambda n: not pattern_contains(translate, n) and not stubs(n)
     if whole:
-        claimed = [n for n in nd if not stubs(n)]
+        claimed = [n for n in nd if not stubs(n) and not names_only(n)]
     else:
         claimed = sorted(rep_new)
     status = lambda n: ("new" if n not in od or (not whole and n not in rep_old) else
@@ -740,7 +747,11 @@ def report_model(cpath, rev_old, rev_new, changed_paths):
             print(f"(`go doc -u -src {pkg}.{n}` found nothing: fetch the real source yourself)\n")
     if same:
         print("Replaced, unchanged: " + ", ".join(f"`{n}`" for n in same) + "\n")
-    adds = [n for n in nd if n not in rep_new and not (whole and not stubs(n))]
+    nonly = sorted(n for n in nd if names_only(n))
+    if nonly:
+        print("Names-only (excluded by `translate`, not trusted: the declaration is translated "
+              "without its body, so only its name and type are claimed): " + ", ".join(f"`{n}`" for n in nonly) + "\n")
+    adds = [n for n in nd if n not in rep_new and not (whole and not stubs(n)) and not names_only(n)]
     if adds:
         print("Additions (no claim of their own; a primitive stub carries the TrustedCode claim, "
               "R2; an added method must match `added_methods`):\n")

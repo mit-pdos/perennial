@@ -166,8 +166,9 @@ def PrimOp1.toNat : PrimOp1 → Nat
   | .LoadOp => 3
   | .AllocOp => 4
   | .RaiseOp => 5
-  | .AllocBytesOp w => 6 + 2 * w
-  | .LoadBytesOp w => 7 + 2 * w
+  | .GetEnvOp => 6
+  | .AllocBytesOp w => 7 + 2 * w
+  | .LoadBytesOp w => 8 + 2 * w
 def PrimOp1.fromNat : Nat → PrimOp1
   | 0 => .PrepareWriteOp
   | 1 => .StartReadOp
@@ -175,10 +176,11 @@ def PrimOp1.fromNat : Nat → PrimOp1
   | 3 => .LoadOp
   | 4 => .AllocOp
   | 5 => .RaiseOp
-  | n + 6 => if n % 2 = 0 then .AllocBytesOp (n / 2) else .LoadBytesOp (n / 2)
+  | 6 => .GetEnvOp
+  | n + 7 => if n % 2 = 0 then .AllocBytesOp (n / 2) else .LoadBytesOp (n / 2)
 instance PrimOp1.countable : Pos.Countable PrimOp1 :=
   countableOfLeftInverse PrimOp1.toNat PrimOp1.fromNat (by
-    intro x; cases x <;> simp [PrimOp1.toNat, PrimOp1.fromNat, Nat.add_comm 6, Nat.add_comm 7] <;>
+    intro x; cases x <;> simp [PrimOp1.toNat, PrimOp1.fromNat, Nat.add_comm 7, Nat.add_comm 8] <;>
       omega)
 
 def PrimOp2.toNat : PrimOp2 → Nat
@@ -342,7 +344,6 @@ def GoInstruction.toTree : GoInstruction → GenTree
   | .TypeAssertUnderlying2 x0 => node 44 [of x0]
   | .TypeOfEq => node 45 []
   | .InternalMapClone => node 46 []
-  | .AsAssign => node 47 []
 def GoInstruction.ofTree : GenTree → GoInstruction
   | node 0 [] => .AngelicExit
   | node 1 [x0, x1] => .Convert (decLeaf x0) (decLeaf x1)
@@ -391,7 +392,6 @@ def GoInstruction.ofTree : GenTree → GoInstruction
   | node 44 [x0] => .TypeAssertUnderlying2 (decLeaf x0)
   | node 45 [] => .TypeOfEq
   | node 46 [] => .InternalMapClone
-  | node 47 [] => .AsAssign
   | _ => default
 instance GoInstruction.countable : Pos.Countable GoInstruction :=
   countableOfLeftInverse GoInstruction.toTree GoInstruction.ofTree

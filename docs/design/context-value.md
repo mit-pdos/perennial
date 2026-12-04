@@ -88,9 +88,10 @@ instead of calling `value` again.
 - **L3, `*timerCtx`.** The same, through the embedded `cancelCtx`'s `Context` field (`tcc c`, which
   `timerCtx.cancel.spec` already reads read-only). The `Value` method is the promoted
   `(*cancelCtx).Value`.
-- **L4, `*valueCtx`** (for `WithValue`, which `lean` does not translate: `context.toml`'s
-  `!WithValue`). The law is stated over its fields, so that whatever produces a `valueCtx` (a
-  client's trust-boundary spec of `WithValue` today, a translation later) only states the fields:
+- **L4, `*valueCtx`** (for `WithValue`, translated with its body over the model of
+  `reflectlite`'s `rtype.Comparable`; `WithValue.spec` gives the three fields `↦□` for a non-nil
+  parent and a non-nil key of a comparable type, `comparableN`). The law is stated over its
+  fields, so that whatever produces a `valueCtx` only states the fields:
   `valueCtxFields p parent key val ∗ ⌜safe to compare k with key⌝ ∗ ⌜k = key → R val⌝ ∗
   (⌜k ≠ key⌝ -∗ ctxValue parent k R) ⊢ ctxValue (interface.mk (ptr valueCtx.ty) #p) k R`.
   - `valueCtxFields` is the three fields read-only, plus `key`'s comparability (`WithValue` panics
@@ -175,7 +176,9 @@ bug, with the user's sign-off. It is not part of this proposal.
   pointer value, so a non-`*int` key is what is needed and what every client key is.
 - L4's comparison premise `keyEqOk k key` is stated at the comparison's own step
   (`CheckComparable t ;; GoOp GoEquals t (v, v')`) for both orders, the form the interface rule
-  reduces `==` on two `any`s of the same dynamic type to.
+  reduces `==` on two `any`s of the same dynamic type to. `keyEqOk_of_ty_ne` gives it for keys of
+  different dynamic types, `keyEqOk_of_go_eq` for two keys of one type whose `==` is equality of
+  values.
 - The constructors' posts gain `ctxValueFrom parent ctx'` (`□ ∀ k R, ⌜notIntPtrKey k⌝ -∗ ctxValue
   parent k R -∗ ctxValue ctx' k R`): `WithCancel.spec`, `wp_WithCancel_any`,
   `wp_WithCancel_Background` (`parent = backgroundCtxVal`, with `ctxValue_background`),
@@ -185,3 +188,42 @@ bug, with the user's sign-off. It is not part of this proposal.
   `ctxValue_background`, `ctxValue_todo`, `ctxValue_cancel`, `ctxValue_timer`, `ctxValue_valueCtx`,
   `ctxValue_other`, and `ctxValueFrom_cancel`, `ctxValueFrom_timer`.
 
+
+## 8. `*valueCtx` is a context (2026-12-02)
+
+Requested by etcd-grove (`metadata.AppendToOutgoingContext`'s post needs `isContext` of the new
+`*valueCtx`). Proofs only: no axiom, no trusted code.
+
+- **`isContext parent s` alone does not suffice.** Three of `isContext`'s clauses of the child are
+  its parent's (`Deadline`, `Done`, `Err` are promoted from the embedded `Context`; `"#HErrDone"`,
+  `"#HDoneFresh"`, `"#HClosedchan"` do not mention the context's value). But the child's
+  `Value(&cancelCtxKey)` is `value(parent, &cancelCtxKey)`, which does not call `parent.Value`: for
+  a `*cancelCtx` or a `*timerCtx` it returns the `*cancelCtx` it finds itself, and it walks a
+  `*valueCtx`'s fields. `isContext` specifies only the parent's methods (`"#HValue"`, and
+  `"#HParentCC"` the whole call `parentCancelCtx(parent)`), so neither the child's `"#HValue"` nor
+  its `"#HParentCC"` (whose `parentCancelCtx(child)` needs the `*cancelCtx` `value` finds to have
+  the child's Done channel) follows.
+- **The strengthening: `innerCancelCtx x s`** (`ValueCtxContext.lean`, persistent): `value(x,
+  &cancelCtxKey)` and `x.Value(&cancelCtxKey)` return a `*cancelCtx` `pc` (`ctxValue` at the key
+  `&cancelCtxKey`) with `s`'s ghost names (`isCancelCtxOf pc s.Done_gn Pp`) and `□ (□ Pp -∗
+  s.PDone)`. Laws: `innerCancelCtx_cancelCtx` (from `isCancelCtxCtx`, which `WithCancel.spec`,
+  `wp_WithCancel_ctx`, `wp_WithCancel_Background`, `_TODO` give), `innerCancelCtx_timer`,
+  `innerCancelCtx_valueCtx`, `innerCancelCtx_weaken`.
+- **`ctxChain` gains two roots at the key `&cancelCtxKey`**: a `*cancelCtx` `c` (answers `c`) and a
+  `*timerCtx` `c` (answers `tcc c`), where `value` stops (laws `ctxValue_cancel_key`,
+  `ctxValue_timer_key`). `ctxValue`'s meaning is unchanged (both `x.Value(k)` and `value(x, k)`
+  return a result satisfying `R`); it is now provable of more contexts. Every existing law,
+  `wp_value` and `ctxValue_Value` are unchanged in statement.
+- **Results**: `isContext_valueCtx` (key not `&cancelCtxKey`, `keyEqOk cancelCtxKeyAny key`),
+  `isContext_valueCtx_notIntPtr` (key no `*int`), both also giving the child's `innerCancelCtx`;
+  `wp_parentCancelCtx_inner`; and `wp_WithValue_ctx`, `WithValue` over `isContext parent s ∗
+  innerCancelCtx parent s`. No existing statement changes.
+- **Not done: `isParentCtx` widened to `*valueCtx` chains over `Background()`** (what would let a
+  client prove `WithCancel` over such a chain). `isParentCtx` is consumed by `removeChild`,
+  `cancelCtx.cancel` and `timerCtx.cancel`'s specs, so widening it means a new case in their proofs
+  (`Done()` of the chain is `nil`, by induction over it), a `propagateCancel` case for the chain
+  (it returns at `done == nil`), `Deadline()` of the chain (`Background()`'s), and adapting every
+  `unfold isParentCtx; ileft`/`iright` (fifteen here, more in clients). A separate change.
+- **Not done: `innerCancelCtx` in the deadline constructors' posts.** `WithDeadlineCause.spec`
+  etc. give only `isContext` of their `*timerCtx`; adding `innerCancelCtx` there changes their
+  posts (and every client's destructuring pattern). `innerCancelCtx_timer` is the law to use.

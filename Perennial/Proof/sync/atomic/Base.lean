@@ -164,6 +164,10 @@ instance ownPointer_timeless (u : Loc) (dq : DFrac) (v : Loc) :
     Timeless (ownPointer (GF := GF) (T' := T') u dq v) := by
   rw [ownPointer_unseal]; unfold ownPointerDef; infer_instance
 
+instance ownPointer_persistent (u : Loc) (v : Loc) :
+    Persistent (ownPointer (GF := GF) (T' := T') u DFrac.discard v) := by
+  rw [ownPointer_unseal]; unfold ownPointerDef; infer_instance
+
 end pointer
 
 /-! ### Bool -/

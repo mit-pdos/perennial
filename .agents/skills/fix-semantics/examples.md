@@ -1668,3 +1668,173 @@ raise, for programs that recover `panic(nil)`, which none needs); changing `$pan
 
 **Why.** The simpler sound option of the issue, chosen by the coordinator (etcd-grove,
 issue #674): it removes a behaviour Go does not have and adds none.
+
+## Case 53 — ACCEPTED (plan, by coordinator-E; for Upamanyu's look with the reflection packet): the channel and pointer `Convert` rules take Go's premises (branch `convert-narrow`, etcd-grove#59)
+
+**Symptom.** Unsound (more defined than Go). `convert_channel` was an `[under]` rule stepping
+`Convert (chan d1 E) (chan d2 E)` for any directions, and `convert_pointer_same_underlying` an
+`[under]` rule on `Convert (*A) (*B)` for `A`, `B` of the same underlying type; through
+`convert_underlying` the latter also stepped between named pointer types `type P *A`, `type Q *B`
+(and `P` to `*B`), whose underlying types `*A` and `*B` are not identical.
+
+**Witness.** From the reflection differential harness (`goose/model/reflect/harness`), all
+compile errors in Go (and `reflect`'s `Convert` panics), all stepping in the model:
+`(chan<- int)(r)` for `r : <-chan int`; `(<-chan int)(s)` and `(chan int)(s)` for
+`s : chan<- int`; `myRecvChan(c)` for `c : myChan` (`type myChan chan int`,
+`type myRecvChan <-chan int`: both named); `(*S1b)(p)` and `(*struct{A int})(p)` for
+`p : PS1x` (`type PS1x *S1`, `type S1b S1`).
+
+**Taken.** The rules are stated on the types themselves (plain `⤳`, not `⤳[under]`), with Go's
+premises, so `convert_underlying` no longer reaches them and the `[under]` route converts
+channels and pointers only between identical underlying types (`is_convert_underlying_same`):
+`convert_channel_to_unnamed` (`[t ↓u chan E]`, to `chan d E`) and
+`convert_channel_from_unnamed` (`chan E` to `[u ↓u chan d E]`), the two halves of Go's
+assignability rule "V a bidirectional channel, identical element types, V or T not named"
+(instance search cannot take a disjunction premise); `convert_pointer_same_underlying` keeps its
+statement, as a plain step on the unnamed pointer types. Cost: one rule split in two, one rule's
+tag dropped; no goose change. Witnesses: harness `TestConvertLeanRules` (the rules step on no
+case Go rejects, and on no corpus pair Go rejects; under the old rules it reports the six cases
+and the corpus pairs they reach);
+`Perennial/Tests/ConvertRules.lean` (the legal conversions still step by instance search). The
+related unexported-field-name gap went to `KNOWN_LIMITATIONS` (no proof reaches it).
+
+**Not taken.** Keeping the rules and relying on goose emitting only type-checked conversions
+(true for static code, but the rules are the semantics: `ConvertAt` takes run-time types);
+a `[NotNamed t ∨ NotNamed u]` premise (not instance-findable).
+
+**Why.** coordinator-E on etcd-grove#40 (7171395499): "Narrowing two semantics rules that are
+more defined than Go only shrinks trust, so it's inside what I decide. … Restate
+`convert_channel` on the literal types with Go's premise: `d1 = sendrecv`, with one side
+unnamed. Make the pointer rule apply only to unnamed pointer types; keep the `[under]` route
+only for identical underlying types." The diff goes to Upamanyu with the reflection packet's
+item 1.
+
+## Case 54 — ACCEPTED: `crypto/rand`'s reader, translated down to a Go model of `sysrand.Read` (branch `crypto-rand-reader/2026-12-01`)
+
+**Symptom.** Incomplete. `crypto/rand.Reader` was a trusted initializer storing an interface value
+of a type with no methods in the model (`crypto/internal/rand.reader`, untranslated), so
+`rand.Reader.Read(p)`, `io.ReadFull(rand.Reader, p)` and `rand.Read(p)` were stuck; google/uuid's
+`NewRandomFromReader` could not be translated from its real code.
+
+**Witness.** `goose/testdata/examples/cryptorand`: `io.ReadFull(rand.Reader, b)` and `rand.Read(b)`
+of a 16-byte `b`; Go (go1.26.11, `-tags purego`) returns `16, nil`.
+
+**Taken.** Translate the real code (`crypto/rand.{Read, Reader}`, `crypto/internal/rand`, `drbg.Read`
+and its `init`, `fips140`'s `init`, `strings.ContainsAny`), with: a Go model overlay of
+`crypto/internal/sysrand.Read` (arbitrary bytes into `b`, then return or `syscall.Exit(2)`), the one
+model of the entropy source; a Go model overlay of `fips140.CAST` (Go's body up to its `Enabled`
+check, then stuck, through a stub `stuck` trusted as `internal/gomodel.Stuck`'s model, since the go
+command lets `crypto/internal/fips140` import only `crypto/internal/...`); a trusted
+`fips140deps/godebug.Value.impl` for `"#fips140"` (`godebugFips140` or `""`); `check` not translated
+(FIPS 140-3 mode: the model is stuck in `drbg`'s `init` where Go panics in `check`'s); two skip
+entries (`cryptocustomrand`, `failfipscast`). `crypto/rand.Reader.init` and `internalReader.ty`
+removed. Cost: no goose branch, no semantics rule; two overlays (about 15 lines of Go), two
+trusted `.impl`s (about 10 lines of Lean). The initialization's specs take the condition on the
+initial state `godebugFips140 = "" ∨ godebugFips140 = "off"`.
+
+**Not taken.** P0, a `println` rule in goose and the semantics (a rule at every arity had made
+the semantics inconsistent for `min`/`max`, #718); a generic `AngelicExit` model of the runtime's
+`fatal`; an overlay of `sysrand.read` (which keeps Go's `fatal` reachable) or of `unix.GetRandom`
+with an availability premise; an overlay of `drbg.Read` (B: keeps the FIPS-mode gap of the
+untranslated initializers); a named premise `GodebugFips140Off` in the new specs.
+
+**Why.** Upamanyu (2026-12-01): plan A, translating the real code; such conditions are
+"conditions on the machines' initial state, written plainly over `crypto.fips140.godebugFips140`
+... with no intermediate definition"; the one trusted model of the entropy source is a Go
+overlay of `sysrand.Read` itself; `fatal` gets no model anywhere, because a future `fatal` call
+might signal a bug (a call stays stuck, and `crypto/rand.Read`'s is proved unreachable for the
+default reader); no `println` rule: find the smallest form for the FIPS-mode printers that needs
+none.
+
+## Case 55 — ACCEPTED: the Go models' exit primitive, `internal/gomodel.Exit` (branch `gomodel-exit/2026-12-02`)
+
+**Symptom.** Not a semantics bug: the Go model of `crypto/internal/sysrand.Read` ended its exit
+branch with `for { }` (branch `sysrand-noexit`), because `syscall.Exit(2)` imported Perennial's
+`syscall`, whose translation collides in Lean with a program's own (etcd-grove's declares
+`Perennial.syscall.Exit.impl` too). The executions were `AngelicExit`'s, but the Go text read as a
+liveness bug.
+
+**Witness.** `Perennial/Proof/crypto/internal/sysrand/Read.lean` (the exit branch's WP, through
+`internal.gomodel.wp_Exit`); real use etcd-grove's raft through `crypto/rand`
+(`lockedRand.Intn`).
+
+**Taken.** An exit primitive in `internal/gomodel`: `syscallExit(code int)`, a body-less
+`go:linkname` to `syscall.Exit` (the symbol the runtime's `syscall_Exit` pushes; gomodel cannot
+import `syscall`, which imports it), trusted, with model `AngelicExit`; `Exit(code int)`, translated
+Go over it, which the models call. `syscall.Exit.impl` is defined as
+`internal.gomodel.syscallExit.impl` (the same Go function), so `AngelicExit` is written once. The
+overlay calls `gomodel.Exit(2)`. Cost: no goose branch, no semantics rule; one trusted `.impl`
+(two lines), which replaces `syscall.Exit`'s; gomodel now imports `unsafe` (for the linkname), so
+its `initialize'` initializes `unsafe`.
+
+**Not taken.** `for { }` (the executions are right but the Go says "spin"); a trusted `Exit` with a
+Go body (goose translates `Exit`'s body, so R2 puts the trust on the body-less `syscallExit`); a
+`select {}` Go body (blocks in gc where Go exits).
+
+**Why.** Upamanyu (2026-12-02): a spin loop in Go code reads as a liveness problem; the model should
+say "exit" explicitly.
+
+## Case 56 — ACCEPTED: the process environment, `state.env` and `GetEnv` (branch `env-primitive/2026-12-02`)
+
+**Symptom.** Incomplete. The model had no process environment: `syscall.Getenv` and `os.Getenv`
+were names-only (a call is stuck), so a program's reading of its environment could only be
+axiomatized downstream (etcd-grove's `os.Getenv.wp_proof` over an opaque value for the whole run,
+which a model returning the machine's real value would contradict).
+
+**Witness.** `os.Getenv("GRPC_BINARY_LOG_FILTER")` in gRPC's `internal/binarylog.init` is stuck;
+in Go it returns the launch environment's value (`goose/model/runtime/env_test.go`).
+
+**Taken.** A field `env : GoString → GoString` of the core `state` (each machine's), with a docstring
+saying which function a real process has (the value of the first entry `k=…` that contains `=` with `k` before its first `=`, `""` otherwise,
+`""` for the empty key and keys containing `=`); one `PrimOp1`, `GetEnvOp`, and one rule,
+`GetEnvS : BaseStep (GetEnv #k) σg [] #(σg.1.env k) σg []`; one field of `Crash`,
+`env : σ'.env = σ.env` (a restart relaunches the program with the same environment: an assumption
+about the deployment, so said in its docstring). Ghost side:
+`GooseLocalGS.goose_env`, the state interpretation's pure conjunct extended to
+`σ.env = L.goose_env`, `goEnv`, `wp_GetEnv`, and every adequacy theorem hands its node proofs
+`hG.goose_localGS.goose_env = σ.env` next to the Go context. Go: `syscall.Getenv` a `MODEL:`
+(`envGet(key)`, `found` chosen when the value is `""`) over the primitive stub `envGet` (trusted,
+`λ: "key", GetEnv "key"`); `os.Getenv` translated from its real body, over
+`internal/testlog.Getenv` (translated: `logger` is nil for good, in testlog's `isPkgInit`) and the
+model. Cost: no goose branch; one semantics rule and one crash field; one trusted `.impl` (one
+line) and one Go model (three lines). Evidence: a re-exec test with crafted `envp`s (unset,
+`K=`, duplicates, values and keys with `=`, entries without `=`, the empty key; random
+environments) against `/proc/self/environ`, with the real Go and under the model overlay.
+
+**Not taken.** The environment as an extension's state (every program's extension list would need
+it, and a statement would read `(ExtIn ..).get σ.world`); `runtime_envs` as the primitive over a
+raw `envp : List GoString` (the statements would need a lookup definition); a `SetEnv` (nothing
+needs it, and the models that read `GODEBUG` once rely on it not changing); an arbitrary
+environment after a restart (a condition on the initial state would say nothing of the second
+boot); a Go model of `os.Getenv` (the real body translates, review-trusted R2).
+
+**Why.** Upamanyu (etcd-grove#81, 2026-12-02) approved the design: a core field, so a statement says
+`σ.env k` plainly; the restart rule `Crash.env` accepted because deployments relaunch with the same
+environment (etcd-grove's `examples/lib/robust/run.go`, `m.Start(r.cmd.Path, args, r.cmd.Env, …)`
+for every start), to be documented in the rule's docstring.
+
+## Case 57 — ACCEPTED: unary `^` of an untyped integer constant (branch `untyped-complement/2026-12-03`)
+
+**Symptom.** Incomplete. goose translates `^c` of an untyped integer constant `c` as
+`GoUnOp GoComplement go.untypedInt` (it folds untyped binary expressions, not unary ones), but no rule
+stepped it, so grpc's `internal/mem` `SimpleBufferPool.Get` (`(size + goPageSize - 1) & ^(goPageSize - 1)`,
+at `int`) was stuck; found by etcd-grove's proof of grpc's buffer pools (etcd-grove #81).
+
+**Witness.** `func f() int { return ^0 }` is stuck; so is `(n + 4095) & ^4095` for an `int` `n`.
+
+**Taken.** `complement_untyped_int (v : Int) : ⟦GoUnOp GoComplement go.untypedInt, #v⟧ ⤳ #(-v - 1)` beside
+`neg_untyped_int`/`pos_untyped_int` (the Go spec: the mask of `^` is -1 for signed and untyped
+constants, so `^x = -1 ^ x = -x - 1`, exact at any size). One rule, no goose change; the typed
+`complement_*` rules are unchanged (at an unsigned type Go rejects the negative constant, so the
+conversion rules never see one there). Semantics tests `testUntypedComplement`,
+`testUntypedComplementLarge` (beyond 64 bits, through float64), `testUntypedComplementMask`,
+`testTypedComplement` (`untyped_complement.go`), all proved; Go evidence `untyped_complement_test.go`:
+go/types' constant evaluation of `^(x)` against `-x - 1` for small, 64-bit-boundary and 100- to
+500-bit constants, the compiler's folding, the page mask at `int`/`uint64`, and typed `^` at
+`uint8`/`int8`/`int64`/`uint64` unchanged.
+
+**Not taken.** Folding `^c` in goose (a goose branch for what is one rule in the semantics, as Case 49),
+or a `MODEL:` rewrite of grpc's code to `& -goPageSize`.
+
+**Why.** "A complement rule for untyped integer constants, mirroring `neg_untyped_int`" (approved via
+coordinator-E, etcd-grove #81).

@@ -70,6 +70,7 @@ theorem sha256_single_node_adequacy {GF : BundledGFunctors} :
         receiptBound GF = N →
         threadBound GF = T →
         hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
+        hG.goose_localGS.goose_env = σ.env →
         ⊢ ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗
           WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ v⌝ }})
       (n : Nat) (κs : List Observation) (t2 : List Expr) (σ2 : CfgState)
@@ -83,9 +84,9 @@ theorem sha256_single_node_adequacy {GF : BundledGFunctors} :
   intro _ hPre N T e σ g φ hφ Hg0 Hwp n κs t2 σ2 Hsteps Hbound Hthreads Hlive
   refine goose_adequacy (GF := GF) N T e σ g φ hφ ⟨Hg0, trivial⟩ ⟨trivial, trivial⟩ ?_ n κs t2 σ2
     Hsteps Hbound Hthreads Hlive
-  intro hG HN HT Hlctx
+  intro hG HN HT Hlctx Henv
   iintro - - Hgs Htok
-  iapply Hwp HN HT Hlctx $$ Hgs Htok
+  iapply Hwp HN HT Hlctx Henv $$ Hgs Htok
 
 end adequacy
 
