@@ -9,6 +9,7 @@ public import Perennial.Proof.internal.gomodel.Link
 public import Perennial.Proof.internal.reflectcore.Link
 public import Perennial.Proof.iter.Link
 public import Perennial.Proof.reflect.Kind__String
+public import Perennial.Proof.reflect.New
 public import Perennial.Proof.reflect.TypeOf
 public import Perennial.Proof.reflect.ValueOf
 public import Perennial.Proof.reflect.Value__CanAddr
@@ -19,7 +20,11 @@ public import Perennial.Proof.reflect.Value__Interface
 public import Perennial.Proof.reflect.Value__IsNil
 public import Perennial.Proof.reflect.Value__IsValid
 public import Perennial.Proof.reflect.Value__Kind
+public import Perennial.Proof.reflect.Value__Set
 public import Perennial.Proof.reflect.Value__Type
+public import Perennial.Proof.reflect.Value__assignTo
+public import Perennial.Proof.reflect.Zero
+public import Perennial.Proof.reflect.directlyAssignable
 public import Perennial.Proof.reflect.elem
 public import Perennial.Proof.reflect.flag__kind
 public import Perennial.Proof.reflect.initialize
@@ -29,6 +34,7 @@ public import Perennial.Proof.reflect.rtype__Elem
 public import Perennial.Proof.reflect.rtype__Kind
 public import Perennial.Proof.reflect.toRType
 public import Perennial.Proof.reflect.toType
+public import Perennial.Proof.reflect.tokIdent
 public import Perennial.Proof.reflect.unpackEface
 public import Perennial.Proof.strconv.Link
 public import Perennial.Proof.unsafe.Link
@@ -48,6 +54,9 @@ variable [package_sem : reflect.Assumptions]
 
 theorem reflect.Kind.wp_String : reflect.Kind.String.spec (GF := GF) (hG := hG) :=
   reflect.Kind.String.wp_proof
+
+theorem reflect.wp_New [HasExt reflectExt] : reflect.New.spec (GF := GF) (hG := hG) :=
+  reflect.New.wp_proof internal.reflectcore.wp_PtrTok internal.reflectcore.wp_Alloc
 
 theorem reflect.wp_toRType : reflect.toRType.spec (GF := GF) (hG := hG) :=
   reflect.toRType.wp_proof
@@ -88,6 +97,18 @@ theorem reflect.Value.wp_IsValid : reflect.Value.IsValid.spec (GF := GF) (hG := 
 theorem reflect.Value.wp_Kind : reflect.Value.Kind.spec (GF := GF) (hG := hG) :=
   reflect.Value.Kind.wp_proof reflect.flag.wp_kind
 
+theorem reflect.wp_tokIdent [HasExt reflectExt] : reflect.tokIdent.spec (GF := GF) (hG := hG) :=
+  reflect.tokIdent.wp_proof internal.reflectcore.wp_TypeIdentByName
+
+theorem reflect.wp_directlyAssignable [HasExt reflectExt] : reflect.directlyAssignable.spec (GF := GF) (hG := hG) :=
+  reflect.directlyAssignable.wp_proof reflect.wp_tokIdent
+
+theorem reflect.Value.wp_assignTo [HasExt reflectExt] : reflect.Value.assignTo.spec (GF := GF) (hG := hG) :=
+  reflect.Value.assignTo.wp_proof reflect.wp_directlyAssignable internal.reflectcore.wp_TypeKind
+
+theorem reflect.Value.wp_Set [HasExt reflectExt] : reflect.Value.Set.spec (GF := GF) (hG := hG) :=
+  reflect.Value.Set.wp_proof reflect.flag.wp_kind reflect.Value.wp_assignTo internal.reflectcore.wp_Load internal.reflectcore.wp_Store
+
 theorem reflect.Value.wp_Type : reflect.Value.Type.spec (GF := GF) (hG := hG) :=
   reflect.Value.Type.wp_proof reflect.wp_toRType
 
@@ -96,6 +117,9 @@ theorem reflect.wp_unpackEface [HasExt reflectExt] : reflect.unpackEface.spec (G
 
 theorem reflect.wp_ValueOf [HasExt reflectExt] : reflect.ValueOf.spec (GF := GF) (hG := hG) :=
   reflect.ValueOf.wp_proof reflect.wp_unpackEface
+
+theorem reflect.wp_Zero [HasExt reflectExt] : reflect.Zero.spec (GF := GF) (hG := hG) :=
+  reflect.Zero.wp_proof internal.reflectcore.wp_TypeKind reflect.wp_isDirectIface internal.reflectcore.wp_Alloc internal.reflectcore.wp_Load
 
 theorem reflect.wp_elem [HasExt reflectExt] : reflect.elem.spec (GF := GF) (hG := hG) :=
   reflect.elem.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeElem

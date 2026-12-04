@@ -67,6 +67,26 @@ theorem kindOf_lt {u : go.GoType} [GooseExts] [GoGlobalContext] [GoSemanticsFunc
 shared with `internal/reflectlite`. -/
 
 
+section repr
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+
+/-- `xv` is `ValueOf(any(x))` for a value `x : V` of a non-interface type `t` of kind `k`: for a
+type whose values an interface stores in its data word (`directIfaceN n t = some true`), the
+direct `Value` holding the interface; for another, the indirect `Value` holding `any(q)` for a
+variable `q` holding `x` (as `internal.reflectlite.valueOfRepr`). -/
+def valueOfRepr {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V] (xv : Value) (t : go.GoType)
+    (k : Nat) (x : V) : IProp GF :=
+  iprop(⌜(∃ n, reflect.directIfaceN n t = some true) ∧
+      xv = Value.mk (go.tok t) (interface.mkOk t #x) (W64 k)⌝ ∨
+    ∃ q : Loc, ⌜(∃ n, reflect.directIfaceN n t = some false) ∧
+      xv = Value.mk (go.tok t) (interface.mkOk (go.PointerType t) #q) (W64 k ||| W64 128)⌝ ∗
+      q ↦ x)
+
+end repr
+
 end reflect
 
 end Perennial

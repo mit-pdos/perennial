@@ -1,0 +1,43 @@
+/-
+`reflect.Value.Set`'s spec.
+-/
+module
+
+public import Perennial.Proof.reflect.Base
+
+@[expose] public section
+
+noncomputable section
+
+namespace Perennial
+
+open Iris Iris.BI Iris.ProgramLogic Iris.Std
+
+section spec
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : reflect.Assumptions]
+
+/-- `v.Set(x)` of the addressable `Value` of the variable `l : *T` (`Elem()` of a `reflPtr`,
+`reflElem`), for a non-interface `T` (of a kind) that `go.identByName` holds of (a defined type
+without type arguments, or a pointer to one), and `x` the `Value` of a value `y : V` of `T`
+(`valueOfRepr`, as `ValueOf` and `Zero` return): `*l = y`. (The model's other cases,
+assignment to an interface variable and between types with identical underlying types, have no
+spec yet.) -/
+abbrev reflect.Value.Set.spec : Prop :=
+  ∀ {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V] {T uT : go.GoType} [T ↓u uT]
+    [go.NotLayoutModelled T] [IntoValTyped (GF := GF) V T] (kT : Nat) (l : Loc) (w y : V)
+    (xv : Value),
+  go.kindOf uT = some kT → go.isInterfaceType uT = false → go.isUntypedNil uT = false →
+  go.identByName T = true →
+    {{ isPkgInit (PROP := IProp GF) pkg_id.reflect ∗ l ↦ w ∗
+        reflect.valueOfRepr (GF := GF) xv T kT y }}
+      (App (Val ((Value.mk (go.tok T) (interface.mkOk (go.PointerType T) #l)
+        (W64 kT ||| W64 128 ||| W64 256)) @!! Value.ty @!! go!"Set")) (Val #xv))
+    {{ RET #(); l ↦ y }}
+
+end spec
+
+end Perennial
