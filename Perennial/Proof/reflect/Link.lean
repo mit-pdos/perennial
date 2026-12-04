@@ -130,7 +130,7 @@ theorem reflect.Value.wp_Len [HasExt reflectExt] : reflect.Value.Len.spec (GF :=
   reflect.Value.Len.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_SliceLen
 
 theorem reflect.wp_tokIdent [HasExt reflectExt] : reflect.tokIdent.spec (GF := GF) (hG := hG) :=
-  reflect.tokIdent.wp_proof internal.reflectcore.wp_TypeIdentByName
+  reflect.tokIdent.wp_proof internal.reflectcore.wp_TypeIdentByName internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_TypeElem
 
 theorem reflect.wp_directlyAssignable [HasExt reflectExt] : reflect.directlyAssignable.spec (GF := GF) (hG := hG) :=
   reflect.directlyAssignable.wp_proof reflect.wp_tokIdent

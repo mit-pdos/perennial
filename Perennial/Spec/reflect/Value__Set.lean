@@ -22,7 +22,9 @@ variable [package_sem : reflect.Assumptions]
 
 /-- `v.Set(x)` of the addressable `Value` of the variable `l : *T` (`Elem()` of a `reflPtr`,
 `reflElem`), for a non-interface `T` (of a kind) that `go.identByName` holds of (a defined type
-without type arguments, or a pointer to one), and `x` the `Value` of a value `y : V` of `T`
+without type arguments, or a pointer to one) or an unnamed slice type `[]E` of such an `E` (as
+`[]*Member`, where equal tokens are Go's type identity too), and `x` the `Value` of a value `y : V`
+of `T`
 (`valueOfRepr`, as `ValueOf` and `Zero` return): `*l = y`. (The model's other cases,
 assignment to an interface variable and between types with identical underlying types, have no
 spec yet.) -/
@@ -31,7 +33,7 @@ abbrev reflect.Value.Set.spec : Prop :=
     [go.NotLayoutModelled T] [IntoValTyped (GF := GF) V T] (kT : Nat) (l : Loc) (w y : V)
     (xv : Value),
   go.kindOf uT = some kT → go.isInterfaceType uT = false → go.isUntypedNil uT = false →
-  go.identByName T = true →
+  (go.identByName T = true ∨ ∃ E, T = go.SliceType E ∧ go.identByName E = true) →
     {{ isPkgInit (PROP := IProp GF) pkg_id.reflect ∗ l ↦ w ∗
         reflect.valueOfRepr (GF := GF) xv T kT y }}
       (App (Val ((Value.mk (go.tok T) (interface.mkOk (go.PointerType T) #l)

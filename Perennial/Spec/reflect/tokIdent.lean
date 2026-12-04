@@ -21,10 +21,12 @@ variable [sem : go.Semantics]
 variable [package_sem : reflect.Assumptions]
 
 /-- `tokIdent(t)` of the token of a type `T` that `go.identByName` holds of (a defined type
-without type arguments, or a pointer to one): `true`. (Its other cases, `any` and unnamed
-pointer, slice and array types of such elements, have no spec yet.) -/
+without type arguments, or a pointer to one), or of an unnamed slice type `[]E` of such an `E`
+(its own underlying type): `true`. (Its other cases, `any` and unnamed pointer and array types
+and slices of other element types it holds of, have no spec yet.) -/
 abbrev reflect.tokIdent.spec : Prop :=
-  ∀ (T : go.GoType), go.identByName T = true →
+  ∀ (T : go.GoType),
+  (go.identByName T = true ∨ ∃ E, T = go.SliceType E ∧ go.identByName E = true) →
     {{ isPkgInit (PROP := IProp GF) pkg_id.reflect }}
       (App (Val (@! tokIdent)) (Val #(go.tok T)))
     {{ RET #true; True }}

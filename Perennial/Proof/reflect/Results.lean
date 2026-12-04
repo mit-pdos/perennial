@@ -434,7 +434,48 @@ theorem Value.wp_Set_reflElem_ptr [HasExt reflectExt] (v : Value) (T : go.GoType
   ihave Hx := hrepr
   wp_apply (reflect.Value.wp_Set : reflect.Value.Set.spec (GF := GF) (hG := hG))
     (kT := 22) (l := q) (w := w) (y := p) (xv := x)
-    (by simp [go.kindOf]) (by simp [go.isInterfaceType]) (by simp [go.isUntypedNil]) hT
+    (by simp [go.kindOf]) (by simp [go.isInterfaceType]) (by simp [go.isUntypedNil]) (Or.inl hT)
+    $$ [$Hinit $Hq $Hx] as Hq
+  iapply HΦ
+  iexact Hq
+
+/-- `v.Set(x)` of a `reflElem` of a slice variable `q : *[]E`, for an unnamed slice type `[]E` of
+an element type `E` that `go.identByName` holds of (`[]*Member`: `Elem()` of a `reflPtr` of a
+`*[]E`), and `x` the indirect `Value` holding `any(p)` for a variable `p` holding a slice `s` (as
+`MakeSlice` and `Zero` of `[]E` return it): `*q = s`. -/
+theorem Value.wp_Set_reflElem_slice [HasExt reflectExt] (v : Value) (E : go.GoType) (q p : Loc)
+    (s0 s : GoSlice) (h : reflElem v (go.SliceType E) q) (hE : go.identByName E = true) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.reflect ∗ q ↦ s0 ∗ p ↦ s }}
+      (App (Val (v @!! Value.ty @!! go!"Set"))
+        (Val #(Value.mk (go.tok (go.SliceType E)) (interface.mkOk (go.PointerType (go.SliceType E)) #p)
+          (W64 23 ||| W64 128))))
+    {{ RET #(); q ↦ s }} := by
+  have hk : go.kindOf (go.SliceType E) = some 23 := by simp [go.kindOf]
+  have hv : v = Value.mk (go.tok (go.SliceType E))
+      (interface.mkOk (go.PointerType (go.SliceType E)) #q) (W64 23 ||| W64 128 ||| W64 256) := by
+    obtain ⟨k, hk', hv⟩ := h
+    rw [show _root_.Perennial.underlying (go.SliceType E) = go.SliceType E from
+      go.is_underlying, hk] at hk'
+    cases hk'
+    exact hv
+  subst hv
+  iintro %Φ ⟨#Hinit, Hq, Hp⟩ HΦ
+  ihave Hx : reflect.valueOfRepr (GF := GF)
+      (Value.mk (go.tok (go.SliceType E)) (interface.mkOk (go.PointerType (go.SliceType E)) #p)
+        (W64 23 ||| W64 128)) (go.SliceType E) 23 s $$ [Hp]
+  · unfold valueOfRepr
+    iright
+    iexists p
+    iframe
+    ipureintro
+    refine ⟨⟨1, ?_⟩, rfl⟩
+    exact directIfaceN_of_kind (u := go.SliceType E) (k := 23) 0 hk (by omega) (by omega)
+  wp_apply (reflect.Value.wp_Set : reflect.Value.Set.spec (GF := GF) (hG := hG))
+    (kT := 23) (l := q) (w := s0) (y := s)
+    (xv := Value.mk (go.tok (go.SliceType E)) (interface.mkOk (go.PointerType (go.SliceType E)) #p)
+      (W64 23 ||| W64 128))
+    (by simp [go.kindOf]) (by simp [go.isInterfaceType]) (by simp [go.isUntypedNil])
+    (Or.inr ⟨E, rfl, hE⟩)
     $$ [$Hinit $Hq $Hx] as Hq
   iapply HΦ
   iexact Hq
