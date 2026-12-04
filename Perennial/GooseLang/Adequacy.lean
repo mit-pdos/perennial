@@ -108,7 +108,6 @@ theorem goose_init [hPre : GooseGpreS GF] [Hinv : InvGS_gen .hasLC GF]
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗ P hG) :
@@ -129,14 +128,14 @@ theorem goose_init [hPre : GooseGpreS GF] [Hinv : InvGS_gen .hasLC GF]
   let G : GooseGlobalGS .hasLC GF :=
     ⟨Hinv, hPre.goosePreGAllG, hProph, hFG, ⟨γR, γL, N, hN⟩⟩
   let L : GooseLocalGS GF :=
-    ⟨hFL, σ.goState.goLctx, σ.env, hHeap, goStateGSUpdatePre GF hPre.goose_preG_go_state hPre.goosePreGAllG γ γm,
+    ⟨hFL, σ.goState.goLctx, hHeap, goStateGSUpdatePre GF hPre.goose_preG_go_state hPre.goosePreGAllG γ γm,
       ⟨γT, T, hT⟩, ⟨γC⟩⟩
   let hG : HeapGS .hasLC GF := ⟨G, L⟩
   -- the main thread's token and the thread fuel
   have Hsplit := (threadToks_add (hT := ⟨γT, T, hT⟩) (T - 2) 1).1
   rw [show T - 2 + 1 = T - 1 by omega] at Hsplit
   icases Hsplit $$ HT with ⟨Hfuel, Htok⟩
-  imod (@Hwp hG rfl rfl rfl rfl rfl) $$ Hgstart Hlstart Hgs' Htok with HP
+  imod (@Hwp hG rfl rfl rfl rfl) $$ Hgstart Hlstart Hgs' Htok with HP
   imodintro
   iexists hG
   isplitr
@@ -144,7 +143,7 @@ theorem goose_init [hPre : GooseGpreS GF] [Hinv : InvGS_gen .hasLC GF]
   iframe HP
   unfold gooseBstateInterp gooseStateInterp threadFuel
   iframe
-  ipureintro; exact ⟨rfl, rfl⟩
+  ipureintro; rfl
 
 /-- Adequacy of the bounded GooseLang language (the one the program logic is
 built for): a WP proved for `e` under any instantiation of the GooseLang ghost
@@ -160,7 +159,6 @@ theorem goose_adequacy_blang [hPre : GooseGpreS GF] (N T : Nat) (hN : 0 < N) (hT
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗
@@ -170,7 +168,7 @@ theorem goose_adequacy_blang [hPre : GooseGpreS GF] (N T : Nat) (hN : 0 < N) (hT
   intro Hinv κs
   imod goose_init (Hinv := Hinv) N T hN hT σ g κs Hinitg Hinit
     (fun (_ : HeapGS .hasLC GF) => iprop(WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ v⌝ }}))
-    (@fun hG HinvEq HN HT Hlctx Henv => by subst HinvEq; exact Hwp (hG := hG) HN HT Hlctx Henv)
+    (@fun hG HinvEq HN HT Hlctx => by subst HinvEq; exact Hwp (hG := hG) HN HT Hlctx)
     with ⟨%hG, %HinvEq, Hσ, Hwp⟩
   imodintro
   iexists (fun σ κs => gooseBstateInterp (G := hG.goose_globalGS) (L := hG.goose_localGS) σ κs)
@@ -192,7 +190,6 @@ theorem goose_adequacy_nopanic_blang [hPre : GooseGpreS GF] (N T : Nat) (hN : 0 
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗
@@ -205,7 +202,7 @@ theorem goose_adequacy_nopanic_blang [hPre : GooseGpreS GF] (N T : Nat) (hN : 0 
   intro Hinv
   imod goose_init (Hinv := Hinv) N T hN hT σ g κs Hinitg Hinit
     (fun (_ : HeapGS .hasLC GF) => iprop(WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ v⌝ }}))
-    (@fun hG HinvEq HN HT Hlctx Henv => by subst HinvEq; exact Hwp (hG := hG) HN HT Hlctx Henv)
+    (@fun hG HinvEq HN HT Hlctx => by subst HinvEq; exact Hwp (hG := hG) HN HT Hlctx)
     with ⟨%hG, %HinvEq, Hσ, Hwp⟩
   imodintro
   iexists (fun σ _ κs _ => gooseBstateInterp (G := hG.goose_globalGS) (L := hG.goose_localGS) σ κs)
@@ -245,7 +242,6 @@ theorem goose_no_unrecovered_panic_blang [hPre : GooseGpreS GF] (N T : Nat) (hN 
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗
@@ -285,7 +281,6 @@ theorem goose_adequacy [hPre : GooseGpreS GF] (N T : Nat)
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗
@@ -319,7 +314,6 @@ theorem goose_invariance_blang [hPre : GooseGpreS GF] (N T : Nat) (hN : 0 < N) (
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗
@@ -334,7 +328,7 @@ theorem goose_invariance_blang [hPre : GooseGpreS GF] (N T : Nat) (hN : 0 < N) (
   imod goose_init (Hinv := Hinv) N T hN hT σ g κs Hinitg Hinit
     (fun (_ : HeapGS .hasLC GF) => iprop(WP e @ Stuckness.NotStuck; ⊤ {{ _v, True }} ∗
         (∀ g', extsGlobalCtx (GF := GF) g' ={⊤,∅}=∗ ⌜φinv g'⌝)))
-    (@fun hG HinvEq HN HT Hlctx Henv => by subst HinvEq; exact Hwp (hG := hG) HN HT Hlctx Henv)
+    (@fun hG HinvEq HN HT Hlctx => by subst HinvEq; exact Hwp (hG := hG) HN HT Hlctx)
     with ⟨%hG, %HinvEq, Hσ, Hwp, Hφ⟩
   imodintro
   iexists (fun σ κs _ => gooseBstateInterp (G := hG.goose_globalGS) (L := hG.goose_localGS) σ κs)
@@ -361,7 +355,6 @@ theorem goose_invariance [hPre : GooseGpreS GF] (N T : Nat)
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState -∗ threadTok ={⊤}=∗

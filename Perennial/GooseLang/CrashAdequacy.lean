@@ -147,7 +147,6 @@ theorem goose_crash_step [hPre : GooseGpreS GF] [G : GooseGlobalGS .hasLC GF]
     (g : GlobalState) (f : Fuel) (κs : List Observation) :
     gooseBstateInterp (((σ, g), f) : BcfgState) κs ⊢ |==> ∃ L' : GooseLocalGS GF,
       ⌜L'.goose_go_local_context = L.goose_go_local_context⌝ ∗
-      ⌜L'.goose_env = L.goose_env⌝ ∗
       ⌜@ThreadGS.threadBound GF L'.goose_threadGS = T⌝ ∗
       gooseBstateInterp (L := L') (((σ', g), ⟨f.steps, T - 2⟩) : BcfgState) κs ∗
       crashed (hC := L.goose_crashGS) ∗ extsCrashStart L L' ∗
@@ -165,10 +164,8 @@ theorem goose_crash_step [hPre : GooseGpreS GF] [G : GooseGlobalGS .hasLC GF]
   rw [show T - 2 + 1 = T - 1 by omega] at Hsplit
   icases Hsplit $$ HT with ⟨Hfuel, Htok⟩
   imodintro
-  iexists (⟨hFL, L.goose_go_local_context, L.goose_env, hHeap,
+  iexists (⟨hFL, L.goose_go_local_context, hHeap,
     goStateGSUpdatePre GF hPre.goose_preG_go_state hPre.goosePreGAllG γ γm, ⟨γT, T, hT⟩, ⟨γC⟩⟩ : GooseLocalGS GF)
-  isplitr
-  · ipureintro; rfl
   isplitr
   · ipureintro; rfl
   isplitr
@@ -177,7 +174,7 @@ theorem goose_crash_step [hPre : GooseGpreS GF] [G : GooseGlobalGS .hasLC GF]
   unfold threadFuel
   iframe
   isplitl []
-  · ipureintro; exact ⟨by rw [hc.goLctx, Hlctx.1], by rw [hc.env]; exact Hlctx.2⟩
+  · ipureintro; rw [hc.goLctx, Hlctx]
   iexact Hcr
 
 /-! ## Executions with crashes in the ghost state -/
@@ -234,19 +231,18 @@ The credits are `£ (n + c)`, for a `c` that depends on the
 execution only (its number of crashes): one for each step and one for each
 crash. -/
 theorem goose_crash_preservation [hPre : GooseGpreS GF]
-    (e : Expr) (T : Nat) (lctx : GoLocalContext) (env : GoString → GoString) (φ : val → Prop)
+    (e : Expr) (T : Nat) (lctx : GoLocalContext) (φ : val → Prop)
     {n : Nat} {ρ ρ' : List Expr × BcfgState} {κs : List Observation} {b : Bool}
     (H : BoundedCrashNsteps e T n ρ κs ρ' b) :
     ∃ c : Nat, ∀ [G : GooseGlobalGS .hasLC GF] (Ψ : GooseLocalGS GF → IProp GF)
       (_Hboot : ∀ (L L' : GooseLocalGS GF),
         @ThreadGS.threadBound GF L'.goose_threadGS = T →
-        L'.goose_go_local_context = lctx → L'.goose_env = env →
+        L'.goose_go_local_context = lctx →
         ⊢ Ψ L -∗ crashed (hC := L.goose_crashGS) -∗ extsCrashStart L L' -∗
           ownGoState (hG := L'.goose_go_stateGS) ∅ -∗ threadTok (hT := L'.goose_threadGS) -∗
           £ 1 ={⊤}=∗ WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ v⌝ }} ∗ Ψ L')
       (L : GooseLocalGS GF) (κs' : List Observation) (k : Nat),
       @ThreadGS.threadBound GF L.goose_threadGS = T → L.goose_go_local_context = lctx →
-      L.goose_env = env →
       ⊢ gooseBstateInterp ρ.2 (κs ++ κs') -∗ £ (n + c) -∗
         gooseWptp ρ.1 ((fun v => iprop(⌜φ v⌝)) :: forkPosts k) -∗ Ψ L
         ={⊤,∅}=∗ |={∅}▷=>^[n] |={∅,⊤}=> ∃ (L' : GooseLocalGS GF) (k' : Nat),
@@ -255,7 +251,7 @@ theorem goose_crash_preservation [hPre : GooseGpreS GF]
   induction H with
   | done H =>
     refine ⟨0, ?_⟩
-    intro _ Ψ _ L κs' k _ _ _
+    intro _ Ψ _ L κs' k _ _
     iintro Hσ Hcred Hwp _
     imod goose_wptp_preservation H κs' _ $$ Hσ Hcred Hwp with H
     imodintro
@@ -270,7 +266,7 @@ theorem goose_crash_preservation [hPre : GooseGpreS GF]
   | @crash n m ρ κs t σ g f σ' κs₂ ρ' b H₁ hc _ ih =>
     obtain ⟨c, ih⟩ := ih
     refine ⟨c + 1, ?_⟩
-    intro G Ψ Hboot L κs' k HT Hlctx Henv
+    intro G Ψ Hboot L κs' k HT Hlctx
     have hT : 1 < T := HT ▸ L.goose_threadGS.threadBound_gt
     iintro Hσ Hcred Hwp HΨ
     rw [List.append_assoc, show n + m + (c + 1) = n + (1 + (m + c)) by omega]
@@ -284,11 +280,10 @@ theorem goose_crash_preservation [hPre : GooseGpreS GF]
     iapply fupd_step_fupdN_absorb
     imod H with ⟨%nt', Hσ, -⟩
     imod goose_crash_step (L := L) T hT hc g f (κs₂ ++ κs') $$ Hσ
-      with ⟨%L', %HL'lctx, %HL'env, %HL'T, Hσ, Hcr, Hcs, Hgs, Htok⟩
-    imod Hboot L L' HL'T (by rw [HL'lctx, Hlctx]) (by rw [HL'env, Henv]) $$
-      HΨ Hcr Hcs Hgs Htok Hcredc with ⟨Hwp, HΨ⟩
-    imod ih Ψ Hboot L' κs' 0 HL'T (by rw [HL'lctx, Hlctx]) (by rw [HL'env, Henv]) $$
-      Hσ Hcred₂ [Hwp] HΨ with H
+      with ⟨%L', %HL'lctx, %HL'T, Hσ, Hcr, Hcs, Hgs, Htok⟩
+    imod Hboot L L' HL'T (by rw [HL'lctx, Hlctx]) $$ HΨ Hcr Hcs Hgs Htok Hcredc
+      with ⟨Hwp, HΨ⟩
+    imod ih Ψ Hboot L' κs' 0 HL'T (by rw [HL'lctx, Hlctx]) $$ Hσ Hcred₂ [Hwp] HΨ with H
     · simp only [forkPosts, List.replicate_zero]
       iapply BigSepL2.bigSepL2_singleton.2
       iexact Hwp
@@ -337,7 +332,6 @@ theorem goose_crash_adequacy_blang [hPre : GooseGpreS GF] (N T : Nat) (hN : 0 < 
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState ={⊤}=∗ P hG.goose_localGS)
@@ -345,7 +339,6 @@ theorem goose_crash_adequacy_blang [hPre : GooseGpreS GF] (N T : Nat) (hN : 0 < 
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ P hG.goose_localGS -∗ threadTok ={⊤}=∗
         WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ v⌝ }} ∗
         ∀ L' : GooseLocalGS GF, crashed (hC := hG.goose_localGS.goose_crashGS) -∗
@@ -358,7 +351,7 @@ theorem goose_crash_adequacy_blang [hPre : GooseGpreS GF] (N T : Nat) (hN : 0 < 
       (∀ e2, e2 ∈ t2 → PrimStep.NotStuck (e2, σ2)) ∧
       (∀ v, Val v ∈ t2 → v.isPanic = false) := by
   -- the credits: one for each step and one for each crash
-  obtain ⟨c, Hpres⟩ := goose_crash_preservation (GF := GF) e T σ.goState.goLctx σ.env φ Hsteps
+  obtain ⟨c, Hpres⟩ := goose_crash_preservation (GF := GF) e T σ.goState.goLctx φ Hsteps
   apply pure_soundness (PROP := IProp GF)
   apply laterN_soundness (n := n + 1)
   rw [(laterN_succ_right _).to_eq]
@@ -373,32 +366,31 @@ theorem goose_crash_adequacy_blang [hPre : GooseGpreS GF] (N T : Nat) (hN : 0 < 
   imod goose_init (Hinv := Hinv) N T hN hT σ g κs Hinitg Hinit
     (fun (hG : HeapGS .hasLC GF) => iprop(
       ⌜receiptBound GF = N ∧ threadBound GF = T ∧
-        hG.goose_localGS.goose_go_local_context = σ.goState.goLctx ∧
-        hG.goose_localGS.goose_env = σ.env⌝ ∗
+        hG.goose_localGS.goose_go_local_context = σ.goState.goLctx⌝ ∗
       WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ v⌝ }} ∗ Ψ hG))
-    (@fun hG HinvEq HN HT Hlctx Henv => by
+    (@fun hG HinvEq HN HT Hlctx => by
       subst HinvEq
       iintro Hg Hl Hgs Htok
-      imod Hstart (hG := hG) HN HT Hlctx Henv $$ Hg Hl Hgs with HP
-      imod Hwp (hG := hG) HN HT Hlctx Henv $$ HP Htok with ⟨Hwp, HΨ⟩
+      imod Hstart (hG := hG) HN HT Hlctx $$ Hg Hl Hgs with HP
+      imod Hwp (hG := hG) HN HT Hlctx $$ HP Htok with ⟨Hwp, HΨ⟩
       imodintro
       iframe
-      ipureintro; exact ⟨HN, HT, Hlctx, Henv⟩)
-    with ⟨%hG, %HinvEq, Hσ, %⟨HN, HT, Hlctx, Henv⟩, Hwp, HΨ⟩
+      ipureintro; exact ⟨HN, HT, Hlctx⟩)
+    with ⟨%hG, %HinvEq, Hσ, %⟨HN, HT, Hlctx⟩, Hwp, HΨ⟩
   obtain ⟨⟨Ginv, Gall, Gproph, Gext, Grcpt⟩, L⟩ := hG
   cases HinvEq
   let G : GooseGlobalGS .hasLC GF := ⟨Ginv, Gall, Gproph, Gext, Grcpt⟩
   have Hboot : ∀ (L L' : GooseLocalGS GF),
       @ThreadGS.threadBound GF L'.goose_threadGS = T →
-      L'.goose_go_local_context = σ.goState.goLctx → L'.goose_env = σ.env →
+      L'.goose_go_local_context = σ.goState.goLctx →
       ⊢ Ψ ⟨G, L⟩ -∗ crashed (hC := L.goose_crashGS) -∗ extsCrashStart L L' -∗
         ownGoState (hG := L'.goose_go_stateGS) ∅ -∗ threadTok (hT := L'.goose_threadGS) -∗
         £ 1 ={⊤}=∗ WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ v⌝ }} ∗ Ψ ⟨G, L'⟩ := by
-    intro L L' HT' Hlctx' Henv'
+    intro L L' HT' Hlctx'
     iintro HΨ Hcr Hcs Hgs Htok Hc
     imod HΨ $$ %L' Hcr Hcs Hgs Hc with HP
-    iapply Hwp (hG := ⟨G, L'⟩) HN HT' Hlctx' Henv' $$ HP Htok
-  have Hpres := @Hpres G (fun L => Ψ ⟨G, L⟩) Hboot L [] 0 HT Hlctx Henv
+    iapply Hwp (hG := ⟨G, L'⟩) HN HT' Hlctx' $$ HP Htok
+  have Hpres := @Hpres G (fun L => Ψ ⟨G, L⟩) Hboot L [] 0 HT Hlctx
   rw [List.append_nil] at Hpres
   imod Hpres $$ Hσ Hf [Hwp] HΨ with H
   · simp only [gooseWptp, forkPosts, List.replicate_zero]
@@ -468,7 +460,6 @@ theorem goose_crash_adequacy [hPre : GooseGpreS GF] (N T : Nat)
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ extsGlobalStart (GF := GF) g.globalWorld -∗
         extsLocalStart (GF := GF) σ.world -∗
         ownGoState σ.goState.packageState ={⊤}=∗ P hG.goose_localGS)
@@ -476,7 +467,6 @@ theorem goose_crash_adequacy [hPre : GooseGpreS GF] (N T : Nat)
       receiptBound GF = N →
       threadBound GF = T →
       hG.goose_localGS.goose_go_local_context = σ.goState.goLctx →
-      hG.goose_localGS.goose_env = σ.env →
       ⊢ P hG.goose_localGS -∗ threadTok ={⊤}=∗
         WP e @ Stuckness.NotStuck; ⊤ {{ v, ⌜φ v⌝ }} ∗
         ∀ L' : GooseLocalGS GF, crashed (hC := hG.goose_localGS.goose_crashGS) -∗

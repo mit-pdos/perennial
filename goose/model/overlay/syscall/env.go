@@ -8,7 +8,8 @@ import "internal/gomodel"
 
 // envGet is the value of key in the environment the process was launched
 // with: a primitive stub (trusted, Perennial/TrustedCode/syscall.lean: the
-// GooseLang step GetEnv, which reads the machine's state.env). This Go body is
+// operation Getenv of the OS extension named "os", whose state holds the
+// environment; stuck without one). This Go body is
 // for gc builds and difftests only: the value Go's Getenv reads, the text
 // after the first '=' of the first entry of runtime_envs() that contains '='
 // and whose text before its first '=' is key (copyenv keeps the first of

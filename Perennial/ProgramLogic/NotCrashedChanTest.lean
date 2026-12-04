@@ -292,7 +292,7 @@ theorem crash_safety_bounded [lctx : GoLocalContext] [sem : go.Semantics] [hPre 
     (fun p h => intoVal_ne_PanicV () p h.symm) Hinitg Hinit (fun L => bootPre L) ?_ ?_
     n κs t2 σ2 b Hsteps Hbound Hthreads Hlive
   · -- the first generation: a new counter
-    intro hG _ _ _ _
+    intro hG _ _ _
     iintro _ _ _
     imod ghostVar_alloc (GF := GF) (0 : Nat) with ⟨%γ, Hγ⟩
     imodintro
@@ -300,11 +300,11 @@ theorem crash_safety_bounded [lctx : GoLocalContext] [sem : go.Semantics] [hPre 
     iexists γ, 0
     iexact Hγ
   · -- every generation: `wp_boot`
-    intro hG _ _ Hlctx' _
+    intro hG _ _ Hlctx'
     rw [Hlctx] at Hlctx'
-    obtain ⟨G, ⟨Lexts, Llctx, Lenv, Lheap, Lgs, Lthr, Lcr⟩⟩ := hG
+    obtain ⟨G, ⟨Lexts, Llctx, Lheap, Lgs, Lthr, Lcr⟩⟩ := hG
     subst Hlctx'
-    letI hG : HeapGS .hasLC GF := ⟨G, ⟨Lexts, Llctx, Lenv, Lheap, Lgs, Lthr, Lcr⟩⟩
+    letI hG : HeapGS .hasLC GF := ⟨G, ⟨Lexts, Llctx, Lheap, Lgs, Lthr, Lcr⟩⟩
     unfold bootPre
     iintro ⟨%γ, %k, Hγ⟩ _
     imod wp_boot γ k $$ Hγ with ⟨Hwp, Hcr⟩

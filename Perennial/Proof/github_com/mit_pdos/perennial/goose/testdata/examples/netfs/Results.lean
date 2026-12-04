@@ -198,7 +198,7 @@ theorem netfs_crash_safety_bounded [lctx : GoLocalContext] [sem : go.Semantics]
     unfold nodeStart
     isplitl []
     · -- `"a"`: the file `"in"` holds `c0` for good
-      iintro %L %_ %_ %_ Hstart Hgs
+      iintro %L %_ %_ Hstart Hgs
       icases fsNet_localStart (L := L) σa.world $$ Hstart with ⟨Hfiles, %Haddr⟩
       icases (BigSepM.bigSepM_lookup (Φ := fun f c => fsPointsto (extLocalGS fsExt (L := L)) f
         (DFrac.own 1) c) Hin) $$ Hfiles with Hf
@@ -216,7 +216,7 @@ theorem netfs_crash_safety_bounded [lctx : GoLocalContext] [sem : go.Semantics]
       iexact Hf
     isplitl []
     · -- `"b"`: the invariant of its files, not done yet
-      iintro %L %_ %_ %_ Hstart Hgs
+      iintro %L %_ %_ Hstart Hgs
       icases fsNet_localStart (L := L) σb.world $$ Hstart with ⟨Hfiles, %Haddr⟩
       icases (BigSepM.bigSepM_delete Hout).1 $$ Hfiles with ⟨Ho, Hfiles⟩
       have Hsent' : PartialMap.get? (PartialMap.delete (extLocal fsExt σb.world) go!"out")
@@ -246,7 +246,7 @@ theorem netfs_crash_safety_bounded [lctx : GoLocalContext] [sem : go.Semantics]
       iexact Hb
     isplitl []
     · -- `"c"`
-      iintro %L %_ %_ %_ Hstart Hgs
+      iintro %L %_ %_ Hstart Hgs
       icases fsNet_localStart (L := L) σc.world $$ Hstart with ⟨-, %Haddr⟩
       rw [Hc.packageState]
       imodintro
@@ -261,8 +261,8 @@ theorem netfs_crash_safety_bounded [lctx : GoLocalContext] [sem : go.Semantics]
       itrivial
     iempintro
   · -- every generation of every node: its boot program, and its next precondition
-    intro hG _ _ i e σ Hes Hlctx _
-    obtain ⟨G, ⟨Lexts, Llctx, Lenv, Lheap, Lgs, Lthr, Lcr⟩⟩ := hG
+    intro hG _ _ i e σ Hes Hlctx
+    obtain ⟨G, ⟨Lexts, Llctx, Lheap, Lgs, Lthr, Lcr⟩⟩ := hG
     have Hnode : (i = 0 ∧ e = boot NodeA ∧ σ = σa) ∨ (i = 1 ∧ e = boot NodeB ∧ σ = σb) ∨
         (i = 2 ∧ e = boot NodeC ∧ σ = σc) := by
       match i, Hes with
@@ -276,7 +276,7 @@ theorem netfs_crash_safety_bounded [lctx : GoLocalContext] [sem : go.Semantics]
       · exact Hc.goLctx
     rw [Hl] at Hlctx
     subst Hlctx
-    letI hG : HeapGS .hasLC GF := ⟨G, ⟨Lexts, Llctx, Lenv, Lheap, Lgs, Lthr, Lcr⟩⟩
+    letI hG : HeapGS .hasLC GF := ⟨G, ⟨Lexts, Llctx, Lheap, Lgs, Lthr, Lcr⟩⟩
     unfold nodePre
     iintro ⟨#Hinv, Hgs, %Haddr, #Hf⟩ _
     imodintro

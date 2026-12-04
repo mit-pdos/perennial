@@ -1,6 +1,6 @@
 /-
 The proofs of the Go `os` package: the specs of the trusted models its initializer runs
-(`Models`) and the linked results (`Link`): `os.wp_Exit`, `os.wp_Getenv`. `os`'s initializer is proved by its
+(`Models`) and the linked results (`Link`): `os.wp_Exit`. `os`'s initializer is proved by its
 clients.
 -/
 module

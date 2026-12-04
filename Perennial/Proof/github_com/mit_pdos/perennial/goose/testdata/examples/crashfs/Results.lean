@@ -75,7 +75,7 @@ theorem crash_safety_bounded [lctx : GoLocalContext] [sem : go.Semantics] [packa
     (fun p h => intoVal_ne_PanicV () p h.symm) (fun L => bootPre L) ?_ ?_
     n κs t2 σ2 b Hsteps Hbound Hthreads Hlive
   · -- the first generation: the file is empty; allocate the invariant
-    intro hG _ _ _ _
+    intro hG _ _ _
     rw [Hpkgs]
     iintro Hf Hgs
     icases (BigSepM.bigSepM_lookup (Φ := fun f c => (f fs↦ c : IProp GF)) Hfile) $$ Hf with Hf
@@ -88,12 +88,12 @@ theorem crash_safety_bounded [lctx : GoLocalContext] [sem : go.Semantics] [packa
     iexists γ
     iexact Hinv
   · -- every generation: the boot program, and the invariant for the next one
-    intro hG _ _ Hlctx' _
+    intro hG _ _ Hlctx'
     -- the generation's Go context is `lctx`, for which the Go semantics holds
     rw [Hlctx] at Hlctx'
-    obtain ⟨G, ⟨Lexts, Llctx, Lenv, Lheap, Lgs, Lthr, Lcr⟩⟩ := hG
+    obtain ⟨G, ⟨Lexts, Llctx, Lheap, Lgs, Lthr, Lcr⟩⟩ := hG
     subst Hlctx'
-    letI hG : HeapGS .hasLC GF := ⟨G, ⟨Lexts, Llctx, Lenv, Lheap, Lgs, Lthr, Lcr⟩⟩
+    letI hG : HeapGS .hasLC GF := ⟨G, ⟨Lexts, Llctx, Lheap, Lgs, Lthr, Lcr⟩⟩
     have Hne : pkg_id.github_com.mit_pdos.perennial.goose.testdata.examples.crashfs.fsext ≠
         pkg_id.github_com.mit_pdos.perennial.goose.testdata.examples.crashfs := by
       unfold pkg_id.github_com.mit_pdos.perennial.goose.testdata.examples.crashfs.fsext

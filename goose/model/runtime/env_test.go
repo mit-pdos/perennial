@@ -1,13 +1,14 @@
 package runtime
 
-// Evidence for the process environment of the semantics (Perennial/GooseLang/Lang.lean:
-// state.env and the step GetEnv; Perennial/TrustedCode/syscall.lean: envGet, the primitive stub)
-// and for the Go model of syscall.Getenv over it (goose/model/overlay/syscall/env.go), under which
+// Evidence for the process environment's value (the environment is the per-machine state of an
+// OS extension named "os", not of core GooseLang: etcd-grove's fsExt, whose OsState.env docstring
+// states the value below; Perennial/TrustedCode/syscall.lean: envGet, the primitive stub, the
+// extension's operation Getenv) and for the Go model of syscall.Getenv over it (goose/model/overlay/syscall/env.go), under which
 // os.Getenv is translated. A child process is launched with a crafted envp (syscall.ForkExec,
 // which passes it as given: os/exec would deduplicate it) and compares, for each key, what Go's
 // os.Getenv and syscall.Getenv return with
 //
-//   - stateEnv(envp, key), the value state.env's docstring gives for a real process: for a
+//   - stateEnv(envp, key), the value the environment's docstring gives for a real process: for a
 //     non-empty key without '=', the text after the first '=' of the first entry that contains
 //     '=' and whose text before its first '=' is key, else "";
 //   - the model of syscall.Getenv over it: (stateEnv(envp, key), found) where found is true when
@@ -37,7 +38,7 @@ import (
 
 const envChildMarker = "goose-env-child"
 
-// stateEnv is state.env for the environment envp, as Lang.lean's docstring defines it.
+// stateEnv is the environment's value for envp, as the extension's docstring defines it.
 func stateEnv(envp []string, key string) string {
 	if key == "" || strings.Contains(key, "=") {
 		return ""
@@ -97,9 +98,9 @@ func TestEnvChild(t *testing.T) {
 			q := strconv.Quote
 			switch {
 			case v != want:
-				say("mismatch os.Getenv(" + q(key) + ") = " + q(v) + ", state.env " + q(want))
+				say("mismatch os.Getenv(" + q(key) + ") = " + q(v) + ", want " + q(want))
 			case sv != want:
-				say("mismatch syscall.Getenv(" + q(key) + ") = " + q(sv) + ", state.env " + q(want))
+				say("mismatch syscall.Getenv(" + q(key) + ") = " + q(sv) + ", want " + q(want))
 			case want != "" && !found:
 				say("mismatch syscall.Getenv(" + q(key) + "): found false for " + q(want))
 			default:

@@ -1813,6 +1813,14 @@ boot); a Go model of `os.Getenv` (the real body translates, review-trusted R2).
 environment (etcd-grove's `examples/lib/robust/run.go`, `m.Start(r.cmd.Path, args, r.cmd.Env, …)`
 for every start), to be documented in the rule's docstring.
 
+**Superseded (2026-12-04, etcd-grove#80).** Upamanyu: the environment is OS-specific and does not
+belong in core GooseLang. `state.env`, `GetEnv`/`GetEnvS`, `Crash.env`, `goose_env`/`goEnv` and the
+adequacy theorems' environment hypothesis are removed; `envGet.impl` is `ExternalOp "os" "Getenv"`,
+the operation of an OS extension named `os` whose per-machine state holds the environment and whose
+crash relation keeps it (etcd-grove's `fsExt`); without one, the call is stuck. The specs and proofs
+of `syscall.envGet`, `syscall.Getenv` and `os.Getenv` move to the extension's repository (Perennial
+cannot prove a spec of an extension operation it does not have).
+
 ## Case 57 — ACCEPTED: unary `^` of an untyped integer constant (branch `untyped-complement/2026-12-03`)
 
 **Symptom.** Incomplete. goose translates `^c` of an untyped integer constant `c` as
