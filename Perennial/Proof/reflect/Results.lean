@@ -30,6 +30,15 @@ theorem elemOfPtr_flag (k : Nat) (hk : k < 27) :
     W64 22 &&& W64 96 ||| W64 128 ||| W64 256 ||| W64 k = W64 k ||| W64 128 ||| W64 256 := by
   revert k; decide
 
+/-- The flag bits of a `reflElem` of a pointer type: kind `Pointer` (22), `flagIndir` and
+`flagAddr`. -/
+theorem ptrElemFlag_bits :
+    (W64 22 ||| W64 128 ||| W64 256) &&& W64 31 = W64 22 ∧
+    (W64 22 ||| W64 128 ||| W64 256) &&& W64 512 = W64 0 ∧
+    (W64 22 ||| W64 128 ||| W64 256) &&& W64 608 = W64 0 ∧
+    (W64 22 ||| W64 128 ||| W64 256) &&& W64 128 ≠ W64 0 := by
+  decide
+
 /-- The kinds at which `IsNil` panics. -/
 theorem isNil_panic_kinds :
     W64 0 ∉ [W64 18, W64 19, W64 20, W64 21, W64 22, W64 23, W64 26] ∧
@@ -43,6 +52,17 @@ variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : reflect.Assumptions]
+
+/-- A `reflElem` of a pointer type `*T`, unfolded: kind `Pointer` (22). -/
+theorem reflElem_ptr_eq {v : Value} {T : go.GoType} {q : Loc} (h : reflElem v (go.PointerType T) q) :
+    v = Value.mk (go.tok (go.PointerType T)) (interface.mkOk (go.PointerType (go.PointerType T)) #q)
+      (W64 22 ||| W64 128 ||| W64 256) := by
+  obtain ⟨k, hk, hv⟩ := h
+  have : go.kindOf (go.PointerType T) = some 22 := by simp [go.kindOf]
+  rw [show _root_.Perennial.underlying (go.PointerType T) = go.PointerType T from
+    go.is_underlying, this] at hk
+  cases hk
+  exact hv.trans (by rfl)
 
 /-! ## `ValueOf` and `TypeOf` -/
 
@@ -255,8 +275,20 @@ theorem Value.wp_Interface_reflPtr [HasExt reflectExt] (w : Value) (T : go.GoTyp
       (App (Val (w @!! Value.ty @!! go!"Interface")) (Val #()))
     {{ RET #(interface.mkOk (go.PointerType T) #p); True }} := by
   have hf : w.flag' = W64 22 := by rw [h]
-  exact reflect.Value.wp_Interface w T p (by rw [h]) (by rw [h]) (by rw [hf]; exact ptrFlag_bits.1)
+  exact reflect.Value.wp_Interface.1 w T p (by rw [h]) (by rw [h]) (by rw [hf]; exact ptrFlag_bits.1)
     (by rw [hf]; exact ptrFlag_bits.2.2.2.2.2.2.2.1)
+
+/-- `v.Interface()` of a `reflElem` of a pointer variable `q : **T` holding `p` (`Elem()` of a
+`reflPtr` of a `**T`, or `Index(i)` of a slice of `*T`): `any(p)`. -/
+theorem Value.wp_Interface_reflElem_ptr [HasExt reflectExt] (v : Value) (T : go.GoType) (q : Loc)
+    (dq : DFrac) (p : Loc) (h : reflElem v (go.PointerType T) q) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.reflect ∗ q ↦{dq} p }}
+      (App (Val (v @!! Value.ty @!! go!"Interface")) (Val #()))
+    {{ RET #(interface.mkOk (go.PointerType T) #p); q ↦{dq} p }} := by
+  have hv := reflElem_ptr_eq h
+  exact reflect.Value.wp_Interface.2 v (P := go.PointerType T) (E := T) q dq p (by rw [hv])
+    (by rw [hv]) (by rw [hv]; exact ptrElemFlag_bits.1) (by rw [hv]; exact ptrElemFlag_bits.2.2.1)
+    (by rw [hv]; exact ptrElemFlag_bits.2.2.2)
 
 /-! ## `Value.Elem` -/
 
@@ -317,6 +349,18 @@ theorem Value.wp_IsNil_reflElem_slice [HasExt reflectExt] (v : Value) (T : go.Go
   exact (reflect.Value.wp_IsNil : reflect.Value.IsNil.spec (GF := GF) (hG := hG)).2.1 v (t := go.SliceType T) (e := T) p dq s
     (by rw [hf]; exact (elemFlag_bits 23 (by omega)).1) (by rw [hv])
 
+/-- `v.IsNil()` of a `reflElem` of a pointer variable `q : **T` holding `p` (`Elem()` of a
+`reflPtr` of a `**T`, or `Index(i)` of a slice of `*T`): whether `p` is nil. -/
+theorem Value.wp_IsNil_reflElem_ptr [HasExt reflectExt] (v : Value) (T : go.GoType) (q : Loc)
+    (dq : DFrac) (p : Loc) (h : reflElem v (go.PointerType T) q) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.reflect ∗ q ↦{dq} p }}
+      (App (Val (v @!! Value.ty @!! go!"IsNil")) (Val #()))
+    {{ RET #(decide (p = null)); q ↦{dq} p }} := by
+  have hv := reflElem_ptr_eq h
+  exact (reflect.Value.wp_IsNil : reflect.Value.IsNil.spec (GF := GF) (hG := hG)).2.2.2 v
+    (t := go.PointerType T) (e := T) q dq p (by rw [hv]; exact ptrElemFlag_bits.1)
+    (by rw [hv]; exact ptrElemFlag_bits.2.1) (by rw [hv]; exact ptrElemFlag_bits.2.2.2) (by rw [hv])
+
 /-- `IsNil()` of the zero `Value`: Go's panic `&ValueError{"reflect.Value.IsNil", Invalid}`. -/
 theorem Value.wp_IsNil_zero [HasExt reflectExt] (Φ : val → IProp GF) :
     isPkgInit (PROP := IProp GF) pkg_id.reflect ∗
@@ -327,7 +371,7 @@ theorem Value.wp_IsNil_zero [HasExt reflectExt] (Φ : val → IProp GF) :
   have hf : (_root_.Perennial.zero_val reflect.Value).flag' &&& W64 31 = W64 0 := by
     rw [show (_root_.Perennial.zero_val reflect.Value).flag' = W64 0 from rfl]
     exact isNil_panic_kinds.2.2
-  have h := (reflect.Value.wp_IsNil : reflect.Value.IsNil.spec (GF := GF) (hG := hG)).2.2
+  have h := (reflect.Value.wp_IsNil : reflect.Value.IsNil.spec (GF := GF) (hG := hG)).2.2.1
     (_root_.Perennial.zero_val reflect.Value) Φ (by rw [hf]; exact isNil_panic_kinds.1)
   rwa [hf] at h
 
@@ -346,7 +390,7 @@ theorem Value.wp_IsNil_reflElem_struct [HasExt reflectExt] (v : Value) (T : go.G
   have hf : v.flag' &&& W64 31 = W64 25 := by
     rw [show v.flag' = W64 25 ||| W64 128 ||| W64 256 by rw [hv]; rfl]
     exact (elemFlag_bits 25 (by omega)).1
-  have h := (reflect.Value.wp_IsNil : reflect.Value.IsNil.spec (GF := GF) (hG := hG)).2.2 v Φ
+  have h := (reflect.Value.wp_IsNil : reflect.Value.IsNil.spec (GF := GF) (hG := hG)).2.2.1 v Φ
     (by rw [hf]; exact isNil_panic_kinds.2.1)
   rwa [hf] at h
 
@@ -362,10 +406,38 @@ theorem Value.wp_IsNil_struct_value [HasExt reflectExt] (t : go.GoType) (q : Loc
       (W64 25 ||| W64 128)).flag' &&& W64 31 = W64 25 := by
     show (W64 25 ||| W64 128) &&& W64 31 = W64 25
     decide
-  have h := (reflect.Value.wp_IsNil : reflect.Value.IsNil.spec (GF := GF) (hG := hG)).2.2
+  have h := (reflect.Value.wp_IsNil : reflect.Value.IsNil.spec (GF := GF) (hG := hG)).2.2.1
     (Value.mk (go.tok t) (interface.mkOk (go.PointerType t) #q) (W64 25 ||| W64 128)) Φ
     (by rw [hf]; exact isNil_panic_kinds.2.1)
   rwa [hf] at h
+
+/-! ## `Value.Set` -/
+
+/-- `v.Set(x)` of a `reflElem` of a pointer variable `q : **T`, for a defined type `T` without
+type arguments, and `x` a `reflPtr` of `p : *T` (as `ValueOf(any(p))` and `New` return): `*q = p`. -/
+theorem Value.wp_Set_reflElem_ptr [HasExt reflectExt] (v : Value) (T : go.GoType) (q : Loc)
+    (w p : Loc) (x : Value) (h : reflElem v (go.PointerType T) q) (hx : reflPtr x T p)
+    (hT : go.identByName (go.PointerType T) = true) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.reflect ∗ q ↦ w }}
+      (App (Val (v @!! Value.ty @!! go!"Set")) (Val #x))
+    {{ RET #(); q ↦ p }} := by
+  have hv := reflElem_ptr_eq h
+  subst hv
+  have hrepr : ⊢ reflect.valueOfRepr (GF := GF) x (go.PointerType T) 22 p := by
+    unfold valueOfRepr
+    ileft
+    ipureintro
+    refine ⟨⟨1, ?_⟩, hx⟩
+    exact directIfaceN_of_kind (u := go.PointerType T) (k := 22) 0 (by simp [go.kindOf])
+      (by omega) (by omega)
+  iintro %Φ ⟨#Hinit, Hq⟩ HΦ
+  ihave Hx := hrepr
+  wp_apply (reflect.Value.wp_Set : reflect.Value.Set.spec (GF := GF) (hG := hG))
+    (kT := 22) (l := q) (w := w) (y := p) (xv := x)
+    (by simp [go.kindOf]) (by simp [go.isInterfaceType]) (by simp [go.isUntypedNil]) hT
+    $$ [$Hinit $Hq $Hx] as Hq
+  iapply HΦ
+  iexact Hq
 
 /-! ## `Type.Elem` and `Type.Kind`, through the interface `reflect.Type` -/
 

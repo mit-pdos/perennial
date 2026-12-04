@@ -29,7 +29,7 @@ theorem reflect.Value.IsNil.wp_proof
     (wp_Load : internal.reflectcore.Load.spec (GF := GF) (hG := hG)) :
     reflect.Value.IsNil.spec (GF := GF) (hG := hG) := by
   haveI : go.NotInterface go.uintptr := ⟨by simp [go.uintptr]⟩
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro v t e _ _ l hk hf hptr
     have hm : v.flag' &&& W64 512 = W64 0 := by
       rw [show W64 512 = W64 640 &&& W64 512 by decide, ← BitVec.and_assoc, hf]; simp
@@ -89,6 +89,24 @@ theorem reflect.Value.IsNil.wp_proof
     wp_apply wp_panic
     iapply HΦ
     iexact Hl
+  · intro v t e _ _ q dq l hk hm hi hptr
+    wp_start as Hq
+    wp_auto
+    wp_method_call; wp_call
+    wp_method_call; wp_call
+    wp_auto
+    wp_apply wp_flag_kind
+    rw [hk]
+    wp_auto
+    simp only [hm, decide_true, Bool.not_true]
+    wp_auto
+    simp only [hi, decide_false, Bool.not_false]
+    wp_auto
+    rw [hptr]
+    wp_apply wp_Load.1 (T := t) (Tu := go.PointerType e) q dq l rfl rfl $$ [$Hq] as Hq
+    wp_apply wp_EqNilAt.1 l
+    iapply HΦ
+    iexact Hq
 
 end proof
 

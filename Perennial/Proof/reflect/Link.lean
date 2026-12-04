@@ -115,7 +115,7 @@ theorem reflect.wp_isDirectIface [HasExt reflectExt] : reflect.isDirectIface.spe
   reflect.isDirectIface.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeLen internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType reflect.wp_isZeroSize
 
 theorem reflect.Value.wp_Interface [HasExt reflectExt] : reflect.Value.Interface.spec (GF := GF) (hG := hG) :=
-  reflect.Value.Interface.wp_proof reflect.flag.wp_kind reflect.wp_isDirectIface
+  reflect.Value.Interface.wp_proof reflect.flag.wp_kind reflect.wp_isDirectIface internal.reflectcore.wp_Load
 
 theorem reflect.Value.wp_IsNil [HasExt reflectExt] : reflect.Value.IsNil.spec (GF := GF) (hG := hG) :=
   reflect.Value.IsNil.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_EqNilAt internal.reflectcore.wp_Load
