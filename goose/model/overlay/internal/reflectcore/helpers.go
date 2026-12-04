@@ -39,27 +39,34 @@ func assertOk[T any](x any) bool {
 	return ok
 }
 
+// makeSlice is make([]T, n, c) in any (MakeSliceAt).
 func makeSlice[T any](n int, c int) any {
 	return make([]T, n, c)
 }
 
+// sliceLen is len(*p) for p of type *[]T (SliceLen).
 func sliceLen[T any](p any) int {
 	return len(*p.(*[]T))
 }
 
+// sliceCap is cap(*p) for p of type *[]T (SliceCap).
 func sliceCap[T any](p any) int {
 	return cap(*p.(*[]T))
 }
 
+// sliceIndex is &(*p)[i], of type *T in any, for p of type *[]T (SliceIndex).
 func sliceIndex[T any](p any, i int) any {
 	return &(*p.(*[]T))[i]
 }
 
+// sliceSetLen stores (*p)[:n] into *p for p of type *[]T (SliceSetLen).
 func sliceSetLen[T any](p any, n int) {
 	q := p.(*[]T)
 	*q = (*q)[:n]
 }
 
+// sliceGrow stores slices.Grow(*p, n) into *p for p of type *[]T, where
+// len(*p)+n > cap(*p) (SliceGrow).
 func sliceGrow[T any](p any, n int) {
 	q := p.(*[]T)
 	s := *q

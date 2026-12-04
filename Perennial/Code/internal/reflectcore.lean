@@ -254,7 +254,9 @@ noncomputable def assertOk.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : 
   (Var "$r0")))))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
-/-- go: helpers.go:42:6 -/
+/-- makeSlice is make([]T, n, c) in any (MakeSliceAt).
+
+    go: helpers.go:43:6 -/
 noncomputable def makeSlice.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
   (LamV "n"
   (Lam "c"
@@ -270,7 +272,9 @@ noncomputable def makeSlice.impl [GooseExts] [GoGlobalContext] (T : go.GoType) :
   (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))
 
-/-- go: helpers.go:46:6 -/
+/-- sliceLen is len(*p) for p of type *[]T (SliceLen).
+
+    go: helpers.go:48:6 -/
 noncomputable def sliceLen.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
   (LamV "p"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
@@ -285,7 +289,9 @@ noncomputable def sliceLen.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : 
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
 
-/-- go: helpers.go:50:6 -/
+/-- sliceCap is cap(*p) for p of type *[]T (SliceCap).
+
+    go: helpers.go:53:6 -/
 noncomputable def sliceCap.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
   (LamV "p"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
@@ -300,7 +306,9 @@ noncomputable def sliceCap.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : 
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
 
-/-- go: helpers.go:54:6 -/
+/-- sliceIndex is &(*p)[i], of type *T in any, for p of type *[]T (SliceIndex).
+
+    go: helpers.go:58:6 -/
 noncomputable def sliceIndex.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
   (LamV "p"
   (Lam "i"
@@ -316,7 +324,9 @@ noncomputable def sliceIndex.impl [GooseExts] [GoGlobalContext] (T : go.GoType) 
   (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))
 
-/-- go: helpers.go:58:6 -/
+/-- sliceSetLen stores (*p)[:n] into *p for p of type *[]T (SliceSetLen).
+
+    go: helpers.go:63:6 -/
 noncomputable def sliceSetLen.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
   (LamV "p"
   (Lam "n"
@@ -334,7 +344,10 @@ noncomputable def sliceSetLen.impl [GooseExts] [GoGlobalContext] (T : go.GoType)
   (App (Val (GoInstruction (GoStore (go.GoType.PointerType (go.GoType.SliceType T))))) (Pair (Var "q") (Var "$r0"))))))))))
   (Val #()))))
 
-/-- go: helpers.go:63:6 -/
+/-- sliceGrow stores slices.Grow(*p, n) into *p for p of type *[]T, where
+    len(*p)+n > cap(*p) (SliceGrow).
+
+    go: helpers.go:70:6 -/
 noncomputable def sliceGrow.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
   (LamV "p"
   (Lam "n"

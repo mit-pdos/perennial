@@ -1883,7 +1883,10 @@ noncomputable def Value.slicePtr.impl [GooseExts] [GoGlobalContext] : val :=
 /-- Cap returns v's capacity.
     It panics if v's Kind is not [Array], [Chan], [Slice] or pointer to [Array].
 
-    go: value.go:426:16 -/
+    MODEL: a slice's capacity is SliceCap of slicePtr, where real reads the
+    Cap of v.ptr as an *unsafeheader.Slice.
+
+    go: value.go:429:16 -/
 noncomputable def Value.Cap.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam BAnon
@@ -1911,9 +1914,11 @@ noncomputable def Value.Cap.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
 
-/-- MODEL: a channel's capacity is not modelled.
+/-- capNonSlice is Cap for a v whose Kind is not [Slice].
 
-    go: value.go:435:16 -/
+    MODEL: a channel's capacity is not modelled.
+
+    go: value.go:440:16 -/
 noncomputable def Value.capNonSlice.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam BAnon
@@ -1971,7 +1976,7 @@ noncomputable def Value.capNonSlice.impl [GooseExts] [GoGlobalContext] : val :=
     MODEL: an element of an array or a string is not modelled; arrayAt is
     SliceIndex, the element's address typed *E in any.
 
-    go: value.go:456:16 -/
+    go: value.go:461:16 -/
 noncomputable def Value.Index.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam "i"
@@ -2043,7 +2048,10 @@ noncomputable def Value.Index.impl [GooseExts] [GoGlobalContext] : val :=
 /-- Len returns v's length.
     It panics if v's Kind is not [Array], [Chan], [Map], [Slice], [String], or pointer to [Array].
 
-    go: value.go:481:16 -/
+    MODEL: a slice's length is SliceLen of slicePtr, where real reads the Len
+    of v.ptr as an *unsafeheader.Slice.
+
+    go: value.go:489:16 -/
 noncomputable def Value.Len.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam BAnon
@@ -2071,9 +2079,11 @@ noncomputable def Value.Len.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
 
-/-- MODEL: the length of a channel, a map or a string is not modelled.
+/-- lenNonSlice is Len for a v whose Kind is not [Slice].
 
-    go: value.go:490:16 -/
+    MODEL: the length of a channel, a map or a string is not modelled.
+
+    go: value.go:500:16 -/
 noncomputable def Value.lenNonSlice.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam BAnon
@@ -2134,7 +2144,7 @@ noncomputable def Value.lenNonSlice.impl [GooseExts] [GoGlobalContext] : val :=
     (Zero's indirect Value holds a new zero variable, not zeroVal: the store is
     the same).
 
-    go: value.go:513:16 -/
+    go: value.go:523:16 -/
 noncomputable def Value.Set.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam "x"
@@ -2181,7 +2191,7 @@ noncomputable def Value.Set.impl [GooseExts] [GoGlobalContext] : val :=
 
     MODEL: the store of s.Len is SliceSetLen.
 
-    go: value.go:534:16 -/
+    go: value.go:544:16 -/
 noncomputable def Value.SetLen.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam "n"
@@ -2229,7 +2239,7 @@ noncomputable def Value.SetLen.impl [GooseExts] [GoGlobalContext] : val :=
     It panics if v's Kind is not a [Slice], or if n is negative or too large to
     allocate the memory, or if [Value.CanSet] returns false.
 
-    go: value.go:551:16 -/
+    go: value.go:561:16 -/
 noncomputable def Value.Grow.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam "n"
@@ -2253,7 +2263,7 @@ noncomputable def Value.Grow.impl [GooseExts] [GoGlobalContext] : val :=
     MODEL: growslice (reflect_growslice: slices.Grow, for len+n > cap) is
     SliceGrow.
 
-    go: value.go:561:16 -/
+    go: value.go:571:16 -/
 noncomputable def Value.grow.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam "n"
@@ -2306,7 +2316,7 @@ noncomputable def Value.grow.impl [GooseExts] [GoGlobalContext] : val :=
     MODEL: the shallow copy of the slice header is a new variable holding v's
     slice (Box of Load); s.Len += n is SliceSetLen.
 
-    go: value.go:583:16 -/
+    go: value.go:593:16 -/
 noncomputable def Value.extendSlice.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam "n"
@@ -2365,7 +2375,7 @@ noncomputable def Value.extendSlice.impl [GooseExts] [GoGlobalContext] : val :=
 /-- Append appends the values x to a slice s and returns the resulting slice.
     As in Go, each x's value must be assignable to the slice's element type.
 
-    go: value.go:600:6 -/
+    go: value.go:610:6 -/
 noncomputable def Append.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "s"
   (Lam "x"
@@ -2420,7 +2430,7 @@ noncomputable def Append.impl [GooseExts] [GoGlobalContext] : val :=
     type, converted to typ (ConvertAt), in a new variable (Box). typ.(*rtype)
     is typeTok.
 
-    go: value.go:616:6 -/
+    go: value.go:626:6 -/
 noncomputable def MakeSlice.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "typ"
   (Lam "len"
@@ -2498,7 +2508,7 @@ noncomputable def MakeSlice.impl [GooseExts] [GoGlobalContext] : val :=
     abi.ZeroValSize: the Value is not addressable, so nothing writes through
     it. A direct one holds the zero value itself, where real's data word is nil.
 
-    go: value.go:645:6 -/
+    go: value.go:655:6 -/
 noncomputable def Zero.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "typ"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
@@ -2558,7 +2568,7 @@ noncomputable def Zero.impl [GooseExts] [GoGlobalContext] : val :=
     No type of the model is not-in-heap, so the pointer type is direct and
     real's check never panics.
 
-    go: value.go:663:6 -/
+    go: value.go:673:6 -/
 noncomputable def New.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "typ"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
@@ -2611,7 +2621,7 @@ noncomputable def New.impl [GooseExts] [GoGlobalContext] : val :=
     Type (a struct embedding a Type has the promoted methods); the model's
     rtype is not a pointer type, so the panic's text would differ: stuck.
 
-    go: value.go:679:6 -/
+    go: value.go:689:6 -/
 noncomputable def typeTok.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "typ"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
@@ -2654,7 +2664,7 @@ noncomputable def typeTok.impl [GooseExts] [GoGlobalContext] : val :=
     unsafe_New is Alloc, and the store of x into *target (or ifaceE2I) is
     Store.
 
-    go: value.go:696:16 -/
+    go: value.go:706:16 -/
 noncomputable def Value.assignTo.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "v"
   (Lam "context"

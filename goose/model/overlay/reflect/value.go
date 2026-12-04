@@ -423,6 +423,9 @@ func (v Value) slicePtr() any {
 
 // Cap returns v's capacity.
 // It panics if v's Kind is not [Array], [Chan], [Slice] or pointer to [Array].
+//
+// MODEL: a slice's capacity is SliceCap of slicePtr, where real reads the
+// Cap of v.ptr as an *unsafeheader.Slice.
 func (v Value) Cap() int {
 	// capNonSlice is split out to keep Cap inlineable for slice kinds.
 	if v.kind() == Slice {
@@ -431,6 +434,8 @@ func (v Value) Cap() int {
 	return v.capNonSlice()
 }
 
+// capNonSlice is Cap for a v whose Kind is not [Slice].
+//
 // MODEL: a channel's capacity is not modelled.
 func (v Value) capNonSlice() int {
 	k := v.kind()
@@ -478,6 +483,9 @@ func (v Value) Index(i int) Value {
 
 // Len returns v's length.
 // It panics if v's Kind is not [Array], [Chan], [Map], [Slice], [String], or pointer to [Array].
+//
+// MODEL: a slice's length is SliceLen of slicePtr, where real reads the Len
+// of v.ptr as an *unsafeheader.Slice.
 func (v Value) Len() int {
 	// lenNonSlice is split out to keep Len inlineable for slice kinds.
 	if v.kind() == Slice {
@@ -486,6 +494,8 @@ func (v Value) Len() int {
 	return v.lenNonSlice()
 }
 
+// lenNonSlice is Len for a v whose Kind is not [Slice].
+//
 // MODEL: the length of a channel, a map or a string is not modelled.
 func (v Value) lenNonSlice() int {
 	switch k := v.kind(); k {
