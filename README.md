@@ -251,10 +251,13 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   program's extensions must provide (without it, every program that initializes `time` is
   stuck). Each machine has a monotonic clock: a reading is any value at least the machine's
   previous reading of the same boot (a crash restarts it), with any wall clock (normalized
-  nanoseconds). There is no bound on drift or on the clocks' rate: every reading is appended to a
-  log in the shared state (`clockLog`: machine, boot, wall and monotonic readings, in execution
-  order), over which a top-level statement may assume one. `machineClockLb` (`Ext/Clock/Specs.lean`)
-  orders a machine's successive readings in the specs of `time.now` and `time.Now`.
+  nanoseconds), at a real time (model-only: the shared state's `now`, which a reading advances and
+  records). There is no bound on drift or on the clocks' rate: every reading is appended to a log in
+  the shared state (`clockLog`: machine, boot, wall and monotonic readings and real time, in
+  execution order), and a step relates a machine's consecutive readings and their real times in its
+  local states, so a top-level statement may assume a bound as a condition on each step. `machineClockLb` (`Ext/Clock/Specs.lean`)
+  orders a machine's successive readings in the specs of `time.now` and `time.Now`; `ownRealTime`,
+  `realTimeLb` and `machineReadingAt` give a reading's real time (`wp_clockNowAU`).
 * **Environment premise (GODEBUG `fips140`), opt-in.** `crypto/fips140`'s
   `enabled` (`godebug.New("fips140").Value() == "only"`) is a trusted
   initializer (`TrustedCode/crypto/fips140.lean`) over `godebugFips140`, an

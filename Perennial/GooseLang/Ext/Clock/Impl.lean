@@ -13,16 +13,26 @@ nanoseconds), which `time.Now`, `Since`, `Until`, `Time.Sub` and the runtime's t
   value at all for the boot's first reading. Every reading is appended to the global log
   (`ClockGlobal.log`), with the machine and the boot it was taken on, in the order of the
   execution's steps.
+* **Real time** (`ClockGlobal.now`, a rational number of model-only state, which no program can
+  observe): a reading also chooses the real time `τ'` it happens at, any value at least the current
+  `now` (and at least the machine's previous reading's, which `now` already is in every execution
+  from an initial state), sets `now := τ'`, and records it with the reading (`ClockReading.real`) and
+  in the machine's state (`ClockLocal.lastReal`). So real time never goes back, and a step relates a
+  machine's consecutive readings of a boot `(last, lastReal)` and `(mono, τ')` in its local states.
 * No bound relates the readings to each other beyond that order, nor to real time: a reading may
   stay put or jump by any amount. A theorem that needs a bound on the clocks' drift states it as an
-  assumption about the execution, over the log (`clockLog`).
+  assumption about the execution: a condition on each reading step over the machine's local states
+  (consecutive readings of a boot), or over the log (`clockLog`).
 * Crashes (`ExtSemantics.crash`): the machine keeps its identity, counts one more boot, and its
-  monotonic clock restarts: the next reading may be any value.
-* The step is never stuck: `nsec = 0` and the previous reading itself are always possible.
+  monotonic clock restarts: the next reading may be any value (and the new boot has no previous
+  reading, `lastReal = none`). Real time is global: a crash does not change it.
+* The step is never stuck: `nsec = 0`, the previous reading itself and the larger of `now` and the
+  machine's previous real time are always possible.
 * Initial states (`ExtSemantics.initLocal`/`initGlobal`): no machine has read the clock (no
-  identity, boot 0, no reading) and the log is empty. This is state only the model has (the log,
-  the identities and boot counts, and the previous reading, which the real clock does not keep for
-  the program): it constrains the model, not the real machines; no real state is assumed.
+  identity, boot 0, no reading) and the log is empty; the real time `now` is any value. This is
+  state only the model has (the log, the identities and boot counts, the previous reading, which
+  the real clock does not keep for the program, and real time): it constrains the model, not the
+  real machines; no real state is assumed.
 
 Why this has every behaviour of Go's runtime on Linux (the target the model claims):
 * the monotonic readings of one machine within one boot are non-decreasing: the runtime's
@@ -56,6 +66,8 @@ structure ClockReading where
   sec : w64
   nsec : w32
   mono : w64
+  /-- the real time of the reading (model-only) -/
+  real : Rat
 deriving Inhabited
 
 /-- The monotonic reading of `r`, in nanoseconds, as a signed integer. -/
@@ -66,22 +78,25 @@ of a boot. -/
 abbrev clockMinReading : w64 := W64 (2 ^ 63)
 
 /-- A machine's clock state: its number (`machine`, given at its first reading), its boot count
-(`boot`) and the latest monotonic reading of this boot (`last`; `clockMinReading` before the
-boot's first). -/
+(`boot`), the latest monotonic reading of this boot (`last`; `clockMinReading` before the boot's
+first) and the real time it was taken at (`lastReal`; `none` before the boot's first). -/
 structure ClockLocal where
   machine : Option Nat
   boot : Nat
   last : w64
+  lastReal : Option Rat
 
-instance : Inhabited ClockLocal := ⟨⟨none, 0, clockMinReading⟩⟩
+instance : Inhabited ClockLocal := ⟨⟨none, 0, clockMinReading, none⟩⟩
 
-/-- The clocks' shared state: every reading so far, in the execution's order (`log`), and how
-many machines have read their clock (`machines`, the next machine number). -/
+/-- The clocks' shared state: every reading so far, in the execution's order (`log`), how many
+machines have read their clock (`machines`, the next machine number), and the real time (`now`,
+model-only: no program observes it). -/
 structure ClockGlobal where
   log : List ClockReading
   machines : Nat
+  now : Rat
 
-instance : Inhabited ClockGlobal := ⟨⟨[], 0⟩⟩
+instance : Inhabited ClockGlobal := ⟨⟨[], 0, 0⟩⟩
 
 /-- The clock extension. It has no values of its own. -/
 @[reducible] def clockExt : GooseExt where
@@ -94,35 +109,41 @@ section clock
 variable [GooseExts] [GoGlobalContext]
 
 /-- The step relation of the clock: `"now"` of `()` returns a wall reading (normalized nanoseconds)
-and a monotonic one at least the previous of the boot (signed), records it in the machine's state and appends it to the
-log, giving the machine its number at its first reading. The heap does not change. -/
+and a monotonic one at least the previous of the boot (signed), at a real time `real` not before the
+current one nor the machine's previous reading's; it records the reading and its real time in the
+machine's state, advances the real time, and appends the reading to the log, giving the machine its
+number at its first reading. The heap does not change. -/
 def ClockStep (op : String) (v : val) (h : GMap Loc (NonAtomic val)) (s : ClockLocal)
     (g : ClockGlobal) (e' : Expr) (h' : GMap Loc (NonAtomic val)) (s' : ClockLocal)
     (g' : ClockGlobal) : Prop :=
   h' = h ∧
   match op with
-  | "now" => v = #() ∧ ∃ (sec : w64) (nsec : w32) (mono : w64),
+  | "now" => v = #() ∧ ∃ (sec : w64) (nsec : w32) (mono : w64) (real : Rat),
       0 ≤ sint.Z nsec ∧ sint.Z nsec < 1000000000 ∧ sint.Z s.last ≤ sint.Z mono ∧
-      s' = { machine := some (s.machine.getD g.machines), boot := s.boot, last := mono } ∧
-      g' = { log := g.log ++ [⟨s.machine.getD g.machines, s.boot, sec, nsec, mono⟩],
-             machines := if s.machine.isSome then g.machines else g.machines + 1 } ∧
+      g.now ≤ real ∧ (∀ r, s.lastReal = some r → r ≤ real) ∧
+      s' = { machine := some (s.machine.getD g.machines), boot := s.boot, last := mono,
+             lastReal := some real } ∧
+      g' = { log := g.log ++ [⟨s.machine.getD g.machines, s.boot, sec, nsec, mono, real⟩],
+             machines := if s.machine.isSome then g.machines else g.machines + 1,
+             now := real } ∧
       e' = Val (PairV (PairV #sec #nsec) #mono)
   | _ => False
 
 end clock
 
 /-- The semantics of the clock. A crash keeps the machine's number, counts a boot and restarts the
-monotonic clock (any next reading). A run starts with no machine having read its clock and an
-empty log (model-only state: no real state is assumed). -/
+monotonic clock (any next reading, no previous one). A run starts with no machine having read its
+clock and an empty log, at any real time (model-only state: no real state is assumed). -/
 instance clock_semantics : ExtSemantics clockExt where
   step := fun _ => ClockStep
-  crash s s' := s'.machine = s.machine ∧ s'.boot = s.boot + 1 ∧ s'.last = clockMinReading
-  initLocal s _ := s.machine = none ∧ s.boot = 0 ∧ s.last = clockMinReading
+  crash s s' := s'.machine = s.machine ∧ s'.boot = s.boot + 1 ∧ s'.last = clockMinReading ∧
+    s'.lastReal = none
+  initLocal s _ := s.machine = none ∧ s.boot = 0 ∧ s.last = clockMinReading ∧ s.lastReal = none
   initGlobal g := g.log = [] ∧ g.machines = 0
 
 /-- The initial states are satisfiable (`ExtSemantics.initLocal`). -/
 example : ∃ g s, clock_semantics.initGlobal g ∧ clock_semantics.initLocal s g :=
-  ⟨(default : ClockGlobal), (default : ClockLocal), ⟨rfl, rfl⟩, rfl, rfl, rfl⟩
+  ⟨(default : ClockGlobal), (default : ClockLocal), ⟨rfl, rfl⟩, rfl, rfl, rfl, rfl⟩
 
 /-- The log of every clock reading of the execution so far, in its order (the shared state `g` of a
 program whose extensions include the clock). -/
