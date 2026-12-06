@@ -20,6 +20,7 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [HasExt clockExt]
 variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
@@ -35,6 +36,7 @@ theorem time.initialize'.wp_proof
     time.initialize'.spec (GF := GF) (hG := hG) := by
   intro get_is_pkg_init Hinit
   wp_start as Hown
+  imod machineClockLb_min (L := hG.goose_localGS) with #Hclk
   iapply wp_package_init (heq := Hinit.1) $$ [Hown] HΦ
   iframe Hown
   iintro Hown
@@ -74,7 +76,7 @@ theorem time.initialize'.wp_proof
   wp_apply (wp_map_make1 (K := GoString) (V := w64)) as %m Hm
   repeat (wp_apply wp_mapInsert $$ Hm as Hm)
   -- startNano = runtimeNano() - 1; Go never writes it again
-  wp_apply wp_runtimeNano as %t _
+  wp_apply (wp_runtimeNano _) $$ [$Hclk] as %t ⟨_, -⟩
   ipersist Hstart
   -- Local = &localLoc (set before startNano, in Go's order); read only from here on (`isInit`)
   ipersist HLocal

@@ -93,7 +93,7 @@ theorem context.wp_WithTimeout [HasExt clockExt] : context.WithTimeout.spec (GF 
 theorem context.wp_WithValue [HasExt reflectExt] : context.WithValue.spec (GF := GF) (hG := hG) :=
   context.WithValue.wp_proof internal.reflectlite.wp_TypeOf internal.reflectlite.rtype.wp_Comparable
 
-theorem context.wp_initialize' [HasExt reflectExt] [HasExt clockExt] : context.initialize'.spec (GF := GF) (hG := hG) :=
+theorem context.wp_initialize' [HasExt clockExt] [HasExt reflectExt] : context.initialize'.spec (GF := GF) (hG := hG) :=
   context.initialize'.wp_proof time.wp_initialize' sync.atomic.wp_initialize' sync.wp_initialize' internal.reflectlite.wp_initialize' errors.wp_initialize'
 
 end link

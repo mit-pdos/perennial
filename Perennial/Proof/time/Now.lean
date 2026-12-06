@@ -33,19 +33,19 @@ theorem time.Now.wp_proof
   wp_apply (wp_runtimeNow r) $$ [$Hlb] as %sec %nsec %mono ⟨%Hn, %Hle, #Hlb'⟩
   repeat' (first | wp_if_destruct | wp_auto)
   all_goals wp_end
-  · iexists (W64 0), sn
+  · iexists sec, (W64 0), sn
     iframe Hlb' Hsn
     ipureintro
-    refine ⟨Hle, fun h => ?_⟩
+    refine ⟨Hle, fun h => ?_, fun h => absurd rfl h⟩
     rw [time.Time.hasMono_small_wall _ Hn.1 (by omega)] at h; cases h
-  · iexists mono, sn
+  · iexists sec, mono, sn
     iframe Hlb' Hsn
     ipureintro
-    exact ⟨Hle, fun _ => rfl⟩
-  · iexists mono, sn
+    exact ⟨Hle, fun _ => rfl, fun _ _ => time.Time.hasMono_or_flag _ _ _ _⟩
+  · iexists sec, mono, sn
     iframe Hlb' Hsn
     ipureintro
-    refine ⟨Hle, fun h => ?_⟩
+    refine ⟨Hle, fun h => ?_, fun _ hw => absurd (time.wallMonoWindow_shift hw) Hif⟩
     rw [time.Time.hasMono_small_wall _ Hn.1 (by omega)] at h; cases h
 
 end proof

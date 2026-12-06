@@ -104,6 +104,9 @@ theorem time.wp_now [HasExt clockExt] : time.now.spec (GF := GF) (hG := hG) :=
 theorem time.wp_runtimeNano [HasExt clockExt] : time.runtimeNano.spec (GF := GF) (hG := hG) :=
   time.runtimeNano.wp_proof time.wp_now
 
+theorem time.wp_runtimeClockNow [HasExt clockExt] : time.runtimeClockNow.spec (GF := GF) (hG := hG) :=
+  time.runtimeClockNow.wp_proof sync.atomic.wp_LoadInt64 sync.atomic.wp_CompareAndSwapInt64 time.wp_runtimeNano
+
 end link
 
 section link
@@ -112,9 +115,6 @@ variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
-
-theorem time.wp_runtimeClockNow [HasExt clockExt] : time.runtimeClockNow.spec (GF := GF) (hG := hG) :=
-  time.runtimeClockNow.wp_proof sync.atomic.wp_LoadInt64 sync.atomic.wp_CompareAndSwapInt64 time.wp_runtimeNano
 
 theorem time.wp_whenAt : time.whenAt.spec (GF := GF) (hG := hG) :=
   time.whenAt.wp_proof
@@ -191,8 +191,26 @@ variable [package_sem : time.Assumptions]
 theorem time.wp_After [HasExt clockExt] : time.After.spec (GF := GF) (hG := hG) :=
   time.After.wp_proof time.wp_makeTimerChan time.wp_runtimeClockNow time.wp_whenAt time.wp_checkWhen time.wp_runtimeClockWaitUntil time.wp_sendTimes
 
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable [sem : go.Semantics]
+variable [package_sem : time.Assumptions]
+
 theorem time.wp_when [HasExt clockExt] : time.when.spec (GF := GF) (hG := hG) :=
   time.when.wp_proof time.wp_runtimeNano
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable [sem : go.Semantics]
+variable [package_sem : time.Assumptions]
 
 theorem time.wp_timerFunc : time.timerFunc.spec (GF := GF) (hG := hG) :=
   time.timerFunc.wp_proof internal.gomodel.wp_ChooseUint64
@@ -297,7 +315,7 @@ variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
 theorem time.wp_runtimeIsBubbled : time.runtimeIsBubbled.spec (GF := GF) (hG := hG) :=
-  time.runtimeIsBubbled.wp_proof internal.gomodel.wp_Choose
+  time.runtimeIsBubbled.wp_proof
 
 theorem time.wp_subMono : time.subMono.spec (GF := GF) (hG := hG) :=
   time.subMono.wp_proof
@@ -428,16 +446,7 @@ variable [package_sem : time.Assumptions]
 theorem time.wp_Until [HasExt clockExt] : time.Until.spec (GF := GF) (hG := hG) :=
   time.Until.wp_proof time.wp_runtimeIsBubbled time.wp_runtimeNano time.wp_subMono time.wp_Now time.Time.wp_Sub
 
-end link
-
-section link
-variable [GooseExts] [GooseSemantics] [GooseInterp]
-variable [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem : time.Assumptions]
-
-theorem time.wp_initialize' [HasExt reflectExt] [HasExt clockExt] : time.initialize'.spec (GF := GF) (hG := hG) :=
+theorem time.wp_initialize' [HasExt clockExt] [HasExt reflectExt] : time.initialize'.spec (GF := GF) (hG := hG) :=
   time.initialize'.wp_proof errors.wp_initialize' internal.gomodel.wp_initialize' sync.atomic.wp_initialize' errors.wp_New time.wp_runtimeNano
 
 end link

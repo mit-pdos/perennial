@@ -18,6 +18,7 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [HasExt clockExt]
 variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
@@ -30,6 +31,7 @@ theorem time.runtimeClockNow.wp_proof
     time.runtimeClockNow.spec (GF := GF) (hG := hG) := by
   intro n
   wp_start as #Hlb
+  imod machineClockLb_min (L := hG.goose_localGS) with #Hclk
   unfold time.clockLb
   icases Hlb with ⟨%γ, #Hc, #Hlb⟩
   ihave #Hc' := Hc
@@ -53,7 +55,7 @@ theorem time.runtimeClockNow.wp_proof
   · inext; iexists c; iframe; ipureintro; exact Hc0
   imodintro
   wp_auto
-  wp_apply wp_runtimeNano as %x %Hx
+  wp_apply (wp_runtimeNano _) $$ [$Hclk] as %x ⟨%Hx, -⟩
   wp_if_destruct
   · -- `c ≤ x`: advance the clock to `x`, if it is still `c`
     wp_apply_core (wp_CompareAndSwapInt64 (globalAddr time.runtimeClock) c x) $$ [] [-]

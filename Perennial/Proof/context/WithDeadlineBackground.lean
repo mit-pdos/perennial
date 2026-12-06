@@ -116,7 +116,8 @@ theorem wp_WithDeadlineCause_Background_of
   wp_apply wp_propagateCancel_background (tcc «$r0_ptr») _ $$ [$Hpkg $Hf] as Hf
   ipersist Hf
   ihave #Hc' := isCancelCtxOfR_of _ _ _ _ $$ Hc
-  wp_apply wp_Until as %dur -
+  imod machineClockLb_min (L := hG.goose_localGS) with #Hclk0
+  wp_apply (wp_Until _) $$ [$Hclk0] as %dur -
   wp_if_destruct
   · wp_apply wp_timerCtx_cancel «$r0_ptr» γ true dexc cause hdexc $$ [$Hc $HceD] as -
     · simp only [↓reduceIte]

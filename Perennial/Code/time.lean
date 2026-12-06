@@ -2332,9 +2332,11 @@ noncomputable def Until.impl [GooseExts] [GoGlobalContext] : val :=
     	return time_now()
 
     and time_now is time.now's definition. The model returns now(), whose model
-    is any (sec, nsec, mono); so it covers the bubble's fake clock too.
+    is any wall clock (sec, nsec), nsec normalized, and a monotonic reading mono
+    that does not go back within the machine's boot (CLOCK_MONOTONIC); the
+    bubble branch is unreachable (no bubble in the model, above).
 
-    go: time.go:21:6 -/
+    go: time.go:26:6 -/
 noncomputable def runtimeNow.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (Let "sec" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
@@ -2365,16 +2367,16 @@ noncomputable def runtimeNow.impl [GooseExts] [GoGlobalContext] : val :=
   (Pair (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.int32))) (Var "$res1"))) (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res2")))))))))))
 
 /-- MODEL: the runtime's runtimeNano (time_runtimeNano) is the bubble's fake
-    clock inside a testing/synctest bubble, else nanotime(), the monotonic
-    clock that now() also returns as mono. Both are positive: on Linux nanotime
-    is CLOCK_MONOTONIC, the time since boot, and a bubble's clock starts at
-    2000-01-01 UTC; `when` relies on it ("runtimeNano() and d are always
+    clock inside a testing/synctest bubble (unreachable in the model, above),
+    else nanotime(), the monotonic clock that now() also returns as mono. Both
+    are positive: on Linux nanotime is CLOCK_MONOTONIC, the time since boot, and
+    a bubble's clock starts at 2000-01-01 UTC; `when` relies on it ("runtimeNano() and d are always
     positive"), and the runtime's timers throw on a non-positive when. The model
     returns now()'s mono, with a non-positive one (which no Go run reads)
     replaced by 1, so that its readings are positive as Go's are and the
     models' timers can keep the runtime's throws (startTimer).
 
-    go: time.go:34:6 -/
+    go: time.go:39:6 -/
 noncomputable def runtimeNano.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
@@ -2412,14 +2414,15 @@ noncomputable def runtimeNano.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0")))))
 
 /-- MODEL: the runtime's runtimeIsBubbled is true exactly inside a
-    testing/synctest bubble; the model has both results (gomodel.Choose).
+    testing/synctest bubble; the model has no bubble (above: its
+    internal/synctest.Run panics and its IsInBubble is false), so it is false.
 
-    go: time.go:44:6 -/
+    go: time.go:50:6 -/
 noncomputable def runtimeIsBubbled.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (Let "$r0" (Val #false)
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))

@@ -65,7 +65,7 @@ theorem github_com.goose_lang.std.wp_SumAssumeNoOverflow : github_com.goose_lang
 theorem github_com.goose_lang.std.wp_SumNoOverflow : github_com.goose_lang.std.SumNoOverflow.spec (GF := GF) (hG := hG) :=
   github_com.goose_lang.std.SumNoOverflow.wp_proof github_com.goose_lang.std.std_core.wp_SumNoOverflow
 
-theorem github_com.goose_lang.std.wp_initialize' [HasExt reflectExt] [HasExt clockExt] : github_com.goose_lang.std.initialize'.spec (GF := GF) (hG := hG) :=
+theorem github_com.goose_lang.std.wp_initialize' [HasExt clockExt] [HasExt reflectExt] : github_com.goose_lang.std.initialize'.spec (GF := GF) (hG := hG) :=
   github_com.goose_lang.std.initialize'.wp_proof github_com.goose_lang.std.std_core.wp_initialize' github_com.goose_lang.primitive.wp_initialize' time.wp_initialize' sync.wp_initialize' math.wp_initialize'
 
 end link

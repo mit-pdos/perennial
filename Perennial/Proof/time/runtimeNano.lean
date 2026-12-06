@@ -25,13 +25,29 @@ variable [package_sem : time.Assumptions]
 theorem time.runtimeNano.wp_proof
     (wp_now : time.now.spec (GF := GF) (hG := hG)) :
     time.runtimeNano.spec (GF := GF) (hG := hG) := by
+  intro r
   wp_start
-  imod machineClockLb_min (L := hG.goose_localGS) with #Hlb
   wp_auto
-  wp_apply (wp_now _) $$ [$Hlb] as %sec %nsec %mono -
+  wp_apply (wp_now r) $$ [$Hpre] as %sec %nsec %mono ⟨%-, %Hle, #Hlb⟩
   wp_if_destruct
-  all_goals wp_end
-  all_goals (ipureintro; word)
+  · wp_end
+    isplitr
+    · ipureintro; word
+    iexists mono
+    iframe Hlb
+    ipureintro
+    refine ⟨Hle, ?_⟩
+    unfold time.nanoOf
+    rw [if_pos (by word)]
+  · wp_end
+    isplitr
+    · ipureintro; word
+    iexists mono
+    iframe Hlb
+    ipureintro
+    refine ⟨Hle, ?_⟩
+    unfold time.nanoOf
+    rw [if_neg (by word)]
 
 end proof
 

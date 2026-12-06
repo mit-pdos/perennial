@@ -35,6 +35,7 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [HasExt clockExt]
 variable [go_gctx : GoGlobalContext]
 variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
@@ -116,7 +117,8 @@ theorem context.WithDeadlineCause.wp_proof
       wp_apply wp_propagateCancel_any (tcc «$r0_ptr») parent parent_desc _ $$ [$Hf $Hctx $Hk] as Hf
       ipersist Hf
       ihave #Hc' := isCancelCtxOfR_of _ _ _ _ $$ Hc
-      wp_apply wp_Until as %dur -
+      imod machineClockLb_min (L := hG.goose_localGS) with #Hclk0
+      wp_apply (wp_Until _) $$ [$Hclk0] as %dur -
       wp_if_destruct
       · wp_apply wp_timerCtx_cancel «$r0_ptr» γ true dexc cause hdexc $$ [$Hc $HceD] as -
         · simp only [↓reduceIte]
@@ -214,7 +216,8 @@ theorem context.WithDeadlineCause.wp_proof
     wp_apply wp_propagateCancel_any (tcc «$r0_ptr») parent parent_desc _ $$ [$Hf $Hctx $Hk] as Hf
     ipersist Hf
     ihave #Hc' := isCancelCtxOfR_of _ _ _ _ $$ Hc
-    wp_apply wp_Until as %dur -
+    imod machineClockLb_min (L := hG.goose_localGS) with #Hclk0
+    wp_apply (wp_Until _) $$ [$Hclk0] as %dur -
     wp_if_destruct
     · wp_apply wp_timerCtx_cancel «$r0_ptr» γ true dexc cause hdexc $$ [$Hc $HceD] as -
       · simp only [↓reduceIte]

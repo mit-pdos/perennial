@@ -20,12 +20,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-/-- `runtimeIsBubbled()` (true only inside a `testing/synctest` bubble; its Go model is
-`gomodel.Choose()`): some `bool`. -/
+/-- `runtimeIsBubbled()` (true only inside a `testing/synctest` bubble, which the model has none
+of; its Go model returns `false`): `false`. -/
 abbrev time.runtimeIsBubbled.spec : Prop :=
     {{ (True : IProp GF) }}
       (App (Val (@! time.runtimeIsBubbled)) (Val #()))
-    {{ (b : Bool), RET #b; True }}
+    {{ RET #false; True }}
 
 end spec
 

@@ -17,8 +17,8 @@ Notes on the package's specs:
 * The runtime's clock readings and timers are a Go model (`goose/model/overlay/time`), translated:
   `runtimeNow` and `runtimeNano` read the primitive stub `now` (`TrustedCode/time.lean`: the
   clock extension's reading, `Perennial/GooseLang/Ext/Clock`; `runtimeNano`'s are positive),
-  `runtimeIsBubbled` is
-  `gomodel.Choose`. A timer (`newTimer`, used by the translated `AfterFunc`; `NewTimer`,
+  `runtimeIsBubbled` is `false` (the model has no `testing/synctest` bubble: its
+  `internal/synctest.Run` panics and `IsInBubble` is false). A timer (`newTimer`, used by the translated `AfterFunc`; `NewTimer`,
   `NewTicker`) is a goroutine that waits until `runtimeNano` reaches its `when` and fires
   (`startTimer`); `stopTimer` and `resetTimer` (used by the translated `Timer.Stop` and
   `Timer.Reset`) and the `Ticker` methods read the runtime's state of the timer, which the
@@ -33,12 +33,14 @@ Notes on the package's specs:
   directly, which gives nothing about this clock.
 * The machine's monotonic clock (the clock extension's): `now`'s monotonic readings do not go
   back within a boot. `machineClockLb r` (`Ext/Clock/Specs.lean`), this machine's clock has read
-  at least `r` in this boot, is the pre- and postcondition of `now`, `runtimeNow` and `Now`
-  (`time.now.spec`, `time.Now.spec`), so that successive readings are ordered; `Time.Sub` of two
-  `Time`s with monotonic readings is their saturated difference (`subMonoOf`). `Since` and
-  `Until` say nothing of their result: `runtimeIsBubbled` is `gomodel.Choose`, and its `true`
-  branch computes them from `Now`, whose `Time` may carry no monotonic reading (a wall clock past
-  2157, or a zero reading). A proof that uses the clock has `[HasExt clockExt]`.
+  at least `r` in this boot, is the pre- and postcondition of `now`, `runtimeNow`,
+  `runtimeNano`, `Now`, `Since` and `Until`, so that successive readings are ordered. `Time.Sub`
+  of two `Time`s with monotonic readings is their saturated difference (`subMonoOf`); `Since(t)`
+  and `Until(t)` of a `t` with a monotonic reading are that of `t`'s and the current reading,
+  `nanoOf mono - startNano`. `Now`'s `Time` carries a monotonic reading whenever the reading is
+  not zero and the wall clock's seconds are in Go's window (`wallMonoWindow`, 1885 to 2157); the
+  semantics does not constrain the wall clock, so a client that needs it assumes the window. A
+  proof that uses the clock has `[HasExt clockExt]`.
 * `wp_After`, the timer specs, `wp_when` and `wp_AfterFunc` are stated with the channel
   theory's instances, which fix `hlc := HasLC.hasLC` (sections `chan_*`).
   `Pos.Countable time.Time.t` (for the channel ghost state) is defined here.
@@ -104,6 +106,17 @@ def subMonoOf (t u : w64) : w64 :=
   else if 0 < sint.Z (t - u) ∧ sint.Z t < sint.Z u then W64 (-9223372036854775808)
   else t - u
 
+/-- `runtimeNano()` of the monotonic reading `mono` (its Go model): `mono`, or `1` for a
+non-positive reading. -/
+def nanoOf (mono : w64) : w64 := if sint.Z mono ≤ 0 then W64 1 else mono
+
+/-- The wall clock readings (seconds since the Unix epoch, signed) for which `Now` keeps a monotonic
+reading: those whose seconds since 1885 (`sec + unixToInternal - wallToInternal`, `unixToInternal
+- wallToInternal = 2682288000`) fit the 33 bits of `wall`'s seconds field (Go:
+`uint64(sec)>>33 == 0`), from 1885-01-01T00:00:00Z to 2157-03-16T12:56:32Z (exclusive). -/
+def wallMonoWindow (sec : w64) : Prop :=
+  -2682288000 ≤ sint.Z sec ∧ sint.Z sec < 5907646592
+
 /-- `t.Before(u)`: when both carry a monotonic reading, `t.ext < u.ext`; otherwise `t`'s
 `(sec, nsec)` is lexicographically below `u`'s (as signed integers). -/
 def Time.before [GooseExts] (t u : time.Time) : Bool :=
@@ -161,6 +174,29 @@ theorem Time.hasMono_small_wall [GooseExts] (z : Int) (h0 : 0 ≤ z) (h1 : z < 2
   simp only [BitVec.getLsbD, W64, BitVec.toNat_ofInt]
   apply Nat.testBit_lt_two_pow
   omega
+
+/-- A `wall` with the `hasMonotonic` bit or'ed in (as `Now` builds it) has the flag. -/
+theorem Time.hasMono_or_flag [GooseExts] (y z e : w64) (l : Loc) :
+    Time.hasMono { wall' := W64 9223372036854775808 ||| y ||| z, ext' := e, loc' := l } = true := by
+  unfold Time.hasMono
+  simp only [W64, decide_eq_true_eq]
+  bv_decide
+
+/-- A wall clock in Go's window (`wallMonoWindow`) passes `Now`'s test `uint64(sec)>>33 == 0` of its
+seconds since 1885. -/
+theorem wallMonoWindow_shift {sec : w64} (h : wallMonoWindow sec) :
+    (sec + (W64 62135596800 - W64 59453308800)) >>> W64 33 = W64 0 := by
+  obtain ⟨h0, h1⟩ := h
+  have c0 : (BitVec.ofInt 64 (-2682288000)).toInt = -2682288000 := by
+    rw [BitVec.toInt_ofInt]; decide
+  have c1 : (BitVec.ofInt 64 5907646592).toInt = 5907646592 := by
+    rw [BitVec.toInt_ofInt]; decide
+  have h0' : (BitVec.ofInt 64 (-2682288000)).sle sec = true := by
+    rw [BitVec.sle_eq_decide, decide_eq_true_eq, c0]; exact h0
+  have h1' : sec.slt (BitVec.ofInt 64 5907646592) = true := by
+    rw [BitVec.slt_eq_decide, decide_eq_true_eq, c1]; exact h1
+  simp only [W64]
+  bv_decide
 
 /-! The cases of Go's tests of the flags, as the proofs of the methods meet them. -/
 
