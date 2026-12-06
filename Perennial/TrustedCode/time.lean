@@ -3,12 +3,14 @@ Trusted model of `time` (namespace `time`, as the generated package): the primit
 model (`goose/model/overlay/time`, `Perennial/Code/time.toml`). The timers, the clock readings,
 `NewTimer`, `NewTicker`, `After` and the `Ticker` methods are that model's Go, translated; what is
 left here is the runtime's clock and sleep (`now`, `Sleep`: bodyless functions of `time` that the
-runtime defines) and the runtime's state of a timer (`newRuntimeTimer`, `newRuntimeTicker`,
-`runtimeTimerFire`: additions of the model, whose Go bodies serve gc builds).
+runtime defines; `now` is the clock extension's reading) and the runtime's state of a timer
+(`newRuntimeTimer`, `newRuntimeTicker`, `runtimeTimerFire`: additions of the model, whose Go bodies
+serve gc builds).
 -/
 module
 
 public import Perennial.Golang.Defn
+public import Perennial.GooseLang.Ext.Clock.Impl
 
 @[expose] public section
 
@@ -22,16 +24,18 @@ section code
 variable [GooseExts] [GoGlobalContext]
 
 /-- `now()` (`time.go`, defined by the runtime: `time_now`) reads the wall clock, as seconds and
-nanoseconds since the Unix epoch, and the monotonic clock; modeled as arbitrary values of its
-result types `(int64, int32, int64)`, which include every result of the runtime (there `nsec` is
-below 1e9 and `mono` is `nanotime()`). -/
+nanoseconds since the Unix epoch, and the monotonic clock: the clock extension's reading
+(`Perennial/GooseLang/Ext/Clock/Impl.lean`): any `sec : int64`, any `nsec : int32` in `[0, 1e9)`,
+and any `mono : int64` at least the machine's previous reading of the same boot. They include every
+result of the runtime (there `nsec` is `CLOCK_REALTIME`'s normalized `tv_nsec` and `mono` is
+`nanotime()`, `CLOCK_MONOTONIC` on Linux, which never goes back). -/
 def now.impl : val :=
-  λ: <>, Pair (Pair ArbitraryInt (Convert go.int64 go.int32 ArbitraryInt)) ArbitraryInt
+  λ: <>, ExternalOp clockExtName "now" #()
 
 /-- `Sleep(d)` (defined by the runtime: `timeSleep`) parks the goroutine until the monotonic clock
 has advanced by `d`; modeled as returning at once. No reading of the model's clocks is tied to the
-real one (`now` is arbitrary), so every schedule of Go's sleeping goroutine, which resumes at some
-later point, is one of the model's. -/
+real one (`now`'s monotonic readings only do not go back, and need not advance by `d`), so every
+schedule of Go's sleeping goroutine, which resumes at some later point, is one of the model's. -/
 def Sleep.impl : val :=
   λ: "d", #()
 

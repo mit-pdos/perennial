@@ -40,7 +40,8 @@ theorem time.Time.Sub.wp_proof
   wp_start
   wp_auto
   wp_if_destruct
-  · wp_apply wp_Time_sec $$ [$t] as t
+  · have Hnm := Hif
+    wp_apply wp_Time_sec $$ [$t] as t
     wp_apply wp_Time_sec $$ [$u] as u
     wp_apply wp_Time_nsec $$ [$t] as t
     wp_apply wp_Time_nsec $$ [$u] as u
@@ -48,9 +49,11 @@ theorem time.Time.Sub.wp_proof
     wp_apply wp_Time_Equal
     wp_if_destruct
     · wp_end
+      ipureintro; intro h; rw [Time.hasMono_and_false Hnm] at h; cases h
     · wp_apply Time.wp_ptr_Before_of wp_Time_Before $$ [$t] as %b' t
       wp_if_destruct <;> (try simp only [time.minDuration, time.maxDuration]) <;> wp_auto <;> wp_end
-  · wp_apply wp_subMono as %d -
+      all_goals (ipureintro; intro h; rw [Time.hasMono_and_false Hnm] at h; cases h)
+  · wp_apply wp_subMono as %d %Hd
     wp_end
 
 end proof

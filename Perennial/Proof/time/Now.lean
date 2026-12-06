@@ -16,6 +16,7 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [HasExt clockExt]
 variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
@@ -24,13 +25,28 @@ variable [package_sem : time.Assumptions]
 theorem time.Now.wp_proof
     (wp_runtimeNow : time.runtimeNow.spec (GF := GF) (hG := hG)) :
     time.Now.spec (GF := GF) (hG := hG) := by
-  wp_start
+  intro r
+  wp_start as #Hlb
   ihave #Hi := isInit_access $$ Hpkg
   icases Hi with ⟨⟨%sn, #Hsn⟩, ⟨%loc, #Hloc⟩, -⟩
   wp_auto
-  wp_apply wp_runtimeNow as %sec %nsec %mono -
+  wp_apply (wp_runtimeNow r) $$ [$Hlb] as %sec %nsec %mono ⟨%Hn, %Hle, #Hlb'⟩
   repeat' (first | wp_if_destruct | wp_auto)
   all_goals wp_end
+  · iexists (W64 0), sn
+    iframe Hlb' Hsn
+    ipureintro
+    refine ⟨Hle, fun h => ?_⟩
+    rw [time.Time.hasMono_small_wall _ Hn.1 (by omega)] at h; cases h
+  · iexists mono, sn
+    iframe Hlb' Hsn
+    ipureintro
+    exact ⟨Hle, fun _ => rfl⟩
+  · iexists mono, sn
+    iframe Hlb' Hsn
+    ipureintro
+    refine ⟨Hle, fun h => ?_⟩
+    rw [time.Time.hasMono_small_wall _ Hn.1 (by omega)] at h; cases h
 
 end proof
 

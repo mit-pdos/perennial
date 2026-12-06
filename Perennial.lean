@@ -26,6 +26,7 @@ public import Perennial.GooseLang.Ext.Grove.Adequacy
 public import Perennial.GooseLang.Ext.Fs.Adequacy
 public import Perennial.GooseLang.Ext.Net.Adequacy
 public import Perennial.GooseLang.Ext.Sha256.Adequacy
+public import Perennial.GooseLang.Ext.Clock.CrashInterp
 public import Perennial.Ghost
 public import Perennial.Golang.Defn
 public import Perennial.Golang.Theory

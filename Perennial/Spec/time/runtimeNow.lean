@@ -15,17 +15,21 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std
 
 section spec
 variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [HasExt clockExt]
 variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
 /-- `runtimeNow()` (the runtime's wall and monotonic clocks; its Go model returns `now()`, the
-primitive stub): some `(sec, nsec, mono)` of its result types. -/
+primitive stub): as `now` (`time.now.spec`). -/
 abbrev time.runtimeNow.spec : Prop :=
-    {{ (True : IProp GF) }}
+  ∀ (r : w64),
+    {{ machineClockLb (L := hG.goose_localGS) r }}
       (App (Val (@! time.runtimeNow)) (Val #()))
-    {{ (sec : w64) (nsec : w32) (mono : w64), RET (PairV (PairV #sec #nsec) #mono); True }}
+    {{ (sec : w64) (nsec : w32) (mono : w64), RET (PairV (PairV #sec #nsec) #mono);
+        ⌜0 ≤ sint.Z nsec ∧ sint.Z nsec < 1000000000⌝ ∗ ⌜sint.Z r ≤ sint.Z mono⌝ ∗
+        machineClockLb (L := hG.goose_localGS) mono }}
 
 end spec
 

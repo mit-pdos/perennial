@@ -20,12 +20,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-/-- Spec of `subMono`: some duration. -/
+/-- Spec of `subMono`: `t - u`, saturated (`time.subMonoOf`). -/
 abbrev time.subMono.spec : Prop :=
   ∀ (t u : w64),
     {{ (True : IProp GF) }}
       (App (App (Val (@! time.subMono)) (Val #t)) (Val #u))
-    {{ (d : w64), RET #d; True }}
+    {{ (d : w64), RET #d; ⌜d = time.subMonoOf t u⌝ }}
 
 end spec
 

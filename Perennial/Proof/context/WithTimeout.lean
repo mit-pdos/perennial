@@ -20,6 +20,7 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [HasExt clockExt]
 variable [go_gctx : GoGlobalContext]
 variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
@@ -31,8 +32,9 @@ theorem context.WithTimeout.wp_proof
     (wp_WithDeadline : context.WithDeadline.spec (GF := GF) (hG := hG)) :
     context.WithTimeout.spec (GF := GF) (hG := hG) := fun parent parent_desc timeout => by
   wp_start as #Hctx
+  imod machineClockLb_min (L := hG.goose_localGS) with #Hclk
   wp_auto
-  wp_apply wp_Now as %now -
+  wp_apply (wp_Now _) $$ [$Hclk] as %now -
   wp_apply wp_TAdd as %d -
   wp_apply wp_WithDeadline $$ [$Hctx] as %ctx' %γ' %cancel %d' ⟨-, #Hcancel, #Hctx', #Hvf⟩
   wp_end

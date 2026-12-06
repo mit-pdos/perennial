@@ -15,8 +15,9 @@ Notes on the package's specs:
   wrap or fall back to the wall clock). `Since` and `Until` read the global `startNano`, so they take `isPkgInit`
   (`isInit`); they call `Now`, which reads `startNano` and `Local`, so it takes `isPkgInit` too.
 * The runtime's clock readings and timers are a Go model (`goose/model/overlay/time`), translated:
-  `runtimeNow` and `runtimeNano` read the primitive stub `now` (arbitrary readings,
-  `TrustedCode/time.lean`; `runtimeNano`'s are positive), `runtimeIsBubbled` is
+  `runtimeNow` and `runtimeNano` read the primitive stub `now` (`TrustedCode/time.lean`: the
+  clock extension's reading, `Perennial/GooseLang/Ext/Clock`; `runtimeNano`'s are positive),
+  `runtimeIsBubbled` is
   `gomodel.Choose`. A timer (`newTimer`, used by the translated `AfterFunc`; `NewTimer`,
   `NewTicker`) is a goroutine that waits until `runtimeNano` reaches its `when` and fires
   (`startTimer`); `stopTimer` and `resetTimer` (used by the translated `Timer.Stop` and
@@ -29,7 +30,15 @@ Notes on the package's specs:
   advances (to readings of `runtimeNano`): `clockLb n`, the clock has reached `n` (below). Only
   `After` reads it: its channel delivers only once the clock is `d` past the reading at the call
   (`time.After.spec`). `runtimeNano`, `runtimeNow` (so `Now`) and the other timers read `now`
-  directly, which gives nothing about the clock.
+  directly, which gives nothing about this clock.
+* The machine's monotonic clock (the clock extension's): `now`'s monotonic readings do not go
+  back within a boot. `machineClockLb r` (`Ext/Clock/Specs.lean`), this machine's clock has read
+  at least `r` in this boot, is the pre- and postcondition of `now`, `runtimeNow` and `Now`
+  (`time.now.spec`, `time.Now.spec`), so that successive readings are ordered; `Time.Sub` of two
+  `Time`s with monotonic readings is their saturated difference (`subMonoOf`). `Since` and
+  `Until` say nothing of their result: `runtimeIsBubbled` is `gomodel.Choose`, and its `true`
+  branch computes them from `Now`, whose `Time` may carry no monotonic reading (a wall clock past
+  2157, or a zero reading). A proof that uses the clock has `[HasExt clockExt]`.
 * `wp_After`, the timer specs, `wp_when` and `wp_AfterFunc` are stated with the channel
   theory's instances, which fix `hlc := HasLC.hasLC` (sections `chan_*`).
   `Pos.Countable time.Time.t` (for the channel ghost state) is defined here.
@@ -44,6 +53,7 @@ public import Perennial.Code.time
 public import Perennial.GeneratedProof.time
 public import Perennial.Golang.Theory.Chan
 public import Perennial.Golang.Theory.Chan.Idioms.Bag
+public import Perennial.GooseLang.Ext.Clock.Specs
 
 @[expose] public section
 
@@ -85,6 +95,14 @@ def Time.secOf [GooseExts] (t : time.Time) : w64 :=
 /-- `t.nsec()`: the nanoseconds of `t`, `int32(wall & nsecMask)` (non-negative, below `2^30`). -/
 def Time.nsecOf [GooseExts] (t : time.Time) : w32 :=
   W32 (uint.Z (t.wall' &&& W64 1073741823))
+
+/-- `subMono(t, u)` (the difference of two monotonic readings): `t - u` as a `Duration`, saturated
+at `maxDuration` (`2^63 - 1`) when it overflows upwards and at `minDuration` (`-2^63`) when it
+overflows downwards (signed). -/
+def subMonoOf (t u : w64) : w64 :=
+  if sint.Z (t - u) < 0 ∧ sint.Z u < sint.Z t then W64 9223372036854775807
+  else if 0 < sint.Z (t - u) ∧ sint.Z t < sint.Z u then W64 (-9223372036854775808)
+  else t - u
 
 /-- `t.Before(u)`: when both carry a monotonic reading, `t.ext < u.ext`; otherwise `t`'s
 `(sec, nsec)` is lexicographically below `u`'s (as signed integers). -/
@@ -134,6 +152,15 @@ theorem Time.hasMono_stripMonoOf [GooseExts] (t : time.Time) :
   · simp only [Time.hasMono_eq_getLsbD, BitVec.getLsbD_and]
     simp
   · simp_all
+
+/-- A `wall` below `2^63` (as `Now` builds from normalized nanoseconds when it keeps no monotonic
+reading) has no `hasMonotonic` flag. -/
+theorem Time.hasMono_small_wall [GooseExts] (z : Int) (h0 : 0 ≤ z) (h1 : z < 2 ^ 63) (e : w64)
+    (l : Loc) : Time.hasMono { wall' := W64 z, ext' := e, loc' := l } = false := by
+  rw [Time.hasMono_eq_getLsbD]
+  simp only [BitVec.getLsbD, W64, BitVec.toNat_ofInt]
+  apply Nat.testBit_lt_two_pow
+  omega
 
 /-! The cases of Go's tests of the flags, as the proofs of the methods meet them. -/
 

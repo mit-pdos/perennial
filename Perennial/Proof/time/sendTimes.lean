@@ -17,6 +17,7 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [HasExt clockExt]
 variable [go_gctx : GoGlobalContext]
 variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
@@ -28,8 +29,9 @@ theorem time.sendTimes.wp_proof
     time.sendTimes.spec (GF := GF) (hG := hG) := by
   intro ch γ Q seq delta
   wp_start as ⟨#Hch, HQ⟩
+  imod machineClockLb_min (L := hG.goose_localGS) with #Hclk
   wp_auto
-  wp_apply wp_Now as %tm -
+  wp_apply (wp_Now _) $$ [$Hclk] as %tm -
   wp_apply wp_Time_Add as %tm' -
   wp_apply wp_bag_send $$ [$Hch $HQ]
   wp_end

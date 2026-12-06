@@ -245,6 +245,16 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   `os`, which the program's extensions must provide (etcd-grove's Linux extension `fsExt` does, with
   the environment in its per-machine state); without one, the call is stuck. `os.Getenv` is
   translated from its real body over it. Evidence for the model's Go: `goose/model/runtime/env_test.go`.
+* **The clock is an extension.** The runtime's clock reading `time.now` (behind `time.Now`,
+  `Since`, `Until`, the timers) is a trusted model (`TrustedCode/time.lean`) over the operation
+  `ExternalOp "time" "now"` of the clock extension (`GooseLang/Ext/Clock/Impl.lean`), which the
+  program's extensions must provide (without it, every program that initializes `time` is
+  stuck). Each machine has a monotonic clock: a reading is any value at least the machine's
+  previous reading of the same boot (a crash restarts it), with any wall clock (normalized
+  nanoseconds). There is no bound on drift or on the clocks' rate: every reading is appended to a
+  log in the shared state (`clockLog`: machine, boot, wall and monotonic readings, in execution
+  order), over which a top-level statement may assume one. `machineClockLb` (`Ext/Clock/Specs.lean`)
+  orders a machine's successive readings in the specs of `time.now` and `time.Now`.
 * **Environment premise (GODEBUG `fips140`), opt-in.** `crypto/fips140`'s
   `enabled` (`godebug.New("fips140").Value() == "only"`) is a trusted
   initializer (`TrustedCode/crypto/fips140.lean`) over `godebugFips140`, an

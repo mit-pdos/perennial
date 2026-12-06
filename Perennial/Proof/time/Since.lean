@@ -21,6 +21,7 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [HasExt clockExt]
 variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
@@ -35,13 +36,14 @@ theorem time.Since.wp_proof
     time.Since.spec (GF := GF) (hG := hG) := by
   intro t
   wp_start
+  imod machineClockLb_min (L := hG.goose_localGS) with #Hclk
   ihave #Hi := isInit_access $$ Hpkg
   icases Hi with ⟨⟨%sn, #Hsn⟩, ⟨%loc, #Hloc⟩, -⟩
   wp_auto
   repeat' (first | wp_if_destruct |
     (wp_apply wp_runtimeIsBubbled as %b -; cases b <;> (try wp_auto)) |
     wp_apply wp_runtimeNano as %x - | wp_apply wp_subMono as %d - |
-    wp_apply wp_Now as %now - | wp_apply wp_Time_Sub as %d - |
+    wp_apply (wp_Now _) $$ [$Hclk] as %now - | wp_apply wp_Time_Sub as %d - |
     wp_apply Time.wp_ptr_Sub_of wp_Time_Sub $$ [$t] as %d t)
   all_goals wp_end
 

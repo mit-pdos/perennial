@@ -55,6 +55,7 @@ namespace context
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [HasExt clockExt]
 variable [go_gctx : GoGlobalContext]
 variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
@@ -264,8 +265,9 @@ theorem wp_WithTimeout_Background_of
     wp_AfterFunc wp_cancelCtx_Done wp_cancelCtx_Err wp_cancelCtx_Value wp_propagateCancel
     wp_timerCtx_cancel
   wp_start
+  imod machineClockLb_min (L := hG.goose_localGS) with #Hclk
   wp_auto
-  wp_apply wp_Now as %now -
+  wp_apply (wp_Now _) $$ [$Hclk] as %now -
   wp_apply wp_TAdd as %d -
   wp_apply (wp_WD d) as %ctx' %γ' %cancel ⟨#Hcancel, #Hctx'⟩
   wp_end
