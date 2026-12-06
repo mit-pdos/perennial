@@ -3542,7 +3542,7 @@ unsafe def hoistClosedImpl (e : Lean.Expr) (cands : Array Lean.Expr) (zs Rs : Ar
   for i' in [0:vals.size] do
     let (fvarId, v) := vals[vals.size - 1 - i']!
     if need.contains fvarId then
-      need := (collectFVars { fvarSet := need } v).fvarSet
+      need := (collectFVars (.ofFVarSet need) v).fvarSet
   let mut lctx ← getLCtx
   let insts ← getLocalInstances
   let mut fvars := #[]
