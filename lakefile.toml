@@ -4,7 +4,7 @@ defaultTargets = ["Perennial"]
 [[require]]
 name = "iris"
 git = "https://github.com/leanprover-community/iris-lean"
-rev = "40e6418437a794dcd0429bfbe4d6b60fdafb2ecd"
+rev = "9c25336e55cb0c6c12eed90eb0616b55cd7b303d"
 subDir = "Iris"
 
 # Perennial's goose framework and program proofs, on top of iris-lean.
