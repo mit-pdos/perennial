@@ -178,25 +178,28 @@ theorem Time.hasMono_small_wall [GooseExts] (z : Int) (h0 : 0 ≤ z) (h1 : z < 2
 /-- A `wall` with the `hasMonotonic` bit or'ed in (as `Now` builds it) has the flag. -/
 theorem Time.hasMono_or_flag [GooseExts] (y z e : w64) (l : Loc) :
     Time.hasMono { wall' := W64 9223372036854775808 ||| y ||| z, ext' := e, loc' := l } = true := by
-  unfold Time.hasMono
-  simp only [W64, decide_eq_true_eq]
-  bv_decide
+  rw [Time.hasMono_eq_getLsbD]
+  simp only [BitVec.getLsbD_or]
+  have : (W64 9223372036854775808 : w64).getLsbD 63 = true := by decide
+  simp [this]
 
 /-- A wall clock in Go's window (`wallMonoWindow`) passes `Now`'s test `uint64(sec)>>33 == 0` of its
 seconds since 1885. -/
 theorem wallMonoWindow_shift {sec : w64} (h : wallMonoWindow sec) :
     (sec + (W64 62135596800 - W64 59453308800)) >>> W64 33 = W64 0 := by
   obtain ⟨h0, h1⟩ := h
-  have c0 : (BitVec.ofInt 64 (-2682288000)).toInt = -2682288000 := by
-    rw [BitVec.toInt_ofInt]; decide
-  have c1 : (BitVec.ofInt 64 5907646592).toInt = 5907646592 := by
-    rw [BitVec.toInt_ofInt]; decide
-  have h0' : (BitVec.ofInt 64 (-2682288000)).sle sec = true := by
-    rw [BitVec.sle_eq_decide, decide_eq_true_eq, c0]; exact h0
-  have h1' : sec.slt (BitVec.ofInt 64 5907646592) = true := by
-    rw [BitVec.slt_eq_decide, decide_eq_true_eq, c1]; exact h1
-  simp only [W64]
-  bv_decide
+  have hc : (W64 62135596800 - W64 59453308800 : w64) = W64 2682288000 := by decide
+  rw [hc]
+  apply BitVec.eq_of_toNat_eq
+  have e1 : (W64 2682288000 : w64).toNat = 2682288000 := by decide
+  have e2 : (W64 33 : w64).toNat = 33 := by decide
+  have e3 : (W64 0 : w64).toNat = 0 := by decide
+  rw [BitVec.ushiftRight_eq', BitVec.toNat_ushiftRight, BitVec.toNat_add, e1, e2, e3,
+    Nat.shiftRight_eq_div_pow]
+  simp only [sint.Z] at h0 h1
+  rw [BitVec.toInt_eq_toNat_cond] at h0 h1
+  have hl := sec.isLt
+  split at h0 <;> omega
 
 /-! The cases of Go's tests of the flags, as the proofs of the methods meet them. -/
 
