@@ -113,7 +113,7 @@ theorem reading_realTime (r : w64) :
   iintro %Φ #Hlb HΦ
   iapply wp_clockNowAU r Φ $$ Hlb
   inext
-  iintro %sec %nsec %mono %τ' %prev - - - - Hown
+  iintro %sec %nsec %mono %τ' %prev %hist - - - - - - - Hown
   imodintro
   iframe Hown
   iintro #Hlb' #Hrt
@@ -122,31 +122,36 @@ theorem reading_realTime (r : w64) :
   iframe Hrt Hlb'
 
 /-- Over a semantics whose readings satisfy `R` (`clockSemStall R`, `clockSemStall_sat`), a reading
-gets `R` against the boot's previous reading. -/
-theorem restricted_reading (R : Option (w64 × Nat) → w64 × Nat → Prop) (hR : ClockStepSat R)
+gets `R` against the boot's previous reading, and the boot's readings so far, with `R` chained along
+them. -/
+theorem restricted_reading (R : Option (w64 × Nat) → ClockRead → Prop) (hR : ClockStepSat R)
     (r : w64) :
     {{ machineClockLb (L := hG.goose_localGS) r }}
       (ExternalOp clockExtName "now" (Val #()))
     {{ (sec : w64) (nsec : w32) (mono : w64), RET (PairV (PairV #sec #nsec) #mono);
-      ∃ (prev : Option (w64 × Nat)) (τ' : Nat), ⌜R prev (mono, τ')⌝ }} := by
+      ∃ (prev : Option (w64 × Nat)) (τ' : Nat) (hist : List ClockRead),
+        ⌜R prev (sec, nsec, mono, τ')⌝ ∗
+        ⌜clockChain R (machineBootPrev (L := hG.goose_localGS)) (hist ++ [(sec, nsec, mono, τ')])⌝ ∗
+        machineHist (L := hG.goose_localGS) (hist ++ [(sec, nsec, mono, τ')]) }} := by
   iintro %Φ #Hlb HΦ
   iapply wp_clockNowAU r Φ $$ Hlb
   inext
-  iintro %sec %nsec %mono %τ' %prev - - - %HR Hown
+  iintro %sec %nsec %mono %τ' %prev %hist - - - %HR - %HC #Hh Hown
   imodintro
   iframe Hown
   iintro - -
   iapply HΦ
-  iexists prev, τ'
+  iexists prev, τ', hist
+  iframe Hh
   ipureintro
-  exact HR R hR
+  exact ⟨HR R hR, HC R hR⟩
 
 end spec
 
 -- the restricted semantics has `ClockSemOk` and its readings satisfy `R`
-example (R : Option (w64 × Nat) → w64 × Nat → Prop) : letI := clockSemStall R; ClockSemOk :=
+example (R : Option (w64 × Nat) → ClockRead → Prop) : letI := clockSemStall R; ClockSemOk :=
   clockSemStall_ok R
-example (R : Option (w64 × Nat) → w64 × Nat → Prop) : letI := clockSemStall R; ClockStepSat R :=
+example (R : Option (w64 × Nat) → ClockRead → Prop) : letI := clockSemStall R; ClockStepSat R :=
   clockSemStall_sat R
 
 /-! ## A program with the clock -/

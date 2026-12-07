@@ -6,9 +6,12 @@ Iris reasoning principles for the clock extension (`clockExt`, `Impl.lean`).
   `realTimeLb τ`, persistent: real time has reached `τ`. The ghost state is a monotone counter.
 * **A machine's monotonic clock** (per machine, per boot; a crash allocates fresh ghost state for the
   new boot, `CrashInterp.lean`): `machineClockLb r`, this machine's monotonic clock has read at
-  least `r` in this boot (signed; persistent), a monotone counter following the boot's last reading.
-  A history of the boot's readings, if a proof needs one, is ghost state of the proof's own,
-  updated in the update of `wp_clockNowAU`.
+  least `r` in this boot (signed; persistent), a monotone counter following the boot's last reading;
+  and `machineHist l`, the boot's readings so far start with `l` (persistent): the ghost state keeps
+  every reading of the boot (`sec`, `nsec`, `mono`, real time), the last agreeing with the machine's
+  state, and the chain of every restriction the semantics satisfies along them (`clockChain`). Only
+  the extension sees every reading of a machine (a machine's readings are not all one proof's), so
+  the history is the state interpretation's.
 * **Any semantics of the clock that admits a reading where the clock's does** (`ClockSemOk`): its
   steps are the clock's (`ClockStep`), or a proof-only stall (the call steps to itself, nothing
   changing), and it has one from every state. `clock_semantics` is one; so is the clock's semantics
@@ -16,12 +19,14 @@ Iris reasoning principles for the clock extension (`clockExt`, `Impl.lean`).
   where the condition leaves none (`clockSemStall`, `Restrict.lean`): the proof device for an
   assumption about the clocks (a drift bound), as the file extension's `fsSemStall` in etcd-grove.
   The specs hold over any of them; what a proof over one may use of its steps is `ClockStepSat R`
-  (every reading `new` it takes after the boot's previous reading `prev` has `R prev new`).
+  (every reading `new = (sec, nsec, mono, real)` it takes after the boot's previous reading `prev`
+  has `R prev new`).
 * `wp_clockNowAU`: a reading, logically atomic (as Grove's `GetTimeRange`): the caller's update
   runs at the reading's real time `τ'` with `ownRealTime τ'`, learns the reading `mono` (at least
-  every bound held), the boot's previous reading `prev` (`mono` and `τ'` at least its), and
-  `R prev (mono, τ')` for every `R` the semantics satisfies, and gets back `machineClockLb mono` and
-  `realTimeLb τ'`. `wp_clockNow` is its plain form (some reading at least the bound held).
+  every bound held), the boot's previous reading `prev` (`mono` and `τ'` at least its),
+  `R prev (sec, nsec, mono, τ')` for every `R` the semantics satisfies, and the boot's readings
+  `hist ++ [new]` (`machineHist`, with the chain of every such `R` along them), and gets back
+  `machineClockLb mono` and `realTimeLb τ'`. `wp_clockNow` is its plain form (some reading at least the bound held).
 -/
 module
 
@@ -29,6 +34,7 @@ public import Perennial.GooseLang.Lifting
 public import Perennial.GooseLang.Ext.Clock.Impl
 public import Perennial.Golang.Theory.PostLifting
 public import Perennial.Ghost.MonoNat
+public import Perennial.Ghost.MonoList
 
 @[expose] public section
 
@@ -107,23 +113,79 @@ instance clock_semantics_ok : @ClockSemOk clock_semantics where
   step_sub _ _ _ _ _ _ _ _ _ hs := .inl hs
   step_ex h s g := clock_step_exists h s g
 
-/-- **Every reading of `S` satisfies `R`**: a reading `(mono, real)` that `S` takes, returning
-`mono`, after the boot's previous reading `prev` has `R prev (mono, real)`. What a proof over a
-restricted semantics (`clockSemStall R`) may use of it. -/
-def ClockStepSat (R : Option (w64 × Nat) → w64 × Nat → Prop) [S : ExtSemantics clockExt] : Prop :=
+/-- A whole reading: the wall clock `(sec, nsec)`, the monotonic reading `mono` and its real time. -/
+abbrev ClockRead := w64 × w32 × w64 × Nat
+
+/-- A reading's monotonic value and real time, as the machine's state keeps its last one. -/
+def ClockRead.key (x : ClockRead) : w64 × Nat := (x.2.2.1, x.2.2.2)
+
+/-- **Every reading of `S` satisfies `R`**: a reading `(sec, nsec, mono, real)` that `S` takes,
+returning `(sec, nsec, mono)`, after the boot's previous reading `prev` has
+`R prev (sec, nsec, mono, real)`. What a proof over a restricted semantics (`clockSemStall R`) may use
+of it. -/
+def ClockStepSat (R : Option (w64 × Nat) → ClockRead → Prop) [S : ExtSemantics clockExt] : Prop :=
   ∀ [GooseExts] [GoGlobalContext] {tf : GoTypeFns} (h : GMap Loc (NonAtomic val)) (s : ClockLocal)
     (g : ClockGlobal) (h' : GMap Loc (NonAtomic val)) (s' : ClockLocal) (g' : ClockGlobal)
     (sec : w64) (nsec : w32) (mono : w64) (real : Nat),
     S.step tf "now" #() h s g (Val (PairV (PairV #sec #nsec) #mono)) h' s' g' →
-      s'.last = some (mono, real) → R s.last (mono, real)
+      s'.last = some (mono, real) → R s.last (sec, nsec, mono, real)
+
+/-- The previous reading after `l`, from `p0` before the first: the last of `l`, or `p0`. -/
+def clockLastKey (p0 : Option (w64 × Nat)) (l : List ClockRead) : Option (w64 × Nat) :=
+  match l.getLast? with
+  | some x => some x.key
+  | none => p0
+
+/-- **`R` along the readings `l`**, from the previous reading `p`: each reading satisfies `R` against
+the one before it. -/
+def clockChain (R : Option (w64 × Nat) → ClockRead → Prop) : Option (w64 × Nat) → List ClockRead → Prop
+  | _, [] => True
+  | p, x :: l => R p x ∧ clockChain R (some x.key) l
+
+theorem clockLastKey_append (p0 : Option (w64 × Nat)) (l : List ClockRead) (x : ClockRead) :
+    clockLastKey p0 (l ++ [x]) = some x.key := by
+  simp [clockLastKey]
+
+theorem clockLastKey_cons (p0 : Option (w64 × Nat)) (x : ClockRead) (l : List ClockRead) :
+    clockLastKey p0 (x :: l) = clockLastKey (some x.key) l := by
+  cases l with
+  | nil => simp [clockLastKey]
+  | cons y l =>
+    simp only [clockLastKey, List.getLast?_cons_cons]
+    cases h : (y :: l).getLast? with
+    | none => simp at h
+    | some z => rfl
+
+/-- Appending a reading that satisfies `R` against the last extends the chain. -/
+theorem clockChain_append (R : Option (w64 × Nat) → ClockRead → Prop) (p : Option (w64 × Nat))
+    (l : List ClockRead) (x : ClockRead) :
+    clockChain R p (l ++ [x]) ↔ clockChain R p l ∧ R (clockLastKey p l) x := by
+  induction l generalizing p with
+  | nil => simp [clockChain, clockLastKey]
+  | cons y l ih =>
+    simp only [List.cons_append, clockChain, ih, clockLastKey_cons]
+    exact ⟨fun ⟨a, b, c⟩ => ⟨⟨a, b⟩, c⟩, fun ⟨⟨a, b⟩, c⟩ => ⟨a, b, c⟩⟩
+
+/-- A chain holds along every prefix. -/
+theorem clockChain_prefix (R : Option (w64 × Nat) → ClockRead → Prop) (p : Option (w64 × Nat))
+    {l l' : List ClockRead} (h : l <+: l') (hc : clockChain R p l') : clockChain R p l := by
+  obtain ⟨t, rfl⟩ := h
+  induction l generalizing p with
+  | nil => trivial
+  | cons y l ih =>
+    simp only [List.cons_append, clockChain] at hc ⊢
+    exact ⟨hc.1, ih _ hc.2⟩
 
 /-! ## The ghost state -/
 
 /-- The ghost state of a machine's clock (of one boot): a monotone counter (`name`) following the
-last monotonic reading. -/
+last monotonic reading, the boot's readings (`histName`), and the machine's last reading when the
+boot's ghost state was allocated (`p0`; `none` in every execution from an initial state or a crash). -/
 structure ClockGS (GF : BundledGFunctors) where
   allG : AllG GF
   name : GName
+  histName : GName
+  p0 : Option (w64 × Nat)
 
 /-- The shared ghost state of the clocks: a monotone counter following the real time
 (`timeName`). -/
@@ -134,11 +196,16 @@ structure ClockGlobalGS (GF : BundledGFunctors) where
 section ghost
 variable {GF : BundledGFunctors}
 
-/-- The interpretation of a machine's clock state `s`: the counter follows the boot's last monotonic
-reading. -/
-def clockLocalCtx (hL : ClockGS GF) (s : ClockLocal) : IProp GF :=
+/-- The interpretation of a machine's clock state `s` (under the clock's semantics `S`): the counter
+follows the boot's last monotonic reading, and the ghost list `hist` holds the boot's readings, the
+last agreeing with `s.last` (`p0` before the first), with the chain of every restriction `S`
+satisfies along them. -/
+def clockLocalCtx [S : ExtSemantics clockExt] (hL : ClockGS GF) (s : ClockLocal) : IProp GF :=
   letI := hL.allG
-  monoNatAuthOwn hL.name 1 (clockReadingEnc (clockLastMono s.last))
+  iprop(monoNatAuthOwn hL.name 1 (clockReadingEnc (clockLastMono s.last)) ∗
+    ∃ hist : List ClockRead, monoListAuthOwn hL.histName 1 hist ∗
+      ⌜s.last = clockLastKey hL.p0 hist⌝ ∗
+      ⌜∀ R : Option (w64 × Nat) → ClockRead → Prop, ClockStepSat R → clockChain R hL.p0 hist⌝)
 
 /-- The real time is `τ`: the authority over the counter. -/
 def realTimeAuth (hG : ClockGlobalGS GF) (τ : Nat) : IProp GF :=
@@ -150,15 +217,20 @@ def realTimeLbG (hG : ClockGlobalGS GF) (τ : Nat) : IProp GF :=
   letI := hG.allG
   monoNatLbOwn hG.timeName τ
 
-theorem clock_local_init (hPre : AllG GF) (s : ClockLocal) :
+theorem clock_local_init [S : ExtSemantics clockExt] (hPre : AllG GF) (s : ClockLocal) :
     ⊢@{IProp GF} |==> ∃ hL : ClockGS GF, clockLocalCtx hL s ∗ iprop(True) := by
   letI := hPre
   imod mono_nat_own_alloc (GF := GF) (clockReadingEnc (clockLastMono s.last)) with ⟨%γ, Ha, -⟩
+  imod mono_list_own_alloc (GF := GF) ([] : List ClockRead) with ⟨%γh, Hh, -⟩
   imodintro
-  iexists (⟨hPre, γ⟩ : ClockGS GF)
-  isplitl [Ha]
+  iexists (⟨hPre, γ, γh, s.last⟩ : ClockGS GF)
+  isplitl [Ha Hh]
   · unfold clockLocalCtx
-    iexact Ha
+    iframe Ha
+    iexists []
+    iframe Hh
+    ipureintro
+    exact ⟨rfl, fun _ _ => trivial⟩
   · itrivial
 
 theorem clock_global_init (hPre : AllG GF) (g : ClockGlobal) :
@@ -174,9 +246,9 @@ theorem clock_global_init (hPre : AllG GF) (g : ClockGlobal) :
 
 end ghost
 
-/-- The ghost state of the clock: a counter per machine and boot, and the real time shared. It makes
-no assumption on the initial states. -/
-instance clock_interp : ExtInterp clockExt where
+/-- The ghost state of the clock (under its semantics `S`): a counter and the readings per machine
+and boot, and the real time shared. It makes no assumption on the initial states. -/
+instance clock_interp [S : ExtSemantics clockExt] : ExtInterp clockExt where
   LocalGS := ClockGS
   GlobalGS := ClockGlobalGS
   localCtx := clockLocalCtx
@@ -214,6 +286,15 @@ def machineClockLb (r : w64) : IProp GF :=
   letI := (gooseClockGS (L := L)).allG
   monoNatLbOwn (gooseClockGS (L := L)).name (clockReadingEnc r)
 
+/-- The machine's last reading when this boot's ghost state was allocated: the previous reading of
+the boot's first (`none` in every execution from an initial state or a crash). -/
+abbrev machineBootPrev : Option (w64 × Nat) := (gooseClockGS (L := L)).p0
+
+/-- **The boot's readings so far start with `l`** (persistent). -/
+def machineHist (l : List ClockRead) : IProp GF :=
+  letI := (gooseClockGS (L := L)).allG
+  monoListLbOwn (gooseClockGS (L := L)).histName l
+
 /-- **The real time is `τ`**: its authority, which the state interpretation holds and lends to the
 update of a reading (`wp_clockNowAU`). -/
 def ownRealTime (τ : Nat) : IProp GF := realTimeAuth (gooseClockGlobalGS (G := G)) τ
@@ -228,6 +309,26 @@ instance machineClockLb_persistent (r : w64) : Persistent (machineClockLb (L := 
 instance machineClockLb_timeless (r : w64) : Timeless (machineClockLb (L := L) r) := by
   letI := (gooseClockGS (L := L)).allG
   unfold machineClockLb; infer_instance
+
+instance machineHist_persistent (l : List ClockRead) : Persistent (machineHist (L := L) l) := by
+  letI := (gooseClockGS (L := L)).allG
+  unfold machineHist; infer_instance
+
+/-- Two lists of the boot's readings are one a prefix of the other. -/
+theorem machineHist_prefix (l l' : List ClockRead) :
+    machineHist (L := L) l ∗ machineHist l' ⊢ ⌜l <+: l' ∨ l' <+: l⌝ := by
+  letI := (gooseClockGS (L := L)).allG
+  unfold machineHist
+  iintro ⟨H1, H2⟩
+  iapply mono_list_lb_valid _ l l' $$ H1 H2
+
+/-- A prefix of the boot's readings is one. -/
+theorem machineHist_le {l l' : List ClockRead} (h : l <+: l') :
+    machineHist (L := L) l' ⊢ machineHist l := by
+  letI := (gooseClockGS (L := L)).allG
+  unfold machineHist
+  iintro H
+  iapply monoListLbOwn_le l h $$ H
 
 instance realTimeLb_persistent (τ : Nat) : Persistent (realTimeLb (G := G) τ) := by
   letI := (gooseClockGlobalGS (G := G)).allG
@@ -292,17 +393,26 @@ theorem clock_global_ctx_eq (g : ClockGlobal) :
 
 /-- **A clock reading, logically atomic**: some wall clock `(sec, nsec)`, `nsec` in `[0, 1e9)`, and
 a monotonic reading `mono` at least the bound `r` held, at the real time `τ'`. The caller's update
-runs at the reading with the real time's authority `ownRealTime τ'`, the boot's previous reading
-`prev` (`mono` and `τ'` at least its) and the facts `R prev (mono, τ')` of the semantics' readings
-(`ClockStepSat R`); its continuation gets `machineClockLb mono` and `realTimeLb τ'`. Over a
-semantics with a proof-only stall (`ClockSemOk`), a stalled call is the same call again (Löb
-induction). -/
+runs at the reading with the real time's authority `ownRealTime τ'`, and learns:
+* the boot's previous reading `prev` (`mono` and `τ'` at least its) and `R prev (sec, nsec, mono, τ')`
+  for every restriction `R` the semantics satisfies (`ClockStepSat R`);
+* the boot's readings before this one, `hist` (`prev` the last of them, or `machineBootPrev` before
+  the first), the boot's readings `machineHist (hist ++ [new])` (persistent), and the chain of every
+  such `R` along them (`clockChain`, from `machineBootPrev`);
+its continuation gets `machineClockLb mono` and `realTimeLb τ'`. Over a semantics with a proof-only
+stall (`ClockSemOk`), a stalled call is the same call again (Löb induction). -/
 theorem wp_clockNowAU [GoGlobalContext] (r : w64) (Φ : val → IProp GF) :
     machineClockLb (L := L) r -∗
-    ▷ (∀ (sec : w64) (nsec : w32) (mono : w64) (τ' : Nat) (prev : Option (w64 × Nat)),
+    ▷ (∀ (sec : w64) (nsec : w32) (mono : w64) (τ' : Nat) (prev : Option (w64 × Nat))
+        (hist : List ClockRead),
       ⌜0 ≤ sint.Z nsec ∧ sint.Z nsec < 1000000000⌝ -∗ ⌜sint.Z r ≤ sint.Z mono⌝ -∗
       ⌜∀ v τ, prev = some (v, τ) → sint.Z v ≤ sint.Z mono ∧ τ ≤ τ'⌝ -∗
-      ⌜∀ R : Option (w64 × Nat) → w64 × Nat → Prop, ClockStepSat R → R prev (mono, τ')⌝ -∗
+      ⌜∀ R : Option (w64 × Nat) → ClockRead → Prop, ClockStepSat R →
+        R prev (sec, nsec, mono, τ')⌝ -∗
+      ⌜prev = clockLastKey (machineBootPrev (L := L)) hist⌝ -∗
+      ⌜∀ R : Option (w64 × Nat) → ClockRead → Prop, ClockStepSat R →
+        clockChain R (machineBootPrev (L := L)) (hist ++ [(sec, nsec, mono, τ')])⌝ -∗
+      machineHist (L := L) (hist ++ [(sec, nsec, mono, τ')]) -∗
       ownRealTime (G := G) τ' ={E}=∗ ownRealTime (G := G) τ' ∗
         (machineClockLb (L := L) mono -∗ realTimeLb (G := G) τ' -∗
           Φ (PairV (PairV #sec #nsec) #mono))) -∗
@@ -337,25 +447,44 @@ theorem wp_clockNowAU [GoGlobalContext] (r : w64) (Φ : val → IProp GF) :
   icases (clock_global_ctx_eq (G := G) g).mp $$ Hg with Hg
   letI := (gooseClockGS (L := L)).allG
   unfold clockLocalCtx
+  icases Hl with ⟨Hl, %hist, Hh, %Hagree, %Hchain⟩
   have Hle : sint.Z (clockLastMono σ.last) ≤ sint.Z mono := clockLastMono_le Hlast
+  have Hstep : ∀ R : Option (w64 × Nat) → ClockRead → Prop, ClockStepSat R →
+      R σ.last (sec, nsec, mono, τ') :=
+    fun R hR => hR _ σ g _ _ _ sec nsec mono τ' Hst rfl
+  have Hchain' : ∀ R : Option (w64 × Nat) → ClockRead → Prop, ClockStepSat R →
+      clockChain R (gooseClockGS (L := L)).p0 (hist ++ [(sec, nsec, mono, τ')]) := by
+    intro R hR
+    refine (clockChain_append R _ hist _).mpr ⟨Hchain R hR, ?_⟩
+    rw [← Hagree]
+    exact Hstep R hR
   -- the counter
   unfold machineClockLb
   ihave %Hv := monoNatLbOwn_valid _ _ _ _ $$ Hl Hlb
   imod mono_nat_own_update (clockReadingEnc mono)
     ((clockReadingEnc_le_iff (clockLastMono σ.last) mono).mpr Hle) $$ Hl with ⟨Ha, #Hlb'⟩
+  -- the boot's readings
+  imod monoListAuthOwn_update_app [(sec, nsec, mono, τ')] $$ Hh with ⟨Hh, #Hhl'⟩
+  ihave #Hhist : machineHist (L := L) (hist ++ [(sec, nsec, mono, τ')]) $$ [Hhl']
+  · unfold machineHist
+    iexact Hhl'
   -- the real time
   imod ownRealTime_update (G := G) Hτg $$ Hg with Hown
-  imod HΦ $$ %sec %nsec %mono %τ' %σ.last %(And.intro Hn0 Hn1)
-    %(Int.le_trans ((clockReadingEnc_le_iff r _).mp Hv.2) Hle) %Hlast
-    %(fun R hR => hR _ σ g _ _ _ sec nsec mono τ' Hst rfl) Hown
-    with ⟨Hown, HΦ⟩
+  imod HΦ $$ %sec %nsec %mono %τ' %σ.last %hist %(And.intro Hn0 Hn1)
+    %(Int.le_trans ((clockReadingEnc_le_iff r _).mp Hv.2) Hle) %Hlast %Hstep %Hagree %Hchain'
+    Hhist Hown with ⟨Hown, HΦ⟩
   ihave #Hrt := ownRealTime_lb (G := G) τ' $$ Hown
   imodintro
   iframe Hheap
-  isplitl [Ha]
+  isplitl [Ha Hh]
   · iapply (clock_local_ctx_eq (L := L) _).mpr
     unfold clockLocalCtx clockLastMono
-    iexact Ha
+    iframe Ha
+    iexists hist ++ [(sec, nsec, mono, τ')]
+    iframe Hh
+    ipureintro
+    exact ⟨(clockLastKey_append (gooseClockGS (L := L)).p0 hist (sec, nsec, mono, τ')).symm,
+      Hchain'⟩
   isplitl [Hown]
   · iapply (clock_global_ctx_eq (G := G) _).mpr
     iexact Hown
@@ -373,7 +502,7 @@ theorem wp_clockNow [GoGlobalContext] (r : w64) :
   iintro %Φ #Hlb HΦ
   iapply wp_clockNowAU r Φ $$ Hlb
   inext
-  iintro %sec %nsec %mono %τ' %prev %Hn %Hle - - Hown
+  iintro %sec %nsec %mono %τ' %prev %hist %Hn %Hle - - - - - Hown
   imodintro
   iframe Hown
   iintro #Hlb' -
