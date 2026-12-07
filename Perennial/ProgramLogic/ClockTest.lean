@@ -5,14 +5,13 @@ The clock extension (regression test and semantics witness).
 `time.now`. This file checks, on the semantics itself and through the specs:
 
 * the reading never gets stuck (`now_step_exists`), so adding the clock adds no stuck state;
-* a reading is at least the previous one of the boot and is appended to the boot's readings in the
-  machine's state (`now_step_mono`), and to the log with the machine's number and boot
-  (`now_step_log`);
-* a reading happens at a real time not before the current one, which it advances, and the step
-  relates the reading and its real time to the boot's readings before it in its local states
-  (`now_step_real`): what a drift assumption, a condition on each step, reads;
-* a crash keeps the machine's number, counts a boot and lets the clock restart anywhere
-  (`crash_restarts`): two readings across a crash need not be ordered;
+* a reading is at least the previous one of the boot and becomes the boot's last reading in the
+  machine's state (`now_step_mono`);
+* a reading happens at a real time not before the current one nor the previous reading's, which it
+  advances; the step relates the boot's previous reading and the new one, with their real times, in
+  its local states (`now_step_real`): what a drift assumption, a condition on each step, reads;
+* a crash lets the clock restart anywhere (`crash_restarts`): two readings across a crash need not
+  be ordered;
 * through the specs (`wp_clockNow`), two readings in a row are ordered (`two_readings`), and a
   reading's real time is a bound of the real time (`reading_realTime`, through `wp_clockNowAU`);
 * over a semantics restricted by a condition `R` on the readings (`clockSemStall R`), the specs
@@ -44,50 +43,40 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 section semantics
 variable [GooseExts] [GoGlobalContext]
 
-/-- A reading is always possible (`clock_step_exists`): the wall clock `(0, 0)`, the largest
-`int64`, at a real time at least the current one and the boot's readings'. -/
+/-- A reading is always possible (`clock_step_exists`): the wall clock `(0, 0)`, the boot's
+previous monotonic reading, at the later of the current real time and the previous reading's. -/
 theorem now_step_exists (h : GMap Loc (NonAtomic val)) (s : ClockLocal) (g : ClockGlobal) :
     ∃ e' h' s' g', ClockStep "now" #() h s g e' h' s' g' :=
   clock_step_exists h s g
 
-/-- A reading `(mono, τ')` is at least each of the boot's readings, and is appended to them. -/
+/-- A reading `(mono, τ')` is at least the boot's previous one, and becomes the boot's last. -/
 theorem now_step_mono {v : val} {h h' : GMap Loc (NonAtomic val)} {s s' : ClockLocal}
     {g g' : ClockGlobal} {e' : Expr} (hs : ClockStep "now" v h s g e' h' s' g') :
-    ∃ mono τ', s'.hist = s.hist ++ [(mono, τ')] ∧
-      ∀ p ∈ s.hist, sint.Z p.1 ≤ sint.Z mono ∧ p.2 ≤ τ' := by
+    ∃ mono τ', s'.last = some (mono, τ') ∧
+      ∀ m τ, s.last = some (m, τ) → sint.Z m ≤ sint.Z mono ∧ τ ≤ τ' := by
   obtain ⟨-, -, _, _, mono, τ', _, _, _, hle, rfl, -, -⟩ := hs
   exact ⟨mono, τ', rfl, hle⟩
 
 /-- A reading at the real time `τ'`: not before the current real time, it becomes the real time and
-the real time of the boot's last reading; the boot's readings before it and the new one are in the
-step's local states, which is what a drift assumption on the readings of a boot reads. -/
+the real time of the boot's last reading; the boot's previous reading and the new one are in the
+step's local states, which is what a drift assumption on consecutive readings of a boot reads. -/
 theorem now_step_real {v : val} {h h' : GMap Loc (NonAtomic val)} {s s' : ClockLocal}
     {g g' : ClockGlobal} {e' : Expr} (hs : ClockStep "now" v h s g e' h' s' g') :
-    ∃ τ', g.now ≤ τ' ∧ g'.now = τ' ∧ (s'.hist.getLast?.map Prod.snd) = some τ' ∧
-      s'.boot = s.boot ∧ (g'.log.getLast?.map ClockReading.real) = some τ' := by
+    ∃ τ', g.now ≤ τ' ∧ g'.now = τ' ∧ s'.last.map Prod.snd = some τ' := by
   obtain ⟨-, -, _, _, _, τ', _, _, hg, _, rfl, rfl, -⟩ := hs
-  exact ⟨τ', hg, rfl, by simp, rfl, by simp⟩
+  exact ⟨τ', hg, rfl, rfl⟩
 
-/-- A reading is appended to the log, with the machine's number, its boot and the reading
-returned. -/
-theorem now_step_log {v : val} {h h' : GMap Loc (NonAtomic val)} {s s' : ClockLocal}
-    {g g' : ClockGlobal} {e' : Expr} (hs : ClockStep "now" v h s g e' h' s' g') :
-    ∃ (m : Nat) (sec : w64) (nsec : w32) (mono : w64),
-      s'.machine = some m ∧ (∃ real, g'.log = g.log ++ [⟨m, s.boot, sec, nsec, mono, real⟩]) ∧
-      e' = Val (PairV (PairV #sec #nsec) #mono) := by
-  obtain ⟨-, -, sec, nsec, mono, real, -, -, -, -, rfl, rfl, rfl⟩ := hs
-  exact ⟨_, sec, nsec, mono, rfl, by simp, rfl⟩
-
-/-- A crash keeps the machine's number and counts a boot; the restarted clock's first reading may
-be any monotonic value, below the readings of the boot before. -/
+/-- A crash restarts the clock: the next reading may be any monotonic value, below the readings of
+the boot before. -/
 theorem crash_restarts (s : ClockLocal) (h : GMap Loc (NonAtomic val)) (g : ClockGlobal)
     (mono : w64) :
-    ∃ s', clock_semantics.crash s s' ∧ s'.machine = s.machine ∧ s'.boot = s.boot + 1 ∧
-      ∃ e' h' s'' g', ClockStep "now" #() h s' g e' h' s'' g' ∧ s''.hist = [(mono, g.now)] := by
-  refine ⟨⟨s.machine, s.boot + 1, []⟩, ⟨rfl, rfl, rfl⟩, rfl, rfl, ?_⟩
-  have hn : ∀ p ∈ ([] : List (w64 × Rat)), sint.Z p.1 ≤ sint.Z mono ∧ p.2 ≤ g.now := by
-    intro p hp; cases hp
-  exact ⟨_, h, _, _, ⟨rfl, rfl, W64 0, W32 0, mono, g.now, by decide, by decide, Rat.le_refl, hn,
+    ∃ s', clock_semantics.crash s s' ∧
+      ∃ e' h' s'' g', ClockStep "now" #() h s' g e' h' s'' g' ∧ s''.last = some (mono, g.now) := by
+  refine ⟨⟨none⟩, rfl, ?_⟩
+  have hn : ∀ (m : w64) (τ : Nat), (none : Option (w64 × Nat)) = some (m, τ) →
+      sint.Z m ≤ sint.Z mono ∧ τ ≤ g.now := by
+    intro m τ hp; cases hp
+  exact ⟨_, h, _, _, ⟨rfl, rfl, W64 0, W32 0, mono, g.now, by decide, by decide, Nat.le_refl _, hn,
     rfl, rfl, rfl⟩, rfl⟩
 
 end semantics
@@ -120,11 +109,11 @@ theorem reading_realTime (r : w64) :
     {{ machineClockLb (L := hG.goose_localGS) r }}
       (ExternalOp clockExtName "now" (Val #()))
     {{ (sec : w64) (nsec : w32) (mono : w64), RET (PairV (PairV #sec #nsec) #mono);
-      ∃ τ' : Rat, realTimeLb (G := hG.goose_globalGS) τ' ∗ machineClockLb (L := hG.goose_localGS) mono }} := by
+      ∃ τ' : Nat, realTimeLb (G := hG.goose_globalGS) τ' ∗ machineClockLb (L := hG.goose_localGS) mono }} := by
   iintro %Φ #Hlb HΦ
   iapply wp_clockNowAU r Φ $$ Hlb
   inext
-  iintro %sec %nsec %mono %τ' %hist - - - - - Hown
+  iintro %sec %nsec %mono %τ' %prev - - - - Hown
   imodintro
   iframe Hown
   iintro #Hlb' #Hrt
@@ -133,33 +122,31 @@ theorem reading_realTime (r : w64) :
   iframe Hrt Hlb'
 
 /-- Over a semantics whose readings satisfy `R` (`clockSemStall R`, `clockSemStall_sat`), a reading
-gets `R` against the boot's readings before it, which the boot's readings record. -/
-theorem restricted_reading (R : List (w64 × Rat) → w64 × Rat → Prop) (hR : ClockStepSat R)
+gets `R` against the boot's previous reading. -/
+theorem restricted_reading (R : Option (w64 × Nat) → w64 × Nat → Prop) (hR : ClockStepSat R)
     (r : w64) :
     {{ machineClockLb (L := hG.goose_localGS) r }}
       (ExternalOp clockExtName "now" (Val #()))
     {{ (sec : w64) (nsec : w32) (mono : w64), RET (PairV (PairV #sec #nsec) #mono);
-      ∃ (hist : List (w64 × Rat)) (τ' : Rat), ⌜R hist (mono, τ')⌝ ∗
-        machineHist (L := hG.goose_localGS) (hist ++ [(mono, τ')]) }} := by
+      ∃ (prev : Option (w64 × Nat)) (τ' : Nat), ⌜R prev (mono, τ')⌝ }} := by
   iintro %Φ #Hlb HΦ
   iapply wp_clockNowAU r Φ $$ Hlb
   inext
-  iintro %sec %nsec %mono %τ' %hist - - - %HR #Hh Hown
+  iintro %sec %nsec %mono %τ' %prev - - - %HR Hown
   imodintro
   iframe Hown
   iintro - -
   iapply HΦ
-  iexists hist, τ'
-  iframe Hh
+  iexists prev, τ'
   ipureintro
   exact HR R hR
 
 end spec
 
 -- the restricted semantics has `ClockSemOk` and its readings satisfy `R`
-example (R : List (w64 × Rat) → w64 × Rat → Prop) : letI := clockSemStall R; ClockSemOk :=
+example (R : Option (w64 × Nat) → w64 × Nat → Prop) : letI := clockSemStall R; ClockSemOk :=
   clockSemStall_ok R
-example (R : List (w64 × Rat) → w64 × Rat → Prop) : letI := clockSemStall R; ClockStepSat R :=
+example (R : Option (w64 × Nat) → w64 × Nat → Prop) : letI := clockSemStall R; ClockStepSat R :=
   clockSemStall_sat R
 
 /-! ## A program with the clock -/
@@ -193,9 +180,6 @@ example (r : w64) :
     {{ (sec : w64) (nsec : w32) (mono : w64), RET (PairV (PairV #sec #nsec) #mono);
       ⌜0 ≤ sint.Z nsec ∧ sint.Z nsec < 1000000000⌝ ∗ ⌜sint.Z r ≤ sint.Z mono⌝ ∗
       machineClockLb mono }} := wp_clockNow r
-
--- the log of a shared state is its clock component's
-example (g : GlobalState) : clockLog g = g.globalWorld.1.log := rfl
 
 -- adequacy's conditions on the initial state: none
 example (g : GlobalState) (σ : state) :
