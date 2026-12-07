@@ -3542,7 +3542,9 @@ unsafe def hoistClosedImpl (e : Lean.Expr) (cands : Array Lean.Expr) (zs Rs : Ar
   for i' in [0:vals.size] do
     let (fvarId, v) := vals[vals.size - 1 - i']!
     if need.contains fvarId then
-      need := (collectFVars { fvarSet := need } v).fvarSet
+      -- (`need` plus `v`'s free variables; not `collectFVars { fvarSet := need } v`, which Lean
+      -- v4.37 refuses: `CollectFVars.State` gained a private field, so its constructor is private)
+      need := (collectFVars {} v).fvarIds.foldl (·.insert ·) need
   let mut lctx ← getLCtx
   let insts ← getLocalInstances
   let mut fvars := #[]
