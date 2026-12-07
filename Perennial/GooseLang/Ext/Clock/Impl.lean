@@ -39,10 +39,10 @@ Why this has every behaviour of Go's runtime on Linux (the target the model clai
 * the wall clock's nanoseconds are in `[0, 1e9)`: the runtime's `walltime` is `CLOCK_REALTIME`'s
   `timespec`, whose `tv_nsec` is normalized (POSIX `clock_gettime`). (`time.Now` relies on it: a
   negative `nsec` would set the `hasMonotonic` bit of a `Time` that has no monotonic reading.)
-No other reading is excluded: the model's readings are those of the previous model (arbitrary
-values of the result types) whose monotonic part does not go back within a boot and whose
-nanoseconds are normalized. (The real times are model-only: any reading happens at some real time
-not before the previous ones.)
+No other reading is excluded: a reading is any value of the result types whose monotonic part does
+not go back within a boot and whose nanoseconds are normalized. (The real times are model-only: any
+reading happens at some real time not before the previous ones.) Evidence for each decision:
+`goose/model/runtime/clock_test.go`.
 -/
 module
 
