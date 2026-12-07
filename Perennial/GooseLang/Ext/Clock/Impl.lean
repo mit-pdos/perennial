@@ -36,6 +36,9 @@ Why this has every behaviour of Go's runtime on Linux (the target the model clai
   `nanotime` is `CLOCK_MONOTONIC`, which never goes back. (Inside a `testing/synctest` bubble the
   runtime returns the bubble's fake clock instead; the model has no bubble: its
   `internal/synctest.Run` is a `Panic`, `Perennial/TrustedCode/internal/synctest.lean`.)
+* a reading is one step, ordered with the machine's memory operations: the vDSO fences the counter
+  read after the earlier instructions (`rdtsc_ordered`); a later load overtaking it could only be
+  observed across a cache line's transfer between cores, far longer than the read.
 * the wall clock's nanoseconds are in `[0, 1e9)`: the runtime's `walltime` is `CLOCK_REALTIME`'s
   `timespec`, whose `tv_nsec` is normalized (POSIX `clock_gettime`). (`time.Now` relies on it: a
   negative `nsec` would set the `hasMonotonic` bit of a `Time` that has no monotonic reading.)

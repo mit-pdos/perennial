@@ -13,6 +13,12 @@ package runtime
 //     (TestClockMonotonic: goroutines on every CPU, each checking its reading against the largest
 //     reading published before it began), and documented: clock_gettime(2), CLOCK_MONOTONIC "a
 //     nonsettable system-wide clock", which never goes back; Go's nanotime is the same clock.
+//     The reading is ordered with the goroutine's memory operations as one step: on x86-64 the
+//     vDSO fences the counter read after the earlier instructions (rdtsc_ordered), not before the
+//     later ones, so a later load may in principle be performed first; for another goroutine to
+//     observe that, the window (the counter read's latency) would have to cover a cache line's
+//     transfer between cores. Measured (TestClockOrderedWithMemory: no store-then-read against
+//     read-then-load outcome the step order excludes).
 //  2. Wall-clock nanoseconds in [0, 1e9) (ClockStep: 0 ≤ sint.Z nsec < 1000000000). Excluded:
 //     nanoseconds out of range. Evidence: measured (TestClockWallNsec), and documented: POSIX
 //     clock_gettime returns a normalized timespec (tv_nsec in [0, 999999999]), whose tv_nsec the
@@ -119,5 +125,50 @@ func TestClockRestart(t *testing.T) {
 	}
 	if first < last {
 		t.Fatalf("restarted process read %d, below the previous process's %d", first, last)
+	}
+}
+
+// TestClockOrderedWithMemory (decision 1, the reading as one step): goroutine A stores x = 1 then
+// reads the clock (a); goroutine B reads the clock (b) then loads x (r). In every order of the
+// steps, r == 0 puts B's reading before A's, so b <= a: the outcome r == 0 && b > a is excluded.
+func TestClockOrderedWithMemory(t *testing.T) {
+	if runtime.GOMAXPROCS(0) < 3 {
+		t.Skip("needs 3 CPUs (two spinning goroutines and the driver)")
+	}
+	const n = 200000
+	var x atomic.Int32
+	var goA, goB, doneA, doneB atomic.Int64
+	var a, b, r [n + 1]int64
+	go func() {
+		for i := int64(1); i <= n; i++ {
+			for goA.Load() != i {
+			}
+			x.Store(1)
+			_, _, a[i] = clockNow()
+			doneA.Store(i)
+		}
+	}()
+	go func() {
+		for i := int64(1); i <= n; i++ {
+			for goB.Load() != i {
+			}
+			_, _, b[i] = clockNow()
+			r[i] = int64(x.Load())
+			doneB.Store(i)
+		}
+	}()
+	bad := 0
+	for i := int64(1); i <= n; i++ {
+		x.Store(0)
+		goA.Store(i)
+		goB.Store(i)
+		for doneA.Load() != i || doneB.Load() != i {
+		}
+		if r[i] == 0 && b[i] > a[i] {
+			bad++
+		}
+	}
+	if bad != 0 {
+		t.Fatalf("%d outcomes with r == 0 and b > a", bad)
 	}
 }
