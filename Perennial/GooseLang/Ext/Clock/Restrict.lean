@@ -55,7 +55,7 @@ states of `clock_semantics`. -/
 theorem clockSemStall_ok (R : List (w64 × Rat) → w64 × Rat → Prop) :
     letI := clockSemStall R; ClockSemOk := by
   letI := clockSemStall R
-  refine ⟨?_, ?_, fun _ _ hc => hc.2.2, fun _ _ hi => hi.2.2⟩
+  refine ⟨?_, ?_⟩
   · intro _ _ _ _ _ _ _ _ _ _ _ _ hs
     rcases hs with ⟨hs, -⟩ | ⟨-, -, -, he, hh, hs, hg⟩
     · exact .inl hs

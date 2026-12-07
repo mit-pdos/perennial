@@ -44,18 +44,17 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 section semantics
 variable [GooseExts] [GoGlobalContext]
 
-/-- A reading is always possible (`clock_step_exists`): the wall clock `(0, 0)`, the boot's last
-monotonic reading, at the later of the current real time and the boot's last reading's. -/
+/-- A reading is always possible (`clock_step_exists`): the wall clock `(0, 0)`, the largest
+`int64`, at a real time at least the current one and the boot's readings'. -/
 theorem now_step_exists (h : GMap Loc (NonAtomic val)) (s : ClockLocal) (g : ClockGlobal) :
     ∃ e' h' s' g', ClockStep "now" #() h s g e' h' s' g' :=
   clock_step_exists h s g
 
-/-- A reading `(mono, τ')` is at least the boot's last reading, and is appended to the boot's
-readings. -/
+/-- A reading `(mono, τ')` is at least each of the boot's readings, and is appended to them. -/
 theorem now_step_mono {v : val} {h h' : GMap Loc (NonAtomic val)} {s s' : ClockLocal}
     {g g' : ClockGlobal} {e' : Expr} (hs : ClockStep "now" v h s g e' h' s' g') :
     ∃ mono τ', s'.hist = s.hist ++ [(mono, τ')] ∧
-      ∀ m τ, s.hist.getLast? = some (m, τ) → sint.Z m ≤ sint.Z mono ∧ τ ≤ τ' := by
+      ∀ p ∈ s.hist, sint.Z p.1 ≤ sint.Z mono ∧ p.2 ≤ τ' := by
   obtain ⟨-, -, _, _, mono, τ', _, _, _, hle, rfl, -, -⟩ := hs
   exact ⟨mono, τ', rfl, hle⟩
 
@@ -86,9 +85,8 @@ theorem crash_restarts (s : ClockLocal) (h : GMap Loc (NonAtomic val)) (g : Cloc
     ∃ s', clock_semantics.crash s s' ∧ s'.machine = s.machine ∧ s'.boot = s.boot + 1 ∧
       ∃ e' h' s'' g', ClockStep "now" #() h s' g e' h' s'' g' ∧ s''.hist = [(mono, g.now)] := by
   refine ⟨⟨s.machine, s.boot + 1, []⟩, ⟨rfl, rfl, rfl⟩, rfl, rfl, ?_⟩
-  have hn : ∀ (m : w64) (τ : Rat), ([] : List (w64 × Rat)).getLast? = some (m, τ) →
-      sint.Z m ≤ sint.Z mono ∧ τ ≤ g.now := by
-    intro m τ hr; cases hr
+  have hn : ∀ p ∈ ([] : List (w64 × Rat)), sint.Z p.1 ≤ sint.Z mono ∧ p.2 ≤ g.now := by
+    intro p hp; cases hp
   exact ⟨_, h, _, _, ⟨rfl, rfl, W64 0, W32 0, mono, g.now, by decide, by decide, Rat.le_refl, hn,
     rfl, rfl, rfl⟩, rfl⟩
 
@@ -199,10 +197,10 @@ example (r : w64) :
 -- the log of a shared state is its clock component's
 example (g : GlobalState) : clockLog g = g.globalWorld.1.log := rfl
 
--- adequacy's conditions on the initial state: the boot's readings sorted (none, initially)
-example (g : GlobalState) (σ : state) (h : σ.world.1.hist = []) :
+-- adequacy's conditions on the initial state: none
+example (g : GlobalState) (σ : state) :
     extsInitgP g.globalWorld ∧ extsInitP σ.world g.globalWorld :=
-  ⟨⟨trivial, trivial⟩, ⟨by show clockSorted _; rw [h]; exact List.Pairwise.nil, trivial⟩⟩
+  ⟨⟨trivial, trivial⟩, ⟨trivial, trivial⟩⟩
 
 -- the ghost state accepts the semantics' initial states (`goose_adequacy_init`)
 example : GooseInitCompat := ⟨inferInstance, trivial⟩
