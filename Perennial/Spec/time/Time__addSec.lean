@@ -25,7 +25,10 @@ abbrev time.Time.addSec.spec : Prop :=
   ∀ (l : Loc) (tv : time.Time) (d : w64),
     {{ (l ↦ tv : IProp GF) }}
       (App (Val (l @!! go.GoType.PointerType time.Time.ty @!! go!"addSec")) (Val #d))
-    {{ (tv' : time.Time), RET #(); l ↦ tv' }}
+    {{ (tv' : time.Time), RET #(); l ↦ tv' ∗
+        ⌜tv'.hasMono = true → tv.hasMono = true ∧ tv'.ext' = tv.ext'⌝ ∗
+        ⌜tv.hasMono = true → 0 ≤ uint.Z tv.wallSec + sint.Z d →
+          uint.Z tv.wallSec + sint.Z d ≤ 2 ^ 33 - 1 → tv'.hasMono = true⌝ }}
 
 end spec
 

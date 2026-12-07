@@ -139,6 +139,19 @@ The result has no monotonic reading (`Time.hasMono_stripMonoOf`). -/
 def Time.stripMonoOf [GooseExts] (t : time.Time) : time.Time :=
   if t.hasMono then { t with wall' := t.wall' &&& W64 1073741823, ext' := t.secOf } else t
 
+/-- `wall`'s seconds field, `wall<<1>>(nsecShift+1)` (bits 30-62: the seconds since 1885 of a `Time`
+with a monotonic reading; below `2^33`). -/
+def Time.wallSec [GooseExts] (t : time.Time) : w64 := t.wall' <<< W64 1 >>> W64 31
+
+/-- `t.Add(d)` keeps `t`'s monotonic reading: the wall clock's seconds field plus `d`'s seconds
+(rounded down) stays in its 33 bits with a margin of a second below and two above (the carry of the
+nanoseconds; Go's `addSec` strips the reading otherwise), and `ext + d` does not overflow (Go's `Add`
+strips it otherwise). -/
+def Time.addMonoOk [GooseExts] (t : time.Time) (d : w64) : Prop :=
+  1 ≤ uint.Z t.wallSec + sint.Z d / 1000000000 ∧
+    uint.Z t.wallSec + sint.Z d / 1000000000 + 2 ≤ 2 ^ 33 - 1 ∧
+    -2 ^ 63 ≤ sint.Z t.ext' + sint.Z d ∧ sint.Z t.ext' + sint.Z d < 2 ^ 63
+
 /-- The flag `hasMonotonic` of a `wall` is its bit 63. -/
 theorem wall_hasMono_iff (x : w64) :
     decide (x &&& W64 9223372036854775808 ≠ W64 0) = x.getLsbD 63 := by
@@ -182,6 +195,101 @@ theorem Time.hasMono_or_flag [GooseExts] (y z e : w64) (l : Loc) :
   simp only [BitVec.getLsbD_or]
   have : (W64 9223372036854775808 : w64).getLsbD 63 = true := by decide
   simp [this]
+
+/-- The flag depends on `wall` only. -/
+theorem Time.hasMono_of_wall [GooseExts] (t u : time.Time) (h : t.wall' = u.wall') :
+    t.hasMono = u.hasMono := by
+  simp only [Time.hasMono, h]
+
+/-- A `wall` with the `hasMonotonic` bit or'ed in last (as `addSec` builds it) has the flag. -/
+theorem Time.hasMono_or_flag' [GooseExts] (x e : w64) (l : Loc) :
+    Time.hasMono { wall' := x ||| W64 9223372036854775808, ext' := e, loc' := l } = true := by
+  rw [Time.hasMono_eq_getLsbD]
+  simp only [BitVec.getLsbD_or]
+  have : (W64 9223372036854775808 : w64).getLsbD 63 = true := by decide
+  simp [this]
+
+/-- `wall`'s seconds field has 33 bits. -/
+theorem Time.wallSec_lt [GooseExts] (t : time.Time) : uint.Z t.wallSec < 2 ^ 33 := by
+  unfold Time.wallSec
+  have e1 : (W64 31 : w64).toNat = 31 := by decide
+  have hl := (t.wall' <<< W64 1).isLt
+  simp only [uint.Z]
+  rw [BitVec.ushiftRight_eq', BitVec.toNat_ushiftRight, e1, Nat.shiftRight_eq_div_pow]
+  omega
+
+/-- `addSec`'s sum `sec + d` of the seconds field and `d`, in range, does not wrap. -/
+theorem Time.sint_wallSec_add [GooseExts] (t : time.Time) (d : w64)
+    (h0 : 0 ≤ uint.Z t.wallSec + sint.Z d) (h1 : uint.Z t.wallSec + sint.Z d ≤ 2 ^ 33 - 1) :
+    sint.Z (t.wall' <<< W64 1 >>> W64 31 + d) = uint.Z t.wallSec + sint.Z d := by
+  have hl := Time.wallSec_lt t
+  unfold Time.wallSec at *
+  word
+
+/-- `t.nsec()` is in `[0, 2^30)`. -/
+theorem Time.nsecOf_range [GooseExts] (t : time.Time) :
+    0 ≤ sint.Z t.nsecOf ∧ sint.Z t.nsecOf < 2 ^ 30 := by
+  have h : (t.wall' &&& W64 1073741823).toNat ≤ 1073741823 := by
+    rw [BitVec.toNat_and]
+    exact Nat.le_trans Nat.and_le_right (by decide)
+  have h' : uint.Z (t.wall' &&& W64 1073741823) ≤ 1073741823 := by
+    simp only [uint.Z]; omega
+  unfold Time.nsecOf
+  word
+
+/-- The remainder of `d` by a second, in nanoseconds, is in `(-1e9, 1e9)`. -/
+theorem srem_second_bound (d : w64) :
+    -1000000000 < sint.Z (BitVec.srem d (W64 1000000000)) ∧
+      sint.Z (BitVec.srem d (W64 1000000000)) < 1000000000 := by
+  simp only [sint.Z]
+  rw [BitVec.toInt_srem]
+  have hn : (W64 1000000000 : w64).toInt = 1000000000 := by decide
+  rw [hn]
+  by_cases h : 0 ≤ d.toInt
+  · rw [Int.tmod_eq_emod_of_nonneg h]; omega
+  · have e : d.toInt = -(-d.toInt) := by omega
+    rw [e, Int.neg_tmod, Int.tmod_eq_emod_of_nonneg (by omega)]; omega
+
+/-- Setting `wall`'s nanoseconds to `n` (in `[0, 2^30)`, as `Add` does) keeps its bits from 30 on. -/
+theorem wall_setNsec_bit (w : w64) (n : w32) (h0 : 0 ≤ sint.Z n) (h1 : sint.Z n < 2 ^ 30) (i : Nat)
+    (hi : 30 ≤ i) : (w &&& ~~~W64 1073741823 ||| W64 (sint.Z n)).getLsbD i = w.getLsbD i := by
+  have hp : (2 : Nat) ^ 30 ≤ 2 ^ i := Nat.pow_le_pow_right (by decide) hi
+  have hy : (W64 (sint.Z n) : w64).getLsbD i = false := by
+    simp only [BitVec.getLsbD, W64, BitVec.toNat_ofInt]
+    apply Nat.testBit_lt_two_pow
+    omega
+  have hm : (W64 1073741823 : w64).getLsbD i = false := by
+    simp only [BitVec.getLsbD, W64, BitVec.toNat_ofInt]
+    apply Nat.testBit_lt_two_pow
+    omega
+  rw [BitVec.getLsbD_or, BitVec.getLsbD_and, BitVec.getLsbD_not, hy, hm]
+  by_cases h64 : i < 64
+  · simp [h64]
+  · simp [h64, BitVec.getLsbD_of_ge w i (by omega)]
+
+/-- Setting `wall`'s nanoseconds keeps the flag. -/
+theorem Time.hasMono_setNsec [GooseExts] (t : time.Time) (n : w32) (h0 : 0 ≤ sint.Z n)
+    (h1 : sint.Z n < 2 ^ 30) :
+    Time.hasMono
+      { wall' := (t.wall' &&& ~~~W64 1073741823 ||| W64 (sint.Z n)), ext' := t.ext', loc' := t.loc' } = t.hasMono := by
+  rw [Time.hasMono_eq_getLsbD, Time.hasMono_eq_getLsbD]
+  exact wall_setNsec_bit t.wall' n h0 h1 63 (by omega)
+
+/-- Setting `wall`'s nanoseconds keeps its seconds field. -/
+theorem Time.wallSec_setNsec [GooseExts] (t : time.Time) (n : w32) (h0 : 0 ≤ sint.Z n)
+    (h1 : sint.Z n < 2 ^ 30) :
+    Time.wallSec
+      { wall' := (t.wall' &&& ~~~W64 1073741823 ||| W64 (sint.Z n)), ext' := t.ext', loc' := t.loc' } = t.wallSec := by
+  unfold Time.wallSec
+  have e1 : (W64 1 : w64).toNat = 1 := by decide
+  have e31 : (W64 31 : w64).toNat = 31 := by decide
+  apply BitVec.eq_of_getLsbD_eq
+  intro i hi
+  simp only [BitVec.ushiftRight_eq', BitVec.shiftLeft_eq', BitVec.getLsbD_ushiftRight,
+    BitVec.getLsbD_shiftLeft, e1, e31]
+  by_cases h : 31 + i < 64
+  · rw [wall_setNsec_bit t.wall' n h0 h1 _ (by omega)]
+  · simp [h]
 
 /-- A wall clock in Go's window (`wallMonoWindow`) passes `Now`'s test `uint64(sec)>>33 == 0` of its
 seconds since 1885. -/
