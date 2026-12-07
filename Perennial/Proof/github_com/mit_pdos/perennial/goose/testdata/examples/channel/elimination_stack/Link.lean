@@ -30,13 +30,13 @@ variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.ch
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.LockedStack.wp_Pop : github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.LockedStack.Pop.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.LockedStack.Pop.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock
 
-theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.EliminationStack.wp_Pop [HasExt clockExt] : github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.EliminationStack.Pop.spec (GF := GF) (hG := hG) :=
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.EliminationStack.wp_Pop [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.EliminationStack.Pop.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.EliminationStack.Pop.wp_proof time.wp_After github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.LockedStack.wp_Pop
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.LockedStack.wp_Push : github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.LockedStack.Push.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.LockedStack.Push.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock
 
-theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.EliminationStack.wp_Push [HasExt clockExt] : github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.EliminationStack.Push.spec (GF := GF) (hG := hG) :=
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.EliminationStack.wp_Push [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.EliminationStack.Push.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.EliminationStack.Push.wp_proof time.wp_After github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.LockedStack.wp_Push
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.wp_NewLockedStack : github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack.NewLockedStack.spec (GF := GF) (hG := hG) :=

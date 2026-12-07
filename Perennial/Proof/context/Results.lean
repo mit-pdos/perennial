@@ -423,7 +423,7 @@ theorem wp_propagateCancel_todo_any (c : Loc) (k : GoInterface)
 the linked results): a context with no values, the deadline `d` and the Done proposition `True`,
 whose `cancel` needs nothing, and whose innermost `*cancelCtx` is known (`innerCancelCtx`: a
 `*valueCtx` on it is a context, `wp_WithValue_ctx`). -/
-theorem wp_WithDeadlineCause_Background [HasExt clockExt] (d : time.Time) (cause : GoError) :
+theorem wp_WithDeadlineCause_Background [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] (d : time.Time) (cause : GoError) :
     {{ isPkgInit (PROP := IProp GF) pkg_id.context }}
       (App (App (App (Val (@! context.WithDeadlineCause)) (Val #(interface.ok backgroundCtxVal)))
         (Val #d)) (Val #cause))
@@ -438,7 +438,7 @@ theorem wp_WithDeadlineCause_Background [HasExt clockExt] (d : time.Time) (cause
     cancelCtx.wp_Value cancelCtx.wp_propagateCancel timerCtx.wp_cancel d cause
 
 /-- `WithDeadline(Background(), d)` (see `wp_WithDeadlineCause_Background`). -/
-theorem wp_WithDeadline_Background [HasExt clockExt] (d : time.Time) :
+theorem wp_WithDeadline_Background [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] (d : time.Time) :
     {{ isPkgInit (PROP := IProp GF) pkg_id.context }}
       (App (App (Val (@! context.WithDeadline)) (Val #(interface.ok backgroundCtxVal))) (Val #d))
     {{ (ctx' : GoInterfaceOk) (γ' : ContextNames) (cancel : GoFunc),
@@ -453,7 +453,7 @@ theorem wp_WithDeadline_Background [HasExt clockExt] (d : time.Time) :
 
 /-- `WithTimeout(Background(), tmo)` (see `wp_WithDeadlineCause_Background`): the deadline is
 `time.Now().Add(tmo)`, some time `d`. -/
-theorem wp_WithTimeout_Background [HasExt clockExt] (tmo : time.Duration) :
+theorem wp_WithTimeout_Background [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] (tmo : time.Duration) :
     {{ isPkgInit (PROP := IProp GF) pkg_id.context }}
       (App (App (Val (@! context.WithTimeout)) (Val #(interface.ok backgroundCtxVal)))
         (Val #tmo))

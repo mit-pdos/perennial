@@ -229,12 +229,14 @@ def main():
                         f"lower-case name", os.path.relpath(d, base))
                 seen[f.lower()] = f
 
-    # The extensions a result needs (`[HasExt X]` binders): those its proof file declares and,
+    # The extensions a result needs (`[HasExt X]` binders, with the semantics binders a spec over
+    # any semantics of an extension declares before it, `[ExtSemantics X] [ClockSemOk]`): those its
+    # proof file declares and,
     # through its callees' results, those its callees' results need. A `variable` line holding
     # only such binders is not copied into the Link's section: each result takes the binders it
     # needs as its own, so that a result whose proof uses no extension does not take one (an
     # instance-implicit section variable would be included in every theorem of the section).
-    EXT_BINDER = re.compile(r"\[HasExt [^\]]*\]")
+    EXT_BINDER = re.compile(r"\[(?:HasExt [^\]]*|ExtSemantics [^\]]*|ClockSemOk)\]")
     proof_of = {n: v for ps in packages.values() for n, v in ps.items()}
     ext_memo = {}
 

@@ -28,7 +28,7 @@ variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
 variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_session.Assumptions]
 
-theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_session.wp_initialize' [HasExt clockExt] [HasExt reflectExt] : github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_session.initialize'.spec (GF := GF) (hG := hG) :=
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_session.wp_initialize' [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] [HasExt reflectExt] : github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_session.initialize'.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_session.initialize'.wp_proof github_com.goose_lang.primitive.wp_initialize' time.wp_initialize' sync.wp_initialize' errors.wp_initialize'
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_session.wp_waitForSessionExpiration : github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_session.waitForSessionExpiration.spec (GF := GF) (hG := hG) :=

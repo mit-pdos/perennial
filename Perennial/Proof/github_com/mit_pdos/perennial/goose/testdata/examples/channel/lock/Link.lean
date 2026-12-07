@@ -28,7 +28,7 @@ variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.ch
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock.Lock.wp_Lock : github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock.Lock.Lock.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock.Lock.Lock.wp_proof
 
-theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock.Lock.wp_LockWithTimeout [HasExt clockExt] : github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock.Lock.LockWithTimeout.spec (GF := GF) (hG := hG) :=
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock.Lock.wp_LockWithTimeout [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock.Lock.LockWithTimeout.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock.Lock.LockWithTimeout.wp_proof time.wp_After
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock.Lock.wp_TryLock : github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock.Lock.TryLock.spec (GF := GF) (hG := hG) :=

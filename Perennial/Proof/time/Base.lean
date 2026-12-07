@@ -40,7 +40,7 @@ Notes on the package's specs:
   `nanoOf mono - startNano`. `Now`'s `Time` carries a monotonic reading whenever the reading is
   not zero and the wall clock's seconds are in Go's window (`wallMonoWindow`, 1885 to 2157); the
   semantics does not constrain the wall clock, so a client that needs it assumes the window. A
-  proof that uses the clock has `[HasExt clockExt]`.
+  proof that uses the clock has `[ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt]`.
 * `wp_After`, the timer specs, `wp_when` and `wp_AfterFunc` are stated with the channel
   theory's instances, which fix `hlc := HasLC.hasLC` (sections `chan_*`).
   `Pos.Countable time.Time.t` (for the channel ghost state) is defined here.

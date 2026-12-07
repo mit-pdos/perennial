@@ -98,13 +98,13 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-theorem time.wp_now [HasExt clockExt] : time.now.spec (GF := GF) (hG := hG) :=
+theorem time.wp_now [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.now.spec (GF := GF) (hG := hG) :=
   time.now.wp_proof
 
-theorem time.wp_runtimeNano [HasExt clockExt] : time.runtimeNano.spec (GF := GF) (hG := hG) :=
+theorem time.wp_runtimeNano [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.runtimeNano.spec (GF := GF) (hG := hG) :=
   time.runtimeNano.wp_proof time.wp_now
 
-theorem time.wp_runtimeClockNow [HasExt clockExt] : time.runtimeClockNow.spec (GF := GF) (hG := hG) :=
+theorem time.wp_runtimeClockNow [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.runtimeClockNow.spec (GF := GF) (hG := hG) :=
   time.runtimeClockNow.wp_proof sync.atomic.wp_LoadInt64 sync.atomic.wp_CompareAndSwapInt64 time.wp_runtimeNano
 
 end link
@@ -125,7 +125,7 @@ theorem time.wp_checkWhen : time.checkWhen.spec (GF := GF) (hG := hG) :=
 theorem time.wp_Sleep : time.Sleep.spec (GF := GF) (hG := hG) :=
   time.Sleep.wp_proof
 
-theorem time.wp_runtimeClockWaitUntil [HasExt clockExt] : time.runtimeClockWaitUntil.spec (GF := GF) (hG := hG) :=
+theorem time.wp_runtimeClockWaitUntil [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.runtimeClockWaitUntil.spec (GF := GF) (hG := hG) :=
   time.runtimeClockWaitUntil.wp_proof time.wp_runtimeClockNow time.wp_Sleep
 
 end link
@@ -137,10 +137,10 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-theorem time.wp_runtimeNow [HasExt clockExt] : time.runtimeNow.spec (GF := GF) (hG := hG) :=
+theorem time.wp_runtimeNow [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.runtimeNow.spec (GF := GF) (hG := hG) :=
   time.runtimeNow.wp_proof time.wp_now
 
-theorem time.wp_Now [HasExt clockExt] : time.Now.spec (GF := GF) (hG := hG) :=
+theorem time.wp_Now [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.Now.spec (GF := GF) (hG := hG) :=
   time.Now.wp_proof time.wp_runtimeNow
 
 end link
@@ -176,7 +176,7 @@ variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-theorem time.wp_sendTimes [HasExt clockExt] : time.sendTimes.spec (GF := GF) (hG := hG) :=
+theorem time.wp_sendTimes [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.sendTimes.spec (GF := GF) (hG := hG) :=
   time.sendTimes.wp_proof time.wp_Now time.Time.wp_Add
 
 end link
@@ -188,7 +188,7 @@ variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-theorem time.wp_After [HasExt clockExt] : time.After.spec (GF := GF) (hG := hG) :=
+theorem time.wp_After [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.After.spec (GF := GF) (hG := hG) :=
   time.After.wp_proof time.wp_makeTimerChan time.wp_runtimeClockNow time.wp_whenAt time.wp_checkWhen time.wp_runtimeClockWaitUntil time.wp_sendTimes
 
 end link
@@ -200,7 +200,7 @@ variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-theorem time.wp_when [HasExt clockExt] : time.when.spec (GF := GF) (hG := hG) :=
+theorem time.wp_when [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.when.spec (GF := GF) (hG := hG) :=
   time.when.wp_proof time.wp_runtimeNano
 
 end link
@@ -227,10 +227,10 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-theorem time.wp_sleepUntil [HasExt clockExt] : time.sleepUntil.spec (GF := GF) (hG := hG) :=
+theorem time.wp_sleepUntil [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.sleepUntil.spec (GF := GF) (hG := hG) :=
   time.sleepUntil.wp_proof time.wp_runtimeNano time.wp_Sleep
 
-theorem time.wp_nextWhen [HasExt clockExt] : time.nextWhen.spec (GF := GF) (hG := hG) :=
+theorem time.wp_nextWhen [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.nextWhen.spec (GF := GF) (hG := hG) :=
   time.nextWhen.wp_proof time.wp_runtimeNano
 
 end link
@@ -242,13 +242,13 @@ variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-theorem time.wp_startTimer [HasExt clockExt] : time.startTimer.spec (GF := GF) (hG := hG) :=
+theorem time.wp_startTimer [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.startTimer.spec (GF := GF) (hG := hG) :=
   time.startTimer.wp_proof time.wp_sleepUntil time.wp_nextWhen
 
-theorem time.wp_newTimer [HasExt clockExt] : time.newTimer.spec (GF := GF) (hG := hG) :=
+theorem time.wp_newTimer [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.newTimer.spec (GF := GF) (hG := hG) :=
   time.newTimer.wp_proof time.wp_timerFunc time.wp_checkWhen time.wp_newRuntimeTimer time.wp_startTimer
 
-theorem time.wp_AfterFunc [HasExt clockExt] : time.AfterFunc.spec (GF := GF) (hG := hG) :=
+theorem time.wp_AfterFunc [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.AfterFunc.spec (GF := GF) (hG := hG) :=
   time.AfterFunc.wp_proof time.wp_when time.wp_newTimer
 
 end link
@@ -299,10 +299,10 @@ variable [package_sem : time.Assumptions]
 theorem time.wp_newRuntimeTicker : time.newRuntimeTicker.spec (GF := GF) (hG := hG) :=
   time.newRuntimeTicker.wp_proof
 
-theorem time.wp_NewTicker [HasExt clockExt] : time.NewTicker.spec (GF := GF) (hG := hG) :=
+theorem time.wp_NewTicker [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.NewTicker.spec (GF := GF) (hG := hG) :=
   time.NewTicker.wp_proof time.wp_makeTimerChan time.wp_when time.wp_sendTimes time.wp_timerFunc time.wp_checkWhen time.wp_newRuntimeTicker time.wp_startTimer
 
-theorem time.wp_NewTimer [HasExt clockExt] : time.NewTimer.spec (GF := GF) (hG := hG) :=
+theorem time.wp_NewTimer [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.NewTimer.spec (GF := GF) (hG := hG) :=
   time.NewTimer.wp_proof time.wp_makeTimerChan time.wp_when time.wp_sendTimes time.wp_newTimer
 
 end link
@@ -338,7 +338,7 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-theorem time.wp_Since [HasExt clockExt] : time.Since.spec (GF := GF) (hG := hG) :=
+theorem time.wp_Since [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.Since.spec (GF := GF) (hG := hG) :=
   time.Since.wp_proof time.wp_runtimeIsBubbled time.wp_runtimeNano time.wp_subMono time.wp_Now time.Time.wp_Sub
 
 end link
@@ -353,10 +353,10 @@ variable [package_sem : time.Assumptions]
 theorem time.wp_runtimeTimerFire : time.runtimeTimerFire.spec (GF := GF) (hG := hG) :=
   time.runtimeTimerFire.wp_proof
 
-theorem time.wp_resetTimerAt [HasExt clockExt] : time.resetTimerAt.spec (GF := GF) (hG := hG) :=
+theorem time.wp_resetTimerAt [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.resetTimerAt.spec (GF := GF) (hG := hG) :=
   time.resetTimerAt.wp_proof time.wp_runtimeTimerFire time.wp_checkWhen time.wp_startTimer internal.gomodel.wp_Choose
 
-theorem time.Ticker.wp_Reset [HasExt clockExt] : time.Ticker.Reset.spec (GF := GF) (hG := hG) :=
+theorem time.Ticker.wp_Reset [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.Ticker.Reset.spec (GF := GF) (hG := hG) :=
   time.Ticker.Reset.wp_proof time.wp_when time.wp_resetTimerAt
 
 theorem time.wp_stopTimerAt : time.stopTimerAt.spec (GF := GF) (hG := hG) :=
@@ -407,10 +407,10 @@ variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-theorem time.wp_resetTimer [HasExt clockExt] : time.resetTimer.spec (GF := GF) (hG := hG) :=
+theorem time.wp_resetTimer [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.resetTimer.spec (GF := GF) (hG := hG) :=
   time.resetTimer.wp_proof time.wp_resetTimerAt
 
-theorem time.Timer.wp_Reset [HasExt clockExt] : time.Timer.Reset.spec (GF := GF) (hG := hG) :=
+theorem time.Timer.wp_Reset [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.Timer.Reset.spec (GF := GF) (hG := hG) :=
   time.Timer.Reset.wp_proof time.wp_when time.wp_resetTimer
 
 theorem time.wp_stopTimer : time.stopTimer.spec (GF := GF) (hG := hG) :=
@@ -443,10 +443,10 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-theorem time.wp_Until [HasExt clockExt] : time.Until.spec (GF := GF) (hG := hG) :=
+theorem time.wp_Until [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : time.Until.spec (GF := GF) (hG := hG) :=
   time.Until.wp_proof time.wp_runtimeIsBubbled time.wp_runtimeNano time.wp_subMono time.wp_Now time.Time.wp_Sub
 
-theorem time.wp_initialize' [HasExt clockExt] [HasExt reflectExt] : time.initialize'.spec (GF := GF) (hG := hG) :=
+theorem time.wp_initialize' [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] [HasExt reflectExt] : time.initialize'.spec (GF := GF) (hG := hG) :=
   time.initialize'.wp_proof errors.wp_initialize' internal.gomodel.wp_initialize' sync.atomic.wp_initialize' errors.wp_New time.wp_runtimeNano
 
 end link

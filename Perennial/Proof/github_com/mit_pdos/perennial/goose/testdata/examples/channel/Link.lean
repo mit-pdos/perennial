@@ -53,7 +53,7 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.wp_GetPrim
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.wp_GetSecondary : github_com.mit_pdos.perennial.goose.testdata.examples.channel.GetSecondary.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.channel.GetSecondary.wp_proof
 
-theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.wp_CancellableHedgedRequest [HasExt clockExt] : github_com.mit_pdos.perennial.goose.testdata.examples.channel.CancellableHedgedRequest.spec (GF := GF) (hG := hG) :=
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.wp_CancellableHedgedRequest [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : github_com.mit_pdos.perennial.goose.testdata.examples.channel.CancellableHedgedRequest.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.channel.CancellableHedgedRequest.wp_proof github_com.mit_pdos.perennial.goose.testdata.examples.channel.wp_GetPrimary github_com.mit_pdos.perennial.goose.testdata.examples.channel.wp_GetSecondary time.wp_After
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.wp_Web : github_com.mit_pdos.perennial.goose.testdata.examples.channel.Web.spec (GF := GF) (hG := hG) :=
