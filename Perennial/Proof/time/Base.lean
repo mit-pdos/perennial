@@ -37,7 +37,9 @@ Notes on the package's specs:
   `runtimeNano`, `Now`, `Since` and `Until`, so that successive readings are ordered. `Time.Sub`
   of two `Time`s with monotonic readings is their saturated difference (`subMonoOf`); `Since(t)`
   and `Until(t)` of a `t` with a monotonic reading are that of `t`'s and the current reading,
-  `nanoOf mono - startNano`. `Now`'s `Time` carries a monotonic reading whenever the reading is
+  `nanoOf mono - startNano`. `startNano + 1` is itself `nanoOf mono` of a reading `mono` of the
+  boot (`isInit`'s last conjunct, `isPkgInit_startNano`; `nanoOf_pred_nonneg`: so `startNano ≥ 0`).
+  `Now`'s `Time` carries a monotonic reading whenever the reading is
   not zero and the wall clock's seconds are in Go's window (`wallMonoWindow`, 1885 to 2157); the
   semantics does not constrain the wall clock, so a client that needs it assumes the window. A
   proof that uses the clock has `[ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt]`.
@@ -453,6 +455,50 @@ theorem clockLb_enc {n x : Int} (h : clockEnc n ≤ clockEnc x) :
   iapply monoNatLbOwn_le _ h $$ Hlb
 
 end clock
+
+/-! ### The clock's bound where the clock's instances are not in scope -/
+
+/-- A program has at most one semantics of an extension: `HasExt E` fixes it (it is the semantics at
+`E`'s position in the program's list, which `E`'s name determines). -/
+theorem _root_.Perennial.HasExt.sem_unique [GooseExts] [GooseSemantics] [GooseInterp] {E : GooseExt}
+    {S₁ S₂ : ExtSemantics E} {I₁ I₂ : ExtInterp E}
+    (h₁ : @HasExt _ _ _ E S₁ I₁) (h₂ : @HasExt _ _ _ E S₂ I₂) : S₁ = S₂ :=
+  h₁.sem_eq.symm.trans h₂.sem_eq
+
+section any
+variable [GooseExts] [GooseSemantics] [GooseInterp] {GF : BundledGFunctors} [L : GooseLocalGS GF]
+
+/-- **This machine's monotonic clock has read at least `r` in this boot**, stated without the clock's
+instances: `machineClockLb r` under whichever semantics of the clock the program has (under every
+`ExtSemantics clockExt` with `HasExt clockExt`, of which there is at most one, `HasExt.sem_unique`;
+vacuous for a program without the clock). For a statement made where the clock's instances are not
+in scope, such as a package's invariant (`time`'s `startNano`): `machineClockLbAny_intro` makes it
+from `machineClockLb r`, `machineClockLbAny_elim` gives `machineClockLb r` back. -/
+def _root_.Perennial.machineClockLbAny (r : w64) : IProp GF :=
+  iprop(∀ (_ : ExtSemantics clockExt) (_ : HasExt clockExt), machineClockLb (L := L) r)
+
+instance _root_.Perennial.machineClockLbAny_persistent (r : w64) :
+    Persistent (machineClockLbAny (L := L) r) := by
+  unfold machineClockLbAny
+  refine @forall_persistent _ _ _ _ _ fun S => ?_
+  refine @forall_persistent _ _ _ _ _ fun hX => ?_
+  exact @machineClockLb_persistent _ _ _ S hX GF L r
+
+theorem _root_.Perennial.machineClockLbAny_intro [S : ExtSemantics clockExt] [hX : HasExt clockExt]
+    (r : w64) : machineClockLb (L := L) r ⊢ machineClockLbAny r := by
+  unfold machineClockLbAny
+  iintro #H %S' %hX'
+  cases HasExt.sem_unique hX' hX
+  iexact H
+
+theorem _root_.Perennial.machineClockLbAny_elim [S : ExtSemantics clockExt] [hX : HasExt clockExt]
+    (r : w64) : machineClockLbAny (L := L) r ⊢ machineClockLb r := by
+  unfold machineClockLbAny
+  iintro H
+  ispecialize H $$ %S %hX
+  iexact H
+
+end any
 
 section wps
 variable [GooseExts] [GooseSemantics] [GooseInterp]
