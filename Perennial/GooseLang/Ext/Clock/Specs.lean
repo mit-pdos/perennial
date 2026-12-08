@@ -513,4 +513,47 @@ theorem wp_clockNow [GoGlobalContext] (r : w64) :
 
 end lifting
 
+/-! ## The bound where the clock's instances are not in scope -/
+
+/-- A program has at most one semantics of an extension: `HasExt E` fixes it (it is the semantics at
+`E`'s position in the program's list, which `E`'s name determines). -/
+theorem HasExt.sem_unique [GooseExts] [GooseSemantics] [GooseInterp] {E : GooseExt}
+    {S₁ S₂ : ExtSemantics E} {I₁ I₂ : ExtInterp E}
+    (h₁ : @HasExt _ _ _ E S₁ I₁) (h₂ : @HasExt _ _ _ E S₂ I₂) : S₁ = S₂ :=
+  h₁.sem_eq.symm.trans h₂.sem_eq
+
+section any
+variable [GooseExts] [GooseSemantics] [GooseInterp] {GF : BundledGFunctors} [L : GooseLocalGS GF]
+
+/-- **This machine's monotonic clock has read at least `r` in this boot**, stated without the clock's
+instances: `machineClockLb r` under whichever semantics of the clock the program has (under every
+`ExtSemantics clockExt` with `HasExt clockExt`, of which there is at most one, `HasExt.sem_unique`;
+vacuous for a program without the clock). For a statement made where the clock's instances are not
+in scope, such as a package's invariant (`time`'s `startNano`): `machineClockLbAny_intro` makes it
+from `machineClockLb r`, `machineClockLbAny_elim` gives `machineClockLb r` back. -/
+def machineClockLbAny (r : w64) : IProp GF :=
+  iprop(∀ (_ : ExtSemantics clockExt) (_ : HasExt clockExt), machineClockLb (L := L) r)
+
+instance machineClockLbAny_persistent (r : w64) : Persistent (machineClockLbAny (L := L) r) := by
+  unfold machineClockLbAny
+  refine @forall_persistent _ _ _ _ _ fun S => ?_
+  refine @forall_persistent _ _ _ _ _ fun hX => ?_
+  exact @machineClockLb_persistent _ _ _ S hX GF L r
+
+theorem machineClockLbAny_intro [S : ExtSemantics clockExt] [hX : HasExt clockExt]
+    (r : w64) : machineClockLb (L := L) r ⊢ machineClockLbAny r := by
+  unfold machineClockLbAny
+  iintro #H %S' %hX'
+  cases HasExt.sem_unique hX' hX
+  iexact H
+
+theorem machineClockLbAny_elim [S : ExtSemantics clockExt] [hX : HasExt clockExt]
+    (r : w64) : machineClockLbAny (L := L) r ⊢ machineClockLb r := by
+  unfold machineClockLbAny
+  iintro H
+  ispecialize H $$ %S %hX
+  iexact H
+
+end any
+
 end Perennial

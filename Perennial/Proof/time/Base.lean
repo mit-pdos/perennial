@@ -110,6 +110,15 @@ def subMonoOf (t u : w64) : w64 :=
 non-positive reading. -/
 def nanoOf (mono : w64) : w64 := if sint.Z mono ≤ 0 then W64 1 else mono
 
+/-- `runtimeNano()`'s readings are positive, so `startNano` (one less) is not negative. -/
+theorem nanoOf_pred_nonneg {v mono : w64} (h : v + 1 = nanoOf mono) : 0 ≤ sint.Z v := by
+  have hv : v = nanoOf mono - 1 := by rw [← h]; exact (BitVec.add_sub_cancel _ _).symm
+  subst hv
+  unfold nanoOf
+  split
+  · decide
+  · word
+
 /-- The wall clock readings (seconds since the Unix epoch, signed) for which `Now` keeps a monotonic
 reading: those whose seconds since 1885 (`sec + unixToInternal - wallToInternal`, `unixToInternal
 - wallToInternal = 2682288000`) fit the 33 bits of `wall`'s seconds field (Go:
@@ -460,12 +469,18 @@ read-only points-to of it, so a program that writes it cannot be verified (its p
 the full points-to), while every read gets the value the initialization stored. The same holds of
 the global `UTC` (`&utcLoc`), which `Time.Location` reads. And the runtime clock (the global
 `runtimeClock`, allocated by the initialization as a zero `int64`) has its invariant: a first
-bound `clockLb (-2^63)` (every `int64` is at least that), which carries it. -/
+bound `clockLb (-2^63)` (every `int64` is at least that), which carries it. Last, what `startNano`
+is: `v + 1` is `runtimeNano()` of a reading `mono` of this machine's monotonic clock in this boot
+(`nanoOf mono`), so the clock has read at least `mono` (`machineClockLbAny`, the clock's bound
+stated without its instances; `isPkgInit_startNano` gives it with them). The first conjunct is the
+same points-to (persistent points-tos agree), kept for the readers that need only the value. -/
 abbrev isInit : IProp GF :=
   iprop((∃ v : w64, globalAddr time.startNano ↦□ v) ∗
     (∃ l : Loc, globalAddr time.Local ↦□ l) ∗
     (∃ l : Loc, globalAddr time.UTC ↦□ l) ∗
-    clockLb (-2 ^ 63))
+    clockLb (-2 ^ 63) ∗
+    (∃ v mono : w64, globalAddr time.startNano ↦□ v ∗
+      machineClockLbAny (L := hG.goose_localGS) mono ∗ ⌜v + 1 = nanoOf mono⌝))
 
 instance isPkgInit_inst : IsPkgInit (IProp GF) pkg_id.time :=
   define_is_pkg_init isInit
@@ -480,8 +495,22 @@ theorem isInit_access :
 theorem isPkgInit_clockLb :
     isPkgInit (PROP := IProp GF) pkg_id.time ⊢ clockLb (GF := GF) (-2 ^ 63) := by
   iintro #H
-  ihave ⟨-, -, -, #Hlb⟩ := isInit_access $$ H
+  ihave ⟨-, -, -, #Hlb, -⟩ := isInit_access $$ H
   iexact Hlb
+
+/-- `startNano` is `runtimeNano() - 1` of a reading `mono` of this machine's monotonic clock in this
+boot: the clock has read at least `mono` (`machineClockLb`). -/
+theorem isPkgInit_startNano [ExtSemantics clockExt] [HasExt clockExt] :
+    isPkgInit (PROP := IProp GF) pkg_id.time ⊢
+      ∃ v mono : w64, globalAddr time.startNano ↦□ v ∗
+        machineClockLb (L := hG.goose_localGS) mono ∗ ⌜v + 1 = nanoOf mono⌝ := by
+  iintro #H
+  ihave ⟨-, -, -, -, %v, %mono, #Hv, #Hmono, %Heq⟩ := isInit_access $$ H
+  ihave #Hlb := machineClockLbAny_elim (L := hG.goose_localGS) mono $$ Hmono
+  iexists v, mono
+  iframe Hv Hlb
+  ipureintro
+  exact Heq
 
 end wps
 

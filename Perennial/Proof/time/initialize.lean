@@ -76,7 +76,7 @@ theorem time.initialize'.wp_proof
   wp_apply (wp_map_make1 (K := GoString) (V := w64)) as %m Hm
   repeat (wp_apply wp_mapInsert $$ Hm as Hm)
   -- startNano = runtimeNano() - 1; Go never writes it again
-  wp_apply (wp_runtimeNano _) $$ [$Hclk] as %t ⟨_, -⟩
+  wp_apply (wp_runtimeNano _) $$ [$Hclk] as %t ⟨_, %mono, #Hmono, %Ht⟩
   ipersist Hstart
   -- Local = &localLoc (set before startNano, in Go's order); read only from here on (`isInit`)
   ipersist HLocal
@@ -100,11 +100,19 @@ theorem time.initialize'.wp_proof
   · iexists _; iexact HLocal
   isplitr
   · iexists _; iexact HUTC
-  unfold clockLb isRuntimeClock
-  iexists γ
   isplitr
-  · iframe #
-  iapply monoNatLbOwn_le _ (by unfold clockEnc; omega) $$ Hlb0
+  · unfold clockLb isRuntimeClock
+    iexists γ
+    isplitr
+    · iframe #
+    iapply monoNatLbOwn_le _ (by unfold clockEnc; omega) $$ Hlb0
+  -- startNano + 1 is runtimeNano() of the reading `mono`
+  ihave #Hany := machineClockLbAny_intro (L := hG.goose_localGS) mono $$ Hmono
+  iexists _, mono
+  iframe Hstart Hany
+  ipureintro
+  rw [← Ht.2]
+  exact BitVec.sub_add_cancel _ _
 
 end proof
 
