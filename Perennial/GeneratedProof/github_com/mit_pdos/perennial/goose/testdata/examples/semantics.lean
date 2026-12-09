@@ -585,6 +585,80 @@ noncomputable instance Pair'_access_store_y (l : Loc) (v : github_com.mit_pdos.p
 end def_
 end Pair'
 
+namespace renamedParams
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+noncomputable instance renamedParams_typed_pointsto {Val'' : Type} [TypedPointsto (GF := GF) Val''] {T' : Type} [TypedPointsto (GF := GF) T'] {Index'' : Type} [TypedPointsto (GF := GF) Index''] :
+    TypedPointsto (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') where
+  typedPointstoDef l v dq := iprop(
+    "v" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"v" l) v.v' dq ∗
+    "t" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"t" l) v.t' dq ∗
+    "i" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"i" l) v.i' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance renamedParams_into_val_typed (Val' : go.GoType) {Val'' : Type} [ZeroVal Val''] [TypedPointsto (GF := GF) Val''] [IntoValTyped (GF := GF) Val'' Val'] (T : go.GoType) {T' : Type} [ZeroVal T'] [TypedPointsto (GF := GF) T'] [IntoValTyped (GF := GF) T' T] (Index' : go.GoType) {Index'' : Type} [ZeroVal Index''] [TypedPointsto (GF := GF) Index''] [IntoValTyped (GF := GF) Index'' Index'] :
+    IntoValTypedUnderlying (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams.underlying Val' T Index') := by
+  solve_into_val_typed_struct
+
+noncomputable instance renamedParams_access_load_v {Val'' : Type} [TypedPointsto (GF := GF) Val''] {T' : Type} [TypedPointsto (GF := GF) T'] {Index'' : Type} [TypedPointsto (GF := GF) Index''] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'')) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"v" l) v.v' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"v" l) v.v' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance renamedParams_access_store_v {Val'' : Type} [TypedPointsto (GF := GF) Val''] {T' : Type} [TypedPointsto (GF := GF) T'] {Index'' : Type} [TypedPointsto (GF := GF) Index''] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'')) (v' : Val'') :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"v" l) v.v' (DFrac.own 1))
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"v" l) v' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with v' := v' } : (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'')) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance renamedParams_access_load_t {Val'' : Type} [TypedPointsto (GF := GF) Val''] {T' : Type} [TypedPointsto (GF := GF) T'] {Index'' : Type} [TypedPointsto (GF := GF) Index''] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'')) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"t" l) v.t' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"t" l) v.t' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance renamedParams_access_store_t {Val'' : Type} [TypedPointsto (GF := GF) Val''] {T' : Type} [TypedPointsto (GF := GF) T'] {Index'' : Type} [TypedPointsto (GF := GF) Index''] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'')) (t' : T') :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"t" l) v.t' (DFrac.own 1))
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"t" l) t' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with t' := t' } : (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'')) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance renamedParams_access_load_i {Val'' : Type} [TypedPointsto (GF := GF) Val''] {T' : Type} [TypedPointsto (GF := GF) T'] {Index'' : Type} [TypedPointsto (GF := GF) Index''] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'')) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"i" l) v.i' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"i" l) v.i' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance renamedParams_access_store_i {Val'' : Type} [TypedPointsto (GF := GF) Val''] {T' : Type} [TypedPointsto (GF := GF) T'] {Index'' : Type} [TypedPointsto (GF := GF) Index''] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'')) (i' : Index'') :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"i" l) v.i' (DFrac.own 1))
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'') go!"i" l) i' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with i' := i' } : (github_com.mit_pdos.perennial.goose.testdata.examples.semantics.renamedParams Val'' T' Index'')) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end renamedParams
+
 namespace SquareStruct
 section def_
 

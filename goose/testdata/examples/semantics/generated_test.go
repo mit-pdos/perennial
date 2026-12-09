@@ -335,6 +335,14 @@ func (suite *GoTestSuite) TestGenericConvertTypeParams() {
 	suite.Equal(true, testGenericConvertTypeParams())
 }
 
+func (suite *GoTestSuite) TestGenericRenamedParams() {
+	suite.Equal(true, testGenericRenamedParams())
+}
+
+func (suite *GoTestSuite) TestGenericRenamedParamsDistinct() {
+	suite.Equal(true, testGenericRenamedParamsDistinct())
+}
+
 func (suite *GoTestSuite) TestInitOrder() {
 	suite.Equal(true, testInitOrder())
 }

@@ -1846,3 +1846,39 @@ or a `MODEL:` rewrite of grpc's code to `& -goPageSize`.
 
 **Why.** "A complement rule for untyped integer constants, mirroring `neg_untyped_int`" (approved via
 coordinator-E, etcd-grove #81).
+
+## Case 58 — ACCEPTED: a type parameter's Lean names come from one function (branch `goose-tparam-prime/2026-12-09`, issue #722)
+
+**Symptom.** Translation wrong (refused by Lean, so incomplete, never unsound). A type parameter `p` has
+two Lean binders, its `go.GoType` (`LeanIdent(p)`, which renames `p` to `p'` when `p` is in
+`primedNames` or `LeanShadowNames`) and the Lean type of its values (`p + "'"`). For `Index`, `Val`,
+`Int`, `W64`, ... both were `p'`, and the second shadowed the first: `Box.TypeAssumptions` of
+`type Box[Index any] struct{ X Index }` had `∀ (Index' : go.GoType) (Index' : Type) [TypeRepr Index'
+Index']`, a type error. proofgen printed both names raw (`({{$p}} : go.GoType) {{{$p}}' : Type}`), so a
+parameter named like a Lean keyword (`at`) or needing «» quoting (`Ä`) gave a `GeneratedProof` that does
+not parse.
+
+**Witness.** `type Box[Index any] struct{ X Index }` (Code); `type K[at any] struct{ A at }`
+(GeneratedProof).
+
+**Taken.** `glang.TypeParamValue(p) = ToIdent(p) + "'"`, the value type's name, beside `ToIdent`; every
+place goose (`primed`, the `type_repr` binders of named and unnamed generic structs, `toLeanTypeP`) and
+proofgen (its four template binders, through `tpGo`/`tpVal`, and `toLeanType`) prints a type
+parameter's names uses `LeanIdent(p)` and `LeanIdent(TypeParamValue(p))`. `Index` now has `Index'` and
+`Index''`; a name `ToIdent` keeps (`T`) has `T` and `T'` as before, so every existing translation
+regenerates byte for byte. Cost: 0 goose branches, 0 semantics rules, about 12 changed lines. Tests: a
+glang unit test that the binders of one parameter, and of two different ones, are distinct over every
+name in `primedNames`, `LeanShadowNames` and `LeanKeywords`; `unittest/generics/renamed_params.go`
+(renamed, keyword and «» names in generic structs, nested and indirect field types, a non-struct generic
+type, an unnamed generic struct, a generic interface, receivers renaming the parameters, a generic
+function); semantics tests `testGenericRenamedParams` and `testGenericRenamedParamsDistinct`
+(instantiations differing in argument order are different types), proved.
+
+**Not taken.** Fixing proofgen separately: it was found by the new tests and was not in the first
+plan, but it is the same scheme (a type parameter's names not printed through the one naming function),
+so it is fixed with it. Two other bugs found while testing are separate items: blank type parameters
+(`type B[_ any, _ any]`: both binders `«_»`) and a type parameter named like its own type
+(`type Box[Box any]`).
+
+**Why.** The user approved the plan ("Your fix seems plausible to me, please make sure you have
+comprehensive test cases for it") and chose to fix proofgen on the same branch.

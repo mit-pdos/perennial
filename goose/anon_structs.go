@@ -118,7 +118,7 @@ func (ctx *Ctx) anonStructDecls(a *anonStruct) []glang.Decl {
 	if len(a.params) > 0 {
 		binders = goBinders + " " + valBinders
 		for _, p := range a.params {
-			pi, pi_ := glang.LeanIdent(p), glang.LeanIdent(p+"'")
+			pi, pi_ := glang.LeanIdent(p), glang.LeanIdent(glang.TypeParamValue(p))
 			binders += fmt.Sprintf(" [ZeroVal %s] [TypeRepr %s %s]", pi_, pi, pi_)
 		}
 	}

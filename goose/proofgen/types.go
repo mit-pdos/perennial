@@ -323,7 +323,7 @@ func (tr *typesTranslator) toLeanType(t types.Type) string {
 		}
 		return base
 	case *types.TypeParam:
-		return glang.LeanQuote(t.Obj().Name() + "'")
+		return glang.LeanIdent(glang.TypeParamValue(t.Obj().Name()))
 	case *types.Struct:
 		if t.NumFields() == 0 {
 			return "Unit"

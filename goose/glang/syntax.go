@@ -99,6 +99,12 @@ func ToIdent(s string) string {
 	return s
 }
 
+// TypeParamValue is the name of the Lean type of the values of the type
+// parameter p, whose go.GoType is named ToIdent(p).
+func TypeParamValue(p string) string {
+	return ToIdent(p) + "'"
+}
+
 // TermIdent is a possibly qualified identifier of a Lean term (renamed away
 // from keywords, see ToIdent).
 type TermIdent string

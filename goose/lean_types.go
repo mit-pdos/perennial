@@ -84,7 +84,7 @@ func leanApplied(f string, args []string) string {
 func primed(xs []string) []string {
 	var ys []string
 	for _, x := range xs {
-		ys = append(ys, x+"'")
+		ys = append(ys, glang.TypeParamValue(x))
 	}
 	return ys
 }
@@ -263,7 +263,7 @@ func (ctx *Ctx) namedTypeLeanPropClassDecl(spec *ast.TypeSpec) typeAssumptionsDe
 		if len(params) > 0 {
 			binders = goBinders + " " + valBinders
 			for _, p := range params {
-				pi, pi_ := glang.LeanIdent(p), glang.LeanIdent(p+"'")
+				pi, pi_ := glang.LeanIdent(p), glang.LeanIdent(glang.TypeParamValue(p))
 				binders += fmt.Sprintf(" [ZeroVal %s] [TypeRepr %s %s]", pi_, pi, pi_)
 			}
 		}
@@ -601,7 +601,7 @@ func (ctx *Ctx) toLeanTypeP(l locatable, t types.Type, primed bool) string {
 		return baseName
 	case *types.TypeParam:
 		if primed {
-			return glang.LeanIdent(t.String() + "'")
+			return glang.LeanIdent(glang.TypeParamValue(t.String()))
 		}
 		return glang.LeanIdent(t.String())
 	case *types.Struct:
