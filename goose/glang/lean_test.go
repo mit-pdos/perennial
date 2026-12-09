@@ -1,6 +1,8 @@
 package glang
 
 import (
+	"fmt"
+	"go/token"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -42,7 +44,11 @@ func TestTypeParamNames(t *testing.T) {
 			names = append(names, n)
 		}
 	}
-	names = append(names, "T", "U", "K", "V", "A", "a", "x", "Ä", "_x", "T1")
+	names = append(names, "T", "U", "K", "V", "A", "a", "x", "Ä", "_x", "T1", "_0", "_1", "_10")
+	// blank parameters, at every position of a list (TypeParamName)
+	for i := range 12 {
+		names = append(names, TypeParamName("_", i))
+	}
 	binder := map[string]string{}
 	for _, p := range names {
 		for _, b := range []string{LeanIdent(p), LeanIdent(TypeParamValue(p))} {
@@ -53,6 +59,50 @@ func TestTypeParamNames(t *testing.T) {
 		}
 		if LeanIdent(p) == LeanIdent(TypeParamValue(p)) {
 			t.Errorf("type parameter %q has both binders named %s", p, LeanIdent(p))
+		}
+	}
+}
+
+func TestBlankTypeParamNames(t *testing.T) {
+	assert := assert.New(t)
+	assert.Equal("_#tp0", TypeParamName("_", 0))
+	assert.Equal("_#tp3", TypeParamName("_", 3))
+	assert.Equal("T", TypeParamName("T", 3))
+	assert.Equal("Index", TypeParamName("Index", 0))
+	assert.Equal("_0", TypeParamName("_0", 0))
+	assert.Equal("«_#tp0»", LeanIdent(TypeParamName("_", 0)))
+	assert.Equal("«_#tp1'»", LeanIdent(TypeParamValue(TypeParamName("_", 1))))
+
+	// a blank parameter's name is no Go identifier's, and differs at each
+	// position
+	seen := map[string]int{}
+	for i := range 100 {
+		n := TypeParamName("_", i)
+		assert.False(token.IsIdentifier(n), n)
+		if j, ok := seen[n]; ok {
+			t.Errorf("blank type parameters %d and %d are both named %s", j, i, n)
+		}
+		seen[n] = i
+	}
+
+	// nor is any binder of a type parameter the name of a blank struct
+	// field ("_#<i>", goose's fieldName) or of its projection ("_#<i>'"),
+	// which proofgen binds beside the type parameters
+	var params []string
+	for i := range 100 {
+		params = append(params, TypeParamName("_", i))
+	}
+	params = append(params, "T", "Index", "Val", "_0")
+	for _, p := range params {
+		for _, b := range []string{LeanIdent(p), LeanIdent(TypeParamValue(p))} {
+			for i := range 100 {
+				f := "_#" + fmt.Sprint(i)
+				for _, fb := range []string{LeanIdent(f), LeanQuoteComponent(f + "'")} {
+					if b == fb {
+						t.Errorf("type parameter %q's binder %s is blank field %d's name", p, b, i)
+					}
+				}
+			}
 		}
 	}
 }

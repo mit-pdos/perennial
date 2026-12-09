@@ -220,6 +220,21 @@ func (ctx *Ctx) termIdent(x string) glang.Expr {
 	return glang.TermIdent(x)
 }
 
+// typeParamName is the name of a type parameter in the translation
+// (glang.TypeParamName).
+func typeParamName(tp *types.TypeParam) string {
+	return glang.TypeParamName(tp.Obj().Name(), tp.Index())
+}
+
+// typeParamNames are the names of a type parameter list in the translation.
+func typeParamNames(tps *types.TypeParamList) []string {
+	var names []string
+	for i := range tps.Len() {
+		names = append(names, typeParamName(tps.At(i)))
+	}
+	return names
+}
+
 func (ctx *Ctx) typeParamList(fs *ast.FieldList) []string {
 	var typeParams []string
 	if fs == nil {
@@ -227,7 +242,7 @@ func (ctx *Ctx) typeParamList(fs *ast.FieldList) []string {
 	}
 	for _, f := range fs.List {
 		for _, name := range f.Names {
-			typeParams = append(typeParams, name.Name)
+			typeParams = append(typeParams, glang.TypeParamName(name.Name, len(typeParams)))
 		}
 
 		if len(f.Names) == 0 { // Unnamed parameter
@@ -2811,7 +2826,7 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 		for i := range namedType.TypeArgs().Len() {
 			arg := namedType.TypeArgs().At(i)
 			if arg, ok := arg.(*types.TypeParam); ok {
-				fd.TypeArgs = append(fd.TypeArgs, glang.TermIdent(arg.Obj().Name()))
+				fd.TypeArgs = append(fd.TypeArgs, glang.TermIdent(typeParamName(arg)))
 			} else {
 				// it doesn't seem possible to have the receiver be a specialized
 				// generic type (all args are interpreted as bound parameters)
@@ -2849,12 +2864,8 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 		case declfilter.Axiomatize:
 			return
 		}
-		if d.Type.TypeParams != nil {
-			for _, p := range d.Type.TypeParams.List {
-				for _, name := range p.Names {
-					fd.TypeArgs = append(fd.TypeArgs, glang.TermIdent(name.Name))
-				}
-			}
+		for _, p := range ctx.typeParamList(d.Type.TypeParams) {
+			fd.TypeArgs = append(fd.TypeArgs, glang.TermIdent(p))
 		}
 	}
 

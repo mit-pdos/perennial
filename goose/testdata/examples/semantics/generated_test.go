@@ -323,6 +323,18 @@ func (suite *GoTestSuite) TestArgumentOrder() {
 	suite.Equal(true, failing_testArgumentOrder())
 }
 
+func (suite *GoTestSuite) TestGenericBlankParams() {
+	suite.Equal(true, testGenericBlankParams())
+}
+
+func (suite *GoTestSuite) TestGenericBlankParamsDistinct() {
+	suite.Equal(true, testGenericBlankParamsDistinct())
+}
+
+func (suite *GoTestSuite) TestGenericBlankReceiver() {
+	suite.Equal(true, testGenericBlankReceiver())
+}
+
 func (suite *GoTestSuite) TestGenericToInterface() {
 	suite.Equal(true, testGenericToInterface())
 }

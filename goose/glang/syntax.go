@@ -99,6 +99,17 @@ func ToIdent(s string) string {
 	return s
 }
 
+// TypeParamName is the name of the i-th type parameter of a list, declared as
+// p: a blank parameter is named "_#tp<i>", which is no Go identifier and no
+// blank struct field's name ("_#<i>"), whose projection would be its value
+// type's name.
+func TypeParamName(p string, i int) string {
+	if p == "_" {
+		return "_#tp" + fmt.Sprint(i)
+	}
+	return p
+}
+
 // TypeParamValue is the name of the Lean type of the values of the type
 // parameter p, whose go.GoType is named ToIdent(p).
 func TypeParamValue(p string) string {

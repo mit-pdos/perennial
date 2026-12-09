@@ -109,6 +109,21 @@ noncomputable def Pair'.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] Pair'.ty
 
+noncomputable def blankParams.ty [GooseExts] [GoGlobalContext] («_#tp0» : go.GoType) («_#tp1» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.blankParams" [«_#tp0», «_#tp1»])
+
+attribute [irreducible] blankParams.ty
+
+noncomputable def blankParamField.ty [GooseExts] [GoGlobalContext] («_#tp0» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.blankParamField" [«_#tp0»])
+
+attribute [irreducible] blankParamField.ty
+
+noncomputable def blankPair.ty [GooseExts] [GoGlobalContext] (A : go.GoType) (B : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.blankPair" [A, B])
+
+attribute [irreducible] blankPair.ty
+
 noncomputable def renamedParams.ty [GooseExts] [GoGlobalContext] (Val' : go.GoType) (T : go.GoType) (Index' : go.GoType) : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.renamedParams" [Val', T, Index'])
 
@@ -903,6 +918,18 @@ noncomputable def storeAndReturn [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def failing_testArgumentOrder [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.failing_testArgumentOrder"
+
+noncomputable def blankFirst [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.blankFirst"
+
+noncomputable def testGenericBlankParams [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testGenericBlankParams"
+
+noncomputable def testGenericBlankParamsDistinct [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testGenericBlankParamsDistinct"
+
+noncomputable def testGenericBlankReceiver [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testGenericBlankReceiver"
 
 noncomputable def genericAnyArg [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.genericAnyArg"
@@ -5373,6 +5400,220 @@ noncomputable def failing_testArgumentOrder.impl [GooseExts] [GoGlobalContext] :
   (App (App (App (App (App (Val (GoInstruction (FuncResolve addFour64 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "x") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- asAny's receiver names both parameters blank; the value it returns has the
+    receiver's type, both arguments in order.
+
+    go: generic_blank.go:23:26 -/
+noncomputable def blankPair.asAny.impl [GooseExts] [GoGlobalContext] («_#tp0» «_#tp1» : go.GoType) : val :=
+  (LamV "p"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc (blankPair.ty «_#tp0» «_#tp1»)))) (Var "p"))
+  (Let "$r0" (App (Val (GoInstruction (Convert (blankPair.ty «_#tp0» «_#tp1») go.any))) (App (Val (GoInstruction (GoLoad (blankPair.ty «_#tp0» «_#tp1»)))) (Var "p")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))
+
+/-- go: generic_blank.go:27:26 -/
+noncomputable def blankPair.first.impl [GooseExts] [GoGlobalContext] (A «_#tp1» : go.GoType) : val :=
+  (LamV "p"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc A))) (App (Val (GoInstruction (GoZeroVal A))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc (blankPair.ty A «_#tp1»)))) (Var "p"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad A))) (App (Val (GoInstruction (StructFieldRef (blankPair.ty A «_#tp1») go!"a"))) (Var "p")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore A))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad A))) (Var "$res0"))))))
+
+/-- go: generic_blank.go:31:6 -/
+noncomputable def blankFirst.impl [GooseExts] [GoGlobalContext] (T «_#tp1» : go.GoType) : val :=
+  (LamV "x"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "x" (App (Val (GoInstruction (GoAlloc T))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (Convert (blankPair.ty T go.uint64) go.any))) (Let "$v0" (App (Val (GoInstruction (GoLoad T))) (Var "x"))
+  (App (Val (GoInstruction (CompositeLiteral (blankPair.ty T go.uint64)))) (LiteralValue [(KeyedElement (some (KeyField go!"a")) (ElementExpression T (Var "$v0")))]))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")))))
+
+/-- go: generic_blank.go:35:6 -/
+noncomputable def testGenericBlankParams.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(W64 3))
+  (App (Val (GoInstruction (CompositeLiteral (blankParams.ty go.uint64 go.bool)))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))])))
+  (Let "b" (App (Val (GoInstruction (GoAlloc (blankParams.ty go.uint64 go.bool)))) (App (Val (GoInstruction (GoZeroVal (blankParams.ty go.uint64 go.bool)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 4))
+  (Let "$v1" (Val #true)
+  (App (Val (GoInstruction (CompositeLiteral (blankPair.ty go.uint64 go.bool)))) (LiteralValue [(KeyedElement (some (KeyField go!"a")) (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement (some (KeyField go!"b")) (ElementExpression go.bool (Var "$v1")))]))))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (blankPair.ty go.uint64 go.bool)))) (App (Val (GoInstruction (GoZeroVal (blankPair.ty go.uint64 go.bool)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 5))
+  (App (Val (GoInstruction (CompositeLiteral (blankParamField.ty go.bool)))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))])))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (blankParamField.ty go.bool)))) (App (Val (GoInstruction (GoZeroVal (blankParamField.ty go.bool)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParams.ty go.uint64 go.bool) go!"x"))) (Var "b"))) (Val #(W64 3)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (blankPair.ty go.uint64 go.bool)) go!"first"))) (Var "p")) (Val #())) (Val #(W64 4)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParamField.ty go.bool) go!"x"))) (Var "f"))) (Val #(W64 6)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef (blankParamField.ty go.bool) go!"x"))) (Var "f")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParamField.ty go.bool) go!"x"))) (Var "f"))) (Val #(W64 1))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (blankParamField.ty go.bool)))) (Pair (Var "f") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (blankPair.ty go.uint64 go.bool)))) (Pair (Var "p") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (blankParams.ty go.uint64 go.bool)))) (Pair (Var "b") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- Instantiations that differ only in a blank parameter are different types.
+
+    go: generic_blank.go:44:6 -/
+noncomputable def testGenericBlankParamsDistinct.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (Convert (blankParams.ty go.uint64 go.bool) go.any))) (App (Val (GoInstruction (CompositeLiteral (blankParams.ty go.uint64 go.bool)))) (LiteralValue [])))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 (blankParams.ty go.uint64 go.bool)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "x")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok1" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 (blankParams.ty go.bool go.bool)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "x")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok2" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 (blankParams.ty go.uint64 go.uint64)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "x")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok3" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok1")) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok2"))) (Val #false)) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok3"))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok3") (Var "$r1")))))))
+  (App (Val doExecute)
+  (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok2") (Var "$r1")))))))
+  (App (Val doExecute)
+  (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- A method with blank receiver parameters, and a generic function with a
+    blank parameter, keep each argument at its position.
+
+    go: generic_blank.go:54:6 -/
+noncomputable def testGenericBlankReceiver.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (blankPair.ty go.uint64 go.bool) go!"asAny"))) (App (Val (GoInstruction (CompositeLiteral (blankPair.ty go.uint64 go.bool)))) (LiteralValue []))) (Val #()))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 (blankPair.ty go.uint64 go.bool)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "x")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok1" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 (blankPair.ty go.bool go.bool)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "x")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok2" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 (blankPair.ty go.uint64 go.uint64)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "x")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok3" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (Val #true)
+  (App (App (Val (GoInstruction (FuncResolve blankFirst [go.bool, go.uint64]))) (Val #())) (Var "$a0")))
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 (blankPair.ty go.bool go.uint64)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "y")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok4" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok1")) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok2"))) (Val #false)) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok3"))) (Val #false)) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok4")) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok4") (Var "$r1")))))))
+  (App (Val doExecute)
+  (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "y") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok3") (Var "$r1")))))))
+  (App (Val doExecute)
+  (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok2") (Var "$r1")))))))
+  (App (Val doExecute)
+  (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: generic_interface.go:7:6 -/
@@ -16218,6 +16459,133 @@ attribute [instance] Pair.TypeAssumptions.type_repr
   Pair.TypeAssumptions.method_set
   Pair.TypeAssumptions.ptr_method_set
 
+structure blankParams [GooseExts] («_#tp0» «_#tp1» : Type) where
+  mk ::
+  x' : w64
+
+noncomputable instance blankParams.zero_val [GooseExts] {«_#tp0» «_#tp1» : Type} [ZeroVal «_#tp0»] [ZeroVal «_#tp1»] : ZeroVal (blankParams «_#tp0» «_#tp1») :=
+  ⟨blankParams.mk zeroValDef⟩
+
+@[reducible] noncomputable def blankParams.fieldsUnsealed [GooseExts] [GoGlobalContext] («_#tp0» «_#tp1» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"x" go.uint64)]
+
+@[irreducible] noncomputable def blankParams.fields [GooseExts] [GoGlobalContext] («_#tp0» «_#tp1» : go.GoType) : List go.field_decl :=
+  (blankParams.fieldsUnsealed «_#tp0» «_#tp1»)
+
+noncomputable instance equals_unfold_blankParams [GooseExts] [GoGlobalContext] («_#tp0» «_#tp1» : go.GoType) :
+    EqualsUnfold (blankParams.fields «_#tp0» «_#tp1») (blankParams.fieldsUnsealed «_#tp0» «_#tp1») :=
+  ⟨by unfold blankParams.fields; rfl⟩
+
+@[reducible] noncomputable def blankParams.underlying [GooseExts] [GoGlobalContext] («_#tp0» : go.GoType) («_#tp1» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (blankParams.fields «_#tp0» «_#tp1»))
+
+class blankParams.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : ∀ («_#tp0» «_#tp1» : go.GoType) («_#tp0'» «_#tp1'» : Type) [ZeroVal «_#tp0'»] [TypeRepr «_#tp0» «_#tp0'»] [ZeroVal «_#tp1'»] [TypeRepr «_#tp1» «_#tp1'»], go.TypeReprUnderlying (blankParams.underlying «_#tp0» «_#tp1») (blankParams «_#tp0'» «_#tp1'»)
+  underlying : ∀ («_#tp0» «_#tp1» : go.GoType), go.UnderlyingDirectedEq (blankParams.ty «_#tp0» «_#tp1») (blankParams.underlying «_#tp0» «_#tp1»)
+  get_x : ∀ («_#tp0» «_#tp1» : go.GoType) («_#tp0'» «_#tp1'» : Type) (x : (blankParams «_#tp0'» «_#tp1'»)), go.IsGoStepPureDetTagged under (StructFieldGet (blankParams.underlying «_#tp0» «_#tp1») go!"x") #x (Val #(x.x'))
+  set_x : ∀ («_#tp0» «_#tp1» : go.GoType) («_#tp0'» «_#tp1'» : Type) (x : (blankParams «_#tp0'» «_#tp1'»)) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet (blankParams.underlying «_#tp0» «_#tp1») go!"x") (PairV #x #y) (Val #(({ x with x' := y } : (blankParams «_#tp0'» «_#tp1'»))))
+  method_set : ∀ («_#tp0» «_#tp1» : go.GoType), go.MethodSetIs (blankParams.ty «_#tp0» «_#tp1») []
+  ptr_method_set : ∀ («_#tp0» «_#tp1» : go.GoType), go.MethodSetIs (go.GoType.PointerType (blankParams.ty «_#tp0» «_#tp1»)) []
+
+attribute [instance] blankParams.TypeAssumptions.type_repr
+  blankParams.TypeAssumptions.underlying
+  blankParams.TypeAssumptions.get_x
+  blankParams.TypeAssumptions.set_x
+  blankParams.TypeAssumptions.method_set
+  blankParams.TypeAssumptions.ptr_method_set
+
+structure blankParamField [GooseExts] («_#tp0» : Type) where
+  mk ::
+  «_#0'» : w64
+  x' : w64
+
+noncomputable instance blankParamField.zero_val [GooseExts] {«_#tp0» : Type} [ZeroVal «_#tp0»] : ZeroVal (blankParamField «_#tp0») :=
+  ⟨blankParamField.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def blankParamField.fieldsUnsealed [GooseExts] [GoGlobalContext] («_#tp0» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"_#0" go.uint64),
+(go.field_decl.FieldDecl go!"x" go.uint64)]
+
+@[irreducible] noncomputable def blankParamField.fields [GooseExts] [GoGlobalContext] («_#tp0» : go.GoType) : List go.field_decl :=
+  (blankParamField.fieldsUnsealed «_#tp0»)
+
+noncomputable instance equals_unfold_blankParamField [GooseExts] [GoGlobalContext] («_#tp0» : go.GoType) :
+    EqualsUnfold (blankParamField.fields «_#tp0») (blankParamField.fieldsUnsealed «_#tp0») :=
+  ⟨by unfold blankParamField.fields; rfl⟩
+
+@[reducible] noncomputable def blankParamField.underlying [GooseExts] [GoGlobalContext] («_#tp0» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (blankParamField.fields «_#tp0»))
+
+class blankParamField.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : ∀ («_#tp0» : go.GoType) («_#tp0'» : Type) [ZeroVal «_#tp0'»] [TypeRepr «_#tp0» «_#tp0'»], go.TypeReprUnderlying (blankParamField.underlying «_#tp0») (blankParamField «_#tp0'»)
+  underlying : ∀ («_#tp0» : go.GoType), go.UnderlyingDirectedEq (blankParamField.ty «_#tp0») (blankParamField.underlying «_#tp0»)
+  «get__#0» : ∀ («_#tp0» : go.GoType) («_#tp0'» : Type) (x : (blankParamField «_#tp0'»)), go.IsGoStepPureDetTagged under (StructFieldGet (blankParamField.underlying «_#tp0») go!"_#0") #x (Val #(x.«_#0'»))
+  «set__#0» : ∀ («_#tp0» : go.GoType) («_#tp0'» : Type) (x : (blankParamField «_#tp0'»)) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet (blankParamField.underlying «_#tp0») go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : (blankParamField «_#tp0'»))))
+  get_x : ∀ («_#tp0» : go.GoType) («_#tp0'» : Type) (x : (blankParamField «_#tp0'»)), go.IsGoStepPureDetTagged under (StructFieldGet (blankParamField.underlying «_#tp0») go!"x") #x (Val #(x.x'))
+  set_x : ∀ («_#tp0» : go.GoType) («_#tp0'» : Type) (x : (blankParamField «_#tp0'»)) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet (blankParamField.underlying «_#tp0») go!"x") (PairV #x #y) (Val #(({ x with x' := y } : (blankParamField «_#tp0'»))))
+  method_set : ∀ («_#tp0» : go.GoType), go.MethodSetIs (blankParamField.ty «_#tp0») []
+  ptr_method_set : ∀ («_#tp0» : go.GoType), go.MethodSetIs (go.GoType.PointerType (blankParamField.ty «_#tp0»)) []
+
+attribute [instance] blankParamField.TypeAssumptions.type_repr
+  blankParamField.TypeAssumptions.underlying
+  blankParamField.TypeAssumptions.«get__#0»
+  blankParamField.TypeAssumptions.«set__#0»
+  blankParamField.TypeAssumptions.get_x
+  blankParamField.TypeAssumptions.set_x
+  blankParamField.TypeAssumptions.method_set
+  blankParamField.TypeAssumptions.ptr_method_set
+
+structure blankPair [GooseExts] (A B : Type) where
+  mk ::
+  a' : A
+  b' : B
+
+noncomputable instance blankPair.zero_val [GooseExts] {A B : Type} [ZeroVal A] [ZeroVal B] : ZeroVal (blankPair A B) :=
+  ⟨blankPair.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def blankPair.fieldsUnsealed [GooseExts] [GoGlobalContext] (A B : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"a" A),
+(go.field_decl.FieldDecl go!"b" B)]
+
+@[irreducible] noncomputable def blankPair.fields [GooseExts] [GoGlobalContext] (A B : go.GoType) : List go.field_decl :=
+  (blankPair.fieldsUnsealed A B)
+
+noncomputable instance equals_unfold_blankPair [GooseExts] [GoGlobalContext] (A B : go.GoType) :
+    EqualsUnfold (blankPair.fields A B) (blankPair.fieldsUnsealed A B) :=
+  ⟨by unfold blankPair.fields; rfl⟩
+
+@[reducible] noncomputable def blankPair.underlying [GooseExts] [GoGlobalContext] (A : go.GoType) (B : go.GoType) : go.GoType :=
+  (go.GoType.StructType (blankPair.fields A B))
+
+class blankPair.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : ∀ (A B : go.GoType) (A' B' : Type) [ZeroVal A'] [TypeRepr A A'] [ZeroVal B'] [TypeRepr B B'], go.TypeReprUnderlying (blankPair.underlying A B) (blankPair A' B')
+  underlying : ∀ (A B : go.GoType), go.UnderlyingDirectedEq (blankPair.ty A B) (blankPair.underlying A B)
+  get_a : ∀ (A B : go.GoType) (A' B' : Type) (x : (blankPair A' B')), go.IsGoStepPureDetTagged under (StructFieldGet (blankPair.underlying A B) go!"a") #x (Val #(x.a'))
+  set_a : ∀ (A B : go.GoType) (A' B' : Type) (x : (blankPair A' B')) (y : A'), go.IsGoStepPureDetTagged under (StructFieldSet (blankPair.underlying A B) go!"a") (PairV #x #y) (Val #(({ x with a' := y } : (blankPair A' B'))))
+  get_b : ∀ (A B : go.GoType) (A' B' : Type) (x : (blankPair A' B')), go.IsGoStepPureDetTagged under (StructFieldGet (blankPair.underlying A B) go!"b") #x (Val #(x.b'))
+  set_b : ∀ (A B : go.GoType) (A' B' : Type) (x : (blankPair A' B')) (y : B'), go.IsGoStepPureDetTagged under (StructFieldSet (blankPair.underlying A B) go!"b") (PairV #x #y) (Val #(({ x with b' := y } : (blankPair A' B'))))
+  method_set : ∀ (A B : go.GoType), go.MethodSetIs (blankPair.ty A B) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.asAny", (some (go.signature.Signature [] false [go.any]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.first", (some (go.signature.Signature [] false [A])))]
+  ptr_method_set : ∀ (A B : go.GoType), go.MethodSetIs (go.GoType.PointerType (blankPair.ty A B)) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.asAny", (some (go.signature.Signature [] false [go.any]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.first", (some (go.signature.Signature [] false [A])))]
+  asAny_unfold : ∀ (A B : go.GoType), MethodUnfold (blankPair.ty A B) go!"asAny" (blankPair.asAny.impl A B)
+  first_unfold : ∀ (A B : go.GoType), MethodUnfold (blankPair.ty A B) go!"first" (blankPair.first.impl A B)
+  ptr_asAny_unfold : ∀ (A B : go.GoType), MethodUnfold (go.GoType.PointerType (blankPair.ty A B)) go!"asAny" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (blankPair.ty A B) go!"asAny"))) (App (Val (GoInstruction (GoLoad (blankPair.ty A B)))) (Var "$r"))))
+  ptr_first_unfold : ∀ (A B : go.GoType), MethodUnfold (go.GoType.PointerType (blankPair.ty A B)) go!"first" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (blankPair.ty A B) go!"first"))) (App (Val (GoInstruction (GoLoad (blankPair.ty A B)))) (Var "$r"))))
+
+attribute [instance] blankPair.TypeAssumptions.type_repr
+  blankPair.TypeAssumptions.underlying
+  blankPair.TypeAssumptions.get_a
+  blankPair.TypeAssumptions.set_a
+  blankPair.TypeAssumptions.get_b
+  blankPair.TypeAssumptions.set_b
+  blankPair.TypeAssumptions.method_set
+  blankPair.TypeAssumptions.ptr_method_set
+  blankPair.TypeAssumptions.asAny_unfold
+  blankPair.TypeAssumptions.first_unfold
+  blankPair.TypeAssumptions.ptr_asAny_unfold
+  blankPair.TypeAssumptions.ptr_first_unfold
+
 structure renamedParams [GooseExts] (Val' T Index' : Type) where
   mk ::
   v' : Val'
@@ -18245,6 +18613,9 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   namedFloat64_instance : namedFloat64.TypeAssumptions
   Editor_instance : Editor.TypeAssumptions
   Pair_instance : Pair.TypeAssumptions
+  blankParams_instance : blankParams.TypeAssumptions
+  blankParamField_instance : blankParamField.TypeAssumptions
+  blankPair_instance : blankPair.TypeAssumptions
   renamedParams_instance : renamedParams.TypeAssumptions
   Uint32_instance : Uint32.TypeAssumptions
   geometryInterface_instance : geometryInterface.TypeAssumptions
@@ -18418,6 +18789,10 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   failing_testFunctionOrdering_unfold : FuncUnfold failing_testFunctionOrdering [] failing_testFunctionOrdering.impl
   storeAndReturn_unfold : FuncUnfold storeAndReturn [] storeAndReturn.impl
   failing_testArgumentOrder_unfold : FuncUnfold failing_testArgumentOrder [] failing_testArgumentOrder.impl
+  blankFirst_unfold : ∀ (T «_#tp1» : go.GoType), FuncUnfold blankFirst [T, «_#tp1»] (blankFirst.impl T «_#tp1»)
+  testGenericBlankParams_unfold : FuncUnfold testGenericBlankParams [] testGenericBlankParams.impl
+  testGenericBlankParamsDistinct_unfold : FuncUnfold testGenericBlankParamsDistinct [] testGenericBlankParamsDistinct.impl
+  testGenericBlankReceiver_unfold : FuncUnfold testGenericBlankReceiver [] testGenericBlankReceiver.impl
   genericAnyArg_unfold : FuncUnfold genericAnyArg [] genericAnyArg.impl
   genericToAny_unfold : ∀ (T : go.GoType), FuncUnfold genericToAny [T] (genericToAny.impl T)
   genericSliceOfAny_unfold : ∀ (T : go.GoType), FuncUnfold genericSliceOfAny [T] (genericSliceOfAny.impl T)
@@ -18742,6 +19117,9 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.namedFloat64_instance
   Assumptions.Editor_instance
   Assumptions.Pair_instance
+  Assumptions.blankParams_instance
+  Assumptions.blankParamField_instance
+  Assumptions.blankPair_instance
   Assumptions.renamedParams_instance
   Assumptions.Uint32_instance
   Assumptions.geometryInterface_instance
@@ -18915,6 +19293,10 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.failing_testFunctionOrdering_unfold
   Assumptions.storeAndReturn_unfold
   Assumptions.failing_testArgumentOrder_unfold
+  Assumptions.blankFirst_unfold
+  Assumptions.testGenericBlankParams_unfold
+  Assumptions.testGenericBlankParamsDistinct_unfold
+  Assumptions.testGenericBlankReceiver_unfold
   Assumptions.genericAnyArg_unfold
   Assumptions.genericToAny_unfold
   Assumptions.genericSliceOfAny_unfold

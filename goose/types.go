@@ -23,9 +23,9 @@ func (ctx *Ctx) typeDecl(spec *ast.TypeSpec) {
 		var typeParams []string
 		var typeParamsList glang.ListExpr
 		if tps := namedType.TypeParams(); tps != nil {
-			for i := range tps.Len() {
-				typeParams = append(typeParams, tps.At(i).Obj().Name())
-				typeParamsList = append(typeParamsList, glang.TermIdent(tps.At(i).Obj().Name()))
+			typeParams = typeParamNames(tps)
+			for _, p := range typeParams {
+				typeParamsList = append(typeParamsList, glang.TermIdent(p))
 			}
 		}
 		ctx.out.typeNamedDecls = append(ctx.out.typeNamedDecls, glang.TypeDecl{
@@ -53,11 +53,7 @@ func (ctx *Ctx) typeDecl(spec *ast.TypeSpec) {
 		if named, ok := typ.(*types.Named); ok {
 			var typeStr glang.Expr = glang.VerbatimExpr("go.type")
 			if tps := named.TypeParams(); tps != nil && tps.Len() > 0 {
-				var params []string
-				for i := 0; i < tps.Len(); i++ {
-					params = append(params, tps.At(i).Obj().Name())
-				}
-				typeStr = glang.GenericTypeExpr{Params: params}
+				typeStr = glang.GenericTypeExpr{Params: typeParamNames(tps)}
 			}
 			ctx.out.typeAliasDecls = append(ctx.out.typeAliasDecls, glang.AxiomDecl{
 				DeclName: glang.TypeImpl(glang.ToIdent(typeName)),
@@ -75,9 +71,7 @@ func (ctx *Ctx) typeDecl(spec *ast.TypeSpec) {
 func (ctx *Ctx) aliasDecl(spec *ast.TypeSpec, alias *types.Alias) (d glang.TypeDecl) {
 	d = glang.TypeDecl{Name: spec.Name.Name, Alias: true}
 	if tps := alias.TypeParams(); tps != nil {
-		for i := range tps.Len() {
-			d.TypeParams = append(d.TypeParams, tps.At(i).Obj().Name())
-		}
+		d.TypeParams = typeParamNames(tps)
 	}
 	if ctx.filter.GetAction(spec.Name.Name) != declfilter.Translate {
 		defer func() {
@@ -313,7 +307,7 @@ func (ctx *Ctx) glangType(n locatable, t types.Type) glang.Expr {
 		}
 		return glang.CallExpr{MethodName: glang.TermIdent(glang.TypeImpl(a.name)), Args: args}
 	case *types.TypeParam:
-		return glang.TermIdent(t.Obj().Name())
+		return glang.TermIdent(typeParamName(t))
 	case *types.Basic:
 		return ctx.basicType(t)
 	case *types.Pointer:

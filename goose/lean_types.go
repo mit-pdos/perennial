@@ -60,13 +60,10 @@ func leanForall(binders string, body string) string {
 
 func (ctx *Ctx) namedTypeParams(spec *ast.TypeSpec) []string {
 	namedType := ctx.typeOf(spec.Name).(*types.Named)
-	var params []string
 	if tps := namedType.TypeParams(); tps != nil {
-		for i := range tps.Len() {
-			params = append(params, tps.At(i).Obj().Name())
-		}
+		return typeParamNames(tps)
 	}
-	return params
+	return nil
 }
 
 // leanApplied renders `f a1 ... an` (with f and ai identifiers)
@@ -237,8 +234,8 @@ func (ctx *Ctx) namedTypeLeanPropClassDecl(spec *ast.TypeSpec) typeAssumptionsDe
 	var params []string
 	if t.TypeParams() != nil {
 		var targs []types.Type
+		params = typeParamNames(t.TypeParams())
 		for i := range t.TypeParams().Len() {
-			params = append(params, t.TypeParams().At(i).Obj().Name())
 			targs = append(targs, t.TypeParams().At(i))
 		}
 		inst, _ := types.Instantiate(nil, t, targs, false)
@@ -601,9 +598,9 @@ func (ctx *Ctx) toLeanTypeP(l locatable, t types.Type, primed bool) string {
 		return baseName
 	case *types.TypeParam:
 		if primed {
-			return glang.LeanIdent(glang.TypeParamValue(t.String()))
+			return glang.LeanIdent(glang.TypeParamValue(typeParamName(t)))
 		}
-		return glang.LeanIdent(t.String())
+		return glang.LeanIdent(typeParamName(t))
 	case *types.Struct:
 		if t.NumFields() == 0 {
 			return "Unit"
@@ -639,14 +636,7 @@ func (ctx *Ctx) leanPackagePropClass(typeSpecs []*ast.TypeSpec) string {
 		if ctx.filter.GetAction(name) == declfilter.Axiomatize {
 			continue
 		}
-		var params []string
-		if f.Type.TypeParams != nil {
-			for _, p := range f.Type.TypeParams.List {
-				for _, name := range p.Names {
-					params = append(params, name.Name)
-				}
-			}
-		}
+		params := ctx.typeParamList(f.Type.TypeParams)
 		var typeArgs []string
 		for _, p := range params {
 			typeArgs = append(typeArgs, glang.LeanIdent(p))

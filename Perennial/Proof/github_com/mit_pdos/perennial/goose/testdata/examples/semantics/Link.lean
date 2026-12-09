@@ -70,6 +70,9 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testFallthroughReturn
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testFloat64ConstExprIsConst
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testFloatIncDec
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankParams
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankParamsDistinct
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankReceiver
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericRenamedParams
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericRenamedParamsDistinct
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericToInterface
@@ -372,6 +375,15 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testF
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testFloatIncDec : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testFloatIncDec.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testFloatIncDec.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testGenericBlankParams : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankParams.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankParams.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testGenericBlankParamsDistinct : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankParamsDistinct.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankParamsDistinct.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testGenericBlankReceiver : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankReceiver.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankReceiver.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testGenericRenamedParams : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericRenamedParams.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericRenamedParams.wp_proof

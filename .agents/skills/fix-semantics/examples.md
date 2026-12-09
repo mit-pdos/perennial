@@ -1912,3 +1912,41 @@ so it is fixed with it. Two other bugs found while testing are separate items: b
 
 **Why.** The user approved the plan ("Your fix seems plausible to me, please make sure you have
 comprehensive test cases for it") and chose to fix proofgen on the same branch.
+
+## Case 60 — ACCEPTED: a blank type parameter is named by its position (branch `goose-blank-tparams/2026-12-09`, issue #723)
+
+**Symptom.** Translation wrong, and in one place silently. Every blank type parameter (`_`) was printed
+as the binder `«_»`, so a list with two of them had two binders of one name, and each use referred to
+the last. A generic type, function or interface with two blanks was refused by Lean (`type B[_ any, _
+any]`: "This instance has 1 argument that cannot be inferred"). A method whose receiver names two
+parameters blank was not: `func (p Pair[_, _]) asAny() any { return p }` compiled to `Pair.asAny.impl
+(«_» «_» : go.GoType)` with body `Pair.ty «_» «_»`, the second argument twice, so `asAny` of a
+`Pair[uint64, bool]` boxed a `Pair[bool, bool]`, and a type assertion the model accepts panics in Go.
+
+**Witness.** `type B[_ any, _ any] struct{ X uint64 }` (Code refused); `func (p blankPair[_, _])
+asAny() any { return p }` (accepted, wrong descriptor): `testGenericBlankReceiver`.
+
+**Taken.** `glang.TypeParamName(p, i)`: the i-th parameter of a list, declared `p`, is named `p`, or
+`_#tp<i>` when blank (no Go identifier contains `#`, and no blank struct field is named so). goose
+names every type parameter through it: from `go/types` by `typeParamName(tp)` (`tp.Index()`, the
+position in its own list, the receiver's for a method) and from the AST by `typeParamList`; proofgen
+the same. Names other than `_` are unchanged, so every existing translation regenerates byte for byte.
+Cost: 0 goose branches, 0 semantics rules, about 30 changed lines. Tests: glang unit tests (blank
+names distinct at every position and from every other name, `_0` included; never a Go identifier;
+no binder of a type parameter is a blank field's name `_#i` or projection `_#i'`);
+`unittest/generics/blank_params.go` (one, two and interleaved blanks; receivers blanking some, all
+or none of a type's parameters; a non-struct type, an interface, a field of unnamed struct type, an
+alias, two generic functions; blank parameters beside blank fields, in named and unnamed structs); semantics tests `testGenericBlankParams`, `testGenericBlankParamsDistinct`
+(instantiations differing only in a blank are different types) and `testGenericBlankReceiver` (a blank
+receiver's and a blank function parameter's values keep their arguments' order), proved.
+
+**Not taken.** Naming blanks `_0`, `_1`: a Go parameter may be named `_0`, so `[_0 any, _ any]` would
+collide. Naming them `_#i`, as blank struct fields are (the first version): the trusted review found
+that the value type `«_#0'»` is then the projection of a blank field 0, which proofgen binds beside it
+(`type S[_ any] struct{ _ uint64; X uint64 }`: GeneratedProof refused). Two bugs found while testing are separate items (both refused by Lean, both on `lean`): a
+struct field named like a type parameter (`type Box[A any] struct{ A A }`: the projection `A'` is the
+value type's name), and a field read directly off a value of a generic type that is not a variable (`b.WithFirst().X`,
+`S[bool]{X: 2}.X`: `StructFieldGet Two.ty`, without type arguments).
+
+**Why.** The user asked to fix #723 next, on a branch off #722's, and approved the plan (position names
+`_#i` through one function; tests including the type-assertion check against a wrong fix).
