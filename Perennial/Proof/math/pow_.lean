@@ -18,6 +18,7 @@ public import Perennial.Spec.math.Exp
 public import Perennial.Spec.math.Log
 public import Perennial.Spec.math.Frexp
 public import Perennial.Spec.math.Ldexp
+public import Perennial.Golang.Theory.FloatRound
 public import Perennial.Golang.Theory.Float
 
 @[expose] public section
@@ -67,7 +68,7 @@ local macro "pow_steps" : tactic => `(tactic| repeat' (first
     | (wp_apply wp_float64_mul as %_ -; (try wp_auto))
     | (wp_apply wp_float64_div as %_ -; (try wp_auto))
     | (wp_apply wp_float64_neg as %_ -; (try wp_auto))
-    | (wp_apply wp_ArbitraryInt as %_ -; (try wp_auto))
+    | (wp_apply wp_float64_to_int64 as %_ -; (try wp_auto))
     | (wp_func_call; irevert IH; iapply math.powHide_elim; (iintro #IH); wp_call; (try wp_auto); wp_apply IH as %_ -; (try wp_auto))
     | (wp_for_post; iframe; iexists _, _, _, _, _; iframe)
     | wp_for_post
@@ -137,7 +138,7 @@ theorem math.pow.wp_proof
                 (try wp_auto)
                 wp_apply wp_Frexp as %x1v %xev -
                 (try wp_auto)
-                wp_apply wp_ArbitraryInt as %iv -
+                wp_apply wp_float64_to_int64 as %iv -
                 (try wp_auto)
                 -- the loop `for i := int64(yi); i != 0; i >>= 1`
                 ihave HI : (∃ (a1 ae x1 xe i : w64), "a1" ∷ a1_ptr ↦ a1 ∗ "ae" ∷ ae_ptr ↦ ae ∗

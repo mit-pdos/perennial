@@ -111,7 +111,18 @@ as a value of the type argument, rounded once. gc's explicit `T(c)` rounds throu
 instead (`T(1 + 0x1p-24 + 0x1p-60)` at `float32` is `0x3f800000` in gc, `0x3f800001` here);
 whether that is intended is unresolved (`docs/KNOWN_LIMITATIONS.md`, "Floats").
 
-Float-to-integer conversion is unchanged (`ArbitraryInt`, implementation-defined in Go).
+Float-to-integer conversion `T(x)` (`convert_float64_to_integer`, `convert_float32_to_integer`)
+is precise in range (Upamanyu, 2026-12-09): when `x` is finite and its truncation toward zero
+(`float64Trunc`, `float32Trunc`: `some n`, `none` for NaN and `±∞`) is a value of `T`
+(`go.integerBounds`, the least and greatest values of each integer type), `T(x)` is `T(n)` of the
+untyped integer `n`, as the Go spec says ("the fraction is discarded (truncation towards zero)").
+NaN, `±∞` and a truncation that `T` cannot represent stay arbitrary (`ArbitraryInt` converted to
+`T`), which the spec leaves to the implementation. "Fits" is the only test: a negative fraction
+converted to an unsigned type truncates to `0`, which fits (`uint(-0.5)` is `0`, as gc gives). In
+proofs, `wp_auto` takes the step and leaves its `if`; `float64_to_integer_expr_of_fits` rewrites it
+in range, `wp_float64_to_integer_inrange` is the step before `wp_auto`, and `wp_float64_to_int64`
+is the spec of `int64(x)` for any `x` (`Theory/FloatRound.lean`). The evidence is the `f64toT` and
+`f32toT` vectors of `docs/design/float/` and its `TestFloatToIntTruncates`.
 
 In proofs, each arithmetic operation takes one `wp_apply`: `wp_apply wp_float64_add as %f Hf`
 (likewise `_sub`, `_mul`, `_div`, `_neg` and the `float32` ones), with

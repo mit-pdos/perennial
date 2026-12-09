@@ -1,7 +1,7 @@
 // Package float holds Go evidence for the float rules of the Go semantics
 // (Perennial/Golang/Defn/Predeclared.lean, Float64Semantics and Float32Semantics, over the IEEE
 // 754 definitions of Perennial/Golang/Defn/Float.lean): unary minus (neg_float64, neg_float32),
-// float-to-integer conversions (convert_float64_to_integer), and the sign facts proved in
+// float-to-integer conversions (convert_float64_to_integer: no panic, truncation in range), and the sign facts proved in
 // Perennial/Golang/Theory/Float.lean (lt_zero_false_of_sign_clear, *ToFloat64_sign_clear).
 // Run: go test ./docs/design/float. The differential test of the definitions themselves is
 // gen/ and check.lean (README.md).
@@ -47,6 +47,28 @@ func TestFloatToIntNoPanic(t *testing.T) {
 		sink += int64(uint64(x))
 		sink += int64(int32(x))
 		sink += int64(uint8(x))
+	}
+}
+
+// convert_float64_to_integer, convert_float32_to_integer: T(x) of a finite x whose truncation
+// toward zero fits T is that integer (the spec: "the fraction is discarded"), also for a negative
+// fraction converted to an unsigned type, whose truncation 0 fits. The vectors of gen/ (f64toT,
+// f32toT) check the rule on many more values.
+func TestFloatToIntTruncates(t *testing.T) {
+	negHalf, negOneish, big := -0.5, -0.999, math.Ldexp(1, 63)
+	if uint(negHalf) != 0 || uint8(negOneish) != 0 || uint64(negHalf) != 0 || uint32(float32(negHalf)) != 0 {
+		t.Errorf("negative fraction to unsigned")
+	}
+	if int64(-big) != math.MinInt64 || uint64(big) != 1<<63 || int64(math.Nextafter(big, 0)) != 1<<63-1024 {
+		t.Errorf("2^63")
+	}
+	m128, p127, m25, p25 := -128.9, 127.9, -2.5, 2.5
+	if int8(m128) != -128 || int8(p127) != 127 || int(m25) != -2 || int(p25) != 2 {
+		t.Errorf("int8 bounds, truncation toward zero")
+	}
+	var f32, g32 float32 = -2.75, 65535.5
+	if int32(f32) != -2 || uint16(g32) != 65535 {
+		t.Errorf("float32")
 	}
 }
 

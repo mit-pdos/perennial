@@ -165,6 +165,87 @@ func ints(n uint64) {
 	fmt.Fprintf(w, "u32to64 %x %x\n", m, math.Float64bits(float64(m)))
 }
 
+// f2i64 prints T(x) of the float64 x for every integer type T, as the bits of the result at T's
+// width. For NaN, ±Inf and a truncation T cannot represent, Go's result is implementation-defined
+// (../check.lean counts those lines and does not compare them).
+func f2i64(a uint64) {
+	x := b64(a)
+	fmt.Fprintf(w, "f64toint %x %x\n", a, uint64(int(x)))
+	fmt.Fprintf(w, "f64toint8 %x %x\n", a, uint8(int8(x)))
+	fmt.Fprintf(w, "f64toint16 %x %x\n", a, uint16(int16(x)))
+	fmt.Fprintf(w, "f64toint32 %x %x\n", a, uint32(int32(x)))
+	fmt.Fprintf(w, "f64toint64 %x %x\n", a, uint64(int64(x)))
+	fmt.Fprintf(w, "f64touint %x %x\n", a, uint64(uint(x)))
+	fmt.Fprintf(w, "f64touint8 %x %x\n", a, uint8(x))
+	fmt.Fprintf(w, "f64touint16 %x %x\n", a, uint16(x))
+	fmt.Fprintf(w, "f64touint32 %x %x\n", a, uint32(x))
+	fmt.Fprintf(w, "f64touint64 %x %x\n", a, uint64(x))
+	fmt.Fprintf(w, "f64touintptr %x %x\n", a, uint64(uintptr(x)))
+}
+
+// f2i32 is f2i64 for a float32 x.
+func f2i32(a uint32) {
+	x := b32(a)
+	fmt.Fprintf(w, "f32toint %x %x\n", a, uint64(int(x)))
+	fmt.Fprintf(w, "f32toint8 %x %x\n", a, uint8(int8(x)))
+	fmt.Fprintf(w, "f32toint16 %x %x\n", a, uint16(int16(x)))
+	fmt.Fprintf(w, "f32toint32 %x %x\n", a, uint32(int32(x)))
+	fmt.Fprintf(w, "f32toint64 %x %x\n", a, uint64(int64(x)))
+	fmt.Fprintf(w, "f32touint %x %x\n", a, uint64(uint(x)))
+	fmt.Fprintf(w, "f32touint8 %x %x\n", a, uint8(x))
+	fmt.Fprintf(w, "f32touint16 %x %x\n", a, uint16(x))
+	fmt.Fprintf(w, "f32touint32 %x %x\n", a, uint32(x))
+	fmt.Fprintf(w, "f32touint64 %x %x\n", a, uint64(x))
+	fmt.Fprintf(w, "f32touintptr %x %x\n", a, uint64(uintptr(x)))
+}
+
+// The boundaries of the integer types as float64s: each 2^k (k = 7, 8, 15, 16, 31, 32, 63, 64),
+// the floats next to it, and those ± 0.5 and ± 1 where representable; and fractions around 0
+// and -1 (negative fractions to unsigned types truncate to 0, which fits).
+func f2iEdges64() []uint64 {
+	var xs []float64
+	for _, k := range []int{7, 8, 15, 16, 31, 32, 53, 63, 64} {
+		p := math.Ldexp(1, k)
+		xs = append(xs, p, math.Nextafter(p, 0), math.Nextafter(p, math.Inf(1)), p-0.5, p-1, p+0.5,
+			p-1+0.5, p-1+0.25, p-1+0.75, p+1)
+	}
+	xs = append(xs, 0.5, 0.25, 0.75, 0.999999, 1, 1.5, 2.5, 1e-300, 1e18, 1e19, 1e20, 1e300,
+		math.MaxFloat64, math.SmallestNonzeroFloat64)
+	var r []uint64
+	for _, x := range xs {
+		r = append(r, math.Float64bits(x), math.Float64bits(-x))
+	}
+	r = append(r, 0, 1<<63, 0x7FF0000000000000, 0xFFF0000000000000, 0x7FF8000000000000,
+		0xFFF8000000000000, 0x7FF0000000000001)
+	return r
+}
+
+// f2iEdges32 is f2iEdges64 at float32 (each value rounded to float32).
+func f2iEdges32() []uint32 {
+	var r []uint32
+	for _, a := range f2iEdges64() {
+		r = append(r, math.Float32bits(float32(b64(a))))
+	}
+	return append(r, 0x7FC00001, 0x7F800001, 0x7F7FFFFF, 0xFF7FFFFF)
+}
+
+// A float64 for the conversions: mostly of magnitude below 2^66, with a fraction, sometimes negative.
+func randF2i64(r *rand.Rand) uint64 {
+	if r.Intn(8) == 0 {
+		return rand64(r)
+	}
+	e := uint64(1023 - 4 + r.Intn(70))
+	return uint64(r.Intn(2))<<63 | e<<52 | r.Uint64()&(1<<52-1)
+}
+
+func randF2i32(r *rand.Rand) uint32 {
+	if r.Intn(8) == 0 {
+		return rand32(r)
+	}
+	e := uint32(127 - 4 + r.Intn(70))
+	return uint32(r.Intn(2))<<31 | e<<23 | r.Uint32()&(1<<23-1)
+}
+
 // An integer near a power of two, with a random low part: exercises the rounding of
 // conversions to float64 (ties at 2^54+2, ...).
 func randInt(r *rand.Rand) uint64 {
@@ -212,5 +293,18 @@ func main() {
 		c := rand32(r)
 		bin32(c, related32(r, c))
 		ints(randInt(r))
+	}
+	// the float-to-integer conversions, from a random source of their own (so the vectors above
+	// do not depend on them)
+	for _, a := range f2iEdges64() {
+		f2i64(a)
+	}
+	for _, a := range f2iEdges32() {
+		f2i32(a)
+	}
+	r = rand.New(rand.NewSource(*seed ^ 0x5f21))
+	for i := 0; i < *n; i++ {
+		f2i64(randF2i64(r))
+		f2i32(randF2i32(r))
 	}
 }

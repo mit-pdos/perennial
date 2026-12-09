@@ -12,7 +12,12 @@ Rounding to `float64` between representable bounds, and the exact conversion of 
   `roundRat_between_int`;
 * the integers of magnitude at most `2 ^ 53` are representable (`rep_natCast_le`), and the
   conversion of such an integer to `float64` (`ratToFloat64`, `int64ToFloat64`: Go's `float64(n)`)
-  decodes to it exactly (`decode_ratToFloat64_int`, `decode_int64ToFloat64`).
+  decodes to it exactly (`decode_ratToFloat64_int`, `decode_int64ToFloat64`);
+* **float-to-integer conversions**: `T(x)` of a float whose truncation fits `T` is `T(n)` of the
+  untyped integer `n` (`wp_float64_to_integer_inrange`, `float64_to_integer_expr_of_fits`, and
+  their `float32` versions), the spec of `int64(x)` (`wp_float64_to_int64`), and the truncation
+  of `Ceil`'s result (`float64Trunc_ceil`), with `int64(math.Ceil(d.Seconds()))`'s bounds
+  (`float64Trunc_ceil_seconds`).
 -/
 module
 
@@ -411,6 +416,213 @@ theorem float64Add_between_int {x y f : w64} {sx sy : Bool} {mx my : Rat}
   · obtain ⟨s, m, hr, hrep, hm1, hm2⟩ := roundRat_between_int hlo hhi hs h1 h2
     rw [hr] at hf
     exact ⟨s, m, decode_of_encodes_rep hrep hf, hm1, hm2⟩
+
+end ieee754
+
+
+/-! ## Float-to-integer conversions
+
+`T(x)` of a `float64` (`float32`) `x` to an integer type `T` steps
+(`go.convert_float64_to_integer`) to `T(n)` of the untyped integer `n` when `x` is finite and its
+truncation toward zero `n` (`float64Trunc x = some n`) is a value of `T` (`go.integerBounds`), and
+to an arbitrary value of `T` otherwise. `wp_auto` takes that step and leaves its `if`;
+`float64_to_integer_expr_of_fits` rewrites it in range, and `wp_float64_to_int64` is the spec of
+the whole `if` at `int64`. -/
+
+theorem float64Trunc_of_decode {x : w64} {s : Bool} {m : Rat}
+    (h : binary64.decode x = .finite s m) :
+    float64Trunc x = some (if s then -m.floor else m.floor) := by
+  simp [float64Trunc, h]
+
+theorem float32Trunc_of_decode {x : w32} {s : Bool} {m : Rat}
+    (h : binary32.decode x = .finite s m) :
+    float32Trunc x = some (if s then -m.floor else m.floor) := by
+  simp [float32Trunc, h]
+
+namespace go
+
+theorem integerBounds_int64 : go.integerBounds go.int64 = (-2 ^ 63, 2 ^ 63 - 1) := by
+  simp [go.integerBounds, go.int8, go.int16, go.int32, go.int64]
+theorem integerBounds_int : go.integerBounds go.int = (-2 ^ 63, 2 ^ 63 - 1) := by
+  simp [go.integerBounds, go.int8, go.int16, go.int32, go.int64, go.int]
+theorem integerBounds_int32 : go.integerBounds go.int32 = (-2 ^ 31, 2 ^ 31 - 1) := by
+  simp [go.integerBounds, go.int8, go.int16, go.int32]
+theorem integerBounds_int16 : go.integerBounds go.int16 = (-2 ^ 15, 2 ^ 15 - 1) := by
+  simp [go.integerBounds, go.int8, go.int16]
+theorem integerBounds_int8 : go.integerBounds go.int8 = (-2 ^ 7, 2 ^ 7 - 1) := by
+  simp [go.integerBounds]
+theorem integerBounds_uint64 : go.integerBounds go.uint64 = (0, 2 ^ 64 - 1) := by
+  simp [go.integerBounds, go.int8, go.int16, go.int32, go.int64, go.int, go.uint8, go.uint16,
+    go.uint32, go.uint64]
+theorem integerBounds_uint : go.integerBounds go.uint = (0, 2 ^ 64 - 1) := by
+  simp [go.integerBounds, go.int8, go.int16, go.int32, go.int64, go.int, go.uint8, go.uint16,
+    go.uint32, go.uint64, go.uint]
+theorem integerBounds_uintptr : go.integerBounds go.uintptr = (0, 2 ^ 64 - 1) := by
+  simp [go.integerBounds, go.int8, go.int16, go.int32, go.int64, go.int, go.uint8, go.uint16,
+    go.uint32, go.uint64, go.uint, go.uintptr]
+theorem integerBounds_uint32 : go.integerBounds go.uint32 = (0, 2 ^ 32 - 1) := by
+  simp [go.integerBounds, go.int8, go.int16, go.int32, go.int64, go.int, go.uint8, go.uint16,
+    go.uint32]
+theorem integerBounds_uint16 : go.integerBounds go.uint16 = (0, 2 ^ 16 - 1) := by
+  simp [go.integerBounds, go.int8, go.int16, go.int32, go.int64, go.int, go.uint8, go.uint16]
+theorem integerBounds_uint8 : go.integerBounds go.uint8 = (0, 2 ^ 8 - 1) := by
+  simp [go.integerBounds, go.int8, go.int16, go.int32, go.int64, go.int, go.uint8]
+
+end go
+
+section convert
+variable [GooseExts] [GoGlobalContext]
+
+/-- The step of `T(x)` (`go.convert_float64_to_integer`) for an `x` whose truncation `n` is a
+value of `T`: `T(n)` of the untyped integer `n`. -/
+theorem float64_to_integer_expr_of_fits {t : go.GoType} {v : w64} {n : Int}
+    (h : float64Trunc v = some n) (hlo : (go.integerBounds t).1 ≤ n)
+    (hhi : n ≤ (go.integerBounds t).2) :
+    (if (float64Trunc v).any (fun n => (go.integerBounds t).1 ≤ n ∧ n ≤ (go.integerBounds t).2) then
+        App (Val (GoInstruction (Convert go.untypedInt t))) #((float64Trunc v).getD 0)
+      else App (Val (GoInstruction (Convert go.uint64 t))) ArbitraryInt : Expr) =
+      App (Val (GoInstruction (Convert go.untypedInt t))) #n := by
+  simp [h, hlo, hhi]
+
+theorem float32_to_integer_expr_of_fits {t : go.GoType} {v : w32} {n : Int}
+    (h : float32Trunc v = some n) (hlo : (go.integerBounds t).1 ≤ n)
+    (hhi : n ≤ (go.integerBounds t).2) :
+    (if (float32Trunc v).any (fun n => (go.integerBounds t).1 ≤ n ∧ n ≤ (go.integerBounds t).2) then
+        App (Val (GoInstruction (Convert go.untypedInt t))) #((float32Trunc v).getD 0)
+      else App (Val (GoInstruction (Convert go.uint64 t))) ArbitraryInt : Expr) =
+      App (Val (GoInstruction (Convert go.untypedInt t))) #n := by
+  simp [h, hlo, hhi]
+
+end convert
+
+section wp
+open Iris Iris.BI Iris.ProgramLogic
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [GoSemanticsFunctions] [go.PreSemantics]
+variable {s : Stuckness} {E : CoPset}
+
+/-- **`T(x)` of a float in range** (`T` any integer type): when the truncation `n` of `x`
+is a value of `T`, `T(x)` is `T(n)` of the untyped integer `n` (for instance `#(W64 n)` at
+`int64`). For use before `wp_auto` takes the conversion's step (after it, rewrite with
+`float64_to_integer_expr_of_fits`). -/
+theorem wp_float64_to_integer_inrange (t : go.GoType) [go.IsInteger t] {v : w64} {n : Int}
+    (h : float64Trunc v = some n) (hlo : (go.integerBounds t).1 ≤ n)
+    (hhi : n ≤ (go.integerBounds t).2) (Φ : val → IProp GF) :
+    WP (App (Val (GoInstruction (Convert go.untypedInt t))) (Val #n)) @ s; E {{ Φ }} ⊢
+      WP (App (Val (GoInstruction (Convert go.float64 t))) (Val #v)) @ s; E {{ Φ }} := by
+  have hstep := go.tagged_steps _ _ _ _ (go.convert_float64_to_integer t v)
+  rw [float64_to_integer_expr_of_fits h hlo hhi] at hstep
+  have hw := (pure_wp_go_step_det (Convert go.float64 t) #v _).pure_wp_wp s E Φ [] (by simp)
+  simp only [EctxItemLanguage.fill_nil] at hw
+  iintro H
+  iapply hw
+  inext
+  iintro _
+  iexact H
+
+theorem wp_float32_to_integer_inrange (t : go.GoType) [go.IsInteger t] {v : w32} {n : Int}
+    (h : float32Trunc v = some n) (hlo : (go.integerBounds t).1 ≤ n)
+    (hhi : n ≤ (go.integerBounds t).2) (Φ : val → IProp GF) :
+    WP (App (Val (GoInstruction (Convert go.untypedInt t))) (Val #n)) @ s; E {{ Φ }} ⊢
+      WP (App (Val (GoInstruction (Convert go.float32 t))) (Val #v)) @ s; E {{ Φ }} := by
+  have hstep := go.tagged_steps _ _ _ _ (go.convert_float32_to_integer t v)
+  rw [float32_to_integer_expr_of_fits h hlo hhi] at hstep
+  have hw := (pure_wp_go_step_det (Convert go.float32 t) #v _).pure_wp_wp s E Φ [] (by simp)
+  simp only [EctxItemLanguage.fill_nil] at hw
+  iintro H
+  iapply hw
+  inext
+  iintro _
+  iexact H
+
+/-- **`int64(x)` of a `float64`**, the expression `wp_auto` leaves after the conversion's step:
+some `int64`, which is the truncation `n` of `x` whenever `n` fits. Use as
+`wp_apply wp_float64_to_int64 as %i Hi`. -/
+theorem wp_float64_to_int64 (v : w64) :
+    {{ (True : IProp GF) }}
+      (if (float64Trunc v).any
+          (fun n => (go.integerBounds go.int64).1 ≤ n ∧ n ≤ (go.integerBounds go.int64).2) then
+        App (Val (GoInstruction (Convert go.untypedInt go.int64))) #((float64Trunc v).getD 0)
+      else App (Val (GoInstruction (Convert go.uint64 go.int64))) ArbitraryInt : Expr) @ s; E
+    {{ (x : w64), RET #x;
+      ⌜∀ n, float64Trunc v = some n → -2 ^ 63 ≤ n → n < 2 ^ 63 → x = W64 n⌝ }} := by
+  iintro %Φ _ HΦ
+  by_cases hc : ∃ n, float64Trunc v = some n ∧ -2 ^ 63 ≤ n ∧ n < 2 ^ 63
+  · obtain ⟨n, hn, hlo, hhi⟩ := hc
+    rw [float64_to_integer_expr_of_fits hn (by rw [go.integerBounds_int64]; exact hlo)
+      (by rw [go.integerBounds_int64]; simp only; omega)]
+    wp_auto
+    iapply HΦ
+    ipureintro
+    intro n' hn' _ _
+    rw [hn] at hn'
+    cases hn'
+    rfl
+  · have hfalse : (float64Trunc v).any
+        (fun n => (go.integerBounds go.int64).1 ≤ n ∧ n ≤ (go.integerBounds go.int64).2) = false := by
+      rw [go.integerBounds_int64]
+      cases h : float64Trunc v with
+      | none => rfl
+      | some n =>
+        simp only [Option.any_some, decide_eq_false_iff_not]
+        intro ⟨h1, h2⟩
+        exact hc ⟨n, h, h1, by omega⟩
+    rw [hfalse]
+    simp only [Bool.false_eq_true, ite_false]
+    wp_apply wp_ArbitraryInt as %x _
+    iapply HΦ
+    ipureintro
+    intro n hn hlo hhi
+    exact absurd ⟨n, hn, hlo, hhi⟩ hc
+
+end wp
+
+namespace ieee754
+open binary64
+
+/-- The truncation of `Ceil`'s result (`decode y = (decode x).ceil`) for a finite `x` of value `q`
+is `⌈q⌉`. -/
+theorem float64Trunc_ceil {x y : w64} {s : Bool} {m : Rat} (hx : binary64.decode x = .finite s m)
+    (hy : binary64.decode y = (binary64.decode x).ceil) :
+    float64Trunc y = some (signed s m).ceil := by
+  rw [hx] at hy
+  simp only [FloatValue.ceil] at hy
+  rw [float64Trunc_of_decode hy]
+  cases s
+  · simp [signed, Rat.floor_intCast]
+  · simp only [ite_true, Rat.floor_intCast, signed]
+    rw [Rat.ceil_eq_neg_floor_neg, Rat.neg_neg]
+
+/-- **`int64(math.Ceil(d.Seconds()))`, as integers.** For `0 ≤ d < 2 ^ 63` (nanoseconds) and a
+`float64` `f` of value `q` between `sec = d / 10⁹` and `sec + 1`, and exactly `sec` when `d` is a
+whole number of seconds (`time.Duration.Seconds`'s spec), the truncation `k` of `Ceil(f)`
+(`decode y = (decode f).ceil`) is between `sec` and `⌈d / 10⁹⌉`, and fits `int64`
+(so `int64(y)` is `W64 k`, `wp_float64_to_int64`). -/
+theorem float64Trunc_ceil_seconds {d : Int} {f y : w64} {s : Bool} {m : Rat}
+    (hd : 0 ≤ d) (hdmax : d < 2 ^ 63) (hf : binary64.decode f = .finite s m)
+    (h1 : ((d.tdiv 1000000000 : Int) : Rat) ≤ signed s m)
+    (h2 : signed s m ≤ ((d.tdiv 1000000000 : Int) : Rat) + 1)
+    (h3 : d.tmod 1000000000 = 0 → signed s m = ((d.tdiv 1000000000 : Int) : Rat))
+    (hy : binary64.decode y = (binary64.decode f).ceil) :
+    ∃ k, float64Trunc y = some k ∧ d.tdiv 1000000000 ≤ k ∧ k ≤ (d + 999999999) / 1000000000 ∧
+      -2 ^ 63 ≤ k ∧ k < 2 ^ 63 := by
+  refine ⟨_, float64Trunc_ceil hf hy, ?_⟩
+  have hc1 : d.tdiv 1000000000 ≤ (signed s m).ceil := by
+    have : (((d.tdiv 1000000000 : Int)) : Rat) ≤ (((signed s m).ceil : Int) : Rat) :=
+      Rat.le_trans h1 Rat.le_ceil
+    exact Rat.intCast_le_intCast.mp this
+  have hc2 : (signed s m).ceil ≤ d.tdiv 1000000000 + 1 := by
+    rw [Rat.ceil_le_iff, Rat.intCast_add, Rat.intCast_one]; exact h2
+  have hdiv : d.tdiv 1000000000 = d / 1000000000 := Int.tdiv_eq_ediv_of_nonneg hd
+  have hmod : d.tmod 1000000000 = d % 1000000000 := Int.tmod_eq_emod_of_nonneg hd
+  refine ⟨hc1, ?_, by omega, by omega⟩
+  by_cases hr : d % 1000000000 = 0
+  · have hq := h3 (by rw [hmod]; exact hr)
+    rw [hq, Rat.ceil_intCast]
+    omega
+  · omega
 
 end ieee754
 
