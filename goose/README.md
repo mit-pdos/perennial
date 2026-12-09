@@ -43,6 +43,14 @@ An unnamed struct type with fields is translated the same way, without the
 translation writes for it) and its `TypeAssumptions` class, once per package
 (`anon_structs.go`).
 
+A type parameter `T` of a generic declaration becomes two Lean binders,
+`«T#tp» : go.GoType` (its type descriptor) and `«T#tp'» : Type` (its value
+type); a blank parameter at position `i` becomes `«_#tp<i>»` and `«_#tp<i>'»`
+(`glang.TypeParamName`). No Go identifier and no other name goose writes
+contains `#tp`, so these binders capture none of the names the declaration
+refers to: its own name, its fields' projections, package names or framework
+names such as `Loc`.
+
 Each function is translated to a GooseLang `val` (`noncomputable def Open.impl ... : val`),
 printed as plain constructor applications of `Perennial/GooseLang/Lang.lean`.
 
