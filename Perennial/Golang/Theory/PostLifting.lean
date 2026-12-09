@@ -450,6 +450,14 @@ theorem wp_go_step_preceipt (i : GoInstruction) (v : val) (e : Expr)
   iframe Hctx
   iapply HΦ $$ Hr Hm' Hlc
 
+/-- `wp_go_step_preceipt` with an empty evaluation context (use after `wp_bind`). -/
+theorem wp_go_step_preceipt' (i : GoInstruction) (v : val) (e : Expr)
+    [go.IsGoStepPureDet i v e] {s : Stuckness} {E : CoPset} (Φ : val → IProp GF)
+    (m : Nat) (hv : v.isPanic = false) :
+    ⧖ m ∗ ▷ (⧗ 1 -∗ ⧖ (m + 1) -∗ £ 1 -∗ WP e @ s; E {{ Φ }})
+    ⊢ WP (App (Val (GoInstruction i)) (Val v)) @ s; E {{ Φ }} :=
+  wp_go_step_preceipt i v e Φ [] m hv
+
 variable {s : Stuckness} {E : CoPset}
 
 theorem wp_GoPrealloc_pos :

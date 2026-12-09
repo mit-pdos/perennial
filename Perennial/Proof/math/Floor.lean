@@ -5,6 +5,7 @@ module
 
 public import Perennial.Spec.math.Floor
 public import Perennial.Spec.math.archFloor
+public import Perennial.Golang.Theory.FloatInt
 
 @[expose] public section
 
@@ -12,7 +13,7 @@ noncomputable section
 
 namespace Perennial
 
-open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
+open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode ieee754
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
@@ -27,7 +28,7 @@ theorem math.Floor.wp_proof
   intro x
   wp_start
   wp_auto
-  wp_apply wp_archFloor as %_ -
+  wp_apply wp_archFloor as %y %Hy
   (try wp_auto)
   wp_end
 

@@ -297,6 +297,16 @@ def float32Leb (x y : w32) : Bool := binary32.leb x y
 def float32Eq (x y : w32) : Bool := binary32.eq x y
 def float32IsNaN (x : w32) : Bool := binary32.isNaN x
 
+/-- The truncation toward zero of a finite float, `none` for NaN and `±∞`. -/
+def float64Trunc (x : w64) : Option Int :=
+  match binary64.decode x with
+  | .finite s m => some (if s then -m.floor else m.floor)
+  | _ => none
+def float32Trunc (x : w32) : Option Int :=
+  match binary32.decode x with
+  | .finite s m => some (if s then -m.floor else m.floor)
+  | _ => none
+
 /-- `float32(x)` of a `float64` `x`, and `float64(x)` of a `float32` `x`. -/
 def float64ToFloat32 (x : w64) : FloatValue := binary64.convert binary32 x
 def float32ToFloat64 (x : w32) : FloatValue := binary32.convert binary64 x

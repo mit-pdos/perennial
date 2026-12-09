@@ -48,7 +48,7 @@ theorem math.ldexp.wp_proof
     | (wp_apply wp_normalize as %_ %_ -; (try wp_auto))
     | (wp_apply wp_Float64bits; (try wp_auto))
     | (wp_apply wp_Float64frombits; (try wp_auto))
-    | (wp_apply wp_Copysign as %_ -; (try wp_auto))
+    | (wp_apply wp_Copysign; (try wp_auto))
     | (wp_apply wp_Inf as %_ -; (try wp_auto))
     | (wp_apply wp_float64_mul as %_ -; (try wp_auto))
     | wp_auto

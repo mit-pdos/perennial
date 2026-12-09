@@ -409,7 +409,8 @@ model.
   type: `T(x)`, for an integer type `T`, is `Convert go.uint64 T ArbitraryInt`, which
   can be any value of `T`. The Go spec leaves an out-of-range conversion to the
   implementation; the user chose "arbitraryint always, as it's simpler and sound" over
-  an in-range truncation.
+  an in-range truncation. (Superseded 2026-12-09 by Case 58: the in-range case is now
+  precise, the truncation, once floats had an IEEE 754 model to truncate.)
 
 No goose change; no proof used the old float `==`.
 
@@ -1847,7 +1848,36 @@ or a `MODEL:` rewrite of grpc's code to `& -goPageSize`.
 **Why.** "A complement rule for untyped integer constants, mirroring `neg_untyped_int`" (approved via
 coordinator-E, etcd-grove #81).
 
-## Case 58 — ACCEPTED: a type parameter's Lean names come from one function (branch `goose-tparam-prime/2026-12-09`, issue #722)
+## Case 58 — ACCEPTED: float-to-integer conversions are precise in range (branch `ceil-value-spec/2026-12-08`)
+
+**Symptom.** Incomplete (less defined than Go, which is sound but too weak). `T(x)` of a `float64`
+or `float32` to an integer type was `ArbitraryInt` on every input (Case 13), from before floats had
+an IEEE 754 model. So `int64(math.Ceil(d.Seconds()))` (etcd's `NewServer`, `minTTL`) had no bound,
+nor `math.isOddInt`'s and `math.pow`'s `int64(yi)`.
+
+**Witness.** `x := 2.5; return int64(x) == 2` is true in Go and not provable in the model; likewise
+`uint(-0.5) == 0` (`Perennial/ProgramLogic/FloatToIntTest.lean`).
+
+**Taken.** `convert_float64_to_integer` and `convert_float32_to_integer` edited in place (one rule
+per instruction, as before): when `float64Trunc x = some n` (the truncation toward zero of a finite
+`x`) and `n` is within `go.integerBounds T`, `T(x)` steps to `T(n)` of the untyped integer `n`
+(`Convert go.untypedInt T`, the scheme of `convert_untyped_float_to_integer`); otherwise (NaN, `±∞`,
+out of range) to `Convert go.uint64 T ArbitraryInt` as before. New trusted definitions:
+`float64Trunc`/`float32Trunc` (`Defn/Float.lean`, 8 lines) and `go.integerBounds` (`Predeclared.lean`,
+an `if` over the 11 integer types). No goose change, no new rule. Evidence: the `f64toT`/`f32toT`
+vectors of `docs/design/float/gen` checked by `check.lean` (boundaries `2^k` and their neighbours,
+`±2^63`, `2^64`, negative fractions to unsigned types, NaN and `±∞` counted as arbitrary), and
+`TestFloatToIntTruncates`. Proofs that stepped `int64(x)` with `wp_ArbitraryInt` (`math.isOddInt`,
+`math.pow`) use `wp_float64_to_int64`.
+
+**Not taken.** A conservative `x > -1` premise for unsigned targets (a negative fraction to `uint`):
+Upamanyu dropped it, "the test is whether the truncation fits". A second rule beside the arbitrary
+one (the `Float64ToInt64Semantics` lesson: one rule per instruction).
+
+**Why.** Upamanyu (etcd-grove#90, 2026-12-09, via coordinator-E): "the precise thing for integers that
+fit, and nondeterministic outputs otherwise".
+
+## Case 59 — ACCEPTED: a type parameter's Lean names come from one function (branch `goose-tparam-prime/2026-12-09`, issue #722)
 
 **Symptom.** Translation wrong (refused by Lean, so incomplete, never unsound). A type parameter `p` has
 two Lean binders, its `go.GoType` (`LeanIdent(p)`, which renames `p` to `p'` when `p` is in

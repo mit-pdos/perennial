@@ -7,6 +7,7 @@ public import Perennial.Spec.math.Modf
 public import Perennial.Spec.math.Trunc
 public import Perennial.Spec.math.Copysign
 public import Perennial.Golang.Theory.Float
+public import Perennial.Golang.Theory.FloatInt
 
 @[expose] public section
 
@@ -14,7 +15,7 @@ noncomputable section
 
 namespace Perennial
 
-open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
+open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode ieee754
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
@@ -30,13 +31,15 @@ theorem math.Modf.wp_proof
   intro f
   wp_start
   wp_auto
-  wp_apply wp_Trunc as %_ -
+  wp_apply wp_Trunc as %i %Hi
   (try wp_auto)
-  wp_apply wp_float64_sub as %_ -
+  wp_apply wp_float64_sub as %d %Hd
   (try wp_auto)
-  wp_apply wp_Copysign as %_ -
+  wp_apply wp_Copysign
   (try wp_auto)
   wp_end
+  ipureintro
+  exact ⟨Hi, decode_modf_fract Hi Hd⟩
 
 end proof
 

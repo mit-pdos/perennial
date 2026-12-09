@@ -6,6 +6,7 @@ module
 public import Perennial.Spec.math.isOddInt
 public import Perennial.Spec.math.Abs
 public import Perennial.Spec.math.Modf
+public import Perennial.Golang.Theory.FloatRound
 
 @[expose] public section
 
@@ -33,7 +34,7 @@ theorem math.isOddInt.wp_proof
     | wp_end
     | (wp_apply wp_Abs; (try wp_auto))
     | (wp_apply wp_Modf as %_ %_ -; (try wp_auto))
-    | (wp_apply wp_ArbitraryInt as %_ -; (try wp_auto))
+    | (wp_apply wp_float64_to_int64 as %_ -; (try wp_auto))
     | wp_auto
     | wp_if_destruct
     | (wp_if_bool; wp_if_destruct))

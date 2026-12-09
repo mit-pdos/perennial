@@ -166,6 +166,18 @@ attribute [instance] IsInteger.isInteger_uint IsInteger.isInteger_uint8 IsIntege
   IsInteger.isInteger_int IsInteger.isInteger_int8 IsInteger.isInteger_int16
   IsInteger.isInteger_int32 IsInteger.isInteger_int64
 
+/-- The least and greatest values of an integer type (empty for any other type). -/
+noncomputable def integerBounds (t : go.GoType) : Int × Int :=
+  if t = go.int8 then (-2 ^ 7, 2 ^ 7 - 1)
+  else if t = go.int16 then (-2 ^ 15, 2 ^ 15 - 1)
+  else if t = go.int32 then (-2 ^ 31, 2 ^ 31 - 1)
+  else if t = go.int64 ∨ t = go.int then (-2 ^ 63, 2 ^ 63 - 1)
+  else if t = go.uint8 then (0, 2 ^ 8 - 1)
+  else if t = go.uint16 then (0, 2 ^ 16 - 1)
+  else if t = go.uint32 then (0, 2 ^ 32 - 1)
+  else if t = go.uint64 ∨ t = go.uint ∨ t = go.uintptr then (0, 2 ^ 64 - 1)
+  else (0, -1)
+
 /-- These are the predeclareds that are modeled as taking up a single heap
 location. A `class` so that the `[IsPredeclared u]`
 premises below are found by typeclass search. -/
@@ -1082,10 +1094,14 @@ class Float64Semantics [GoSemanticsFunctions] : Prop where
     is_go_step_pure (GoUnOp GoNeg t) #v =
       fun (e : Expr) => ∃ f, e = #f ∧ float64Encodes (float64Neg v) f
   pos_float64 (v : w64) : ⟦GoUnOp GoPos go.float64, #v⟧ ⤳[under] #v
-  -- `T(x)` of a float to an integer type: some value of `T` (the Go spec leaves the
-  -- result of an out-of-range conversion to the implementation)
+  -- `T(x)` of a float to an integer type: its truncation toward zero if `T` represents it,
+  -- otherwise some value of `T` (the Go spec leaves NaN, `±∞` and out-of-range results to the
+  -- implementation)
   convert_float64_to_integer (t : go.GoType) [IsInteger t] (v : w64) :
-    ⟦Convert go.float64 t, #v⟧ ⤳[under] App (Val (GoInstruction (Convert go.uint64 t))) ArbitraryInt
+    ⟦Convert go.float64 t, #v⟧ ⤳[under]
+      (if (float64Trunc v).any (fun n => (integerBounds t).1 ≤ n ∧ n ≤ (integerBounds t).2) then
+        App (Val (GoInstruction (Convert go.untypedInt t))) #((float64Trunc v).getD 0)
+      else App (Val (GoInstruction (Convert go.uint64 t))) ArbitraryInt : Expr)
   -- `float64(n)` of an integer: its rounding (never a NaN)
   convert_int_to_float64 (v : w64) : ⟦Convert go.int go.float64, #v⟧ ⤳[under] #(int64ToFloat64 v)
   convert_int64_to_float64 (v : w64) :
@@ -1161,10 +1177,14 @@ class Float32Semantics [GoSemanticsFunctions] : Prop where
     is_go_step_pure (GoUnOp GoNeg t) #v =
       fun (e : Expr) => ∃ f, e = #f ∧ float32Encodes (float32Neg v) f
   pos_float32 (v : w32) : ⟦GoUnOp GoPos go.float32, #v⟧ ⤳[under] #v
-  -- `T(x)` of a float to an integer type: some value of `T` (the Go spec leaves the
-  -- result of an out-of-range conversion to the implementation)
+  -- `T(x)` of a float to an integer type: its truncation toward zero if `T` represents it,
+  -- otherwise some value of `T` (the Go spec leaves NaN, `±∞` and out-of-range results to the
+  -- implementation)
   convert_float32_to_integer (t : go.GoType) [IsInteger t] (v : w32) :
-    ⟦Convert go.float32 t, #v⟧ ⤳[under] App (Val (GoInstruction (Convert go.uint64 t))) ArbitraryInt
+    ⟦Convert go.float32 t, #v⟧ ⤳[under]
+      (if (float32Trunc v).any (fun n => (integerBounds t).1 ≤ n ∧ n ≤ (integerBounds t).2) then
+        App (Val (GoInstruction (Convert go.untypedInt t))) #((float32Trunc v).getD 0)
+      else App (Val (GoInstruction (Convert go.uint64 t))) ArbitraryInt : Expr)
   -- `float32(n)` of an integer: its rounding to binary32, once (never a NaN)
   convert_int_to_float32 (v : w64) :
     ⟦Convert go.int go.float32, #v⟧ ⤳[under] #(ratToFloat32 (sint.Z v))

@@ -6,6 +6,7 @@ module
 public import Perennial.Spec.math.ceil_
 public import Perennial.Spec.math.Floor
 public import Perennial.Golang.Theory.Float
+public import Perennial.Golang.Theory.FloatInt
 
 @[expose] public section
 
@@ -13,7 +14,7 @@ noncomputable section
 
 namespace Perennial
 
-open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
+open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode ieee754
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
@@ -28,13 +29,16 @@ theorem math.ceil.wp_proof
   intro x
   wp_start
   wp_auto
-  wp_apply wp_float64_neg as %_ -
+  wp_apply wp_float64_neg as %nx %Hnx
   (try wp_auto)
-  wp_apply wp_Floor as %_ -
+  wp_apply wp_Floor as %fl %Hfl
   (try wp_auto)
-  wp_apply wp_float64_neg as %_ -
+  wp_apply wp_float64_neg as %y %Hy
   (try wp_auto)
   wp_end
+  ipureintro
+  rw [binary64.decode_of_float64Neg Hy, Hfl, binary64.decode_of_float64Neg Hnx,
+    FloatValue.ceil_eq_neg_floor_neg]
 
 end proof
 
