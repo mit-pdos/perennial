@@ -166,6 +166,57 @@ def fpLit (v0 v1 : val) : List keyed_element :=
 
 end defs
 
+/-! The names of a run's bound variables (`$v0`, …, `$v983` for `_CaseRanges`) are distinct
+(`wp_table_cr`'s `hn`). Deciding `Nodup` of the literal list in the kernel compares every pair of
+names, character by character: 40 GB and two minutes for `_CaseRanges`' 984 (#729). They are in
+increasing order, shorter first and then by characters, so a check of each adjacent pair
+(`namesSorted`) is linear, and implies `Nodup` (`nodup_of_namesSorted`). The kernel reduces
+`String.utf8ByteSize` and `String.toList` of a literal, not `String`'s own `<`. -/
+
+/-- `a` before `b`: fewer bytes, or as many and its characters before `b`'s. -/
+def nameLt (a b : String) : Bool :=
+  Bool.or (decide (a.utf8ByteSize < b.utf8ByteSize))
+    (decide (a.utf8ByteSize = b.utf8ByteSize) && decide (a.toList < b.toList))
+
+/-- Each name of the list is `nameLt` the next. -/
+def namesSorted : List String → Bool
+  | a :: b :: t => nameLt a b && namesSorted (b :: t)
+  | _ => true
+
+theorem nameLt_irrefl (a : String) : nameLt a a = false := by
+  simp [nameLt, List.lt_irrefl]
+
+theorem nameLt_trans {a b c : String} (h₁ : nameLt a b = true) (h₂ : nameLt b c = true) :
+    nameLt a c = true := by
+  simp only [nameLt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at *
+  rcases h₁ with h₁ | ⟨h₁, h₁'⟩ <;> rcases h₂ with h₂ | ⟨h₂, h₂'⟩
+  · exact .inl (by omega)
+  · exact .inl (by omega)
+  · exact .inl (by omega)
+  · exact .inr ⟨h₁.trans h₂, List.lt_trans h₁' h₂'⟩
+
+theorem namesSorted_lt {a : String} {t : List String} (h : namesSorted (a :: t) = true) :
+    ∀ x ∈ t, nameLt a x = true := by
+  induction t generalizing a with
+  | nil => simp
+  | cons b t ih =>
+    simp only [namesSorted, Bool.and_eq_true] at h
+    intro x hx
+    rcases List.mem_cons.1 hx with rfl | hx
+    · exact h.1
+    · exact nameLt_trans h.1 (ih h.2 x hx)
+
+theorem nodup_of_namesSorted {l : List String} (h : namesSorted l = true) : l.Nodup := by
+  induction l with
+  | nil => exact List.nodup_nil
+  | cons a t ih =>
+    refine List.nodup_cons.2 ⟨fun ha => ?_, ih ?_⟩
+    · simpa [nameLt_irrefl] using namesSorted_lt h a ha
+    · cases t with
+      | nil => rfl
+      | cons b t => simp only [namesSorted, Bool.and_eq_true] at h; exact h.2
+
+
 section wps
 variable [GooseExts] [GooseSemantics] [GooseInterp]
 variable [go_gctx : GoGlobalContext]

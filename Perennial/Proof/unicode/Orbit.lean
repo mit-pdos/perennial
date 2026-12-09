@@ -45,11 +45,151 @@ theorem orbitOK_ascii : ((List.range 128).all fun n => orbitOK (W32 n)) = true :
 theorem orbitOK_caseOrbit : (caseOrbitTab.all fun p => orbitOK (W32 (uint.Z p.1))) = true := by
   decide +kernel
 
-set_option maxHeartbeats 20000000 in
+/-- The orbit check of the runes of the case ranges `ts` (`orbitOK_caseRanges`). -/
+def rangesOK (ts : List CaseRangeT) : Bool :=
+  ts.all fun t => (List.range' (sint.Z t.1).toNat ((sint.Z t.2.1 - sint.Z t.1).toNat + 1)).all
+    fun n => orbitOK (W32 n)
+
+theorem rangesOK_split (k : Nat) (ts : List CaseRangeT) (h₁ : rangesOK (ts.take k) = true)
+    (h₂ : rangesOK (ts.drop k) = true) : rangesOK ts = true := by
+  rw [← List.take_append_drop k ts]
+  simp only [rangesOK, List.all_append, Bool.and_eq_true] at *
+  exact ⟨h₁, h₂⟩
+
+/-! `orbitOK_caseRanges` is checked in the kernel in slices of `CaseRanges` (`caseRangesTab.drop a`
+taken to `b`), each its own declaration: the kernel's cache lives for one declaration, and grows
+with the work (the whole table in one: 43 GB, #729). The slices balance the work, which grows with
+a range's runes and its position in the table (`simpleFoldOf` searches it from the start): at most
+about 10 s of kernel time each. -/
+
+theorem orbitOK_caseRanges_0 : rangesOK ((caseRangesTab.drop 0).take 128) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_128 : rangesOK ((caseRangesTab.drop 128).take 29) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_157 : rangesOK ((caseRangesTab.drop 157).take 5) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_162 : rangesOK ((caseRangesTab.drop 162).take 2) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_164 : rangesOK ((caseRangesTab.drop 164).take 6) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_170 : rangesOK ((caseRangesTab.drop 170).take 16) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_186 : rangesOK ((caseRangesTab.drop 186).take 1) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_187 : rangesOK ((caseRangesTab.drop 187).take 9) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_196 : rangesOK ((caseRangesTab.drop 196).take 36) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_232 : rangesOK ((caseRangesTab.drop 232).take 21) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_253 : rangesOK ((caseRangesTab.drop 253).take 12) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_265 : rangesOK ((caseRangesTab.drop 265).take 5) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_270 : rangesOK ((caseRangesTab.drop 270).take 6) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_276 : rangesOK ((caseRangesTab.drop 276).take 2) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_278 : rangesOK ((caseRangesTab.drop 278).take 8) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_286 : rangesOK ((caseRangesTab.drop 286).take 19) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_305 : rangesOK ((caseRangesTab.drop 305).take 1) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_306 : rangesOK ((caseRangesTab.drop 306).take 3) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_309 : rangesOK ((caseRangesTab.drop 309).take 2) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_311 : rangesOK ((caseRangesTab.drop 311).take 6) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_317 : rangesOK ((caseRangesTab.drop 317).take 4) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_321 : rangesOK ((caseRangesTab.drop 321).take 2) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_323 : rangesOK ((caseRangesTab.drop 323).take 2) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_325 : rangesOK ((caseRangesTab.drop 325).take 2) = true := by
+  decide +kernel
+
+theorem orbitOK_caseRanges_327 : rangesOK (caseRangesTab.drop 327) = true := by
+  decide +kernel
+
 theorem orbitOK_caseRanges : (caseRangesTab.all fun t =>
     (List.range' (sint.Z t.1).toNat ((sint.Z t.2.1 - sint.Z t.1).toNat + 1)).all
       fun n => orbitOK (W32 n)) = true := by
-  decide +kernel
+  show rangesOK (caseRangesTab.drop 0) = true
+  refine rangesOK_split 128 _ orbitOK_caseRanges_0 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 29 _ orbitOK_caseRanges_128 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 5 _ orbitOK_caseRanges_157 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 2 _ orbitOK_caseRanges_162 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 6 _ orbitOK_caseRanges_164 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 16 _ orbitOK_caseRanges_170 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 1 _ orbitOK_caseRanges_186 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 9 _ orbitOK_caseRanges_187 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 36 _ orbitOK_caseRanges_196 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 21 _ orbitOK_caseRanges_232 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 12 _ orbitOK_caseRanges_253 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 5 _ orbitOK_caseRanges_265 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 6 _ orbitOK_caseRanges_270 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 2 _ orbitOK_caseRanges_276 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 8 _ orbitOK_caseRanges_278 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 19 _ orbitOK_caseRanges_286 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 1 _ orbitOK_caseRanges_305 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 3 _ orbitOK_caseRanges_306 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 2 _ orbitOK_caseRanges_309 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 6 _ orbitOK_caseRanges_311 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 4 _ orbitOK_caseRanges_317 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 2 _ orbitOK_caseRanges_321 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 2 _ orbitOK_caseRanges_323 ?_
+  rw [List.drop_drop]
+  refine rangesOK_split 2 _ orbitOK_caseRanges_325 ?_
+  rw [List.drop_drop]
+  exact orbitOK_caseRanges_327
 
 theorem foldIter_add (a b : Nat) (r : w32) : foldIter (a + b) r = foldIter a (foldIter b r) := by
   induction b generalizing r with

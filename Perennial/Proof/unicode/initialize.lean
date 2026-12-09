@@ -178,7 +178,7 @@ theorem unicode.initialize'.wp_proof :
           | rfl
           | (intro σ; rfl)
         done)
-    | (decide +kernel; done)
+    | (exact unicode.nodup_of_namesSorted (by decide +kernel); done)
     | skip
   wp_pure
   unfold unicode.caseRangesLetVals
