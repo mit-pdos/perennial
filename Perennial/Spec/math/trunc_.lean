@@ -4,6 +4,7 @@
 module
 
 public import Perennial.Proof.math.Base
+public import Perennial.Golang.Theory.FloatInt
 
 @[expose] public section
 
@@ -11,7 +12,7 @@ noncomputable section
 
 namespace Perennial
 
-open Iris Iris.BI Iris.ProgramLogic Iris.Std
+open Iris Iris.BI Iris.ProgramLogic Iris.Std ieee754
 
 section spec
 variable [GooseExts] [GooseSemantics] [GooseInterp]
@@ -20,12 +21,13 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : math.Assumptions]
 
-/-- `math.trunc(x)`: some `float64`. -/
+/-- `math.trunc(x)`: `x` rounded toward zero (`FloatValue.trunc`: `±⌊|x|⌋`, the sign kept), `x` itself
+if it is `±∞` or NaN. -/
 abbrev math.trunc.spec : Prop :=
   ∀ (x : w64),
     {{ isPkgInit (PROP := IProp GF) pkg_id.math }}
       (App (Val (@! trunc)) (Val #x))
-    {{ (y : w64), RET #y; True }}
+    {{ (y : w64), RET #y; ⌜binary64.decode y = (binary64.decode x).trunc⌝ }}
 
 end spec
 

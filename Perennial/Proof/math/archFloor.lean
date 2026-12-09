@@ -6,6 +6,7 @@ module
 public import Perennial.Spec.math.archFloor
 public import Perennial.Spec.math.chooseNaN
 public import Perennial.Spec.math.floor_
+public import Perennial.Golang.Theory.FloatInt
 
 @[expose] public section
 
@@ -13,7 +14,7 @@ noncomputable section
 
 namespace Perennial
 
-open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
+open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode ieee754
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
@@ -29,13 +30,16 @@ theorem math.archFloor.wp_proof
   intro x
   wp_start
   (try wp_auto)
-  repeat' (first
-    | wp_end
-    | (wp_apply wp_chooseNaN as %_ -; (try wp_auto))
-    | (wp_apply wp_floor as %_ -; (try wp_auto))
-    | wp_auto
-    | wp_if_destruct
-    | (wp_if_bool; wp_if_destruct))
+  rw [float64Eq_self, Bool.not_not, float64IsNaN_eq]
+  wp_if_destruct
+  · wp_apply wp_chooseNaN as %y %Hy
+    (try wp_auto)
+    wp_end
+    ipureintro
+    rw [Hy, Hif]; rfl
+  · wp_apply wp_floor as %y %Hy
+    (try wp_auto)
+    wp_end
 
 end proof
 

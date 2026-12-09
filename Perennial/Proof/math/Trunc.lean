@@ -12,7 +12,7 @@ noncomputable section
 
 namespace Perennial
 
-open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
+open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode ieee754
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
@@ -27,7 +27,7 @@ theorem math.Trunc.wp_proof
   intro x
   wp_start
   wp_auto
-  wp_apply wp_archTrunc as %_ -
+  wp_apply wp_archTrunc as %y %Hy
   (try wp_auto)
   wp_end
 

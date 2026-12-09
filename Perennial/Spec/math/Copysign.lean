@@ -20,12 +20,13 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : math.Assumptions]
 
-/-- `math.Copysign(f, sign)`: some `float64`. -/
+/-- `math.Copysign(f, sign)`: `f`'s bits with `sign`'s sign bit (its value
+`(binary64.decode f).withSign sign.msb`, `binary64.decode_copysign`). -/
 abbrev math.Copysign.spec : Prop :=
   ∀ (f sign : w64),
     {{ isPkgInit (PROP := IProp GF) pkg_id.math }}
       (App (App (Val (@! Copysign)) (Val #f)) (Val #sign))
-    {{ (y : w64), RET #y; True }}
+    {{ RET #((f &&& ~~~(W64 9223372036854775808)) ||| (sign &&& W64 9223372036854775808)); True }}
 
 end spec
 
