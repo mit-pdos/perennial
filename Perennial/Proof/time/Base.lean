@@ -10,9 +10,10 @@ Notes on the package's specs:
   `Time.wp_Before`, `Time.wp_Equal`, `wp_Since`, `wp_Until`, ...). The comparisons
   (`Before`, `After`, `Equal`) and the helpers `sec`, `nsec` and `stripMono` return Go's
   functions of the fields (`Time.before`, `Time.after`, `Time.equal`, `Time.secOf`,
-  `Time.nsecOf`, `Time.stripMonoOf`, below); the specs of the others (`Add`, `Sub`, `Unix`,
-  `UnixNano`, ...) only say that they return some value (no panics; `Sub` saturates, the others
-  wrap or fall back to the wall clock). `Since` and `Until` read the global `startNano`, so they take `isPkgInit`
+  `Time.nsecOf`, `Time.stripMonoOf`, below). `addSec`, `Add` and `Sub` return Go's results on the
+  wall clock (`satSec`, `Time.subWallOf`: seconds saturate, `Sub` saturates at
+  `minDuration`/`maxDuration`) and on the monotonic readings (`subMonoOf`); the specs of the others
+  (`Unix`, `UnixNano`, ...) only say that they return some value (no panics). `Since` and `Until` read the global `startNano`, so they take `isPkgInit`
   (`isInit`); they call `Now`, which reads `startNano` and `Local`, so it takes `isPkgInit` too.
 * The runtime's clock readings and timers are a Go model (`goose/model/overlay/time`), translated:
   `runtimeNow` and `runtimeNano` read the primitive stub `now` (`TrustedCode/time.lean`: the
@@ -163,6 +164,77 @@ def Time.addMonoOk [GooseExts] (t : time.Time) (d : w64) : Prop :=
     uint.Z t.wallSec + sint.Z d / 1000000000 + 2 ≤ 2 ^ 33 - 1 ∧
     -2 ^ 63 ≤ sint.Z t.ext' + sint.Z d ∧ sint.Z t.ext' + sint.Z d < 2 ^ 63
 
+/-- `addSec`'s new seconds since year 1 once they leave `wall`'s field: `x`, saturated at
+`±(2^63 - 1)` when it overflows an `int64` (Go: `1<<63 - 1`, `-(1<<63 - 1)`; `-2^63` itself does not
+overflow, so it stays). -/
+def satSec (x : Int) : Int :=
+  if 2 ^ 63 ≤ x then 2 ^ 63 - 1 else if x < -2 ^ 63 then -(2 ^ 63 - 1) else x
+
+/-- The difference `t - u` of two wall clocks (`(sec, nsec)`), in nanoseconds, in `ℤ`. -/
+def Time.wallDiff [GooseExts] (t u : time.Time) : Int :=
+  (sint.Z t.secOf - sint.Z u.secOf) * 1000000000 + (sint.Z t.nsecOf - sint.Z u.nsecOf)
+
+/-- `t.Sub(u)` of two wall clocks: `Time.wallDiff`, saturated at `minDuration` (`-2^63`) when it is
+below and at `maxDuration` (`2^63 - 1`) when it is above a `Duration`'s range. -/
+def Time.subWallOf [GooseExts] (t u : time.Time) : w64 :=
+  if t.wallDiff u < -2 ^ 63 then W64 (-9223372036854775808)
+  else if 2 ^ 63 ≤ t.wallDiff u then W64 9223372036854775807
+  else W64 (t.wallDiff u)
+
+/-! `addSec`'s sum `ext + d` and its overflow test `(sum > ext) == (d > 0)`: `satSec`. -/
+
+theorem satSec_add_ok (e d : w64)
+    (h : decide (sint.Z e < sint.Z (e + d)) = decide (sint.Z (W64 0) < sint.Z d)) :
+    sint.Z (e + d) = satSec (sint.Z e + sint.Z d) := by
+  have hz : sint.Z (W64 0 : w64) = 0 := by decide
+  rw [hz, decide_eq_decide] at h
+  unfold satSec
+  split <;> (try split) <;> word
+
+theorem satSec_add_pos (e d : w64)
+    (h : ¬decide (sint.Z e < sint.Z (e + d)) = decide (sint.Z (W64 0) < sint.Z d))
+    (hd : sint.Z (W64 0) < sint.Z d) :
+    sint.Z (W64 9223372036854775807 : w64) = satSec (sint.Z e + sint.Z d) := by
+  have hz : sint.Z (W64 0 : w64) = 0 := by decide
+  rw [hz, decide_eq_decide] at h
+  rw [hz] at hd
+  unfold satSec
+  split <;> (try split) <;> word
+
+theorem satSec_add_neg (e d : w64)
+    (h : ¬decide (sint.Z e < sint.Z (e + d)) = decide (sint.Z (W64 0) < sint.Z d))
+    (hd : ¬sint.Z (W64 0) < sint.Z d) :
+    sint.Z (W64 (-9223372036854775807) : w64) = satSec (sint.Z e + sint.Z d) := by
+  have hz : sint.Z (W64 0 : w64) = 0 := by decide
+  rw [hz, decide_eq_decide] at h
+  rw [hz] at hd
+  unfold satSec
+  split <;> (try split) <;> word
+
+/-- When `Time.wallDiff` fits a `Duration`, `Time.subWallOf` is it. -/
+theorem Time.sint_subWallOf [GooseExts] (t u : time.Time) (h0 : -2 ^ 63 ≤ t.wallDiff u)
+    (h1 : t.wallDiff u < 2 ^ 63) : sint.Z (t.subWallOf u) = t.wallDiff u := by
+  simp only [Time.subWallOf, show ¬ t.wallDiff u < -2 ^ 63 by omega,
+    show ¬ 2 ^ 63 ≤ t.wallDiff u by omega, ↓reduceIte]
+  word
+
+/-- `Time.subWallOf` has `Time.wallDiff`'s sign: positive for a later `t`. -/
+theorem Time.subWallOf_pos [GooseExts] (t u : time.Time) (h : 0 < t.wallDiff u) :
+    0 < sint.Z (t.subWallOf u) := by
+  by_cases h1 : t.wallDiff u < 2 ^ 63
+  · rw [Time.sint_subWallOf t u (by omega) h1]; exact h
+  · simp only [Time.subWallOf, show ¬ t.wallDiff u < -2 ^ 63 by omega,
+      show 2 ^ 63 ≤ t.wallDiff u by omega, ↓reduceIte]
+    decide
+
+/-- `Time.subWallOf` is negative for an earlier `t`. -/
+theorem Time.subWallOf_neg [GooseExts] (t u : time.Time) (h : t.wallDiff u < 0) :
+    sint.Z (t.subWallOf u) < 0 := by
+  by_cases h0 : -2 ^ 63 ≤ t.wallDiff u
+  · rw [Time.sint_subWallOf t u h0 (by omega)]; exact h
+  · simp only [Time.subWallOf, show t.wallDiff u < -2 ^ 63 by omega, ↓reduceIte]
+    decide
+
 /-- The flag `hasMonotonic` of a `wall` is its bit 63. -/
 theorem wall_hasMono_iff (x : w64) :
     decide (x &&& W64 9223372036854775808 ≠ W64 0) = x.getLsbD 63 := by
@@ -261,6 +333,15 @@ theorem srem_second_bound (d : w64) :
   · have e : d.toInt = -(-d.toInt) := by omega
     rw [e, Int.neg_tmod, Int.tmod_eq_emod_of_nonneg (by omega)]; omega
 
+/-- `d` is its quotient by a second times a second plus the remainder (Go's truncated division). -/
+theorem sdiv_srem_second (d : w64) :
+    sint.Z (BitVec.srem d (W64 1000000000)) + sint.Z (BitVec.sdiv d (W64 1000000000)) * 1000000000 =
+      sint.Z d := by
+  have hc : (W64 1000000000 : w64).toInt = 1000000000 := by decide +kernel
+  simp only [sint.Z]
+  rw [BitVec.toInt_sdiv_of_ne_or_ne _ _ (Or.inr (by decide +kernel)), BitVec.toInt_srem, hc]
+  exact Int.tmod_add_tdiv_mul _ _
+
 /-- Setting `wall`'s nanoseconds to `n` (in `[0, 2^30)`, as `Add` does) keeps its bits from 30 on. -/
 theorem wall_setNsec_bit (w : w64) (n : w32) (h0 : 0 ≤ sint.Z n) (h1 : sint.Z n < 2 ^ 30) (i : Nat)
     (hi : 30 ≤ i) : (w &&& ~~~W64 1073741823 ||| W64 (sint.Z n)).getLsbD i = w.getLsbD i := by
@@ -301,6 +382,292 @@ theorem Time.wallSec_setNsec [GooseExts] (t : time.Time) (n : w32) (h0 : 0 ≤ s
   by_cases h : 31 + i < 64
   · rw [wall_setNsec_bit t.wall' n h0 h1 _ (by omega)]
   · simp [h]
+
+/-! The wall clock (`secOf`, `nsecOf`) through `Add`'s and `addSec`'s updates of the fields. -/
+
+theorem getLsbD_nsecMask (i : Nat) : (W64 1073741823 : w64).getLsbD i = decide (i < 30) := by
+  have e : (W64 1073741823 : w64) = BitVec.ofNat 64 (2 ^ 30 - 1) := by decide
+  rw [e, BitVec.getLsbD_ofNat, Nat.testBit_two_pow_sub_one]
+  by_cases h : i < 30
+  · simp [h, show i < 64 by omega]
+  · simp [h]
+
+theorem getLsbD_hasMonotonic (i : Nat) :
+    (W64 9223372036854775808 : w64).getLsbD i = decide (i = 63) := by
+  have e : (W64 9223372036854775808 : w64) = BitVec.twoPow 64 63 := by decide
+  rw [e, BitVec.getLsbD_twoPow]
+  by_cases h : i = 63 <;> simp [h, eq_comm]
+
+/-- A `wall` with its nanoseconds set to `N` (below `2^30`, as `Add` sets them) has nanoseconds `N`. -/
+theorem wall_setNsec_nsec (w N : w64) (h : uint.Z N < 2 ^ 30) :
+    (w &&& ~~~W64 1073741823 ||| N) &&& W64 1073741823 = N := by
+  apply BitVec.eq_of_getLsbD_eq
+  intro i hi
+  simp only [BitVec.getLsbD_and, BitVec.getLsbD_or, BitVec.getLsbD_not, getLsbD_nsecMask, hi,
+    decide_true, Bool.true_and]
+  by_cases h30 : i < 30
+  · simp [h30]
+  · have hN : N.getLsbD i = false := by
+      simp only [BitVec.getLsbD]
+      apply Nat.testBit_lt_two_pow
+      have : (2 : Nat) ^ 30 ≤ 2 ^ i := Nat.pow_le_pow_right (by decide) (by omega)
+      simp only [uint.Z] at h
+      omega
+    simp [h30, hN]
+
+/-- `addSec`'s new `wall` (seconds field `s`, the flag set) keeps the nanoseconds. -/
+theorem wall_addSec_nsec (w s : w64) :
+    (w &&& W64 1073741823 ||| s <<< W64 30 ||| W64 9223372036854775808) &&& W64 1073741823 =
+      w &&& W64 1073741823 := by
+  have e30 : (W64 30 : w64).toNat = 30 := by decide
+  apply BitVec.eq_of_getLsbD_eq
+  intro i hi
+  simp only [BitVec.getLsbD_and, BitVec.getLsbD_or, BitVec.shiftLeft_eq', BitVec.getLsbD_shiftLeft,
+    e30, getLsbD_nsecMask, getLsbD_hasMonotonic]
+  by_cases h30 : i < 30
+  · simp [h30, show i ≠ 63 by omega]
+  · simp [h30]
+
+/-- `addSec`'s new `wall` has seconds field `s` (below `2^33`). -/
+theorem wall_addSec_sec (w s : w64) (h : uint.Z s < 2 ^ 33) :
+    (w &&& W64 1073741823 ||| s <<< W64 30 ||| W64 9223372036854775808) <<< W64 1 >>> W64 31 = s := by
+  have e1 : (W64 1 : w64).toNat = 1 := by decide
+  have e30 : (W64 30 : w64).toNat = 30 := by decide
+  have e31 : (W64 31 : w64).toNat = 31 := by decide
+  have hs : ∀ i, 33 ≤ i → s.getLsbD i = false := by
+    intro i hi
+    simp only [BitVec.getLsbD]
+    apply Nat.testBit_lt_two_pow
+    have : (2 : Nat) ^ 33 ≤ 2 ^ i := Nat.pow_le_pow_right (by decide) hi
+    simp only [uint.Z] at h
+    omega
+  apply BitVec.eq_of_getLsbD_eq
+  intro i hi
+  simp only [BitVec.ushiftRight_eq', BitVec.shiftLeft_eq', BitVec.getLsbD_ushiftRight,
+    BitVec.getLsbD_shiftLeft, BitVec.getLsbD_and, BitVec.getLsbD_or, e1, e30, e31,
+    getLsbD_nsecMask, getLsbD_hasMonotonic]
+  by_cases h33 : i < 33
+  · simp [show 31 + i < 64 by omega, show ¬ 31 + i < 1 by omega, show ¬ 30 + i < 30 by omega,
+      show 30 + i < 64 by omega, show 30 + i ≠ 63 by omega]
+  · rw [hs i (by omega)]
+    simp [show ¬ 31 + i < 64 by omega]
+
+section wall
+variable [GooseExts]
+
+theorem Time.secOf_of_hasMono_false {t : time.Time} (h : t.hasMono = false) : t.secOf = t.ext' := by
+  simp only [Time.secOf, h, Bool.false_eq_true, ↓reduceIte]
+
+theorem Time.secOf_of_hasMono_true {t : time.Time} (h : t.hasMono = true) :
+    t.secOf = W64 59453308800 + t.wallSec := by
+  simp only [Time.secOf, h, ↓reduceIte, Time.wallSec]
+
+theorem Time.nsecOf_stripMonoOf (t : time.Time) : t.stripMonoOf.nsecOf = t.nsecOf := by
+  unfold Time.stripMonoOf
+  split
+  · simp only [Time.nsecOf, BitVec.and_assoc, BitVec.and_self]
+  · rfl
+
+theorem Time.secOf_stripMonoOf (t : time.Time) : t.stripMonoOf.secOf = t.secOf := by
+  rw [Time.secOf_of_hasMono_false (Time.hasMono_stripMonoOf t)]
+  unfold Time.stripMonoOf
+  split
+  · rfl
+  · rename_i h
+    simp only [Bool.not_eq_true] at h
+    rw [Time.secOf_of_hasMono_false h]
+
+/-- Setting `ext` of a `Time` with a monotonic reading keeps its wall clock. -/
+theorem Time.secOf_setExt {t : time.Time} (h : t.hasMono = true) (e : w64) (l : Loc) :
+    Time.secOf { wall' := t.wall', ext' := e, loc' := l } = t.secOf := by
+  have h' : Time.hasMono { wall' := t.wall', ext' := e, loc' := l } = true := h
+  rw [Time.secOf_of_hasMono_true h', Time.secOf_of_hasMono_true h]
+  rfl
+
+theorem Time.nsecOf_setExt (t : time.Time) (e : w64) (l : Loc) :
+    Time.nsecOf { wall' := t.wall', ext' := e, loc' := l } = t.nsecOf := rfl
+
+/-- Setting `wall`'s nanoseconds (as `Add` does) keeps the seconds. -/
+theorem Time.secOf_setNsec (t : time.Time) (n : w32) (h0 : 0 ≤ sint.Z n) (h1 : sint.Z n < 2 ^ 30) :
+    Time.secOf
+      { wall' := (t.wall' &&& ~~~W64 1073741823 ||| W64 (sint.Z n)), ext' := t.ext', loc' := t.loc' } =
+      t.secOf := by
+  cases hm : t.hasMono
+  · have hm' := (Time.hasMono_setNsec t n h0 h1).trans hm
+    rw [Time.secOf_of_hasMono_false hm', Time.secOf_of_hasMono_false hm]
+  · have hm' := (Time.hasMono_setNsec t n h0 h1).trans hm
+    rw [Time.secOf_of_hasMono_true hm', Time.secOf_of_hasMono_true hm, Time.wallSec_setNsec t n h0 h1]
+
+/-- Setting `wall`'s nanoseconds to `n` (in `[0, 2^30)`) makes them `n`. -/
+theorem Time.nsecOf_setNsec (t : time.Time) (n : w32) (h0 : 0 ≤ sint.Z n) (h1 : sint.Z n < 2 ^ 30) :
+    Time.nsecOf
+      { wall' := (t.wall' &&& ~~~W64 1073741823 ||| W64 (sint.Z n)), ext' := t.ext', loc' := t.loc' } =
+      n := by
+  unfold Time.nsecOf
+  rw [wall_setNsec_nsec _ _ (by word)]
+  word
+
+/-- Setting `ext` of a `Time` without a monotonic reading sets its seconds. -/
+theorem Time.wall_setExt_noMono {E : time.Time} (h : E.hasMono = false) (X : w64) (l : Loc) :
+    Time.secOf { wall' := E.wall', ext' := X, loc' := l } = X ∧
+      Time.nsecOf { wall' := E.wall', ext' := X, loc' := l } = E.nsecOf :=
+  ⟨Time.secOf_of_hasMono_false (t := { wall' := E.wall', ext' := X, loc' := l }) h, rfl⟩
+
+/-- A wall clock whose seconds are later is later, by `Time.wallDiff` (`u`'s nanoseconds below a
+second, as every `Time` Go builds has them). -/
+theorem Time.wallDiff_pos_of_secOf {t u : time.Time} (hu : sint.Z u.nsecOf < 1000000000)
+    (h : sint.Z u.secOf < sint.Z t.secOf) : 0 < t.wallDiff u := by
+  have := Time.nsecOf_range t
+  unfold Time.wallDiff
+  omega
+
+/-- A multiple of `2^64` is `0` or at least `2^64` away from it (stated without `omega`, whose
+elimination of `1e9 * j = 2^64 * k` does not finish). -/
+theorem mul_two_pow64_cases {x k : Int} (h : x = 18446744073709551616 * k) :
+    x = 0 ∨ 18446744073709551616 ≤ x ∨ x ≤ -18446744073709551616 := by
+  rcases Int.lt_trichotomy k 0 with hk | hk | hk
+  · right; right
+    have := Int.mul_le_mul_of_nonneg_left (show k ≤ -1 by omega)
+      (show (0 : Int) ≤ 18446744073709551616 by decide)
+    rw [h]
+    simpa using this
+  · left; rw [h, hk]; rfl
+  · right; left
+    have := Int.mul_le_mul_of_nonneg_left (show 1 ≤ k by omega)
+      (show (0 : Int) ≤ 18446744073709551616 by decide)
+    rw [h]
+    simpa using this
+
+/-- The integer arithmetic of `Sub`'s wall branch: `D0`, `Sub`'s `d` (the difference `W` computed
+modulo `2^64`), added to `u` (`Add`: seconds `su + (nu + D0) div 1e9`, saturated, nanoseconds
+`(nu + D0) mod 1e9`) gives `t` exactly when `W` fits an `int64`, and is then `W`. -/
+theorem sub_wall_arith (st su nt nu D0 : Int)
+    (hst : -2 ^ 63 ≤ st ∧ st < 2 ^ 63) (hsu : -2 ^ 63 ≤ su ∧ su < 2 ^ 63)
+    (hnt : 0 ≤ nt ∧ nt < 1000000000) (hnu : 0 ≤ nu ∧ nu < 1000000000)
+    (hD0 : -2 ^ 63 ≤ D0 ∧ D0 < 2 ^ 63)
+    (hk : (D0 - ((st - su) * 1000000000 + (nt - nu))) % 2 ^ 64 = 0) :
+    (satSec (su + (nu + D0) / 1000000000) = st ∧ (nu + D0) % 1000000000 = nt →
+      -2 ^ 63 ≤ (st - su) * 1000000000 + (nt - nu) ∧ (st - su) * 1000000000 + (nt - nu) < 2 ^ 63) ∧
+    (-2 ^ 63 ≤ (st - su) * 1000000000 + (nt - nu) → (st - su) * 1000000000 + (nt - nu) < 2 ^ 63 →
+      D0 = (st - su) * 1000000000 + (nt - nu) ∧
+      satSec (su + (nu + D0) / 1000000000) = st ∧ (nu + D0) % 1000000000 = nt) := by
+  have p63 : (2 : Int) ^ 63 = 9223372036854775808 := by decide
+  have p64 : (2 : Int) ^ 64 = 18446744073709551616 := by decide
+  rw [p63] at hst hsu hD0 ⊢
+  rw [p64] at hk
+  obtain ⟨k, hk2⟩ := Int.dvd_of_emod_eq_zero hk
+  have hX := mul_two_pow64_cases hk2
+  clear hk hk2 k p64
+  have hdm : nu + D0 = 1000000000 * ((nu + D0) / 1000000000) + (nu + D0) % 1000000000 := by omega
+  have hm0 : 0 ≤ (nu + D0) % 1000000000 := by omega
+  have hm1 : (nu + D0) % 1000000000 < 1000000000 := by omega
+  generalize (nu + D0) / 1000000000 = A at hdm ⊢
+  generalize (nu + D0) % 1000000000 = R at hdm hm0 hm1 ⊢
+  generalize hWd : (st - su) * 1000000000 + (nt - nu) = W at hX ⊢
+  unfold satSec
+  rw [p63]
+  clear p63
+  constructor
+  · intro h
+    obtain ⟨h1, h2⟩ := h
+    by_cases c1 : 9223372036854775808 ≤ su + A
+    · simp only [c1, ↓reduceIte] at h1
+      omega
+    · by_cases c2 : su + A < -9223372036854775808
+      · simp only [c1, c2, ↓reduceIte] at h1
+        omega
+      · simp only [c1, c2, ↓reduceIte] at h1
+        omega
+  · intro h0 h1
+    have e : D0 = W := by omega
+    subst e
+    have e2 : A = st - su := by omega
+    refine ⟨rfl, ?_, by omega⟩
+    rw [e2]
+    simp only [show ¬ 9223372036854775808 ≤ su + (st - su) by omega,
+      show ¬ su + (st - su) < -9223372036854775808 by omega, ↓reduceIte]
+    omega
+
+/-- `Sub`'s wall branch (both monotonic readings not present, both nanoseconds below a second):
+`u.Add(d0)` (`u'`, by `Add`'s spec) is `t` when the difference fits, so `Sub` returns `d0`, then
+`Time.subWallOf`; when it does not, `Sub` returns `minDuration` or `maxDuration` by `t.Before(u)`,
+which is `Time.subWallOf` too. -/
+theorem Time.sub_wall {t u u' : time.Time} {d0 : w64}
+    (hd0 : d0 = (t.secOf - u.secOf) * W64 1000000000 + W64 (sint.Z (t.nsecOf - u.nsecOf)))
+    (hb : (t.hasMono && u.hasMono) = false) (hm : u'.hasMono = true → u.hasMono = true)
+    (hnt : sint.Z t.nsecOf < 1000000000) (hnu : sint.Z u.nsecOf < 1000000000)
+    (hadd : sint.Z u'.secOf =
+        satSec (sint.Z u.secOf + (sint.Z u.nsecOf + sint.Z d0) / 1000000000) ∧
+      sint.Z u'.nsecOf = (sint.Z u.nsecOf + sint.Z d0) % 1000000000) :
+    (true = u'.equal t → d0 = t.subWallOf u) ∧
+    (¬true = u'.equal t → true = t.before u → W64 (-9223372036854775808) = t.subWallOf u) ∧
+    (¬true = u'.equal t → ¬true = t.before u → W64 9223372036854775807 = t.subWallOf u) := by
+  have hb' : (u'.hasMono && t.hasMono) = false := by
+    cases h1 : u'.hasMono
+    · rfl
+    · have h2 := hm h1
+      rw [h2, Bool.and_true] at hb
+      rw [hb]
+  have heq : u'.equal t = decide (u'.secOf = t.secOf ∧ u'.nsecOf = t.nsecOf) := by
+    simp only [Time.equal, hb', Bool.false_eq_true, ↓reduceIte]
+  have hbef : t.before u = decide (sint.Z t.secOf < sint.Z u.secOf ∨
+      (t.secOf = u.secOf ∧ sint.Z t.nsecOf < sint.Z u.nsecOf)) := by
+    simp only [Time.before, hb, Bool.false_eq_true, ↓reduceIte]
+  have hrt := Time.nsecOf_range t
+  have hru := Time.nsecOf_range u
+  have h32 : sint.Z (t.nsecOf - u.nsecOf) = sint.Z t.nsecOf - sint.Z u.nsecOf := by word
+  have hd : d0 = W64 (t.wallDiff u) := by
+    rw [hd0, h32]
+    unfold Time.wallDiff
+    simp only [W64, Int.sub_eq_add_neg, BitVec.ofInt_add, BitVec.ofInt_mul, BitVec.ofInt_neg,
+      sint.Z, BitVec.ofInt_toInt, BitVec.sub_eq_add_neg]
+  have hk : (sint.Z d0 - t.wallDiff u) % 2 ^ 64 = 0 := by
+    have e : sint.Z d0 % 2 ^ 64 = t.wallDiff u % 2 ^ 64 := by
+      rw [hd]
+      simp only [sint.Z, W64, BitVec.toInt_ofInt]
+      exact Int.bmod_emod
+    omega
+  have hst : -2 ^ 63 ≤ sint.Z t.secOf ∧ sint.Z t.secOf < 2 ^ 63 := by word
+  have hsu : -2 ^ 63 ≤ sint.Z u.secOf ∧ sint.Z u.secOf < 2 ^ 63 := by word
+  have hD0 : -2 ^ 63 ≤ sint.Z d0 ∧ sint.Z d0 < 2 ^ 63 := by word
+  have A := sub_wall_arith _ _ _ _ _ hst hsu ⟨hrt.1, hnt⟩ ⟨hru.1, hnu⟩ hD0 hk
+  have hW : t.wallDiff u =
+      (sint.Z t.secOf - sint.Z u.secOf) * 1000000000 + (sint.Z t.nsecOf - sint.Z u.nsecOf) := rfl
+  rw [← hW, ← hadd.1, ← hadd.2] at A
+  have hint : (u'.secOf = t.secOf ∧ u'.nsecOf = t.nsecOf) ↔
+      (sint.Z u'.secOf = sint.Z t.secOf ∧ sint.Z u'.nsecOf = sint.Z t.nsecOf) :=
+    ⟨fun ⟨a, b⟩ => ⟨congrArg _ a, congrArg _ b⟩,
+     fun ⟨a, b⟩ => ⟨BitVec.eq_of_toInt_eq a, BitVec.eq_of_toInt_eq b⟩⟩
+  have htu : t.secOf = u.secOf ↔ sint.Z t.secOf = sint.Z u.secOf :=
+    ⟨congrArg _, BitVec.eq_of_toInt_eq⟩
+  rw [heq, hbef]
+  refine ⟨fun h => ?_, fun h1 h2 => ?_, fun h1 h2 => ?_⟩
+  · have h' := hint.mp (of_decide_eq_true h.symm)
+    obtain ⟨f0, f1⟩ := A.1 h'
+    rw [hd]
+    unfold Time.subWallOf
+    simp only [show ¬ t.wallDiff u < -2 ^ 63 by omega, show ¬ 2 ^ 63 ≤ t.wallDiff u by omega,
+      ↓reduceIte]
+  · have hnf : ¬ (-2 ^ 63 ≤ t.wallDiff u ∧ t.wallDiff u < 2 ^ 63) := fun ⟨f0, f1⟩ =>
+      h1 (decide_eq_true (hint.mpr (A.2 f0 f1).2)).symm
+    have hl := of_decide_eq_true h2.symm
+    rw [htu] at hl
+    have : t.wallDiff u < 0 := by rw [hW]; omega
+    unfold Time.subWallOf
+    simp only [show t.wallDiff u < -2 ^ 63 by omega, ↓reduceIte]
+  · have hnf : ¬ (-2 ^ 63 ≤ t.wallDiff u ∧ t.wallDiff u < 2 ^ 63) := fun ⟨f0, f1⟩ =>
+      h1 (decide_eq_true (hint.mpr (A.2 f0 f1).2)).symm
+    have hl : ¬ (sint.Z t.secOf < sint.Z u.secOf ∨
+        (sint.Z t.secOf = sint.Z u.secOf ∧ sint.Z t.nsecOf < sint.Z u.nsecOf)) := by
+      intro hc
+      rw [← htu] at hc
+      exact h2 (decide_eq_true hc).symm
+    have : 0 ≤ t.wallDiff u := by rw [hW]; omega
+    unfold Time.subWallOf
+    simp only [show ¬ t.wallDiff u < -2 ^ 63 by omega, show 2 ^ 63 ≤ t.wallDiff u by omega,
+      ↓reduceIte]
+
+end wall
 
 /-- A wall clock in Go's window (`wallMonoWindow`) passes `Now`'s test `uint64(sec)>>33 == 0` of its
 seconds since 1885. -/
