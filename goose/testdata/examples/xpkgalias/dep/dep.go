@@ -39,3 +39,11 @@ type Later = A
 type Tagged = struct {
 	f uint64 `json:"f"`
 }
+
+// axiomatized generic named types: their descriptors are opaque,
+// `Opq.underlying : ∀ (… : go.GoType), go.GoType`, whose binders are quoted
+// like every other type parameter's: a blank parameter's name `_#tp0`, a
+// parameter named like a Lean keyword
+type Opq[_ any, T any] struct{ x T }
+
+type OpqKw[def any] struct{ x def }

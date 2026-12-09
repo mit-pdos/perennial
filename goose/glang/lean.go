@@ -634,7 +634,11 @@ func (e VerbatimExpr) Lean(m LeanMode) string {
 }
 
 func (e GenericTypeExpr) Lean(m LeanMode) string {
-	return fmt.Sprintf("∀ (%s : go.GoType), go.GoType", strings.Join(e.Params, " "))
+	ps := make([]string, len(e.Params))
+	for i, p := range e.Params {
+		ps[i] = LeanIdent(p)
+	}
+	return fmt.Sprintf("∀ (%s : go.GoType), go.GoType", strings.Join(ps, " "))
 }
 
 func (e PackageIdent) Lean(m LeanMode) string {

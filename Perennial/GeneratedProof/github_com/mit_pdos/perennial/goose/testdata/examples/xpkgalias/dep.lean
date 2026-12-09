@@ -58,6 +58,44 @@ noncomputable instance X_access_store_n (l : Loc) (v : github_com.mit_pdos.peren
 end def_
 end X
 
+namespace Opq
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Assumptions]
+
+noncomputable instance Opq_typed_pointsto {«_#tp0'» : Type} [TypedPointsto (GF := GF) «_#tp0'»] {T' : Type} [TypedPointsto (GF := GF) T'] :
+    TypedPointsto (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Opq «_#tp0'» T') :=
+  sorry -- axiomatized type
+
+noncomputable instance Opq_into_val_typed («_#tp0» : go.GoType) {«_#tp0'» : Type} [ZeroVal «_#tp0'»] [TypedPointsto (GF := GF) «_#tp0'»] [IntoValTyped (GF := GF) «_#tp0'» «_#tp0»] (T : go.GoType) {T' : Type} [ZeroVal T'] [TypedPointsto (GF := GF) T'] [IntoValTyped (GF := GF) T' T] :
+    IntoValTypedUnderlying (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Opq «_#tp0'» T') (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Opq.underlying «_#tp0» T) :=
+  sorry -- axiomatized type
+
+end def_
+end Opq
+
+namespace OpqKw
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Assumptions]
+
+noncomputable instance OpqKw_typed_pointsto {def' : Type} [TypedPointsto (GF := GF) def'] :
+    TypedPointsto (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.OpqKw def') :=
+  sorry -- axiomatized type
+
+noncomputable instance OpqKw_into_val_typed («def» : go.GoType) {def' : Type} [ZeroVal def'] [TypedPointsto (GF := GF) def'] [IntoValTyped (GF := GF) def' «def»] :
+    IntoValTypedUnderlying (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.OpqKw def') (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.OpqKw.underlying «def») :=
+  sorry -- axiomatized type
+
+end def_
+end OpqKw
+
 namespace «struct#d5167f74»
 section def_
 
