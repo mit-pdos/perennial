@@ -87,6 +87,139 @@ theorem wp_bytes_to_string (sl : GoSlice) (str : GoString) (dq : DFrac)
   wp_apply wp_ByteSliceToString sl str dq $$ Hsl with Hsl
   iapply HΦ $$ Hsl
 
+/-! ### The receipt cost of `string(b)`
+
+The conversion of a byte slice to a string is a loop over its bytes (`ByteSliceToString`), five
+counted steps a byte of which are pure instructions (`int(c)` twice, `+ 1`, the slice of
+`byteStrings` and the string `+`): its specs below raise a persistent time receipt `⧖` by as much. -/
+
+set_option hygiene false in
+/-- Step (pure steps, loads, stores, allocations) to the next pure `Convert`, `GoOp`, `Slice` or
+`GoZeroVal` instruction in evaluation position and take it with `wp_go_step_preceipt'`, raising the
+persistent receipt `H : ⧖ m` (intuitionistic) to `⧖ (m + 1)`, still named `H`. -/
+local macro "wp_tick_op" H:ident : tactic => `(tactic| (
+  (try wp_expr_simp)
+  repeat (
+    fail_if_success wp_bind (App (Val (GoInstruction (Convert _ _))) (Val _))
+    fail_if_success wp_bind (App (Val (GoInstruction (GoOp _ _))) (Val _))
+    fail_if_success wp_bind (App (Val (GoInstruction (Slice _))) (Val _))
+    fail_if_success wp_bind (App (Val (GoInstruction (GoZeroVal _))) (Val _))
+    first | wp_pure | wp_load | wp_store | wp_alloc_auto)
+  first
+    | wp_bind (App (Val (GoInstruction (Convert _ _))) (Val _))
+    | wp_bind (App (Val (GoInstruction (GoOp _ _))) (Val _))
+    | wp_bind (App (Val (GoInstruction (Slice _))) (Val _))
+    | wp_bind (App (Val (GoInstruction (GoZeroVal _))) (Val _))
+  iapply wp_go_step_preceipt'
+  case hv => first | exact isPanic_intoVal _ | rfl
+  isplitr
+  · iexact $H:ident
+  iclear $H:ident
+  inext
+  iintro - #$H:ident -
+  try (iapply wp_value')))
+
+open github_com.mit_pdos.perennial.goose.model.strings in
+/-- `wp_ByteSliceToString` that also raises a persistent time receipt by five a byte, plus one.
+It depends on Perennial modelling the conversion as a per-byte loop of counted steps, as Go does
+O(n) work; if the model ever made it one primitive step, this proof fails at build time, never
+silently. -/
+theorem wp_ByteSliceToString_preceipt (sl : GoSlice) (str : GoString) (dq : DFrac) (m : Nat) :
+    {{ (⧖ m ∗ sl ↦*{dq} str : IProp GF) }}
+      (App (Val (@! ByteSliceToString)) (Val #sl)) @ s; E
+    {{ RET #str; ⧖ (m + 5 * str.length + 1) ∗ sl ↦*{dq} str }} := by
+  wp_start as ⟨#Hm, Hsl⟩
+  wp_tick_op Hm
+  wp_auto
+  ihave %Hlen := ownSlice_len _ _ _ $$ Hsl
+  ihave H : (∃ (i : w64) (c : w8),
+      "i" ∷ i_ptr ↦ i ∗
+      "c" ∷ c_ptr ↦ c ∗
+      "s" ∷ s_ptr ↦ str.take (sint.nat i) ∗
+      "#Hm" ∷ ⧖ (m + 1 + 5 * sint.nat i) ∗
+      "%Hi" ∷ ⌜0 ≤ sint.Z i ∧ sint.Z i ≤ str.length⌝ : IProp GF) $$ [s c i]
+  · iexists (W64 0)
+    iexists (zero_val w8)
+    have h0 : sint.nat (W64 0) = 0 := rfl
+    rw [h0, List.take_zero]
+    iframe
+    isplitr
+    · iexact Hm
+    ipureintro; word
+  iclear Hm
+  wp_for H
+  wp_if_destruct
+  · rw [ite_eq_left ⟨Hi.1, Hif⟩]
+    have hc : sint.nat i < str.length := by word
+    obtain ⟨c', Hc_lookup⟩ : ∃ c, str[sint.nat i]? = some c := ⟨_, List.getElem?_eq_getElem hc⟩
+    wp_apply +noauto wp_load_slice_index (V := w8) (t := go.byte) sl (sint.Z i) str dq c' Hi.1
+      $$ [Hsl] with Hsl
+    · isplitl [Hsl]
+      · iexact Hsl
+      · ipureintro; exact Hc_lookup
+    -- `int(c)`, `int(c)`, `+ 1`, then the slice of `byteStrings`
+    wp_tick_op Hm
+    wp_tick_op Hm
+    wp_tick_op Hm
+    wp_tick_op Hm
+    dsimp only
+    generalize hL : (W8 0 :: _ : GoString) = L
+    have hfacts : L.length = 256 ∧ ∀ c : w8, (L.drop (uint.nat c)).take 1 = [c] := by
+      subst hL; decide +kernel
+    have h1 : sint.Z (W64 (uint.Z c')) = uint.Z c' := by word
+    have h2 : sint.Z (W64 (uint.Z c') + W64 1) = uint.Z c' + 1 := by word
+    rw [ite_eq_left (by rw [h1, h2, hfacts.1]; word),
+      show sint.nat (W64 (uint.Z c') + W64 1) - sint.nat (W64 (uint.Z c')) = 1 by word,
+      show sint.nat (W64 (uint.Z c')) = uint.nat c' by word, hfacts.2]
+    -- the string `+`
+    wp_tick_op Hm
+    wp_auto
+    wp_for_post
+    iframe
+    iexists (i + W64 1)
+    iexists c'
+    have hn : sint.nat (i + W64 1) = sint.nat i + 1 := by word
+    rw [hn, List.take_add_one, Hc_lookup]
+    simp only [Option.toList_some]
+    iframe
+    isplitr
+    · iapply (preceipt_mono ?_) $$ Hm
+      omega
+    ipureintro; word
+  · have hi : sint.nat i = str.length := by word
+    rw [hi, List.take_length]
+    iapply HΦ
+    iframe
+    iapply (preceipt_mono ?_) $$ Hm
+    omega
+
+open github_com.mit_pdos.perennial.goose.model.strings in
+attribute [local instance] go.tagged_internal_inst in
+/-- `wp_bytes_to_string` (`string(b)` for a byte slice `b`) that also raises a persistent time
+receipt by five a byte, plus two (`wp_ByteSliceToString_preceipt` and the conversion's own step).
+It depends on Perennial modelling the conversion as a per-byte loop of counted steps, as Go does
+O(n) work; if the model ever made it one primitive step, this proof fails at build time, never
+silently. -/
+theorem wp_bytes_to_string_preceipt (sl : GoSlice) (str : GoString) (dq : DFrac) (m : Nat)
+    {from_ elem_type to : go.GoType}
+    [from_ ↓u go.SliceType elem_type] [elem_type ↓u go.byte] [to ↓u go.string] :
+    {{ (⧖ m ∗ sl ↦*{dq} str : IProp GF) }}
+      (App (Val (GoInstruction (Convert from_ to))) (Val #sl)) @ s; E
+    {{ RET #str; ⧖ (m + 5 * str.length + 2) ∗ sl ↦*{dq} str }} := by
+  iintro %Φ ⟨#Hm, Hsl⟩ HΦ
+  iapply wp_go_step_preceipt' _ _ _ Φ m (isPanic_intoVal _)
+  isplitr
+  · iexact Hm
+  iclear Hm
+  inext
+  iintro - #Hm -
+  wp_apply wp_ByteSliceToString_preceipt sl str dq (m + 1) $$ [Hsl] with ⟨#Hm', Hsl⟩
+  · iframe; iexact Hm
+  iapply HΦ
+  iframe
+  iapply (preceipt_mono ?_) $$ Hm'
+  omega
+
 /-- The postcondition of the body of a range loop: after the body ends normally or with
 `continue`, the loop goes on with `P`; after `break`, `return`, a panic or `break l`/`continue l`
 for another statement's label `l`, the loop ends with that outcome (`Φ executeVal` for
