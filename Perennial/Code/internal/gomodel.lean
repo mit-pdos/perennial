@@ -151,7 +151,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   ChooseUint64_unfold : FuncUnfold ChooseUint64 [] ChooseUint64.impl
   Stuck_unfold : FuncUnfold Stuck [] Stuck.impl
   syscallExit_unfold : FuncUnfold syscallExit [] syscallExit.impl
-  StartRead_unfold : ∀ (T : go.GoType), FuncUnfold StartRead [T] (StartRead.impl T)
+  StartRead_unfold : ∀ («T#tp» : go.GoType), FuncUnfold StartRead [«T#tp»] (StartRead.impl «T#tp»)
   import_unsafe_Assumption : _root_.Perennial.«unsafe».Assumptions
 
 attribute [instance] Assumptions.ChooseString_unfold

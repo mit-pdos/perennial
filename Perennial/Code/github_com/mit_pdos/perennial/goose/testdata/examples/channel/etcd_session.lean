@@ -127,18 +127,18 @@ noncomputable def monitorSession.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))
 
 /-- go: e.go:49:6 -/
-noncomputable def waitSession.impl [GooseExts] [GoGlobalContext] (A : go.GoType) : val :=
+noncomputable def waitSession.impl [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) : val :=
   (LamV "cancel"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "cancel" (App (Val (GoInstruction (GoAlloc (go.GoType.ChannelType go.ChanDir.recvonly A)))) (Var "cancel"))
+  (Let "cancel" (App (Val (GoInstruction (GoAlloc (go.GoType.ChannelType go.ChanDir.recvonly «A#tp»)))) (Var "cancel"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))))) (App (Val (GoInstruction (GlobalVarAddr sessionc))) (Val #())))
   (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$ch0" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))))) (Var "s"))
-  (Let "$ch1" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.recvonly A)))) (Var "cancel"))
+  (Let "$ch1" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.recvonly «A#tp»)))) (Var "cancel"))
   (App (Val (GoInstruction SelectStmt)) (SelectStmtClauses none [(CommClause (RecvCase (go.GoType.StructType []) (Var "$ch0")) (Lam "$recvVal"
   (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -146,7 +146,7 @@ noncomputable def waitSession.impl [GooseExts] [GoGlobalContext] (A : go.GoType)
   (Val #()))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0")))))))),
-  (CommClause (RecvCase A (Var "$ch1")) (Lam "$recvVal"
+  (CommClause (RecvCase «A#tp» (Var "$ch1")) (Lam "$recvVal"
   (Let "$r0" (Let "$a0" (Val #(go!"cancelled"))
   (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.errors.New []))) (Val #())) (Var "$a0")))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -210,7 +210,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   newSession_unfold : FuncUnfold newSession [] newSession.impl
   waitForSessionExpiration_unfold : FuncUnfold waitForSessionExpiration [] waitForSessionExpiration.impl
   monitorSession_unfold : FuncUnfold monitorSession [] monitorSession.impl
-  waitSession_unfold : ∀ (A : go.GoType), FuncUnfold waitSession [A] (waitSession.impl A)
+  waitSession_unfold : ∀ («A#tp» : go.GoType), FuncUnfold waitSession [«A#tp»] (waitSession.impl «A#tp»)
   sessionMain_unfold : FuncUnfold sessionMain [] sessionMain.impl
   import_errors_Assumption : _root_.Perennial.errors.Assumptions
   import_sync_Assumption : _root_.Perennial.sync.Assumptions

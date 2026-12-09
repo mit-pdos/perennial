@@ -64,32 +64,32 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Assumptions]
 
-noncomputable instance Box_typed_pointsto {T' : Type} [TypedPointsto (GF := GF) T'] :
-    TypedPointsto (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box T') where
+noncomputable instance Box_typed_pointsto {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] :
+    TypedPointsto (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box «T#tp'») where
   typedPointstoDef l v dq := iprop(
-    "v" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box T') go!"v" l) v.v' dq ∗
+    "v" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box «T#tp'») go!"v" l) v.v' dq ∗
     "_" ∷ True)
   typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
   typedPointstoDef_timeless := by solve_typed_pointsto_timeless
   typedPointsto_agree := by solve_typed_pointsto_agree
 
-noncomputable instance Box_into_val_typed (T : go.GoType) {T' : Type} [ZeroVal T'] [TypedPointsto (GF := GF) T'] [IntoValTyped (GF := GF) T' T] :
-    IntoValTypedUnderlying (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box T') (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box.underlying T) := by
+noncomputable instance Box_into_val_typed («T#tp» : go.GoType) {«T#tp'» : Type} [ZeroVal «T#tp'»] [TypedPointsto (GF := GF) «T#tp'»] [IntoValTyped (GF := GF) «T#tp'» «T#tp»] :
+    IntoValTypedUnderlying (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box «T#tp'») (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box.underlying «T#tp») := by
   solve_into_val_typed_struct
 
-noncomputable instance Box_access_load_v {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box T')) (dq : DFrac) :
+noncomputable instance Box_access_load_v {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box «T#tp'»)) (dq : DFrac) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box T') go!"v" l) v.v' dq)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box T') go!"v" l) v.v' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box «T#tp'») go!"v" l) v.v' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box «T#tp'») go!"v" l) v.v' dq)
       (typedPointsto l v dq) (typedPointsto l v dq) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Box_access_store_v {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box T')) (v' : T') :
+noncomputable instance Box_access_store_v {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box «T#tp'»)) (v' : «T#tp'») :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box T') go!"v" l) v.v' (DFrac.own 1))
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box T') go!"v" l) v' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with v' := v' } : (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box T')) (DFrac.own 1)) :=
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box «T#tp'») go!"v" l) v.v' (DFrac.own 1))
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box «T#tp'») go!"v" l) v' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with v' := v' } : (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box «T#tp'»)) (DFrac.own 1)) :=
  by
   solve_pointsto_access_struct
 

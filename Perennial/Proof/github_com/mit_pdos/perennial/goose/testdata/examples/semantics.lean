@@ -13,6 +13,9 @@ for each proved function `F`. By Go source file:
 * `generic_blank.go`: blank type parameters (`_`): two in one type, in a method's receiver
   and in a generic function, each at its own position, and instantiations that differ only
   in a blank parameter being different types.
+* `generic_captured.go`: type parameters named like their type, like its fields, or like a
+  framework name (`loc`), whose binders goose decorates (`«loc#tp»`): field reads and writes,
+  a method, and instantiations told apart by their argument.
 * `generic_renamed.go`: a generic type whose type parameters are named like names goose
   renames (`Val`, `Index`): field reads and writes, methods, and instantiations that differ
   only in the order of their arguments being different types.

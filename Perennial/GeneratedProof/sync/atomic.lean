@@ -105,66 +105,66 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem' : sync.atomic.Assumptions]
 
-noncomputable instance Pointer_typed_pointsto {T' : Type} [TypedPointsto (GF := GF) T'] :
-    TypedPointsto (GF := GF) (sync.atomic.Pointer T') where
+noncomputable instance Pointer_typed_pointsto {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] :
+    TypedPointsto (GF := GF) (sync.atomic.Pointer «T#tp'») where
   typedPointstoDef l v dq := iprop(
-    "«_#0»" ∷ typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"_#0" l) v.«_#0'» dq ∗
-    "«_#1»" ∷ typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"_#1" l) v.«_#1'» dq ∗
-    "v" ∷ typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"v" l) v.v' dq ∗
+    "«_#0»" ∷ typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"_#0" l) v.«_#0'» dq ∗
+    "«_#1»" ∷ typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"_#1" l) v.«_#1'» dq ∗
+    "v" ∷ typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"v" l) v.v' dq ∗
     "_" ∷ True)
   typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
   typedPointstoDef_timeless := by solve_typed_pointsto_timeless
   typedPointsto_agree := by solve_typed_pointsto_agree
 
-noncomputable instance Pointer_into_val_typed (T : go.GoType) {T' : Type} [ZeroVal T'] [TypedPointsto (GF := GF) T'] [IntoValTyped (GF := GF) T' T] :
-    IntoValTypedUnderlying (GF := GF) (sync.atomic.Pointer T') (sync.atomic.Pointer.underlying T) := by
+noncomputable instance Pointer_into_val_typed («T#tp» : go.GoType) {«T#tp'» : Type} [ZeroVal «T#tp'»] [TypedPointsto (GF := GF) «T#tp'»] [IntoValTyped (GF := GF) «T#tp'» «T#tp»] :
+    IntoValTypedUnderlying (GF := GF) (sync.atomic.Pointer «T#tp'») (sync.atomic.Pointer.underlying «T#tp») := by
   solve_into_val_typed_struct
 
-noncomputable instance «Pointer_access_load__#0» {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (sync.atomic.Pointer T')) (dq : DFrac) :
+noncomputable instance «Pointer_access_load__#0» {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (sync.atomic.Pointer «T#tp'»)) (dq : DFrac) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"_#0" l) v.«_#0'» dq)
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"_#0" l) v.«_#0'» dq)
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"_#0" l) v.«_#0'» dq)
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"_#0" l) v.«_#0'» dq)
       (typedPointsto l v dq) (typedPointsto l v dq) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance «Pointer_access_store__#0» {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (sync.atomic.Pointer T')) («_#0'» : (GoArray Loc 0)) :
+noncomputable instance «Pointer_access_store__#0» {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (sync.atomic.Pointer «T#tp'»)) («_#0'» : (GoArray Loc 0)) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"_#0" l) v.«_#0'» (DFrac.own 1))
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"_#0" l) «_#0'» (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with «_#0'» := «_#0'» } : (sync.atomic.Pointer T')) (DFrac.own 1)) :=
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"_#0" l) v.«_#0'» (DFrac.own 1))
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"_#0" l) «_#0'» (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with «_#0'» := «_#0'» } : (sync.atomic.Pointer «T#tp'»)) (DFrac.own 1)) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance «Pointer_access_load__#1» {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (sync.atomic.Pointer T')) (dq : DFrac) :
+noncomputable instance «Pointer_access_load__#1» {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (sync.atomic.Pointer «T#tp'»)) (dq : DFrac) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"_#1" l) v.«_#1'» dq)
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"_#1" l) v.«_#1'» dq)
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"_#1" l) v.«_#1'» dq)
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"_#1" l) v.«_#1'» dq)
       (typedPointsto l v dq) (typedPointsto l v dq) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance «Pointer_access_store__#1» {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (sync.atomic.Pointer T')) («_#1'» : sync.atomic.noCopy) :
+noncomputable instance «Pointer_access_store__#1» {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (sync.atomic.Pointer «T#tp'»)) («_#1'» : sync.atomic.noCopy) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"_#1" l) v.«_#1'» (DFrac.own 1))
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"_#1" l) «_#1'» (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with «_#1'» := «_#1'» } : (sync.atomic.Pointer T')) (DFrac.own 1)) :=
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"_#1" l) v.«_#1'» (DFrac.own 1))
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"_#1" l) «_#1'» (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with «_#1'» := «_#1'» } : (sync.atomic.Pointer «T#tp'»)) (DFrac.own 1)) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Pointer_access_load_v {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (sync.atomic.Pointer T')) (dq : DFrac) :
+noncomputable instance Pointer_access_load_v {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (sync.atomic.Pointer «T#tp'»)) (dq : DFrac) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"v" l) v.v' dq)
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"v" l) v.v' dq)
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"v" l) v.v' dq)
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"v" l) v.v' dq)
       (typedPointsto l v dq) (typedPointsto l v dq) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Pointer_access_store_v {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (sync.atomic.Pointer T')) (v' : Loc) :
+noncomputable instance Pointer_access_store_v {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (sync.atomic.Pointer «T#tp'»)) (v' : Loc) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"v" l) v.v' (DFrac.own 1))
-      (typedPointsto (structFieldRef (sync.atomic.Pointer T') go!"v" l) v' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with v' := v' } : (sync.atomic.Pointer T')) (DFrac.own 1)) :=
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"v" l) v.v' (DFrac.own 1))
+      (typedPointsto (structFieldRef (sync.atomic.Pointer «T#tp'») go!"v" l) v' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with v' := v' } : (sync.atomic.Pointer «T#tp'»)) (DFrac.own 1)) :=
  by
   solve_pointsto_access_struct
 

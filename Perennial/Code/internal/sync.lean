@@ -22,8 +22,8 @@ end pkg_id
 
 namespace internal.sync
 
-noncomputable def HashTrieMap.ty [GooseExts] [GoGlobalContext] (K : go.GoType) (V : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"internal/sync.HashTrieMap" [K, V])
+noncomputable def HashTrieMap.ty [GooseExts] [GoGlobalContext] («K#tp» : go.GoType) («V#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"internal/sync.HashTrieMap" [«K#tp», «V#tp»])
 
 attribute [irreducible] HashTrieMap.ty
 
@@ -37,18 +37,18 @@ noncomputable def equalFunc.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] equalFunc.ty
 
-noncomputable def indirect.ty [GooseExts] [GoGlobalContext] (K : go.GoType) (V : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"internal/sync.indirect" [K, V])
+noncomputable def indirect.ty [GooseExts] [GoGlobalContext] («K#tp» : go.GoType) («V#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"internal/sync.indirect" [«K#tp», «V#tp»])
 
 attribute [irreducible] indirect.ty
 
-noncomputable def entry.ty [GooseExts] [GoGlobalContext] (K : go.GoType) (V : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"internal/sync.entry" [K, V])
+noncomputable def entry.ty [GooseExts] [GoGlobalContext] («K#tp» : go.GoType) («V#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"internal/sync.entry" [«K#tp», «V#tp»])
 
 attribute [irreducible] entry.ty
 
-noncomputable def node.ty [GooseExts] [GoGlobalContext] (K : go.GoType) (V : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"internal/sync.node" [K, V])
+noncomputable def node.ty [GooseExts] [GoGlobalContext] («K#tp» : go.GoType) («V#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"internal/sync.node" [«K#tp», «V#tp»])
 
 attribute [irreducible] node.ty
 
@@ -57,17 +57,17 @@ noncomputable def Mutex.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] Mutex.ty
 
-opaque HashTrieMap.underlying [GooseExts] [GoGlobalContext] : ∀ (K V : go.GoType), go.GoType
+opaque HashTrieMap.underlying [GooseExts] [GoGlobalContext] : ∀ («K#tp» «V#tp» : go.GoType), go.GoType
 
 opaque hashFunc.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
 opaque equalFunc.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-opaque indirect.underlying [GooseExts] [GoGlobalContext] : ∀ (K V : go.GoType), go.GoType
+opaque indirect.underlying [GooseExts] [GoGlobalContext] : ∀ («K#tp» «V#tp» : go.GoType), go.GoType
 
-opaque entry.underlying [GooseExts] [GoGlobalContext] : ∀ (K V : go.GoType), go.GoType
+opaque entry.underlying [GooseExts] [GoGlobalContext] : ∀ («K#tp» «V#tp» : go.GoType), go.GoType
 
-opaque node.underlying [GooseExts] [GoGlobalContext] : ∀ (K V : go.GoType), go.GoType
+opaque node.underlying [GooseExts] [GoGlobalContext] : ∀ («K#tp» «V#tp» : go.GoType), go.GoType
 
 opaque nChildrenLog2 [GooseExts] [GoGlobalContext] : val
 
@@ -239,18 +239,18 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val _root_.Perennial.internal.gomodel.initialize') (Val #()))))))))
 
-opaque HashTrieMap.nonempty_type (K V : Type) : NonemptyType.{0}
-def HashTrieMap (K V : Type) : Type := (HashTrieMap.nonempty_type K V).type
-instance HashTrieMap.nonempty {K V : Type} : Nonempty (HashTrieMap K V) := (HashTrieMap.nonempty_type K V).property
-opaque HashTrieMap.zero_val {K V : Type} [ZeroVal K] [ZeroVal V] : ZeroVal (HashTrieMap K V) := ⟨Classical.ofNonempty⟩
+opaque HashTrieMap.nonempty_type («K#tp» «V#tp» : Type) : NonemptyType.{0}
+def HashTrieMap («K#tp» «V#tp» : Type) : Type := (HashTrieMap.nonempty_type «K#tp» «V#tp»).type
+instance HashTrieMap.nonempty {«K#tp» «V#tp» : Type} : Nonempty (HashTrieMap «K#tp» «V#tp») := (HashTrieMap.nonempty_type «K#tp» «V#tp»).property
+opaque HashTrieMap.zero_val {«K#tp» «V#tp» : Type} [ZeroVal «K#tp»] [ZeroVal «V#tp»] : ZeroVal (HashTrieMap «K#tp» «V#tp») := ⟨Classical.ofNonempty⟩
 attribute [instance] HashTrieMap.zero_val
 
 class HashTrieMap.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (K V : go.GoType) (K' V' : Type) [ZeroVal K'] [TypeRepr K K'] [ZeroVal V'] [TypeRepr V V'], go.TypeReprUnderlying (HashTrieMap.underlying K V) (HashTrieMap K' V')
-  underlying : ∀ (K V : go.GoType), go.UnderlyingDirectedEq (HashTrieMap.ty K V) (HashTrieMap.underlying K V)
-  isUnderlying : ∀ (K V : go.GoType), go.IsUnderlying (HashTrieMap.underlying K V) (HashTrieMap.underlying K V)
-  method_set : ∀ (K V : go.GoType), go.MethodSetIs (HashTrieMap.ty K V) []
-  ptr_method_set : ∀ (K V : go.GoType), go.MethodSetIs (go.GoType.PointerType (HashTrieMap.ty K V)) [(go!"All", (some (go.signature.Signature [] false [(go.GoType.FunctionType (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [K, V] false [go.bool]))] false []))]))), (go!"Clear", (some (go.signature.Signature [] false []))), (go!"CompareAndDelete", (some (go.signature.Signature [K, V] false [go.bool]))), (go!"CompareAndSwap", (some (go.signature.Signature [K, V, V] false [go.bool]))), (go!"Delete", (some (go.signature.Signature [K] false []))), (go!"Load", (some (go.signature.Signature [K] false [V, go.bool]))), (go!"LoadAndDelete", (some (go.signature.Signature [K] false [V, go.bool]))), (go!"LoadOrStore", (some (go.signature.Signature [K, V] false [V, go.bool]))), (go!"Range", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [K, V] false [go.bool]))] false []))), (go!"Store", (some (go.signature.Signature [K, V] false []))), (go!"Swap", (some (go.signature.Signature [K, V] false [V, go.bool]))), (go!"internal/sync.expand", (some (go.signature.Signature [(go.GoType.PointerType (entry.ty K V)), (go.GoType.PointerType (entry.ty K V)), go.uintptr, go.uint, (go.GoType.PointerType (indirect.ty K V))] false [(go.GoType.PointerType (node.ty K V))]))), (go!"internal/sync.find", (some (go.signature.Signature [K, go.uintptr, equalFunc.ty, V] false [(go.GoType.PointerType (indirect.ty K V)), go.uint, (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty (node.ty K V))), (go.GoType.PointerType (node.ty K V))]))), (go!"internal/sync.init", (some (go.signature.Signature [] false []))), (go!"internal/sync.initSlow", (some (go.signature.Signature [] false []))), (go!"internal/sync.iter", (some (go.signature.Signature [(go.GoType.PointerType (indirect.ty K V)), (go.GoType.FunctionType (go.signature.Signature [K, V] false [go.bool]))] false [go.bool])))]
+  type_repr : ∀ («K#tp» «V#tp» : go.GoType) («K#tp'» «V#tp'» : Type) [ZeroVal «K#tp'»] [TypeRepr «K#tp» «K#tp'»] [ZeroVal «V#tp'»] [TypeRepr «V#tp» «V#tp'»], go.TypeReprUnderlying (HashTrieMap.underlying «K#tp» «V#tp») (HashTrieMap «K#tp'» «V#tp'»)
+  underlying : ∀ («K#tp» «V#tp» : go.GoType), go.UnderlyingDirectedEq (HashTrieMap.ty «K#tp» «V#tp») (HashTrieMap.underlying «K#tp» «V#tp»)
+  isUnderlying : ∀ («K#tp» «V#tp» : go.GoType), go.IsUnderlying (HashTrieMap.underlying «K#tp» «V#tp») (HashTrieMap.underlying «K#tp» «V#tp»)
+  method_set : ∀ («K#tp» «V#tp» : go.GoType), go.MethodSetIs (HashTrieMap.ty «K#tp» «V#tp») []
+  ptr_method_set : ∀ («K#tp» «V#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (HashTrieMap.ty «K#tp» «V#tp»)) [(go!"All", (some (go.signature.Signature [] false [(go.GoType.FunctionType (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [«K#tp», «V#tp»] false [go.bool]))] false []))]))), (go!"Clear", (some (go.signature.Signature [] false []))), (go!"CompareAndDelete", (some (go.signature.Signature [«K#tp», «V#tp»] false [go.bool]))), (go!"CompareAndSwap", (some (go.signature.Signature [«K#tp», «V#tp», «V#tp»] false [go.bool]))), (go!"Delete", (some (go.signature.Signature [«K#tp»] false []))), (go!"Load", (some (go.signature.Signature [«K#tp»] false [«V#tp», go.bool]))), (go!"LoadAndDelete", (some (go.signature.Signature [«K#tp»] false [«V#tp», go.bool]))), (go!"LoadOrStore", (some (go.signature.Signature [«K#tp», «V#tp»] false [«V#tp», go.bool]))), (go!"Range", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [«K#tp», «V#tp»] false [go.bool]))] false []))), (go!"Store", (some (go.signature.Signature [«K#tp», «V#tp»] false []))), (go!"Swap", (some (go.signature.Signature [«K#tp», «V#tp»] false [«V#tp», go.bool]))), (go!"internal/sync.expand", (some (go.signature.Signature [(go.GoType.PointerType (entry.ty «K#tp» «V#tp»)), (go.GoType.PointerType (entry.ty «K#tp» «V#tp»)), go.uintptr, go.uint, (go.GoType.PointerType (indirect.ty «K#tp» «V#tp»))] false [(go.GoType.PointerType (node.ty «K#tp» «V#tp»))]))), (go!"internal/sync.find", (some (go.signature.Signature [«K#tp», go.uintptr, equalFunc.ty, «V#tp»] false [(go.GoType.PointerType (indirect.ty «K#tp» «V#tp»)), go.uint, (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty (node.ty «K#tp» «V#tp»))), (go.GoType.PointerType (node.ty «K#tp» «V#tp»))]))), (go!"internal/sync.init", (some (go.signature.Signature [] false []))), (go!"internal/sync.initSlow", (some (go.signature.Signature [] false []))), (go!"internal/sync.iter", (some (go.signature.Signature [(go.GoType.PointerType (indirect.ty «K#tp» «V#tp»)), (go.GoType.FunctionType (go.signature.Signature [«K#tp», «V#tp»] false [go.bool]))] false [go.bool])))]
 
 attribute [instance] HashTrieMap.TypeAssumptions.type_repr
   HashTrieMap.TypeAssumptions.underlying
@@ -296,18 +296,18 @@ attribute [instance] equalFunc.TypeAssumptions.type_repr
   equalFunc.TypeAssumptions.method_set
   equalFunc.TypeAssumptions.ptr_method_set
 
-opaque indirect.nonempty_type (K V : Type) : NonemptyType.{0}
-def indirect (K V : Type) : Type := (indirect.nonempty_type K V).type
-instance indirect.nonempty {K V : Type} : Nonempty (indirect K V) := (indirect.nonempty_type K V).property
-opaque indirect.zero_val {K V : Type} [ZeroVal K] [ZeroVal V] : ZeroVal (indirect K V) := ⟨Classical.ofNonempty⟩
+opaque indirect.nonempty_type («K#tp» «V#tp» : Type) : NonemptyType.{0}
+def indirect («K#tp» «V#tp» : Type) : Type := (indirect.nonempty_type «K#tp» «V#tp»).type
+instance indirect.nonempty {«K#tp» «V#tp» : Type} : Nonempty (indirect «K#tp» «V#tp») := (indirect.nonempty_type «K#tp» «V#tp»).property
+opaque indirect.zero_val {«K#tp» «V#tp» : Type} [ZeroVal «K#tp»] [ZeroVal «V#tp»] : ZeroVal (indirect «K#tp» «V#tp») := ⟨Classical.ofNonempty⟩
 attribute [instance] indirect.zero_val
 
 class indirect.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (K V : go.GoType) (K' V' : Type) [ZeroVal K'] [TypeRepr K K'] [ZeroVal V'] [TypeRepr V V'], go.TypeReprUnderlying (indirect.underlying K V) (indirect K' V')
-  underlying : ∀ (K V : go.GoType), go.UnderlyingDirectedEq (indirect.ty K V) (indirect.underlying K V)
-  isUnderlying : ∀ (K V : go.GoType), go.IsUnderlying (indirect.underlying K V) (indirect.underlying K V)
-  method_set : ∀ (K V : go.GoType), go.MethodSetIs (indirect.ty K V) []
-  ptr_method_set : ∀ (K V : go.GoType), go.MethodSetIs (go.GoType.PointerType (indirect.ty K V)) [(go!"internal/sync.empty", (some (go.signature.Signature [] false [go.bool]))), (go!"internal/sync.entry", (some (go.signature.Signature [] false [(go.GoType.PointerType (entry.ty K V))]))), (go!"internal/sync.indirect", (some (go.signature.Signature [] false [(go.GoType.PointerType (indirect.ty K V))])))]
+  type_repr : ∀ («K#tp» «V#tp» : go.GoType) («K#tp'» «V#tp'» : Type) [ZeroVal «K#tp'»] [TypeRepr «K#tp» «K#tp'»] [ZeroVal «V#tp'»] [TypeRepr «V#tp» «V#tp'»], go.TypeReprUnderlying (indirect.underlying «K#tp» «V#tp») (indirect «K#tp'» «V#tp'»)
+  underlying : ∀ («K#tp» «V#tp» : go.GoType), go.UnderlyingDirectedEq (indirect.ty «K#tp» «V#tp») (indirect.underlying «K#tp» «V#tp»)
+  isUnderlying : ∀ («K#tp» «V#tp» : go.GoType), go.IsUnderlying (indirect.underlying «K#tp» «V#tp») (indirect.underlying «K#tp» «V#tp»)
+  method_set : ∀ («K#tp» «V#tp» : go.GoType), go.MethodSetIs (indirect.ty «K#tp» «V#tp») []
+  ptr_method_set : ∀ («K#tp» «V#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (indirect.ty «K#tp» «V#tp»)) [(go!"internal/sync.empty", (some (go.signature.Signature [] false [go.bool]))), (go!"internal/sync.entry", (some (go.signature.Signature [] false [(go.GoType.PointerType (entry.ty «K#tp» «V#tp»))]))), (go!"internal/sync.indirect", (some (go.signature.Signature [] false [(go.GoType.PointerType (indirect.ty «K#tp» «V#tp»))])))]
 
 attribute [instance] indirect.TypeAssumptions.type_repr
   indirect.TypeAssumptions.underlying
@@ -315,18 +315,18 @@ attribute [instance] indirect.TypeAssumptions.type_repr
   indirect.TypeAssumptions.method_set
   indirect.TypeAssumptions.ptr_method_set
 
-opaque entry.nonempty_type (K V : Type) : NonemptyType.{0}
-def entry (K V : Type) : Type := (entry.nonempty_type K V).type
-instance entry.nonempty {K V : Type} : Nonempty (entry K V) := (entry.nonempty_type K V).property
-opaque entry.zero_val {K V : Type} [ZeroVal K] [ZeroVal V] : ZeroVal (entry K V) := ⟨Classical.ofNonempty⟩
+opaque entry.nonempty_type («K#tp» «V#tp» : Type) : NonemptyType.{0}
+def entry («K#tp» «V#tp» : Type) : Type := (entry.nonempty_type «K#tp» «V#tp»).type
+instance entry.nonempty {«K#tp» «V#tp» : Type} : Nonempty (entry «K#tp» «V#tp») := (entry.nonempty_type «K#tp» «V#tp»).property
+opaque entry.zero_val {«K#tp» «V#tp» : Type} [ZeroVal «K#tp»] [ZeroVal «V#tp»] : ZeroVal (entry «K#tp» «V#tp») := ⟨Classical.ofNonempty⟩
 attribute [instance] entry.zero_val
 
 class entry.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (K V : go.GoType) (K' V' : Type) [ZeroVal K'] [TypeRepr K K'] [ZeroVal V'] [TypeRepr V V'], go.TypeReprUnderlying (entry.underlying K V) (entry K' V')
-  underlying : ∀ (K V : go.GoType), go.UnderlyingDirectedEq (entry.ty K V) (entry.underlying K V)
-  isUnderlying : ∀ (K V : go.GoType), go.IsUnderlying (entry.underlying K V) (entry.underlying K V)
-  method_set : ∀ (K V : go.GoType), go.MethodSetIs (entry.ty K V) []
-  ptr_method_set : ∀ (K V : go.GoType), go.MethodSetIs (go.GoType.PointerType (entry.ty K V)) [(go!"internal/sync.compareAndDelete", (some (go.signature.Signature [K, V, equalFunc.ty] false [(go.GoType.PointerType (entry.ty K V)), go.bool]))), (go!"internal/sync.compareAndSwap", (some (go.signature.Signature [K, V, V, equalFunc.ty] false [(go.GoType.PointerType (entry.ty K V)), go.bool]))), (go!"internal/sync.entry", (some (go.signature.Signature [] false [(go.GoType.PointerType (entry.ty K V))]))), (go!"internal/sync.indirect", (some (go.signature.Signature [] false [(go.GoType.PointerType (indirect.ty K V))]))), (go!"internal/sync.loadAndDelete", (some (go.signature.Signature [K] false [V, (go.GoType.PointerType (entry.ty K V)), go.bool]))), (go!"internal/sync.lookup", (some (go.signature.Signature [K] false [V, go.bool]))), (go!"internal/sync.lookupWithValue", (some (go.signature.Signature [K, V, equalFunc.ty] false [V, go.bool]))), (go!"internal/sync.swap", (some (go.signature.Signature [K, V] false [(go.GoType.PointerType (entry.ty K V)), V, go.bool])))]
+  type_repr : ∀ («K#tp» «V#tp» : go.GoType) («K#tp'» «V#tp'» : Type) [ZeroVal «K#tp'»] [TypeRepr «K#tp» «K#tp'»] [ZeroVal «V#tp'»] [TypeRepr «V#tp» «V#tp'»], go.TypeReprUnderlying (entry.underlying «K#tp» «V#tp») (entry «K#tp'» «V#tp'»)
+  underlying : ∀ («K#tp» «V#tp» : go.GoType), go.UnderlyingDirectedEq (entry.ty «K#tp» «V#tp») (entry.underlying «K#tp» «V#tp»)
+  isUnderlying : ∀ («K#tp» «V#tp» : go.GoType), go.IsUnderlying (entry.underlying «K#tp» «V#tp») (entry.underlying «K#tp» «V#tp»)
+  method_set : ∀ («K#tp» «V#tp» : go.GoType), go.MethodSetIs (entry.ty «K#tp» «V#tp») []
+  ptr_method_set : ∀ («K#tp» «V#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (entry.ty «K#tp» «V#tp»)) [(go!"internal/sync.compareAndDelete", (some (go.signature.Signature [«K#tp», «V#tp», equalFunc.ty] false [(go.GoType.PointerType (entry.ty «K#tp» «V#tp»)), go.bool]))), (go!"internal/sync.compareAndSwap", (some (go.signature.Signature [«K#tp», «V#tp», «V#tp», equalFunc.ty] false [(go.GoType.PointerType (entry.ty «K#tp» «V#tp»)), go.bool]))), (go!"internal/sync.entry", (some (go.signature.Signature [] false [(go.GoType.PointerType (entry.ty «K#tp» «V#tp»))]))), (go!"internal/sync.indirect", (some (go.signature.Signature [] false [(go.GoType.PointerType (indirect.ty «K#tp» «V#tp»))]))), (go!"internal/sync.loadAndDelete", (some (go.signature.Signature [«K#tp»] false [«V#tp», (go.GoType.PointerType (entry.ty «K#tp» «V#tp»)), go.bool]))), (go!"internal/sync.lookup", (some (go.signature.Signature [«K#tp»] false [«V#tp», go.bool]))), (go!"internal/sync.lookupWithValue", (some (go.signature.Signature [«K#tp», «V#tp», equalFunc.ty] false [«V#tp», go.bool]))), (go!"internal/sync.swap", (some (go.signature.Signature [«K#tp», «V#tp»] false [(go.GoType.PointerType (entry.ty «K#tp» «V#tp»)), «V#tp», go.bool])))]
 
 attribute [instance] entry.TypeAssumptions.type_repr
   entry.TypeAssumptions.underlying
@@ -334,18 +334,18 @@ attribute [instance] entry.TypeAssumptions.type_repr
   entry.TypeAssumptions.method_set
   entry.TypeAssumptions.ptr_method_set
 
-opaque node.nonempty_type (K V : Type) : NonemptyType.{0}
-def node (K V : Type) : Type := (node.nonempty_type K V).type
-instance node.nonempty {K V : Type} : Nonempty (node K V) := (node.nonempty_type K V).property
-opaque node.zero_val {K V : Type} [ZeroVal K] [ZeroVal V] : ZeroVal (node K V) := ⟨Classical.ofNonempty⟩
+opaque node.nonempty_type («K#tp» «V#tp» : Type) : NonemptyType.{0}
+def node («K#tp» «V#tp» : Type) : Type := (node.nonempty_type «K#tp» «V#tp»).type
+instance node.nonempty {«K#tp» «V#tp» : Type} : Nonempty (node «K#tp» «V#tp») := (node.nonempty_type «K#tp» «V#tp»).property
+opaque node.zero_val {«K#tp» «V#tp» : Type} [ZeroVal «K#tp»] [ZeroVal «V#tp»] : ZeroVal (node «K#tp» «V#tp») := ⟨Classical.ofNonempty⟩
 attribute [instance] node.zero_val
 
 class node.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (K V : go.GoType) (K' V' : Type) [ZeroVal K'] [TypeRepr K K'] [ZeroVal V'] [TypeRepr V V'], go.TypeReprUnderlying (node.underlying K V) (node K' V')
-  underlying : ∀ (K V : go.GoType), go.UnderlyingDirectedEq (node.ty K V) (node.underlying K V)
-  isUnderlying : ∀ (K V : go.GoType), go.IsUnderlying (node.underlying K V) (node.underlying K V)
-  method_set : ∀ (K V : go.GoType), go.MethodSetIs (node.ty K V) []
-  ptr_method_set : ∀ (K V : go.GoType), go.MethodSetIs (go.GoType.PointerType (node.ty K V)) [(go!"internal/sync.entry", (some (go.signature.Signature [] false [(go.GoType.PointerType (entry.ty K V))]))), (go!"internal/sync.indirect", (some (go.signature.Signature [] false [(go.GoType.PointerType (indirect.ty K V))])))]
+  type_repr : ∀ («K#tp» «V#tp» : go.GoType) («K#tp'» «V#tp'» : Type) [ZeroVal «K#tp'»] [TypeRepr «K#tp» «K#tp'»] [ZeroVal «V#tp'»] [TypeRepr «V#tp» «V#tp'»], go.TypeReprUnderlying (node.underlying «K#tp» «V#tp») (node «K#tp'» «V#tp'»)
+  underlying : ∀ («K#tp» «V#tp» : go.GoType), go.UnderlyingDirectedEq (node.ty «K#tp» «V#tp») (node.underlying «K#tp» «V#tp»)
+  isUnderlying : ∀ («K#tp» «V#tp» : go.GoType), go.IsUnderlying (node.underlying «K#tp» «V#tp») (node.underlying «K#tp» «V#tp»)
+  method_set : ∀ («K#tp» «V#tp» : go.GoType), go.MethodSetIs (node.ty «K#tp» «V#tp») []
+  ptr_method_set : ∀ («K#tp» «V#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (node.ty «K#tp» «V#tp»)) [(go!"internal/sync.entry", (some (go.signature.Signature [] false [(go.GoType.PointerType (entry.ty «K#tp» «V#tp»))]))), (go!"internal/sync.indirect", (some (go.signature.Signature [] false [(go.GoType.PointerType (indirect.ty «K#tp» «V#tp»))])))]
 
 attribute [instance] node.TypeAssumptions.type_repr
   node.TypeAssumptions.underlying

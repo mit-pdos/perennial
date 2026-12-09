@@ -119,13 +119,28 @@ noncomputable def blankParamField.ty [GooseExts] [GoGlobalContext] («_#tp0» : 
 
 attribute [irreducible] blankParamField.ty
 
-noncomputable def blankPair.ty [GooseExts] [GoGlobalContext] (A : go.GoType) (B : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.blankPair" [A, B])
+noncomputable def blankPair.ty [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) («B#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.blankPair" [«A#tp», «B#tp»])
 
 attribute [irreducible] blankPair.ty
 
-noncomputable def renamedParams.ty [GooseExts] [GoGlobalContext] (Val' : go.GoType) (T : go.GoType) (Index' : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.renamedParams" [Val', T, Index'])
+noncomputable def capturedSelf.ty [GooseExts] [GoGlobalContext] («capturedSelf#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.capturedSelf" [«capturedSelf#tp»])
+
+attribute [irreducible] capturedSelf.ty
+
+noncomputable def capturedField.ty [GooseExts] [GoGlobalContext] («a#tp» : go.GoType) («b#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.capturedField" [«a#tp», «b#tp»])
+
+attribute [irreducible] capturedField.ty
+
+noncomputable def capturedLoc.ty [GooseExts] [GoGlobalContext] («loc#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.capturedLoc" [«loc#tp»])
+
+attribute [irreducible] capturedLoc.ty
+
+noncomputable def renamedParams.ty [GooseExts] [GoGlobalContext] («Val#tp» : go.GoType) («T#tp» : go.GoType) («Index#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.renamedParams" [«Val#tp», «T#tp», «Index#tp»])
 
 attribute [irreducible] renamedParams.ty
 
@@ -299,18 +314,18 @@ noncomputable def msBoth.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] msBoth.ty
 
-noncomputable def msBox.ty [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.msBox" [T])
+noncomputable def msBox.ty [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.msBox" [«T#tp»])
 
 attribute [irreducible] msBox.ty
 
-noncomputable def msEmbedGeneric.ty [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.msEmbedGeneric" [T])
+noncomputable def msEmbedGeneric.ty [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.msEmbedGeneric" [«T#tp»])
 
 attribute [irreducible] msEmbedGeneric.ty
 
-noncomputable def msEmbedGenericPtr.ty [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.msEmbedGenericPtr" [T])
+noncomputable def msEmbedGenericPtr.ty [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.msEmbedGenericPtr" [«T#tp»])
 
 attribute [irreducible] msEmbedGenericPtr.ty
 
@@ -319,8 +334,8 @@ noncomputable def msHidden.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] msHidden.ty
 
-noncomputable def msRenamed.ty [GooseExts] [GoGlobalContext] (A : go.GoType) (B : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.msRenamed" [A, B])
+noncomputable def msRenamed.ty [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) («B#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.msRenamed" [«A#tp», «B#tp»])
 
 attribute [irreducible] msRenamed.ty
 
@@ -399,8 +414,8 @@ noncomputable def DefinedStr.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] DefinedStr.ty
 
-noncomputable def List'.ty [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.List" [T])
+noncomputable def List'.ty [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.List" [«T#tp»])
 
 attribute [irreducible] List'.ty
 
@@ -441,19 +456,19 @@ noncomputable instance «equals_unfold_struct#3819980a» [GooseExts] [GoGlobalCo
 @[reducible] noncomputable def «struct#3819980a».underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType «struct#3819980a».fields)
 
-@[reducible] noncomputable def «struct#b17138a7».fieldsUnsealed [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"v" T),
+@[reducible] noncomputable def «struct#b17138a7».fieldsUnsealed [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"v" «T#tp»),
 (go.field_decl.FieldDecl go!"n" go.int)]
 
-@[irreducible] noncomputable def «struct#b17138a7».fields [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  («struct#b17138a7».fieldsUnsealed T)
+@[irreducible] noncomputable def «struct#b17138a7».fields [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  («struct#b17138a7».fieldsUnsealed «T#tp»)
 
-noncomputable instance «equals_unfold_struct#b17138a7» [GooseExts] [GoGlobalContext] (T : go.GoType) :
-    EqualsUnfold («struct#b17138a7».fields T) («struct#b17138a7».fieldsUnsealed T) :=
+noncomputable instance «equals_unfold_struct#b17138a7» [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) :
+    EqualsUnfold («struct#b17138a7».fields «T#tp») («struct#b17138a7».fieldsUnsealed «T#tp») :=
   ⟨by unfold «struct#b17138a7».fields; rfl⟩
 
-@[reducible] noncomputable def «struct#b17138a7».underlying [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.StructType («struct#b17138a7».fields T))
+@[reducible] noncomputable def «struct#b17138a7».underlying [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType («struct#b17138a7».fields «T#tp»))
 
 @[reducible] noncomputable def «struct#40520aa4».fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
   [(go.field_decl.FieldDecl go!"c" go.bool)]
@@ -930,6 +945,12 @@ noncomputable def testGenericBlankParamsDistinct [GooseExts] [GoGlobalContext] :
 
 noncomputable def testGenericBlankReceiver [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testGenericBlankReceiver"
+
+noncomputable def testGenericCapturedParams [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testGenericCapturedParams"
+
+noncomputable def testGenericCapturedParamsDistinct [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testGenericCapturedParamsDistinct"
 
 noncomputable def genericAnyArg [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.genericAnyArg"
@@ -2157,36 +2178,36 @@ noncomputable def testAnonStructSameType.impl [GooseExts] [GoGlobalContext] : va
 /-- as sync.OnceValue: an unnamed struct type with a type parameter, captured
 
     go: anon_structs.go:39:6 -/
-noncomputable def anonStructBox.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def anonStructBox.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "v"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "v" (App (Val (GoInstruction (GoAlloc T))) (Var "v"))
-  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad T))) (Var "v"))
-  (App (Val (GoInstruction (CompositeLiteral («struct#b17138a7».underlying T)))) (LiteralValue [(KeyedElement (some (KeyField go!"v")) (ElementExpression T (Var "$v0")))])))
-  (Let "d" (App (Val (GoInstruction (GoAlloc («struct#b17138a7».underlying T)))) (App (Val (GoInstruction (GoZeroVal («struct#b17138a7».underlying T)))) (Val #())))
+  (Let "v" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "v"))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "v"))
+  (App (Val (GoInstruction (CompositeLiteral («struct#b17138a7».underlying «T#tp»)))) (LiteralValue [(KeyedElement (some (KeyField go!"v")) (ElementExpression «T#tp» (Var "$v0")))])))
+  (Let "d" (App (Val (GoInstruction (GoAlloc («struct#b17138a7».underlying «T#tp»)))) (App (Val (GoInstruction (GoZeroVal («struct#b17138a7».underlying «T#tp»)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Lam BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (GoLoad T))) (App (Val (GoInstruction (StructFieldRef («struct#b17138a7».underlying T) go!"v"))) (Var "d")))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «T#tp»))) (App (Val (GoInstruction (StructFieldRef («struct#b17138a7».underlying «T#tp») go!"v"))) (Var "d")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#b17138a7».underlying T) go!"n"))) (Var "d")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef («struct#b17138a7».underlying T) go!"n"))) (Var "d"))) (Val #(W64 1)))))))))
-  (App (Val (GoInstruction (GoLoad T))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#b17138a7».underlying «T#tp») go!"n"))) (Var "d")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef («struct#b17138a7».underlying «T#tp») go!"n"))) (Var "d"))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore («struct#b17138a7».underlying T)))) (Pair (Var "d") (Var "$r0")))))))))
-  (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore («struct#b17138a7».underlying «T#tp»)))) (Pair (Var "d") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Var "$res0")))))
 
 /-- go: anon_structs.go:50:6 -/
 noncomputable def testAnonStructGeneric.impl [GooseExts] [GoGlobalContext] : val :=
@@ -2918,22 +2939,22 @@ noncomputable def testMinMaxNamed.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: builtin.go:21:6 -/
-noncomputable def minGeneric.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def minGeneric.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "a"
   (Lam "b"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "b" (App (Val (GoInstruction (GoAlloc T))) (Var "b"))
-  (Let "a" (App (Val (GoInstruction (GoAlloc T))) (Var "a"))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad T))) (Var "a"))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad T))) (Var "b"))
-  (App (App (App (Val (GoInstruction (FuncResolve go.min [T, T]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "b" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "b"))
+  (Let "a" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "a"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "a"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "b"))
+  (App (App (App (Val (GoInstruction (FuncResolve go.min [«T#tp», «T#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0")))))))))
-  (App (Val (GoInstruction (GoLoad T))) (Var "$res0"))))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0"))))))
 
 /-- go: builtin.go:25:6 -/
 noncomputable def testMinGeneric.impl [GooseExts] [GoGlobalContext] : val :=
@@ -4113,56 +4134,56 @@ noncomputable def testFloat32ConstRoundsOnce.impl [GooseExts] [GoGlobalContext] 
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: conversions.go:106:6 -/
-noncomputable def offTieAt.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def offTieAt.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat T))) (Val offTieConst))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat «T#tp»))) (Val offTieConst))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0")))))))
-  (App (Val (GoInstruction (GoLoad T))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0")))))
 
 /-- go: conversions.go:110:6 -/
-noncomputable def offTieConvertedAt.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def offTieConvertedAt.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat T))) (Val #(mkRat (1152921573326323713 : Int) 1152921504606846976)))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat «T#tp»))) (Val #(mkRat (1152921573326323713 : Int) 1152921504606846976)))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0")))))))
-  (App (Val (GoInstruction (GoLoad T))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0")))))
 
 /-- go: conversions.go:116:6 -/
-noncomputable def negUnderflowAt.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def negUnderflowAt.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat T))) (Val negUnderflow32Const))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat «T#tp»))) (Val negUnderflow32Const))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0")))))))
-  (App (Val (GoInstruction (GoLoad T))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0")))))
 
 /-- go: conversions.go:120:6 -/
-noncomputable def bigIntegralAt.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def bigIntegralAt.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat T))) (Val bigIntegralFloatConst))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat «T#tp»))) (Val bigIntegralFloatConst))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0")))))))
-  (App (Val (GoInstruction (GoLoad T))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0")))))
 
 /-- an untyped float constant at a type parameter is rounded once, from its
     exact value, at the instantiation; -1e-50 rounds to +0
@@ -5421,28 +5442,28 @@ noncomputable def blankPair.asAny.impl [GooseExts] [GoGlobalContext] («_#tp0» 
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))
 
 /-- go: generic_blank.go:27:26 -/
-noncomputable def blankPair.first.impl [GooseExts] [GoGlobalContext] (A «_#tp1» : go.GoType) : val :=
+noncomputable def blankPair.first.impl [GooseExts] [GoGlobalContext] («A#tp» «_#tp1» : go.GoType) : val :=
   (LamV "p"
   (Lam BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc A))) (App (Val (GoInstruction (GoZeroVal A))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «A#tp»))) (App (Val (GoInstruction (GoZeroVal «A#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "p" (App (Val (GoInstruction (GoAlloc (blankPair.ty A «_#tp1»)))) (Var "p"))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad A))) (App (Val (GoInstruction (StructFieldRef (blankPair.ty A «_#tp1») go!"a"))) (Var "p")))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (blankPair.ty «A#tp» «_#tp1»)))) (Var "p"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «A#tp»))) (App (Val (GoInstruction (StructFieldRef (blankPair.ty «A#tp» «_#tp1») go!"a"))) (Var "p")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore A))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (App (Val (GoInstruction (GoLoad A))) (Var "$res0"))))))
+  (App (Val (GoInstruction (GoStore «A#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad «A#tp»))) (Var "$res0"))))))
 
 /-- go: generic_blank.go:31:6 -/
-noncomputable def blankFirst.impl [GooseExts] [GoGlobalContext] (T «_#tp1» : go.GoType) : val :=
+noncomputable def blankFirst.impl [GooseExts] [GoGlobalContext] («T#tp» «_#tp1» : go.GoType) : val :=
   (LamV "x"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "x" (App (Val (GoInstruction (GoAlloc T))) (Var "x"))
-  (Let "$r0" (App (Val (GoInstruction (Convert (blankPair.ty T go.uint64) go.any))) (Let "$v0" (App (Val (GoInstruction (GoLoad T))) (Var "x"))
-  (App (Val (GoInstruction (CompositeLiteral (blankPair.ty T go.uint64)))) (LiteralValue [(KeyedElement (some (KeyField go!"a")) (ElementExpression T (Var "$v0")))]))))
+  (Let "x" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (Convert (blankPair.ty «T#tp» go.uint64) go.any))) (Let "$v0" (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "x"))
+  (App (Val (GoInstruction (CompositeLiteral (blankPair.ty «T#tp» go.uint64)))) (LiteralValue [(KeyedElement (some (KeyField go!"a")) (ElementExpression «T#tp» (Var "$v0")))]))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -5616,6 +5637,105 @@ noncomputable def testGenericBlankReceiver.impl [GooseExts] [GoGlobalContext] : 
   (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
+/-- go: generic_captured.go:16:31 -/
+noncomputable def capturedField.setA.impl [GooseExts] [GoGlobalContext] («a#tp» «b#tp» : go.GoType) : val :=
+  (LamV "c"
+  (Lam "x"
+  (Seq (App (Val exceptionDo)
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType (capturedField.ty «a#tp» «b#tp»))))) (Var "c"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc «a#tp»))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «a#tp»))) (Var "x"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «a#tp»))) (Pair (App (Val (GoInstruction (StructFieldRef (capturedField.ty «a#tp» «b#tp») go!"a"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (capturedField.ty «a#tp» «b#tp»))))) (Var "c"))) (Var "$r0"))))))))
+  (Val #()))))
+
+/-- go: generic_captured.go:25:6 -/
+noncomputable def testGenericCapturedParams.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral (capturedSelf.ty go.uint64)))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))])))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (capturedSelf.ty go.uint64)))) (App (Val (GoInstruction (GoZeroVal (capturedSelf.ty go.uint64)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 2))
+  (Let "$v1" (Val #true)
+  (App (Val (GoInstruction (CompositeLiteral (capturedField.ty go.uint64 go.bool)))) (LiteralValue [(KeyedElement (some (KeyField go!"a")) (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement (some (KeyField go!"b")) (ElementExpression go.bool (Var "$v1")))]))))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (capturedField.ty go.uint64 go.bool)))) (App (Val (GoInstruction (GoZeroVal (capturedField.ty go.uint64 go.bool)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 4))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Var "n")
+  (Let "$v1" (Val #(W64 5))
+  (App (Val (GoInstruction (CompositeLiteral (capturedLoc.ty go.uint64)))) (LiteralValue [(KeyedElement (some (KeyField go!"p")) (ElementExpression (go.GoType.PointerType go.uint64) (Var "$v0"))), (KeyedElement (some (KeyField go!"v")) (ElementExpression go.uint64 (Var "$v1")))]))))
+  (Let "l" (App (Val (GoInstruction (GoAlloc (capturedLoc.ty go.uint64)))) (App (Val (GoInstruction (GoZeroVal (capturedLoc.ty go.uint64)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (capturedSelf.ty go.uint64) go!"x"))) (Var "s"))) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (capturedField.ty go.uint64 go.bool) go!"a"))) (Var "f"))) (Val #(W64 3)))) (Val #false)) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef (capturedField.ty go.uint64 go.bool) go!"b"))) (Var "f"))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (App (Val (GoInstruction (StructFieldRef (capturedLoc.ty go.uint64) go!"p"))) (Var "l")))) (Val #(W64 4)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (capturedLoc.ty go.uint64) go!"v"))) (Var "l"))) (Val #(W64 5)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (capturedLoc.ty go.uint64)))) (Pair (Var "l") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "n") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Let "$a0" (Val #(W64 3))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (capturedField.ty go.uint64 go.bool)) go!"setA"))) (Var "f")) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (capturedField.ty go.uint64 go.bool)))) (Pair (Var "f") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (capturedSelf.ty go.uint64)))) (Pair (Var "s") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- Instantiations of a type with a decorated parameter are still told apart by
+    their argument.
+
+    go: generic_captured.go:36:6 -/
+noncomputable def testGenericCapturedParamsDistinct.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (Convert (capturedSelf.ty go.uint64) go.any))) (App (Val (GoInstruction (CompositeLiteral (capturedSelf.ty go.uint64)))) (LiteralValue [])))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 (capturedSelf.ty go.uint64)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "x")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok1" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 (capturedSelf.ty go.bool)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "x")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok2" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok1")) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok2"))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok2") (Var "$r1")))))))
+  (App (Val doExecute)
+  (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
 /-- go: generic_interface.go:7:6 -/
 noncomputable def genericAnyArg.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "x"
@@ -5631,22 +5751,22 @@ noncomputable def genericAnyArg.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")))))
 
 /-- go: generic_interface.go:11:6 -/
-noncomputable def genericToAny.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def genericToAny.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "x"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "x" (App (Val (GoInstruction (GoAlloc T))) (Var "x"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "x"))
   (Let "y" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
-  (Let "$r0" (App (Val (GoInstruction (Convert T go.any))) (App (Val (GoInstruction (GoLoad T))) (Var "x")))
+  (Let "$r0" (App (Val (GoInstruction (Convert «T#tp» go.any))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "x")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (Convert T go.any))) (App (Val (GoInstruction (GoLoad T))) (Var "x")))
+  (Let "$r0" (App (Val (GoInstruction (Convert «T#tp» go.any))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "x")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (Let "$a0" (App (Val (GoInstruction (Convert T go.any))) (App (Val (GoInstruction (GoLoad T))) (Var "x")))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (Let "$a0" (App (Val (GoInstruction (Convert «T#tp» go.any))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "x")))
   (App (App (Val (GoInstruction (FuncResolve genericAnyArg []))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (GoLoad go.any))) (Var "y"))))))
   (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil go.any))) (Val UntypedNil))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -5661,13 +5781,13 @@ noncomputable def genericToAny.impl [GooseExts] [GoGlobalContext] (T : go.GoType
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")))))
 
 /-- go: generic_interface.go:20:6 -/
-noncomputable def genericSliceOfAny.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def genericSliceOfAny.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "x"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.any)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.any)))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "x" (App (Val (GoInstruction (GoAlloc T))) (Var "x"))
-  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad T))) (Var "x"))
-  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.any)))) (LiteralValue [(KeyedElement none (ElementExpression T (Var "$v0")))])))
+  (Let "x" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "x"))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "x"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.any)))) (LiteralValue [(KeyedElement none (ElementExpression «T#tp» (Var "$v0")))])))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -5676,15 +5796,15 @@ noncomputable def genericSliceOfAny.impl [GooseExts] [GoGlobalContext] (T : go.G
   (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (Var "$res0")))))
 
 /-- go: generic_interface.go:24:6 -/
-noncomputable def genericFuncToAny.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def genericFuncToAny.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "f"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [go.any]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [go.any]))))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Var "f"))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Var "f"))
   (Let "$r0" (Lam BAnon
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "$r0" (App (Val (GoInstruction (Convert T go.any))) (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Var "f")) (Val #())))
+  (Let "$r0" (App (Val (GoInstruction (Convert «T#tp» go.any))) (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Var "f")) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -5763,18 +5883,18 @@ noncomputable def testGenericToInterfaceLiteralClosure.impl [GooseExts] [GoGloba
     converts the value (here a float64 to an int, truncating).
 
     go: generic_interface.go:43:6 -/
-noncomputable def genericConvertTP.impl [GooseExts] [GoGlobalContext] (T U : go.GoType) : val :=
+noncomputable def genericConvertTP.impl [GooseExts] [GoGlobalContext] («T#tp» «U#tp» : go.GoType) : val :=
   (LamV "x"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "x" (App (Val (GoInstruction (GoAlloc U))) (Var "x"))
-  (Let "$r0" (App (Val (GoInstruction (Convert U T))) (App (Val (GoInstruction (GoLoad U))) (Var "x")))
+  (Let "x" (App (Val (GoInstruction (GoAlloc «U#tp»))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (Convert «U#tp» «T#tp»))) (App (Val (GoInstruction (GoLoad «U#tp»))) (Var "x")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (App (Val (GoInstruction (GoLoad T))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0")))))
 
 /-- go: generic_interface.go:47:6 -/
 noncomputable def testGenericConvertTypeParams.impl [GooseExts] [GoGlobalContext] : val :=
@@ -5792,30 +5912,30 @@ noncomputable def testGenericConvertTypeParams.impl [GooseExts] [GoGlobalContext
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: generic_renamed.go:12:39 -/
-noncomputable def renamedParams.getV.impl [GooseExts] [GoGlobalContext] (Val' T Index' : go.GoType) : val :=
+noncomputable def renamedParams.getV.impl [GooseExts] [GoGlobalContext] («Val#tp» «T#tp» «Index#tp» : go.GoType) : val :=
   (LamV "r"
   (Lam BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc Val'))) (App (Val (GoInstruction (GoZeroVal Val'))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «Val#tp»))) (App (Val (GoInstruction (GoZeroVal «Val#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "r" (App (Val (GoInstruction (GoAlloc (renamedParams.ty Val' T Index')))) (Var "r"))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad Val'))) (App (Val (GoInstruction (StructFieldRef (renamedParams.ty Val' T Index') go!"v"))) (Var "r")))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (renamedParams.ty «Val#tp» «T#tp» «Index#tp»)))) (Var "r"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «Val#tp»))) (App (Val (GoInstruction (StructFieldRef (renamedParams.ty «Val#tp» «T#tp» «Index#tp») go!"v"))) (Var "r")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore Val'))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (App (Val (GoInstruction (GoLoad Val'))) (Var "$res0"))))))
+  (App (Val (GoInstruction (GoStore «Val#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad «Val#tp»))) (Var "$res0"))))))
 
 /-- go: generic_renamed.go:16:40 -/
-noncomputable def renamedParams.setI.impl [GooseExts] [GoGlobalContext] (Val' T Index' : go.GoType) : val :=
+noncomputable def renamedParams.setI.impl [GooseExts] [GoGlobalContext] («Val#tp» «T#tp» «Index#tp» : go.GoType) : val :=
   (LamV "r"
   (Lam "i"
   (Seq (App (Val exceptionDo)
-  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType (renamedParams.ty Val' T Index'))))) (Var "r"))
-  (Let "i" (App (Val (GoInstruction (GoAlloc Index'))) (Var "i"))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad Index'))) (Var "i"))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType (renamedParams.ty «Val#tp» «T#tp» «Index#tp»))))) (Var "r"))
+  (Let "i" (App (Val (GoInstruction (GoAlloc «Index#tp»))) (Var "i"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «Index#tp»))) (Var "i"))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore Index'))) (Pair (App (Val (GoInstruction (StructFieldRef (renamedParams.ty Val' T Index') go!"i"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (renamedParams.ty Val' T Index'))))) (Var "r"))) (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore «Index#tp»))) (Pair (App (Val (GoInstruction (StructFieldRef (renamedParams.ty «Val#tp» «T#tp» «Index#tp») go!"i"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (renamedParams.ty «Val#tp» «T#tp» «Index#tp»))))) (Var "r"))) (Var "$r0"))))))))
   (Val #()))))
 
 /-- go: generic_renamed.go:20:6 -/
@@ -9907,19 +10027,19 @@ noncomputable def testMethodSetInterfaceToInterface.impl [GooseExts] [GoGlobalCo
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: method_sets.go:170:19 -/
-noncomputable def msBox.Get.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def msBox.Get.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "b"
   (Lam BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "b" (App (Val (GoInstruction (GoAlloc (msBox.ty T)))) (Var "b"))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad T))) (App (Val (GoInstruction (StructFieldRef (msBox.ty T) go!"v"))) (Var "b")))
+  (Let "b" (App (Val (GoInstruction (GoAlloc (msBox.ty «T#tp»)))) (Var "b"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «T#tp»))) (App (Val (GoInstruction (StructFieldRef (msBox.ty «T#tp») go!"v"))) (Var "b")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (App (Val (GoInstruction (GoLoad T))) (Var "$res0"))))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0"))))))
 
 /-- go: method_sets.go:172:6 -/
 noncomputable def testMethodSetGeneric.impl [GooseExts] [GoGlobalContext] : val :=
@@ -10227,30 +10347,30 @@ noncomputable def testMethodSetAssertPanics.impl [GooseExts] [GoGlobalContext] :
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
 /-- go: method_sets.go:256:26 -/
-noncomputable def msRenamed.Get.impl [GooseExts] [GoGlobalContext] (B A : go.GoType) : val :=
+noncomputable def msRenamed.Get.impl [GooseExts] [GoGlobalContext] («B#tp» «A#tp» : go.GoType) : val :=
   (LamV "r"
   (Lam BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc A))) (App (Val (GoInstruction (GoZeroVal A))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «A#tp»))) (App (Val (GoInstruction (GoZeroVal «A#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "r" (App (Val (GoInstruction (GoAlloc (msRenamed.ty B A)))) (Var "r"))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad A))) (App (Val (GoInstruction (StructFieldRef (msRenamed.ty B A) go!"b"))) (Var "r")))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (msRenamed.ty «B#tp» «A#tp»)))) (Var "r"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «A#tp»))) (App (Val (GoInstruction (StructFieldRef (msRenamed.ty «B#tp» «A#tp») go!"b"))) (Var "r")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore A))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (App (Val (GoInstruction (GoLoad A))) (Var "$res0"))))))
+  (App (Val (GoInstruction (GoStore «A#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad «A#tp»))) (Var "$res0"))))))
 
 /-- go: method_sets.go:258:27 -/
-noncomputable def msRenamed.Set.impl [GooseExts] [GoGlobalContext] (X Y : go.GoType) : val :=
+noncomputable def msRenamed.Set.impl [GooseExts] [GoGlobalContext] («X#tp» «Y#tp» : go.GoType) : val :=
   (LamV "r"
   (Lam "v"
   (Seq (App (Val exceptionDo)
-  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType (msRenamed.ty X Y))))) (Var "r"))
-  (Let "v" (App (Val (GoInstruction (GoAlloc Y))) (Var "v"))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad Y))) (Var "v"))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType (msRenamed.ty «X#tp» «Y#tp»))))) (Var "r"))
+  (Let "v" (App (Val (GoInstruction (GoAlloc «Y#tp»))) (Var "v"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «Y#tp»))) (Var "v"))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore Y))) (Pair (App (Val (GoInstruction (StructFieldRef (msRenamed.ty X Y) go!"b"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (msRenamed.ty X Y))))) (Var "r"))) (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore «Y#tp»))) (Pair (App (Val (GoInstruction (StructFieldRef (msRenamed.ty «X#tp» «Y#tp») go!"b"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (msRenamed.ty «X#tp» «Y#tp»))))) (Var "r"))) (Var "$r0"))))))))
   (Val #()))))
 
 /-- go: method_sets.go:260:6 -/
@@ -14145,15 +14265,15 @@ noncomputable def testAppendStringConst.impl [GooseExts] [GoGlobalContext] : val
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: slices.go:120:6 -/
-noncomputable def appendBytesOrString.impl [GooseExts] [GoGlobalContext] (S : go.GoType) : val :=
+noncomputable def appendBytesOrString.impl [GooseExts] [GoGlobalContext] («S#tp» : go.GoType) : val :=
   (LamV "b"
   (Lam "s"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "s" (App (Val (GoInstruction (GoAlloc S))) (Var "s"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
   (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
   (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
-  (Let "$a1" (App (Val (GoInstruction (Convert S (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoLoad S))) (Var "s")))
+  (Let "$a1" (App (Val (GoInstruction (Convert «S#tp» (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")))
   (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
@@ -14301,15 +14421,15 @@ noncomputable def testCopyStringShortDst.impl [GooseExts] [GoGlobalContext] : va
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: slices.go:159:6 -/
-noncomputable def copyBytesOrString.impl [GooseExts] [GoGlobalContext] (S : go.GoType) : val :=
+noncomputable def copyBytesOrString.impl [GooseExts] [GoGlobalContext] («S#tp» : go.GoType) : val :=
   (LamV "b"
   (Lam "s"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "s" (App (Val (GoInstruction (GoAlloc S))) (Var "s"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
   (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
   (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
-  (Let "$a1" (App (Val (GoInstruction (Convert S (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoLoad S))) (Var "s")))
+  (Let "$a1" (App (Val (GoInstruction (Convert «S#tp» (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")))
   (App (App (App (Val (GoInstruction (FuncResolve go.copy [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
@@ -14369,14 +14489,14 @@ noncomputable def testCopyGenericBytes.impl [GooseExts] [GoGlobalContext] : val 
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: slices.go:175:6 -/
-noncomputable def indexBytesOrString.impl [GooseExts] [GoGlobalContext] (S : go.GoType) : val :=
+noncomputable def indexBytesOrString.impl [GooseExts] [GoGlobalContext] («S#tp» : go.GoType) : val :=
   (LamV "s"
   (Lam "i"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (Var "i"))
-  (Let "s" (App (Val (GoInstruction (GoAlloc S))) (Var "s"))
-  (Let "$r0" (App (Val (GoInstruction (Index S))) (Pair (App (Val (GoInstruction (GoLoad S))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
+  (Let "$r0" (App (Val (GoInstruction (Index «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -15227,13 +15347,13 @@ noncomputable def testSwitchConversion.impl [GooseExts] [GoGlobalContext] : val 
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: type_equality.go:3:6 -/
-noncomputable def TypesEqual.impl [GooseExts] [GoGlobalContext] (T U : go.GoType) : val :=
+noncomputable def TypesEqual.impl [GooseExts] [GoGlobalContext] («T#tp» «U#tp» : go.GoType) : val :=
   (LamV BAnon
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "t" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType T)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType T)))) (Val #())))
-  (Let "u" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType U)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType U)))) (Val #())))
-  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (Convert (go.GoType.PointerType T) go.any))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType T)))) (Var "t"))) (App (Val (GoInstruction (Convert (go.GoType.PointerType U) go.any))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType U)))) (Var "u")))))
+  (Let "t" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType «T#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType «T#tp»)))) (Val #())))
+  (Let "u" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType «U#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType «U#tp»)))) (Val #())))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (Convert (go.GoType.PointerType «T#tp») go.any))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType «T#tp»)))) (Var "t"))) (App (Val (GoInstruction (Convert (go.GoType.PointerType «U#tp») go.any))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType «U#tp»)))) (Var "u")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -16535,43 +16655,43 @@ attribute [instance] blankParamField.TypeAssumptions.type_repr
   blankParamField.TypeAssumptions.method_set
   blankParamField.TypeAssumptions.ptr_method_set
 
-structure blankPair [GooseExts] (A B : Type) where
+structure blankPair [GooseExts] («A#tp» «B#tp» : Type) where
   mk ::
-  a' : A
-  b' : B
+  a' : «A#tp»
+  b' : «B#tp»
 
-noncomputable instance blankPair.zero_val [GooseExts] {A B : Type} [ZeroVal A] [ZeroVal B] : ZeroVal (blankPair A B) :=
+noncomputable instance blankPair.zero_val [GooseExts] {«A#tp» «B#tp» : Type} [ZeroVal «A#tp»] [ZeroVal «B#tp»] : ZeroVal (blankPair «A#tp» «B#tp») :=
   ⟨blankPair.mk zeroValDef zeroValDef⟩
 
-@[reducible] noncomputable def blankPair.fieldsUnsealed [GooseExts] [GoGlobalContext] (A B : go.GoType) : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"a" A),
-(go.field_decl.FieldDecl go!"b" B)]
+@[reducible] noncomputable def blankPair.fieldsUnsealed [GooseExts] [GoGlobalContext] («A#tp» «B#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"a" «A#tp»),
+(go.field_decl.FieldDecl go!"b" «B#tp»)]
 
-@[irreducible] noncomputable def blankPair.fields [GooseExts] [GoGlobalContext] (A B : go.GoType) : List go.field_decl :=
-  (blankPair.fieldsUnsealed A B)
+@[irreducible] noncomputable def blankPair.fields [GooseExts] [GoGlobalContext] («A#tp» «B#tp» : go.GoType) : List go.field_decl :=
+  (blankPair.fieldsUnsealed «A#tp» «B#tp»)
 
-noncomputable instance equals_unfold_blankPair [GooseExts] [GoGlobalContext] (A B : go.GoType) :
-    EqualsUnfold (blankPair.fields A B) (blankPair.fieldsUnsealed A B) :=
+noncomputable instance equals_unfold_blankPair [GooseExts] [GoGlobalContext] («A#tp» «B#tp» : go.GoType) :
+    EqualsUnfold (blankPair.fields «A#tp» «B#tp») (blankPair.fieldsUnsealed «A#tp» «B#tp») :=
   ⟨by unfold blankPair.fields; rfl⟩
 
-@[reducible] noncomputable def blankPair.underlying [GooseExts] [GoGlobalContext] (A : go.GoType) (B : go.GoType) : go.GoType :=
-  (go.GoType.StructType (blankPair.fields A B))
+@[reducible] noncomputable def blankPair.underlying [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) («B#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (blankPair.fields «A#tp» «B#tp»))
 
 class blankPair.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (A B : go.GoType) (A' B' : Type) [ZeroVal A'] [TypeRepr A A'] [ZeroVal B'] [TypeRepr B B'], go.TypeReprUnderlying (blankPair.underlying A B) (blankPair A' B')
-  underlying : ∀ (A B : go.GoType), go.UnderlyingDirectedEq (blankPair.ty A B) (blankPair.underlying A B)
-  get_a : ∀ (A B : go.GoType) (A' B' : Type) (x : (blankPair A' B')), go.IsGoStepPureDetTagged under (StructFieldGet (blankPair.underlying A B) go!"a") #x (Val #(x.a'))
-  set_a : ∀ (A B : go.GoType) (A' B' : Type) (x : (blankPair A' B')) (y : A'), go.IsGoStepPureDetTagged under (StructFieldSet (blankPair.underlying A B) go!"a") (PairV #x #y) (Val #(({ x with a' := y } : (blankPair A' B'))))
-  get_b : ∀ (A B : go.GoType) (A' B' : Type) (x : (blankPair A' B')), go.IsGoStepPureDetTagged under (StructFieldGet (blankPair.underlying A B) go!"b") #x (Val #(x.b'))
-  set_b : ∀ (A B : go.GoType) (A' B' : Type) (x : (blankPair A' B')) (y : B'), go.IsGoStepPureDetTagged under (StructFieldSet (blankPair.underlying A B) go!"b") (PairV #x #y) (Val #(({ x with b' := y } : (blankPair A' B'))))
-  method_set : ∀ (A B : go.GoType), go.MethodSetIs (blankPair.ty A B) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.asAny", (some (go.signature.Signature [] false [go.any]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.first", (some (go.signature.Signature [] false [A])))]
-  ptr_method_set : ∀ (A B : go.GoType), go.MethodSetIs (go.GoType.PointerType (blankPair.ty A B)) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.asAny", (some (go.signature.Signature [] false [go.any]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.first", (some (go.signature.Signature [] false [A])))]
-  asAny_unfold : ∀ (A B : go.GoType), MethodUnfold (blankPair.ty A B) go!"asAny" (blankPair.asAny.impl A B)
-  first_unfold : ∀ (A B : go.GoType), MethodUnfold (blankPair.ty A B) go!"first" (blankPair.first.impl A B)
-  ptr_asAny_unfold : ∀ (A B : go.GoType), MethodUnfold (go.GoType.PointerType (blankPair.ty A B)) go!"asAny" (LamV "$r"
-(App (Val (GoInstruction (MethodResolve (blankPair.ty A B) go!"asAny"))) (App (Val (GoInstruction (GoLoad (blankPair.ty A B)))) (Var "$r"))))
-  ptr_first_unfold : ∀ (A B : go.GoType), MethodUnfold (go.GoType.PointerType (blankPair.ty A B)) go!"first" (LamV "$r"
-(App (Val (GoInstruction (MethodResolve (blankPair.ty A B) go!"first"))) (App (Val (GoInstruction (GoLoad (blankPair.ty A B)))) (Var "$r"))))
+  type_repr : ∀ («A#tp» «B#tp» : go.GoType) («A#tp'» «B#tp'» : Type) [ZeroVal «A#tp'»] [TypeRepr «A#tp» «A#tp'»] [ZeroVal «B#tp'»] [TypeRepr «B#tp» «B#tp'»], go.TypeReprUnderlying (blankPair.underlying «A#tp» «B#tp») (blankPair «A#tp'» «B#tp'»)
+  underlying : ∀ («A#tp» «B#tp» : go.GoType), go.UnderlyingDirectedEq (blankPair.ty «A#tp» «B#tp») (blankPair.underlying «A#tp» «B#tp»)
+  get_a : ∀ («A#tp» «B#tp» : go.GoType) («A#tp'» «B#tp'» : Type) (x : (blankPair «A#tp'» «B#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (blankPair.underlying «A#tp» «B#tp») go!"a") #x (Val #(x.a'))
+  set_a : ∀ («A#tp» «B#tp» : go.GoType) («A#tp'» «B#tp'» : Type) (x : (blankPair «A#tp'» «B#tp'»)) (y : «A#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (blankPair.underlying «A#tp» «B#tp») go!"a") (PairV #x #y) (Val #(({ x with a' := y } : (blankPair «A#tp'» «B#tp'»))))
+  get_b : ∀ («A#tp» «B#tp» : go.GoType) («A#tp'» «B#tp'» : Type) (x : (blankPair «A#tp'» «B#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (blankPair.underlying «A#tp» «B#tp») go!"b") #x (Val #(x.b'))
+  set_b : ∀ («A#tp» «B#tp» : go.GoType) («A#tp'» «B#tp'» : Type) (x : (blankPair «A#tp'» «B#tp'»)) (y : «B#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (blankPair.underlying «A#tp» «B#tp») go!"b") (PairV #x #y) (Val #(({ x with b' := y } : (blankPair «A#tp'» «B#tp'»))))
+  method_set : ∀ («A#tp» «B#tp» : go.GoType), go.MethodSetIs (blankPair.ty «A#tp» «B#tp») [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.asAny", (some (go.signature.Signature [] false [go.any]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.first", (some (go.signature.Signature [] false [«A#tp»])))]
+  ptr_method_set : ∀ («A#tp» «B#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (blankPair.ty «A#tp» «B#tp»)) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.asAny", (some (go.signature.Signature [] false [go.any]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.first", (some (go.signature.Signature [] false [«A#tp»])))]
+  asAny_unfold : ∀ («A#tp» «B#tp» : go.GoType), MethodUnfold (blankPair.ty «A#tp» «B#tp») go!"asAny" (blankPair.asAny.impl «A#tp» «B#tp»)
+  first_unfold : ∀ («A#tp» «B#tp» : go.GoType), MethodUnfold (blankPair.ty «A#tp» «B#tp») go!"first" (blankPair.first.impl «A#tp» «B#tp»)
+  ptr_asAny_unfold : ∀ («A#tp» «B#tp» : go.GoType), MethodUnfold (go.GoType.PointerType (blankPair.ty «A#tp» «B#tp»)) go!"asAny" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (blankPair.ty «A#tp» «B#tp») go!"asAny"))) (App (Val (GoInstruction (GoLoad (blankPair.ty «A#tp» «B#tp»)))) (Var "$r"))))
+  ptr_first_unfold : ∀ («A#tp» «B#tp» : go.GoType), MethodUnfold (go.GoType.PointerType (blankPair.ty «A#tp» «B#tp»)) go!"first" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (blankPair.ty «A#tp» «B#tp») go!"first"))) (App (Val (GoInstruction (GoLoad (blankPair.ty «A#tp» «B#tp»)))) (Var "$r"))))
 
 attribute [instance] blankPair.TypeAssumptions.type_repr
   blankPair.TypeAssumptions.underlying
@@ -16586,45 +16706,164 @@ attribute [instance] blankPair.TypeAssumptions.type_repr
   blankPair.TypeAssumptions.ptr_asAny_unfold
   blankPair.TypeAssumptions.ptr_first_unfold
 
-structure renamedParams [GooseExts] (Val' T Index' : Type) where
+structure capturedSelf [GooseExts] («capturedSelf#tp» : Type) where
   mk ::
-  v' : Val'
-  t' : T
-  i' : Index'
+  x' : «capturedSelf#tp»
 
-noncomputable instance renamedParams.zero_val [GooseExts] {Val' T Index' : Type} [ZeroVal Val'] [ZeroVal T] [ZeroVal Index'] : ZeroVal (renamedParams Val' T Index') :=
+noncomputable instance capturedSelf.zero_val [GooseExts] {«capturedSelf#tp» : Type} [ZeroVal «capturedSelf#tp»] : ZeroVal (capturedSelf «capturedSelf#tp») :=
+  ⟨capturedSelf.mk zeroValDef⟩
+
+@[reducible] noncomputable def capturedSelf.fieldsUnsealed [GooseExts] [GoGlobalContext] («capturedSelf#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"x" «capturedSelf#tp»)]
+
+@[irreducible] noncomputable def capturedSelf.fields [GooseExts] [GoGlobalContext] («capturedSelf#tp» : go.GoType) : List go.field_decl :=
+  (capturedSelf.fieldsUnsealed «capturedSelf#tp»)
+
+noncomputable instance equals_unfold_capturedSelf [GooseExts] [GoGlobalContext] («capturedSelf#tp» : go.GoType) :
+    EqualsUnfold (capturedSelf.fields «capturedSelf#tp») (capturedSelf.fieldsUnsealed «capturedSelf#tp») :=
+  ⟨by unfold capturedSelf.fields; rfl⟩
+
+@[reducible] noncomputable def capturedSelf.underlying [GooseExts] [GoGlobalContext] («capturedSelf#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (capturedSelf.fields «capturedSelf#tp»))
+
+class capturedSelf.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : ∀ («capturedSelf#tp» : go.GoType) («capturedSelf#tp'» : Type) [ZeroVal «capturedSelf#tp'»] [TypeRepr «capturedSelf#tp» «capturedSelf#tp'»], go.TypeReprUnderlying (capturedSelf.underlying «capturedSelf#tp») (capturedSelf «capturedSelf#tp'»)
+  underlying : ∀ («capturedSelf#tp» : go.GoType), go.UnderlyingDirectedEq (capturedSelf.ty «capturedSelf#tp») (capturedSelf.underlying «capturedSelf#tp»)
+  get_x : ∀ («capturedSelf#tp» : go.GoType) («capturedSelf#tp'» : Type) (x : (capturedSelf «capturedSelf#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (capturedSelf.underlying «capturedSelf#tp») go!"x") #x (Val #(x.x'))
+  set_x : ∀ («capturedSelf#tp» : go.GoType) («capturedSelf#tp'» : Type) (x : (capturedSelf «capturedSelf#tp'»)) (y : «capturedSelf#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (capturedSelf.underlying «capturedSelf#tp») go!"x") (PairV #x #y) (Val #(({ x with x' := y } : (capturedSelf «capturedSelf#tp'»))))
+  method_set : ∀ («capturedSelf#tp» : go.GoType), go.MethodSetIs (capturedSelf.ty «capturedSelf#tp») []
+  ptr_method_set : ∀ («capturedSelf#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (capturedSelf.ty «capturedSelf#tp»)) []
+
+attribute [instance] capturedSelf.TypeAssumptions.type_repr
+  capturedSelf.TypeAssumptions.underlying
+  capturedSelf.TypeAssumptions.get_x
+  capturedSelf.TypeAssumptions.set_x
+  capturedSelf.TypeAssumptions.method_set
+  capturedSelf.TypeAssumptions.ptr_method_set
+
+structure capturedField [GooseExts] («a#tp» «b#tp» : Type) where
+  mk ::
+  a' : «a#tp»
+  b' : «b#tp»
+
+noncomputable instance capturedField.zero_val [GooseExts] {«a#tp» «b#tp» : Type} [ZeroVal «a#tp»] [ZeroVal «b#tp»] : ZeroVal (capturedField «a#tp» «b#tp») :=
+  ⟨capturedField.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def capturedField.fieldsUnsealed [GooseExts] [GoGlobalContext] («a#tp» «b#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"a" «a#tp»),
+(go.field_decl.FieldDecl go!"b" «b#tp»)]
+
+@[irreducible] noncomputable def capturedField.fields [GooseExts] [GoGlobalContext] («a#tp» «b#tp» : go.GoType) : List go.field_decl :=
+  (capturedField.fieldsUnsealed «a#tp» «b#tp»)
+
+noncomputable instance equals_unfold_capturedField [GooseExts] [GoGlobalContext] («a#tp» «b#tp» : go.GoType) :
+    EqualsUnfold (capturedField.fields «a#tp» «b#tp») (capturedField.fieldsUnsealed «a#tp» «b#tp») :=
+  ⟨by unfold capturedField.fields; rfl⟩
+
+@[reducible] noncomputable def capturedField.underlying [GooseExts] [GoGlobalContext] («a#tp» : go.GoType) («b#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (capturedField.fields «a#tp» «b#tp»))
+
+class capturedField.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : ∀ («a#tp» «b#tp» : go.GoType) («a#tp'» «b#tp'» : Type) [ZeroVal «a#tp'»] [TypeRepr «a#tp» «a#tp'»] [ZeroVal «b#tp'»] [TypeRepr «b#tp» «b#tp'»], go.TypeReprUnderlying (capturedField.underlying «a#tp» «b#tp») (capturedField «a#tp'» «b#tp'»)
+  underlying : ∀ («a#tp» «b#tp» : go.GoType), go.UnderlyingDirectedEq (capturedField.ty «a#tp» «b#tp») (capturedField.underlying «a#tp» «b#tp»)
+  get_a : ∀ («a#tp» «b#tp» : go.GoType) («a#tp'» «b#tp'» : Type) (x : (capturedField «a#tp'» «b#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (capturedField.underlying «a#tp» «b#tp») go!"a") #x (Val #(x.a'))
+  set_a : ∀ («a#tp» «b#tp» : go.GoType) («a#tp'» «b#tp'» : Type) (x : (capturedField «a#tp'» «b#tp'»)) (y : «a#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (capturedField.underlying «a#tp» «b#tp») go!"a") (PairV #x #y) (Val #(({ x with a' := y } : (capturedField «a#tp'» «b#tp'»))))
+  get_b : ∀ («a#tp» «b#tp» : go.GoType) («a#tp'» «b#tp'» : Type) (x : (capturedField «a#tp'» «b#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (capturedField.underlying «a#tp» «b#tp») go!"b") #x (Val #(x.b'))
+  set_b : ∀ («a#tp» «b#tp» : go.GoType) («a#tp'» «b#tp'» : Type) (x : (capturedField «a#tp'» «b#tp'»)) (y : «b#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (capturedField.underlying «a#tp» «b#tp») go!"b") (PairV #x #y) (Val #(({ x with b' := y } : (capturedField «a#tp'» «b#tp'»))))
+  method_set : ∀ («a#tp» «b#tp» : go.GoType), go.MethodSetIs (capturedField.ty «a#tp» «b#tp») []
+  ptr_method_set : ∀ («a#tp» «b#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (capturedField.ty «a#tp» «b#tp»)) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.setA", (some (go.signature.Signature [«a#tp»] false [])))]
+  ptr_setA_unfold : ∀ («a#tp» «b#tp» : go.GoType), MethodUnfold (go.GoType.PointerType (capturedField.ty «a#tp» «b#tp»)) go!"setA" (capturedField.setA.impl «a#tp» «b#tp»)
+
+attribute [instance] capturedField.TypeAssumptions.type_repr
+  capturedField.TypeAssumptions.underlying
+  capturedField.TypeAssumptions.get_a
+  capturedField.TypeAssumptions.set_a
+  capturedField.TypeAssumptions.get_b
+  capturedField.TypeAssumptions.set_b
+  capturedField.TypeAssumptions.method_set
+  capturedField.TypeAssumptions.ptr_method_set
+  capturedField.TypeAssumptions.ptr_setA_unfold
+
+structure capturedLoc [GooseExts] («loc#tp» : Type) where
+  mk ::
+  p' : Loc
+  v' : «loc#tp»
+
+noncomputable instance capturedLoc.zero_val [GooseExts] {«loc#tp» : Type} [ZeroVal «loc#tp»] : ZeroVal (capturedLoc «loc#tp») :=
+  ⟨capturedLoc.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def capturedLoc.fieldsUnsealed [GooseExts] [GoGlobalContext] («loc#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"p" (go.GoType.PointerType «loc#tp»)),
+(go.field_decl.FieldDecl go!"v" «loc#tp»)]
+
+@[irreducible] noncomputable def capturedLoc.fields [GooseExts] [GoGlobalContext] («loc#tp» : go.GoType) : List go.field_decl :=
+  (capturedLoc.fieldsUnsealed «loc#tp»)
+
+noncomputable instance equals_unfold_capturedLoc [GooseExts] [GoGlobalContext] («loc#tp» : go.GoType) :
+    EqualsUnfold (capturedLoc.fields «loc#tp») (capturedLoc.fieldsUnsealed «loc#tp») :=
+  ⟨by unfold capturedLoc.fields; rfl⟩
+
+@[reducible] noncomputable def capturedLoc.underlying [GooseExts] [GoGlobalContext] («loc#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (capturedLoc.fields «loc#tp»))
+
+class capturedLoc.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : ∀ («loc#tp» : go.GoType) («loc#tp'» : Type) [ZeroVal «loc#tp'»] [TypeRepr «loc#tp» «loc#tp'»], go.TypeReprUnderlying (capturedLoc.underlying «loc#tp») (capturedLoc «loc#tp'»)
+  underlying : ∀ («loc#tp» : go.GoType), go.UnderlyingDirectedEq (capturedLoc.ty «loc#tp») (capturedLoc.underlying «loc#tp»)
+  get_p : ∀ («loc#tp» : go.GoType) («loc#tp'» : Type) (x : (capturedLoc «loc#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (capturedLoc.underlying «loc#tp») go!"p") #x (Val #(x.p'))
+  set_p : ∀ («loc#tp» : go.GoType) («loc#tp'» : Type) (x : (capturedLoc «loc#tp'»)) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet (capturedLoc.underlying «loc#tp») go!"p") (PairV #x #y) (Val #(({ x with p' := y } : (capturedLoc «loc#tp'»))))
+  get_v : ∀ («loc#tp» : go.GoType) («loc#tp'» : Type) (x : (capturedLoc «loc#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (capturedLoc.underlying «loc#tp») go!"v") #x (Val #(x.v'))
+  set_v : ∀ («loc#tp» : go.GoType) («loc#tp'» : Type) (x : (capturedLoc «loc#tp'»)) (y : «loc#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (capturedLoc.underlying «loc#tp») go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (capturedLoc «loc#tp'»))))
+  method_set : ∀ («loc#tp» : go.GoType), go.MethodSetIs (capturedLoc.ty «loc#tp») []
+  ptr_method_set : ∀ («loc#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (capturedLoc.ty «loc#tp»)) []
+
+attribute [instance] capturedLoc.TypeAssumptions.type_repr
+  capturedLoc.TypeAssumptions.underlying
+  capturedLoc.TypeAssumptions.get_p
+  capturedLoc.TypeAssumptions.set_p
+  capturedLoc.TypeAssumptions.get_v
+  capturedLoc.TypeAssumptions.set_v
+  capturedLoc.TypeAssumptions.method_set
+  capturedLoc.TypeAssumptions.ptr_method_set
+
+structure renamedParams [GooseExts] («Val#tp» «T#tp» «Index#tp» : Type) where
+  mk ::
+  v' : «Val#tp»
+  t' : «T#tp»
+  i' : «Index#tp»
+
+noncomputable instance renamedParams.zero_val [GooseExts] {«Val#tp» «T#tp» «Index#tp» : Type} [ZeroVal «Val#tp»] [ZeroVal «T#tp»] [ZeroVal «Index#tp»] : ZeroVal (renamedParams «Val#tp» «T#tp» «Index#tp») :=
   ⟨renamedParams.mk zeroValDef zeroValDef zeroValDef⟩
 
-@[reducible] noncomputable def renamedParams.fieldsUnsealed [GooseExts] [GoGlobalContext] (Val' T Index' : go.GoType) : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"v" Val'),
-(go.field_decl.FieldDecl go!"t" T),
-(go.field_decl.FieldDecl go!"i" Index')]
+@[reducible] noncomputable def renamedParams.fieldsUnsealed [GooseExts] [GoGlobalContext] («Val#tp» «T#tp» «Index#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"v" «Val#tp»),
+(go.field_decl.FieldDecl go!"t" «T#tp»),
+(go.field_decl.FieldDecl go!"i" «Index#tp»)]
 
-@[irreducible] noncomputable def renamedParams.fields [GooseExts] [GoGlobalContext] (Val' T Index' : go.GoType) : List go.field_decl :=
-  (renamedParams.fieldsUnsealed Val' T Index')
+@[irreducible] noncomputable def renamedParams.fields [GooseExts] [GoGlobalContext] («Val#tp» «T#tp» «Index#tp» : go.GoType) : List go.field_decl :=
+  (renamedParams.fieldsUnsealed «Val#tp» «T#tp» «Index#tp»)
 
-noncomputable instance equals_unfold_renamedParams [GooseExts] [GoGlobalContext] (Val' T Index' : go.GoType) :
-    EqualsUnfold (renamedParams.fields Val' T Index') (renamedParams.fieldsUnsealed Val' T Index') :=
+noncomputable instance equals_unfold_renamedParams [GooseExts] [GoGlobalContext] («Val#tp» «T#tp» «Index#tp» : go.GoType) :
+    EqualsUnfold (renamedParams.fields «Val#tp» «T#tp» «Index#tp») (renamedParams.fieldsUnsealed «Val#tp» «T#tp» «Index#tp») :=
   ⟨by unfold renamedParams.fields; rfl⟩
 
-@[reducible] noncomputable def renamedParams.underlying [GooseExts] [GoGlobalContext] (Val' : go.GoType) (T : go.GoType) (Index' : go.GoType) : go.GoType :=
-  (go.GoType.StructType (renamedParams.fields Val' T Index'))
+@[reducible] noncomputable def renamedParams.underlying [GooseExts] [GoGlobalContext] («Val#tp» : go.GoType) («T#tp» : go.GoType) («Index#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (renamedParams.fields «Val#tp» «T#tp» «Index#tp»))
 
 class renamedParams.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (Val' T Index' : go.GoType) (Val'' T' Index'' : Type) [ZeroVal Val''] [TypeRepr Val' Val''] [ZeroVal T'] [TypeRepr T T'] [ZeroVal Index''] [TypeRepr Index' Index''], go.TypeReprUnderlying (renamedParams.underlying Val' T Index') (renamedParams Val'' T' Index'')
-  underlying : ∀ (Val' T Index' : go.GoType), go.UnderlyingDirectedEq (renamedParams.ty Val' T Index') (renamedParams.underlying Val' T Index')
-  get_v : ∀ (Val' T Index' : go.GoType) (Val'' T' Index'' : Type) (x : (renamedParams Val'' T' Index'')), go.IsGoStepPureDetTagged under (StructFieldGet (renamedParams.underlying Val' T Index') go!"v") #x (Val #(x.v'))
-  set_v : ∀ (Val' T Index' : go.GoType) (Val'' T' Index'' : Type) (x : (renamedParams Val'' T' Index'')) (y : Val''), go.IsGoStepPureDetTagged under (StructFieldSet (renamedParams.underlying Val' T Index') go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (renamedParams Val'' T' Index''))))
-  get_t : ∀ (Val' T Index' : go.GoType) (Val'' T' Index'' : Type) (x : (renamedParams Val'' T' Index'')), go.IsGoStepPureDetTagged under (StructFieldGet (renamedParams.underlying Val' T Index') go!"t") #x (Val #(x.t'))
-  set_t : ∀ (Val' T Index' : go.GoType) (Val'' T' Index'' : Type) (x : (renamedParams Val'' T' Index'')) (y : T'), go.IsGoStepPureDetTagged under (StructFieldSet (renamedParams.underlying Val' T Index') go!"t") (PairV #x #y) (Val #(({ x with t' := y } : (renamedParams Val'' T' Index''))))
-  get_i : ∀ (Val' T Index' : go.GoType) (Val'' T' Index'' : Type) (x : (renamedParams Val'' T' Index'')), go.IsGoStepPureDetTagged under (StructFieldGet (renamedParams.underlying Val' T Index') go!"i") #x (Val #(x.i'))
-  set_i : ∀ (Val' T Index' : go.GoType) (Val'' T' Index'' : Type) (x : (renamedParams Val'' T' Index'')) (y : Index''), go.IsGoStepPureDetTagged under (StructFieldSet (renamedParams.underlying Val' T Index') go!"i") (PairV #x #y) (Val #(({ x with i' := y } : (renamedParams Val'' T' Index''))))
-  method_set : ∀ (Val' T Index' : go.GoType), go.MethodSetIs (renamedParams.ty Val' T Index') [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.getV", (some (go.signature.Signature [] false [Val'])))]
-  ptr_method_set : ∀ (Val' T Index' : go.GoType), go.MethodSetIs (go.GoType.PointerType (renamedParams.ty Val' T Index')) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.getV", (some (go.signature.Signature [] false [Val']))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.setI", (some (go.signature.Signature [Index'] false [])))]
-  getV_unfold : ∀ (Val' T Index' : go.GoType), MethodUnfold (renamedParams.ty Val' T Index') go!"getV" (renamedParams.getV.impl Val' T Index')
-  ptr_getV_unfold : ∀ (Val' T Index' : go.GoType), MethodUnfold (go.GoType.PointerType (renamedParams.ty Val' T Index')) go!"getV" (LamV "$r"
-(App (Val (GoInstruction (MethodResolve (renamedParams.ty Val' T Index') go!"getV"))) (App (Val (GoInstruction (GoLoad (renamedParams.ty Val' T Index')))) (Var "$r"))))
-  ptr_setI_unfold : ∀ (Val' T Index' : go.GoType), MethodUnfold (go.GoType.PointerType (renamedParams.ty Val' T Index')) go!"setI" (renamedParams.setI.impl Val' T Index')
+  type_repr : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType) («Val#tp'» «T#tp'» «Index#tp'» : Type) [ZeroVal «Val#tp'»] [TypeRepr «Val#tp» «Val#tp'»] [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»] [ZeroVal «Index#tp'»] [TypeRepr «Index#tp» «Index#tp'»], go.TypeReprUnderlying (renamedParams.underlying «Val#tp» «T#tp» «Index#tp») (renamedParams «Val#tp'» «T#tp'» «Index#tp'»)
+  underlying : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType), go.UnderlyingDirectedEq (renamedParams.ty «Val#tp» «T#tp» «Index#tp») (renamedParams.underlying «Val#tp» «T#tp» «Index#tp»)
+  get_v : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType) («Val#tp'» «T#tp'» «Index#tp'» : Type) (x : (renamedParams «Val#tp'» «T#tp'» «Index#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (renamedParams.underlying «Val#tp» «T#tp» «Index#tp») go!"v") #x (Val #(x.v'))
+  set_v : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType) («Val#tp'» «T#tp'» «Index#tp'» : Type) (x : (renamedParams «Val#tp'» «T#tp'» «Index#tp'»)) (y : «Val#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (renamedParams.underlying «Val#tp» «T#tp» «Index#tp») go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (renamedParams «Val#tp'» «T#tp'» «Index#tp'»))))
+  get_t : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType) («Val#tp'» «T#tp'» «Index#tp'» : Type) (x : (renamedParams «Val#tp'» «T#tp'» «Index#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (renamedParams.underlying «Val#tp» «T#tp» «Index#tp») go!"t") #x (Val #(x.t'))
+  set_t : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType) («Val#tp'» «T#tp'» «Index#tp'» : Type) (x : (renamedParams «Val#tp'» «T#tp'» «Index#tp'»)) (y : «T#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (renamedParams.underlying «Val#tp» «T#tp» «Index#tp») go!"t") (PairV #x #y) (Val #(({ x with t' := y } : (renamedParams «Val#tp'» «T#tp'» «Index#tp'»))))
+  get_i : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType) («Val#tp'» «T#tp'» «Index#tp'» : Type) (x : (renamedParams «Val#tp'» «T#tp'» «Index#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (renamedParams.underlying «Val#tp» «T#tp» «Index#tp») go!"i") #x (Val #(x.i'))
+  set_i : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType) («Val#tp'» «T#tp'» «Index#tp'» : Type) (x : (renamedParams «Val#tp'» «T#tp'» «Index#tp'»)) (y : «Index#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (renamedParams.underlying «Val#tp» «T#tp» «Index#tp») go!"i") (PairV #x #y) (Val #(({ x with i' := y } : (renamedParams «Val#tp'» «T#tp'» «Index#tp'»))))
+  method_set : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType), go.MethodSetIs (renamedParams.ty «Val#tp» «T#tp» «Index#tp») [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.getV", (some (go.signature.Signature [] false [«Val#tp»])))]
+  ptr_method_set : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (renamedParams.ty «Val#tp» «T#tp» «Index#tp»)) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.getV", (some (go.signature.Signature [] false [«Val#tp»]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.setI", (some (go.signature.Signature [«Index#tp»] false [])))]
+  getV_unfold : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType), MethodUnfold (renamedParams.ty «Val#tp» «T#tp» «Index#tp») go!"getV" (renamedParams.getV.impl «Val#tp» «T#tp» «Index#tp»)
+  ptr_getV_unfold : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType), MethodUnfold (go.GoType.PointerType (renamedParams.ty «Val#tp» «T#tp» «Index#tp»)) go!"getV" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (renamedParams.ty «Val#tp» «T#tp» «Index#tp») go!"getV"))) (App (Val (GoInstruction (GoLoad (renamedParams.ty «Val#tp» «T#tp» «Index#tp»)))) (Var "$r"))))
+  ptr_setI_unfold : ∀ («Val#tp» «T#tp» «Index#tp» : go.GoType), MethodUnfold (go.GoType.PointerType (renamedParams.ty «Val#tp» «T#tp» «Index#tp»)) go!"setI" (renamedParams.setI.impl «Val#tp» «T#tp» «Index#tp»)
 
 attribute [instance] renamedParams.TypeAssumptions.type_repr
   renamedParams.TypeAssumptions.underlying
@@ -17641,36 +17880,36 @@ attribute [instance] msBoth.TypeAssumptions.type_repr
   msBoth.TypeAssumptions.ptr_Get_unfold
   msBoth.TypeAssumptions.ptr_Set_unfold
 
-structure msBox [GooseExts] (T : Type) where
+structure msBox [GooseExts] («T#tp» : Type) where
   mk ::
-  v' : T
+  v' : «T#tp»
 
-noncomputable instance msBox.zero_val [GooseExts] {T : Type} [ZeroVal T] : ZeroVal (msBox T) :=
+noncomputable instance msBox.zero_val [GooseExts] {«T#tp» : Type} [ZeroVal «T#tp»] : ZeroVal (msBox «T#tp») :=
   ⟨msBox.mk zeroValDef⟩
 
-@[reducible] noncomputable def msBox.fieldsUnsealed [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"v" T)]
+@[reducible] noncomputable def msBox.fieldsUnsealed [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"v" «T#tp»)]
 
-@[irreducible] noncomputable def msBox.fields [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  (msBox.fieldsUnsealed T)
+@[irreducible] noncomputable def msBox.fields [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  (msBox.fieldsUnsealed «T#tp»)
 
-noncomputable instance equals_unfold_msBox [GooseExts] [GoGlobalContext] (T : go.GoType) :
-    EqualsUnfold (msBox.fields T) (msBox.fieldsUnsealed T) :=
+noncomputable instance equals_unfold_msBox [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) :
+    EqualsUnfold (msBox.fields «T#tp») (msBox.fieldsUnsealed «T#tp») :=
   ⟨by unfold msBox.fields; rfl⟩
 
-@[reducible] noncomputable def msBox.underlying [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.StructType (msBox.fields T))
+@[reducible] noncomputable def msBox.underlying [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (msBox.fields «T#tp»))
 
 class msBox.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (T : go.GoType) (T' : Type) [ZeroVal T'] [TypeRepr T T'], go.TypeReprUnderlying (msBox.underlying T) (msBox T')
-  underlying : ∀ (T : go.GoType), go.UnderlyingDirectedEq (msBox.ty T) (msBox.underlying T)
-  get_v : ∀ (T : go.GoType) (T' : Type) (x : (msBox T')), go.IsGoStepPureDetTagged under (StructFieldGet (msBox.underlying T) go!"v") #x (Val #(x.v'))
-  set_v : ∀ (T : go.GoType) (T' : Type) (x : (msBox T')) (y : T'), go.IsGoStepPureDetTagged under (StructFieldSet (msBox.underlying T) go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (msBox T'))))
-  method_set : ∀ (T : go.GoType), go.MethodSetIs (msBox.ty T) [(go!"Get", (some (go.signature.Signature [] false [T])))]
-  ptr_method_set : ∀ (T : go.GoType), go.MethodSetIs (go.GoType.PointerType (msBox.ty T)) [(go!"Get", (some (go.signature.Signature [] false [T])))]
-  Get_unfold : ∀ (T : go.GoType), MethodUnfold (msBox.ty T) go!"Get" (msBox.Get.impl T)
-  ptr_Get_unfold : ∀ (T : go.GoType), MethodUnfold (go.GoType.PointerType (msBox.ty T)) go!"Get" (LamV "$r"
-(App (Val (GoInstruction (MethodResolve (msBox.ty T) go!"Get"))) (App (Val (GoInstruction (GoLoad (msBox.ty T)))) (Var "$r"))))
+  type_repr : ∀ («T#tp» : go.GoType) («T#tp'» : Type) [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying (msBox.underlying «T#tp») (msBox «T#tp'»)
+  underlying : ∀ («T#tp» : go.GoType), go.UnderlyingDirectedEq (msBox.ty «T#tp») (msBox.underlying «T#tp»)
+  get_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msBox «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (msBox.underlying «T#tp») go!"v") #x (Val #(x.v'))
+  set_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msBox «T#tp'»)) (y : «T#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (msBox.underlying «T#tp») go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (msBox «T#tp'»))))
+  method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (msBox.ty «T#tp») [(go!"Get", (some (go.signature.Signature [] false [«T#tp»])))]
+  ptr_method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (msBox.ty «T#tp»)) [(go!"Get", (some (go.signature.Signature [] false [«T#tp»])))]
+  Get_unfold : ∀ («T#tp» : go.GoType), MethodUnfold (msBox.ty «T#tp») go!"Get" (msBox.Get.impl «T#tp»)
+  ptr_Get_unfold : ∀ («T#tp» : go.GoType), MethodUnfold (go.GoType.PointerType (msBox.ty «T#tp»)) go!"Get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (msBox.ty «T#tp») go!"Get"))) (App (Val (GoInstruction (GoLoad (msBox.ty «T#tp»)))) (Var "$r"))))
 
 attribute [instance] msBox.TypeAssumptions.type_repr
   msBox.TypeAssumptions.underlying
@@ -17681,47 +17920,47 @@ attribute [instance] msBox.TypeAssumptions.type_repr
   msBox.TypeAssumptions.Get_unfold
   msBox.TypeAssumptions.ptr_Get_unfold
 
-structure msEmbedGeneric [GooseExts] (T : Type) where
+structure msEmbedGeneric [GooseExts] («T#tp» : Type) where
   mk ::
   msPtrRecv' : msPtrRecv
   msGetter' : msGetter
-  v' : T
+  v' : «T#tp»
 
-noncomputable instance msEmbedGeneric.zero_val [GooseExts] {T : Type} [ZeroVal T] : ZeroVal (msEmbedGeneric T) :=
+noncomputable instance msEmbedGeneric.zero_val [GooseExts] {«T#tp» : Type} [ZeroVal «T#tp»] : ZeroVal (msEmbedGeneric «T#tp») :=
   ⟨msEmbedGeneric.mk zeroValDef zeroValDef zeroValDef⟩
 
-@[reducible] noncomputable def msEmbedGeneric.fieldsUnsealed [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
+@[reducible] noncomputable def msEmbedGeneric.fieldsUnsealed [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
   [(go.field_decl.EmbeddedField go!"msPtrRecv" msPtrRecv.ty),
 (go.field_decl.EmbeddedField go!"msGetter" msGetter.ty),
-(go.field_decl.FieldDecl go!"v" T)]
+(go.field_decl.FieldDecl go!"v" «T#tp»)]
 
-@[irreducible] noncomputable def msEmbedGeneric.fields [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  (msEmbedGeneric.fieldsUnsealed T)
+@[irreducible] noncomputable def msEmbedGeneric.fields [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  (msEmbedGeneric.fieldsUnsealed «T#tp»)
 
-noncomputable instance equals_unfold_msEmbedGeneric [GooseExts] [GoGlobalContext] (T : go.GoType) :
-    EqualsUnfold (msEmbedGeneric.fields T) (msEmbedGeneric.fieldsUnsealed T) :=
+noncomputable instance equals_unfold_msEmbedGeneric [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) :
+    EqualsUnfold (msEmbedGeneric.fields «T#tp») (msEmbedGeneric.fieldsUnsealed «T#tp») :=
   ⟨by unfold msEmbedGeneric.fields; rfl⟩
 
-@[reducible] noncomputable def msEmbedGeneric.underlying [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.StructType (msEmbedGeneric.fields T))
+@[reducible] noncomputable def msEmbedGeneric.underlying [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (msEmbedGeneric.fields «T#tp»))
 
 class msEmbedGeneric.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (T : go.GoType) (T' : Type) [ZeroVal T'] [TypeRepr T T'], go.TypeReprUnderlying (msEmbedGeneric.underlying T) (msEmbedGeneric T')
-  underlying : ∀ (T : go.GoType), go.UnderlyingDirectedEq (msEmbedGeneric.ty T) (msEmbedGeneric.underlying T)
-  get_msPtrRecv : ∀ (T : go.GoType) (T' : Type) (x : (msEmbedGeneric T')), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGeneric.underlying T) go!"msPtrRecv") #x (Val #(x.msPtrRecv'))
-  set_msPtrRecv : ∀ (T : go.GoType) (T' : Type) (x : (msEmbedGeneric T')) (y : msPtrRecv), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGeneric.underlying T) go!"msPtrRecv") (PairV #x #y) (Val #(({ x with msPtrRecv' := y } : (msEmbedGeneric T'))))
-  get_msGetter : ∀ (T : go.GoType) (T' : Type) (x : (msEmbedGeneric T')), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGeneric.underlying T) go!"msGetter") #x (Val #(x.msGetter'))
-  set_msGetter : ∀ (T : go.GoType) (T' : Type) (x : (msEmbedGeneric T')) (y : msGetter), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGeneric.underlying T) go!"msGetter") (PairV #x #y) (Val #(({ x with msGetter' := y } : (msEmbedGeneric T'))))
-  get_v : ∀ (T : go.GoType) (T' : Type) (x : (msEmbedGeneric T')), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGeneric.underlying T) go!"v") #x (Val #(x.v'))
-  set_v : ∀ (T : go.GoType) (T' : Type) (x : (msEmbedGeneric T')) (y : T'), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGeneric.underlying T) go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (msEmbedGeneric T'))))
-  method_set : ∀ (T : go.GoType), go.MethodSetIs (msEmbedGeneric.ty T) [(go!"Get", (some (go.signature.Signature [] false [go.uint64])))]
-  ptr_method_set : ∀ (T : go.GoType), go.MethodSetIs (go.GoType.PointerType (msEmbedGeneric.ty T)) [(go!"Get", (some (go.signature.Signature [] false [go.uint64]))), (go!"Set", (some (go.signature.Signature [go.uint64] false [])))]
-  Get_unfold : ∀ (T : go.GoType), MethodUnfold (msEmbedGeneric.ty T) go!"Get" (LamV "$r"
-(App (Val (GoInstruction (MethodResolve msGetter.ty go!"Get"))) (App (Val (GoInstruction (StructFieldGet (msEmbedGeneric.ty T) go!"msGetter"))) (Var "$r"))))
-  ptr_Get_unfold : ∀ (T : go.GoType), MethodUnfold (go.GoType.PointerType (msEmbedGeneric.ty T)) go!"Get" (LamV "$r"
-(App (Val (GoInstruction (MethodResolve msGetter.ty go!"Get"))) (App (Val (GoInstruction (GoLoad msGetter.ty))) (App (Val (GoInstruction (StructFieldRef (msEmbedGeneric.ty T) go!"msGetter"))) (Var "$r")))))
-  ptr_Set_unfold : ∀ (T : go.GoType), MethodUnfold (go.GoType.PointerType (msEmbedGeneric.ty T)) go!"Set" (LamV "$r"
-(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType msPtrRecv.ty) go!"Set"))) (App (Val (GoInstruction (StructFieldRef (msEmbedGeneric.ty T) go!"msPtrRecv"))) (Var "$r"))))
+  type_repr : ∀ («T#tp» : go.GoType) («T#tp'» : Type) [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying (msEmbedGeneric.underlying «T#tp») (msEmbedGeneric «T#tp'»)
+  underlying : ∀ («T#tp» : go.GoType), go.UnderlyingDirectedEq (msEmbedGeneric.ty «T#tp») (msEmbedGeneric.underlying «T#tp»)
+  get_msPtrRecv : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGeneric.underlying «T#tp») go!"msPtrRecv") #x (Val #(x.msPtrRecv'))
+  set_msPtrRecv : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)) (y : msPtrRecv), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGeneric.underlying «T#tp») go!"msPtrRecv") (PairV #x #y) (Val #(({ x with msPtrRecv' := y } : (msEmbedGeneric «T#tp'»))))
+  get_msGetter : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGeneric.underlying «T#tp») go!"msGetter") #x (Val #(x.msGetter'))
+  set_msGetter : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)) (y : msGetter), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGeneric.underlying «T#tp») go!"msGetter") (PairV #x #y) (Val #(({ x with msGetter' := y } : (msEmbedGeneric «T#tp'»))))
+  get_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGeneric.underlying «T#tp») go!"v") #x (Val #(x.v'))
+  set_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)) (y : «T#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGeneric.underlying «T#tp») go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (msEmbedGeneric «T#tp'»))))
+  method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (msEmbedGeneric.ty «T#tp») [(go!"Get", (some (go.signature.Signature [] false [go.uint64])))]
+  ptr_method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (msEmbedGeneric.ty «T#tp»)) [(go!"Get", (some (go.signature.Signature [] false [go.uint64]))), (go!"Set", (some (go.signature.Signature [go.uint64] false [])))]
+  Get_unfold : ∀ («T#tp» : go.GoType), MethodUnfold (msEmbedGeneric.ty «T#tp») go!"Get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve msGetter.ty go!"Get"))) (App (Val (GoInstruction (StructFieldGet (msEmbedGeneric.ty «T#tp») go!"msGetter"))) (Var "$r"))))
+  ptr_Get_unfold : ∀ («T#tp» : go.GoType), MethodUnfold (go.GoType.PointerType (msEmbedGeneric.ty «T#tp»)) go!"Get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve msGetter.ty go!"Get"))) (App (Val (GoInstruction (GoLoad msGetter.ty))) (App (Val (GoInstruction (StructFieldRef (msEmbedGeneric.ty «T#tp») go!"msGetter"))) (Var "$r")))))
+  ptr_Set_unfold : ∀ («T#tp» : go.GoType), MethodUnfold (go.GoType.PointerType (msEmbedGeneric.ty «T#tp»)) go!"Set" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType msPtrRecv.ty) go!"Set"))) (App (Val (GoInstruction (StructFieldRef (msEmbedGeneric.ty «T#tp») go!"msPtrRecv"))) (Var "$r"))))
 
 attribute [instance] msEmbedGeneric.TypeAssumptions.type_repr
   msEmbedGeneric.TypeAssumptions.underlying
@@ -17737,41 +17976,41 @@ attribute [instance] msEmbedGeneric.TypeAssumptions.type_repr
   msEmbedGeneric.TypeAssumptions.ptr_Get_unfold
   msEmbedGeneric.TypeAssumptions.ptr_Set_unfold
 
-structure msEmbedGenericPtr [GooseExts] (T : Type) where
+structure msEmbedGenericPtr [GooseExts] («T#tp» : Type) where
   mk ::
   msPtrRecv' : Loc
-  v' : T
+  v' : «T#tp»
 
-noncomputable instance msEmbedGenericPtr.zero_val [GooseExts] {T : Type} [ZeroVal T] : ZeroVal (msEmbedGenericPtr T) :=
+noncomputable instance msEmbedGenericPtr.zero_val [GooseExts] {«T#tp» : Type} [ZeroVal «T#tp»] : ZeroVal (msEmbedGenericPtr «T#tp») :=
   ⟨msEmbedGenericPtr.mk zeroValDef zeroValDef⟩
 
-@[reducible] noncomputable def msEmbedGenericPtr.fieldsUnsealed [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
+@[reducible] noncomputable def msEmbedGenericPtr.fieldsUnsealed [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
   [(go.field_decl.EmbeddedField go!"msPtrRecv" (go.GoType.PointerType msPtrRecv.ty)),
-(go.field_decl.FieldDecl go!"v" T)]
+(go.field_decl.FieldDecl go!"v" «T#tp»)]
 
-@[irreducible] noncomputable def msEmbedGenericPtr.fields [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  (msEmbedGenericPtr.fieldsUnsealed T)
+@[irreducible] noncomputable def msEmbedGenericPtr.fields [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  (msEmbedGenericPtr.fieldsUnsealed «T#tp»)
 
-noncomputable instance equals_unfold_msEmbedGenericPtr [GooseExts] [GoGlobalContext] (T : go.GoType) :
-    EqualsUnfold (msEmbedGenericPtr.fields T) (msEmbedGenericPtr.fieldsUnsealed T) :=
+noncomputable instance equals_unfold_msEmbedGenericPtr [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) :
+    EqualsUnfold (msEmbedGenericPtr.fields «T#tp») (msEmbedGenericPtr.fieldsUnsealed «T#tp») :=
   ⟨by unfold msEmbedGenericPtr.fields; rfl⟩
 
-@[reducible] noncomputable def msEmbedGenericPtr.underlying [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.StructType (msEmbedGenericPtr.fields T))
+@[reducible] noncomputable def msEmbedGenericPtr.underlying [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (msEmbedGenericPtr.fields «T#tp»))
 
 class msEmbedGenericPtr.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (T : go.GoType) (T' : Type) [ZeroVal T'] [TypeRepr T T'], go.TypeReprUnderlying (msEmbedGenericPtr.underlying T) (msEmbedGenericPtr T')
-  underlying : ∀ (T : go.GoType), go.UnderlyingDirectedEq (msEmbedGenericPtr.ty T) (msEmbedGenericPtr.underlying T)
-  get_msPtrRecv : ∀ (T : go.GoType) (T' : Type) (x : (msEmbedGenericPtr T')), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGenericPtr.underlying T) go!"msPtrRecv") #x (Val #(x.msPtrRecv'))
-  set_msPtrRecv : ∀ (T : go.GoType) (T' : Type) (x : (msEmbedGenericPtr T')) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGenericPtr.underlying T) go!"msPtrRecv") (PairV #x #y) (Val #(({ x with msPtrRecv' := y } : (msEmbedGenericPtr T'))))
-  get_v : ∀ (T : go.GoType) (T' : Type) (x : (msEmbedGenericPtr T')), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGenericPtr.underlying T) go!"v") #x (Val #(x.v'))
-  set_v : ∀ (T : go.GoType) (T' : Type) (x : (msEmbedGenericPtr T')) (y : T'), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGenericPtr.underlying T) go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (msEmbedGenericPtr T'))))
-  method_set : ∀ (T : go.GoType), go.MethodSetIs (msEmbedGenericPtr.ty T) [(go!"Set", (some (go.signature.Signature [go.uint64] false [])))]
-  ptr_method_set : ∀ (T : go.GoType), go.MethodSetIs (go.GoType.PointerType (msEmbedGenericPtr.ty T)) [(go!"Set", (some (go.signature.Signature [go.uint64] false [])))]
-  Set_unfold : ∀ (T : go.GoType), MethodUnfold (msEmbedGenericPtr.ty T) go!"Set" (LamV "$r"
-(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType msPtrRecv.ty) go!"Set"))) (App (Val (GoInstruction (StructFieldGet (msEmbedGenericPtr.ty T) go!"msPtrRecv"))) (Var "$r"))))
-  ptr_Set_unfold : ∀ (T : go.GoType), MethodUnfold (go.GoType.PointerType (msEmbedGenericPtr.ty T)) go!"Set" (LamV "$r"
-(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType msPtrRecv.ty) go!"Set"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType msPtrRecv.ty)))) (App (Val (GoInstruction (StructFieldRef (msEmbedGenericPtr.ty T) go!"msPtrRecv"))) (Var "$r")))))
+  type_repr : ∀ («T#tp» : go.GoType) («T#tp'» : Type) [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying (msEmbedGenericPtr.underlying «T#tp») (msEmbedGenericPtr «T#tp'»)
+  underlying : ∀ («T#tp» : go.GoType), go.UnderlyingDirectedEq (msEmbedGenericPtr.ty «T#tp») (msEmbedGenericPtr.underlying «T#tp»)
+  get_msPtrRecv : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGenericPtr «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGenericPtr.underlying «T#tp») go!"msPtrRecv") #x (Val #(x.msPtrRecv'))
+  set_msPtrRecv : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGenericPtr «T#tp'»)) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGenericPtr.underlying «T#tp») go!"msPtrRecv") (PairV #x #y) (Val #(({ x with msPtrRecv' := y } : (msEmbedGenericPtr «T#tp'»))))
+  get_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGenericPtr «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGenericPtr.underlying «T#tp») go!"v") #x (Val #(x.v'))
+  set_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGenericPtr «T#tp'»)) (y : «T#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGenericPtr.underlying «T#tp») go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (msEmbedGenericPtr «T#tp'»))))
+  method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (msEmbedGenericPtr.ty «T#tp») [(go!"Set", (some (go.signature.Signature [go.uint64] false [])))]
+  ptr_method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (msEmbedGenericPtr.ty «T#tp»)) [(go!"Set", (some (go.signature.Signature [go.uint64] false [])))]
+  Set_unfold : ∀ («T#tp» : go.GoType), MethodUnfold (msEmbedGenericPtr.ty «T#tp») go!"Set" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType msPtrRecv.ty) go!"Set"))) (App (Val (GoInstruction (StructFieldGet (msEmbedGenericPtr.ty «T#tp») go!"msPtrRecv"))) (Var "$r"))))
+  ptr_Set_unfold : ∀ («T#tp» : go.GoType), MethodUnfold (go.GoType.PointerType (msEmbedGenericPtr.ty «T#tp»)) go!"Set" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType msPtrRecv.ty) go!"Set"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType msPtrRecv.ty)))) (App (Val (GoInstruction (StructFieldRef (msEmbedGenericPtr.ty «T#tp») go!"msPtrRecv"))) (Var "$r")))))
 
 attribute [instance] msEmbedGenericPtr.TypeAssumptions.type_repr
   msEmbedGenericPtr.TypeAssumptions.underlying
@@ -17819,37 +18058,37 @@ attribute [instance] msHidden.TypeAssumptions.type_repr
   msHidden.TypeAssumptions.hidden_unfold
   msHidden.TypeAssumptions.ptr_hidden_unfold
 
-structure msRenamed [GooseExts] (A B : Type) where
+structure msRenamed [GooseExts] («A#tp» «B#tp» : Type) where
   mk ::
-  b' : B
+  b' : «B#tp»
 
-noncomputable instance msRenamed.zero_val [GooseExts] {A B : Type} [ZeroVal A] [ZeroVal B] : ZeroVal (msRenamed A B) :=
+noncomputable instance msRenamed.zero_val [GooseExts] {«A#tp» «B#tp» : Type} [ZeroVal «A#tp»] [ZeroVal «B#tp»] : ZeroVal (msRenamed «A#tp» «B#tp») :=
   ⟨msRenamed.mk zeroValDef⟩
 
-@[reducible] noncomputable def msRenamed.fieldsUnsealed [GooseExts] [GoGlobalContext] (A B : go.GoType) : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"b" B)]
+@[reducible] noncomputable def msRenamed.fieldsUnsealed [GooseExts] [GoGlobalContext] («A#tp» «B#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"b" «B#tp»)]
 
-@[irreducible] noncomputable def msRenamed.fields [GooseExts] [GoGlobalContext] (A B : go.GoType) : List go.field_decl :=
-  (msRenamed.fieldsUnsealed A B)
+@[irreducible] noncomputable def msRenamed.fields [GooseExts] [GoGlobalContext] («A#tp» «B#tp» : go.GoType) : List go.field_decl :=
+  (msRenamed.fieldsUnsealed «A#tp» «B#tp»)
 
-noncomputable instance equals_unfold_msRenamed [GooseExts] [GoGlobalContext] (A B : go.GoType) :
-    EqualsUnfold (msRenamed.fields A B) (msRenamed.fieldsUnsealed A B) :=
+noncomputable instance equals_unfold_msRenamed [GooseExts] [GoGlobalContext] («A#tp» «B#tp» : go.GoType) :
+    EqualsUnfold (msRenamed.fields «A#tp» «B#tp») (msRenamed.fieldsUnsealed «A#tp» «B#tp») :=
   ⟨by unfold msRenamed.fields; rfl⟩
 
-@[reducible] noncomputable def msRenamed.underlying [GooseExts] [GoGlobalContext] (A : go.GoType) (B : go.GoType) : go.GoType :=
-  (go.GoType.StructType (msRenamed.fields A B))
+@[reducible] noncomputable def msRenamed.underlying [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) («B#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (msRenamed.fields «A#tp» «B#tp»))
 
 class msRenamed.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (A B : go.GoType) (A' B' : Type) [ZeroVal A'] [TypeRepr A A'] [ZeroVal B'] [TypeRepr B B'], go.TypeReprUnderlying (msRenamed.underlying A B) (msRenamed A' B')
-  underlying : ∀ (A B : go.GoType), go.UnderlyingDirectedEq (msRenamed.ty A B) (msRenamed.underlying A B)
-  get_b : ∀ (A B : go.GoType) (A' B' : Type) (x : (msRenamed A' B')), go.IsGoStepPureDetTagged under (StructFieldGet (msRenamed.underlying A B) go!"b") #x (Val #(x.b'))
-  set_b : ∀ (A B : go.GoType) (A' B' : Type) (x : (msRenamed A' B')) (y : B'), go.IsGoStepPureDetTagged under (StructFieldSet (msRenamed.underlying A B) go!"b") (PairV #x #y) (Val #(({ x with b' := y } : (msRenamed A' B'))))
-  method_set : ∀ (A B : go.GoType), go.MethodSetIs (msRenamed.ty A B) [(go!"Get", (some (go.signature.Signature [] false [B])))]
-  ptr_method_set : ∀ (A B : go.GoType), go.MethodSetIs (go.GoType.PointerType (msRenamed.ty A B)) [(go!"Get", (some (go.signature.Signature [] false [B]))), (go!"Set", (some (go.signature.Signature [B] false [])))]
-  Get_unfold : ∀ (A B : go.GoType), MethodUnfold (msRenamed.ty A B) go!"Get" (msRenamed.Get.impl A B)
-  ptr_Get_unfold : ∀ (A B : go.GoType), MethodUnfold (go.GoType.PointerType (msRenamed.ty A B)) go!"Get" (LamV "$r"
-(App (Val (GoInstruction (MethodResolve (msRenamed.ty A B) go!"Get"))) (App (Val (GoInstruction (GoLoad (msRenamed.ty A B)))) (Var "$r"))))
-  ptr_Set_unfold : ∀ (A B : go.GoType), MethodUnfold (go.GoType.PointerType (msRenamed.ty A B)) go!"Set" (msRenamed.Set.impl A B)
+  type_repr : ∀ («A#tp» «B#tp» : go.GoType) («A#tp'» «B#tp'» : Type) [ZeroVal «A#tp'»] [TypeRepr «A#tp» «A#tp'»] [ZeroVal «B#tp'»] [TypeRepr «B#tp» «B#tp'»], go.TypeReprUnderlying (msRenamed.underlying «A#tp» «B#tp») (msRenamed «A#tp'» «B#tp'»)
+  underlying : ∀ («A#tp» «B#tp» : go.GoType), go.UnderlyingDirectedEq (msRenamed.ty «A#tp» «B#tp») (msRenamed.underlying «A#tp» «B#tp»)
+  get_b : ∀ («A#tp» «B#tp» : go.GoType) («A#tp'» «B#tp'» : Type) (x : (msRenamed «A#tp'» «B#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (msRenamed.underlying «A#tp» «B#tp») go!"b") #x (Val #(x.b'))
+  set_b : ∀ («A#tp» «B#tp» : go.GoType) («A#tp'» «B#tp'» : Type) (x : (msRenamed «A#tp'» «B#tp'»)) (y : «B#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (msRenamed.underlying «A#tp» «B#tp») go!"b") (PairV #x #y) (Val #(({ x with b' := y } : (msRenamed «A#tp'» «B#tp'»))))
+  method_set : ∀ («A#tp» «B#tp» : go.GoType), go.MethodSetIs (msRenamed.ty «A#tp» «B#tp») [(go!"Get", (some (go.signature.Signature [] false [«B#tp»])))]
+  ptr_method_set : ∀ («A#tp» «B#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (msRenamed.ty «A#tp» «B#tp»)) [(go!"Get", (some (go.signature.Signature [] false [«B#tp»]))), (go!"Set", (some (go.signature.Signature [«B#tp»] false [])))]
+  Get_unfold : ∀ («A#tp» «B#tp» : go.GoType), MethodUnfold (msRenamed.ty «A#tp» «B#tp») go!"Get" (msRenamed.Get.impl «A#tp» «B#tp»)
+  ptr_Get_unfold : ∀ («A#tp» «B#tp» : go.GoType), MethodUnfold (go.GoType.PointerType (msRenamed.ty «A#tp» «B#tp»)) go!"Get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (msRenamed.ty «A#tp» «B#tp») go!"Get"))) (App (Val (GoInstruction (GoLoad (msRenamed.ty «A#tp» «B#tp»)))) (Var "$r"))))
+  ptr_Set_unfold : ∀ («A#tp» «B#tp» : go.GoType), MethodUnfold (go.GoType.PointerType (msRenamed.ty «A#tp» «B#tp»)) go!"Set" (msRenamed.Set.impl «A#tp» «B#tp»)
 
 attribute [instance] msRenamed.TypeAssumptions.type_repr
   msRenamed.TypeAssumptions.underlying
@@ -18351,37 +18590,37 @@ attribute [instance] DefinedStr.TypeAssumptions.underlying
   DefinedStr.TypeAssumptions.method_set
   DefinedStr.TypeAssumptions.ptr_method_set
 
-structure List' [GooseExts] (T : Type) where
+structure List' [GooseExts] («T#tp» : Type) where
   mk ::
-  X' : T
+  X' : «T#tp»
   Next' : Loc
 
-noncomputable instance List'.zero_val [GooseExts] {T : Type} [ZeroVal T] : ZeroVal (List' T) :=
+noncomputable instance List'.zero_val [GooseExts] {«T#tp» : Type} [ZeroVal «T#tp»] : ZeroVal (List' «T#tp») :=
   ⟨List'.mk zeroValDef zeroValDef⟩
 
-@[reducible] noncomputable def List.fieldsUnsealed [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"X" T),
-(go.field_decl.FieldDecl go!"Next" (go.GoType.PointerType (List'.ty T)))]
+@[reducible] noncomputable def List.fieldsUnsealed [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"X" «T#tp»),
+(go.field_decl.FieldDecl go!"Next" (go.GoType.PointerType (List'.ty «T#tp»)))]
 
-@[irreducible] noncomputable def List.fields [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  (List.fieldsUnsealed T)
+@[irreducible] noncomputable def List.fields [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  (List.fieldsUnsealed «T#tp»)
 
-noncomputable instance equals_unfold_List [GooseExts] [GoGlobalContext] (T : go.GoType) :
-    EqualsUnfold (List.fields T) (List.fieldsUnsealed T) :=
+noncomputable instance equals_unfold_List [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) :
+    EqualsUnfold (List.fields «T#tp») (List.fieldsUnsealed «T#tp») :=
   ⟨by unfold List.fields; rfl⟩
 
-@[reducible] noncomputable def List'.underlying [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.StructType (List.fields T))
+@[reducible] noncomputable def List'.underlying [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (List.fields «T#tp»))
 
 class List.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (T : go.GoType) (T' : Type) [ZeroVal T'] [TypeRepr T T'], go.TypeReprUnderlying (List'.underlying T) (List' T')
-  underlying : ∀ (T : go.GoType), go.UnderlyingDirectedEq (List'.ty T) (List'.underlying T)
-  get_X : ∀ (T : go.GoType) (T' : Type) (x : (List' T')), go.IsGoStepPureDetTagged under (StructFieldGet (List'.underlying T) go!"X") #x (Val #(x.X'))
-  set_X : ∀ (T : go.GoType) (T' : Type) (x : (List' T')) (y : T'), go.IsGoStepPureDetTagged under (StructFieldSet (List'.underlying T) go!"X") (PairV #x #y) (Val #(({ x with X' := y } : (List' T'))))
-  get_Next : ∀ (T : go.GoType) (T' : Type) (x : (List' T')), go.IsGoStepPureDetTagged under (StructFieldGet (List'.underlying T) go!"Next") #x (Val #(x.Next'))
-  set_Next : ∀ (T : go.GoType) (T' : Type) (x : (List' T')) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet (List'.underlying T) go!"Next") (PairV #x #y) (Val #(({ x with Next' := y } : (List' T'))))
-  method_set : ∀ (T : go.GoType), go.MethodSetIs (List'.ty T) []
-  ptr_method_set : ∀ (T : go.GoType), go.MethodSetIs (go.GoType.PointerType (List'.ty T)) []
+  type_repr : ∀ («T#tp» : go.GoType) («T#tp'» : Type) [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying (List'.underlying «T#tp») (List' «T#tp'»)
+  underlying : ∀ («T#tp» : go.GoType), go.UnderlyingDirectedEq (List'.ty «T#tp») (List'.underlying «T#tp»)
+  get_X : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (List' «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (List'.underlying «T#tp») go!"X") #x (Val #(x.X'))
+  set_X : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (List' «T#tp'»)) (y : «T#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (List'.underlying «T#tp») go!"X") (PairV #x #y) (Val #(({ x with X' := y } : (List' «T#tp'»))))
+  get_Next : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (List' «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (List'.underlying «T#tp») go!"Next") #x (Val #(x.Next'))
+  set_Next : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (List' «T#tp'»)) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet (List'.underlying «T#tp») go!"Next") (PairV #x #y) (Val #(({ x with Next' := y } : (List' «T#tp'»))))
+  method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (List'.ty «T#tp») []
+  ptr_method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (List'.ty «T#tp»)) []
 
 attribute [instance] List.TypeAssumptions.type_repr
   List.TypeAssumptions.underlying
@@ -18457,20 +18696,20 @@ attribute [instance] «struct#3819980a».TypeAssumptions.type_repr
   «struct#3819980a».TypeAssumptions.get_x
   «struct#3819980a».TypeAssumptions.set_x
 
-structure «struct#b17138a7» [GooseExts] (T : Type) where
+structure «struct#b17138a7» [GooseExts] («T#tp» : Type) where
   mk ::
-  v' : T
+  v' : «T#tp»
   n' : w64
 
-noncomputable instance «struct#b17138a7».zero_val [GooseExts] {T : Type} [ZeroVal T] : ZeroVal («struct#b17138a7» T) :=
+noncomputable instance «struct#b17138a7».zero_val [GooseExts] {«T#tp» : Type} [ZeroVal «T#tp»] : ZeroVal («struct#b17138a7» «T#tp») :=
   ⟨«struct#b17138a7».mk zeroValDef zeroValDef⟩
 
 class «struct#b17138a7».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (T : go.GoType) (T' : Type) [ZeroVal T'] [TypeRepr T T'], go.TypeReprUnderlying («struct#b17138a7».underlying T) («struct#b17138a7» T')
-  get_v : ∀ (T : go.GoType) (T' : Type) (x : («struct#b17138a7» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#b17138a7».underlying T) go!"v") #x (Val #(x.v'))
-  set_v : ∀ (T : go.GoType) (T' : Type) (x : («struct#b17138a7» T')) (y : T'), go.IsGoStepPureDetTagged under (StructFieldSet («struct#b17138a7».underlying T) go!"v") (PairV #x #y) (Val #(({ x with v' := y } : («struct#b17138a7» T'))))
-  get_n : ∀ (T : go.GoType) (T' : Type) (x : («struct#b17138a7» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#b17138a7».underlying T) go!"n") #x (Val #(x.n'))
-  set_n : ∀ (T : go.GoType) (T' : Type) (x : («struct#b17138a7» T')) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet («struct#b17138a7».underlying T) go!"n") (PairV #x #y) (Val #(({ x with n' := y } : («struct#b17138a7» T'))))
+  type_repr : ∀ («T#tp» : go.GoType) («T#tp'» : Type) [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying («struct#b17138a7».underlying «T#tp») («struct#b17138a7» «T#tp'»)
+  get_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#b17138a7» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#b17138a7».underlying «T#tp») go!"v") #x (Val #(x.v'))
+  set_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#b17138a7» «T#tp'»)) (y : «T#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet («struct#b17138a7».underlying «T#tp») go!"v") (PairV #x #y) (Val #(({ x with v' := y } : («struct#b17138a7» «T#tp'»))))
+  get_n : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#b17138a7» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#b17138a7».underlying «T#tp») go!"n") #x (Val #(x.n'))
+  set_n : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#b17138a7» «T#tp'»)) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet («struct#b17138a7».underlying «T#tp») go!"n") (PairV #x #y) (Val #(({ x with n' := y } : («struct#b17138a7» «T#tp'»))))
 
 attribute [instance] «struct#b17138a7».TypeAssumptions.type_repr
   «struct#b17138a7».TypeAssumptions.get_v
@@ -18616,6 +18855,9 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   blankParams_instance : blankParams.TypeAssumptions
   blankParamField_instance : blankParamField.TypeAssumptions
   blankPair_instance : blankPair.TypeAssumptions
+  capturedSelf_instance : capturedSelf.TypeAssumptions
+  capturedField_instance : capturedField.TypeAssumptions
+  capturedLoc_instance : capturedLoc.TypeAssumptions
   renamedParams_instance : renamedParams.TypeAssumptions
   Uint32_instance : Uint32.TypeAssumptions
   geometryInterface_instance : geometryInterface.TypeAssumptions
@@ -18695,7 +18937,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testAnonStructPointer_unfold : FuncUnfold testAnonStructPointer [] testAnonStructPointer.impl
   anonStructSameType_unfold : FuncUnfold anonStructSameType [] anonStructSameType.impl
   testAnonStructSameType_unfold : FuncUnfold testAnonStructSameType [] testAnonStructSameType.impl
-  anonStructBox_unfold : ∀ (T : go.GoType), FuncUnfold anonStructBox [T] (anonStructBox.impl T)
+  anonStructBox_unfold : ∀ («T#tp» : go.GoType), FuncUnfold anonStructBox [«T#tp»] (anonStructBox.impl «T#tp»)
   testAnonStructGeneric_unfold : FuncUnfold testAnonStructGeneric [] testAnonStructGeneric.impl
   testAnonStructNested_unfold : FuncUnfold testAnonStructNested [] testAnonStructNested.impl
   testAnonStructArray_unfold : FuncUnfold testAnonStructArray [] testAnonStructArray.impl
@@ -18720,7 +18962,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testMinUint64_unfold : FuncUnfold testMinUint64 [] testMinUint64.impl
   testMaxUint64_unfold : FuncUnfold testMaxUint64 [] testMaxUint64.impl
   testMinMaxNamed_unfold : FuncUnfold testMinMaxNamed [] testMinMaxNamed.impl
-  minGeneric_unfold : ∀ (T : go.GoType), FuncUnfold minGeneric [T] (minGeneric.impl T)
+  minGeneric_unfold : ∀ («T#tp» : go.GoType), FuncUnfold minGeneric [«T#tp»] (minGeneric.impl «T#tp»)
   testMinGeneric_unfold : FuncUnfold testMinGeneric [] testMinGeneric.impl
   adder_unfold : FuncUnfold adder [] adder.impl
   testClosureBasic_unfold : FuncUnfold testClosureBasic [] testClosureBasic.impl
@@ -18754,10 +18996,10 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testNegUnderflowConstIsPosZero_unfold : FuncUnfold testNegUnderflowConstIsPosZero [] testNegUnderflowConstIsPosZero.impl
   float32Id_unfold : FuncUnfold float32Id [] float32Id.impl
   testFloat32ConstRoundsOnce_unfold : FuncUnfold testFloat32ConstRoundsOnce [] testFloat32ConstRoundsOnce.impl
-  offTieAt_unfold : ∀ (T : go.GoType), FuncUnfold offTieAt [T] (offTieAt.impl T)
-  offTieConvertedAt_unfold : ∀ (T : go.GoType), FuncUnfold offTieConvertedAt [T] (offTieConvertedAt.impl T)
-  negUnderflowAt_unfold : ∀ (T : go.GoType), FuncUnfold negUnderflowAt [T] (negUnderflowAt.impl T)
-  bigIntegralAt_unfold : ∀ (T : go.GoType), FuncUnfold bigIntegralAt [T] (bigIntegralAt.impl T)
+  offTieAt_unfold : ∀ («T#tp» : go.GoType), FuncUnfold offTieAt [«T#tp»] (offTieAt.impl «T#tp»)
+  offTieConvertedAt_unfold : ∀ («T#tp» : go.GoType), FuncUnfold offTieConvertedAt [«T#tp»] (offTieConvertedAt.impl «T#tp»)
+  negUnderflowAt_unfold : ∀ («T#tp» : go.GoType), FuncUnfold negUnderflowAt [«T#tp»] (negUnderflowAt.impl «T#tp»)
+  bigIntegralAt_unfold : ∀ («T#tp» : go.GoType), FuncUnfold bigIntegralAt [«T#tp»] (bigIntegralAt.impl «T#tp»)
   testUntypedFloatConstAtTypeParam_unfold : FuncUnfold testUntypedFloatConstAtTypeParam [] testUntypedFloatConstAtTypeParam.impl
   testUntypedFloatConvertAtTypeParam_unfold : FuncUnfold testUntypedFloatConvertAtTypeParam [] testUntypedFloatConvertAtTypeParam.impl
   testUntypedFloatConstToInt_unfold : FuncUnfold testUntypedFloatConstToInt [] testUntypedFloatConstToInt.impl
@@ -18789,17 +19031,19 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   failing_testFunctionOrdering_unfold : FuncUnfold failing_testFunctionOrdering [] failing_testFunctionOrdering.impl
   storeAndReturn_unfold : FuncUnfold storeAndReturn [] storeAndReturn.impl
   failing_testArgumentOrder_unfold : FuncUnfold failing_testArgumentOrder [] failing_testArgumentOrder.impl
-  blankFirst_unfold : ∀ (T «_#tp1» : go.GoType), FuncUnfold blankFirst [T, «_#tp1»] (blankFirst.impl T «_#tp1»)
+  blankFirst_unfold : ∀ («T#tp» «_#tp1» : go.GoType), FuncUnfold blankFirst [«T#tp», «_#tp1»] (blankFirst.impl «T#tp» «_#tp1»)
   testGenericBlankParams_unfold : FuncUnfold testGenericBlankParams [] testGenericBlankParams.impl
   testGenericBlankParamsDistinct_unfold : FuncUnfold testGenericBlankParamsDistinct [] testGenericBlankParamsDistinct.impl
   testGenericBlankReceiver_unfold : FuncUnfold testGenericBlankReceiver [] testGenericBlankReceiver.impl
+  testGenericCapturedParams_unfold : FuncUnfold testGenericCapturedParams [] testGenericCapturedParams.impl
+  testGenericCapturedParamsDistinct_unfold : FuncUnfold testGenericCapturedParamsDistinct [] testGenericCapturedParamsDistinct.impl
   genericAnyArg_unfold : FuncUnfold genericAnyArg [] genericAnyArg.impl
-  genericToAny_unfold : ∀ (T : go.GoType), FuncUnfold genericToAny [T] (genericToAny.impl T)
-  genericSliceOfAny_unfold : ∀ (T : go.GoType), FuncUnfold genericSliceOfAny [T] (genericSliceOfAny.impl T)
-  genericFuncToAny_unfold : ∀ (T : go.GoType), FuncUnfold genericFuncToAny [T] (genericFuncToAny.impl T)
+  genericToAny_unfold : ∀ («T#tp» : go.GoType), FuncUnfold genericToAny [«T#tp»] (genericToAny.impl «T#tp»)
+  genericSliceOfAny_unfold : ∀ («T#tp» : go.GoType), FuncUnfold genericSliceOfAny [«T#tp»] (genericSliceOfAny.impl «T#tp»)
+  genericFuncToAny_unfold : ∀ («T#tp» : go.GoType), FuncUnfold genericFuncToAny [«T#tp»] (genericFuncToAny.impl «T#tp»)
   testGenericToInterface_unfold : FuncUnfold testGenericToInterface [] testGenericToInterface.impl
   testGenericToInterfaceLiteralClosure_unfold : FuncUnfold testGenericToInterfaceLiteralClosure [] testGenericToInterfaceLiteralClosure.impl
-  genericConvertTP_unfold : ∀ (T U : go.GoType), FuncUnfold genericConvertTP [T, U] (genericConvertTP.impl T U)
+  genericConvertTP_unfold : ∀ («T#tp» «U#tp» : go.GoType), FuncUnfold genericConvertTP [«T#tp», «U#tp»] (genericConvertTP.impl «T#tp» «U#tp»)
   testGenericConvertTypeParams_unfold : FuncUnfold testGenericConvertTypeParams [] testGenericConvertTypeParams.impl
   testGenericRenamedParams_unfold : FuncUnfold testGenericRenamedParams [] testGenericRenamedParams.impl
   testGenericRenamedParamsDistinct_unfold : FuncUnfold testGenericRenamedParamsDistinct [] testGenericRenamedParamsDistinct.impl
@@ -19039,17 +19283,17 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testSliceRef_unfold : FuncUnfold testSliceRef [] testSliceRef.impl
   testAppendStringVar_unfold : FuncUnfold testAppendStringVar [] testAppendStringVar.impl
   testAppendStringConst_unfold : FuncUnfold testAppendStringConst [] testAppendStringConst.impl
-  appendBytesOrString_unfold : ∀ (S : go.GoType), FuncUnfold appendBytesOrString [S] (appendBytesOrString.impl S)
+  appendBytesOrString_unfold : ∀ («S#tp» : go.GoType), FuncUnfold appendBytesOrString [«S#tp»] (appendBytesOrString.impl «S#tp»)
   testAppendGenericString_unfold : FuncUnfold testAppendGenericString [] testAppendGenericString.impl
   testAppendGenericBytes_unfold : FuncUnfold testAppendGenericBytes [] testAppendGenericBytes.impl
   testAppendNilNamed_unfold : FuncUnfold testAppendNilNamed [] testAppendNilNamed.impl
   testCopyStringVar_unfold : FuncUnfold testCopyStringVar [] testCopyStringVar.impl
   testCopyStringConst_unfold : FuncUnfold testCopyStringConst [] testCopyStringConst.impl
   testCopyStringShortDst_unfold : FuncUnfold testCopyStringShortDst [] testCopyStringShortDst.impl
-  copyBytesOrString_unfold : ∀ (S : go.GoType), FuncUnfold copyBytesOrString [S] (copyBytesOrString.impl S)
+  copyBytesOrString_unfold : ∀ («S#tp» : go.GoType), FuncUnfold copyBytesOrString [«S#tp»] (copyBytesOrString.impl «S#tp»)
   testCopyGenericString_unfold : FuncUnfold testCopyGenericString [] testCopyGenericString.impl
   testCopyGenericBytes_unfold : FuncUnfold testCopyGenericBytes [] testCopyGenericBytes.impl
-  indexBytesOrString_unfold : ∀ (S : go.GoType), FuncUnfold indexBytesOrString [S] (indexBytesOrString.impl S)
+  indexBytesOrString_unfold : ∀ («S#tp» : go.GoType), FuncUnfold indexBytesOrString [«S#tp»] (indexBytesOrString.impl «S#tp»)
   testIndexGenericBytes_unfold : FuncUnfold testIndexGenericBytes [] testIndexGenericBytes.impl
   testIndexGenericNamedBytes_unfold : FuncUnfold testIndexGenericNamedBytes [] testIndexGenericNamedBytes.impl
   testIndexGenericString_unfold : FuncUnfold testIndexGenericString [] testIndexGenericString.impl
@@ -19070,7 +19314,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testSwitchMultiple_unfold : FuncUnfold testSwitchMultiple [] testSwitchMultiple.impl
   testSwitchDefaultTrue_unfold : FuncUnfold testSwitchDefaultTrue [] testSwitchDefaultTrue.impl
   testSwitchConversion_unfold : FuncUnfold testSwitchConversion [] testSwitchConversion.impl
-  TypesEqual_unfold : ∀ (T U : go.GoType), FuncUnfold TypesEqual [T, U] (TypesEqual.impl T U)
+  TypesEqual_unfold : ∀ («T#tp» «U#tp» : go.GoType), FuncUnfold TypesEqual [«T#tp», «U#tp»] (TypesEqual.impl «T#tp» «U#tp»)
   testPrimitiveTypesEqual_unfold : FuncUnfold testPrimitiveTypesEqual [] testPrimitiveTypesEqual.impl
   testDefinedStrTypesEqual_unfold : FuncUnfold testDefinedStrTypesEqual [] testDefinedStrTypesEqual.impl
   testListTypesEqual_unfold : FuncUnfold testListTypesEqual [] testListTypesEqual.impl
@@ -19120,6 +19364,9 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.blankParams_instance
   Assumptions.blankParamField_instance
   Assumptions.blankPair_instance
+  Assumptions.capturedSelf_instance
+  Assumptions.capturedField_instance
+  Assumptions.capturedLoc_instance
   Assumptions.renamedParams_instance
   Assumptions.Uint32_instance
   Assumptions.geometryInterface_instance
@@ -19297,6 +19544,8 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testGenericBlankParams_unfold
   Assumptions.testGenericBlankParamsDistinct_unfold
   Assumptions.testGenericBlankReceiver_unfold
+  Assumptions.testGenericCapturedParams_unfold
+  Assumptions.testGenericCapturedParamsDistinct_unfold
   Assumptions.genericAnyArg_unfold
   Assumptions.genericToAny_unfold
   Assumptions.genericSliceOfAny_unfold

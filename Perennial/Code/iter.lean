@@ -20,13 +20,13 @@ end pkg_id
 
 namespace iter
 
-noncomputable def Seq'.ty [GooseExts] [GoGlobalContext] (V : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"iter.Seq" [V])
+noncomputable def Seq'.ty [GooseExts] [GoGlobalContext] («V#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"iter.Seq" [«V#tp»])
 
 attribute [irreducible] Seq'.ty
 
-noncomputable def Seq2.ty [GooseExts] [GoGlobalContext] (K : go.GoType) (V : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"iter.Seq2" [K, V])
+noncomputable def Seq2.ty [GooseExts] [GoGlobalContext] («K#tp» : go.GoType) («V#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"iter.Seq2" [«K#tp», «V#tp»])
 
 attribute [irreducible] Seq2.ty
 
@@ -66,29 +66,29 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (go.GlobalAlloc goexitPanicValue go.any)) (Val #()))))))))
 
-abbrev Seq' [GooseExts] (V : Type) : Type := GoFunc
+abbrev Seq' [GooseExts] («V#tp» : Type) : Type := GoFunc
 
-@[reducible] noncomputable def Seq'.underlying [GooseExts] [GoGlobalContext] (V : go.GoType) : go.GoType :=
-  (go.GoType.FunctionType (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [V] false [go.bool]))] false []))
+@[reducible] noncomputable def Seq'.underlying [GooseExts] [GoGlobalContext] («V#tp» : go.GoType) : go.GoType :=
+  (go.GoType.FunctionType (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [«V#tp»] false [go.bool]))] false []))
 
 class Seq.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  underlying : ∀ (V : go.GoType), go.UnderlyingDirectedEq (Seq'.ty V) (Seq'.underlying V)
-  method_set : ∀ (V : go.GoType), go.MethodSetIs (Seq'.ty V) []
-  ptr_method_set : ∀ (V : go.GoType), go.MethodSetIs (go.GoType.PointerType (Seq'.ty V)) []
+  underlying : ∀ («V#tp» : go.GoType), go.UnderlyingDirectedEq (Seq'.ty «V#tp») (Seq'.underlying «V#tp»)
+  method_set : ∀ («V#tp» : go.GoType), go.MethodSetIs (Seq'.ty «V#tp») []
+  ptr_method_set : ∀ («V#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (Seq'.ty «V#tp»)) []
 
 attribute [instance] Seq.TypeAssumptions.underlying
   Seq.TypeAssumptions.method_set
   Seq.TypeAssumptions.ptr_method_set
 
-abbrev Seq2 [GooseExts] (K V : Type) : Type := GoFunc
+abbrev Seq2 [GooseExts] («K#tp» «V#tp» : Type) : Type := GoFunc
 
-@[reducible] noncomputable def Seq2.underlying [GooseExts] [GoGlobalContext] (K : go.GoType) (V : go.GoType) : go.GoType :=
-  (go.GoType.FunctionType (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [K, V] false [go.bool]))] false []))
+@[reducible] noncomputable def Seq2.underlying [GooseExts] [GoGlobalContext] («K#tp» : go.GoType) («V#tp» : go.GoType) : go.GoType :=
+  (go.GoType.FunctionType (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [«K#tp», «V#tp»] false [go.bool]))] false []))
 
 class Seq2.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  underlying : ∀ (K V : go.GoType), go.UnderlyingDirectedEq (Seq2.ty K V) (Seq2.underlying K V)
-  method_set : ∀ (K V : go.GoType), go.MethodSetIs (Seq2.ty K V) []
-  ptr_method_set : ∀ (K V : go.GoType), go.MethodSetIs (go.GoType.PointerType (Seq2.ty K V)) []
+  underlying : ∀ («K#tp» «V#tp» : go.GoType), go.UnderlyingDirectedEq (Seq2.ty «K#tp» «V#tp») (Seq2.underlying «K#tp» «V#tp»)
+  method_set : ∀ («K#tp» «V#tp» : go.GoType), go.MethodSetIs (Seq2.ty «K#tp» «V#tp») []
+  ptr_method_set : ∀ («K#tp» «V#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (Seq2.ty «K#tp» «V#tp»)) []
 
 attribute [instance] Seq2.TypeAssumptions.underlying
   Seq2.TypeAssumptions.method_set

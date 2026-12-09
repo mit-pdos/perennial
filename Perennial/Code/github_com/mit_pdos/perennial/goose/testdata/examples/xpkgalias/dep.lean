@@ -27,13 +27,13 @@ noncomputable def X.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] X.ty
 
-noncomputable def Opq.ty [GooseExts] [GoGlobalContext] («_#tp0» : go.GoType) (T : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.Opq" [«_#tp0», T])
+noncomputable def Opq.ty [GooseExts] [GoGlobalContext] («_#tp0» : go.GoType) («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.Opq" [«_#tp0», «T#tp»])
 
 attribute [irreducible] Opq.ty
 
-noncomputable def OpqKw.ty [GooseExts] [GoGlobalContext] («def» : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.OpqKw" [«def»])
+noncomputable def OpqKw.ty [GooseExts] [GoGlobalContext] («def#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.OpqKw" [«def#tp»])
 
 attribute [irreducible] OpqKw.ty
 
@@ -59,8 +59,8 @@ noncomputable instance «equals_unfold_struct#d5167f74» [GooseExts] [GoGlobalCo
 @[reducible] noncomputable def M.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"sync.Mutex" [])
 
-@[reducible] noncomputable def G.ty [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box.ty T)
+@[reducible] noncomputable def G.ty [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2.Box.ty «T#tp»)
 
 @[reducible] noncomputable def Tr.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.PointerType X.ty)
@@ -74,9 +74,9 @@ noncomputable instance «equals_unfold_struct#d5167f74» [GooseExts] [GoGlobalCo
 @[reducible] noncomputable def Tagged.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   «struct#d5167f74».underlying
 
-opaque Opq.underlying [GooseExts] [GoGlobalContext] : ∀ («_#tp0» T : go.GoType), go.GoType
+opaque Opq.underlying [GooseExts] [GoGlobalContext] : ∀ («_#tp0» «T#tp» : go.GoType), go.GoType
 
-opaque OpqKw.underlying [GooseExts] [GoGlobalContext] : ∀ («def» : go.GoType), go.GoType
+opaque OpqKw.underlying [GooseExts] [GoGlobalContext] : ∀ («def#tp» : go.GoType), go.GoType
 
 noncomputable instance info' : PkgInfo pkg_id.github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep where
   pkgImportedPkgs := [pkg_id.github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2]
@@ -125,18 +125,18 @@ attribute [instance] X.TypeAssumptions.type_repr
   X.TypeAssumptions.method_set
   X.TypeAssumptions.ptr_method_set
 
-opaque Opq.nonempty_type («_#tp0» T : Type) : NonemptyType.{0}
-def Opq («_#tp0» T : Type) : Type := (Opq.nonempty_type «_#tp0» T).type
-instance Opq.nonempty {«_#tp0» T : Type} : Nonempty (Opq «_#tp0» T) := (Opq.nonempty_type «_#tp0» T).property
-opaque Opq.zero_val {«_#tp0» T : Type} [ZeroVal «_#tp0»] [ZeroVal T] : ZeroVal (Opq «_#tp0» T) := ⟨Classical.ofNonempty⟩
+opaque Opq.nonempty_type («_#tp0» «T#tp» : Type) : NonemptyType.{0}
+def Opq («_#tp0» «T#tp» : Type) : Type := (Opq.nonempty_type «_#tp0» «T#tp»).type
+instance Opq.nonempty {«_#tp0» «T#tp» : Type} : Nonempty (Opq «_#tp0» «T#tp») := (Opq.nonempty_type «_#tp0» «T#tp»).property
+opaque Opq.zero_val {«_#tp0» «T#tp» : Type} [ZeroVal «_#tp0»] [ZeroVal «T#tp»] : ZeroVal (Opq «_#tp0» «T#tp») := ⟨Classical.ofNonempty⟩
 attribute [instance] Opq.zero_val
 
 class Opq.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ («_#tp0» T : go.GoType) («_#tp0'» T' : Type) [ZeroVal «_#tp0'»] [TypeRepr «_#tp0» «_#tp0'»] [ZeroVal T'] [TypeRepr T T'], go.TypeReprUnderlying (Opq.underlying «_#tp0» T) (Opq «_#tp0'» T')
-  underlying : ∀ («_#tp0» T : go.GoType), go.UnderlyingDirectedEq (Opq.ty «_#tp0» T) (Opq.underlying «_#tp0» T)
-  isUnderlying : ∀ («_#tp0» T : go.GoType), go.IsUnderlying (Opq.underlying «_#tp0» T) (Opq.underlying «_#tp0» T)
-  method_set : ∀ («_#tp0» T : go.GoType), go.MethodSetIs (Opq.ty «_#tp0» T) []
-  ptr_method_set : ∀ («_#tp0» T : go.GoType), go.MethodSetIs (go.GoType.PointerType (Opq.ty «_#tp0» T)) []
+  type_repr : ∀ («_#tp0» «T#tp» : go.GoType) («_#tp0'» «T#tp'» : Type) [ZeroVal «_#tp0'»] [TypeRepr «_#tp0» «_#tp0'»] [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying (Opq.underlying «_#tp0» «T#tp») (Opq «_#tp0'» «T#tp'»)
+  underlying : ∀ («_#tp0» «T#tp» : go.GoType), go.UnderlyingDirectedEq (Opq.ty «_#tp0» «T#tp») (Opq.underlying «_#tp0» «T#tp»)
+  isUnderlying : ∀ («_#tp0» «T#tp» : go.GoType), go.IsUnderlying (Opq.underlying «_#tp0» «T#tp») (Opq.underlying «_#tp0» «T#tp»)
+  method_set : ∀ («_#tp0» «T#tp» : go.GoType), go.MethodSetIs (Opq.ty «_#tp0» «T#tp») []
+  ptr_method_set : ∀ («_#tp0» «T#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (Opq.ty «_#tp0» «T#tp»)) []
 
 attribute [instance] Opq.TypeAssumptions.type_repr
   Opq.TypeAssumptions.underlying
@@ -144,18 +144,18 @@ attribute [instance] Opq.TypeAssumptions.type_repr
   Opq.TypeAssumptions.method_set
   Opq.TypeAssumptions.ptr_method_set
 
-opaque OpqKw.nonempty_type («def» : Type) : NonemptyType.{0}
-def OpqKw («def» : Type) : Type := (OpqKw.nonempty_type «def»).type
-instance OpqKw.nonempty {«def» : Type} : Nonempty (OpqKw «def») := (OpqKw.nonempty_type «def»).property
-opaque OpqKw.zero_val {«def» : Type} [ZeroVal «def»] : ZeroVal (OpqKw «def») := ⟨Classical.ofNonempty⟩
+opaque OpqKw.nonempty_type («def#tp» : Type) : NonemptyType.{0}
+def OpqKw («def#tp» : Type) : Type := (OpqKw.nonempty_type «def#tp»).type
+instance OpqKw.nonempty {«def#tp» : Type} : Nonempty (OpqKw «def#tp») := (OpqKw.nonempty_type «def#tp»).property
+opaque OpqKw.zero_val {«def#tp» : Type} [ZeroVal «def#tp»] : ZeroVal (OpqKw «def#tp») := ⟨Classical.ofNonempty⟩
 attribute [instance] OpqKw.zero_val
 
 class OpqKw.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ («def» : go.GoType) (def' : Type) [ZeroVal def'] [TypeRepr «def» def'], go.TypeReprUnderlying (OpqKw.underlying «def») (OpqKw def')
-  underlying : ∀ («def» : go.GoType), go.UnderlyingDirectedEq (OpqKw.ty «def») (OpqKw.underlying «def»)
-  isUnderlying : ∀ («def» : go.GoType), go.IsUnderlying (OpqKw.underlying «def») (OpqKw.underlying «def»)
-  method_set : ∀ («def» : go.GoType), go.MethodSetIs (OpqKw.ty «def») []
-  ptr_method_set : ∀ («def» : go.GoType), go.MethodSetIs (go.GoType.PointerType (OpqKw.ty «def»)) []
+  type_repr : ∀ («def#tp» : go.GoType) («def#tp'» : Type) [ZeroVal «def#tp'»] [TypeRepr «def#tp» «def#tp'»], go.TypeReprUnderlying (OpqKw.underlying «def#tp») (OpqKw «def#tp'»)
+  underlying : ∀ («def#tp» : go.GoType), go.UnderlyingDirectedEq (OpqKw.ty «def#tp») (OpqKw.underlying «def#tp»)
+  isUnderlying : ∀ («def#tp» : go.GoType), go.IsUnderlying (OpqKw.underlying «def#tp») (OpqKw.underlying «def#tp»)
+  method_set : ∀ («def#tp» : go.GoType), go.MethodSetIs (OpqKw.ty «def#tp») []
+  ptr_method_set : ∀ («def#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (OpqKw.ty «def#tp»)) []
 
 attribute [instance] OpqKw.TypeAssumptions.type_repr
   OpqKw.TypeAssumptions.underlying

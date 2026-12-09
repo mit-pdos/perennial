@@ -142,40 +142,40 @@ noncomputable instance «equals_unfold_struct#27ad43a3» [GooseExts] [GoGlobalCo
 @[reducible] noncomputable def «struct#27ad43a3».underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType «struct#27ad43a3».fields)
 
-@[reducible] noncomputable def «struct#a4b331e8».fieldsUnsealed [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"f" (go.GoType.FunctionType (go.signature.Signature [] false [T]))),
+@[reducible] noncomputable def «struct#a4b331e8».fieldsUnsealed [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"f" (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))),
 (go.field_decl.FieldDecl go!"once" Once.ty),
 (go.field_decl.FieldDecl go!"valid" go.bool),
 (go.field_decl.FieldDecl go!"p" go.any),
-(go.field_decl.FieldDecl go!"result" T)]
+(go.field_decl.FieldDecl go!"result" «T#tp»)]
 
-@[irreducible] noncomputable def «struct#a4b331e8».fields [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  («struct#a4b331e8».fieldsUnsealed T)
+@[irreducible] noncomputable def «struct#a4b331e8».fields [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  («struct#a4b331e8».fieldsUnsealed «T#tp»)
 
-noncomputable instance «equals_unfold_struct#a4b331e8» [GooseExts] [GoGlobalContext] (T : go.GoType) :
-    EqualsUnfold («struct#a4b331e8».fields T) («struct#a4b331e8».fieldsUnsealed T) :=
+noncomputable instance «equals_unfold_struct#a4b331e8» [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) :
+    EqualsUnfold («struct#a4b331e8».fields «T#tp») («struct#a4b331e8».fieldsUnsealed «T#tp») :=
   ⟨by unfold «struct#a4b331e8».fields; rfl⟩
 
-@[reducible] noncomputable def «struct#a4b331e8».underlying [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.StructType («struct#a4b331e8».fields T))
+@[reducible] noncomputable def «struct#a4b331e8».underlying [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType («struct#a4b331e8».fields «T#tp»))
 
-@[reducible] noncomputable def «struct#3b550fdf».fieldsUnsealed [GooseExts] [GoGlobalContext] (T1 T2 : go.GoType) : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"f" (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))),
+@[reducible] noncomputable def «struct#3b550fdf».fieldsUnsealed [GooseExts] [GoGlobalContext] («T1#tp» «T2#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"f" (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))),
 (go.field_decl.FieldDecl go!"once" Once.ty),
 (go.field_decl.FieldDecl go!"valid" go.bool),
 (go.field_decl.FieldDecl go!"p" go.any),
-(go.field_decl.FieldDecl go!"r1" T1),
-(go.field_decl.FieldDecl go!"r2" T2)]
+(go.field_decl.FieldDecl go!"r1" «T1#tp»),
+(go.field_decl.FieldDecl go!"r2" «T2#tp»)]
 
-@[irreducible] noncomputable def «struct#3b550fdf».fields [GooseExts] [GoGlobalContext] (T1 T2 : go.GoType) : List go.field_decl :=
-  («struct#3b550fdf».fieldsUnsealed T1 T2)
+@[irreducible] noncomputable def «struct#3b550fdf».fields [GooseExts] [GoGlobalContext] («T1#tp» «T2#tp» : go.GoType) : List go.field_decl :=
+  («struct#3b550fdf».fieldsUnsealed «T1#tp» «T2#tp»)
 
-noncomputable instance «equals_unfold_struct#3b550fdf» [GooseExts] [GoGlobalContext] (T1 T2 : go.GoType) :
-    EqualsUnfold («struct#3b550fdf».fields T1 T2) («struct#3b550fdf».fieldsUnsealed T1 T2) :=
+noncomputable instance «equals_unfold_struct#3b550fdf» [GooseExts] [GoGlobalContext] («T1#tp» «T2#tp» : go.GoType) :
+    EqualsUnfold («struct#3b550fdf».fields «T1#tp» «T2#tp») («struct#3b550fdf».fieldsUnsealed «T1#tp» «T2#tp») :=
   ⟨by unfold «struct#3b550fdf».fields; rfl⟩
 
-@[reducible] noncomputable def «struct#3b550fdf».underlying [GooseExts] [GoGlobalContext] (T1 : go.GoType) (T2 : go.GoType) : go.GoType :=
-  (go.GoType.StructType («struct#3b550fdf».fields T1 T2))
+@[reducible] noncomputable def «struct#3b550fdf».underlying [GooseExts] [GoGlobalContext] («T1#tp» : go.GoType) («T2#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType («struct#3b550fdf».fields «T1#tp» «T2#tp»))
 
 opaque poolChainElt.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
@@ -590,29 +590,29 @@ noncomputable def OnceFunc.impl [GooseExts] [GoGlobalContext] : val :=
     If f panics, the returned function will panic with the same value on every call.
 
     go: oncefunc.go:46:6 -/
-noncomputable def OnceValue.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def OnceValue.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "f"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Var "f"))
-  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Var "f"))
-  (App (Val (GoInstruction (CompositeLiteral («struct#a4b331e8».underlying T)))) (LiteralValue [(KeyedElement (some (KeyField go!"f")) (ElementExpression (go.GoType.FunctionType (go.signature.Signature [] false [T])) (Var "$v0")))])))
-  (Let "d" (App (Val (GoInstruction (GoAlloc («struct#a4b331e8».underlying T)))) (App (Val (GoInstruction (GoZeroVal («struct#a4b331e8».underlying T)))) (Val #())))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Var "f"))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Var "f"))
+  (App (Val (GoInstruction (CompositeLiteral («struct#a4b331e8».underlying «T#tp»)))) (LiteralValue [(KeyedElement (some (KeyField go!"f")) (ElementExpression (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»])) (Var "$v0")))])))
+  (Let "d" (App (Val (GoInstruction (GoAlloc («struct#a4b331e8».underlying «T#tp»)))) (App (Val (GoInstruction (GoZeroVal («struct#a4b331e8».underlying «T#tp»)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Lam BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (GoLoad T))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"result"))) (Var "d")))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «T#tp»))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"result"))) (Var "d")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"valid"))) (Var "d"))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"valid"))) (Var "d"))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"p"))) (Var "d")))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"p"))) (Var "d")))
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
   (Val #()))))))
@@ -622,47 +622,47 @@ noncomputable def OnceValue.impl [GooseExts] [GoGlobalContext] (T : go.GoType) :
   (Lam "$defer"
   (Lam "$panic"
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"f"))) (Var "d"))) (Val #()))
+  (Let "$r0" (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"f"))) (Var "d"))) (Val #()))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Val #true)
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.bool))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"valid"))) (Var "d")) (Var "$r0")))))))
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"valid"))) (Var "d")) (Var "$r0")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"result"))) (Var "d")) (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"result"))) (Var "d")) (Var "$r0"))))))))
   (App (Val doExecute)
   (Let "$f" (Lam BAnon
   (Seq (App (Val exceptionDo)
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Val UntypedNil))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Val UntypedNil))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val recoverPanic)
   (Var "$panic"))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"valid"))) (Var "d"))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"valid"))) (Var "d"))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"p"))) (Var "d")))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"p"))) (Var "d")))
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.any))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"p"))) (Var "d")) (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"p"))) (Var "d")) (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"f"))) (Var "d")) (Var "$r0")))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"f"))) (Var "d")) (Var "$r0")))))))
   (Val #())))
   (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
   (Lam BAnon
   (Seq (App (Var "$f") (Val #()))
   (App (Var "$oldf") (Val #())))))))))))))
   (Val #())))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Once.ty) go!"Do"))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"once"))) (Var "d"))) (Var "$a0"))))))
-  (App (Val (GoInstruction (GoLoad T))) (Var "$res0")))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Once.ty) go!"Do"))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"once"))) (Var "d"))) (Var "$a0"))))))
+  (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore («struct#a4b331e8».underlying T)))) (Pair (Var "d") (Var "$r0")))))))))
-  (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore («struct#a4b331e8».underlying «T#tp»)))) (Pair (Var "d") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Var "$res0")))))
 
 /-- OnceValues returns a function that invokes f only once and returns the values
     returned by f. The returned function may be called concurrently.
@@ -670,34 +670,34 @@ noncomputable def OnceValue.impl [GooseExts] [GoGlobalContext] (T : go.GoType) :
     If f panics, the returned function will panic with the same value on every call.
 
     go: oncefunc.go:80:6 -/
-noncomputable def OnceValues.impl [GooseExts] [GoGlobalContext] (T1 T2 : go.GoType) : val :=
+noncomputable def OnceValues.impl [GooseExts] [GoGlobalContext] («T1#tp» «T2#tp» : go.GoType) : val :=
   (LamV "f"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Var "f"))
-  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Var "f"))
-  (App (Val (GoInstruction (CompositeLiteral («struct#3b550fdf».underlying T1 T2)))) (LiteralValue [(KeyedElement (some (KeyField go!"f")) (ElementExpression (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2])) (Var "$v0")))])))
-  (Let "d" (App (Val (GoInstruction (GoAlloc («struct#3b550fdf».underlying T1 T2)))) (App (Val (GoInstruction (GoZeroVal («struct#3b550fdf».underlying T1 T2)))) (Val #())))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Var "f"))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Var "f"))
+  (App (Val (GoInstruction (CompositeLiteral («struct#3b550fdf».underlying «T1#tp» «T2#tp»)))) (LiteralValue [(KeyedElement (some (KeyField go!"f")) (ElementExpression (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»])) (Var "$v0")))])))
+  (Let "d" (App (Val (GoInstruction (GoAlloc («struct#3b550fdf».underlying «T1#tp» «T2#tp»)))) (App (Val (GoInstruction (GoZeroVal («struct#3b550fdf».underlying «T1#tp» «T2#tp»)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Lam BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T1))) (App (Val (GoInstruction (GoZeroVal T1))) (Val #())))
-  (Let "$res1" (App (Val (GoInstruction (GoAlloc T2))) (App (Val (GoInstruction (GoZeroVal T2))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T1#tp»))) (App (Val (GoInstruction (GoZeroVal «T1#tp»))) (Val #())))
+  (Let "$res1" (App (Val (GoInstruction (GoAlloc «T2#tp»))) (App (Val (GoInstruction (GoZeroVal «T2#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (GoLoad T1))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"r1"))) (Var "d")))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad T2))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"r2"))) (Var "d")))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «T1#tp»))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r1"))) (Var "d")))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «T2#tp»))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r2"))) (Var "d")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T2))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «T2#tp»))) (Pair (Var "$res1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T1))) (Pair (Var "$res0") (Var "$r0")))))))))
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"valid"))) (Var "d"))))
+  (App (Val (GoInstruction (GoStore «T1#tp»))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"valid"))) (Var "d"))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"p"))) (Var "d")))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"p"))) (Var "d")))
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
   (Val #()))))))
@@ -707,9 +707,9 @@ noncomputable def OnceValues.impl [GooseExts] [GoGlobalContext] (T1 T2 : go.GoTy
   (Lam "$defer"
   (Lam "$panic"
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"r1"))) (Var "d"))
-  (Let "$l1" (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"r2"))) (Var "d"))
-  (Let "__p" (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"f"))) (Var "d"))) (Val #()))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r1"))) (Var "d"))
+  (Let "$l1" (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r2"))) (Var "d"))
+  (Let "__p" (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"f"))) (Var "d"))) (Val #()))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
@@ -718,45 +718,45 @@ noncomputable def OnceValues.impl [GooseExts] [GoGlobalContext] (T1 T2 : go.GoTy
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Val #true)
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.bool))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"valid"))) (Var "d")) (Var "$r0")))))))
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"valid"))) (Var "d")) (Var "$r0")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T2))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «T2#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T1))) (Pair (Var "$l0") (Var "$r0"))))))))))))))
+  (App (Val (GoInstruction (GoStore «T1#tp»))) (Pair (Var "$l0") (Var "$r0"))))))))))))))
   (App (Val doExecute)
   (Let "$f" (Lam BAnon
   (Seq (App (Val exceptionDo)
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Val UntypedNil))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Val UntypedNil))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val recoverPanic)
   (Var "$panic"))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"valid"))) (Var "d"))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"valid"))) (Var "d"))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"p"))) (Var "d")))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"p"))) (Var "d")))
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.any))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"p"))) (Var "d")) (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"p"))) (Var "d")) (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"f"))) (Var "d")) (Var "$r0")))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"f"))) (Var "d")) (Var "$r0")))))))
   (Val #())))
   (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
   (Lam BAnon
   (Seq (App (Var "$f") (Val #()))
   (App (Var "$oldf") (Val #())))))))))))))
   (Val #())))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Once.ty) go!"Do"))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"once"))) (Var "d"))) (Var "$a0"))))))
-  (Pair (App (Val (GoInstruction (GoLoad T1))) (Var "$res0")) (App (Val (GoInstruction (GoLoad T2))) (Var "$res1")))))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Once.ty) go!"Do"))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"once"))) (Var "d"))) (Var "$a0"))))))
+  (Pair (App (Val (GoInstruction (GoLoad «T1#tp»))) (Var "$res0")) (App (Val (GoInstruction (GoLoad «T2#tp»))) (Var "$res1")))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore («struct#3b550fdf».underlying T1 T2)))) (Pair (Var "d") (Var "$r0")))))))))
-  (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore («struct#3b550fdf».underlying «T1#tp» «T2#tp»)))) (Pair (Var "d") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Var "$res0")))))
 
 /-- MODEL: Go's Put ignores nil and otherwise pins the goroutine to its P and
     stores x in that P's private slot or pushes it onto the P's lock-free
@@ -2894,29 +2894,29 @@ attribute [instance] «struct#27ad43a3».TypeAssumptions.type_repr
   «struct#27ad43a3».TypeAssumptions.get_p
   «struct#27ad43a3».TypeAssumptions.set_p
 
-structure «struct#a4b331e8» [GooseExts] (T : Type) where
+structure «struct#a4b331e8» [GooseExts] («T#tp» : Type) where
   mk ::
   f' : GoFunc
   once' : Once
   valid' : Bool
   p' : GoInterface
-  result' : T
+  result' : «T#tp»
 
-noncomputable instance «struct#a4b331e8».zero_val [GooseExts] {T : Type} [ZeroVal T] : ZeroVal («struct#a4b331e8» T) :=
+noncomputable instance «struct#a4b331e8».zero_val [GooseExts] {«T#tp» : Type} [ZeroVal «T#tp»] : ZeroVal («struct#a4b331e8» «T#tp») :=
   ⟨«struct#a4b331e8».mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
 
 class «struct#a4b331e8».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (T : go.GoType) (T' : Type) [ZeroVal T'] [TypeRepr T T'], go.TypeReprUnderlying («struct#a4b331e8».underlying T) («struct#a4b331e8» T')
-  get_f : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying T) go!"f") #x (Val #(x.f'))
-  set_f : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')) (y : GoFunc), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying T) go!"f") (PairV #x #y) (Val #(({ x with f' := y } : («struct#a4b331e8» T'))))
-  get_once : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying T) go!"once") #x (Val #(x.once'))
-  set_once : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')) (y : Once), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying T) go!"once") (PairV #x #y) (Val #(({ x with once' := y } : («struct#a4b331e8» T'))))
-  get_valid : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying T) go!"valid") #x (Val #(x.valid'))
-  set_valid : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying T) go!"valid") (PairV #x #y) (Val #(({ x with valid' := y } : («struct#a4b331e8» T'))))
-  get_p : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying T) go!"p") #x (Val #(x.p'))
-  set_p : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying T) go!"p") (PairV #x #y) (Val #(({ x with p' := y } : («struct#a4b331e8» T'))))
-  get_result : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying T) go!"result") #x (Val #(x.result'))
-  set_result : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')) (y : T'), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying T) go!"result") (PairV #x #y) (Val #(({ x with result' := y } : («struct#a4b331e8» T'))))
+  type_repr : ∀ («T#tp» : go.GoType) («T#tp'» : Type) [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying («struct#a4b331e8».underlying «T#tp») («struct#a4b331e8» «T#tp'»)
+  get_f : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying «T#tp») go!"f") #x (Val #(x.f'))
+  set_f : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)) (y : GoFunc), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying «T#tp») go!"f") (PairV #x #y) (Val #(({ x with f' := y } : («struct#a4b331e8» «T#tp'»))))
+  get_once : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying «T#tp») go!"once") #x (Val #(x.once'))
+  set_once : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)) (y : Once), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying «T#tp») go!"once") (PairV #x #y) (Val #(({ x with once' := y } : («struct#a4b331e8» «T#tp'»))))
+  get_valid : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying «T#tp») go!"valid") #x (Val #(x.valid'))
+  set_valid : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying «T#tp») go!"valid") (PairV #x #y) (Val #(({ x with valid' := y } : («struct#a4b331e8» «T#tp'»))))
+  get_p : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying «T#tp») go!"p") #x (Val #(x.p'))
+  set_p : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying «T#tp») go!"p") (PairV #x #y) (Val #(({ x with p' := y } : («struct#a4b331e8» «T#tp'»))))
+  get_result : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying «T#tp») go!"result") #x (Val #(x.result'))
+  set_result : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)) (y : «T#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying «T#tp») go!"result") (PairV #x #y) (Val #(({ x with result' := y } : («struct#a4b331e8» «T#tp'»))))
 
 attribute [instance] «struct#a4b331e8».TypeAssumptions.type_repr
   «struct#a4b331e8».TypeAssumptions.get_f
@@ -2930,32 +2930,32 @@ attribute [instance] «struct#a4b331e8».TypeAssumptions.type_repr
   «struct#a4b331e8».TypeAssumptions.get_result
   «struct#a4b331e8».TypeAssumptions.set_result
 
-structure «struct#3b550fdf» [GooseExts] (T1 T2 : Type) where
+structure «struct#3b550fdf» [GooseExts] («T1#tp» «T2#tp» : Type) where
   mk ::
   f' : GoFunc
   once' : Once
   valid' : Bool
   p' : GoInterface
-  r1' : T1
-  r2' : T2
+  r1' : «T1#tp»
+  r2' : «T2#tp»
 
-noncomputable instance «struct#3b550fdf».zero_val [GooseExts] {T1 T2 : Type} [ZeroVal T1] [ZeroVal T2] : ZeroVal («struct#3b550fdf» T1 T2) :=
+noncomputable instance «struct#3b550fdf».zero_val [GooseExts] {«T1#tp» «T2#tp» : Type} [ZeroVal «T1#tp»] [ZeroVal «T2#tp»] : ZeroVal («struct#3b550fdf» «T1#tp» «T2#tp») :=
   ⟨«struct#3b550fdf».mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
 
 class «struct#3b550fdf».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) [ZeroVal T1'] [TypeRepr T1 T1'] [ZeroVal T2'] [TypeRepr T2 T2'], go.TypeReprUnderlying («struct#3b550fdf».underlying T1 T2) («struct#3b550fdf» T1' T2')
-  get_f : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"f") #x (Val #(x.f'))
-  set_f : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : GoFunc), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"f") (PairV #x #y) (Val #(({ x with f' := y } : («struct#3b550fdf» T1' T2'))))
-  get_once : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"once") #x (Val #(x.once'))
-  set_once : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : Once), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"once") (PairV #x #y) (Val #(({ x with once' := y } : («struct#3b550fdf» T1' T2'))))
-  get_valid : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"valid") #x (Val #(x.valid'))
-  set_valid : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"valid") (PairV #x #y) (Val #(({ x with valid' := y } : («struct#3b550fdf» T1' T2'))))
-  get_p : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"p") #x (Val #(x.p'))
-  set_p : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"p") (PairV #x #y) (Val #(({ x with p' := y } : («struct#3b550fdf» T1' T2'))))
-  get_r1 : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"r1") #x (Val #(x.r1'))
-  set_r1 : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : T1'), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"r1") (PairV #x #y) (Val #(({ x with r1' := y } : («struct#3b550fdf» T1' T2'))))
-  get_r2 : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"r2") #x (Val #(x.r2'))
-  set_r2 : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : T2'), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"r2") (PairV #x #y) (Val #(({ x with r2' := y } : («struct#3b550fdf» T1' T2'))))
+  type_repr : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) [ZeroVal «T1#tp'»] [TypeRepr «T1#tp» «T1#tp'»] [ZeroVal «T2#tp'»] [TypeRepr «T2#tp» «T2#tp'»], go.TypeReprUnderlying («struct#3b550fdf».underlying «T1#tp» «T2#tp») («struct#3b550fdf» «T1#tp'» «T2#tp'»)
+  get_f : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"f") #x (Val #(x.f'))
+  set_f : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : GoFunc), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"f") (PairV #x #y) (Val #(({ x with f' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
+  get_once : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"once") #x (Val #(x.once'))
+  set_once : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : Once), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"once") (PairV #x #y) (Val #(({ x with once' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
+  get_valid : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"valid") #x (Val #(x.valid'))
+  set_valid : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"valid") (PairV #x #y) (Val #(({ x with valid' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
+  get_p : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"p") #x (Val #(x.p'))
+  set_p : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"p") (PairV #x #y) (Val #(({ x with p' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
+  get_r1 : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r1") #x (Val #(x.r1'))
+  set_r1 : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : «T1#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r1") (PairV #x #y) (Val #(({ x with r1' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
+  get_r2 : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r2") #x (Val #(x.r2'))
+  set_r2 : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : «T2#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r2") (PairV #x #y) (Val #(({ x with r2' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
 
 attribute [instance] «struct#3b550fdf».TypeAssumptions.type_repr
   «struct#3b550fdf».TypeAssumptions.get_f
@@ -2997,8 +2997,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   «struct#3b550fdf_instance» : «struct#3b550fdf».TypeAssumptions
   NewCond_unfold : FuncUnfold NewCond [] NewCond.impl
   OnceFunc_unfold : FuncUnfold OnceFunc [] OnceFunc.impl
-  OnceValue_unfold : ∀ (T : go.GoType), FuncUnfold OnceValue [T] (OnceValue.impl T)
-  OnceValues_unfold : ∀ (T1 T2 : go.GoType), FuncUnfold OnceValues [T1, T2] (OnceValues.impl T1 T2)
+  OnceValue_unfold : ∀ («T#tp» : go.GoType), FuncUnfold OnceValue [«T#tp»] (OnceValue.impl «T#tp»)
+  OnceValues_unfold : ∀ («T1#tp» «T2#tp» : go.GoType), FuncUnfold OnceValues [«T1#tp», «T2#tp»] (OnceValues.impl «T1#tp» «T2#tp»)
   «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
   runtime_registerPoolCleanup_unfold : FuncUnfold runtime_registerPoolCleanup [] runtime_registerPoolCleanup.impl
   runtime_Semacquire_unfold : FuncUnfold runtime_Semacquire [] runtime_Semacquire.impl

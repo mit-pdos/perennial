@@ -583,32 +583,32 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem' : internal.runtime.atomic.Assumptions]
 
-noncomputable instance Pointer_typed_pointsto {T' : Type} [TypedPointsto (GF := GF) T'] :
-    TypedPointsto (GF := GF) (internal.runtime.atomic.Pointer T') where
+noncomputable instance Pointer_typed_pointsto {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] :
+    TypedPointsto (GF := GF) (internal.runtime.atomic.Pointer «T#tp'») where
   typedPointstoDef l v dq := iprop(
-    "u" ∷ typedPointsto (structFieldRef (internal.runtime.atomic.Pointer T') go!"u" l) v.u' dq ∗
+    "u" ∷ typedPointsto (structFieldRef (internal.runtime.atomic.Pointer «T#tp'») go!"u" l) v.u' dq ∗
     "_" ∷ True)
   typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
   typedPointstoDef_timeless := by solve_typed_pointsto_timeless
   typedPointsto_agree := by solve_typed_pointsto_agree
 
-noncomputable instance Pointer_into_val_typed (T : go.GoType) {T' : Type} [ZeroVal T'] [TypedPointsto (GF := GF) T'] [IntoValTyped (GF := GF) T' T] :
-    IntoValTypedUnderlying (GF := GF) (internal.runtime.atomic.Pointer T') (internal.runtime.atomic.Pointer.underlying T) := by
+noncomputable instance Pointer_into_val_typed («T#tp» : go.GoType) {«T#tp'» : Type} [ZeroVal «T#tp'»] [TypedPointsto (GF := GF) «T#tp'»] [IntoValTyped (GF := GF) «T#tp'» «T#tp»] :
+    IntoValTypedUnderlying (GF := GF) (internal.runtime.atomic.Pointer «T#tp'») (internal.runtime.atomic.Pointer.underlying «T#tp») := by
   solve_into_val_typed_struct
 
-noncomputable instance Pointer_access_load_u {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (internal.runtime.atomic.Pointer T')) (dq : DFrac) :
+noncomputable instance Pointer_access_load_u {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (internal.runtime.atomic.Pointer «T#tp'»)) (dq : DFrac) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (internal.runtime.atomic.Pointer T') go!"u" l) v.u' dq)
-      (typedPointsto (structFieldRef (internal.runtime.atomic.Pointer T') go!"u" l) v.u' dq)
+      (typedPointsto (structFieldRef (internal.runtime.atomic.Pointer «T#tp'») go!"u" l) v.u' dq)
+      (typedPointsto (structFieldRef (internal.runtime.atomic.Pointer «T#tp'») go!"u" l) v.u' dq)
       (typedPointsto l v dq) (typedPointsto l v dq) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Pointer_access_store_u {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (internal.runtime.atomic.Pointer T')) (u' : internal.runtime.atomic.UnsafePointer) :
+noncomputable instance Pointer_access_store_u {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (internal.runtime.atomic.Pointer «T#tp'»)) (u' : internal.runtime.atomic.UnsafePointer) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (internal.runtime.atomic.Pointer T') go!"u" l) v.u' (DFrac.own 1))
-      (typedPointsto (structFieldRef (internal.runtime.atomic.Pointer T') go!"u" l) u' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with u' := u' } : (internal.runtime.atomic.Pointer T')) (DFrac.own 1)) :=
+      (typedPointsto (structFieldRef (internal.runtime.atomic.Pointer «T#tp'») go!"u" l) v.u' (DFrac.own 1))
+      (typedPointsto (structFieldRef (internal.runtime.atomic.Pointer «T#tp'») go!"u" l) u' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with u' := u' } : (internal.runtime.atomic.Pointer «T#tp'»)) (DFrac.own 1)) :=
  by
   solve_pointsto_access_struct
 

@@ -335,6 +335,14 @@ func (suite *GoTestSuite) TestGenericBlankReceiver() {
 	suite.Equal(true, testGenericBlankReceiver())
 }
 
+func (suite *GoTestSuite) TestGenericCapturedParams() {
+	suite.Equal(true, testGenericCapturedParams())
+}
+
+func (suite *GoTestSuite) TestGenericCapturedParamsDistinct() {
+	suite.Equal(true, testGenericCapturedParamsDistinct())
+}
+
 func (suite *GoTestSuite) TestGenericToInterface() {
 	suite.Equal(true, testGenericToInterface())
 }

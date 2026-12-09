@@ -1140,16 +1140,16 @@ noncomputable def AppendQuote.impl [GooseExts] [GoGlobalContext] : val :=
     We copied this function because we can not import "slices" here.
 
     go: quote.go:495:6 -/
-noncomputable def bsearch.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : val :=
+noncomputable def bsearch.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
   (LamV "s"
   (Lam "v"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (Let "$res1" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "v" (App (Val (GoInstruction (GoAlloc E))) (Var "v"))
-  (Let "s" (App (Val (GoInstruction (GoAlloc S))) (Var "s"))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [S]))) (Val #())) (Var "$a0")))
+  (Let "v" (App (Val (GoInstruction (GoAlloc «E#tp»))) (Var "v"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [«S#tp»]))) (Val #())) (Var "$a0")))
   (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Val #(W64 0))
@@ -1160,7 +1160,7 @@ noncomputable def bsearch.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) :
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
-  (Let "$r1" (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))) (App (Val (GoInstruction (GoOp GoEquals E))) (Pair (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef S))) (Pair (App (Val (GoInstruction (GoLoad S))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))) (App (Val (GoInstruction (GoLoad E))) (Var "v")))) (Val #false))
+  (Let "$r1" (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))) (App (Val (GoInstruction (GoOp GoEquals «E#tp»))) (Pair (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))) (App (Val (GoInstruction (GoLoad «E#tp»))) (Var "v")))) (Val #false))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
@@ -1174,7 +1174,7 @@ noncomputable def bsearch.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) :
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoOp GoShiftr go.int))) (Pair (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int)))))))
   (Let "h" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt E))) (Pair (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef S))) (Pair (App (Val (GoInstruction (GoLoad S))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "h"))))) (App (Val (GoInstruction (GoLoad E))) (Var "v")))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt «E#tp»))) (Pair (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "h"))))) (App (Val (GoInstruction (GoLoad «E#tp»))) (Var "v")))))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "h")) (Val #(W64 1))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))
@@ -2698,7 +2698,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   appendEscapedRune_unfold : FuncUnfold appendEscapedRune [] appendEscapedRune.impl
   Quote_unfold : FuncUnfold Quote [] Quote.impl
   AppendQuote_unfold : FuncUnfold AppendQuote [] AppendQuote.impl
-  bsearch_unfold : ∀ (S E : go.GoType), FuncUnfold bsearch [S, E] (bsearch.impl S E)
+  bsearch_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold bsearch [«S#tp», «E#tp»] (bsearch.impl «S#tp» «E#tp»)
   IsPrint_unfold : FuncUnfold IsPrint [] IsPrint.impl
   import_errors_Assumption : _root_.Perennial.errors.Assumptions
   import_strconv_Assumption : _root_.Perennial.internal.strconv.Assumptions

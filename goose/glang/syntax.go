@@ -99,19 +99,23 @@ func ToIdent(s string) string {
 	return s
 }
 
-// TypeParamName is the name of the i-th type parameter of a list, declared as
-// p: a blank parameter is named "_#tp<i>", which is no Go identifier and no
-// blank struct field's name ("_#<i>"), whose projection would be its value
-// type's name.
+// TypeParamName is the Lean name of the i-th type parameter of a list,
+// declared as p: "p#tp", and a blank parameter "_#tp<i>". A Lean name with
+// "#" is no Go identifier, nor any name goose writes but a type parameter's
+// (a blank struct field's projection is "_#<i>"), so a type parameter's
+// binders, LeanIdent of this name and of TypeParamValue of it, capture
+// nothing in the declarations they scope over: not the declaration's own
+// name, a field projection, a package-level name or a framework name such as
+// Loc or GoSlice (#724, #726).
 func TypeParamName(p string, i int) string {
 	if p == "_" {
 		return "_#tp" + fmt.Sprint(i)
 	}
-	return p
+	return p + "#tp"
 }
 
-// TypeParamValue is the name of the Lean type of the values of the type
-// parameter p, whose go.GoType is named ToIdent(p).
+// TypeParamValue is the name of the Type binder of a type parameter whose
+// go.GoType binder is named p (a TypeParamName).
 func TypeParamValue(p string) string {
 	return ToIdent(p) + "'"
 }

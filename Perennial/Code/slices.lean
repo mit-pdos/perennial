@@ -287,93 +287,93 @@ noncomputable def rotateOrdered [GooseExts] [GoGlobalContext] : GoString :=
     If seq is empty, the result preserves the nilness of s.
 
     go: iter.go:50:6 -/
-noncomputable def AppendSeq.impl [GooseExts] [GoGlobalContext] (Slice' E : go.GoType) : val :=
+noncomputable def AppendSeq.impl [GooseExts] [GoGlobalContext] («Slice#tp» «E#tp» : go.GoType) : val :=
   (LamV "s"
   (Lam "seq"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc Slice'))) (App (Val (GoInstruction (GoZeroVal Slice'))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «Slice#tp»))) (App (Val (GoInstruction (GoZeroVal «Slice#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "seq" (App (Val (GoInstruction (GoAlloc (_root_.Perennial.iter.Seq'.ty E)))) (Var "seq"))
-  (Let "s" (App (Val (GoInstruction (GoAlloc Slice'))) (Var "s"))
+  (Let "seq" (App (Val (GoInstruction (GoAlloc (_root_.Perennial.iter.Seq'.ty «E#tp»)))) (Var "seq"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «Slice#tp»))) (Var "s"))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (GoLoad Slice'))) (Var "s"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «Slice#tp»))) (Var "s"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore Slice'))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (Let "$range" (App (Val (GoInstruction (GoLoad (_root_.Perennial.iter.Seq'.ty E)))) (Var "seq"))
-  (Let "v" (App (Val (GoInstruction (GoAlloc E))) (App (Val (GoInstruction (GoZeroVal E))) (Val #())))
+  (App (Val (GoInstruction (GoStore «Slice#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (_root_.Perennial.iter.Seq'.ty «E#tp»)))) (Var "seq"))
+  (Let "v" (App (Val (GoInstruction (GoAlloc «E#tp»))) (App (Val (GoInstruction (GoZeroVal «E#tp»))) (Val #())))
   (App (App (Val (func.forRange 1)) (Var "$range"))
   (Lam "$key"
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad Slice'))) (Var "s"))
-  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad E))) (Var "v"))
-  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType E)))) (LiteralValue [(KeyedElement none (ElementExpression E (Var "$sl0")))])))
-  (App (App (App (Val (GoInstruction (FuncResolve go.append [Slice']))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad «Slice#tp»))) (Var "s"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad «E#tp»))) (Var "v"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType «E#tp»)))) (LiteralValue [(KeyedElement none (ElementExpression «E#tp» (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [«Slice#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore Slice'))) (Pair (Var "s") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoStore «Slice#tp»))) (Pair (Var "s") (Var "$r0")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "v") (Var "$key")))))))))))))
-  (App (Val (GoInstruction (GoLoad Slice'))) (Var "$res0"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "v") (Var "$key")))))))))))))
+  (App (Val (GoInstruction (GoLoad «Slice#tp»))) (Var "$res0"))))))
 
 /-- Collect collects values from seq into a new slice and returns it.
     If seq is empty, the result is nil.
 
     go: iter.go:59:6 -/
-noncomputable def Collect.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def Collect.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "seq"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType E)))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType «E#tp»)))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "seq" (App (Val (GoInstruction (GoAlloc (_root_.Perennial.iter.Seq'.ty E)))) (Var "seq"))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.SliceType E)))) (Val UntypedNil))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad (_root_.Perennial.iter.Seq'.ty E)))) (Var "seq"))
-  (App (App (App (Val (GoInstruction (FuncResolve AppendSeq [(go.GoType.SliceType E), E]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "seq" (App (Val (GoInstruction (GoAlloc (_root_.Perennial.iter.Seq'.ty «E#tp»)))) (Var "seq"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.SliceType «E#tp»)))) (Val UntypedNil))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad (_root_.Perennial.iter.Seq'.ty «E#tp»)))) (Var "seq"))
+  (App (App (App (Val (GoInstruction (FuncResolve AppendSeq [(go.GoType.SliceType «E#tp»), «E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.SliceType E)))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType «E#tp»)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "$res0")))))
 
 /-- Sorted collects values from seq into a new slice, sorts the slice,
     and returns it.
     If seq is empty, the result is nil.
 
     go: iter.go:66:6 -/
-noncomputable def Sorted.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def Sorted.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "seq"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType E)))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType «E#tp»)))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "seq" (App (Val (GoInstruction (GoAlloc (_root_.Perennial.iter.Seq'.ty E)))) (Var "seq"))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (_root_.Perennial.iter.Seq'.ty E)))) (Var "seq"))
-  (App (App (Val (GoInstruction (FuncResolve Collect [E]))) (Val #())) (Var "$a0")))
-  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType E)))) (Val #())))
+  (Let "seq" (App (Val (GoInstruction (GoAlloc (_root_.Perennial.iter.Seq'.ty «E#tp»)))) (Var "seq"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (_root_.Perennial.iter.Seq'.ty «E#tp»)))) (Var "seq"))
+  (App (App (Val (GoInstruction (FuncResolve Collect [«E#tp»]))) (Val #())) (Var "$a0")))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType «E#tp»)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "s"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "s"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.SliceType E)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType «E#tp»)))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "s"))
-  (App (App (Val (GoInstruction (FuncResolve «Sort» [(go.GoType.SliceType E), E]))) (Val #())) (Var "$a0")))))))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve «Sort» [(go.GoType.SliceType «E#tp»), «E#tp»]))) (Val #())) (Var "$a0")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.SliceType E)))) (Pair (Var "s") (Var "$r0")))))))))
-  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType «E#tp»)))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "$res0")))))
 
 /-- IndexFunc returns the first index i satisfying f(s[i]),
     or -1 if none do.
 
     go: slices.go:107:6 -/
-noncomputable def IndexFunc.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : val :=
+noncomputable def IndexFunc.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
   (LamV "s"
   (Lam "f"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E] false [go.bool]))))) (Var "f"))
-  (Let "s" (App (Val (GoInstruction (GoAlloc S))) (Var "s"))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp»] false [go.bool]))))) (Var "f"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(1 : Int))))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -381,14 +381,14 @@ noncomputable def IndexFunc.impl [GooseExts] [GoGlobalContext] (S E : go.GoType)
   (Val #()))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (Let "$range" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
+  (Let "$range" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
   (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
-  (App (App (Val (slice.forRange E)) (Var "$range"))
+  (App (App (Val (slice.forRange «E#tp»)) (Var "$range"))
   (Lam "$key"
   (Lam "$value"
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef S))) (Pair (App (Val (GoInstruction (GoLoad S))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
-  (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E] false [go.bool]))))) (Var "f")) (Var "$a0")))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp»] false [go.bool]))))) (Var "f")) (Var "$a0")))
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
@@ -405,16 +405,16 @@ noncomputable def IndexFunc.impl [GooseExts] [GoGlobalContext] (S E : go.GoType)
     element e of s satisfies f(e).
 
     go: slices.go:123:6 -/
-noncomputable def ContainsFunc.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : val :=
+noncomputable def ContainsFunc.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
   (LamV "s"
   (Lam "f"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E] false [go.bool]))))) (Var "f"))
-  (Let "s" (App (Val (GoInstruction (GoAlloc S))) (Var "s"))
-  (Let "$r0" (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E] false [go.bool]))))) (Var "f"))
-  (App (App (App (Val (GoInstruction (FuncResolve IndexFunc [S, E]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp»] false [go.bool]))))) (Var "f"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp»] false [go.bool]))))) (Var "f"))
+  (App (App (App (Val (GoInstruction (FuncResolve IndexFunc [«S#tp», «E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -428,30 +428,30 @@ noncomputable def ContainsFunc.impl [GooseExts] [GoGlobalContext] (S E : go.GoTy
     The result preserves the nilness of s.
 
     go: slices.go:353:6 -/
-noncomputable def Clone.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : val :=
+noncomputable def Clone.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
   (LamV "s"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc S))) (App (Val (GoInstruction (GoZeroVal S))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «S#tp»))) (App (Val (GoInstruction (GoZeroVal «S#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "s" (App (Val (GoInstruction (GoAlloc S))) (Var "s"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (CompositeLiteral S))) (LiteralValue []))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
-  (App (App (App (Val (GoInstruction (FuncResolve go.append [S]))) (Val #())) (Var "$a0")) (Var "$a1"))))
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (Val doReturn)
-  (Val #()))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore S))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals S))) (Pair (App (Val (GoInstruction (GoLoad S))) (Var "s")) (App (Val (GoInstruction (Convert go.untypedNil S))) (Val UntypedNil)))))
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil S))) (Val UntypedNil))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (CompositeLiteral «S#tp»))) (LiteralValue []))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [«S#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore S))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")) (App (Val (GoInstruction (Convert go.untypedNil «S#tp»))) (Val UntypedNil)))))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil «S#tp»))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "$res0") (Var "$r0"))))))
   (App (Val doExecute)
   (Val #()))))))
-  (App (Val (GoInstruction (GoLoad S))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "$res0")))))
 
 /-- Grow increases the slice's capacity, if necessary, to guarantee space for
     another n elements. After Grow(n), at least n elements can be appended
@@ -460,92 +460,92 @@ noncomputable def Clone.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : v
     The result preserves the nilness of s.
 
     go: slices.go:420:6 -/
-noncomputable def Grow.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : val :=
+noncomputable def Grow.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
   (LamV "s"
   (Lam "n"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc S))) (App (Val (GoInstruction (GoZeroVal S))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «S#tp»))) (App (Val (GoInstruction (GoZeroVal «S#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
-  (Let "s" (App (Val (GoInstruction (GoAlloc S))) (Var "s"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore S))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 0)))))
-  (Let "$r0" (Let "$s" (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
-  (App (Val (GoInstruction (Slice S))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
-  (App (App (Val (GoInstruction (FuncResolve go.cap [S]))) (Val #())) (Var "$a0"))))))
-  (Let "$a1" (App (Val (GoInstruction (Convert (go.GoType.SliceType E) S))) (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.SliceType E)]))) (Val #())) (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))))
-  (App (App (App (Val (GoInstruction (FuncResolve go.append [S]))) (Val #())) (Var "$a0")) (Var "$a1"))))
-  (App (Val (GoInstruction (Slice S))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [S]))) (Val #())) (Var "$a0"))))))
+  (Let "$r0" (Let "$s" (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (App (Val (GoInstruction (Slice «S#tp»))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.cap [«S#tp»]))) (Val #())) (Var "$a0"))))))
+  (Let "$a1" (App (Val (GoInstruction (Convert (go.GoType.SliceType «E#tp») «S#tp»))) (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.SliceType «E#tp»)]))) (Val #())) (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [«S#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val (GoInstruction (Slice «S#tp»))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [«S#tp»]))) (Val #())) (Var "$a0"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore S))) (Pair (Var "s") (Var "$r0")))))
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "s") (Var "$r0")))))
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
-  (App (App (Val (GoInstruction (FuncResolve go.cap [S]))) (Val #())) (Var "$a0"))) (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [S]))) (Val #())) (Var "$a0"))))))))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.cap [«S#tp»]))) (Val #())) (Var "$a0"))) (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [«S#tp»]))) (Val #())) (Var "$a0"))))))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 0)))))
   (App (Val doExecute)
   (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"cannot be negative")))
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
   (Val #())))))))
-  (App (Val (GoInstruction (GoLoad S))) (Var "$res0"))))))
+  (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "$res0"))))))
 
 /-- Concat returns a new slice concatenating the passed in slices.
     If the concatenation is empty, the result is nil.
 
     go: slices.go:489:6 -/
-noncomputable def Concat.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : val :=
+noncomputable def Concat.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
   (LamV "slices"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc S))) (App (Val (GoInstruction (GoZeroVal S))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «S#tp»))) (App (Val (GoInstruction (GoZeroVal «S#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "slices" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType S)))) (Var "slices"))
+  (Let "slices" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «S#tp»)))) (Var "slices"))
   (Let "$r0" (Val #(W64 0))
   (Let "size" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert go.untypedNil S))) (Val UntypedNil))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert go.untypedNil «S#tp»))) (Val UntypedNil))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "size"))
-  (App (App (App (Val (GoInstruction (FuncResolve Grow [S, E]))) (Val #())) (Var "$a0")) (Var "$a1"))))
-  (Let "newslice" (App (Val (GoInstruction (GoAlloc S))) (App (Val (GoInstruction (GoZeroVal S))) (Val #())))
+  (App (App (App (Val (GoInstruction (FuncResolve Grow [«S#tp», «E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "newslice" (App (Val (GoInstruction (GoAlloc «S#tp»))) (App (Val (GoInstruction (GoZeroVal «S#tp»))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (GoLoad S))) (Var "newslice"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "newslice"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore S))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType S)))) (Var "slices"))
-  (Let "s" (App (Val (GoInstruction (GoAlloc S))) (App (Val (GoInstruction (GoZeroVal S))) (Val #())))
-  (App (App (Val (slice.forRange S)) (Var "$range"))
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «S#tp»)))) (Var "slices"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (App (Val (GoInstruction (GoZeroVal «S#tp»))) (Val #())))
+  (App (App (Val (slice.forRange «S#tp»)) (Var "$range"))
   (Lam "$key"
   (Lam "$value"
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "newslice"))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
-  (App (App (App (Val (GoInstruction (FuncResolve go.append [S]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "newslice"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [«S#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore S))) (Pair (Var "newslice") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "newslice") (Var "$r0")))))))
   (App (Val doExecute)
   (Var "$key")))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore S))) (Pair (Var "s") (Var "$value")))))))))))))
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "s") (Var "$value")))))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore S))) (Pair (Var "newslice") (Var "$r0")))))))))
-  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType S)))) (Var "slices"))
-  (Let "s" (App (Val (GoInstruction (GoAlloc S))) (App (Val (GoInstruction (GoZeroVal S))) (Val #())))
-  (App (App (Val (slice.forRange S)) (Var "$range"))
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "newslice") (Var "$r0")))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «S#tp»)))) (Var "slices"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (App (Val (GoInstruction (GoZeroVal «S#tp»))) (Val #())))
+  (App (App (Val (slice.forRange «S#tp»)) (Var "$range"))
   (Lam "$key"
   (Lam "$value"
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -558,15 +558,15 @@ noncomputable def Concat.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : 
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "size") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "size")) (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "s"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [S]))) (Val #())) (Var "$a0")))))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "size") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "size")) (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [«S#tp»]))) (Val #())) (Var "$a0")))))))))))
   (App (Val doExecute)
   (Var "$key")))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore S))) (Pair (Var "s") (Var "$value")))))))))))))
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "s") (Var "$value")))))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "size") (Var "$r0")))))))))
-  (App (Val (GoInstruction (GoLoad S))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "$res0")))))
 
 /-- Repeat returns a new slice that repeats the provided slice the given number of times.
     The result has length and capacity (len(x) * count).
@@ -575,17 +575,17 @@ noncomputable def Concat.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : 
     overflows.
 
     go: slices.go:512:6 -/
-noncomputable def Repeat.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : val :=
+noncomputable def Repeat.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
   (LamV "x"
   (Lam "count"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc S))) (App (Val (GoInstruction (GoZeroVal S))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «S#tp»))) (App (Val (GoInstruction (GoZeroVal «S#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "count" (App (Val (GoInstruction (GoAlloc go.int))) (Var "count"))
-  (Let "x" (App (Val (GoInstruction (GoAlloc S))) (Var "x"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "x"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (let maxInt := #(W64 9223372036854775807);
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (Convert go.int go.uint))) (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "x"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [S]))) (Val #())) (Var "$a0"))))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (Convert go.int go.uint))) (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "x"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [«S#tp»]))) (Val #())) (Var "$a0"))))
   (Let "$a1" (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoLoad go.int))) (Var "count")))
   (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.Mul []))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (Let "$ret0" (Fst (Var "__p"))
@@ -597,36 +597,36 @@ noncomputable def Repeat.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : 
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make2 [S]))) (Val #())) (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "lo"))))
-  (Let "newslice" (App (Val (GoInstruction (GoAlloc S))) (App (Val (GoInstruction (GoZeroVal S))) (Val #())))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make2 [«S#tp»]))) (Val #())) (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "lo"))))
+  (Let "newslice" (App (Val (GoInstruction (GoAlloc «S#tp»))) (App (Val (GoInstruction (GoZeroVal «S#tp»))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "newslice"))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad S))) (Var "x"))
-  (App (App (App (Val (GoInstruction (FuncResolve go.copy [S]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "newslice"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "x"))
+  (App (App (App (Val (GoInstruction (FuncResolve go.copy [«S#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (GoLoad S))) (Var "newslice"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "newslice"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore S))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "newslice"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [S]))) (Val #())) (Var "$a0"))))))) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "newslice"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [«S#tp»]))) (Val #())) (Var "$a0"))))))) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad S))) (Var "newslice"))
-  (App (Val (GoInstruction (Slice S))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))) (App (App (Val (GoInstruction (FuncResolve go.len [S]))) (Val #())) (Var "$s")))))
-  (Let "$a1" (Let "$s" (App (Val (GoInstruction (GoLoad S))) (Var "newslice"))
-  (App (Val (GoInstruction (Slice S))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))
-  (App (App (App (Val (GoInstruction (FuncResolve go.copy [S]))) (Val #())) (Var "$a0")) (Var "$a1")))))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "newslice"))
+  (App (Val (GoInstruction (Slice «S#tp»))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))) (App (App (Val (GoInstruction (FuncResolve go.len [«S#tp»]))) (Val #())) (Var "$s")))))
+  (Let "$a1" (Let "$s" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "newslice"))
+  (App (Val (GoInstruction (Slice «S#tp»))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.copy [«S#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))))))))))
   (Lam BAnon
   (Val #()))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r0")))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore S))) (Pair (Var "newslice") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "newslice") (Var "$r0")))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGt go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "hi")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "lo")) (Val maxInt)))))
   (App (Val doExecute)
   (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"the result of (len(x) * count) overflows")))
@@ -643,27 +643,27 @@ noncomputable def Repeat.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : 
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
   (Val #())))))))
-  (App (Val (GoInstruction (GoLoad S))) (Var "$res0"))))))
+  (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "$res0"))))))
 
 /-- Sort sorts a slice of any ordered type in ascending order.
     When sorting floating-point numbers, NaNs are ordered before other values.
 
     go: sort.go:16:6 -/
-noncomputable def «Sort».impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : val :=
+noncomputable def «Sort».impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
   (LamV "x"
   (Seq (App (Val exceptionDo)
-  (Let "x" (App (Val (GoInstruction (GoAlloc S))) (Var "x"))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "x"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [S]))) (Val #())) (Var "$a0")))
+  (Let "x" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "x"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "x"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [«S#tp»]))) (Val #())) (Var "$a0")))
   (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (Convert S (go.GoType.SliceType E)))) (App (Val (GoInstruction (GoLoad S))) (Var "x")))
+  (Let "$a0" (App (Val (GoInstruction (Convert «S#tp» (go.GoType.SliceType «E#tp»)))) (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "x")))
   (Let "$a1" (Val #(W64 0))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
   (Let "$a3" (Let "$a0" (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))
   (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.Len []))) (Val #())) (Var "$a0")))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r0")))))))))
   (Val #())))
@@ -679,24 +679,24 @@ noncomputable def «Sort».impl [GooseExts] [GoGlobalContext] (S E : go.GoType) 
     The function should return 0 for incomparable items.
 
     go: sort.go:30:6 -/
-noncomputable def SortFunc.impl [GooseExts] [GoGlobalContext] (S E : go.GoType) : val :=
+noncomputable def SortFunc.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
   (LamV "x"
   (Lam "cmp"
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (Let "x" (App (Val (GoInstruction (GoAlloc S))) (Var "x"))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad S))) (Var "x"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [S]))) (Val #())) (Var "$a0")))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "x"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "x"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [«S#tp»]))) (Val #())) (Var "$a0")))
   (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (Convert S (go.GoType.SliceType E)))) (App (Val (GoInstruction (GoLoad S))) (Var "x")))
+  (Let "$a0" (App (Val (GoInstruction (Convert «S#tp» (go.GoType.SliceType «E#tp»)))) (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "x")))
   (Let "$a1" (Val #(W64 0))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
   (Let "$a3" (Let "$a0" (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))
   (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.Len []))) (Val #())) (Var "$a0")))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r0"))))))))))
   (Val #()))))
@@ -743,16 +743,16 @@ noncomputable def nextPowerOfTwo.impl [GooseExts] [GoGlobalContext] : val :=
 /-- insertionSortCmpFunc sorts data[a:b] using insertion sort.
 
     go: zsortanyfunc.go:10:6 -/
-noncomputable def insertionSortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def insertionSortCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
   (Lam "cmp"
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
   (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -762,18 +762,18 @@ noncomputable def insertionSortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : g
   (Let "j" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))) (Val #false)))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))) (Val #false)))) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))))))
@@ -790,18 +790,18 @@ noncomputable def insertionSortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : g
     first is an offset into the array where the root of the heap lies.
 
     go: zsortanyfunc.go:20:6 -/
-noncomputable def siftDownCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def siftDownCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "lo"
   (Lam "hi"
   (Lam "first"
   (Lam "cmp"
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "first" (App (Val (GoInstruction (GoAlloc go.int))) (Var "first"))
   (Let "hi" (App (Val (GoInstruction (GoAlloc go.int))) (Var "hi"))
   (Let "lo" (App (Val (GoInstruction (GoAlloc go.int))) (Var "lo"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "lo"))
   (Let "root" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -813,29 +813,29 @@ noncomputable def siftDownCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root"))))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child"))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root")))))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root"))))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root")))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "child"))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "root") (Var "$r0")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root")))))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root")))))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))))
   (App (Val doReturn)
   (Val #()))
   (App (Val doExecute)
   (Val #()))))))
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "child")) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "hi")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))) (Val #(W64 1)))))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))) (Val #false)))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "child")) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "hi")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))) (Val #(W64 1)))))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))) (Val #false)))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "child") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "child")) (Val #(W64 1)))))))
   (App (Val doExecute)
@@ -853,16 +853,16 @@ noncomputable def siftDownCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (Val #())))))))
 
 /-- go: zsortanyfunc.go:38:6 -/
-noncomputable def heapSortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def heapSortCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
   (Lam "cmp"
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "first" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -878,23 +878,23 @@ noncomputable def heapSortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 0)))))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "first"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "first")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "first"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "first")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "lo"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "first"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve siftDownCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve siftDownCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
@@ -906,12 +906,12 @@ noncomputable def heapSortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 0)))))) (Lam BAnon
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "hi"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "first"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve siftDownCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve siftDownCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
@@ -933,18 +933,18 @@ noncomputable def heapSortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
     limit is the number of allowed bad (very unbalanced) pivots before falling back to heapsort.
 
     go: zsortanyfunc.go:61:6 -/
-noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
   (Lam "limit"
   (Lam "cmp"
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "limit" (App (Val (GoInstruction (GoAlloc go.int))) (Var "limit"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (let maxInsertion := #(12 : Int);
   (Let "$r0" (Val #true)
   (Let "wasPartitioned" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -960,11 +960,11 @@ noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve choosePivotCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve choosePivotCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
@@ -976,12 +976,12 @@ noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve partitionCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve partitionCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
@@ -1009,12 +1009,12 @@ noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "a") (Var "$r0")))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "mid"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "limit"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "wasBalanced") (Var "$r0"))))))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "rightLen")) (App (Val (GoInstruction (GoLoad go.int))) (Var "balanceThreshold"))))
@@ -1024,12 +1024,12 @@ noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "b") (Var "$r0")))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "mid")) (Val #(W64 1))))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "limit"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "wasBalanced") (Var "$r0")))))))))
   (App (Val doExecute)
@@ -1044,15 +1044,15 @@ noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "alreadyPartitioned") (Var "$r1")))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "mid") (Var "$r0"))))))))))))))
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 0)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1)))))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))) (Val #false)))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 0)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1)))))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))) (Val #false)))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve partitionEqualCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve partitionEqualCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
   (Let "mid" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "mid"))
@@ -1065,11 +1065,11 @@ noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doExecute)
   (Val #()))))))
   (If (If (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "wasBalanced")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "wasPartitioned")) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals sortedHint.ty))) (Pair (App (Val (GoInstruction (GoLoad sortedHint.ty))) (Var "hint")) (Val increasingHint))) (Val #false))
-  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve partialInsertionSortCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve partialInsertionSortCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
   (App (Val doReturn)
   (Val #()))
   (App (Val doExecute)
@@ -1086,11 +1086,11 @@ noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "pivot") (Var "$r0"))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve reverseRangeCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve reverseRangeCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
@@ -1102,11 +1102,11 @@ noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "limit") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "limit")) (Val #(W64 1)))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve breakPatternsCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve breakPatternsCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
   (App (Val doExecute)
   (Val #()))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "limit")) (Val #(W64 0)))))
@@ -1114,11 +1114,11 @@ noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve heapSortCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve heapSortCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
   (App (Val doExecute)
   (Val #()))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "length")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val maxInsertion)))))
@@ -1126,11 +1126,11 @@ noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
@@ -1149,7 +1149,7 @@ noncomputable def pdqsortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
     On return, data[newpivot] = p
 
     go: zsortanyfunc.go:135:6 -/
-noncomputable def partitionCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def partitionCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -1160,15 +1160,15 @@ noncomputable def partitionCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (Let "alreadyPartitioned" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
   (Let "$res1" (Var "alreadyPartitioned")
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "pivot" (App (Val (GoInstruction (GoAlloc go.int))) (Var "pivot"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
@@ -1180,19 +1180,19 @@ noncomputable def partitionCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))
@@ -1206,18 +1206,18 @@ noncomputable def partitionCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (App (App (App (Val doFor) (Lam BAnon
   (Val #true))) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1226,25 +1226,25 @@ noncomputable def partitionCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (Val doBreak) (Val #()))
   (App (Val doExecute)
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))))
   (Lam BAnon
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))
   (Lam BAnon
@@ -1256,14 +1256,14 @@ noncomputable def partitionCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))
@@ -1277,23 +1277,23 @@ noncomputable def partitionCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))))
   (Lam BAnon
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))
   (Lam BAnon
@@ -1303,16 +1303,16 @@ noncomputable def partitionCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))))))
   (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1")))))))))))))
 
 /-- partitionEqualCmpFunc partitions data[a:b] into elements equal to data[pivot] followed by elements greater than data[pivot].
     It assumed that data[a:b] does not contain elements smaller than the data[pivot].
 
     go: zsortanyfunc.go:173:6 -/
-noncomputable def partitionEqualCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def partitionEqualCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -1321,15 +1321,15 @@ noncomputable def partitionEqualCmpFunc.impl [GooseExts] [GoGlobalContext] (E : 
   (Let "newpivot" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (Let "$res0" (Var "newpivot")
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "pivot" (App (Val (GoInstruction (GoAlloc go.int))) (Var "pivot"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
@@ -1350,10 +1350,10 @@ noncomputable def partitionEqualCmpFunc.impl [GooseExts] [GoGlobalContext] (E : 
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1362,25 +1362,25 @@ noncomputable def partitionEqualCmpFunc.impl [GooseExts] [GoGlobalContext] (E : 
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (Val doBreak) (Val #()))
   (App (Val doExecute)
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))))
   (Lam BAnon
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))
   (Lam BAnon
@@ -1392,25 +1392,25 @@ noncomputable def partitionEqualCmpFunc.impl [GooseExts] [GoGlobalContext] (E : 
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))))))
 
 /-- partialInsertionSortCmpFunc partially sorts a slice, returns true if the slice is sorted at the end.
 
     go: zsortanyfunc.go:195:6 -/
-noncomputable def partialInsertionSortCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def partialInsertionSortCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
   (Lam "cmp"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (let maxSteps := #(5 : Int);
   (let shortestShifting := #(50 : Int);
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
@@ -1431,10 +1431,10 @@ noncomputable def partialInsertionSortCmpFunc.impl [GooseExts] [GoGlobalContext]
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1445,18 +1445,18 @@ noncomputable def partialInsertionSortCmpFunc.impl [GooseExts] [GoGlobalContext]
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))))) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))))
   (App (Val doBreak) (Val #()))
   (App (Val doExecute)
   (Val #()))))))
@@ -1474,18 +1474,18 @@ noncomputable def partialInsertionSortCmpFunc.impl [GooseExts] [GoGlobalContext]
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))))
   (App (Val doBreak) (Val #()))
   (App (Val doExecute)
   (Val #()))))))
@@ -1497,9 +1497,9 @@ noncomputable def partialInsertionSortCmpFunc.impl [GooseExts] [GoGlobalContext]
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val shortestShifting)))))
   (Let "$r0" (Val #false)
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1519,9 +1519,9 @@ noncomputable def partialInsertionSortCmpFunc.impl [GooseExts] [GoGlobalContext]
   (App (Val doExecute)
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))
   (Lam BAnon
@@ -1539,16 +1539,16 @@ noncomputable def partialInsertionSortCmpFunc.impl [GooseExts] [GoGlobalContext]
     that might cause imbalanced partitions in quicksort.
 
     go: zsortanyfunc.go:240:6 -/
-noncomputable def breakPatternsCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def breakPatternsCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
   (Lam "cmp"
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
   (Let "length" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1569,15 +1569,15 @@ noncomputable def breakPatternsCmpFunc.impl [GooseExts] [GoGlobalContext] (E : g
   (Let "other" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "idx"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "other"))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "other")))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "idx")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "idx"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "other"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "other")))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "idx")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "other")) (App (Val (GoInstruction (GoLoad go.int))) (Var "length")))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "other") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "other")) (App (Val (GoInstruction (GoLoad go.int))) (Var "length")))))))
@@ -1607,7 +1607,7 @@ noncomputable def breakPatternsCmpFunc.impl [GooseExts] [GoGlobalContext] (E : g
     [shortestNinther,∞): uses the Tukey ninther method.
 
     go: zsortanyfunc.go:261:6 -/
-noncomputable def choosePivotCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def choosePivotCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -1617,10 +1617,10 @@ noncomputable def choosePivotCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.
   (Let "hint" (App (Val (GoInstruction (GoAlloc sortedHint.ty))) (App (Val (GoInstruction (GoZeroVal sortedHint.ty))) (Val #())))
   (Let "$res1" (Var "hint")
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (let shortestNinther := #(50 : Int);
   (let maxSwaps := #(12 : Int);
   (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
@@ -1672,33 +1672,33 @@ noncomputable def choosePivotCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "l")) (Val #(W64 8)))))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))
   (Let "$a4" (Var "swaps")
-  (Let "$a5" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve medianCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5"))))))))
+  (Let "$a5" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve medianCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5"))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (Var "$r0")))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "l")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val shortestNinther)))))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
   (Let "$a2" (Var "swaps")
-  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))
   (Let "$a2" (Var "swaps")
-  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))
   (Let "$a2" (Var "swaps")
-  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k") (Var "$r0")))))))
   (App (Val doExecute)
@@ -1722,7 +1722,7 @@ noncomputable def choosePivotCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.
 /-- order2CmpFunc returns x,y where data[x] <= data[y], where x,y=a,b or x,y=b,a.
 
     go: zsortanyfunc.go:298:6 -/
-noncomputable def order2CmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def order2CmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -1731,11 +1731,11 @@ noncomputable def order2CmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (Let "$res1" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "swaps" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.int)))) (Var "swaps"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$r1" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
@@ -1747,9 +1747,9 @@ noncomputable def order2CmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res1") (Var "$r1")))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$r1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
@@ -1770,7 +1770,7 @@ noncomputable def order2CmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
 /-- medianCmpFunc returns x where data[x] is the median of data[a],data[b],data[c], where x is a, b, or c.
 
     go: zsortanyfunc.go:307:6 -/
-noncomputable def medianCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def medianCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -1779,42 +1779,42 @@ noncomputable def medianCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (Lam "cmp"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "swaps" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.int)))) (Var "swaps"))
   (Let "c" (App (Val (GoInstruction (GoAlloc go.int))) (Var "c"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.int)))) (Var "swaps"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve order2CmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve order2CmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
   (Let "$r1" (Var "$ret1")
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "c"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.int)))) (Var "swaps"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve order2CmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve order2CmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
   (Let "$r1" (Var "$ret1")
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.int)))) (Var "swaps"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve order2CmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve order2CmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
@@ -1844,24 +1844,24 @@ noncomputable def medianCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
 /-- medianAdjacentCmpFunc finds the median of data[a - 1], data[a], data[a + 1] and stores the index into a.
 
     go: zsortanyfunc.go:315:6 -/
-noncomputable def medianAdjacentCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def medianAdjacentCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "swaps"
   (Lam "cmp"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "swaps" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.int)))) (Var "swaps"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a3" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
   (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.int)))) (Var "swaps"))
-  (Let "$a5" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve medianCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5"))))))))
+  (Let "$a5" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve medianCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5"))))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -1870,16 +1870,16 @@ noncomputable def medianAdjacentCmpFunc.impl [GooseExts] [GoGlobalContext] (E : 
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))))
 
 /-- go: zsortanyfunc.go:319:6 -/
-noncomputable def reverseRangeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def reverseRangeCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
   (Lam "cmp"
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1888,10 +1888,10 @@ noncomputable def reverseRangeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1900,9 +1900,9 @@ noncomputable def reverseRangeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (Val #())))))
   (App (Val doExecute)
@@ -1912,32 +1912,32 @@ noncomputable def reverseRangeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go
   (Val #()))))))
 
 /-- go: zsortanyfunc.go:329:6 -/
-noncomputable def swapRangeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def swapRangeCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
   (Lam "n"
   (Lam "cmp"
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (Val #(W64 0))
   (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
@@ -1946,14 +1946,14 @@ noncomputable def swapRangeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (Val #())))))))
 
 /-- go: zsortanyfunc.go:335:6 -/
-noncomputable def stableCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def stableCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "n"
   (Lam "cmp"
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (Val #(W64 20))
   (Let "blockSize" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1980,12 +1980,12 @@ noncomputable def stableCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (App (Val exceptionSeq) (Lam BAnon
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
@@ -2000,12 +2000,12 @@ noncomputable def stableCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "a") (Var "$r0"))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "blockSize"))))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))))))
   (Lam BAnon
   (Val #()))))))
   (App (Val doExecute)
@@ -2015,11 +2015,11 @@ noncomputable def stableCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (Lam BAnon
   (Val #())))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
-  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -2030,11 +2030,11 @@ noncomputable def stableCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "a") (Var "$r0"))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
   (Lam BAnon
   (Val #()))))))
   (App (Val doExecute)
@@ -2066,18 +2066,18 @@ noncomputable def stableCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
     which improves performance.
 
     go: zsortanyfunc.go:378:6 -/
-noncomputable def symMergeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def symMergeCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "m"
   (Lam "b"
   (Lam "cmp"
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "m" (App (Val (GoInstruction (GoAlloc go.int))) (Var "m"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))
@@ -2100,32 +2100,32 @@ noncomputable def symMergeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (Val exceptionSeq) (Lam BAnon
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "mid")) (App (Val (GoInstruction (GoLoad go.int))) (Var "end")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "end")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))) (Val #false)))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "mid"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "end"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))
   (App (Val doExecute)
   (Val #())))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "start")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "start")) (App (Val (GoInstruction (GoLoad go.int))) (Var "mid")))) (Val #false)))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "start"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "mid"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))
   (App (Val doExecute)
   (Val #()))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "start")) (App (Val (GoInstruction (GoLoad go.int))) (Var "m")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "end")))) (Val #false)))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "start"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "end"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve rotateCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve rotateCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
@@ -2135,9 +2135,9 @@ noncomputable def symMergeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "start")) (App (Val (GoInstruction (GoLoad go.int))) (Var "r"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))
   (Let "c" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (App (Val (GoInstruction (GoLoad go.int))) (Var "c")))))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "c")))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (App (Val (GoInstruction (GoLoad go.int))) (Var "c")))))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "c")))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "c")) (Val #(W64 1))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "start") (Var "$r0")))))
@@ -2185,15 +2185,15 @@ noncomputable def symMergeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))))))
@@ -2204,9 +2204,9 @@ noncomputable def symMergeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))
   (Let "h" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "m")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "h")))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "m")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "h")))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "h")) (Val #(W64 1))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))
@@ -2239,15 +2239,15 @@ noncomputable def symMergeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))))))
@@ -2258,9 +2258,9 @@ noncomputable def symMergeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))
   (Let "h" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "h")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "h")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp")) (Var "$a0")) (Var "$a1")))) (Val #(W64 0)))))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "h")) (Val #(W64 1))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))
@@ -2285,18 +2285,18 @@ noncomputable def symMergeCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoT
     and it assumes non-degenerate arguments: a < m && m < b.
 
     go: zsortanyfunc.go:464:6 -/
-noncomputable def rotateCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def rotateCmpFunc.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "m"
   (Lam "b"
   (Lam "cmp"
   (Seq (App (Val exceptionDo)
-  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "m" (App (Val (GoInstruction (GoAlloc go.int))) (Var "m"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
   (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -2305,12 +2305,12 @@ noncomputable def rotateCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))))
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))))) (Lam BAnon
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
@@ -2318,22 +2318,22 @@ noncomputable def rotateCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
   (Let "$a2" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
-  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [E, E] false [go.int]))))) (Var "cmp"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeCmpFunc [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))))))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4"))))))))))))
   (Lam BAnon
   (Val #()))))))
   (App (Val doExecute)
@@ -2345,14 +2345,14 @@ noncomputable def rotateCmpFunc.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
 /-- insertionSortOrdered sorts data[a:b] using insertion sort.
 
     go: zsortordered.go:12:6 -/
-noncomputable def insertionSortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def insertionSortOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
   (Seq (App (Val exceptionDo)
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
   (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -2362,18 +2362,18 @@ noncomputable def insertionSortOrdered.impl [GooseExts] [GoGlobalContext] (E : g
   (Let "j" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false)))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false)))) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))))))
@@ -2390,7 +2390,7 @@ noncomputable def insertionSortOrdered.impl [GooseExts] [GoGlobalContext] (E : g
     first is an offset into the array where the root of the heap lies.
 
     go: zsortordered.go:22:6 -/
-noncomputable def siftDownOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def siftDownOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "lo"
   (Lam "hi"
@@ -2399,7 +2399,7 @@ noncomputable def siftDownOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (Let "first" (App (Val (GoInstruction (GoAlloc go.int))) (Var "first"))
   (Let "hi" (App (Val (GoInstruction (GoAlloc go.int))) (Var "hi"))
   (Let "lo" (App (Val (GoInstruction (GoAlloc go.int))) (Var "lo"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "lo"))
   (Let "root" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -2411,29 +2411,29 @@ noncomputable def siftDownOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root"))))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child"))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root")))))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root"))))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root")))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "child"))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "root") (Var "$r0")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root")))))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1")))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "root")))))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))))
   (App (Val doReturn)
   (Val #()))
   (App (Val doExecute)
   (Val #()))))))
-  (If (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "child")) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "hi")))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))) (Val #(W64 1)))))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false))
+  (If (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "child")) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "hi")))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "child")))) (Val #(W64 1)))))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "child") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "child")) (Val #(W64 1)))))))
   (App (Val doExecute)
@@ -2451,14 +2451,14 @@ noncomputable def siftDownOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (Val #()))))))
 
 /-- go: zsortordered.go:40:6 -/
-noncomputable def heapSortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def heapSortOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
   (Seq (App (Val exceptionDo)
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "first" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -2474,22 +2474,22 @@ noncomputable def heapSortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 0)))))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "first"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "first")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "first"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "first")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "first")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "lo"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "first"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve siftDownOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve siftDownOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
@@ -2501,11 +2501,11 @@ noncomputable def heapSortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 0)))))) (Lam BAnon
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "hi"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "first"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve siftDownOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve siftDownOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
@@ -2527,7 +2527,7 @@ noncomputable def heapSortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
     limit is the number of allowed bad (very unbalanced) pivots before falling back to heapsort.
 
     go: zsortordered.go:63:6 -/
-noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -2536,7 +2536,7 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (Let "limit" (App (Val (GoInstruction (GoAlloc go.int))) (Var "limit"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (let maxInsertion := #(12 : Int);
   (Let "$r0" (Val #true)
   (Let "wasPartitioned" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -2552,10 +2552,10 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (App (App (App (App (Val (GoInstruction (FuncResolve choosePivotOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve choosePivotOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
@@ -2567,11 +2567,11 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve partitionOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve partitionOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
@@ -2599,11 +2599,11 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "a") (Var "$r0")))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "mid"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "limit"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "wasBalanced") (Var "$r0"))))))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "rightLen")) (App (Val (GoInstruction (GoLoad go.int))) (Var "balanceThreshold"))))
@@ -2613,11 +2613,11 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "b") (Var "$r0")))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "mid")) (Val #(W64 1))))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "limit"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve pdqsortOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "wasBalanced") (Var "$r0")))))))))
   (App (Val doExecute)
@@ -2632,14 +2632,14 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "alreadyPartitioned") (Var "$r1")))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "mid") (Var "$r0"))))))))))))))
-  (If (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 0)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1)))))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (If (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 0)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1)))))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve partitionEqualOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve partitionEqualOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
   (Let "mid" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "mid"))
@@ -2652,10 +2652,10 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doExecute)
   (Val #()))))))
   (If (If (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "wasBalanced")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "wasPartitioned")) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals sortedHint.ty))) (Pair (App (Val (GoInstruction (GoLoad sortedHint.ty))) (Var "hint")) (Val increasingHint))) (Val #false))
-  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (App (App (App (App (Val (GoInstruction (FuncResolve partialInsertionSortOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve partialInsertionSortOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
   (App (Val doReturn)
   (Val #()))
   (App (Val doExecute)
@@ -2672,10 +2672,10 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "pivot") (Var "$r0"))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (App (App (App (App (Val (GoInstruction (FuncResolve reverseRangeOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve reverseRangeOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
@@ -2687,10 +2687,10 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "limit") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "limit")) (Val #(W64 1)))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (App (App (App (App (Val (GoInstruction (FuncResolve breakPatternsOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve breakPatternsOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))
   (App (Val doExecute)
   (Val #()))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "limit")) (Val #(W64 0)))))
@@ -2698,10 +2698,10 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (App (App (App (App (Val (GoInstruction (FuncResolve heapSortOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve heapSortOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))
   (App (Val doExecute)
   (Val #()))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "length")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val maxInsertion)))))
@@ -2709,10 +2709,10 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
@@ -2731,7 +2731,7 @@ noncomputable def pdqsortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTy
     On return, data[newpivot] = p
 
     go: zsortordered.go:137:6 -/
-noncomputable def partitionOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def partitionOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -2744,11 +2744,11 @@ noncomputable def partitionOrdered.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (Let "pivot" (App (Val (GoInstruction (GoAlloc go.int))) (Var "pivot"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
@@ -2760,19 +2760,19 @@ noncomputable def partitionOrdered.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))
@@ -2786,18 +2786,18 @@ noncomputable def partitionOrdered.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (App (App (App (Val doFor) (Lam BAnon
   (Val #true))) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -2806,25 +2806,25 @@ noncomputable def partitionOrdered.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (Val doBreak) (Val #()))
   (App (Val doExecute)
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))))
   (Lam BAnon
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))
   (Lam BAnon
@@ -2836,14 +2836,14 @@ noncomputable def partitionOrdered.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))
@@ -2857,23 +2857,23 @@ noncomputable def partitionOrdered.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))))
   (Lam BAnon
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))
   (Lam BAnon
@@ -2883,16 +2883,16 @@ noncomputable def partitionOrdered.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0"))))))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0"))))))))))))))
   (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1"))))))))))))
 
 /-- partitionEqualOrdered partitions data[a:b] into elements equal to data[pivot] followed by elements greater than data[pivot].
     It assumed that data[a:b] does not contain elements smaller than the data[pivot].
 
     go: zsortordered.go:175:6 -/
-noncomputable def partitionEqualOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def partitionEqualOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -2903,11 +2903,11 @@ noncomputable def partitionEqualOrdered.impl [GooseExts] [GoGlobalContext] (E : 
   (Let "pivot" (App (Val (GoInstruction (GoAlloc go.int))) (Var "pivot"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "pivot")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
@@ -2928,10 +2928,10 @@ noncomputable def partitionEqualOrdered.impl [GooseExts] [GoGlobalContext] (E : 
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -2940,25 +2940,25 @@ noncomputable def partitionEqualOrdered.impl [GooseExts] [GoGlobalContext] (E : 
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (Val doBreak) (Val #()))
   (App (Val doExecute)
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))))
   (Lam BAnon
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))
   (Lam BAnon
@@ -2970,15 +2970,15 @@ noncomputable def partitionEqualOrdered.impl [GooseExts] [GoGlobalContext] (E : 
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0"))))))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0"))))))))))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))))))
 
 /-- partialInsertionSortOrdered partially sorts a slice, returns true if the slice is sorted at the end.
 
     go: zsortordered.go:197:6 -/
-noncomputable def partialInsertionSortOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def partialInsertionSortOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -2986,7 +2986,7 @@ noncomputable def partialInsertionSortOrdered.impl [GooseExts] [GoGlobalContext]
   (Seq (App (Val exceptionDo)
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (let maxSteps := #(5 : Int);
   (let shortestShifting := #(50 : Int);
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
@@ -3007,10 +3007,10 @@ noncomputable def partialInsertionSortOrdered.impl [GooseExts] [GoGlobalContext]
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -3021,18 +3021,18 @@ noncomputable def partialInsertionSortOrdered.impl [GooseExts] [GoGlobalContext]
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))))) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1")))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))))
   (App (Val doBreak) (Val #()))
   (App (Val doExecute)
   (Val #()))))))
@@ -3050,18 +3050,18 @@ noncomputable def partialInsertionSortOrdered.impl [GooseExts] [GoGlobalContext]
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1")))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))))
   (App (Val doBreak) (Val #()))
   (App (Val doExecute)
   (Val #()))))))
@@ -3073,9 +3073,9 @@ noncomputable def partialInsertionSortOrdered.impl [GooseExts] [GoGlobalContext]
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val shortestShifting)))))
   (Let "$r0" (Val #false)
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -3095,9 +3095,9 @@ noncomputable def partialInsertionSortOrdered.impl [GooseExts] [GoGlobalContext]
   (App (Val doExecute)
   (Val #()))))))
   (App (App (App (Val doFor) (Lam BAnon
-  (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false)))) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false)))) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))
   (Lam BAnon
@@ -3115,14 +3115,14 @@ noncomputable def partialInsertionSortOrdered.impl [GooseExts] [GoGlobalContext]
     that might cause imbalanced partitions in quicksort.
 
     go: zsortordered.go:242:6 -/
-noncomputable def breakPatternsOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def breakPatternsOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
   (Seq (App (Val exceptionDo)
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
   (Let "length" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -3143,15 +3143,15 @@ noncomputable def breakPatternsOrdered.impl [GooseExts] [GoGlobalContext] (E : g
   (Let "other" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "idx"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "other"))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "other")))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "idx")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "idx"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "other"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "other")))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "idx")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "other")) (App (Val (GoInstruction (GoLoad go.int))) (Var "length")))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "other") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "other")) (App (Val (GoInstruction (GoLoad go.int))) (Var "length")))))))
@@ -3181,7 +3181,7 @@ noncomputable def breakPatternsOrdered.impl [GooseExts] [GoGlobalContext] (E : g
     [shortestNinther,∞): uses the Tukey ninther method.
 
     go: zsortordered.go:263:6 -/
-noncomputable def choosePivotOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def choosePivotOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -3192,7 +3192,7 @@ noncomputable def choosePivotOrdered.impl [GooseExts] [GoGlobalContext] (E : go.
   (Seq (App (Val exceptionDo)
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (let shortestNinther := #(50 : Int);
   (let maxSwaps := #(12 : Int);
   (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
@@ -3244,29 +3244,29 @@ noncomputable def choosePivotOrdered.impl [GooseExts] [GoGlobalContext] (E : go.
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "l")) (Val #(W64 8)))))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))
   (Let "$a4" (Var "swaps")
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve medianOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve medianOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (Var "$r0")))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "l")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val shortestNinther)))))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
   (Let "$a2" (Var "swaps")
-  (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))
   (Let "$a2" (Var "swaps")
-  (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))
   (Let "$a2" (Var "swaps")
-  (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve medianAdjacentOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k") (Var "$r0")))))))
   (App (Val doExecute)
@@ -3290,7 +3290,7 @@ noncomputable def choosePivotOrdered.impl [GooseExts] [GoGlobalContext] (E : go.
 /-- order2Ordered returns x,y where data[x] <= data[y], where x,y=a,b or x,y=b,a.
 
     go: zsortordered.go:300:6 -/
-noncomputable def order2Ordered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def order2Ordered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -3301,7 +3301,7 @@ noncomputable def order2Ordered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (Let "swaps" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.int)))) (Var "swaps"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$r1" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
@@ -3313,9 +3313,9 @@ noncomputable def order2Ordered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res1") (Var "$r1")))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
-  (If (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$r1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
@@ -3336,7 +3336,7 @@ noncomputable def order2Ordered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
 /-- medianOrdered returns x where data[x] is the median of data[a],data[b],data[c], where x is a, b, or c.
 
     go: zsortordered.go:309:6 -/
-noncomputable def medianOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def medianOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -3348,34 +3348,34 @@ noncomputable def medianOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (Let "c" (App (Val (GoInstruction (GoAlloc go.int))) (Var "c"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.int)))) (Var "swaps"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve order2Ordered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve order2Ordered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
   (Let "$r1" (Var "$ret1")
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "c"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.int)))) (Var "swaps"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve order2Ordered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve order2Ordered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
   (Let "$r1" (Var "$ret1")
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.int)))) (Var "swaps"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve order2Ordered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve order2Ordered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
@@ -3405,7 +3405,7 @@ noncomputable def medianOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
 /-- medianAdjacentOrdered finds the median of data[a - 1], data[a], data[a + 1] and stores the index into a.
 
     go: zsortordered.go:317:6 -/
-noncomputable def medianAdjacentOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def medianAdjacentOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "swaps"
@@ -3413,13 +3413,13 @@ noncomputable def medianAdjacentOrdered.impl [GooseExts] [GoGlobalContext] (E : 
   (Seq (App (Val exceptionDo)
   (Let "swaps" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.int)))) (Var "swaps"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a3" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (Val #(W64 1))))
   (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.int)))) (Var "swaps"))
-  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve medianOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve medianOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -3428,14 +3428,14 @@ noncomputable def medianAdjacentOrdered.impl [GooseExts] [GoGlobalContext] (E : 
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))))
 
 /-- go: zsortordered.go:321:6 -/
-noncomputable def reverseRangeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def reverseRangeOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
   (Seq (App (Val exceptionDo)
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -3444,10 +3444,10 @@ noncomputable def reverseRangeOrdered.impl [GooseExts] [GoGlobalContext] (E : go
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -3456,9 +3456,9 @@ noncomputable def reverseRangeOrdered.impl [GooseExts] [GoGlobalContext] (E : go
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (Val #())))))
   (App (Val doExecute)
@@ -3468,7 +3468,7 @@ noncomputable def reverseRangeOrdered.impl [GooseExts] [GoGlobalContext] (E : go
   (Val #())))))
 
 /-- go: zsortordered.go:331:6 -/
-noncomputable def swapRangeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def swapRangeOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "b"
@@ -3477,21 +3477,21 @@ noncomputable def swapRangeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (Val #(W64 0))
   (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
@@ -3500,12 +3500,12 @@ noncomputable def swapRangeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.Go
   (Val #()))))))
 
 /-- go: zsortordered.go:337:6 -/
-noncomputable def stableOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def stableOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "n"
   (Seq (App (Val exceptionDo)
   (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (Val #(W64 20))
   (Let "blockSize" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -3532,11 +3532,11 @@ noncomputable def stableOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (App (Val exceptionSeq) (Lam BAnon
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
@@ -3551,11 +3551,11 @@ noncomputable def stableOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "a") (Var "$r0"))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "blockSize"))))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
   (Lam BAnon
   (Val #()))))))
   (App (Val doExecute)
@@ -3565,10 +3565,10 @@ noncomputable def stableOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (Lam BAnon
   (Val #())))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
-  (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -3579,10 +3579,10 @@ noncomputable def stableOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "a") (Var "$r0"))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve insertionSortOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
   (Lam BAnon
   (Val #()))))))
   (App (Val doExecute)
@@ -3614,7 +3614,7 @@ noncomputable def stableOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
     which improves performance.
 
     go: zsortordered.go:380:6 -/
-noncomputable def symMergeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def symMergeOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "m"
@@ -3623,7 +3623,7 @@ noncomputable def symMergeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "m" (App (Val (GoInstruction (GoAlloc go.int))) (Var "m"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))
@@ -3646,29 +3646,29 @@ noncomputable def symMergeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (Val exceptionSeq) (Lam BAnon
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "mid")) (App (Val (GoInstruction (GoLoad go.int))) (Var "end")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "end")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))) (Val #false)))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "mid"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "end"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))
   (App (Val doExecute)
   (Val #())))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "a")) (App (Val (GoInstruction (GoLoad go.int))) (Var "start")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "start")) (App (Val (GoInstruction (GoLoad go.int))) (Var "mid")))) (Val #false)))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "start"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "mid"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve symMergeOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))
   (App (Val doExecute)
   (Val #()))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "start")) (App (Val (GoInstruction (GoLoad go.int))) (Var "m")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "end")))) (Val #false)))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "start"))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "end"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve rotateOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve rotateOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
@@ -3678,9 +3678,9 @@ noncomputable def symMergeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "start")) (App (Val (GoInstruction (GoLoad go.int))) (Var "r"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))
   (Let "c" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (App (Val (GoInstruction (GoLoad go.int))) (Var "c")))))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "c")))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1")))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (App (Val (GoInstruction (GoLoad go.int))) (Var "c")))))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "c")))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "c")) (Val #(W64 1))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "start") (Var "$r0")))))
@@ -3728,15 +3728,15 @@ noncomputable def symMergeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))))))
@@ -3747,9 +3747,9 @@ noncomputable def symMergeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))
   (Let "h" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "m")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "h")))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1")))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "m")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "h")))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "h")) (Val #(W64 1))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))
@@ -3782,15 +3782,15 @@ noncomputable def symMergeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))))
-  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1))))))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "k")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore E))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 1)))))))))))
@@ -3801,9 +3801,9 @@ noncomputable def symMergeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
   (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))
   (Let "h" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (Let "$a0" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "h")))))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad E))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType E)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
-  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [E]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "h")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType «E#tp»)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a")))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.cmp.Less [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "h")) (Val #(W64 1))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))
@@ -3828,7 +3828,7 @@ noncomputable def symMergeOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoT
     and it assumes non-degenerate arguments: a < m && m < b.
 
     go: zsortordered.go:466:6 -/
-noncomputable def rotateOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoType) : val :=
+noncomputable def rotateOrdered.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoType) : val :=
   (LamV "data"
   (Lam "a"
   (Lam "m"
@@ -3837,7 +3837,7 @@ noncomputable def rotateOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (Var "b"))
   (Let "m" (App (Val (GoInstruction (GoAlloc go.int))) (Var "m"))
   (Let "a" (App (Val (GoInstruction (GoAlloc go.int))) (Var "a"))
-  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType E)))) (Var "data"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "a"))))
   (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -3846,11 +3846,11 @@ noncomputable def rotateOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))))
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))))) (Lam BAnon
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
@@ -3858,20 +3858,20 @@ noncomputable def rotateOrdered.impl [GooseExts] [GoGlobalContext] (E : go.GoTyp
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
   (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType E)))) (Var "data"))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "data"))
   (Let "$a1" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
   (Let "$a2" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
   (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
-  (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeOrdered [E]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve swapRangeOrdered [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))))))
   (Lam BAnon
   (Val #()))))))
   (App (Val doExecute)
@@ -3931,52 +3931,52 @@ attribute [instance] xorshift.TypeAssumptions.underlying
 class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   sortedHint_instance : sortedHint.TypeAssumptions
   xorshift_instance : xorshift.TypeAssumptions
-  AppendSeq_unfold : ∀ (Slice' E : go.GoType), FuncUnfold AppendSeq [Slice', E] (AppendSeq.impl Slice' E)
-  Collect_unfold : ∀ (E : go.GoType), FuncUnfold Collect [E] (Collect.impl E)
-  Sorted_unfold : ∀ (E : go.GoType), FuncUnfold Sorted [E] (Sorted.impl E)
-  IndexFunc_unfold : ∀ (S E : go.GoType), FuncUnfold IndexFunc [S, E] (IndexFunc.impl S E)
-  ContainsFunc_unfold : ∀ (S E : go.GoType), FuncUnfold ContainsFunc [S, E] (ContainsFunc.impl S E)
-  Clone_unfold : ∀ (S E : go.GoType), FuncUnfold Clone [S, E] (Clone.impl S E)
-  Grow_unfold : ∀ (S E : go.GoType), FuncUnfold Grow [S, E] (Grow.impl S E)
-  Concat_unfold : ∀ (S E : go.GoType), FuncUnfold Concat [S, E] (Concat.impl S E)
-  Repeat_unfold : ∀ (S E : go.GoType), FuncUnfold Repeat [S, E] (Repeat.impl S E)
-  Sort_unfold : ∀ (S E : go.GoType), FuncUnfold «Sort» [S, E] («Sort».impl S E)
-  SortFunc_unfold : ∀ (S E : go.GoType), FuncUnfold SortFunc [S, E] (SortFunc.impl S E)
+  AppendSeq_unfold : ∀ («Slice#tp» «E#tp» : go.GoType), FuncUnfold AppendSeq [«Slice#tp», «E#tp»] (AppendSeq.impl «Slice#tp» «E#tp»)
+  Collect_unfold : ∀ («E#tp» : go.GoType), FuncUnfold Collect [«E#tp»] (Collect.impl «E#tp»)
+  Sorted_unfold : ∀ («E#tp» : go.GoType), FuncUnfold Sorted [«E#tp»] (Sorted.impl «E#tp»)
+  IndexFunc_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold IndexFunc [«S#tp», «E#tp»] (IndexFunc.impl «S#tp» «E#tp»)
+  ContainsFunc_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold ContainsFunc [«S#tp», «E#tp»] (ContainsFunc.impl «S#tp» «E#tp»)
+  Clone_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold Clone [«S#tp», «E#tp»] (Clone.impl «S#tp» «E#tp»)
+  Grow_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold Grow [«S#tp», «E#tp»] (Grow.impl «S#tp» «E#tp»)
+  Concat_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold Concat [«S#tp», «E#tp»] (Concat.impl «S#tp» «E#tp»)
+  Repeat_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold Repeat [«S#tp», «E#tp»] (Repeat.impl «S#tp» «E#tp»)
+  Sort_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold «Sort» [«S#tp», «E#tp»] («Sort».impl «S#tp» «E#tp»)
+  SortFunc_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold SortFunc [«S#tp», «E#tp»] (SortFunc.impl «S#tp» «E#tp»)
   nextPowerOfTwo_unfold : FuncUnfold nextPowerOfTwo [] nextPowerOfTwo.impl
-  insertionSortCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold insertionSortCmpFunc [E] (insertionSortCmpFunc.impl E)
-  siftDownCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold siftDownCmpFunc [E] (siftDownCmpFunc.impl E)
-  heapSortCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold heapSortCmpFunc [E] (heapSortCmpFunc.impl E)
-  pdqsortCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold pdqsortCmpFunc [E] (pdqsortCmpFunc.impl E)
-  partitionCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold partitionCmpFunc [E] (partitionCmpFunc.impl E)
-  partitionEqualCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold partitionEqualCmpFunc [E] (partitionEqualCmpFunc.impl E)
-  partialInsertionSortCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold partialInsertionSortCmpFunc [E] (partialInsertionSortCmpFunc.impl E)
-  breakPatternsCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold breakPatternsCmpFunc [E] (breakPatternsCmpFunc.impl E)
-  choosePivotCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold choosePivotCmpFunc [E] (choosePivotCmpFunc.impl E)
-  order2CmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold order2CmpFunc [E] (order2CmpFunc.impl E)
-  medianCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold medianCmpFunc [E] (medianCmpFunc.impl E)
-  medianAdjacentCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold medianAdjacentCmpFunc [E] (medianAdjacentCmpFunc.impl E)
-  reverseRangeCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold reverseRangeCmpFunc [E] (reverseRangeCmpFunc.impl E)
-  swapRangeCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold swapRangeCmpFunc [E] (swapRangeCmpFunc.impl E)
-  stableCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold stableCmpFunc [E] (stableCmpFunc.impl E)
-  symMergeCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold symMergeCmpFunc [E] (symMergeCmpFunc.impl E)
-  rotateCmpFunc_unfold : ∀ (E : go.GoType), FuncUnfold rotateCmpFunc [E] (rotateCmpFunc.impl E)
-  insertionSortOrdered_unfold : ∀ (E : go.GoType), FuncUnfold insertionSortOrdered [E] (insertionSortOrdered.impl E)
-  siftDownOrdered_unfold : ∀ (E : go.GoType), FuncUnfold siftDownOrdered [E] (siftDownOrdered.impl E)
-  heapSortOrdered_unfold : ∀ (E : go.GoType), FuncUnfold heapSortOrdered [E] (heapSortOrdered.impl E)
-  pdqsortOrdered_unfold : ∀ (E : go.GoType), FuncUnfold pdqsortOrdered [E] (pdqsortOrdered.impl E)
-  partitionOrdered_unfold : ∀ (E : go.GoType), FuncUnfold partitionOrdered [E] (partitionOrdered.impl E)
-  partitionEqualOrdered_unfold : ∀ (E : go.GoType), FuncUnfold partitionEqualOrdered [E] (partitionEqualOrdered.impl E)
-  partialInsertionSortOrdered_unfold : ∀ (E : go.GoType), FuncUnfold partialInsertionSortOrdered [E] (partialInsertionSortOrdered.impl E)
-  breakPatternsOrdered_unfold : ∀ (E : go.GoType), FuncUnfold breakPatternsOrdered [E] (breakPatternsOrdered.impl E)
-  choosePivotOrdered_unfold : ∀ (E : go.GoType), FuncUnfold choosePivotOrdered [E] (choosePivotOrdered.impl E)
-  order2Ordered_unfold : ∀ (E : go.GoType), FuncUnfold order2Ordered [E] (order2Ordered.impl E)
-  medianOrdered_unfold : ∀ (E : go.GoType), FuncUnfold medianOrdered [E] (medianOrdered.impl E)
-  medianAdjacentOrdered_unfold : ∀ (E : go.GoType), FuncUnfold medianAdjacentOrdered [E] (medianAdjacentOrdered.impl E)
-  reverseRangeOrdered_unfold : ∀ (E : go.GoType), FuncUnfold reverseRangeOrdered [E] (reverseRangeOrdered.impl E)
-  swapRangeOrdered_unfold : ∀ (E : go.GoType), FuncUnfold swapRangeOrdered [E] (swapRangeOrdered.impl E)
-  stableOrdered_unfold : ∀ (E : go.GoType), FuncUnfold stableOrdered [E] (stableOrdered.impl E)
-  symMergeOrdered_unfold : ∀ (E : go.GoType), FuncUnfold symMergeOrdered [E] (symMergeOrdered.impl E)
-  rotateOrdered_unfold : ∀ (E : go.GoType), FuncUnfold rotateOrdered [E] (rotateOrdered.impl E)
+  insertionSortCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold insertionSortCmpFunc [«E#tp»] (insertionSortCmpFunc.impl «E#tp»)
+  siftDownCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold siftDownCmpFunc [«E#tp»] (siftDownCmpFunc.impl «E#tp»)
+  heapSortCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold heapSortCmpFunc [«E#tp»] (heapSortCmpFunc.impl «E#tp»)
+  pdqsortCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold pdqsortCmpFunc [«E#tp»] (pdqsortCmpFunc.impl «E#tp»)
+  partitionCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold partitionCmpFunc [«E#tp»] (partitionCmpFunc.impl «E#tp»)
+  partitionEqualCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold partitionEqualCmpFunc [«E#tp»] (partitionEqualCmpFunc.impl «E#tp»)
+  partialInsertionSortCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold partialInsertionSortCmpFunc [«E#tp»] (partialInsertionSortCmpFunc.impl «E#tp»)
+  breakPatternsCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold breakPatternsCmpFunc [«E#tp»] (breakPatternsCmpFunc.impl «E#tp»)
+  choosePivotCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold choosePivotCmpFunc [«E#tp»] (choosePivotCmpFunc.impl «E#tp»)
+  order2CmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold order2CmpFunc [«E#tp»] (order2CmpFunc.impl «E#tp»)
+  medianCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold medianCmpFunc [«E#tp»] (medianCmpFunc.impl «E#tp»)
+  medianAdjacentCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold medianAdjacentCmpFunc [«E#tp»] (medianAdjacentCmpFunc.impl «E#tp»)
+  reverseRangeCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold reverseRangeCmpFunc [«E#tp»] (reverseRangeCmpFunc.impl «E#tp»)
+  swapRangeCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold swapRangeCmpFunc [«E#tp»] (swapRangeCmpFunc.impl «E#tp»)
+  stableCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold stableCmpFunc [«E#tp»] (stableCmpFunc.impl «E#tp»)
+  symMergeCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold symMergeCmpFunc [«E#tp»] (symMergeCmpFunc.impl «E#tp»)
+  rotateCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold rotateCmpFunc [«E#tp»] (rotateCmpFunc.impl «E#tp»)
+  insertionSortOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold insertionSortOrdered [«E#tp»] (insertionSortOrdered.impl «E#tp»)
+  siftDownOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold siftDownOrdered [«E#tp»] (siftDownOrdered.impl «E#tp»)
+  heapSortOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold heapSortOrdered [«E#tp»] (heapSortOrdered.impl «E#tp»)
+  pdqsortOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold pdqsortOrdered [«E#tp»] (pdqsortOrdered.impl «E#tp»)
+  partitionOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold partitionOrdered [«E#tp»] (partitionOrdered.impl «E#tp»)
+  partitionEqualOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold partitionEqualOrdered [«E#tp»] (partitionEqualOrdered.impl «E#tp»)
+  partialInsertionSortOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold partialInsertionSortOrdered [«E#tp»] (partialInsertionSortOrdered.impl «E#tp»)
+  breakPatternsOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold breakPatternsOrdered [«E#tp»] (breakPatternsOrdered.impl «E#tp»)
+  choosePivotOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold choosePivotOrdered [«E#tp»] (choosePivotOrdered.impl «E#tp»)
+  order2Ordered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold order2Ordered [«E#tp»] (order2Ordered.impl «E#tp»)
+  medianOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold medianOrdered [«E#tp»] (medianOrdered.impl «E#tp»)
+  medianAdjacentOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold medianAdjacentOrdered [«E#tp»] (medianAdjacentOrdered.impl «E#tp»)
+  reverseRangeOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold reverseRangeOrdered [«E#tp»] (reverseRangeOrdered.impl «E#tp»)
+  swapRangeOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold swapRangeOrdered [«E#tp»] (swapRangeOrdered.impl «E#tp»)
+  stableOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold stableOrdered [«E#tp»] (stableOrdered.impl «E#tp»)
+  symMergeOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold symMergeOrdered [«E#tp»] (symMergeOrdered.impl «E#tp»)
+  rotateOrdered_unfold : ∀ («E#tp» : go.GoType), FuncUnfold rotateOrdered [«E#tp»] (rotateOrdered.impl «E#tp»)
   import_cmp_Assumption : _root_.Perennial.cmp.Assumptions
   import_iter_Assumption : _root_.Perennial.iter.Assumptions
   import_bits_Assumption : _root_.Perennial.math.bits.Assumptions

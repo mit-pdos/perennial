@@ -25,8 +25,8 @@ noncomputable def Y.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] Y.ty
 
-noncomputable def Box.ty [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2.Box" [T])
+noncomputable def Box.ty [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2.Box" [«T#tp»])
 
 attribute [irreducible] Box.ty
 
@@ -75,33 +75,33 @@ attribute [instance] Y.TypeAssumptions.type_repr
   Y.TypeAssumptions.method_set
   Y.TypeAssumptions.ptr_method_set
 
-structure Box [GooseExts] (T : Type) where
+structure Box [GooseExts] («T#tp» : Type) where
   mk ::
-  v' : T
+  v' : «T#tp»
 
-noncomputable instance Box.zero_val [GooseExts] {T : Type} [ZeroVal T] : ZeroVal (Box T) :=
+noncomputable instance Box.zero_val [GooseExts] {«T#tp» : Type} [ZeroVal «T#tp»] : ZeroVal (Box «T#tp») :=
   ⟨Box.mk zeroValDef⟩
 
-@[reducible] noncomputable def Box.fieldsUnsealed [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"v" T)]
+@[reducible] noncomputable def Box.fieldsUnsealed [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"v" «T#tp»)]
 
-@[irreducible] noncomputable def Box.fields [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  (Box.fieldsUnsealed T)
+@[irreducible] noncomputable def Box.fields [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  (Box.fieldsUnsealed «T#tp»)
 
-noncomputable instance equals_unfold_Box [GooseExts] [GoGlobalContext] (T : go.GoType) :
-    EqualsUnfold (Box.fields T) (Box.fieldsUnsealed T) :=
+noncomputable instance equals_unfold_Box [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) :
+    EqualsUnfold (Box.fields «T#tp») (Box.fieldsUnsealed «T#tp») :=
   ⟨by unfold Box.fields; rfl⟩
 
-@[reducible] noncomputable def Box.underlying [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.StructType (Box.fields T))
+@[reducible] noncomputable def Box.underlying [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (Box.fields «T#tp»))
 
 class Box.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (T : go.GoType) (T' : Type) [ZeroVal T'] [TypeRepr T T'], go.TypeReprUnderlying (Box.underlying T) (Box T')
-  underlying : ∀ (T : go.GoType), go.UnderlyingDirectedEq (Box.ty T) (Box.underlying T)
-  get_v : ∀ (T : go.GoType) (T' : Type) (x : (Box T')), go.IsGoStepPureDetTagged under (StructFieldGet (Box.underlying T) go!"v") #x (Val #(x.v'))
-  set_v : ∀ (T : go.GoType) (T' : Type) (x : (Box T')) (y : T'), go.IsGoStepPureDetTagged under (StructFieldSet (Box.underlying T) go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (Box T'))))
-  method_set : ∀ (T : go.GoType), go.MethodSetIs (Box.ty T) []
-  ptr_method_set : ∀ (T : go.GoType), go.MethodSetIs (go.GoType.PointerType (Box.ty T)) []
+  type_repr : ∀ («T#tp» : go.GoType) («T#tp'» : Type) [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying (Box.underlying «T#tp») (Box «T#tp'»)
+  underlying : ∀ («T#tp» : go.GoType), go.UnderlyingDirectedEq (Box.ty «T#tp») (Box.underlying «T#tp»)
+  get_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Box «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (Box.underlying «T#tp») go!"v") #x (Val #(x.v'))
+  set_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Box «T#tp'»)) (y : «T#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (Box.underlying «T#tp») go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (Box «T#tp'»))))
+  method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (Box.ty «T#tp») []
+  ptr_method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (Box.ty «T#tp»)) []
 
 attribute [instance] Box.TypeAssumptions.type_repr
   Box.TypeAssumptions.underlying

@@ -24,10 +24,10 @@ noncomputable def AnyPointer [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics/helpers.AnyPointer"
 
 /-- go: helpers.go:3:6 -/
-noncomputable def AnyPointer.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def AnyPointer.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "x"
   (Seq (App (Val exceptionDo)
-  (Let "x" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType T)))) (Var "x"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType «T#tp»)))) (Var "x"))
   (App (Val doExecute)
   (Val #()))))
   (Val #())))
@@ -43,7 +43,7 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
 
 class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  AnyPointer_unfold : ∀ (T : go.GoType), FuncUnfold AnyPointer [T] (AnyPointer.impl T)
+  AnyPointer_unfold : ∀ («T#tp» : go.GoType), FuncUnfold AnyPointer [«T#tp»] (AnyPointer.impl «T#tp»)
 
 attribute [instance] Assumptions.AnyPointer_unfold
 

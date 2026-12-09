@@ -73,6 +73,8 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankParams
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankParamsDistinct
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankReceiver
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericCapturedParams
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericCapturedParamsDistinct
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericRenamedParams
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericRenamedParamsDistinct
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericToInterface
@@ -384,6 +386,12 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testG
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testGenericBlankReceiver : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankReceiver.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericBlankReceiver.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testGenericCapturedParams : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericCapturedParams.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericCapturedParams.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testGenericCapturedParamsDistinct : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericCapturedParamsDistinct.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericCapturedParamsDistinct.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testGenericRenamedParams : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericRenamedParams.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericRenamedParams.wp_proof

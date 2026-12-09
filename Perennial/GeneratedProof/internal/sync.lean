@@ -26,12 +26,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem' : internal.sync.Assumptions]
 
-noncomputable instance HashTrieMap_typed_pointsto {K' : Type} [TypedPointsto (GF := GF) K'] {V' : Type} [TypedPointsto (GF := GF) V'] :
-    TypedPointsto (GF := GF) (internal.sync.HashTrieMap K' V') :=
+noncomputable instance HashTrieMap_typed_pointsto {«K#tp'» : Type} [TypedPointsto (GF := GF) «K#tp'»] {«V#tp'» : Type} [TypedPointsto (GF := GF) «V#tp'»] :
+    TypedPointsto (GF := GF) (internal.sync.HashTrieMap «K#tp'» «V#tp'») :=
   sorry -- axiomatized type
 
-noncomputable instance HashTrieMap_into_val_typed (K : go.GoType) {K' : Type} [ZeroVal K'] [TypedPointsto (GF := GF) K'] [IntoValTyped (GF := GF) K' K] (V : go.GoType) {V' : Type} [ZeroVal V'] [TypedPointsto (GF := GF) V'] [IntoValTyped (GF := GF) V' V] :
-    IntoValTypedUnderlying (GF := GF) (internal.sync.HashTrieMap K' V') (internal.sync.HashTrieMap.underlying K V) :=
+noncomputable instance HashTrieMap_into_val_typed («K#tp» : go.GoType) {«K#tp'» : Type} [ZeroVal «K#tp'»] [TypedPointsto (GF := GF) «K#tp'»] [IntoValTyped (GF := GF) «K#tp'» «K#tp»] («V#tp» : go.GoType) {«V#tp'» : Type} [ZeroVal «V#tp'»] [TypedPointsto (GF := GF) «V#tp'»] [IntoValTyped (GF := GF) «V#tp'» «V#tp»] :
+    IntoValTypedUnderlying (GF := GF) (internal.sync.HashTrieMap «K#tp'» «V#tp'») (internal.sync.HashTrieMap.underlying «K#tp» «V#tp») :=
   sorry -- axiomatized type
 
 end def_
@@ -83,12 +83,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem' : internal.sync.Assumptions]
 
-noncomputable instance indirect_typed_pointsto {K' : Type} [TypedPointsto (GF := GF) K'] {V' : Type} [TypedPointsto (GF := GF) V'] :
-    TypedPointsto (GF := GF) (internal.sync.indirect K' V') :=
+noncomputable instance indirect_typed_pointsto {«K#tp'» : Type} [TypedPointsto (GF := GF) «K#tp'»] {«V#tp'» : Type} [TypedPointsto (GF := GF) «V#tp'»] :
+    TypedPointsto (GF := GF) (internal.sync.indirect «K#tp'» «V#tp'») :=
   sorry -- axiomatized type
 
-noncomputable instance indirect_into_val_typed (K : go.GoType) {K' : Type} [ZeroVal K'] [TypedPointsto (GF := GF) K'] [IntoValTyped (GF := GF) K' K] (V : go.GoType) {V' : Type} [ZeroVal V'] [TypedPointsto (GF := GF) V'] [IntoValTyped (GF := GF) V' V] :
-    IntoValTypedUnderlying (GF := GF) (internal.sync.indirect K' V') (internal.sync.indirect.underlying K V) :=
+noncomputable instance indirect_into_val_typed («K#tp» : go.GoType) {«K#tp'» : Type} [ZeroVal «K#tp'»] [TypedPointsto (GF := GF) «K#tp'»] [IntoValTyped (GF := GF) «K#tp'» «K#tp»] («V#tp» : go.GoType) {«V#tp'» : Type} [ZeroVal «V#tp'»] [TypedPointsto (GF := GF) «V#tp'»] [IntoValTyped (GF := GF) «V#tp'» «V#tp»] :
+    IntoValTypedUnderlying (GF := GF) (internal.sync.indirect «K#tp'» «V#tp'») (internal.sync.indirect.underlying «K#tp» «V#tp») :=
   sorry -- axiomatized type
 
 end def_
@@ -102,12 +102,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem' : internal.sync.Assumptions]
 
-noncomputable instance entry_typed_pointsto {K' : Type} [TypedPointsto (GF := GF) K'] {V' : Type} [TypedPointsto (GF := GF) V'] :
-    TypedPointsto (GF := GF) (internal.sync.entry K' V') :=
+noncomputable instance entry_typed_pointsto {«K#tp'» : Type} [TypedPointsto (GF := GF) «K#tp'»] {«V#tp'» : Type} [TypedPointsto (GF := GF) «V#tp'»] :
+    TypedPointsto (GF := GF) (internal.sync.entry «K#tp'» «V#tp'») :=
   sorry -- axiomatized type
 
-noncomputable instance entry_into_val_typed (K : go.GoType) {K' : Type} [ZeroVal K'] [TypedPointsto (GF := GF) K'] [IntoValTyped (GF := GF) K' K] (V : go.GoType) {V' : Type} [ZeroVal V'] [TypedPointsto (GF := GF) V'] [IntoValTyped (GF := GF) V' V] :
-    IntoValTypedUnderlying (GF := GF) (internal.sync.entry K' V') (internal.sync.entry.underlying K V) :=
+noncomputable instance entry_into_val_typed («K#tp» : go.GoType) {«K#tp'» : Type} [ZeroVal «K#tp'»] [TypedPointsto (GF := GF) «K#tp'»] [IntoValTyped (GF := GF) «K#tp'» «K#tp»] («V#tp» : go.GoType) {«V#tp'» : Type} [ZeroVal «V#tp'»] [TypedPointsto (GF := GF) «V#tp'»] [IntoValTyped (GF := GF) «V#tp'» «V#tp»] :
+    IntoValTypedUnderlying (GF := GF) (internal.sync.entry «K#tp'» «V#tp'») (internal.sync.entry.underlying «K#tp» «V#tp») :=
   sorry -- axiomatized type
 
 end def_
@@ -121,12 +121,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem' : internal.sync.Assumptions]
 
-noncomputable instance node_typed_pointsto {K' : Type} [TypedPointsto (GF := GF) K'] {V' : Type} [TypedPointsto (GF := GF) V'] :
-    TypedPointsto (GF := GF) (internal.sync.node K' V') :=
+noncomputable instance node_typed_pointsto {«K#tp'» : Type} [TypedPointsto (GF := GF) «K#tp'»] {«V#tp'» : Type} [TypedPointsto (GF := GF) «V#tp'»] :
+    TypedPointsto (GF := GF) (internal.sync.node «K#tp'» «V#tp'») :=
   sorry -- axiomatized type
 
-noncomputable instance node_into_val_typed (K : go.GoType) {K' : Type} [ZeroVal K'] [TypedPointsto (GF := GF) K'] [IntoValTyped (GF := GF) K' K] (V : go.GoType) {V' : Type} [ZeroVal V'] [TypedPointsto (GF := GF) V'] [IntoValTyped (GF := GF) V' V] :
-    IntoValTypedUnderlying (GF := GF) (internal.sync.node K' V') (internal.sync.node.underlying K V) :=
+noncomputable instance node_into_val_typed («K#tp» : go.GoType) {«K#tp'» : Type} [ZeroVal «K#tp'»] [TypedPointsto (GF := GF) «K#tp'»] [IntoValTyped (GF := GF) «K#tp'» «K#tp»] («V#tp» : go.GoType) {«V#tp'» : Type} [ZeroVal «V#tp'»] [TypedPointsto (GF := GF) «V#tp'»] [IntoValTyped (GF := GF) «V#tp'» «V#tp»] :
+    IntoValTypedUnderlying (GF := GF) (internal.sync.node «K#tp'» «V#tp'») (internal.sync.node.underlying «K#tp» «V#tp») :=
   sorry -- axiomatized type
 
 end def_

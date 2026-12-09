@@ -65,8 +65,8 @@ noncomputable def UnsafePointer.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] UnsafePointer.ty
 
-noncomputable def Pointer.ty [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.Named go!"internal/runtime/atomic.Pointer" [T])
+noncomputable def Pointer.ty [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.Named go!"internal/runtime/atomic.Pointer" [«T#tp»])
 
 attribute [irreducible] Pointer.ty
 
@@ -680,33 +680,33 @@ attribute [instance] UnsafePointer.TypeAssumptions.type_repr
   UnsafePointer.TypeAssumptions.method_set
   UnsafePointer.TypeAssumptions.ptr_method_set
 
-structure Pointer [GooseExts] (T : Type) where
+structure Pointer [GooseExts] («T#tp» : Type) where
   mk ::
   u' : UnsafePointer
 
-noncomputable instance Pointer.zero_val [GooseExts] {T : Type} [ZeroVal T] : ZeroVal (Pointer T) :=
+noncomputable instance Pointer.zero_val [GooseExts] {«T#tp» : Type} [ZeroVal «T#tp»] : ZeroVal (Pointer «T#tp») :=
   ⟨Pointer.mk zeroValDef⟩
 
-@[reducible] noncomputable def Pointer.fieldsUnsealed [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
+@[reducible] noncomputable def Pointer.fieldsUnsealed [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
   [(go.field_decl.FieldDecl go!"u" UnsafePointer.ty)]
 
-@[irreducible] noncomputable def Pointer.fields [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  (Pointer.fieldsUnsealed T)
+@[irreducible] noncomputable def Pointer.fields [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  (Pointer.fieldsUnsealed «T#tp»)
 
-noncomputable instance equals_unfold_Pointer [GooseExts] [GoGlobalContext] (T : go.GoType) :
-    EqualsUnfold (Pointer.fields T) (Pointer.fieldsUnsealed T) :=
+noncomputable instance equals_unfold_Pointer [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) :
+    EqualsUnfold (Pointer.fields «T#tp») (Pointer.fieldsUnsealed «T#tp») :=
   ⟨by unfold Pointer.fields; rfl⟩
 
-@[reducible] noncomputable def Pointer.underlying [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.StructType (Pointer.fields T))
+@[reducible] noncomputable def Pointer.underlying [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType (Pointer.fields «T#tp»))
 
 class Pointer.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (T : go.GoType) (T' : Type) [ZeroVal T'] [TypeRepr T T'], go.TypeReprUnderlying (Pointer.underlying T) (Pointer T')
-  underlying : ∀ (T : go.GoType), go.UnderlyingDirectedEq (Pointer.ty T) (Pointer.underlying T)
-  get_u : ∀ (T : go.GoType) (T' : Type) (x : (Pointer T')), go.IsGoStepPureDetTagged under (StructFieldGet (Pointer.underlying T) go!"u") #x (Val #(x.u'))
-  set_u : ∀ (T : go.GoType) (T' : Type) (x : (Pointer T')) (y : UnsafePointer), go.IsGoStepPureDetTagged under (StructFieldSet (Pointer.underlying T) go!"u") (PairV #x #y) (Val #(({ x with u' := y } : (Pointer T'))))
-  method_set : ∀ (T : go.GoType), go.MethodSetIs (Pointer.ty T) []
-  ptr_method_set : ∀ (T : go.GoType), go.MethodSetIs (go.GoType.PointerType (Pointer.ty T)) [(go!"CompareAndSwap", (some (go.signature.Signature [(go.GoType.PointerType T), (go.GoType.PointerType T)] false [go.bool]))), (go!"CompareAndSwapNoWB", (some (go.signature.Signature [(go.GoType.PointerType T), (go.GoType.PointerType T)] false [go.bool]))), (go!"Load", (some (go.signature.Signature [] false [(go.GoType.PointerType T)]))), (go!"Store", (some (go.signature.Signature [(go.GoType.PointerType T)] false []))), (go!"StoreNoWB", (some (go.signature.Signature [(go.GoType.PointerType T)] false [])))]
+  type_repr : ∀ («T#tp» : go.GoType) («T#tp'» : Type) [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying (Pointer.underlying «T#tp») (Pointer «T#tp'»)
+  underlying : ∀ («T#tp» : go.GoType), go.UnderlyingDirectedEq (Pointer.ty «T#tp») (Pointer.underlying «T#tp»)
+  get_u : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Pointer «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (Pointer.underlying «T#tp») go!"u") #x (Val #(x.u'))
+  set_u : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Pointer «T#tp'»)) (y : UnsafePointer), go.IsGoStepPureDetTagged under (StructFieldSet (Pointer.underlying «T#tp») go!"u") (PairV #x #y) (Val #(({ x with u' := y } : (Pointer «T#tp'»))))
+  method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (Pointer.ty «T#tp») []
+  ptr_method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (Pointer.ty «T#tp»)) [(go!"CompareAndSwap", (some (go.signature.Signature [(go.GoType.PointerType «T#tp»), (go.GoType.PointerType «T#tp»)] false [go.bool]))), (go!"CompareAndSwapNoWB", (some (go.signature.Signature [(go.GoType.PointerType «T#tp»), (go.GoType.PointerType «T#tp»)] false [go.bool]))), (go!"Load", (some (go.signature.Signature [] false [(go.GoType.PointerType «T#tp»)]))), (go!"Store", (some (go.signature.Signature [(go.GoType.PointerType «T#tp»)] false []))), (go!"StoreNoWB", (some (go.signature.Signature [(go.GoType.PointerType «T#tp»)] false [])))]
 
 attribute [instance] Pointer.TypeAssumptions.type_repr
   Pointer.TypeAssumptions.underlying

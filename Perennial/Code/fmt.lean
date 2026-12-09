@@ -9285,8 +9285,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   printfFormat_unfold : FuncUnfold printfFormat [] printfFormat.impl
   chooseString_unfold : FuncUnfold chooseString [] chooseString.impl
   notModelled_unfold : FuncUnfold notModelled [] notModelled.impl
-  underlyingAs_unfold : ∀ (T : go.GoType), FuncUnfold underlyingAs [T] (underlyingAs.impl T)
-  kindIs_unfold : ∀ (T : go.GoType), FuncUnfold kindIs [T] (kindIs.impl T)
+  underlyingAs_unfold : ∀ («T#tp» : go.GoType), FuncUnfold underlyingAs [«T#tp»] (underlyingAs.impl «T#tp»)
+  kindIs_unfold : ∀ («T#tp» : go.GoType), FuncUnfold kindIs [«T#tp»] (kindIs.impl «T#tp»)
   intVerb_unfold : FuncUnfold intVerb [] intVerb.impl
   intArg_unfold : FuncUnfold intArg [] intArg.impl
   namedIntArg_unfold : FuncUnfold namedIntArg [] namedIntArg.impl

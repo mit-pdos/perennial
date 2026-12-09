@@ -3,6 +3,7 @@ package glang
 import (
 	"fmt"
 	"go/token"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -24,9 +25,11 @@ func TestLeanIdent(t *testing.T) {
 	assert.Equal("«end»", LeanIdent("end"))
 }
 
-// The Lean names of type parameters: each parameter p has a go.GoType binder
-// LeanIdent(p) and a Type binder LeanIdent(TypeParamValue(p)). The binders of
-// any one parameter, and of any two different parameters, are distinct.
+// The Lean names of type parameters: the i-th parameter p of a list has a
+// go.GoType binder LeanIdent(n) and a Type binder LeanIdent(TypeParamValue(n)),
+// n = TypeParamName(p, i). The binders of any one parameter, and of any two
+// different parameters, are distinct; and every binder is a quoted name with
+// "#tp", which no name goose writes otherwise has.
 func TestTypeParamNames(t *testing.T) {
 	assert := assert.New(t)
 	assert.Equal("T'", TypeParamValue("T"))
@@ -45,20 +48,24 @@ func TestTypeParamNames(t *testing.T) {
 		}
 	}
 	names = append(names, "T", "U", "K", "V", "A", "a", "x", "Ä", "_x", "T1", "_0", "_1", "_10")
-	// blank parameters, at every position of a list (TypeParamName)
-	for i := range 12 {
-		names = append(names, TypeParamName("_", i))
+	// blank parameters, at many positions of a list
+	for range 12 {
+		names = append(names, "_")
 	}
 	binder := map[string]string{}
-	for _, p := range names {
-		for _, b := range []string{LeanIdent(p), LeanIdent(TypeParamValue(p))} {
+	for k, p := range names {
+		n := TypeParamName(p, k)
+		for _, b := range []string{LeanIdent(n), LeanIdent(TypeParamValue(n))} {
 			if q, ok := binder[b]; ok && q != p {
 				t.Errorf("type parameters %q and %q share the Lean binder %s", q, p, b)
 			}
 			binder[b] = p
+			if !strings.HasPrefix(b, "«") || !strings.Contains(b, "#tp") {
+				t.Errorf("type parameter %q has the binder %s, not a quoted name with #tp", p, b)
+			}
 		}
-		if LeanIdent(p) == LeanIdent(TypeParamValue(p)) {
-			t.Errorf("type parameter %q has both binders named %s", p, LeanIdent(p))
+		if LeanIdent(n) == LeanIdent(TypeParamValue(n)) {
+			t.Errorf("type parameter %q has both binders named %s", p, LeanIdent(n))
 		}
 	}
 }
@@ -67,9 +74,13 @@ func TestBlankTypeParamNames(t *testing.T) {
 	assert := assert.New(t)
 	assert.Equal("_#tp0", TypeParamName("_", 0))
 	assert.Equal("_#tp3", TypeParamName("_", 3))
-	assert.Equal("T", TypeParamName("T", 3))
-	assert.Equal("Index", TypeParamName("Index", 0))
-	assert.Equal("_0", TypeParamName("_0", 0))
+	assert.Equal("T#tp", TypeParamName("T", 3))
+	assert.Equal("Index#tp", TypeParamName("Index", 0))
+	assert.Equal("_0#tp", TypeParamName("_0", 0))
+	assert.Equal("«T#tp»", LeanIdent(TypeParamName("T", 0)))
+	assert.Equal("«T#tp'»", LeanIdent(TypeParamValue(TypeParamName("T", 0))))
+	assert.Equal("«Loc#tp»", LeanIdent(TypeParamName("Loc", 0)))
+	assert.Equal("«end#tp'»", LeanIdent(TypeParamValue(TypeParamName("end", 0))))
 	assert.Equal("«_#tp0»", LeanIdent(TypeParamName("_", 0)))
 	assert.Equal("«_#tp1'»", LeanIdent(TypeParamValue(TypeParamName("_", 1))))
 

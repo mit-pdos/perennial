@@ -25,100 +25,100 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem_fn : GoSemanticsFunctions] [pre_sem : go.PreSemantics]
 variable [package_sem' : github_com.mit_pdos.perennial.goose.model.channel.Assumptions]
 
-noncomputable instance Channel_typed_pointsto {T' : Type} [TypedPointsto (GF := GF) T'] :
-    TypedPointsto (GF := GF) (github_com.mit_pdos.perennial.goose.model.channel.Channel T') where
+noncomputable instance Channel_typed_pointsto {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] :
+    TypedPointsto (GF := GF) (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») where
   typedPointstoDef l v dq := iprop(
-    "cap" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"cap" l) v.cap' dq ∗
-    "mu" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"mu" l) v.mu' dq ∗
-    "state" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"state" l) v.state' dq ∗
-    "buffer" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"buffer" l) v.buffer' dq ∗
-    "v" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"v" l) v.v' dq ∗
+    "cap" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"cap" l) v.cap' dq ∗
+    "mu" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"mu" l) v.mu' dq ∗
+    "state" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"state" l) v.state' dq ∗
+    "buffer" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"buffer" l) v.buffer' dq ∗
+    "v" ∷ typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"v" l) v.v' dq ∗
     "_" ∷ True)
   typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
   typedPointstoDef_timeless := by solve_typed_pointsto_timeless
   typedPointsto_agree := by solve_typed_pointsto_agree
 
-noncomputable instance Channel_into_val_typed (T : go.GoType) {T' : Type} [ZeroVal T'] [TypedPointsto (GF := GF) T'] [IntoValTyped (GF := GF) T' T] :
-    IntoValTypedUnderlying (GF := GF) (github_com.mit_pdos.perennial.goose.model.channel.Channel T') (github_com.mit_pdos.perennial.goose.model.channel.Channel.underlying T) := by
+noncomputable instance Channel_into_val_typed («T#tp» : go.GoType) {«T#tp'» : Type} [ZeroVal «T#tp'»] [TypedPointsto (GF := GF) «T#tp'»] [IntoValTyped (GF := GF) «T#tp'» «T#tp»] :
+    IntoValTypedUnderlying (GF := GF) (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») (github_com.mit_pdos.perennial.goose.model.channel.Channel.underlying «T#tp») := by
   solve_into_val_typed_struct
 
-noncomputable instance Channel_access_load_cap {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (dq : DFrac) :
+noncomputable instance Channel_access_load_cap {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (dq : DFrac) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"cap" l) v.cap' dq)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"cap" l) v.cap' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"cap" l) v.cap' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"cap" l) v.cap' dq)
       (typedPointsto l v dq) (typedPointsto l v dq) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Channel_access_store_cap {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (cap' : w64) :
+noncomputable instance Channel_access_store_cap {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (cap' : w64) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"cap" l) v.cap' (DFrac.own 1))
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"cap" l) cap' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with cap' := cap' } : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (DFrac.own 1)) :=
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"cap" l) v.cap' (DFrac.own 1))
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"cap" l) cap' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with cap' := cap' } : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (DFrac.own 1)) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Channel_access_load_mu {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (dq : DFrac) :
+noncomputable instance Channel_access_load_mu {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (dq : DFrac) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"mu" l) v.mu' dq)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"mu" l) v.mu' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"mu" l) v.mu' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"mu" l) v.mu' dq)
       (typedPointsto l v dq) (typedPointsto l v dq) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Channel_access_store_mu {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (mu' : Loc) :
+noncomputable instance Channel_access_store_mu {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (mu' : Loc) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"mu" l) v.mu' (DFrac.own 1))
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"mu" l) mu' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with mu' := mu' } : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (DFrac.own 1)) :=
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"mu" l) v.mu' (DFrac.own 1))
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"mu" l) mu' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with mu' := mu' } : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (DFrac.own 1)) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Channel_access_load_state {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (dq : DFrac) :
+noncomputable instance Channel_access_load_state {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (dq : DFrac) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"state" l) v.state' dq)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"state" l) v.state' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"state" l) v.state' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"state" l) v.state' dq)
       (typedPointsto l v dq) (typedPointsto l v dq) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Channel_access_store_state {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (state' : github_com.mit_pdos.perennial.goose.model.channel.offerState) :
+noncomputable instance Channel_access_store_state {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (state' : github_com.mit_pdos.perennial.goose.model.channel.offerState) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"state" l) v.state' (DFrac.own 1))
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"state" l) state' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with state' := state' } : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (DFrac.own 1)) :=
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"state" l) v.state' (DFrac.own 1))
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"state" l) state' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with state' := state' } : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (DFrac.own 1)) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Channel_access_load_buffer {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (dq : DFrac) :
+noncomputable instance Channel_access_load_buffer {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (dq : DFrac) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"buffer" l) v.buffer' dq)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"buffer" l) v.buffer' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"buffer" l) v.buffer' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"buffer" l) v.buffer' dq)
       (typedPointsto l v dq) (typedPointsto l v dq) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Channel_access_store_buffer {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (buffer' : GoSlice) :
+noncomputable instance Channel_access_store_buffer {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (buffer' : GoSlice) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"buffer" l) v.buffer' (DFrac.own 1))
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"buffer" l) buffer' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with buffer' := buffer' } : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (DFrac.own 1)) :=
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"buffer" l) v.buffer' (DFrac.own 1))
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"buffer" l) buffer' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with buffer' := buffer' } : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (DFrac.own 1)) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Channel_access_load_v {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (dq : DFrac) :
+noncomputable instance Channel_access_load_v {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (dq : DFrac) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"v" l) v.v' dq)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"v" l) v.v' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"v" l) v.v' dq)
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"v" l) v.v' dq)
       (typedPointsto l v dq) (typedPointsto l v dq) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Channel_access_store_v {T' : Type} [TypedPointsto (GF := GF) T'] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (v' : T') :
+noncomputable instance Channel_access_store_v {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (v' : «T#tp'») :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"v" l) v.v' (DFrac.own 1))
-      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel T') go!"v" l) v' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with v' := v' } : (github_com.mit_pdos.perennial.goose.model.channel.Channel T')) (DFrac.own 1)) :=
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"v" l) v.v' (DFrac.own 1))
+      (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'») go!"v" l) v' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with v' := v' } : (github_com.mit_pdos.perennial.goose.model.channel.Channel «T#tp'»)) (DFrac.own 1)) :=
  by
   solve_pointsto_access_struct
 

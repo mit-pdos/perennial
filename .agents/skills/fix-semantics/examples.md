@@ -1950,3 +1950,51 @@ value type's name), and a field read directly off a value of a generic type that
 
 **Why.** The user asked to fix #723 next, on a branch off #722's, and approved the plan (position names
 `_#i` through one function; tests including the type-assertion check against a wrong fix).
+
+## Case 61 — ACCEPTED: every type parameter's Lean binders are decorated (branch `goose-tparam-decorate/2026-12-09`, issues #724, #726)
+
+**Symptom.** Translation wrong (refused by Lean every time found, so incomplete, not unsound). A type
+parameter's Lean binders (`p : go.GoType`, `p' : Type`) are the only Lean binders a Go name becomes, and
+they captured names the translation uses unqualified where they are bound: the declaration's own name
+(`type Box[Box any]`: `Box.ty` resolved in the binder; #724), a field's projection (`type Box[A any]
+struct{ A A }`: the store instance's binder `A'` is the value type's; #726), a name goose's renaming tables
+give it (`loc`, printed `Loc`), names goose and proofgen write by themselves (`GoSlice`, `GoInterface`,
+`GoMap`, `GF`, `IntoValTyped`, `TypedPointsto`, `false`, the generated instances' own binders `x`, `y`),
+package types written out where the declaration does not name them (inferred type arguments, a promoted
+method's signature), and the first component of the package's own namespace (`github_com`).
+
+**Witness.** `type Box[Box any] struct{ X Box }`; `type Box[A any] struct{ A A }`; `type L[loc any]
+struct{ A loc; B *loc }`; `type G[GoSlice any] struct{ ... }`; `func F[Elem any](xs MySlice) { G(xs) }`
+with a package type `Elem` (each refused by Lean before, Code or GeneratedProof).
+
+**Taken.** `glang.TypeParamName(p, i)` is `p#tp` for every parameter (a blank one keeps `_#tp<i>`, Case 60),
+so the binders are `«p#tp»`, `«p#tp'»`: no Go identifier and no name goose writes otherwise contains `#`
+(a blank field's projection is `_#<i>`), so no binder captures anything, whatever the package declares or
+goose writes in the future. Before it, the axiomatized generic type's descriptor `opaque X.underlying : ∀
+(K V : go.GoType), go.GoType` was printed with unquoted names (`GenericTypeExpr`), which a decorated name
+(and a blank one, or one named like a Lean keyword) does not parse as: fixed in the commit before,
+with a test (`xpkgalias/dep`'s `Opq[_ any, T any]`, `OpqKw[def any]`). Regenerating changes the type
+parameters of every generic declaration (Perennial: 34 files outside goose's tests, `slices`, `maps`,
+`sync`, `sync/atomic`, `iter`, `internal/sync`, the channel model, ...; etcd-grove: 48 files, 6012 lines,
+each a rename), and no hand proof: Perennial's whole build and etcd-grove's (75049 jobs, at its pin with
+these goose changes) pass unchanged; no hand-written Lean names a generated type parameter (`(T := …)`).
+Cost: 0 goose branches, 0 semantics rules; one line of naming, four of quoting.
+
+Tests: glang unit tests (every binder quoted and with `#tp`, all distinct, over the renaming tables,
+keywords and blanks); `unittest/generics/captured_params.go` (own type and function name, fields named
+like parameters in named and unnamed structs, an unnamed struct type shared by two declarations, a
+package type mentioned through a call, a method signature, an inferred type argument and a promoted
+method, `loc`, `GoSlice` and `github_com`); semantics tests `testGenericCapturedParams` and
+`testGenericCapturedParamsDistinct`, proved.
+
+**Not taken.** Renaming only the parameters that would capture (branch `goose-tparam-capture/2026-12-09`,
+reviewed REWORK): it needs the list of names goose writes, generated from goose's string literals, and a
+per-declaration analysis of what each declaration mentions; the review found a regression (an unnamed
+struct type cached with one declaration's names) and three captures the analysis missed (inferred type
+arguments, promoted methods, the own namespace), and the list held words of messages and missed nothing
+only by luck of a sweep. A package-wide variant still needs the list. Inspecting the output and renaming
+afterwards: two-phase. Qualifying every name goose writes instead: changes nearly every generated file.
+
+**Why.** The user found the capture list ad hoc (the binders `x`, `y`, `l`, `v` especially), asked for the
+breakage of decorating every parameter on etcd-grove, accepted changing existing proofs if needed, and,
+none being needed, asked for it on a branch after #723's, explained to the maintainers for approval.

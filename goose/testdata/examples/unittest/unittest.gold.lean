@@ -3527,38 +3527,38 @@ noncomputable def float32Consts.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.float32)))) (Var "$res0")))))
 
 /-- go: float.go:75:6 -/
-noncomputable def float32ConstAt.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def float32ConstAt.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
-  (Let "$res1" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
-  (Let "$res2" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
+  (Let "$res1" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
+  (Let "$res2" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat T))) (Val offTie))
-  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedFloat T))) (Val #(mkRat (1152921573326323713 : Int) 1152921504606846976)))
-  (Let "$r2" (App (Val (GoInstruction (Convert go.untypedFloat T))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedFloat))) (Val offTie)))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat «T#tp»))) (Val offTie))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedFloat «T#tp»))) (Val #(mkRat (1152921573326323713 : Int) 1152921504606846976)))
+  (Let "$r2" (App (Val (GoInstruction (Convert go.untypedFloat «T#tp»))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedFloat))) (Val offTie)))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res2") (Var "$r2")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0")))))))))
-  (Pair (Pair (App (Val (GoInstruction (GoLoad T))) (Var "$res0")) (App (Val (GoInstruction (GoLoad T))) (Var "$res1"))) (App (Val (GoInstruction (GoLoad T))) (Var "$res2"))))))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (Pair (Pair (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0")) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res1"))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res2"))))))))
 
 /-- go: float.go:79:6 -/
-noncomputable def intConstAt.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def intConstAt.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Let "$res1" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat go.int64))) (Val bigIntegral))
   (Let "x" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat T))) (Val bigIntegral))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedFloat «T#tp»))) (Val bigIntegral))
   (Let "$r1" (App (Val (GoInstruction (GoLoad go.int64))) (Var "x"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -3567,10 +3567,10 @@ noncomputable def intConstAt.impl [GooseExts] [GoGlobalContext] (T : go.GoType) 
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0")))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "x") (Var "$r0"))))))))
-  (Pair (App (Val (GoInstruction (GoLoad T))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res1")))))))
+  (Pair (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res1")))))))
 
 /-- go: for_range.go:5:6 -/
 noncomputable def forRangeNoBinding.impl [GooseExts] [GoGlobalContext] : val :=
@@ -3646,12 +3646,12 @@ noncomputable def forRangeString.impl [GooseExts] [GoGlobalContext] : val :=
   (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.rune))) (Var "$res1")))))))))
 
 /-- go: generic_conversion.go:3:6 -/
-noncomputable def maybeConvert.impl [GooseExts] [GoGlobalContext] (A : go.GoType) : val :=
+noncomputable def maybeConvert.impl [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) : val :=
   (LamV "a"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "a" (App (Val (GoInstruction (GoAlloc A))) (Var "a"))
-  (Let "$r0" (App (Val (GoInstruction (Convert A go.uint32))) (App (Val (GoInstruction (GoLoad A))) (Var "a")))
+  (Let "a" (App (Val (GoInstruction (GoAlloc «A#tp»))) (Var "a"))
+  (Let "$r0" (App (Val (GoInstruction (Convert «A#tp» go.uint32))) (App (Val (GoInstruction (GoLoad «A#tp»))) (Var "a")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -3660,12 +3660,12 @@ noncomputable def maybeConvert.impl [GooseExts] [GoGlobalContext] (A : go.GoType
   (App (Val (GoInstruction (GoLoad go.uint32))) (Var "$res0")))))
 
 /-- go: generic_conversion.go:7:6 -/
-noncomputable def maybeConvertToInterface.impl [GooseExts] [GoGlobalContext] (A : go.GoType) : val :=
+noncomputable def maybeConvertToInterface.impl [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) : val :=
   (LamV "a"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "a" (App (Val (GoInstruction (GoAlloc A))) (Var "a"))
-  (Let "$r0" (App (Val (GoInstruction (Convert A go.any))) (App (Val (GoInstruction (GoLoad A))) (Var "a")))
+  (Let "a" (App (Val (GoInstruction (GoAlloc «A#tp»))) (Var "a"))
+  (Let "$r0" (App (Val (GoInstruction (Convert «A#tp» go.any))) (App (Val (GoInstruction (GoLoad «A#tp»))) (Var "a")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -3674,12 +3674,12 @@ noncomputable def maybeConvertToInterface.impl [GooseExts] [GoGlobalContext] (A 
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")))))
 
 /-- go: generic_conversion.go:11:6 -/
-noncomputable def maybeConvertToString.impl [GooseExts] [GoGlobalContext] (A : go.GoType) : val :=
+noncomputable def maybeConvertToString.impl [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) : val :=
   (LamV "a"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "a" (App (Val (GoInstruction (GoAlloc A))) (Var "a"))
-  (Let "$r0" (App (Val (GoInstruction (Convert A go.string))) (App (Val (GoInstruction (GoLoad A))) (Var "a")))
+  (Let "a" (App (Val (GoInstruction (GoAlloc «A#tp»))) (Var "a"))
+  (Let "$r0" (App (Val (GoInstruction (Convert «A#tp» go.string))) (App (Val (GoInstruction (GoLoad «A#tp»))) (Var "a")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -3688,12 +3688,12 @@ noncomputable def maybeConvertToString.impl [GooseExts] [GoGlobalContext] (A : g
   (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")))))
 
 /-- go: generic_conversion.go:15:6 -/
-noncomputable def maybeConvertFromString.impl [GooseExts] [GoGlobalContext] (A : go.GoType) : val :=
+noncomputable def maybeConvertFromString.impl [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) : val :=
   (LamV "a"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "a" (App (Val (GoInstruction (GoAlloc A))) (Var "a"))
-  (Let "$r0" (App (Val (GoInstruction (Convert A (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoLoad A))) (Var "a")))
+  (Let "a" (App (Val (GoInstruction (GoAlloc «A#tp»))) (Var "a"))
+  (Let "$r0" (App (Val (GoInstruction (Convert «A#tp» (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoLoad «A#tp»))) (Var "a")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -3717,18 +3717,18 @@ noncomputable def assert.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))
 
 /-- go: generic_conversion.go:25:6 -/
-noncomputable def nilConvert.impl [GooseExts] [GoGlobalContext] (A : go.GoType) : val :=
+noncomputable def nilConvert.impl [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) : val :=
   (LamV BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType A)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType A)))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «A#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType «A#tp»)))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "$r0" (Let "$v0" (Val UntypedNil)
-  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType A)))) (LiteralValue [(KeyedElement none (ElementExpression go.untypedNil (Var "$v0")))])))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType «A#tp»)))) (LiteralValue [(KeyedElement none (ElementExpression go.untypedNil (Var "$v0")))])))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.SliceType A)))) (Pair (Var "$res0") (Var "$r0")))))))
-  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType A)))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType «A#tp»)))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «A#tp»)))) (Var "$res0")))))
 
 /-- go: generic_conversion.go:29:6 -/
 noncomputable def genericConversions.impl [GooseExts] [GoGlobalContext] : val :=
@@ -9324,17 +9324,17 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   negUnderflowLiterals_unfold : FuncUnfold negUnderflowLiterals [] negUnderflowLiterals.impl
   takeFloat32_unfold : FuncUnfold takeFloat32 [] takeFloat32.impl
   float32Consts_unfold : FuncUnfold float32Consts [] float32Consts.impl
-  float32ConstAt_unfold : ∀ (T : go.GoType), FuncUnfold float32ConstAt [T] (float32ConstAt.impl T)
-  intConstAt_unfold : ∀ (T : go.GoType), FuncUnfold intConstAt [T] (intConstAt.impl T)
+  float32ConstAt_unfold : ∀ («T#tp» : go.GoType), FuncUnfold float32ConstAt [«T#tp»] (float32ConstAt.impl «T#tp»)
+  intConstAt_unfold : ∀ («T#tp» : go.GoType), FuncUnfold intConstAt [«T#tp»] (intConstAt.impl «T#tp»)
   forRangeNoBinding_unfold : FuncUnfold forRangeNoBinding [] forRangeNoBinding.impl
   forRangeOldVars_unfold : FuncUnfold forRangeOldVars [] forRangeOldVars.impl
   forRangeString_unfold : FuncUnfold forRangeString [] forRangeString.impl
-  maybeConvert_unfold : ∀ (A : go.GoType), FuncUnfold maybeConvert [A] (maybeConvert.impl A)
-  maybeConvertToInterface_unfold : ∀ (A : go.GoType), FuncUnfold maybeConvertToInterface [A] (maybeConvertToInterface.impl A)
-  maybeConvertToString_unfold : ∀ (A : go.GoType), FuncUnfold maybeConvertToString [A] (maybeConvertToString.impl A)
-  maybeConvertFromString_unfold : ∀ (A : go.GoType), FuncUnfold maybeConvertFromString [A] (maybeConvertFromString.impl A)
+  maybeConvert_unfold : ∀ («A#tp» : go.GoType), FuncUnfold maybeConvert [«A#tp»] (maybeConvert.impl «A#tp»)
+  maybeConvertToInterface_unfold : ∀ («A#tp» : go.GoType), FuncUnfold maybeConvertToInterface [«A#tp»] (maybeConvertToInterface.impl «A#tp»)
+  maybeConvertToString_unfold : ∀ («A#tp» : go.GoType), FuncUnfold maybeConvertToString [«A#tp»] (maybeConvertToString.impl «A#tp»)
+  maybeConvertFromString_unfold : ∀ («A#tp» : go.GoType), FuncUnfold maybeConvertFromString [«A#tp»] (maybeConvertFromString.impl «A#tp»)
   assert_unfold : FuncUnfold assert [] assert.impl
-  nilConvert_unfold : ∀ (A : go.GoType), FuncUnfold nilConvert [A] (nilConvert.impl A)
+  nilConvert_unfold : ∀ («A#tp» : go.GoType), FuncUnfold nilConvert [«A#tp»] (nilConvert.impl «A#tp»)
   genericConversions_unfold : FuncUnfold genericConversions [] genericConversions.impl
   foo_unfold : FuncUnfold foo [] foo.impl
   other_unfold : FuncUnfold other [] other.impl

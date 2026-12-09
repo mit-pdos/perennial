@@ -66,12 +66,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Assumptions]
 
-noncomputable instance Opq_typed_pointsto {«_#tp0'» : Type} [TypedPointsto (GF := GF) «_#tp0'»] {T' : Type} [TypedPointsto (GF := GF) T'] :
-    TypedPointsto (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Opq «_#tp0'» T') :=
+noncomputable instance Opq_typed_pointsto {«_#tp0'» : Type} [TypedPointsto (GF := GF) «_#tp0'»] {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] :
+    TypedPointsto (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Opq «_#tp0'» «T#tp'») :=
   sorry -- axiomatized type
 
-noncomputable instance Opq_into_val_typed («_#tp0» : go.GoType) {«_#tp0'» : Type} [ZeroVal «_#tp0'»] [TypedPointsto (GF := GF) «_#tp0'»] [IntoValTyped (GF := GF) «_#tp0'» «_#tp0»] (T : go.GoType) {T' : Type} [ZeroVal T'] [TypedPointsto (GF := GF) T'] [IntoValTyped (GF := GF) T' T] :
-    IntoValTypedUnderlying (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Opq «_#tp0'» T') (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Opq.underlying «_#tp0» T) :=
+noncomputable instance Opq_into_val_typed («_#tp0» : go.GoType) {«_#tp0'» : Type} [ZeroVal «_#tp0'»] [TypedPointsto (GF := GF) «_#tp0'»] [IntoValTyped (GF := GF) «_#tp0'» «_#tp0»] («T#tp» : go.GoType) {«T#tp'» : Type} [ZeroVal «T#tp'»] [TypedPointsto (GF := GF) «T#tp'»] [IntoValTyped (GF := GF) «T#tp'» «T#tp»] :
+    IntoValTypedUnderlying (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Opq «_#tp0'» «T#tp'») (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Opq.underlying «_#tp0» «T#tp») :=
   sorry -- axiomatized type
 
 end def_
@@ -85,12 +85,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.Assumptions]
 
-noncomputable instance OpqKw_typed_pointsto {def' : Type} [TypedPointsto (GF := GF) def'] :
-    TypedPointsto (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.OpqKw def') :=
+noncomputable instance OpqKw_typed_pointsto {«def#tp'» : Type} [TypedPointsto (GF := GF) «def#tp'»] :
+    TypedPointsto (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.OpqKw «def#tp'») :=
   sorry -- axiomatized type
 
-noncomputable instance OpqKw_into_val_typed («def» : go.GoType) {def' : Type} [ZeroVal def'] [TypedPointsto (GF := GF) def'] [IntoValTyped (GF := GF) def' «def»] :
-    IntoValTypedUnderlying (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.OpqKw def') (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.OpqKw.underlying «def») :=
+noncomputable instance OpqKw_into_val_typed («def#tp» : go.GoType) {«def#tp'» : Type} [ZeroVal «def#tp'»] [TypedPointsto (GF := GF) «def#tp'»] [IntoValTyped (GF := GF) «def#tp'» «def#tp»] :
+    IntoValTypedUnderlying (GF := GF) (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.OpqKw «def#tp'») (github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep.OpqKw.underlying «def#tp») :=
   sorry -- axiomatized type
 
 end def_
