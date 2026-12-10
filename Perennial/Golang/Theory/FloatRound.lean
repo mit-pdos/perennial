@@ -17,7 +17,11 @@ Rounding to `float64` between representable bounds, and the exact conversion of 
   untyped integer `n` (`wp_float64_to_integer_inrange`, `float64_to_integer_expr_of_fits`, and
   their `float32` versions), the spec of `int64(x)` (`wp_float64_to_int64`), and the truncation
   of `Ceil`'s result (`float64Trunc_ceil`), with `int64(math.Ceil(d.Seconds()))`'s bounds
-  (`float64Trunc_ceil_seconds`).
+  (`float64Trunc_ceil_seconds`), and its exact value `⌈d / 10⁹⌉` for `0 ≤ d < 2 ^ 53`
+  (`float64Trunc_ceil_seconds_exact`);
+* **rounding does not go down past half a spacing** (`round_gt`): a `q` more than `2 ^ (j - 1)`
+  above a multiple `a` of `2 ^ j`, where the spacing is at most `2 ^ j`, rounds above `a`; its form
+  for a `float64` sum, `float64Add_gt` (`Duration.Seconds` is strictly above `sec` when `nsec ≠ 0`).
 -/
 module
 
@@ -417,6 +421,128 @@ theorem float64Add_between_int {x y f : w64} {sx sy : Bool} {mx my : Rat}
     rw [hr] at hf
     exact ⟨s, m, decode_of_encodes_rep hrep hf, hm1, hm2⟩
 
+/-! ## Rounding strictly above a grid point -/
+
+/-- A rational more than half above an integer `n` rounds to at least `n + 1`. -/
+theorem roundHalfEven_gt_half {x : Rat} {n : Nat} (h : (n : Rat) + 1 / 2 < x) :
+    n + 1 ≤ roundHalfEven x := by
+  have hn : (n : Rat) ≤ x := by
+    have : (0 : Rat) ≤ 1 / 2 := by decide +kernel
+    grind
+  have hf : (n : Int) ≤ x.floor := Rat.le_floor_iff.mpr (by rw [intCast_natCast]; exact hn)
+  unfold roundHalfEven
+  simp only
+  by_cases hfn : x.floor = (n : Int)
+  · split
+    · rename_i hc
+      exfalso
+      rw [hfn, intCast_natCast] at hc
+      have h2 : (1 : Rat) / 2 < x - (n : Rat) := by grind
+      rcases hc with hc | ⟨hc, -⟩
+      · exact Rat.not_lt.mpr (Rat.le_of_lt h2) hc
+      · rw [hc] at h2; exact Rat.lt_irrefl h2
+    · omega
+  · split <;> omega
+
+/-- **Rounding to nearest does not round down past half a spacing.** If `q` is more than
+`2 ^ (j - 1)` above `a = A * 2 ^ j` (a point of the grid of spacing `2 ^ j`, `j ≥ -1074`) and
+below `2 ^ (j + 53)` (where the format's spacing is at most `2 ^ j`), its rounding is above
+`a`. -/
+theorem round_gt (s : Bool) {q : Rat} {A : Nat} {j : Int} (hj : -1074 ≤ j)
+    (h1 : (A : Rat) * pow2 j + pow2 (j - 1) < q) (h2 : q < pow2 (j + 53)) {r : Rat}
+    (hr : binary64.round s q = .finite s r) : (A : Rat) * pow2 j < r := by
+  have hq : 0 < q := by
+    have := pow2_pos (j - 1)
+    have : (0 : Rat) ≤ (A : Rat) * pow2 j := Rat.mul_nonneg Rat.natCast_nonneg (Format.pow2_nonneg _)
+    grind
+  obtain ⟨hL1, hL2⟩ := floorLog2_spec hq
+  unfold Format.round at hr
+  simp only [binary64.t_eq, binary64.emin_eq, binary64.emax_eq] at hr
+  rw [show ((52 : Nat) : Int) = 52 by rfl] at hr
+  generalize hL : floorLog2 q = L at hL1 hL2 hr
+  have hLj : L < j + 53 := pow2_lt_pow2_iff.mp (rle_lt hL1 h2)
+  generalize he : max L (-1022) = e at hr
+  obtain ⟨k, hk⟩ : ∃ k : Nat, (k : Int) = j + 52 - e := ⟨(j + 52 - e).toNat, by omega⟩
+  generalize hM : roundHalfEven (q * pow2 (52 - e)) = M at hr
+  split at hr
+  · simp only [FloatValue.finite.injEq] at hr
+    obtain ⟨-, rfl⟩ := hr
+    have hP := pow2_pos (52 - e)
+    have hu := pow2_pos (e - 52)
+    have hjk : pow2 j * pow2 (52 - e) = ((2 ^ k : Nat) : Rat) := by
+      rw [← pow2_add, ← pow2_natCast, hk]; congr 1; omega
+    have hhalf : 2 * pow2 (j - 1) = pow2 j := by
+      rw [← pow2_succ]; congr 1; omega
+    -- the scaled value is more than half above `A * 2 ^ k`
+    have hX : ((A : Nat) : Rat) * ((2 ^ k : Nat) : Rat) + ((2 ^ k : Nat) : Rat) / 2 <
+        q * pow2 (52 - e) := by
+      have h := Rat.mul_lt_mul_of_pos_right h1 hP
+      have e1 : ((A : Rat) * pow2 j + pow2 (j - 1)) * pow2 (52 - e) =
+          (A : Rat) * ((2 ^ k : Nat) : Rat) + ((2 ^ k : Nat) : Rat) / 2 := by
+        rw [← hjk, ← hhalf]; grind
+      rwa [e1] at h
+    have hM1 : A * 2 ^ k + 1 ≤ M := by
+      rcases Nat.eq_zero_or_pos k with h0 | hpos
+      · subst h0
+        have : ((A : Nat) : Rat) + 1 / 2 < q * pow2 (52 - e) := by
+          have h' : ((2 ^ 0 : Nat) : Rat) = 1 := by decide
+          rw [h'] at hX; grind
+        have := hM ▸ roundHalfEven_gt_half this
+        simp only [Nat.pow_zero, Nat.mul_one]
+        omega
+      · obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+        have h2k : ((2 ^ (k' + 1) : Nat) : Rat) = 2 * ((2 ^ k' : Nat) : Rat) := by
+          rw [Nat.pow_succ, Nat.mul_comm, Rat.natCast_mul, Rat.natCast_ofNat]
+        have : ((A * 2 ^ (k' + 1) + 2 ^ k' : Nat) : Rat) ≤ q * pow2 (52 - e) := by
+          rw [h2k] at hX
+          rw [Rat.natCast_add, Rat.natCast_mul, h2k]
+          grind
+        have := hM ▸ roundHalfEven_ge this
+        have : 1 ≤ 2 ^ k' := Nat.one_le_two_pow
+        omega
+    have hMr : (((A * 2 ^ k : Nat) : Rat) + 1) * pow2 (e - 52) ≤ (M : Rat) * pow2 (e - 52) :=
+      Rat.mul_le_mul_of_nonneg_right (by exact_mod_cast hM1) (Rat.le_of_lt hu)
+    have hAj : (A : Rat) * pow2 j = ((A * 2 ^ k : Nat) : Rat) * pow2 (e - 52) := by
+      rw [show j = (k : Int) + (e - 52) by omega, pow2_add, pow2_natCast, Rat.natCast_mul,
+        Rat.mul_assoc]
+    rw [hAj]
+    grind
+  · cases hr
+
+/-- **A sum above an integer by more than half the spacing there.** If the exact sum `S` of two
+finite `float64`s is more than `2 ^ (j - 1)` above `A * 2 ^ j` (`j ≥ -1074`), below `2 ^ (j + 53)`,
+and at most an integer `B ≤ 2 ^ 53`, the value of their `float64` sum is above `A * 2 ^ j`. -/
+theorem float64Add_gt {x y f : w64} {sx sy : Bool} {mx my : Rat}
+    (hx : binary64.decode x = .finite sx mx) (hy : binary64.decode y = .finite sy my)
+    (hf : float64Encodes (float64Add x y) f) {A B : Nat} {j : Int} (hj : -1074 ≤ j)
+    (hB : B ≤ 2 ^ 53)
+    (h1 : (A : Rat) * pow2 j + pow2 (j - 1) < signed sx mx + signed sy my)
+    (h2 : signed sx mx + signed sy my < pow2 (j + 53))
+    (h3 : signed sx mx + signed sy my ≤ (B : Rat)) :
+    ∃ s m, binary64.decode f = .finite s m ∧ (A : Rat) * pow2 j < signed s m := by
+  have hS : 0 < signed sx mx + signed sy my := by
+    have := pow2_pos (j - 1)
+    have : (0 : Rat) ≤ (A : Rat) * pow2 j := Rat.mul_nonneg Rat.natCast_nonneg (Format.pow2_nonneg _)
+    grind
+  unfold float64Add at hf
+  rw [Format.add_unseal] at hf
+  unfold Format.addDef at hf
+  rw [hx, hy] at hf
+  simp only [Format.addValue] at hf
+  split at hf
+  · rename_i h0
+    exfalso
+    rw [← h0] at hS
+    exact Rat.lt_irrefl hS
+  · unfold Format.roundRat at hf
+    have hn : ¬ (signed sx mx + signed sy my < 0) := Rat.not_lt.mpr (Rat.le_of_lt hS)
+    simp only [hn, decide_false, ↓reduceIte] at hf
+    obtain ⟨r, hr, hrep, -, -⟩ :=
+      round_between false rep_zero (rep_natCast_le hB) (Rat.le_of_lt hS) h3
+    rw [hr] at hf
+    refine ⟨false, r, decode_of_encodes_rep hrep hf, ?_⟩
+    exact round_gt false hj h1 h2 hr
+
 end ieee754
 
 
@@ -623,6 +749,34 @@ theorem float64Trunc_ceil_seconds {d : Int} {f y : w64} {s : Bool} {m : Rat}
     rw [hq, Rat.ceil_intCast]
     omega
   · omega
+
+/-- **`int64(math.Ceil(d.Seconds()))` is `⌈d / 10⁹⌉` for `0 ≤ d < 2 ^ 53`.** With
+`time.Duration.Seconds`'s spec (`f` of value between `sec = d / 10⁹` and `sec + 1`, exactly `sec`
+when `d` is a whole number of seconds, and strictly above `sec` otherwise, as it is below
+`2 ^ 53`), the truncation of `Ceil(f)` (`decode y = (decode f).ceil`) is the ceiling
+`(d + 999999999) / 10⁹` (so `int64(y)` is `W64` of it, `wp_float64_to_int64`). -/
+theorem float64Trunc_ceil_seconds_exact {d : Int} {f y : w64} {s : Bool} {m : Rat}
+    (hd : 0 ≤ d) (hf : binary64.decode f = .finite s m)
+    (h2 : signed s m ≤ ((d.tdiv 1000000000 : Int) : Rat) + 1)
+    (h3 : d.tmod 1000000000 = 0 → signed s m = ((d.tdiv 1000000000 : Int) : Rat))
+    (h4 : d.tmod 1000000000 ≠ 0 → ((d.tdiv 1000000000 : Int) : Rat) < signed s m)
+    (hy : binary64.decode y = (binary64.decode f).ceil) :
+    float64Trunc y = some ((d + 999999999) / 1000000000) := by
+  rw [float64Trunc_ceil hf hy]
+  congr 1
+  have hdiv : d.tdiv 1000000000 = d / 1000000000 := Int.tdiv_eq_ediv_of_nonneg hd
+  have hmod : d.tmod 1000000000 = d % 1000000000 := Int.tmod_eq_emod_of_nonneg hd
+  by_cases hr : d % 1000000000 = 0
+  · rw [h3 (by rw [hmod]; exact hr), Rat.ceil_intCast]
+    omega
+  · have hlt := h4 (by rw [hmod]; exact hr)
+    have hc1 : d.tdiv 1000000000 < (signed s m).ceil := by
+      have : (((d.tdiv 1000000000 : Int)) : Rat) < (((signed s m).ceil : Int) : Rat) :=
+        rlt_le hlt Rat.le_ceil
+      exact Rat.intCast_lt_intCast.mp this
+    have hc2 : (signed s m).ceil ≤ d.tdiv 1000000000 + 1 := by
+      rw [Rat.ceil_le_iff, Rat.intCast_add, Rat.intCast_one]; exact h2
+    omega
 
 end ieee754
 

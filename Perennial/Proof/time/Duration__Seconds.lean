@@ -27,7 +27,9 @@ theorem decode_1e9 : binary64.decode (W64 4741671816366391296) = .finite false 1
   decide +kernel
 
 /-- `Seconds`'s value: with `sec = d / 1e9` and `nsec = d % 1e9`, `float64(sec) + float64(nsec)/1e9`
-is finite and within one of `sec`, toward `d`'s sign, and exactly `sec` if `nsec = 0`. -/
+is finite and within one of `sec`, toward `d`'s sign, and exactly `sec` if `nsec = 0`; strictly
+above `sec` if `0 < nsec` and `d < 2 ^ 53` (then `sec < 2 ^ 24`, where the spacing of the floats is at
+most `2 ^ -29`, and the rounded `nsec / 1e9 ≥ 1e-9` is more than half of it: `float64Add_gt`). -/
 theorem value (d q f : w64)
     (Hq : float64Encodes
       (float64Div (int64ToFloat64 (BitVec.srem d (W64 1000000000))) (W64 4741671816366391296)) q)
@@ -38,7 +40,9 @@ theorem value (d q f : w64)
       (sint.Z d < 0 → (((sint.Z d).tdiv 1000000000 : Int) : Rat) - 1 ≤ signed s m ∧
         signed s m ≤ (((sint.Z d).tdiv 1000000000 : Int) : Rat)) ∧
       ((sint.Z d).tmod 1000000000 = 0 →
-        signed s m = (((sint.Z d).tdiv 1000000000 : Int) : Rat)) := by
+        signed s m = (((sint.Z d).tdiv 1000000000 : Int) : Rat)) ∧
+      (0 ≤ sint.Z d → sint.Z d < 2 ^ 53 → (sint.Z d).tmod 1000000000 ≠ 0 →
+        (((sint.Z d).tdiv 1000000000 : Int) : Rat) < signed s m) := by
   have hc : (W64 1000000000).toInt = 1000000000 := by decide +kernel
   have hsec : (BitVec.sdiv d (W64 1000000000)).toInt = d.toInt.tdiv 1000000000 := by
     rw [BitVec.toInt_sdiv_of_ne_or_ne _ _ (Or.inr (by decide +kernel)), hc]
@@ -144,7 +148,7 @@ theorem value (d q f : w64)
     simp only [FloatValue.finite.injEq] at hf'
     obtain ⟨rfl, rfl⟩ := hf'
     exact ⟨b1, b2⟩
-  refine ⟨s, m, hfm, fun h => ?_, fun h => ?_, fun h => ?_⟩
+  refine ⟨s, m, hfm, fun h => ?_, fun h => ?_, fun h => ?_, fun h hlt hR0 => ?_⟩
   · obtain ⟨hv1, hv2'⟩ := hv2.1 (hRs.1 h)
     have := hval Q (Q + 1) (by omega) (by omega) (Or.inl (hQs1 h)) (by grind) (by push_cast; grind)
     push_cast at this
@@ -156,6 +160,50 @@ theorem value (d q f : w64)
   · have hv0 := hv2.2.2 h
     have := hval Q Q (by omega) (by omega) (by omega) (by grind) (by grind)
     exact Rat.le_antisymm this.2 this.1
+  · -- `0 < nsec` and `sec < 2 ^ 24`: the sum is more than half the spacing `2 ^ -29` above `sec`
+    have hRp : 0 < R := by have := hRs.1 h; omega
+    have hQ0 : 0 ≤ Q := hQs1 h
+    have hQ24 : Q + 1 < 2 ^ 24 := by omega
+    -- `nsec / 1e9 ≥ 1e-9` rounds to at least `2 ^ -30 + 2 ^ -60`
+    have hrepc : binary64.Rep (((2 ^ 30 + 1 : Nat) : Rat) * pow2 (-60)) :=
+      ⟨2 ^ 30 + 1, -60, by decide, by omega, by omega, rfl⟩
+    have hcle : ((2 ^ 30 + 1 : Nat) : Rat) * pow2 (-60) ≤ ((R.natAbs : Nat) : Rat) / 1000000000 := by
+      have h1R : ((1 : Nat) : Rat) ≤ ((R.natAbs : Nat) : Rat) := by
+        exact_mod_cast (show 1 ≤ R.natAbs by omega)
+      have hc : ((2 ^ 30 + 1 : Nat) : Rat) * pow2 (-60) ≤ ((1 : Nat) : Rat) * (1000000000 : Rat)⁻¹ := by
+        decide +kernel
+      rw [Rat.div_def]
+      exact Rat.le_trans hc (Rat.mul_le_mul_of_nonneg_right h1R hinv)
+    obtain ⟨r3, hr3, -, hc3, -⟩ := round_between (decide (R < 0) ^^ false) hrepc
+      (binary64.rep_natCast (n := 1) (by decide)) hcle hnR1
+    rw [hr2] at hr3
+    simp only [FloatValue.finite.injEq] at hr3
+    obtain ⟨-, rfl⟩ := hr3
+    have hvc : ((2 ^ 30 + 1 : Nat) : Rat) * pow2 (-60) ≤ v := by
+      rw [← hv, decide_eq_false (show ¬ R < 0 by omega)]
+      exact hc3
+    have hv1 : v ≤ 1 := (hv2.1 (hRs.1 h)).2
+    have hA : ((Q.toNat * 2 ^ 29 : Nat) : Rat) * pow2 (-29) = (Q : Rat) := by
+      have hQn : ((Q.toNat : Nat) : Rat) = (Q : Rat) := by
+        rw [← intCast_natCast, Int.toNat_of_nonneg hQ0]
+      rw [Rat.natCast_mul, hQn, ← pow2_natCast, Rat.mul_assoc, ← pow2_add,
+        show ((29 : Nat) : Int) + -29 = 0 by rfl, pow2_zero, Rat.mul_one]
+    have hQ1 : (((Q + 1).toNat : Nat) : Rat) = (Q : Rat) + 1 := by
+      rw [← intCast_natCast, Int.toNat_of_nonneg (by omega), Rat.intCast_add, Rat.intCast_one]
+    have hQ24' : (Q : Rat) + 1 < pow2 (-29 + 53) := by
+      have e : pow2 (-29 + 53) = ((2 ^ 24 : Int) : Rat) := by decide +kernel
+      rw [e, ← Rat.intCast_one, ← Rat.intCast_add]
+      exact Rat.intCast_lt_intCast.mpr hQ24
+    have hhalf : pow2 (-29 - 1) < ((2 ^ 30 + 1 : Nat) : Rat) * pow2 (-60) := by decide +kernel
+    obtain ⟨s', m', hf', hlt'⟩ := float64Add_gt hd1 hdq Hf (A := Q.toNat * 2 ^ 29)
+      (B := (Q + 1).toNat) (j := -29) (by omega) (by omega)
+      (by rw [signed_natAbs, hv, hA]; grind)
+      (by rw [signed_natAbs, hv]; grind)
+      (by rw [signed_natAbs, hv, hQ1]; grind)
+    rw [hfm] at hf'
+    simp only [FloatValue.finite.injEq] at hf'
+    obtain ⟨rfl, rfl⟩ := hf'
+    rwa [hA] at hlt'
 
 end time.Duration.Seconds
 
