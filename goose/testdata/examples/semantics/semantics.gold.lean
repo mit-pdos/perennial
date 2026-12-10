@@ -790,6 +790,12 @@ noncomputable def testBreakTypeSwitch [GooseExts] [GoGlobalContext] : GoString :
 noncomputable def testTypeSwitchLastType [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testTypeSwitchLastType"
 
+noncomputable def testTypeSwitchDefaultVar [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testTypeSwitchDefaultVar"
+
+noncomputable def testTypeSwitchDefaultShadow [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testTypeSwitchDefaultShadow"
+
 noncomputable def testBreakSelect [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testBreakSelect"
 
@@ -3767,7 +3773,112 @@ noncomputable def testTypeSwitchLastType.impl [GooseExts] [GoGlobalContext] : va
   (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
-/-- go: control_flow.go:123:6 -/
+/-- A type-switch default clause binds the switch variable with the guard expression's type and value.
+
+    go: control_flow.go:124:6 -/
+noncomputable def testTypeSwitchDefaultVar.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.any))) (Val #(W64 7)))
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$y" (App (Val (GoInstruction (GoLoad go.any))) (Var "y"))
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 go.int))) (Var "$y"))
+  (Let "$x" (Fst (Var "__p"))
+  (Let "$ok" (Snd (Var "__p"))
+  (If (Var "$ok")
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.int))) (Var "$x"))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (Var "$y"))
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 go.uint64))) (App (Val (GoInstruction (GoLoad go.any))) (Var "x")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok")) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (Val #(W64 7)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "v") (Var "$r0"))))))))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "y") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- A type-switch default clause allocates a fresh variable, shadowing any outer variable of the same name.
+
+    go: control_flow.go:136:6 -/
+noncomputable def testTypeSwitchDefaultShadow.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (Convert go.string go.any))) (Val #(go!"outer")))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.any))) (Val #(W64 7)))
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 go.string))) (App (Val (GoInstruction (GoLoad go.any))) (Var "x")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok")) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(go!"outer")))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r0"))))))))))))))
+  (Let "$y" (App (Val (GoInstruction (GoLoad go.any))) (Var "y"))
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 go.int))) (Var "$y"))
+  (Let "$x" (Fst (Var "__p"))
+  (Let "$ok" (Snd (Var "__p"))
+  (If (Var "$ok")
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.int))) (Var "$x"))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (Var "$y"))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.any))) (Val #(W64 123)))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
+  (App (Val doExecute)
+  (Var "$r0")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0")))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "y") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: control_flow.go:150:6 -/
 noncomputable def testBreakSelect.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -3821,7 +3932,7 @@ noncomputable def testBreakSelect.impl [GooseExts] [GoGlobalContext] : val :=
 
 /-- an empty block does not end the statements after it
 
-    go: control_flow.go:141:6 -/
+    go: control_flow.go:168:6 -/
 noncomputable def testEmptyBlock.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -18983,6 +19094,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testFallthroughBreak_unfold : FuncUnfold testFallthroughBreak [] testFallthroughBreak.impl
   testBreakTypeSwitch_unfold : FuncUnfold testBreakTypeSwitch [] testBreakTypeSwitch.impl
   testTypeSwitchLastType_unfold : FuncUnfold testTypeSwitchLastType [] testTypeSwitchLastType.impl
+  testTypeSwitchDefaultVar_unfold : FuncUnfold testTypeSwitchDefaultVar [] testTypeSwitchDefaultVar.impl
+  testTypeSwitchDefaultShadow_unfold : FuncUnfold testTypeSwitchDefaultShadow [] testTypeSwitchDefaultShadow.impl
   testBreakSelect_unfold : FuncUnfold testBreakSelect [] testBreakSelect.impl
   testEmptyBlock_unfold : FuncUnfold testEmptyBlock [] testEmptyBlock.impl
   literalCast_unfold : FuncUnfold literalCast [] literalCast.impl
@@ -19492,6 +19605,8 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testFallthroughBreak_unfold
   Assumptions.testBreakTypeSwitch_unfold
   Assumptions.testTypeSwitchLastType_unfold
+  Assumptions.testTypeSwitchDefaultVar_unfold
+  Assumptions.testTypeSwitchDefaultShadow_unfold
   Assumptions.testBreakSelect_unfold
   Assumptions.testEmptyBlock_unfold
   Assumptions.literalCast_unfold

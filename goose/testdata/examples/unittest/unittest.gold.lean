@@ -1198,6 +1198,9 @@ noncomputable def multiTypeSwitch [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def multiTypeSwitchLast [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.multiTypeSwitchLast"
 
+noncomputable def defaultVarTypeSwitch [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.defaultVarTypeSwitch"
+
 noncomputable def variadicFunc [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.variadicFunc"
 
@@ -7023,13 +7026,14 @@ noncomputable def fancyTypeSwitch.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.any))) (Var "$y"))
   (Let "$r0" (Val #(W64 3))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "z"))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "r") (Var "$r0")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "z") (Var "$r0"))))))))))))))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "z") (Var "$r0")))))))))))))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "z") (Var "$r0")))))))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
@@ -7097,6 +7101,33 @@ noncomputable def multiTypeSwitchLast.impl [GooseExts] [GoGlobalContext] : val :
   (App (Val doExecute)
   (Val #())))))))))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
+
+/-- go: type_switch.go:62:6 -/
+noncomputable def defaultVarTypeSwitch.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "y"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.any))) (Var "y"))
+  (Let "$y" (App (Val (GoInstruction (GoLoad go.any))) (Var "y"))
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 go.int))) (Var "$y"))
+  (Let "$x" (Fst (Var "__p"))
+  (Let "$ok" (Snd (Var "__p"))
+  (If (Var "$ok")
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.int))) (Var "$x"))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.int go.any))) (App (Val (GoInstruction (GoLoad go.int))) (Var "x")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (Var "$y"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0"))))))))))))))
+  (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")))))
 
 /-- go: varargs.go:3:6 -/
 noncomputable def variadicFunc.impl [GooseExts] [GoGlobalContext] : val :=
@@ -9477,6 +9508,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   fancyTypeSwitch_unfold : FuncUnfold fancyTypeSwitch [] fancyTypeSwitch.impl
   multiTypeSwitch_unfold : FuncUnfold multiTypeSwitch [] multiTypeSwitch.impl
   multiTypeSwitchLast_unfold : FuncUnfold multiTypeSwitchLast [] multiTypeSwitchLast.impl
+  defaultVarTypeSwitch_unfold : FuncUnfold defaultVarTypeSwitch [] defaultVarTypeSwitch.impl
   variadicFunc_unfold : FuncUnfold variadicFunc [] variadicFunc.impl
   testVariadicCall_unfold : FuncUnfold testVariadicCall [] testVariadicCall.impl
   returnMultiple_unfold : FuncUnfold returnMultiple [] returnMultiple.impl
@@ -9787,6 +9819,7 @@ attribute [instance] Assumptions.Foo_instance
   Assumptions.fancyTypeSwitch_unfold
   Assumptions.multiTypeSwitch_unfold
   Assumptions.multiTypeSwitchLast_unfold
+  Assumptions.defaultVarTypeSwitch_unfold
   Assumptions.variadicFunc_unfold
   Assumptions.testVariadicCall_unfold
   Assumptions.returnMultiple_unfold

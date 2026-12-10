@@ -2558,6 +2558,15 @@ func (ctx *Ctx) typeSwitchStmt(s *ast.TypeSwitchStmt, cont glang.Expr) (e glang.
 	for _, c := range s.Body.List {
 		if c := c.(*ast.CaseClause); c.List == nil {
 			e = ctx.stmtList(c.Body, nil)
+			if x != nil {
+				e = glang.LetExpr{
+					Names: []string{x.Name},
+					ValExpr: glang.NewCallExpr(glang.VerbatimExpr("GoAlloc"),
+						ctx.glangType(y, ctx.typeOf(y)),
+						glang.IdentExpr("$y")),
+					Cont: e,
+				}
+			}
 			break
 		}
 	}

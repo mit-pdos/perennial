@@ -3926,6 +3926,7 @@ noncomputable def pp.printArg.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.any))) (Pair (App (Val (GoInstruction (StructFieldRef pp.ty go!"arg"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pp.ty)))) (Var "p"))) (Var "$r0"))))))
   (App (Val doExecute)
   (Val #())))))
+  (Let "f" (App (Val (GoInstruction (GoAlloc go.any))) (Var "$y"))
   (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.rune))) (Var "verb"))
   (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pp.ty) go!"handleMethods"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pp.ty)))) (Var "p"))) (Var "$a0"))))
   (App (Val doExecute)
@@ -3935,7 +3936,7 @@ noncomputable def pp.printArg.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$a2" (Val #(W64 0))
   (App (App (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pp.ty) go!"printValue"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pp.ty)))) (Var "p"))) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))
   (App (Val doExecute)
-  (Val #()))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  (Val #())))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
   (Let "$sw" (App (Val (GoInstruction (GoLoad go.rune))) (Var "verb"))
   (If (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (Var "$sw") (Val #(W32 84))))
   (App (App (Val exceptionSeq) (Lam BAnon

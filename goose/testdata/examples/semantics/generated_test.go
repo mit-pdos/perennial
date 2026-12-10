@@ -195,6 +195,14 @@ func (suite *GoTestSuite) TestTypeSwitchLastType() {
 	suite.Equal(true, testTypeSwitchLastType())
 }
 
+func (suite *GoTestSuite) TestTypeSwitchDefaultVar() {
+	suite.Equal(true, testTypeSwitchDefaultVar())
+}
+
+func (suite *GoTestSuite) TestTypeSwitchDefaultShadow() {
+	suite.Equal(true, testTypeSwitchDefaultShadow())
+}
+
 func (suite *GoTestSuite) TestBreakSelect() {
 	suite.Equal(true, testBreakSelect())
 }

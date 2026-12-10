@@ -58,3 +58,12 @@ func multiTypeSwitchLast(x any) int {
 	}
 	return 0
 }
+
+func defaultVarTypeSwitch(y any) any {
+	switch x := y.(type) {
+	case int:
+		return x
+	default:
+		return x
+	}
+}

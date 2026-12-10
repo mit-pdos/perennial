@@ -1842,13 +1842,14 @@ noncomputable def value.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))
+  (Let "ctx" (App (Val (GoInstruction (GoAlloc Context.ty))) (Var "$y"))
   (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
   (App (App (Val (GoInstruction (MethodResolve Context.ty go!"Value"))) (App (Val (GoInstruction (GoLoad Context.ty))) (Var "c"))) (Var "$a0")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0"))))))))))))))))))))))))))))
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))))))))))))))))))))))))
   (Lam BAnon
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))

@@ -146,6 +146,8 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTwoCells
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeAssertionInterface
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchComplex
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchDefaultShadow
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchDefaultVar
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchLastType
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypedComplement
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testU32Len
@@ -611,6 +613,12 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testT
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testTypeSwitchComplex : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchComplex.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchComplex.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testTypeSwitchDefaultShadow : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchDefaultShadow.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchDefaultShadow.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testTypeSwitchDefaultVar : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchDefaultVar.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchDefaultVar.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testTypeSwitchLastType : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchLastType.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testTypeSwitchLastType.wp_proof

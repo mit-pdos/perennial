@@ -120,6 +120,33 @@ func testTypeSwitchLastType() bool {
 	return false
 }
 
+// A type-switch default clause binds the switch variable with the guard expression's type and value.
+func testTypeSwitchDefaultVar() bool {
+	var y any = uint64(7)
+	switch x := y.(type) {
+	case int:
+		return false
+	default:
+		v, ok := x.(uint64)
+		return ok && v == 7
+	}
+}
+
+// A type-switch default clause allocates a fresh variable, shadowing any outer variable of the same name.
+func testTypeSwitchDefaultShadow() bool {
+	var x any = "outer"
+	var y any = uint64(7)
+	switch x := y.(type) {
+	case int:
+		return false
+	default:
+		x = uint64(123)
+		_ = x
+	}
+	s, ok := x.(string)
+	return ok && s == "outer"
+}
+
 func testBreakSelect() bool {
 	c := make(chan uint64, 1)
 	var n uint64
