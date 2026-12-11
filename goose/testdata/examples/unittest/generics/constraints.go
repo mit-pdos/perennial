@@ -33,3 +33,23 @@ func RangeDerefArray[A ~[3]int](q *A) int {
 	}
 	return n
 }
+
+type ComparableOnly interface {
+	comparable
+}
+
+type ComparableObject interface {
+	comparable
+	Name() string
+}
+
+type ComparableSubObject interface {
+	ComparableObject
+	ID() uint64
+}
+
+type ComparableAlias = comparable
+
+func EqualWithComparable[T ComparableObject](a, b T) bool {
+	return a == b && a.Name() == b.Name()
+}

@@ -363,6 +363,10 @@ func (suite *GoTestSuite) TestGenericConvertTypeParams() {
 	suite.Equal(true, testGenericConvertTypeParams())
 }
 
+func (suite *GoTestSuite) TestComparableInterface() {
+	suite.Equal(true, testComparableInterface())
+}
+
 func (suite *GoTestSuite) TestGenericRenamedParams() {
 	suite.Equal(true, testGenericRenamedParams())
 }

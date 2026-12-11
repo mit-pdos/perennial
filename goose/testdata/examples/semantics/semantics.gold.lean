@@ -139,6 +139,26 @@ noncomputable def capturedLoc.ty [GooseExts] [GoGlobalContext] («loc#tp» : go.
 
 attribute [irreducible] capturedLoc.ty
 
+noncomputable def comparableOnly.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.comparableOnly" [])
+
+attribute [irreducible] comparableOnly.ty
+
+noncomputable def comparableObject.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.comparableObject" [])
+
+attribute [irreducible] comparableObject.ty
+
+noncomputable def comparableSubObject.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.comparableSubObject" [])
+
+attribute [irreducible] comparableSubObject.ty
+
+noncomputable def namedObject.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.namedObject" [])
+
+attribute [irreducible] namedObject.ty
+
 noncomputable def renamedParams.ty [GooseExts] [GoGlobalContext] («Val#tp» : go.GoType) («T#tp» : go.GoType) («Index#tp» : go.GoType) : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.renamedParams" [«Val#tp», «T#tp», «Index#tp»])
 
@@ -986,6 +1006,18 @@ noncomputable def genericConvertTP [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def testGenericConvertTypeParams [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testGenericConvertTypeParams"
+
+noncomputable def sameComparable [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.sameComparable"
+
+noncomputable def sameComparableObject [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.sameComparableObject"
+
+noncomputable def sameComparableSubObject [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.sameComparableSubObject"
+
+noncomputable def testComparableInterface [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testComparableInterface"
 
 noncomputable def testGenericRenamedParams [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testGenericRenamedParams"
@@ -6043,6 +6075,142 @@ noncomputable def testGenericConvertTypeParams.impl [GooseExts] [GoGlobalContext
   (Val #()))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: generic_interface.go:70:22 -/
+noncomputable def namedObject.Name.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "n"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "n" (App (Val (GoInstruction (GoAlloc namedObject.ty))) (Var "n"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.string))) (App (Val (GoInstruction (StructFieldRef namedObject.ty go!"name"))) (Var "n")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))
+
+/-- go: generic_interface.go:74:23 -/
+noncomputable def namedObject.ID.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "n"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "n" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType namedObject.ty)))) (Var "n"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef namedObject.ty go!"id"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType namedObject.ty)))) (Var "n"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0"))))))
+
+/-- go: generic_interface.go:78:6 -/
+noncomputable def sameComparable.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
+  (LamV "a"
+  (Lam "b"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "b" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "b"))
+  (Let "a" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "a"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals «T#tp»))) (Pair (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "a")) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "b"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- go: generic_interface.go:82:6 -/
+noncomputable def sameComparableObject.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
+  (LamV "a"
+  (Lam "b"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "b" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "b"))
+  (Let "a" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "a"))
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals «T#tp»))) (Pair (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "a")) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "b")))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (App (Val (GoInstruction (MethodResolve «T#tp» go!"Name"))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "a"))) (Val #())) (App (App (Val (GoInstruction (MethodResolve «T#tp» go!"Name"))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "b"))) (Val #())))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- go: generic_interface.go:86:6 -/
+noncomputable def sameComparableSubObject.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
+  (LamV "a"
+  (Lam "b"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "b" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "b"))
+  (Let "a" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "a"))
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals «T#tp»))) (Pair (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "a")) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "b")))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (App (Val (GoInstruction (MethodResolve «T#tp» go!"Name"))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "a"))) (Val #())) (App (App (Val (GoInstruction (MethodResolve «T#tp» go!"Name"))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "b"))) (Val #())))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve «T#tp» go!"ID"))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "a"))) (Val #())) (App (App (Val (GoInstruction (MethodResolve «T#tp» go!"ID"))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "b"))) (Val #())))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- go: generic_interface.go:90:6 -/
+noncomputable def testComparableInterface.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(go!"k8s"))
+  (Let "$v1" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral namedObject.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"name")) (ElementExpression go.string (Var "$v0"))), (KeyedElement (some (KeyField go!"id")) (ElementExpression go.uint64 (Var "$v1")))]))))
+  (Let "o1" (App (Val (GoInstruction (GoAlloc namedObject.ty))) (App (Val (GoInstruction (GoZeroVal namedObject.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(go!"k8s"))
+  (Let "$v1" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral namedObject.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"name")) (ElementExpression go.string (Var "$v0"))), (KeyedElement (some (KeyField go!"id")) (ElementExpression go.uint64 (Var "$v1")))]))))
+  (Let "o2" (App (Val (GoInstruction (GoAlloc namedObject.ty))) (App (Val (GoInstruction (GoZeroVal namedObject.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(go!"etcd"))
+  (Let "$v1" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral namedObject.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"name")) (ElementExpression go.string (Var "$v0"))), (KeyedElement (some (KeyField go!"id")) (ElementExpression go.uint64 (Var "$v1")))]))))
+  (Let "o3" (App (Val (GoInstruction (GoAlloc namedObject.ty))) (App (Val (GoInstruction (GoZeroVal namedObject.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.int go.any))) (Val #(W64 3)))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.int go.any))) (Val #(W64 3)))
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (If (If (If (If (Let "$a0" (Val #(W64 1))
+  (Let "$a1" (Val #(W64 1))
+  (App (App (App (Val (GoInstruction (FuncResolve sameComparable [go.int]))) (Val #())) (Var "$a0")) (Var "$a1")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (Val #(W64 1))
+  (Let "$a1" (Val #(W64 2))
+  (App (App (App (Val (GoInstruction (FuncResolve sameComparable [go.int]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false)) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "y"))
+  (App (App (App (Val (GoInstruction (FuncResolve sameComparable [go.any]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false)) (Let "$a0" (App (Val (GoInstruction (GoLoad namedObject.ty))) (Var "o1"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad namedObject.ty))) (Var "o2"))
+  (App (App (App (Val (GoInstruction (FuncResolve sameComparableObject [namedObject.ty]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false)) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad namedObject.ty))) (Var "o1"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad namedObject.ty))) (Var "o3"))
+  (App (App (App (Val (GoInstruction (FuncResolve sameComparableObject [namedObject.ty]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false)) (Let "$a0" (Var "o1")
+  (Let "$a1" (Var "o1")
+  (App (App (App (Val (GoInstruction (FuncResolve sameComparableSubObject [(go.GoType.PointerType namedObject.ty)]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false)) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (Var "o1")
+  (Let "$a1" (Var "o2")
+  (App (App (App (Val (GoInstruction (FuncResolve sameComparableSubObject [(go.GoType.PointerType namedObject.ty)]))) (Val #())) (Var "$a0")) (Var "$a1"))))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "y") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore namedObject.ty))) (Pair (Var "o3") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore namedObject.ty))) (Pair (Var "o2") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore namedObject.ty))) (Pair (Var "o1") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: generic_renamed.go:12:39 -/
@@ -17263,6 +17431,96 @@ attribute [instance] capturedLoc.TypeAssumptions.type_repr
   capturedLoc.TypeAssumptions.method_set
   capturedLoc.TypeAssumptions.ptr_method_set
 
+abbrev comparableOnly [GooseExts] : Type := GoInterface
+
+@[reducible] noncomputable def comparableOnly.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.InterfaceType [(go.InterfaceElem.TypeElem [(go.type_term.TypeTerm go.comparable)])])
+
+class comparableOnly.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq comparableOnly.ty comparableOnly.underlying
+  method_set : go.MethodSetIs comparableOnly.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType comparableOnly.ty) []
+
+attribute [instance] comparableOnly.TypeAssumptions.underlying
+  comparableOnly.TypeAssumptions.method_set
+  comparableOnly.TypeAssumptions.ptr_method_set
+
+abbrev comparableObject [GooseExts] : Type := GoInterface
+
+@[reducible] noncomputable def comparableObject.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.InterfaceType [(go.InterfaceElem.MethodElem go!"Name" (go.signature.Signature [] false [go.string])), (go.InterfaceElem.TypeElem [(go.type_term.TypeTerm go.comparable)])])
+
+class comparableObject.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq comparableObject.ty comparableObject.underlying
+  method_set : go.MethodSetIs comparableObject.ty [(go!"Name", (some (go.signature.Signature [] false [go.string])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType comparableObject.ty) []
+
+attribute [instance] comparableObject.TypeAssumptions.underlying
+  comparableObject.TypeAssumptions.method_set
+  comparableObject.TypeAssumptions.ptr_method_set
+
+abbrev comparableSubObject [GooseExts] : Type := GoInterface
+
+@[reducible] noncomputable def comparableSubObject.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.InterfaceType [(go.InterfaceElem.MethodElem go!"ID" (go.signature.Signature [] false [go.uint64])), (go.InterfaceElem.MethodElem go!"Name" (go.signature.Signature [] false [go.string])), (go.InterfaceElem.TypeElem [(go.type_term.TypeTerm comparableObject.ty)])])
+
+class comparableSubObject.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq comparableSubObject.ty comparableSubObject.underlying
+  method_set : go.MethodSetIs comparableSubObject.ty [(go!"ID", (some (go.signature.Signature [] false [go.uint64]))), (go!"Name", (some (go.signature.Signature [] false [go.string])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType comparableSubObject.ty) []
+
+attribute [instance] comparableSubObject.TypeAssumptions.underlying
+  comparableSubObject.TypeAssumptions.method_set
+  comparableSubObject.TypeAssumptions.ptr_method_set
+
+structure namedObject [GooseExts] where
+  mk ::
+  name' : GoString
+  id' : w64
+
+noncomputable instance namedObject.zero_val [GooseExts] : ZeroVal namedObject :=
+  ⟨namedObject.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def namedObject.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"name" go.string),
+(go.field_decl.FieldDecl go!"id" go.uint64)]
+
+@[irreducible] noncomputable def namedObject.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  namedObject.fieldsUnsealed
+
+noncomputable instance equals_unfold_namedObject [GooseExts] [GoGlobalContext] :
+    EqualsUnfold namedObject.fields namedObject.fieldsUnsealed :=
+  ⟨by unfold namedObject.fields; rfl⟩
+
+@[reducible] noncomputable def namedObject.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType namedObject.fields)
+
+class namedObject.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying namedObject.underlying namedObject
+  underlying : go.UnderlyingDirectedEq namedObject.ty namedObject.underlying
+  get_name : ∀ (x : namedObject), go.IsGoStepPureDetTagged under (StructFieldGet namedObject.underlying go!"name") #x (Val #(x.name'))
+  set_name : ∀ (x : namedObject) (y : GoString), go.IsGoStepPureDetTagged under (StructFieldSet namedObject.underlying go!"name") (PairV #x #y) (Val #(({ x with name' := y } : namedObject)))
+  get_id : ∀ (x : namedObject), go.IsGoStepPureDetTagged under (StructFieldGet namedObject.underlying go!"id") #x (Val #(x.id'))
+  set_id : ∀ (x : namedObject) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet namedObject.underlying go!"id") (PairV #x #y) (Val #(({ x with id' := y } : namedObject)))
+  method_set : go.MethodSetIs namedObject.ty [(go!"Name", (some (go.signature.Signature [] false [go.string])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType namedObject.ty) [(go!"ID", (some (go.signature.Signature [] false [go.uint64]))), (go!"Name", (some (go.signature.Signature [] false [go.string])))]
+  Name_unfold : MethodUnfold namedObject.ty go!"Name" namedObject.Name.impl
+  ptr_ID_unfold : MethodUnfold (go.GoType.PointerType namedObject.ty) go!"ID" namedObject.ID.impl
+  ptr_Name_unfold : MethodUnfold (go.GoType.PointerType namedObject.ty) go!"Name" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve namedObject.ty go!"Name"))) (App (Val (GoInstruction (GoLoad namedObject.ty))) (Var "$r"))))
+
+attribute [instance] namedObject.TypeAssumptions.type_repr
+  namedObject.TypeAssumptions.underlying
+  namedObject.TypeAssumptions.get_name
+  namedObject.TypeAssumptions.set_name
+  namedObject.TypeAssumptions.get_id
+  namedObject.TypeAssumptions.set_id
+  namedObject.TypeAssumptions.method_set
+  namedObject.TypeAssumptions.ptr_method_set
+  namedObject.TypeAssumptions.Name_unfold
+  namedObject.TypeAssumptions.ptr_ID_unfold
+  namedObject.TypeAssumptions.ptr_Name_unfold
+
 structure renamedParams [GooseExts] («Val#tp» «T#tp» «Index#tp» : Type) where
   mk ::
   v' : «Val#tp»
@@ -19310,6 +19568,10 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   capturedSelf_instance : capturedSelf.TypeAssumptions
   capturedField_instance : capturedField.TypeAssumptions
   capturedLoc_instance : capturedLoc.TypeAssumptions
+  comparableOnly_instance : comparableOnly.TypeAssumptions
+  comparableObject_instance : comparableObject.TypeAssumptions
+  comparableSubObject_instance : comparableSubObject.TypeAssumptions
+  namedObject_instance : namedObject.TypeAssumptions
   renamedParams_instance : renamedParams.TypeAssumptions
   Uint32_instance : Uint32.TypeAssumptions
   geometryInterface_instance : geometryInterface.TypeAssumptions
@@ -19500,6 +19762,10 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testGenericToInterfaceLiteralClosure_unfold : FuncUnfold testGenericToInterfaceLiteralClosure [] testGenericToInterfaceLiteralClosure.impl
   genericConvertTP_unfold : ∀ («T#tp» «U#tp» : go.GoType), FuncUnfold genericConvertTP [«T#tp», «U#tp»] (genericConvertTP.impl «T#tp» «U#tp»)
   testGenericConvertTypeParams_unfold : FuncUnfold testGenericConvertTypeParams [] testGenericConvertTypeParams.impl
+  sameComparable_unfold : ∀ («T#tp» : go.GoType), FuncUnfold sameComparable [«T#tp»] (sameComparable.impl «T#tp»)
+  sameComparableObject_unfold : ∀ («T#tp» : go.GoType), FuncUnfold sameComparableObject [«T#tp»] (sameComparableObject.impl «T#tp»)
+  sameComparableSubObject_unfold : ∀ («T#tp» : go.GoType), FuncUnfold sameComparableSubObject [«T#tp»] (sameComparableSubObject.impl «T#tp»)
+  testComparableInterface_unfold : FuncUnfold testComparableInterface [] testComparableInterface.impl
   testGenericRenamedParams_unfold : FuncUnfold testGenericRenamedParams [] testGenericRenamedParams.impl
   testGenericRenamedParamsDistinct_unfold : FuncUnfold testGenericRenamedParamsDistinct [] testGenericRenamedParamsDistinct.impl
   «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
@@ -19828,6 +20094,10 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.capturedSelf_instance
   Assumptions.capturedField_instance
   Assumptions.capturedLoc_instance
+  Assumptions.comparableOnly_instance
+  Assumptions.comparableObject_instance
+  Assumptions.comparableSubObject_instance
+  Assumptions.namedObject_instance
   Assumptions.renamedParams_instance
   Assumptions.Uint32_instance
   Assumptions.geometryInterface_instance
@@ -20018,6 +20288,10 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testGenericToInterfaceLiteralClosure_unfold
   Assumptions.genericConvertTP_unfold
   Assumptions.testGenericConvertTypeParams_unfold
+  Assumptions.sameComparable_unfold
+  Assumptions.sameComparableObject_unfold
+  Assumptions.sameComparableSubObject_unfold
+  Assumptions.testComparableInterface_unfold
   Assumptions.testGenericRenamedParams_unfold
   Assumptions.testGenericRenamedParamsDistinct_unfold
   Assumptions.«init.0_unfold»

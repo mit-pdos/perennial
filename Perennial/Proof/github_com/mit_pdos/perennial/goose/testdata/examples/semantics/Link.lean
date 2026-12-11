@@ -53,6 +53,7 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testByteToString
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testCatchTwoDeep
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testClosureAcrossContinue
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testComparableInterface
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testCompareNilToNil
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testComparePointerToNil
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testComparePointerWrappedDefaultToNil
@@ -334,6 +335,9 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testC
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testClosureAcrossContinue : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testClosureAcrossContinue.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testClosureAcrossContinue.wp_proof github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_closureAcrossContinue
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testComparableInterface : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testComparableInterface.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testComparableInterface.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testCompareNilToNil : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testCompareNilToNil.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testCompareNilToNil.wp_proof
