@@ -474,8 +474,10 @@ func (ctx *Ctx) maybeHandleSpecialBuiltin(s *ast.CallExpr) (glang.Expr, bool) {
 		return nil, false
 	}
 
-	// unsafe.{Add,Slice,SliceData,String,StringData}: a call of «unsafe».<Name> at the types
-	// of its operands; the semantics decides the rest.
+	// unsafe.{Add,Slice,SliceData,String}: a call of «unsafe».<Name> at the types of its
+	// operands; the semantics decides the rest (Perennial/Golang/Defn/Unsafe.lean).
+	// unsafe.StringData is refused: the model keeps a string as a value, not as bytes in
+	// memory, so it has no pointer to give.
 	if sel, ok := s.Fun.(*ast.SelectorExpr); ok {
 		b, ok := ctx.info.Uses[sel.Sel].(*types.Builtin)
 		if ok {
@@ -492,6 +494,7 @@ func (ctx *Ctx) maybeHandleSpecialBuiltin(s *ast.CallExpr) (glang.Expr, bool) {
 				sig := ctx.typeOf(s.Fun).(*types.Signature)
 				tys = append(tys, ctx.glangType(s.Fun, sig.Params().At(0).Type().(*types.Slice).Elem()))
 			case "StringData":
+				ctx.unsupported(s.Fun, "unsafe.StringData")
 			default:
 				ctx.unsupported(s.Fun, "builtin that isn't an ident")
 			}

@@ -27,7 +27,3 @@ func unsafeStringUint8(p *byte, n uint8) string {
 func unsafeStringNil() string {
 	return unsafe.String(nil, 0)
 }
-
-func unsafeStringData(s string) *byte {
-	return unsafe.StringData(s)
-}

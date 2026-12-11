@@ -346,7 +346,7 @@ noncomputable def CutSuffix [GooseExts] [GoGlobalContext] : GoString :=
 
     Goose translates it, but the translation is stuck at the conversion of an
     unsafe.Pointer back to *Builder: the semantics converts an unsafe.Pointer
-    only to a pointer to a plain type (Golang/Defn/Plain.lean), and Builder (a
+    only to a pointer to a plain type (Golang/Defn/Unsafe.lean), and Builder (a
     pointer and a slice) is not one. The model writes b for that conversion,
     and after setting b.addr makes it read-only for good (gomodel.StartRead), so
     that any later store to b.addr is stuck (loads still step). Where Go's check
@@ -412,9 +412,9 @@ noncomputable def Builder.copyCheck.impl [GooseExts] [GoGlobalContext] : val :=
 
     	return unsafe.String(unsafe.SliceData(b.buf), len(b.buf))
 
-    which returns a string that shares the buffer's bytes; goose does not
-    translate unsafe.String (a reinterpretation of a byte array as a string).
-    The model returns string(b.buf), a copy, and then makes each byte of b.buf
+    which returns a string that shares the buffer's bytes. The model (older than
+    goose's unsafe.String, whose rule, unsafe.Semantics.string_unfold, does the
+    same) returns string(b.buf), a copy, and then makes each byte of b.buf
     read-only for good (gomodel.StartRead), so that any later store to one of
     them is stuck. Go strings are immutable only while nothing writes the bytes
     they share: after

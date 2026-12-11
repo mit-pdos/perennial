@@ -173,3 +173,22 @@ func testBlankFieldEq() bool {
 	y := (*withBlank)(unsafe.Pointer(&buf[8]))
 	return *x != *y
 }
+
+// A store to the bytes of an unsafe.String after the call: the model leaves
+// them read-only for good, so the store is stuck, here where the string is
+// dead and gc allows it. True in Go.
+func testUnsafeStringReuse() bool {
+	buf := []byte("ab")
+	s := unsafe.String(&buf[0], len(buf))
+	ok := s == "ab"
+	buf[0] = 'x'
+	return ok && buf[0] == 'x'
+}
+
+// unsafe.String past the allocation. Go reads whatever follows; the model has
+// no cell.
+func testUnsafeStringPastEnd() bool {
+	buf := make([]byte, 16)
+	s := unsafe.String(&buf[0], 32)
+	return len(s) == 32
+}

@@ -17,6 +17,7 @@ func TestGo(t *testing.T) {
 		"testPaddedView":        {testPaddedView, true},
 		"testFieldResidue":      {testFieldResidue, false},
 		"testZeroSizeDistinct":  {testZeroSizeDistinct, false},
+		"testUnsafeStringReuse": {testUnsafeStringReuse, true},
 
 		"testStringOverPointer":      {testStringOverPointer, false},
 		"testMapPun":                 {testMapPun, false},

@@ -1234,9 +1234,6 @@ noncomputable def unsafeStringUint8 [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def unsafeStringNil [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.unsafeStringNil"
 
-noncomputable def unsafeStringData [GooseExts] [GoGlobalContext] : GoString :=
-  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.unsafeStringData"
-
 noncomputable def variadicFunc [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.variadicFunc"
 
@@ -7316,21 +7313,6 @@ noncomputable def unsafeStringNil.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0")))))))
   (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")))))
 
-/-- go: unsafe_builtins.go:31:6 -/
-noncomputable def unsafeStringData.impl [GooseExts] [GoGlobalContext] : val :=
-  (LamV "s"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType go.byte)))) (Val #())))
-  (Seq (App (Val exceptionDo)
-  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (Var "s"))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
-  (App (App (Val (GoInstruction (FuncResolve «unsafe».StringData []))) (Val #())) (Var "$a0")))
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (Val doReturn)
-  (Val #()))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.PointerType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.byte)))) (Var "$res0")))))
-
 /-- go: varargs.go:3:6 -/
 noncomputable def variadicFunc.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "a"
@@ -9738,7 +9720,6 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   unsafeString_unfold : FuncUnfold unsafeString [] unsafeString.impl
   unsafeStringUint8_unfold : FuncUnfold unsafeStringUint8 [] unsafeStringUint8.impl
   unsafeStringNil_unfold : FuncUnfold unsafeStringNil [] unsafeStringNil.impl
-  unsafeStringData_unfold : FuncUnfold unsafeStringData [] unsafeStringData.impl
   variadicFunc_unfold : FuncUnfold variadicFunc [] variadicFunc.impl
   testVariadicCall_unfold : FuncUnfold testVariadicCall [] testVariadicCall.impl
   returnMultiple_unfold : FuncUnfold returnMultiple [] returnMultiple.impl
@@ -10061,7 +10042,6 @@ attribute [instance] Assumptions.Foo_instance
   Assumptions.unsafeString_unfold
   Assumptions.unsafeStringUint8_unfold
   Assumptions.unsafeStringNil_unfold
-  Assumptions.unsafeStringData_unfold
   Assumptions.variadicFunc_unfold
   Assumptions.testVariadicCall_unfold
   Assumptions.returnMultiple_unfold
