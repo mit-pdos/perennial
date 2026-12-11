@@ -62,6 +62,7 @@ var primedNames = map[string]bool{
 	"KeyField":            true,
 	"KeyExpression":       true,
 	"KeyInteger":          true,
+	"KeyLiteralValue":     true,
 	"FuncResolve":         true,
 	"MethodResolve":       true,
 	"StructFieldGet":      true,

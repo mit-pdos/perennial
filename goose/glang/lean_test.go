@@ -23,6 +23,7 @@ func TestLeanIdent(t *testing.T) {
 	assert.Equal("T.underlying", LeanIdent(TypeImpl("T")))
 	assert.Equal("go.GoType.Named", LeanIdent("go.Named"))
 	assert.Equal("«end»", LeanIdent("end"))
+	assert.Equal("KeyLiteralValue'", LeanIdent("KeyLiteralValue"))
 }
 
 // The Lean names of type parameters: the i-th parameter p of a list has a

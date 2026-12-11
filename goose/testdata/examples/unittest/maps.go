@@ -83,3 +83,24 @@ func mapLookupConversion() bool {
 	m := make(map[any]bool)
 	return m["ok"]
 }
+
+func mapLiteralStructKey() map[mapElem]uint64 {
+	return map[mapElem]uint64{
+		{a: 1, b: 2}: 10,
+		{1, 2}:       20,
+		{}:           30,
+	}
+}
+
+func mapLiteralNestedKey() map[[2]mapElem]mapElem {
+	return map[[2]mapElem]mapElem{
+		{{a: 1}, {b: 2}}: {a: 3, b: 4},
+	}
+}
+
+func mapLiteralPtrKey() map[*mapElem]uint64 {
+	return map[*mapElem]uint64{
+		{a: 1}:         10,
+		&mapElem{a: 2}: 20,
+	}
+}

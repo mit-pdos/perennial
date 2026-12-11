@@ -949,6 +949,15 @@ noncomputable def mapClearTest [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def mapLookupConversion [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.mapLookupConversion"
 
+noncomputable def mapLiteralStructKey [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.mapLiteralStructKey"
+
+noncomputable def mapLiteralNestedKey [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.mapLiteralNestedKey"
+
+noncomputable def mapLiteralPtrKey [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.mapLiteralPtrKey"
+
 noncomputable def msUse [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.msUse"
 
@@ -5028,6 +5037,61 @@ noncomputable def mapLookupConversion.impl [GooseExts] [GoGlobalContext] : val :
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.MapType go.any go.bool)))) (Pair (Var "m") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: maps.go:87:6 -/
+noncomputable def mapLiteralStructKey.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.MapType mapElem.ty go.uint64)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.MapType mapElem.ty go.uint64)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 2))
+  (Let "$v2" (Val #(W64 10))
+  (Let "$v3" (Val #(W64 1))
+  (Let "$v4" (Val #(W64 2))
+  (Let "$v5" (Val #(W64 20))
+  (Let "$v6" (Val #(W64 30))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.MapType mapElem.ty go.uint64)))) (LiteralValue [(KeyedElement (some (KeyLiteralValue [(KeyedElement (some (KeyField go!"a")) (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement (some (KeyField go!"b")) (ElementExpression go.uint64 (Var "$v1")))])) (ElementExpression go.uint64 (Var "$v2"))), (KeyedElement (some (KeyLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v3"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v4")))])) (ElementExpression go.uint64 (Var "$v5"))), (KeyedElement (some (KeyLiteralValue [])) (ElementExpression go.uint64 (Var "$v6")))])))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.MapType mapElem.ty go.uint64)))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.MapType mapElem.ty go.uint64)))) (Var "$res0")))))
+
+/-- go: maps.go:95:6 -/
+noncomputable def mapLiteralNestedKey.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.MapType (go.GoType.ArrayType 2 mapElem.ty) mapElem.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.MapType (go.GoType.ArrayType 2 mapElem.ty) mapElem.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 2))
+  (Let "$v2" (Val #(W64 3))
+  (Let "$v3" (Val #(W64 4))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.MapType (go.GoType.ArrayType 2 mapElem.ty) mapElem.ty)))) (LiteralValue [(KeyedElement (some (KeyLiteralValue [(KeyedElement none (ElementLiteralValue [(KeyedElement (some (KeyField go!"a")) (ElementExpression go.uint64 (Var "$v0")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement (some (KeyField go!"b")) (ElementExpression go.uint64 (Var "$v1")))]))])) (ElementLiteralValue [(KeyedElement (some (KeyField go!"a")) (ElementExpression go.uint64 (Var "$v2"))), (KeyedElement (some (KeyField go!"b")) (ElementExpression go.uint64 (Var "$v3")))]))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.MapType (go.GoType.ArrayType 2 mapElem.ty) mapElem.ty)))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.MapType (go.GoType.ArrayType 2 mapElem.ty) mapElem.ty)))) (Var "$res0")))))
+
+/-- go: maps.go:101:6 -/
+noncomputable def mapLiteralPtrKey.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.MapType (go.GoType.PointerType mapElem.ty) go.uint64)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.MapType (go.GoType.PointerType mapElem.ty) go.uint64)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 10))
+  (Let "$k2" (App (Val (GoInstruction (GoAlloc mapElem.ty))) (Let "$v0" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral mapElem.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"a")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (Let "$v3" (Val #(W64 20))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.MapType (go.GoType.PointerType mapElem.ty) go.uint64)))) (LiteralValue [(KeyedElement (some (KeyLiteralValue [(KeyedElement (some (KeyField go!"a")) (ElementExpression go.uint64 (Var "$v0")))])) (ElementExpression go.uint64 (Var "$v1"))), (KeyedElement (some (KeyExpression (go.GoType.PointerType mapElem.ty) (Var "$k2"))) (ElementExpression go.uint64 (Var "$v3")))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.MapType (go.GoType.PointerType mapElem.ty) go.uint64)))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.MapType (go.GoType.PointerType mapElem.ty) go.uint64)))) (Var "$res0")))))
 
 /-- go: method_sets.go:17:15 -/
 noncomputable def msLeft.Name.impl [GooseExts] [GoGlobalContext] : val :=
@@ -9426,6 +9490,9 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   mapLiteralTest_unfold : FuncUnfold mapLiteralTest [] mapLiteralTest.impl
   mapClearTest_unfold : FuncUnfold mapClearTest [] mapClearTest.impl
   mapLookupConversion_unfold : FuncUnfold mapLookupConversion [] mapLookupConversion.impl
+  mapLiteralStructKey_unfold : FuncUnfold mapLiteralStructKey [] mapLiteralStructKey.impl
+  mapLiteralNestedKey_unfold : FuncUnfold mapLiteralNestedKey [] mapLiteralNestedKey.impl
+  mapLiteralPtrKey_unfold : FuncUnfold mapLiteralPtrKey [] mapLiteralPtrKey.impl
   msUse_unfold : FuncUnfold msUse [] msUse.impl
   returnTwo_unfold : FuncUnfold returnTwo [] returnTwo.impl
   returnTwoWrapper_unfold : FuncUnfold returnTwoWrapper [] returnTwoWrapper.impl
@@ -9737,6 +9804,9 @@ attribute [instance] Assumptions.Foo_instance
   Assumptions.mapLiteralTest_unfold
   Assumptions.mapClearTest_unfold
   Assumptions.mapLookupConversion_unfold
+  Assumptions.mapLiteralStructKey_unfold
+  Assumptions.mapLiteralNestedKey_unfold
+  Assumptions.mapLiteralPtrKey_unfold
   Assumptions.msUse_unfold
   Assumptions.returnTwo_unfold
   Assumptions.returnTwoWrapper_unfold

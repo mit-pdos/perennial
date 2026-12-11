@@ -156,7 +156,7 @@ func init() {
 	GoStore GoAlloc GoZeroVal FuncResolve MethodResolve StructFieldGet
 	StructFieldRef StructFieldSet GlobalVarAddr Index IndexRef Slice FullSlice
 	TypeAssert TypeAssert2 Convert CompositeLiteral SelectStmt LiteralValue
-	KeyedElement KeyField KeyInteger KeyExpression ElementExpression ElementLiteralValue
+	KeyedElement KeyField KeyInteger KeyExpression KeyLiteralValue ElementExpression ElementLiteralValue
 	SelectStmtClauses CommClause SendCase RecvCase UntypedNil into_val
 	exception_seq do_execute do_return exception_do do_break do_continue do_for
 	wrap_defer deferType none some W64 W32 W16 W8 w64 w32 w16 w8 Int Bool Unit
@@ -731,6 +731,8 @@ var leanHeads = map[string]leanHead{
 	"KeyInteger": {kind: headTermCtor, name: "KeyInteger", argModes: []LeanMode{LeanTerm}},
 	"KeyExpression": {kind: headTermCtor, name: "KeyExpression",
 		argModes: []LeanMode{LeanTerm, LeanExpr}},
+	"KeyLiteralValue": {kind: headTermCtor, name: "KeyLiteralValue",
+		argModes: []LeanMode{LeanTerm}},
 	"ElementLiteralValue": {kind: headTermCtor, name: "ElementLiteralValue",
 		argModes: []LeanMode{LeanTerm}},
 }

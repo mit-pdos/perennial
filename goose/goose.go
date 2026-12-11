@@ -740,7 +740,7 @@ type compositeBinding struct {
 
 func (ctx *Ctx) compositeLiteral(e *ast.CompositeLit) glang.Expr {
 	var bindings []compositeBinding
-	res := ctx.compositeLiteralWithBindings(e, &bindings)
+	res := ctx.compositeLiteralWithBindings(e, &bindings, false)
 
 	for i := len(bindings) - 1; i >= 0; i-- {
 		res = glang.LetExpr{
@@ -752,14 +752,14 @@ func (ctx *Ctx) compositeLiteral(e *ast.CompositeLit) glang.Expr {
 	return res
 }
 
-func (ctx *Ctx) compositeLiteralWithBindings(e *ast.CompositeLit, bindings *[]compositeBinding) glang.Expr {
+func (ctx *Ctx) compositeLiteralWithBindings(e *ast.CompositeLit, bindings *[]compositeBinding, isKey bool) glang.Expr {
 	var elements glang.ListExpr
 
 	handleValue := func(ev ast.Expr) glang.Expr {
 		switch ev := ev.(type) {
 		case *ast.CompositeLit:
 			if ev.Type == nil {
-				return ctx.compositeLiteralWithBindings(ev, bindings)
+				return ctx.compositeLiteralWithBindings(ev, bindings, false)
 			}
 		}
 
@@ -797,6 +797,12 @@ func (ctx *Ctx) compositeLiteralWithBindings(e *ast.CompositeLit, bindings *[]co
 				}
 			}
 			if !done {
+				if elKey, ok := el.Key.(*ast.CompositeLit); ok && elKey.Type == nil {
+					k = ctx.compositeLiteralWithBindings(elKey, bindings, true)
+					done = true
+				}
+			}
+			if !done {
 				name := fmt.Sprintf("$k%d", len(*bindings))
 				*bindings = append(*bindings, compositeBinding{name: name, val: ctx.expr(el.Key)})
 				k = glang.NewCallExpr(glang.VerbatimExpr("KeyExpression"),
@@ -815,6 +821,8 @@ func (ctx *Ctx) compositeLiteralWithBindings(e *ast.CompositeLit, bindings *[]co
 		return glang.NewCallExpr(glang.VerbatimExpr("CompositeLiteral"),
 			ctx.glangType(e.Type, ctx.typeOf(e.Type)),
 			glang.NewCallExpr(glang.VerbatimExpr("LiteralValue"), elements))
+	} else if isKey {
+		return glang.NewCallExpr(glang.VerbatimExpr("KeyLiteralValue"), elements)
 	} else {
 		return glang.NewCallExpr(glang.VerbatimExpr("ElementLiteralValue"), elements)
 	}

@@ -627,6 +627,14 @@ func (suite *GoTestSuite) TestMapSize() {
 	suite.Equal(true, testMapSize())
 }
 
+func (suite *GoTestSuite) TestMapLiteralStructKey() {
+	suite.Equal(true, testMapLiteralStructKey())
+}
+
+func (suite *GoTestSuite) TestMapLiteralEvalOrder() {
+	suite.Equal(true, testMapLiteralEvalOrder())
+}
+
 func (suite *GoTestSuite) TestMethodSetValueReceiver() {
 	suite.Equal(true, testMethodSetValueReceiver())
 }
