@@ -2,10 +2,10 @@
 Results of `context` derived from the linked ones, under their old names: the methods of
 `*cancelCtx` and `*timerCtx` (`wp_cancelCtx_Done`, ..., `wp_timerCtx_cancel`, the Link's
 `cancelCtx.wp_Done`, ...), the promoted methods of `*timerCtx` (`wp_timerCtx_Done`, ...), the
-three cases of `propagateCancel`'s spec (`wp_propagateCancel_background`, `_background_any`,
+three cases of `propagateCancel`'s spec (`wp_propagateCancel_nilDone`, `_background`, `_background_any`,
 `_todo`, `_todo_any`, `_cancelCtx`, `_ctx`, `_any`), the other triples of `WithCancel` (`wp_WithCancel_gen`, `wp_WithCancel_genA`,
 `wp_WithCancel_ctx`, `wp_WithCancel_any`, `wp_WithCancel_Background`,
-`wp_WithCancel_Background_canceled`, `wp_WithCancel_TODO`), of the deadline constructors (`wp_WithDeadlineCause_Background`,
+`wp_WithCancel_Background_canceled`, `wp_WithCancel_TODO`, `wp_WithCancel_ctxBg`), of the deadline constructors (`wp_WithDeadlineCause_Background`,
 `wp_WithDeadline_Background`, `wp_WithTimeout_Background`) and of `parentCancelCtx` (`wp_parentCancelCtx_self`,
 `wp_parentCancelCtx_timer`, `wp_parentCancelCtx_inner`), the `atomic.Value` cells (`wp_done_Load`,
 ...) and the `isContext`s of `*cancelCtx`, `*timerCtx` and `*valueCtx` (`isContext_valueCtx`,
@@ -157,6 +157,18 @@ theorem wp_propagateCancel_background (c : Loc) :
         (Val #(interface.mkOk (go.GoType.PointerType context.cancelCtx.ty) #c)))
     {{ RET #(); ctxField c ↦ (interface.ok backgroundCtxVal : GoInterface) }} :=
   wp_propagateCancel_background_of cancelCtx.wp_propagateCancel c
+
+/-- `c.propagateCancel(parent, child)` for a parent that is never done (`nilDoneCtx`), any
+`child`: it only sets `c`'s `Context` field. -/
+theorem wp_propagateCancel_nilDone (c : Loc) (parent : GoInterfaceOk) (k : GoInterface)
+    [SafeMapKey (GF := GF) context.canceler.ty k] :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗
+        ctxField c ↦ (interface.nil : GoInterface) ∗ nilDoneCtx parent }}
+      (App (App (Val (c @!! go.GoType.PointerType context.cancelCtx.ty @!! go!"propagateCancel"))
+        (Val #(interface.ok parent)))
+        (Val #k))
+    {{ RET #(); ctxField c ↦ (interface.ok parent : GoInterface) }} :=
+  wp_propagateCancel_nilDone_of cancelCtx.wp_propagateCancel c parent k
 
 /-- `c.propagateCancel(TODO(), c)`: the parent is never canceled (`Done()` is `nil`). -/
 theorem wp_propagateCancel_todo (c : Loc) :
@@ -336,6 +348,21 @@ theorem wp_WithCancel_TODO (PDone' : IProp GF) :
         ctxValueFrom todoCtxVal ctx' }} :=
   wp_WithCancel_TODO_of wp_withCancel cancelCtx.wp_cancel cancelCtx.wp_propagateCancel
     cancelCtx.wp_Done cancelCtx.wp_Err cancelCtx.wp_Value sync.atomic.Value.wp_Load PDone'
+
+/-- **`WithCancel(parent)` for a parent that is never done and has no deadline** (`ctxBg`:
+`Background()`, `TODO()`, or a chain of `*valueCtx`s over one): `wp_WithCancel_ctxBg_of` applied to
+the linked results (see there). -/
+theorem wp_WithCancel_ctxBg (parent : GoInterfaceOk) (PDone' : IProp GF) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ ctxBg parent }}
+      (App (Val (@! context.WithCancel)) (Val #(interface.ok parent)))
+    {{ (ctx' : GoInterfaceOk) (γ' : ContextNames) (cancel : GoFunc),
+        RET (PairV #(interface.ok ctx') #cancel);
+        cancelSpec cancel γ' PDone' ∗
+        isContext ctx' { Values := ∅, Deadline := none, Done_gn := γ', PDone := PDone' } ∗
+        isCancelCtxCtx ctx' { Values := ∅, Deadline := none, Done_gn := γ', PDone := PDone' } ∗
+        ctxValueFrom parent ctx' }} :=
+  wp_WithCancel_ctxBg_of wp_withCancel cancelCtx.wp_cancel cancelCtx.wp_propagateCancel
+    cancelCtx.wp_Done cancelCtx.wp_Err cancelCtx.wp_Value sync.atomic.Value.wp_Load parent PDone'
 
 /-- `wp_timerCtx_Done_of` applied to the linked results (see there). -/
 theorem wp_timerCtx_Done (c : Loc) (γ : ContextNames) (P : IProp GF) :

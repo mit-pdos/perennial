@@ -8,7 +8,8 @@ proposition `True`; used by `WithDeadlineCause`), `wp_WithCancel_Background_of` 
 `wp_WithCancel_genA_of` (`wp_WithCancel_gen_of` for a context with given allowed errors) and
 `wp_WithCancel_Background_canceled_of` (`WithCancel(Background())`, whose cancel function makes
 `Err()` return `Canceled`'s value: `errIsCanceled`)
-and `wp_WithCancel_TODO_of` (`WithCancel(TODO())`). The specs they
+`wp_WithCancel_TODO_of` (`WithCancel(TODO())`) and `wp_WithCancel_ctxBg_of` (`WithCancel` of a
+`*valueCtx` chain over either, `ctxBg`). The specs they
 use are hypotheses; `Results.lean` has them under their old names, without them.
 -/
 module
@@ -17,6 +18,7 @@ public import Perennial.Proof.context.CancelCtxContext
 public import Perennial.Proof.context.PropagateCancel
 public import Perennial.Proof.context.BackgroundCtx
 public import Perennial.Proof.context.CtxValue
+public import Perennial.Proof.context.CtxBg
 public import Perennial.Spec.context.withCancel_
 public import Perennial.Spec.context.cancelCtx__cancel
 
@@ -256,7 +258,7 @@ theorem wp_WithCancel_Background_of
   · iframe #
     isplitl []
     · itrivial
-    unfold isParentCtx; ileft; ipureintro; exact Or.inl rfl
+    iapply isParentCtx_background
   inext
   iintro %c %γ %cancel ⟨#Hcancel, #Hc, #Hf⟩
   ihave #Hdl := deadlineSpec_background (GF := GF)
@@ -303,7 +305,7 @@ theorem wp_WithCancel_TODO_of
   · iframe #
     isplitl []
     · itrivial
-    unfold isParentCtx; ileft; ipureintro; exact Or.inr rfl
+    iapply isParentCtx_todo
   inext
   iintro %c %γ %cancel ⟨#Hcancel, #Hc, #Hf⟩
   ihave #Hdl := deadlineSpec_todo (GF := GF)
@@ -316,6 +318,53 @@ theorem wp_WithCancel_TODO_of
   isplitl []
   · unfold isCancelCtxCtx; iexists c; iframe #; ipureintro; rfl
   · iapply ctxValueFrom_cancel c todoCtxVal; iexact Hf
+
+/-- **`WithCancel(parent)` for a parent that is never done and has no deadline**: `Background()`,
+`TODO()` or a chain of `*valueCtx`s over one (`ctxBg`, what `WithValue` builds over them). As
+`wp_WithCancel_Background_of`: `propagateCancel` returns at `parent.Done() == nil`, so the new
+context is done only by its cancel function (Done proposition `PDone'`), and it answers the
+parent's values (`ctxValueFrom parent ctx'`). -/
+theorem wp_WithCancel_ctxBg_of
+    (wp_withCancel : context.withCancel.spec (GF := GF) (hG := hG))
+    (wp_cancelCtx_cancel : context.cancelCtx.cancel.spec (GF := GF) (hG := hG))
+    (wp_propagateCancel : context.cancelCtx.propagateCancel.spec (GF := GF) (hG := hG))
+    (wp_cancelCtx_Done : context.cancelCtx.Done.spec (GF := GF) (hG := hG))
+    (wp_cancelCtx_Err : context.cancelCtx.Err.spec (GF := GF) (hG := hG))
+    (wp_cancelCtx_Value : context.cancelCtx.Value.spec (GF := GF) (hG := hG))
+    (wp_VLoad : sync.atomic.Value.Load.spec (GF := GF) (hG := hG))
+    (parent : GoInterfaceOk) (PDone' : IProp GF) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ ctxBg parent }}
+      (App (Val (@! context.WithCancel)) (Val #(interface.ok parent)))
+    {{ (ctx' : GoInterfaceOk) (γ' : ContextNames) (cancel : GoFunc),
+        RET (PairV #(interface.ok ctx') #cancel);
+        cancelSpec cancel γ' PDone' ∗
+        isContext ctx' { Values := ∅, Deadline := none, Done_gn := γ', PDone := PDone' } ∗
+        isCancelCtxCtx ctx' { Values := ∅, Deadline := none, Done_gn := γ', PDone := PDone' } ∗
+        ctxValueFrom parent ctx' }} := by
+  have isContext_cancelCtx := isContext_cancelCtx_of wp_cancelCtx_Done wp_cancelCtx_Err
+      wp_cancelCtx_Value wp_VLoad
+  have wp_WithCancel_gen := wp_WithCancel_gen_of wp_withCancel wp_cancelCtx_cancel
+  iintro %Φ ⟨#Hpkg, #Hbg⟩ HΦ
+  ihave #Hcci := isClosedchanInit_of_init $$ Hpkg
+  ihave #Hnd := ctxBg_nilDone parent $$ Hbg
+  ihave #Hdl := ctxBg_deadline parent $$ Hbg
+  iapply wp_WithCancel_gen parent PDone' (nilDoneCtx parent)
+      (fun c γ => by
+        iintro %Φ ⟨#Hpkg, -, Hf, #Hnd⟩ HΦ
+        iapply wp_propagateCancel_nilDone_of wp_propagateCancel c parent _ $$ [$Hpkg $Hf $Hnd] HΦ)
+  · iframe #
+    iapply isParentCtx_nilDone $$ Hnd
+  inext
+  iintro %c %γ %cancel ⟨#Hcancel, #Hc, #Hf⟩
+  iapply HΦ $$ %(interface.mk (go.GoType.PointerType context.cancelCtx.ty) #c)
+  isplitl []
+  · iexact Hcancel
+  isplitl []
+  · iapply isContext_cancelCtx c γ PDone' parent _ rfl rfl
+    iframe #
+  isplitl []
+  · unfold isCancelCtxCtx; iexists c; iframe #; ipureintro; rfl
+  · iapply ctxValueFrom_cancel c parent; iexact Hf
 
 /-- **`WithCancel(Background())`, with what its cancel function leaves**: as
 `wp_WithCancel_Background_of` (with `PDone' := True`), and the cancel function also makes the new
@@ -363,7 +412,7 @@ theorem wp_WithCancel_Background_canceled_of
     isplitl []
     · itrivial
     isplitl []
-    · unfold isParentCtx; ileft; ipureintro; exact Or.inl rfl
+    · iapply isParentCtx_background
     imodintro
     iintro %e #He
     icombine He Hcanceled gives %h
