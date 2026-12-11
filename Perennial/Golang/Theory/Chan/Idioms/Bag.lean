@@ -297,6 +297,127 @@ theorem bag_nb_send_au (γ : ChanNames) (ch : Loc) (P : V → IProp GF) (v : V) 
     iexact HΦ
   all_goals first | itrivial | (iexfalso; iexact Hi)
 
+/-- **A bag channel's non-blocking receive** (a `select` receive case with a `default`): a value
+received (from the buffer or a waiting sender) meets `P`; a bag is never closed. With `Φ` now and
+no later credit (`nonblockingRecvAu`'s first conjunct; the caller proves the `default` branch's
+`Φnotready` separately). -/
+theorem bag_nb_recv_au_now (γ : ChanNames) (ch : Loc) (P : V → IProp GF)
+    (Φ : V → Bool → IProp GF) :
+    ⊢ isChanBag γ ch P -∗ (∀ v, P v -∗ Φ v true) -∗ nonblockingRecvAuInner γ V Φ := by
+  rw [isChanBag_unseal]; unfold isChanBagDef nonblockingRecvAuInner
+  iintro ⟨-, #Hinv⟩ HΦ
+  iapply ncfupd_of_fupd
+  iinv Hinv with Hi Hclose
+  iapply fupd_mask_intro Std.LawfulSet.empty_subset
+  iintro Hmask
+  inext
+  unfold chanBagInv
+  icases Hi with ⟨%s, Hoc0, Hi⟩
+  iexists s
+  iframe Hoc0
+  rcases s with (_ | ⟨v, rest⟩) | _ | v | _ | _ | _ | (_ | ⟨_, _⟩)
+  all_goals dsimp only
+  case Buffered.cons =>
+    iintro Hoc
+    icases BigSepL.bigSepL_cons.1 $$ Hi with ⟨HP, Hi⟩
+    imod Hmask with -
+    imod Hclose $$ [Hoc Hi] with -
+    · inext; iexists .Buffered rest; iframe
+    imodintro
+    iapply HΦ $$ HP
+  case SndPending =>
+    iintro Hoc
+    imod Hmask with -
+    imod Hclose $$ [Hoc] with -
+    · inext; iexists .RcvCommit; iframe
+    imodintro
+    iapply HΦ $$ Hi
+  all_goals first | itrivial | (iexfalso; iexact Hi)
+
+/-- **A bag channel's non-blocking receive**, with `▷` of the receiver's continuation, paying a
+later credit (see `bag_nb_recv_au_now`). -/
+theorem bag_nb_recv_au (γ : ChanNames) (ch : Loc) (P : V → IProp GF)
+    (Φ : V → Bool → IProp GF) :
+    ⊢ £ 1 -∗ isChanBag γ ch P -∗ (▷ ∀ v, P v -∗ Φ v true) -∗ nonblockingRecvAuInner γ V Φ := by
+  rw [isChanBag_unseal]; unfold isChanBagDef nonblockingRecvAuInner
+  iintro Hlc1 ⟨-, #Hinv⟩ HΦ
+  iapply ncfupd_of_fupd
+  iinv Hinv with Hi Hclose
+  imod lc_fupd_elim_later (E := ⊤ \ ↑nroot) $$ Hlc1 Hi with Hi
+  unfold chanBagInv
+  icases Hi with ⟨%s, Hoc0, Hi⟩
+  iapply fupd_mask_intro Std.LawfulSet.empty_subset
+  iintro Hmask
+  inext
+  iexists s
+  iframe Hoc0
+  rcases s with (_ | ⟨v0, rest⟩) | _ | v | _ | _ | _ | _
+  all_goals dsimp only
+  case Buffered.cons =>
+    iintro Hoc
+    icases BigSepL.bigSepL_cons.1 $$ Hi with ⟨HP, Hi⟩
+    imod Hmask with -
+    imod Hclose $$ [Hoc Hi] with -
+    · inext; iexists .Buffered rest; iframe
+    imodintro
+    iapply HΦ $$ HP
+  case SndPending =>
+    iintro Hoc
+    imod Hmask with -
+    imod Hclose $$ [Hoc] with -
+    · inext; iexists .RcvCommit; iframe
+    imodintro
+    iapply HΦ $$ Hi
+  all_goals first | itrivial | (iexfalso; iexact Hi)
+
+/-- **A bag channel's non-blocking receive**, `nonblockingRecvAuAlt` form: a value received meets
+`P`; when none is ready, the caller gets the not-ready resource `Pnr` (the `∧`'s right side). -/
+theorem bag_nb_recv_au_alt (γ : ChanNames) (ch : Loc) (P : V → IProp GF)
+    (Φ : V → Bool → IProp GF) (Pnr : IProp GF) :
+    ⊢ £ 1 -∗ isChanBag γ ch P -∗ ((▷ ∀ v, P v -∗ Φ v true) ∧ Pnr) -∗
+      nonblockingRecvAuAlt γ V Φ Pnr := by
+  rw [isChanBag_unseal]; unfold isChanBagDef nonblockingRecvAuAlt
+  iintro Hlc ⟨-, #Hinv⟩ HΦ
+  iapply ncfupd_of_fupd
+  iinv Hinv with Hi Hclose
+  imod lc_fupd_elim_later (E := ⊤ \ ↑nroot) $$ Hlc Hi with Hi
+  unfold chanBagInv
+  icases Hi with ⟨%s, Hoc0, Hi⟩
+  iapply fupd_mask_intro Std.LawfulSet.empty_subset
+  iintro Hmask
+  inext
+  iexists s
+  iframe Hoc0
+  rcases s with (_ | ⟨v0, rest⟩) | _ | v | _ | v | _ | (_ | ⟨v0, drain'⟩)
+  all_goals dsimp only
+  case Buffered.cons =>
+    iintro Hoc
+    icases BigSepL.bigSepL_cons.1 $$ Hi with ⟨HP, Hi⟩
+    imod Hmask with -
+    imod Hclose $$ [Hoc Hi] with -
+    · inext; iexists .Buffered rest; iframe
+    imodintro
+    icases HΦ with ⟨HΦ, -⟩
+    iapply HΦ $$ HP
+  case SndPending =>
+    iintro Hoc
+    imod Hmask with -
+    imod Hclose $$ [Hoc] with -
+    · inext; iexists .RcvCommit; iframe
+    imodintro
+    icases HΦ with ⟨HΦ, -⟩
+    iapply HΦ $$ Hi
+  case Closed.nil => iexfalso; iexact Hi
+  case Closed.cons => iexfalso; iexact Hi
+  all_goals
+    iintro Hoc
+    imod Hmask with -
+    imod Hclose $$ [Hoc Hi] with -
+    · inext; iexists _; iframe
+    imodintro
+    icases HΦ with ⟨-, HΦ⟩
+    iexact HΦ
+
 end proof
 
 

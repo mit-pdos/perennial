@@ -24,10 +24,11 @@ variable [package_sem : context.Assumptions]
 `child` with the parent, or cancels it). Three cases (three triples before, now derived from this
 one in `PropagateCancel.lean`, as `wp_propagateCancel_background_of` etc., and under their old
 names in `Results.lean`):
-* `parent` is `Background()` or `TODO()`, any `child` (`wp_propagateCancel_background_any`,
+* `parent` is never done (`nilDoneCtx`: `Background()`, `TODO()`, a `*valueCtx` chain over one),
+  any `child` (`wp_propagateCancel_nilDone`; `wp_propagateCancel_background_any`,
   `wp_propagateCancel_todo_any`; with `child` `c`, `wp_propagateCancel_background`,
-  `wp_propagateCancel_todo`): the parent is never canceled (`Done()` is `nil`), and the child is
-  not looked at.
+  `wp_propagateCancel_todo`): `Done()` is `nil`, so `propagateCancel` returns at once, and the
+  child is not looked at.
 * `child` is `c` (which any context error may cancel: `isCancelCtxOfA c γ P (fun _ => True)`), and
   `parent` a `*cancelCtx` (`wp_propagateCancel_cancelCtx`):
   `c.propagateCancel(parent, c)` for a parent that is a `*cancelCtx` described by `s` whose
@@ -46,7 +47,7 @@ abbrev context.cancelCtx.propagateCancel.spec : Prop :=
       [SafeMapKey (GF := GF) context.canceler.ty k],
     {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗
         ctxField c ↦ (interface.nil : GoInterface) ∗
-        (⌜parent = backgroundCtxVal ∨ parent = todoCtxVal⌝ ∨
+        (nilDoneCtx parent ∨
          (∃ (γ : ContextNames) (P : IProp GF) (s : ContextDesc (IProp GF)),
             ⌜k = interface.mkOk (go.GoType.PointerType context.cancelCtx.ty) #c⌝ ∗
             isCancelCtxOfA c γ P (fun _ => True) ∗ isContext parent s ∗ isCancelCtxCtx parent s ∗

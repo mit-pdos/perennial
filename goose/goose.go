@@ -14,6 +14,7 @@ import (
 	"go/constant"
 	"go/token"
 	"go/types"
+	"go/version"
 	"iter"
 	"log"
 	"math"
@@ -141,6 +142,10 @@ type Ctx struct {
 	skipsBlank bool
 	// the translated declaration being translated, for error messages
 	curDecl string
+	// the files whose Go language version (go.mod's go line, or a //go:build
+	// line) is before go1.22, where a loop's iterations share its variables,
+	// with that version
+	sharedLoopVars map[*token.File]string
 }
 
 // NewPkgCtx initializes a context based on a properly loaded package
@@ -157,6 +162,32 @@ func NewPkgCtx(pkg *packages.Package, filter declfilter.DeclFilter) Ctx {
 		anonStructs:       make(map[string]*anonStruct),
 		inits:             initFuncs(pkg.Syntax),
 		recovering:        recoveringFuncs(pkg, filter),
+		sharedLoopVars:    sharedLoopVarFiles(pkg),
+	}
+}
+
+// sharedLoopVarFiles returns the files of pkg whose language version is before
+// go1.22, with that version: Go gives each loop iteration its own variables
+// only from go1.22 on, and picks the semantics by each file's version. A file
+// without a version (a package in no module, such as the standard library's)
+// has the toolchain's.
+func sharedLoopVarFiles(pkg *packages.Package) map[*token.File]string {
+	files := make(map[*token.File]string)
+	for _, f := range pkg.Syntax {
+		v := pkg.TypesInfo.FileVersions[f]
+		if v != "" && version.Compare(version.Lang(v), "go1.22") < 0 {
+			files[pkg.Fset.File(f.Pos())] = v
+		}
+	}
+	return files
+}
+
+// perIterationLoopVar refuses a loop variable x that loopVarEscapes in a file
+// where Go shares it among the iterations: goose translates one per iteration.
+func (ctx *Ctx) perIterationLoopVar(x *ast.Ident) {
+	if v, ok := ctx.sharedLoopVars[ctx.fset.File(x.Pos())]; ok {
+		ctx.unsupported(x, "loop variable %s is captured or its address taken, and "+
+			"this file's language version %s (before go1.22) shares it among the iterations", x.Name, v)
 	}
 }
 
@@ -1465,6 +1496,7 @@ func (ctx *Ctx) forStmt(s *ast.ForStmt, label *ast.Ident, cont glang.Expr) glang
 		for _, lhs := range init.Lhs {
 			if x := lhs.(*ast.Ident); x.Name != "_" &&
 				ctx.loopVarEscapes(ctx.info.Defs[x], s.Cond, s.Post, s.Body) {
+				ctx.perIterationLoopVar(x)
 				cells = append(cells, x)
 			}
 		}
@@ -1569,6 +1601,7 @@ func (ctx *Ctx) rangeStmt(s *ast.RangeStmt, label *ast.Ident) glang.Expr {
 		switch {
 		case kv.x == nil:
 		case s.Tok == token.DEFINE && x.Name != "_" && ctx.loopVarEscapes(ctx.info.Defs[x], s.Body):
+			ctx.perIterationLoopVar(x)
 			body = glang.LetExpr{Names: []string{x.Name},
 				ValExpr: glang.NewCallExpr(glang.VerbatimExpr("GoAlloc"),
 					ctx.glangType(x, ctx.typeOf(x)), glang.IdentExpr(kv.v)),
