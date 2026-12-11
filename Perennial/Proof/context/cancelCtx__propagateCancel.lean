@@ -51,29 +51,19 @@ theorem context.cancelCtx.propagateCancel.wp_proof
   have childCancelSpec_cancelCtx := childCancelSpec_cancelCtx_of wp_cancelCtx_cancel
   have wp_cancelCtx_Err := wp_cancelCtx_Err_any_of wp_cancelCtx_Err
   have wp_cancelCtx_cancel := wp_cancelCtx_cancel_any_of wp_cancelCtx_cancel
-  have wp_propagateCancel_background : ∀ (c : Loc) (k : GoInterface),
+  have wp_propagateCancel_nilDone : ∀ (c : Loc) (parent : GoInterfaceOk) (k : GoInterface),
       {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗
-          ctxField c ↦ (interface.nil : GoInterface) }}
+          ctxField c ↦ (interface.nil : GoInterface) ∗ nilDoneCtx parent }}
         (App (App (Val (c @!! go.GoType.PointerType context.cancelCtx.ty @!! go!"propagateCancel"))
-          (Val #(interface.ok backgroundCtxVal)))
+          (Val #(interface.ok parent)))
           (Val #k))
-      {{ RET #(); ctxField c ↦ (interface.ok backgroundCtxVal : GoInterface) }} :=
-    fun c k => by
-      wp_start as Hf
+      {{ RET #(); ctxField c ↦ (interface.ok parent : GoInterface) }} :=
+    fun c parent k => by
+      wp_start as ⟨Hf, #Hnd⟩
+      unfold nilDoneCtx
+      icases Hnd with ⟨-, #HDone⟩
       wp_auto
-      wp_apply wp_background_Done
-      iapply HΦ $$ Hf
-  have wp_propagateCancel_todo : ∀ (c : Loc) (k : GoInterface),
-      {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗
-          ctxField c ↦ (interface.nil : GoInterface) }}
-        (App (App (Val (c @!! go.GoType.PointerType context.cancelCtx.ty @!! go!"propagateCancel"))
-          (Val #(interface.ok todoCtxVal)))
-          (Val #k))
-      {{ RET #(); ctxField c ↦ (interface.ok todoCtxVal : GoInterface) }} :=
-    fun c k => by
-      wp_start as Hf
-      wp_auto
-      wp_apply wp_todo_Done
+      wp_apply HDone
       iapply HΦ $$ Hf
 
   have wp_propagateCancel_cancelCtx : ∀ (c : Loc) (γ : ContextNames) (P : IProp GF)
@@ -457,10 +447,8 @@ theorem context.cancelCtx.propagateCancel.wp_proof
             ipureintro; exact hch
           iapply HΦ $$ Hf
   iintro %Φ ⟨#Hpkg, Hf, Hcase⟩ HΦ
-  icases Hcase with (%h | ⟨%γ, %P, %s, %hk, #Hc, #Hctx, #Hcc, #HPP⟩ | ⟨%s, #Hctx, #Hk⟩)
-  · rcases h with h | h <;> subst h
-    · iapply wp_propagateCancel_background c k $$ [$Hpkg $Hf] HΦ
-    · iapply wp_propagateCancel_todo c k $$ [$Hpkg $Hf] HΦ
+  icases Hcase with (#Hnd | ⟨%γ, %P, %s, %hk, #Hc, #Hctx, #Hcc, #HPP⟩ | ⟨%s, #Hctx, #Hk⟩)
+  · iapply wp_propagateCancel_nilDone c parent k $$ [$Hpkg $Hf $Hnd] HΦ
   · subst hk
     iapply wp_propagateCancel_cancelCtx c γ P parent s $$ [$Hpkg $Hc $Hf $Hctx $Hcc $HPP] HΦ
   · iapply wp_propagateCancel_any c parent s k $$ [$Hpkg $Hf $Hctx $Hk] HΦ

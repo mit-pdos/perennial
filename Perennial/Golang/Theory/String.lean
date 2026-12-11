@@ -53,6 +53,141 @@ theorem goStringLt_nil_cons (x : w8) (xs : GoString) : GoStringLt [] (x :: xs) :
 
 theorem goStringLt_not_nil (k : GoString) : ¬ GoStringLt k [] := by intro h; cases h
 
+/-! `""` is the least string, a string is below its proper extensions, `k ++ "\x00"` is the
+immediate successor of `k` (so a point interval `[k, k ++ "\x00")` holds `k` alone), and
+`GoStringLe` is a total order: the complement of the converse of `GoStringLt`. -/
+
+theorem goStringLt_nil_of_ne {k : GoString} (hk : k ≠ []) : GoStringLt [] k := by
+  cases k with
+  | nil => exact absurd rfl hk
+  | cons x xs => exact goStringLt_nil_cons x xs
+
+/-- A string is below its proper extensions. -/
+theorem goStringLt_append (a b : GoString) (hb : b ≠ []) : GoStringLt a (a ++ b) := by
+  induction a with
+  | nil => exact goStringLt_nil_of_ne hb
+  | cons x xs ih => exact List.Lex.cons ih
+
+/-- A common prefix does not change the order. -/
+theorem goStringLt_append_left_iff (p a b : GoString) :
+    GoStringLt (p ++ a) (p ++ b) ↔ GoStringLt a b := by
+  induction p with
+  | nil => rfl
+  | cons x p ih =>
+    rw [List.cons_append, List.cons_append, goStringLt_cons_iff]
+    constructor
+    · rintro (h | ⟨-, h⟩)
+      · exact absurd h (Int.lt_irrefl _)
+      · exact ih.1 h
+    · intro h; exact Or.inr ⟨rfl, ih.2 h⟩
+
+/-- `k ++ "\x00"` is the immediate successor of `k`: a string above `k` is at least it. -/
+theorem goStringLt_succ_le {k b : GoString} (h : GoStringLt k b) :
+    GoStringLe (k ++ [W8 0]) b := by
+  unfold GoStringLe
+  induction k generalizing b with
+  | nil =>
+    cases h with
+    | nil =>
+      rename_i c bs
+      by_cases hc : c = W8 0
+      · subst hc
+        cases bs with
+        | nil => exact Or.inl rfl
+        | cons d ds => exact Or.inr (List.Lex.cons List.Lex.nil)
+      · right
+        show List.Lex _ [W8 0] (c :: bs)
+        apply List.Lex.rel
+        have : uint.Z c ≠ 0 := by
+          intro h0; apply hc; apply BitVec.eq_of_toNat_eq
+          simp only [uint.Z] at h0; simp; omega
+        have h1 : 0 ≤ uint.Z c := by simp [uint.Z]
+        have h2 : uint.Z (W8 0) = 0 := by decide
+        omega
+  | cons x xs ih =>
+    cases h with
+    | cons h =>
+      rcases ih h with e | h'
+      · exact Or.inl (by rw [List.cons_append, e])
+      · exact Or.inr (List.Lex.cons h')
+    | rel h => exact Or.inr (List.Lex.rel h)
+
+theorem succ_ne_nil (k : GoString) : k ++ [W8 0] ≠ [] := by simp
+
+/-- `GoStringLe` is the complement of the converse of `GoStringLt`. -/
+theorem goStringLe_iff_not_lt (a b : GoString) : GoStringLe a b ↔ ¬ GoStringLt b a := by
+  unfold GoStringLe
+  constructor
+  · rintro (rfl | h)
+    · exact goStringLt_irrefl a
+    · exact goStringLt_asymm h
+  · intro h
+    by_cases h2 : GoStringLt a b
+    · exact Or.inr h2
+    · exact Or.inl (goStringLt_eq_of_not_lt h2 h)
+
+theorem goStringLt_iff_not_le (a b : GoString) : GoStringLt a b ↔ ¬ GoStringLe b a := by
+  rw [goStringLe_iff_not_lt, Classical.not_not]
+
+theorem goStringLe_refl (a : GoString) : GoStringLe a a := Or.inl rfl
+
+theorem goStringLe_of_lt {a b : GoString} (h : GoStringLt a b) : GoStringLe a b := Or.inr h
+
+theorem goStringLe_trans {a b c : GoString} (h1 : GoStringLe a b) (h2 : GoStringLe b c) :
+    GoStringLe a c := by
+  rcases h1 with rfl | h1
+  · exact h2
+  · rcases h2 with rfl | h2
+    · exact Or.inr h1
+    · exact Or.inr (goStringLt_trans h1 h2)
+
+theorem goStringLe_antisymm {a b : GoString} (h1 : GoStringLe a b) (h2 : GoStringLe b a) :
+    a = b := by
+  rcases h1 with h1 | h1
+  · exact h1
+  · rcases h2 with h2 | h2
+    · exact h2.symm
+    · exact absurd h2 (goStringLt_asymm h1)
+
+theorem goStringLe_total (a b : GoString) : GoStringLe a b ∨ GoStringLe b a := by
+  by_cases h : GoStringLt b a
+  · exact Or.inr (Or.inr h)
+  · exact Or.inl ((goStringLe_iff_not_lt a b).2 h)
+
+theorem goStringLt_of_lt_of_le {a b c : GoString} (h1 : GoStringLt a b) (h2 : GoStringLe b c) :
+    GoStringLt a c := by
+  rcases h2 with rfl | h2
+  · exact h1
+  · exact goStringLt_trans h1 h2
+
+theorem goStringLt_of_le_of_lt {a b c : GoString} (h1 : GoStringLe a b) (h2 : GoStringLt b c) :
+    GoStringLt a c := by
+  rcases h1 with rfl | h1
+  · exact h2
+  · exact goStringLt_trans h1 h2
+
+/-- `""` is the least string. -/
+theorem goStringLe_nil (k : GoString) : GoStringLe [] k := by
+  cases k with
+  | nil => exact Or.inl rfl
+  | cons x xs => exact Or.inr (goStringLt_nil_cons x xs)
+
+/-- A string is below `key ++ "\x00"` exactly when it is at most `key`. -/
+theorem goStringLt_succ_iff (k key : GoString) :
+    GoStringLt k (key ++ [W8 0]) ↔ GoStringLe k key := by
+  constructor
+  · intro h
+    rw [goStringLe_iff_not_lt]
+    intro hlt
+    exact goStringLt_irrefl _ (goStringLt_of_lt_of_le h (goStringLt_succ_le hlt))
+  · intro h
+    exact goStringLt_of_le_of_lt h (goStringLt_append key [W8 0] (by simp))
+
+/-- `k < b` exactly when `k ++ "\x00" ≤ b`. -/
+theorem goStringLt_iff_succ_le (k b : GoString) :
+    GoStringLt k b ↔ GoStringLe (k ++ [W8 0]) b :=
+  ⟨goStringLt_succ_le, fun h => goStringLt_of_lt_of_le (goStringLt_append k [W8 0] (by simp)) h⟩
+
 end go
 
 section proof
