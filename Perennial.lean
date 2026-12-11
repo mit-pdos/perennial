@@ -38,5 +38,9 @@ public import Perennial.Golang.Theory.RangeFunc
 public import Perennial.Golang.Theory.Chan.Idioms.Idioms
 public import Perennial.Golang.Theory.SliceBounds
 public import Perennial.Golang.Theory.MinMax
+public import Perennial.Goose.Translate
+public import Perennial.Goose.Denote
+public import Perennial.Goose.Print
+public import Perennial.Goose.KernelRfl
 
 @[expose] public section
