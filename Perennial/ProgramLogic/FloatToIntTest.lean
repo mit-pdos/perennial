@@ -12,7 +12,8 @@ checks, on the semantics itself:
   `int64`;
 * in range, `int64(x)` returns the truncation (`int64_of_inrange`), through
   `wp_float64_to_integer_inrange` before `wp_auto` and `float64_to_integer_expr_of_fits` after it;
-* for any `x`, `int64(x)` returns (`int64_any`): out of range the model does not get stuck.
+* for any `x`, `int64(x)`, `int(x)` and `uint64(x)` return (`int64_any`, `int_any`, `uint64_any`):
+  out of range the model does not get stuck.
 -/
 module
 
@@ -78,7 +79,32 @@ theorem int64_any (v : w64) (Φ : val → IProp GF) :
   wp_apply wp_float64_to_int64 as %x Hx
   iapply H
 
+/-- `int(x)` of any `float64` returns, the truncation when it fits. -/
+theorem int_any (v : w64) (Φ : val → IProp GF) :
+    (∀ x : w64, ⌜∀ n, float64Trunc v = some n → -2 ^ 63 ≤ n → n < 2 ^ 63 → x = W64 n⌝ -∗ Φ #x) ⊢
+      WP gl(let: "x" := (App (Val (GoInstruction (Convert go.float64 go.int))) (Val #v)) in "x")
+        {{ Φ }} := by
+  iintro H
+  wp_auto
+  wp_apply wp_float64_to_int as %x %Hx
+  iapply H $$ %x %Hx
+
+/-- `uint64(x)` of any `float64` returns, the truncation when it fits. -/
+theorem uint64_any (v : w64) (Φ : val → IProp GF) :
+    (∀ x : w64, ⌜∀ n, float64Trunc v = some n → 0 ≤ n → n < 2 ^ 64 → x = W64 n⌝ -∗ Φ #x) ⊢
+      WP gl(let: "x" := (App (Val (GoInstruction (Convert go.float64 go.uint64))) (Val #v)) in "x")
+        {{ Φ }} := by
+  iintro H
+  wp_auto
+  wp_apply wp_float64_to_uint64 as %x %Hx
+  iapply H $$ %x %Hx
+
 end
+
+/--
+info: 'Perennial.FloatToIntTest.uint64_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in #print axioms uint64_any
 
 end FloatToIntTest
 end Perennial

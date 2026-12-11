@@ -15,7 +15,8 @@ Rounding to `float64` between representable bounds, and the exact conversion of 
   decodes to it exactly (`decode_ratToFloat64_int`, `decode_int64ToFloat64`);
 * **float-to-integer conversions**: `T(x)` of a float whose truncation fits `T` is `T(n)` of the
   untyped integer `n` (`wp_float64_to_integer_inrange`, `float64_to_integer_expr_of_fits`, and
-  their `float32` versions), the spec of `int64(x)` (`wp_float64_to_int64`), and the truncation
+  their `float32` versions), the specs of `int64(x)`, `int(x)` and `uint64(x)` (`wp_float64_to_int64`, `wp_float64_to_int`,
+  `wp_float64_to_uint64`), and the truncation
   of `Ceil`'s result (`float64Trunc_ceil`), with `int64(math.Ceil(d.Seconds()))`'s bounds
   (`float64Trunc_ceil_seconds`), and its exact value `⌈d / 10⁹⌉` for `0 ≤ d < 2 ^ 53`
   (`float64Trunc_ceil_seconds_exact`);
@@ -689,6 +690,85 @@ theorem wp_float64_to_int64 (v : w64) :
   · have hfalse : (float64Trunc v).any
         (fun n => (go.integerBounds go.int64).1 ≤ n ∧ n ≤ (go.integerBounds go.int64).2) = false := by
       rw [go.integerBounds_int64]
+      cases h : float64Trunc v with
+      | none => rfl
+      | some n =>
+        simp only [Option.any_some, decide_eq_false_iff_not]
+        intro ⟨h1, h2⟩
+        exact hc ⟨n, h, h1, by omega⟩
+    rw [hfalse]
+    simp only [Bool.false_eq_true, ite_false]
+    wp_apply wp_ArbitraryInt as %x _
+    iapply HΦ
+    ipureintro
+    intro n hn hlo hhi
+    exact absurd ⟨n, hn, hlo, hhi⟩ hc
+
+/-- **`int(x)` of a `float64`**, the expression `wp_auto` leaves after the conversion's step (as
+`wp_float64_to_int64`): some `int`, which is the truncation `n` of `x` whenever `n` fits. -/
+theorem wp_float64_to_int (v : w64) :
+    {{ (True : IProp GF) }}
+      (if (float64Trunc v).any
+          (fun n => (go.integerBounds go.int).1 ≤ n ∧ n ≤ (go.integerBounds go.int).2) then
+        App (Val (GoInstruction (Convert go.untypedInt go.int))) #((float64Trunc v).getD 0)
+      else App (Val (GoInstruction (Convert go.uint64 go.int))) ArbitraryInt : Expr) @ s; E
+    {{ (x : w64), RET #x;
+      ⌜∀ n, float64Trunc v = some n → -2 ^ 63 ≤ n → n < 2 ^ 63 → x = W64 n⌝ }} := by
+  iintro %Φ _ HΦ
+  by_cases hc : ∃ n, float64Trunc v = some n ∧ -2 ^ 63 ≤ n ∧ n < 2 ^ 63
+  · obtain ⟨n, hn, hlo, hhi⟩ := hc
+    rw [float64_to_integer_expr_of_fits hn (by rw [go.integerBounds_int]; exact hlo)
+      (by rw [go.integerBounds_int]; simp only; omega)]
+    wp_auto
+    iapply HΦ
+    ipureintro
+    intro n' hn' _ _
+    rw [hn] at hn'
+    cases hn'
+    rfl
+  · have hfalse : (float64Trunc v).any
+        (fun n => (go.integerBounds go.int).1 ≤ n ∧ n ≤ (go.integerBounds go.int).2) = false := by
+      rw [go.integerBounds_int]
+      cases h : float64Trunc v with
+      | none => rfl
+      | some n =>
+        simp only [Option.any_some, decide_eq_false_iff_not]
+        intro ⟨h1, h2⟩
+        exact hc ⟨n, h, h1, by omega⟩
+    rw [hfalse]
+    simp only [Bool.false_eq_true, ite_false]
+    wp_apply wp_ArbitraryInt as %x _
+    iapply HΦ
+    ipureintro
+    intro n hn hlo hhi
+    exact absurd ⟨n, hn, hlo, hhi⟩ hc
+
+/-- **`uint64(x)` of a `float64`**, the expression `wp_auto` leaves after the conversion's step (as
+`wp_float64_to_int64`): some `uint64`, which is the truncation `n` of `x` whenever `n` fits. -/
+theorem wp_float64_to_uint64 (v : w64) :
+    {{ (True : IProp GF) }}
+      (if (float64Trunc v).any
+          (fun n => (go.integerBounds go.uint64).1 ≤ n ∧ n ≤ (go.integerBounds go.uint64).2) then
+        App (Val (GoInstruction (Convert go.untypedInt go.uint64))) #((float64Trunc v).getD 0)
+      else App (Val (GoInstruction (Convert go.uint64 go.uint64))) ArbitraryInt : Expr) @ s; E
+    {{ (x : w64), RET #x;
+      ⌜∀ n, float64Trunc v = some n → 0 ≤ n → n < 2 ^ 64 → x = W64 n⌝ }} := by
+  iintro %Φ _ HΦ
+  by_cases hc : ∃ n, float64Trunc v = some n ∧ 0 ≤ n ∧ n < 2 ^ 64
+  · obtain ⟨n, hn, hlo, hhi⟩ := hc
+    rw [float64_to_integer_expr_of_fits hn (by rw [go.integerBounds_uint64]; exact hlo)
+      (by rw [go.integerBounds_uint64]; simp only; omega)]
+    wp_auto
+    iapply HΦ
+    ipureintro
+    intro n' hn' _ _
+    rw [hn] at hn'
+    cases hn'
+    rfl
+  · have hfalse : (float64Trunc v).any
+        (fun n => (go.integerBounds go.uint64).1 ≤ n ∧ n ≤ (go.integerBounds go.uint64).2) =
+          false := by
+      rw [go.integerBounds_uint64]
       cases h : float64Trunc v with
       | none => rfl
       | some n =>
