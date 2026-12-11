@@ -1999,7 +1999,7 @@ afterwards: two-phase. Qualifying every name goose writes instead: changes nearl
 breakage of decorating every parameter on etcd-grove, accepted changing existing proofs if needed, and,
 none being needed, asked for it on a branch after #723's, explained to the maintainers for approval.
 
-## Case 63 — PROPOSED: a loop variable goose gives one copy per iteration is refused in a file before go1.22 (branch `goose-loopvar-version/2026-12-11`, issue #734)
+## Case 62 — ACCEPTED: a loop variable goose gives one copy per iteration is refused in a file before go1.22 (branch `goose-loopvar-version/2026-12-11`, issue #734)
 
 **Symptom.** Translation wrong (unsound). Since a938c20b1, a loop variable the loop captures or takes the
 address of (`loopVarEscapes`) gets one variable per iteration, in `forStmt` and `rangeStmt`. Go does that
@@ -2043,5 +2043,6 @@ translation of loops, selected by a context outside the loop, for code nobody tr
 meaning is refused by a general rule. The refusal is keyed on the same condition that selects the
 per-iteration translation, so every place goose relies on go1.22 loop semantics is covered.
 
-**Sign-off.** Pending: requested by etcd-grove (issue #734), to be relayed with the land request. (Case
-62, #732's, is recorded on branch `goose-typeswitch-default/2026-12-10`.)
+**Sign-off.** Accepted by Upamanyu, 2026-12-11 (requested by etcd-grove, issue #734; relayed in
+etcd-grove #91). (A Case 62 for #732 was drafted on branch `goose-typeswitch-default/2026-12-10`, which
+never landed; #732's fix landed as PR #733 without a case, so this case takes the number.)
