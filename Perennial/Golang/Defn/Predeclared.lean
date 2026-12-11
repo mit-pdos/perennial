@@ -59,6 +59,9 @@ namespace «unsafe»
 def Pointer : go.GoType := go.Named go!"unsafe.Pointer" []
 def Add : GoString := go!"unsafe.Add"
 def Slice : GoString := go!"unsafe.Slice"
+def SliceData : GoString := go!"unsafe.SliceData"
+def String : GoString := go!"unsafe.String"
+def StringData : GoString := go!"unsafe.StringData"
 
 class Semantics [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] : Prop where
   go_zero_val_Pointer : go.TypeReprUnderlying Pointer Loc

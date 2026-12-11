@@ -193,9 +193,10 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   * a string's length (`internal_string_len_step`, `Golang/Defn/String.lean`): `len`
     of a string longer than `maxAddr` is an `AngelicExit`. Every string goose
     translates has its bytes in memory, which gc keeps below `maxAddr`
-    ("Platform"). `unsafe.String` can build a longer view, so goose's refusal
-    of it is what keeps this sound; a future rule for it must check the backing
-    allocation.
+    ("Platform"). `unsafe.String` reads and permanently freezes `n` backing byte cells from
+    `ptr` at call time via `StartRead`, so any call exceeding the backing allocation (or
+    targeting non-byte cells) gets stuck rather than producing a string longer than `maxAddr`.
+    `unsafe.StringData` is translated by goose and currently stuck in semantics.
 
   Only a length that must exist in memory may be assumed away; a length Go
   computes and checks *before* allocating is reachable. Overflows that a

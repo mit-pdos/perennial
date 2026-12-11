@@ -14,6 +14,27 @@ public import Perennial.Code.github_com.mit_pdos.perennial.goose.model.strings
 
 namespace Perennial
 
+namespace string
+section goose_lang
+variable [GooseExts] [GoGlobalContext]
+
+/-- Reads `rem` bytes starting at `p`, leaving each byte cell permanently read-locked via `StartRead`,
+and collects them into a `GoString`. -/
+noncomputable def unsafeRead : val :=
+  rec: "go" "arg" :=
+    let: ("p", "rem") := "arg" in
+    if: "rem" ≤⟨go.int64⟩ #(W64 0) then #([] : GoString)
+    else
+      let: "b" := StartRead "p" in
+      let: "s" := InternalByteToString "b" in
+      "s" +⟨go.string⟩
+        ("go" ("p" +⟨go.PointerType go.uint8⟩ #(W64 1), "rem" -⟨go.int64⟩ #(W64 1)))
+
+end goose_lang
+end string
+
+attribute [irreducible] string.unsafeRead
+
 namespace go
 
 /-- Lexicographic order on byte strings, comparing bytes by `uint.Z`. -/
@@ -90,16 +111,39 @@ class StringSemantics [GoSemanticsFunctions] : Prop where
   ge_string (x y : GoString) :
     ⟦GoOp GoGe go.string, (#x, #y)⟧ ⤳[under] #(decide (GoStringLe y x))
 
+  internal_byte_to_string (b : w8) :
+    ⟦InternalByteToString, #b⟧ ⤳ #([b] : GoString)
+
+  /-- `unsafe.String(ptr, len)`: checks negative length, zero length (returning `""` even for nil
+  `ptr`), nil `ptr` with nonzero length, and 64-bit address-space overflow (`2^64 < l.addr + n`),
+  matching `runtime.unsafestring`. Departs from Go by eagerly reading and permanently freezing `n`
+  backing bytes at call time via `StartRead`, so calls over unallocated or non-byte cells or later
+  writes to those bytes get stuck (making the model less defined than Go, never different). -/
+  internal_unsafe_string (l : Loc) (n : w64) :
+    ⟦InternalUnsafeString, (#l, #n)⟧ ⤳
+      (if sint.Z n < 0 then Panic "unsafe.String: len out of range"
+       else if sint.Z n = 0 then #([] : GoString)
+       else if l = null then Panic "unsafe.String: ptr is nil and len is not zero"
+       else if 2 ^ 64 < l.addr + sint.Z n then Panic "unsafe.String: len out of range"
+       else string.unsafeRead (Val (PairV #l #n)))
+
+  string_unfold (it : go.GoType) [IsInteger it] :
+    FuncUnfold «unsafe».String [it]
+      (λ: "p" "n", InternalUnsafeString ("p", Convert it go.int64 "n") : val)
+
 attribute [instance] StringSemantics.package_sem StringSemantics.internal_string_len_step
   StringSemantics.string_len_unfold StringSemantics.string_index StringSemantics.string_slice
   StringSemantics.convert_byte_to_string StringSemantics.convert_rune_to_string
   StringSemantics.convert_bytes_to_string
   StringSemantics.convert_string_to_bytes StringSemantics.lt_string StringSemantics.le_string
   StringSemantics.gt_string StringSemantics.ge_string
+  StringSemantics.internal_byte_to_string StringSemantics.internal_unsafe_string
+  StringSemantics.string_unfold
 export StringSemantics (internal_string_len_step string_len_unfold string_index string_slice
   convert_byte_to_string convert_rune_to_string convert_bytes_to_string convert_string_to_bytes
   lt_string le_string
-  gt_string ge_string)
+  gt_string ge_string internal_byte_to_string internal_unsafe_string
+  string_unfold)
 
 end defs
 end go

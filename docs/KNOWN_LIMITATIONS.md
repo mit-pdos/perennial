@@ -219,9 +219,11 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   a fatal `runtime: out of memory: cannot allocate 140737492549632-byte block` whatever the
   RAM, and `strings.Repeat("a", 1<<48+1)` panics with `makeslice: len out of range`. The
   exception is `unsafe.String`: `unsafe.String(&b[0], 1<<50)` runs in gc and has length
-  `2^50`. Goose refuses `unsafe.String`/`unsafe.StringData` today; a future rule for them
-  (`docs/design/unsafe-memory.md`) must check the backing allocation, or this exit hides a
-  real execution. The model's string `+` is unbounded (a doubling loop that gc ends with a
+  `2^50`. `unsafe.String` reads and permanently freezes `n` backing byte cells from `ptr` at
+  call time via `StartRead`, so such a call gets stuck at an unallocated or non-byte cell (and
+  any later write to those bytes gets stuck) rather than producing a longer string that reaches
+  this exit. `unsafe.StringData` is translated by goose but has no semantic model yet (stuck in
+  Lean semantics). The model's string `+` is unbounded (a doubling loop that gc ends with a
   fatal out of memory runs on in the model), so such a run reaches this exit at its next
   `len`. A heap byte slice gets the same bound from allocation (`IsFresh`), not from an exit.
   Approved by Upamanyu on 2026-11-24 (`.agents/skills/fix-semantics/examples.md`, Case 51).

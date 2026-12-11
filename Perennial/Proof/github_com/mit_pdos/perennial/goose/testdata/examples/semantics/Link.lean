@@ -161,6 +161,8 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnaryPlusFloat
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnaryPlusInt
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnaryPlusUntypedAndNamed
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnsafeSliceData
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnsafeString
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplement
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplementLarge
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplementMask
@@ -662,6 +664,12 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testU
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testUnaryPlusUntypedAndNamed : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnaryPlusUntypedAndNamed.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnaryPlusUntypedAndNamed.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testUnsafeSliceData : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnsafeSliceData.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnsafeSliceData.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testUnsafeString : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnsafeString.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnsafeString.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testUntypedComplement : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplement.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUntypedComplement.wp_proof

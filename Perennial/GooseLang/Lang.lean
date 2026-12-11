@@ -199,6 +199,10 @@ inductive GoInstruction where
   | InternalBytesTo (w : Nat)
   /-- `unsafe.Slice` of a plain element type: the pointer and the length as an `int64` -/
   | InternalUnsafeSlice (elem : go.GoType)
+  /-- convert a single byte `w8` to its 1-byte `GoString` -/
+  | InternalByteToString
+  /-- `unsafe.String`: the pointer and the length as an `int64` -/
+  | InternalUnsafeString
 
 noncomputable instance : DecidableEq GoInstruction := fun a b => Classical.propDecidable (a = b)
 
@@ -326,7 +330,7 @@ export GoInstruction (AngelicExit Convert GoOp GoUnOp CheckComparable GoLoad GoS
   InternalSliceLen InternalSliceCap InternalDynamicArrayAlloc InternalMakeSlice IndexRef Index
   Slice FullSlice ArraySet ArrayLength InternalMapCheckKey InternalMapLookup InternalMapInsert
   InternalMapDelete InternalMapLength InternalMapForRange InternalMapMake InternalMapLookupId
-  InternalMapClone InternalBytesTo InternalUnsafeSlice
+  InternalMapClone InternalBytesTo InternalUnsafeSlice InternalByteToString InternalUnsafeString
   CompositeLiteral SelectStmt InternalStringLen)
 
 section derived

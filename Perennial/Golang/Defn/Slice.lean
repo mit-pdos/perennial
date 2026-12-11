@@ -203,6 +203,16 @@ class SliceSemantics [GoSemanticsFunctions] : Prop where
 
   arrayIndexRef_0 (t : Type) (l : Loc) : arrayIndexRef t 0 l = l
 
+  slice_data_unfold (elem : go.GoType) :
+    FuncUnfold «unsafe».SliceData [elem]
+      (λ: "s",
+         if: #(W64 0) <⟨go.int⟩ InternalSliceCap "s" then
+           IndexRef (go.SliceType elem) (Slice (go.SliceType elem) ("s", #(W64 0), #(W64 1)), #(W64 0))
+         else if: "s" =⟨go.SliceType elem⟩ #slice.nil then
+           #null
+         else
+           GoPrealloc #() : val)
+
 attribute [instance] SliceSemantics.internal_len_step SliceSemantics.internal_cap_step
   SliceSemantics.internal_make_slice_step SliceSemantics.internal_dynamic_array_alloc_step
   SliceSemantics.slice_slice_step_pure SliceSemantics.fullSlice_slice_step_pure
@@ -211,11 +221,12 @@ attribute [instance] SliceSemantics.internal_len_step SliceSemantics.internal_ca
   SliceSemantics.make2_slice SliceSemantics.index_ref_slice
   SliceSemantics.index_slice SliceSemantics.len_slice SliceSemantics.cap_slice
   SliceSemantics.append_slice SliceSemantics.composite_literal_slice
+  SliceSemantics.slice_data_unfold
 export SliceSemantics (internal_len_step internal_cap_step internal_make_slice_step
   internal_dynamic_array_alloc_step slice_slice_step_pure fullSlice_slice_step_pure
   is_go_op_go_equals_slice_nil_l is_go_op_go_equals_slice_nil_r clear_slice copy_slice
   make3_slice is_go_op_pointer_plus make2_slice index_ref_slice index_slice len_slice cap_slice
-  append_slice composite_literal_slice arrayIndexRef_0)
+  append_slice composite_literal_slice arrayIndexRef_0 slice_data_unfold)
 
 end defs
 end go

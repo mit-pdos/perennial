@@ -500,6 +500,148 @@ theorem wp_string_for_range (str : GoString) (body : GoFunc) (P : Nat → IProp 
     subst hjl
     iapply HΦ $$ HP
 
+theorem bytesPointsto_bounds (l : Loc) (dq : DFrac) (bs : List w8) (hne : bs ≠ []) :
+    bytesPointsto (GF := GF) l dq bs ⊢ ⌜0 < l.addr ∧ l.addr + bs.length ≤ maxAddr⌝ := by
+  induction bs generalizing l with
+  | nil => exact absurd rfl hne
+  | cons b bs ih =>
+    unfold bytesPointsto
+    iintro ⟨Hb, Hbs⟩
+    icases heapPointsto_pos l dq _ $$ Hb with %Hpos
+    icases heapPointsto_lt_maxAddr l dq _ $$ Hb with %Hlt
+    cases bs with
+    | nil => ipureintro; simp; omega
+    | cons b' bs' =>
+      icases ih (l +ₗ 1) (by simp) $$ Hbs with %Hrest
+      ipureintro
+      simp only [Loc.add, List.length_cons] at Hrest ⊢
+      omega
+
+theorem wp_unsafe_string_read (l : Loc) (bs : List w8) (dq : DFrac)
+    (hbnd : bs ≠ [] → 0 < l.addr ∧ l.addr + bs.length ≤ maxAddr)
+    (hlen : (bs.length : Int) < 2 ^ 63) :
+    {{ ▷ bytesPointsto (GF := GF) l dq bs }}
+      (App (Val string.unsafeRead) (Val (PairV #l #(W64 bs.length)))) @ s; E
+    {{ RET #(bs : GoString); bytesPointsto l .discard bs }} := by
+  induction bs generalizing l with
+  | nil =>
+    unfold string.unsafeRead bytesPointsto
+    iintro %Φ >_ HΦ
+    wp_call
+    wp_pures
+    iapply HΦ
+    itrivial
+  | cons b bs ih =>
+    have ⟨hpos, hmax⟩ := hbnd (by simp)
+    have hgt0 : ¬ sint.Z (W64 (b :: bs).length) ≤ sint.Z (W64 0) := by
+      simp only [List.length_cons] at hlen ⊢
+      word
+    unfold bytesPointsto
+    iintro %Φ >Hbs HΦ
+    icases Hbs with ⟨Hb, Hbs⟩
+    imod heapPointsto_persist l dq (LitV (LitByte b)) $$ Hb with #Hdisc
+    unfold string.unsafeRead
+    wp_call
+    wp_pures
+    rw [decide_eq_false hgt0]
+    wp_pures
+    wp_apply (wp_start_read l .discard (LitV (LitByte b))) $$ Hdisc with _
+    have hb : LitV (LitByte b) = #b := (congrFun (go.intoVal_unfold w8) b).symm
+    rw [hb]
+    wp_pures
+    have hrec : (glv(rec: "go" "arg" :=
+        let: ("p", "rem") := "arg" in
+        if: "rem" ≤⟨go.int64⟩ #(W64 0) then #([] : GoString)
+        else
+          let: "b" := StartRead "p" in
+          let: "s" := InternalByteToString "b" in
+          "s" +⟨go.string⟩ ("go" ("p" +⟨go.PointerType go.uint8⟩ #(W64 1), "rem" -⟨go.int64⟩ #(W64 1))))) =
+        string.unsafeRead := by
+      unfold string.unsafeRead; rfl
+    rw [hrec]
+    wp_bind
+    wp_pures
+    haveI := go.tagged_steps _ _ _ _
+      (go.is_go_op_pointer_plus go.uint8 l (W64 1)
+        (by simp only [Loc.add, show sint.Z (W64 1) = 1 from rfl, List.length_cons] at hmax ⊢; omega))
+    iapply wp_go_step_receipt' _ _ _ _ rfl
+    inext; iintro - -
+    iapply wp_value'
+    wp_bind
+    haveI := go.tagged_steps _ _ _ _ (go.sub_int64 (W64 (b :: bs).length) (W64 1))
+    wp_pures
+    have hsub : W64 (b :: bs).length - W64 1 = W64 bs.length := by
+      simp only [List.length_cons] at hlen ⊢; word
+    rw [hsub]
+    wp_pures
+    have hbnd' : bs ≠ [] → 0 < (l +ₗ 1).addr ∧ (l +ₗ 1).addr + bs.length ≤ maxAddr := by
+      intro _; simp only [Loc.add, List.length_cons] at hmax ⊢; omega
+    rw [show sint.Z (W64 1) = 1 from rfl]
+    wp_apply (ih (l +ₗ 1) hbnd' (by simp at hlen; omega)) $$ Hbs with Hbs
+    haveI := go.tagged_steps _ _ _ _ (go.plus_string [b] bs)
+    wp_pures
+    simp only [List.singleton_append]
+    iapply HΦ
+    iframe Hdisc Hbs
+
+private theorem wp_unsafe_string_if (l : Loc) (bs : List w8) (dq : DFrac) :
+    ⊢ ∀ Φ, bytesPointsto (GF := GF) l dq bs -∗
+      (bytesPointsto l .discard bs -∗ Φ #(bs : GoString)) -∗
+      WP (if sint.Z (W64 bs.length) < 0 then Panic "unsafe.String: len out of range"
+          else if sint.Z (W64 bs.length) = 0 then #([] : GoString)
+          else if l = null then Panic "unsafe.String: ptr is nil and len is not zero"
+          else if 2 ^ 64 < l.addr + sint.Z (W64 bs.length) then Panic "unsafe.String: len out of range"
+          else string.unsafeRead (Val (PairV #l #(W64 bs.length)))) @ s; E {{ Φ }} := by
+  cases bs with
+  | nil =>
+    unfold bytesPointsto
+    iintro %Φ _ HΦ
+    rw [show W64 (↑([] : List w8).length) = W64 0 from rfl]
+    simp only [show sint.Z (W64 0) = 0 from rfl]
+    wp_pures
+    iapply HΦ
+    itrivial
+  | cons b bs =>
+    iintro %Φ Hbs HΦ
+    icases bytesPointsto_bounds l dq (b :: bs) (by simp) $$ Hbs with %Hbnd
+    have hmax : (b :: bs).length ≤ maxAddr := by omega
+    have hlen : ((b :: bs).length : Int) < 2 ^ 63 := by
+      simp only [maxAddr] at hmax; omega
+    have hneg : ¬ sint.Z (W64 (b :: bs).length) < 0 := by word
+    have hzero : ¬ sint.Z (W64 (b :: bs).length) = 0 := by
+      simp only [List.length_cons] at hlen ⊢; word
+    have hnn : l ≠ null := by
+      intro h; rw [h] at Hbnd; simp [null] at Hbnd
+    have hof : ¬ 2 ^ 64 < l.addr + sint.Z (W64 (b :: bs).length) := by
+      simp only [maxAddr] at Hbnd
+      have hs : sint.Z (W64 (b :: bs).length) = (b :: bs).length := by word
+      omega
+    simp only [hneg, hzero, hnn, hof, ↓reduceIte]
+    wp_apply (wp_unsafe_string_read l (b :: bs) dq (fun _ => Hbnd) hlen) $$ Hbs with Hbs
+    iapply HΦ $$ Hbs
+
+theorem wp_internal_unsafe_string (l : Loc) (bs : List w8) (dq : DFrac) :
+    {{ ▷ bytesPointsto (GF := GF) l dq bs }}
+      (App (Val (GoInstruction InternalUnsafeString)) (Val (PairV #l #(W64 bs.length)))) @ s; E
+    {{ RET #(bs : GoString); bytesPointsto l .discard bs }} := by
+  iintro %Φ >Hbs HΦ
+  wp_pures
+  iapply (wp_unsafe_string_if l bs dq) $$ Hbs
+  iexact HΦ
+
+theorem wp_unsafe_string {it : go.GoType} [go.IsInteger it]
+    (l : Loc) (n : val) (bs : List w8) (dq : DFrac)
+    (hn : n.isPanic = false)
+    (hconv : ⟦Convert it go.int64, n⟧ ⤳[under] #(W64 bs.length)) :
+    {{ ▷ bytesPointsto (GF := GF) l dq bs }}
+      (App (App (Val #(functions «unsafe».String [it])) (Val #l)) (Val n)) @ s; E
+    {{ RET #(bs : GoString); bytesPointsto l .discard bs }} := by
+  haveI := go.tagged_steps _ _ _ _ hconv
+  wp_start as >Hbs
+  wp_pures
+  iapply (wp_unsafe_string_if l bs dq) $$ Hbs
+  iexact HΦ
+
 end proof
 
 end Perennial
