@@ -3890,6 +3890,7 @@ elab "wp_untag_cont" : tactic => do
   for g in ← getUnsolvedGoals do
     if (← g.getTag) == `wp_apply_cont then g.setTag .anonymous
 
+open Lean Elab Tactic in
 /-- `wp_apply_core lem` applies the specification `lem`
 (a Lean lemma or an Iris hypothesis, optionally specialized with
 `lem $$ spat1 spat2 ...`) to the WP goal. The conclusion of `lem` must be a WP
@@ -3900,8 +3901,17 @@ goals; a leading `▷` on a goal is stripped and trivial `True` goals are closed
 The last goal is the continuation, e.g. `∀ x, Q -∗ WP K[v] {{ Φ }}`.
 
 Unlike `wp_apply` (in `Perennial/Golang/Theory/Auto.lean`), this does no
-`isPkgInit` solving, introduction or automation. -/
-macro "wp_apply_core " pmt:pmTerm : tactic =>
-  `(tactic| focus ((wp_apply_raw $pmt) <;> wp_apply_post); wp_untag_cont)
+`isPkgInit` solving, introduction or automation. Like `wp_apply`, it runs
+without error recovery (`withNoSorry`): a failing post-processing step on one
+of the goals is an error, never an admitted goal. -/
+elab "wp_apply_core " pmt:pmTerm : tactic => do
+  let tac ← `(tactic| focus ((wp_apply_raw $pmt) <;> wp_apply_post); wp_untag_cont)
+  withNoSorry `wp_apply_core do
+    try evalTactic tac
+    catch ex =>
+      if let .internal id _ := ex then
+        if id == abortTacticExceptionId then
+          throwError "wp_apply_core: a step on one of the goals failed (aborted)"
+      throw ex
 
 end Perennial

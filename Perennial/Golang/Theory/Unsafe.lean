@@ -358,6 +358,46 @@ instance pointstoPos_w16 : PointstoPos (GF := GF) w16 := ⟨pointstoPos_bitVec 2
 instance pointstoPos_w32 : PointstoPos (GF := GF) w32 := ⟨pointstoPos_bitVec 4 (by decide)⟩
 instance pointstoPos_w64 : PointstoPos (GF := GF) w64 := ⟨pointstoPos_bitVec 8 (by decide)⟩
 
+/-- **The fractions of two typed points-tos of one location compose** (`✓ (dq1 • dq2)`), for a
+type whose points-to is the byte points-to of a non-empty encoding (`BytesView`, `PointstoPos`):
+through the first byte's heap points-to. So a location owned whole has no other points-to, not
+even a read-only one (`typedPointsto_own_discard_false`). The integer words `w8`..`w64` have it. -/
+theorem typedPointsto_valid_2 {V : Type} {n : Nat} [ByteEncoding V n] [TypedPointsto (GF := GF) V]
+    [BytesView (GF := GF) V] [PointstoPos (GF := GF) V] (hn : 0 < n) (l : Loc) (v1 v2 : V)
+    (dq1 dq2 : DFrac) :
+    typedPointsto (GF := GF) l v1 dq1 ∗ typedPointsto l v2 dq2 ⊢ ⌜✓ (dq1 • dq2)⌝ := by
+  have first : ∀ (v : V) (dq : DFrac), 0 < l.addr → ∃ b : w8,
+      typedPointsto (GF := GF) l v dq ⊢ heapPointsto l dq (LitV (LitByte b)) := fun v dq hl => by
+    cases h : encode v with
+    | nil => have := ByteEncoding.encode_length v; rw [h] at this; simp at this; omega
+    | cons b bs =>
+      refine ⟨b, (typedPointsto_bytes l v dq hl).1.trans ?_⟩
+      rw [h]; unfold bytesPointsto; exact sep_elim_left
+  iintro ⟨H1, H2⟩
+  icases typedPointsto_pos l v1 dq1 $$ H1 with %hl
+  obtain ⟨b1, k1⟩ := first v1 dq1 hl
+  obtain ⟨b2, k2⟩ := first v2 dq2 hl
+  ihave H1 := k1 $$ H1
+  ihave H2 := k2 $$ H2
+  icombine H1 H2 gives %Hc
+  ipureintro; exact Hc.1
+
+/-- A location owned whole (`own 1`) has no other typed points-to, at any fraction. -/
+theorem typedPointsto_own_false {V : Type} {n : Nat} [ByteEncoding V n]
+    [TypedPointsto (GF := GF) V] [BytesView (GF := GF) V] [PointstoPos (GF := GF) V] (hn : 0 < n)
+    (l : Loc) (v1 v2 : V) (dq : DFrac) :
+    typedPointsto (GF := GF) l v1 (DFrac.own 1) ∗ typedPointsto l v2 dq ⊢ False := by
+  iintro H
+  icases typedPointsto_valid_2 hn l v1 v2 (DFrac.own 1) dq $$ H with %Hv
+  exact absurd (DFrac.valid_own_op Hv) (by simp)
+
+/-- `typedPointsto_own_false` at a read-only points-to. -/
+theorem typedPointsto_own_discard_false {V : Type} {n : Nat} [ByteEncoding V n]
+    [TypedPointsto (GF := GF) V] [BytesView (GF := GF) V] [PointstoPos (GF := GF) V] (hn : 0 < n)
+    (l : Loc) (v1 v2 : V) :
+    typedPointsto (GF := GF) l v1 (DFrac.own 1) ∗ typedPointsto l v2 DFrac.discard ⊢ False :=
+  typedPointsto_own_false hn l v1 v2 DFrac.discard
+
 /-- Bytes of the right length decode to a value whose typed points-to they are. -/
 theorem bytesPointsto_typed {V : Type} {n : Nat} [ByteEncoding V n] [TypedPointsto (GF := GF) V]
     [BytesView (GF := GF) V] (l : Loc) (dq : DFrac) (bs : List w8) (h : bs.length = n)

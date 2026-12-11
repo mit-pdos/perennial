@@ -34,14 +34,16 @@ theorem context.removeChild.wp_proof
   fun parent child [SafeMapKey (GF := GF) context.canceler.ty child] => by
   wp_start as #Hpar
   unfold isParentCtx
-  icases Hpar with (%hbg | ⟨%s, #Hctx⟩)
-  · rcases hbg with hbg | hbg <;> subst hbg
-    · wp_auto
-      wp_apply wp_parentCancelCtx_background
-      iapply HΦ; itrivial
-    · wp_auto
-      wp_apply wp_parentCancelCtx_todo
-      iapply HΦ; itrivial
+  icases Hpar with (#Hnd | ⟨%s, #Hctx⟩)
+  · ihave %hne : ⌜parent.ty ≠ context.stopCtx.ty⌝ $$ [Hnd]
+    · unfold nilDoneCtx
+      icases Hnd with ⟨%h, -⟩
+      ipureintro; exact h
+    wp_auto
+    simp only [hne, ↓reduceIte, _root_.decide_false]
+    wp_auto
+    wp_apply wp_parentCancelCtx_nilDone parent $$ [$Hnd]
+    iapply HΦ; itrivial
   · ihave %hne : ⌜parent.ty ≠ context.stopCtx.ty⌝ $$ [Hctx]
     · unfold isContext isContextDef
       iNamed Hctx
