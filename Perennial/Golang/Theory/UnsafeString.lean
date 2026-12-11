@@ -113,12 +113,12 @@ theorem wp_unsafe_string_freeze (b : GoSlice) (bs : List w8) (Φ : val → IProp
     iexact HΦ
 
 /-- `unsafe.String(l, n)` over the `n` bytes at `l`: their string, and the bytes left read-only
-for good. For `n = 0` there are no bytes, and `l` is nil or any address in the address space. -/
+for good. For `n = 0` there are no bytes, and `l` is nil or an address in `(0, maxAddr]`. -/
 theorem wp_unsafe_string {it : go.GoType} [go.IsInteger it]
     (l : Loc) (n : val) (bs : List w8) (dq : DFrac)
     (hn : n.isPanic = false)
     (hconv : ⟦Convert it go.int64, n⟧ ⤳[under] #(W64 bs.length))
-    (haddr : bs = [] → l.addr ≤ 2 ^ 64) :
+    (haddr : bs = [] → l ≠ null → 0 < l.addr ∧ l.addr ≤ maxAddr) :
     {{ ▷ bytesPointsto (GF := GF) l dq bs }}
       (App (App (Val #(functions «unsafe».String [it])) (Val #l)) (Val n)) @ s; E
     {{ RET #(bs : GoString); bytesPointsto l .discard bs }} := by
@@ -127,24 +127,25 @@ theorem wp_unsafe_string {it : go.GoType} [go.IsInteger it]
   wp_pures
   by_cases hnil : bs = []
   · subst hnil
-    have h0 : sint.Z (W64 (([] : List w8).length : Int)) = 0 := rfl
-    rw [h0, ite_eq_right (by decide)]
+    rw [show W64 (([] : List w8).length : Int) = W64 0 from rfl]
     ihave #Hdisc : bytesPointsto (GF := GF) l .discard [] $$ []
     · unfold bytesPointsto; itrivial
     by_cases hl : l = null
-    · rw [ite_eq_left hl, ite_eq_left rfl]
+    · subst hl
+      wp_apply_core wp_sliceOf_nil "unsafe.String" go.uint8 1
       ihave #Hsl := ownSlice_nil (V := w8) (GF := GF) DFrac.discard
       iapply wp_unsafe_string_freeze slice.nil [] Φ $$ Hsl (HΦ $$ Hdisc)
-    · rw [ite_eq_right hl, ite_eq_right (by have := haddr rfl; omega)]
+    · have ⟨hl0, hlm⟩ := haddr rfl hl
+      wp_apply_core wp_sliceOf "unsafe.String" go.uint8 1 l (W64 0) (by decide) hl0
+        (by simp; omega) (by decide)
       ihave Harr := array_empty (V := w8) (GF := GF) l DFrac.discard hl
       ihave #Hsl := ownSlice_empty DFrac.discard (slice.mk l (W64 0) (W64 0)) rfl
         (show (0 : Int) ≤ sint.Z (W64 0) by decide) $$ Harr
       iapply wp_unsafe_string_freeze (slice.mk l (W64 0) (W64 0)) [] Φ $$ Hsl (HΦ $$ Hdisc)
   icases bytesPointsto_addr_bounds l dq bs hnil $$ Hbs with %Hbnd
   have hlen : sint.Z (W64 (bs.length : Int)) = bs.length := by simp [maxAddr] at Hbnd; word
-  have hnn : l ≠ null := by intro h; subst h; simp [null] at Hbnd
-  rw [ite_eq_right (by omega), ite_eq_right hnn,
-    ite_eq_right (by push_cast; simp [maxAddr] at Hbnd; omega)]
+  wp_apply_core wp_sliceOf "unsafe.String" go.uint8 1 l (W64 bs.length) (by omega) Hbnd.1
+    (by rw [hlen]; push_cast; omega) (by decide)
   imod bytesPointsto_persist l dq bs $$ Hbs with #Hbs
   ihave #Hsl := ownSlice_of_bytes_discard l bs (W64 bs.length) hlen hnil $$ Hbs
   iapply wp_unsafe_string_freeze _ bs Φ $$ Hsl (HΦ $$ Hbs)

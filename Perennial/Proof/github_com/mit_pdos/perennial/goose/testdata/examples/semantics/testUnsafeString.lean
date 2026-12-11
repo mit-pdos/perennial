@@ -75,7 +75,7 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnsa
   · unfold bytesPointsto; itrivial
   wp_apply (wp_unsafe_string null #(W64 0) [] (DFrac.own 1)
     (isPanic_intoVal _) (go.convert_int_to_int64 (W64 0))
-    (fun _ => by simp [null])) $$ Hnil with _
+    (fun _ h => absurd rfl h)) $$ Hnil with _
   iexact HΦ
 
 end proof

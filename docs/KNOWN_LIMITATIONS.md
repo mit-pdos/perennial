@@ -220,9 +220,9 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   RAM, and `strings.Repeat("a", 1<<48+1)` panics with `makeslice: len out of range`. The
   exception is `unsafe.String`: `unsafe.String(&b[0], 1<<50)` runs in gc and has length
   `2^50`. The model's `unsafe.String` (`unsafe.Semantics.string_unfold`,
-  `Golang/Defn/Unsafe.lean`) loads each of its `n` bytes from memory, so such a call is stuck at
-  the first cell that is not an allocated byte instead of building a string longer than
-  `maxAddr`; goose refuses `unsafe.StringData`. The model's string `+` is unbounded (a doubling loop that gc ends with a
+  `Golang/Defn/Unsafe.lean`) is stuck unless the string ends in `[0, maxAddr]` (below), and loads
+  each of its `n` bytes from memory, stuck at the first cell that is not an allocated byte, so
+  it never builds a string longer than `maxAddr`; goose refuses `unsafe.StringData`. The model's string `+` is unbounded (a doubling loop that gc ends with a
   fatal out of memory runs on in the model), so such a run reaches this exit at its next
   `len`. A heap byte slice gets the same bound from allocation (`IsFresh`), not from an exit.
   Approved by Upamanyu on 2026-11-24 (`.agents/skills/fix-semantics/examples.md`, Case 51).
@@ -366,6 +366,15 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   `docs/design/unsafe-memory.md`), and an `unsafe.Add` whose result leaves the heap's range
   `[0, maxAddr]` is stuck (so the model never wraps an address, where gc would). The owner's decision of 2026-10-29: "If the real
   program runs into that problem, it'll be very obvious".
+- **`unsafe.Slice` and `unsafe.String` ending past `maxAddr` are stuck (Go returns them).**
+  gc's `unsafe.Slice(p, n)` (and `unsafe.String`) panics with "len out of range" only when
+  `p + n·size` passes `2^64`; it returns a slice that ends anywhere up to `2^64`. The model
+  (`«unsafe».sliceOf`, `Golang/Defn/Unsafe.lean`) follows Go for `n < 0` and a nil `p`, but is
+  stuck when `n > maxAddr / size` or `p + n·size > maxAddr`, so for a slice ending in
+  `(maxAddr, 2^64]`, where nothing is allocated: `unsafe.Slice(&b[0], 1<<50)` returns a slice in
+  gc (whose elements past `b` are invalid memory) and is stuck in the model. The model is less
+  defined than Go there, never different; a program has a proof only where its slices end in the
+  address space, and gives up nothing but slices over memory that cannot exist.
 - **`unsafe.String` makes its bytes read-only for good (stuck where Go is not).** gc's
   `unsafe.String(p, n)` shares the `n` bytes at `p`; the string is immutable only while
   nothing writes them, and once the string is dead the program may reuse them. The model

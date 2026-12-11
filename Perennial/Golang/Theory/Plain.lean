@@ -125,6 +125,72 @@ theorem wp_pointer_plus [GoSemanticsFunctions] [go.PreSemantics] {s : Stuckness}
   iapply HΦ
   itrivial
 
+/-- `«unsafe».sliceOf` (`unsafe.Slice`, `unsafe.String`) for a non-nil `l` and a slice that ends in
+the address space `[0, maxAddr]`. -/
+theorem wp_sliceOf [GoSemanticsFunctions] [go.PreSemantics] {s : Stuckness} {E : CoPset}
+    (fn : String) (elem : go.GoType) (sz : Nat) (l : Loc) (n : w64)
+    (hn : 0 ≤ sint.Z n) (hl : 0 < l.addr) (hb : l.addr + sint.Z n * sz ≤ maxAddr) (hsz : 0 < sz) :
+    {{ (True : IProp GF) }}
+      (App (App (Val («unsafe».sliceOf fn elem sz)) (Val #l)) (Val #n)) @ s; E
+    {{ RET #(slice.mk l n n); True }} := by
+  iintro %Φ _ HΦ
+  unfold «unsafe».sliceOf
+  have hnn : l ≠ null := by intro h; subst h; simp [null] at hl
+  have hmax : sint.Z (W64 (maxAddr / (sz : Int))) = maxAddr / (sz : Int) := by
+    have : maxAddr / (sz : Int) ≤ maxAddr := Int.ediv_le_self _ (by simp [maxAddr])
+    have : 0 ≤ maxAddr / (sz : Int) := Int.ediv_nonneg (by simp [maxAddr]) (by omega)
+    simp only [maxAddr] at *; word
+  have hle : sint.Z n ≤ maxAddr / (sz : Int) := by
+    rw [Int.le_ediv_iff_mul_le (by omega)]; omega
+  wp_pures
+  rw [decide_eq_false (show ¬ sint.Z n < sint.Z (W64 0) by simp; omega)]
+  wp_pures
+  rw [decide_eq_false hnn]
+  wp_pures
+  rw [decide_eq_false (show ¬ sint.Z (W64 (maxAddr / (sz : Int))) < sint.Z n by omega)]
+  wp_pures
+  have hprod : 0 ≤ sint.Z n * (sz : Int) ∧ sint.Z n * (sz : Int) ≤ maxAddr :=
+    ⟨Int.mul_nonneg hn (by omega), by omega⟩
+  have hmul : sint.Z (n * W64 (sz : Int)) = sint.Z n * sz := by
+    have he : n * W64 (sz : Int) = W64 (sint.Z n * sz) := by
+      simp only [W64, BitVec.ofInt_mul, sint.Z, BitVec.ofInt_toInt]
+    rw [he]; simp only [maxAddr] at hprod; word
+  wp_apply wp_pointer_plus elem l (n * W64 (sz : Int))
+    (by rw [hmul]; simp only [Loc.add]; omega)
+  wp_pures
+  iapply HΦ
+  itrivial
+
+/-- `«unsafe».sliceOf` of the nil pointer and `0`: the nil slice. -/
+theorem wp_sliceOf_nil [GoSemanticsFunctions] [go.PreSemantics] {s : Stuckness} {E : CoPset}
+    (fn : String) (elem : go.GoType) (sz : Nat) :
+    {{ (True : IProp GF) }}
+      (App (App (Val («unsafe».sliceOf fn elem sz)) (Val #null)) (Val #(W64 0))) @ s; E
+    {{ RET #slice.nil; True }} := by
+  iintro %Φ _ HΦ
+  unfold «unsafe».sliceOf
+  wp_pures
+  iapply HΦ
+  itrivial
+
+/-- `unsafe.Slice(l, n)` of a plain `elem` (`sz` bytes) for a non-nil `l` and a slice that ends
+in the address space `[0, maxAddr]`. -/
+theorem wp_unsafe_slice [GoSemanticsFunctions] [go.PreSemantics] {s : Stuckness} {E : CoPset}
+    {elem it : go.GoType} {sz : Nat} [go.IsPlain elem sz] [go.IsInteger it]
+    (l : Loc) (nv : val) (n : w64)
+    (hconv : ⟦Convert it go.int64, nv⟧ ⤳[under] #n) (hnv : nv.isPanic = false)
+    (hn : 0 ≤ sint.Z n) (hl : 0 < l.addr) (hb : l.addr + sint.Z n * sz ≤ maxAddr) (hsz : 0 < sz) :
+    {{ (True : IProp GF) }}
+      (App (App (Val #(functions «unsafe».Slice [elem, it])) (Val #l)) (Val nv)) @ s; E
+    {{ RET #(slice.mk l n n); True }} := by
+  haveI := go.tagged_steps _ _ _ _ hconv
+  iintro %Φ _ HΦ
+  rw [func_unfold]
+  wp_pures
+  wp_apply wp_sliceOf "unsafe.Slice" elem sz l n hn hl hb hsz
+  iapply HΦ
+  itrivial
+
 end pos
 
 end Perennial

@@ -10,7 +10,10 @@ below gives them their meaning. `Sizeof`, `Alignof` and `Offsetof` are constants
 * `unsafe.Pointer`: a pointer with no element type (its zero value, comparison and the
   conversions to and from `*T` and `uintptr`). The type itself is declared in
   `Golang/Defn/Predeclared.lean`, because the closed `IsPredeclared` names it.
-* `Add`, `Slice`, `SliceData` and `String`, each a `FuncUnfold` over existing instructions.
+* `Add`, `Slice`, `SliceData` and `String`, each a `FuncUnfold` over existing instructions (no
+  instruction of the core language is `unsafe`'s own): `Slice` and `String` share `sliceOf`, the
+  checks of `runtime.unsafeslice` then a pointer addition (stuck past `maxAddr`) and
+  `InternalMakeSlice`.
 * `StringData` is not modelled: goose refuses it (a `*byte` into a string's bytes, which the
   model does not keep in memory).
 
@@ -30,6 +33,36 @@ def Add : GoString := go!"unsafe.Add"
 def Slice : GoString := go!"unsafe.Slice"
 def SliceData : GoString := go!"unsafe.SliceData"
 def String : GoString := go!"unsafe.String"
+
+section goose_lang
+variable [GooseExts] [GoGlobalContext]
+
+/-- `sliceOf fn elem size p n`, `n` an `int64`: the slice of the `n` elements of `elem` (`size`
+bytes each) from `p`, with `runtime.unsafeslice`'s checks; `fn` (`"unsafe.Slice"`,
+`"unsafe.String"`) names the caller in the panic messages. Built from existing operations:
+
+* `n < 0`: panic, as Go;
+* `p` nil: the nil slice for `n = 0`, else panic, as Go;
+* `n > maxAddr / size`, or `p + n·size` past `maxAddr` (the pointer addition is stuck outside
+  `[0, maxAddr]`, `is_go_op_pointer_plus`): stuck. Go panics only when `p + n·size` passes
+  `2^64`, and returns a slice when it ends in `(maxAddr, 2^64]`, where nothing is allocated; the
+  model is less defined than Go in that band (`docs/KNOWN_LIMITATIONS.md`). The division is
+  exact integer division, so `n·size` cannot wrap; every plain type has `size ≥ 1`, and at
+  `size = 0` (Lean's `x / 0 = 0`) every `n > 0` would be stuck;
+* otherwise the slice `{p, n, n}`. As in Go, nothing checks that it lies in an allocation
+  (`docs/KNOWN_LIMITATIONS.md`): its elements are accessed through the cells there. -/
+def sliceOf (fn : _root_.String) (elem : go.GoType) (size : Nat) : val :=
+  λ: "p" "n",
+    if: "n" <⟨go.int64⟩ #(W64 0) then Panic (fn ++ ": len out of range")
+    else if: "p" =⟨go.PointerType elem⟩ #null then
+      (if: "n" =⟨go.int64⟩ #(W64 0) then #slice.nil
+       else Panic (fn ++ ": ptr is nil and len is not zero"))
+    else if: #(W64 (maxAddr / size)) <⟨go.int64⟩ "n" then Panic (fn ++ ": len out of range")
+    else
+      ("p" +⟨go.PointerType elem⟩ ("n" *⟨go.int64⟩ #(W64 size))) ;;
+      InternalMakeSlice ("p", "n", "n")
+
+end goose_lang
 
 class Semantics [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] : Prop where
   go_zero_val_Pointer : go.TypeReprUnderlying Pointer Loc
@@ -57,20 +90,12 @@ class Semantics [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunct
   add_unfold (it : go.GoType) [go.IsInteger it] :
     FuncUnfold «unsafe».Add [it]
       (λ: "p" "n", "p" +⟨go.PointerType go.uint8⟩ Convert it go.int64 "n" : val)
-  slice_unfold (elem it : go.GoType) [go.IsInteger it] :
+  /-- `unsafe.Slice(p, n)` of a plain element type of `s` bytes: `sliceOf` (the checks of
+  `runtime.unsafeslice`, stuck where the slice would end past `maxAddr`). A non-plain element
+  type has no rule (stuck). -/
+  slice_unfold (elem it : go.GoType) (s : Nat) [go.IsPlain elem s] [go.IsInteger it] :
     FuncUnfold «unsafe».Slice [elem, it]
-      (λ: "p" "n", InternalUnsafeSlice elem "unsafe.Slice" ("p", Convert it go.int64 "n") : val)
-  /-- `runtime.unsafeslice` (and `runtime.unsafestring`, at `go.uint8`, whose checks are the
-  same): no check that the slice is in an allocation (`docs/KNOWN_LIMITATIONS.md`). `fn` names
-  the caller in the panic messages only. -/
-  internal_unsafe_slice (elem : go.GoType) (fn : _root_.String) (s : Nat) [go.IsPlain elem s]
-      (l : Loc) (n : w64) :
-    ⟦InternalUnsafeSlice elem fn, (#l, #n)⟧ ⤳
-      (if sint.Z n < 0 then Panic (fn ++ ": len out of range")
-       else if l = null then
-         (if sint.Z n = 0 then #slice.nil else Panic (fn ++ ": ptr is nil and len is not zero"))
-       else if 2 ^ 64 < l.addr + sint.Z n * s then Panic (fn ++ ": len out of range")
-       else #(slice.mk l n n))
+      (λ: "p" "n", sliceOf "unsafe.Slice" elem s "p" (Convert it go.int64 "n") : val)
   /-- `unsafe.SliceData(s)`: `&s[:1][0]` when `cap(s) > 0`, `nil` for a nil slice, and for a
   non-nil slice of capacity 0 a non-nil pointer the spec leaves unspecified. The model picks any
   address in `(0, maxAddr)` (`GoPrealloc`, `go_prealloc_step`), which covers what gc returns:
@@ -86,8 +111,8 @@ class Semantics [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunct
            #null
          else
            GoPrealloc #() : val)
-  /-- `unsafe.String(p, n)`: the checks of `runtime.unsafestring` (those of `unsafe.Slice` at
-  `byte`), then the `n` bytes at `p` are made read-only for good (`StartRead` with no
+  /-- `unsafe.String(p, n)`: the checks of `runtime.unsafestring` (`sliceOf` at `byte`, with
+  `unsafe.String`'s panic messages), then the `n` bytes at `p` are made read-only for good (`StartRead` with no
   `FinishRead`, as `strings.Builder.String`'s Go model does) and copied into the string.
 
   Go's string shares the bytes, so it is immutable only while nothing writes them: after
@@ -99,7 +124,7 @@ class Semantics [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunct
   string_unfold (it : go.GoType) [go.IsInteger it] :
     FuncUnfold «unsafe».String [it]
       (λ: "p" "n",
-         let: "b" := InternalUnsafeSlice go.uint8 "unsafe.String" ("p", Convert it go.int64 "n") in
+         let: "b" := sliceOf "unsafe.String" go.uint8 1 "p" (Convert it go.int64 "n") in
          slice.forRange go.uint8 "b"
            (λ: "i" "_v", do: StartRead (IndexRef (go.SliceType go.uint8) ("b", "i"))) ;;
          Convert (go.SliceType go.uint8) go.string "b" : val)
@@ -108,11 +133,11 @@ attribute [instance] Semantics.go_zero_val_Pointer Semantics.go_eq_Pointer
   Semantics.underlying_pointer Semantics.convert_pointer_to_unsafe
   Semantics.convert_nil_unsafe_pointer Semantics.convert_unsafe_to_pointer
   Semantics.convert_unsafe_nil_to_pointer Semantics.convert_unsafe_to_uintptr
-  Semantics.add_unfold Semantics.slice_unfold Semantics.internal_unsafe_slice
+  Semantics.add_unfold Semantics.slice_unfold
   Semantics.slice_data_unfold Semantics.string_unfold
 export Semantics (go_zero_val_Pointer go_eq_Pointer underlying_pointer convert_pointer_to_unsafe
   convert_nil_unsafe_pointer convert_unsafe_to_pointer convert_unsafe_nil_to_pointer
-  convert_unsafe_to_uintptr add_unfold slice_unfold internal_unsafe_slice slice_data_unfold
+  convert_unsafe_to_uintptr add_unfold slice_unfold slice_data_unfold
   string_unfold)
 end «unsafe»
 
