@@ -104,8 +104,6 @@ def recover : GoString := go!"recover"
 @[reducible] def any : go.GoType := go.InterfaceType []
 --  bool is declared in PreLang.
 --  byte is aliased below
---  comparable is a constraint-only interface; it appears in `go.TypeTerm` of
---  interfaces embedding `comparable`.
 def comparable : go.GoType := go.Named go!"comparable" []
 def complex64 : go.GoType := go.Named go!"complex64" []
 def complex128 : go.GoType := go.Named go!"complex128" []
