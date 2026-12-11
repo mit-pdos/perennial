@@ -37,5 +37,6 @@ public import Perennial.Golang.Theory.IfJoin
 public import Perennial.Golang.Theory.RangeFunc
 public import Perennial.Golang.Theory.Chan.Idioms.Idioms
 public import Perennial.Golang.Theory.SliceBounds
+public import Perennial.Golang.Theory.MinMax
 
 @[expose] public section
