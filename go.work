@@ -4,5 +4,6 @@ use (
 	.
 	./goose/testdata/examples
 	./goose/testdata/goose-tests
+	./goose/testdata/negative-tests/loopvar_gomod121
 	./proph
 )
