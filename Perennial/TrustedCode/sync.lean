@@ -23,7 +23,7 @@ section code
 variable [GooseExts] [GoGlobalContext]
 
 /-- `poolModelAt(l)`, Go's `(*poolModel)(l)`: the identity on the address. The semantics converts an
-`unsafe.Pointer` only to a pointer to a plain type (`Golang/Defn/Plain.lean`), and `poolModel` (a
+`unsafe.Pointer` only to a pointer to a plain type (`Golang/Defn/Unsafe.lean`), and `poolModel` (a
 `Mutex` and a slice) is not one. The model calls it only on a non-nil value of a `Pool`'s field
 `local`, which is unexported and which, with `Get` and `Put` modelled, only the model's
 `poolModelOf` writes, always with a `*poolModel` converted to `unsafe.Pointer` (the identity,

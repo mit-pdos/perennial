@@ -215,7 +215,8 @@ these two methods. etcd-grove is checked at its next bump.
   unsafe work);
 - allocation bounds (P7b, L3);
 - `unsafe.String`, `unsafe.StringData`, `unsafe.SliceData`: not used by unsafememory; stuck,
-  since goose rejects them;
+  since goose rejects them (since then, `unsafe.SliceData` and `unsafe.String` have rules,
+  `Golang/Defn/Unsafe.lean`; goose still refuses `unsafe.StringData`);
 - `unsafe.Slice` of a non-plain element type;
 - the program logic of design §9 (byte-view and field-split lemmas) and the target proofs,
   which follow.

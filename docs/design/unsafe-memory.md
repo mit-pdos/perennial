@@ -852,7 +852,10 @@ One past-the-end pointer is unavoidable: `s[len(s):]` of a full slice. It
 is allowed only inside a capacity-0 slice, where nothing reads or converts
 it. gc does not advance that pointer, so its value is unrelated to the
 model's. That is why:
-- `unsafe.SliceData` and slice-to-`*[0]T` conversions must be stuck on it;
+- slice-to-`*[0]T` conversions must be stuck on it, and `unsafe.SliceData` must not return
+  it: of a capacity-0 slice it returns an arbitrary non-nil address
+  (`unsafe.Semantics.slice_data_unfold`), which covers gc's (the backing array's, or
+  `runtime.zerobase`);
 - bbolt's `UnsafeByteSlice` becomes `unsafe.Slice(...)[i:j:j]` rather than
   `unsafe.Add(base, offset+i)`. The latter points one past the end for an
   empty value at the very end of an exactly sized inline bucket.

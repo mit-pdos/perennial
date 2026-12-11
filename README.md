@@ -159,8 +159,9 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   The Go semantics also assumes a 64-bit platform: the
   word-sized types `int`, `uint` and `uintptr` are 64-bit (values `w64`).
   `uintptr` (`go.UintptrSemantics`, `Perennial/Golang/Defn/Predeclared.lean`)
-  is an integer type like `uint64`. Pointer/`unsafe.Pointer` to/from `uintptr`
-  conversions are not modelled: they are stuck.
+  is an integer type like `uint64`. `uintptr(p)` of an `unsafe.Pointer` is an
+  arbitrary word, and the other conversions between pointers and `uintptr` are stuck
+  (`unsafe.Semantics`, `Perennial/Golang/Defn/Unsafe.lean`).
 * **Integers and floats are bytes.** A value of an integer or float type of `w`
   bytes (`go.IsPlainScalar`, `Perennial/Golang/Defn/Predeclared.lean`) is `w`
   heap cells holding its little-endian bytes, allocated together (`AllocBytes`)
@@ -193,10 +194,10 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   * a string's length (`internal_string_len_step`, `Golang/Defn/String.lean`): `len`
     of a string longer than `maxAddr` is an `AngelicExit`. Every string goose
     translates has its bytes in memory, which gc keeps below `maxAddr`
-    ("Platform"). `unsafe.String` reads and permanently freezes `n` backing byte cells from
-    `ptr` at call time via `StartRead`, so any call exceeding the backing allocation (or
-    targeting non-byte cells) gets stuck rather than producing a string longer than `maxAddr`.
-    `unsafe.StringData` is translated by goose and currently stuck in semantics.
+    ("Platform"). `unsafe.String` can build a longer view; its rule
+    (`Golang/Defn/Unsafe.lean`) loads each of its bytes, so a call that reaches past
+    the allocated bytes may get stuck rather than build a string longer than
+    `maxAddr`. Goose refuses `unsafe.StringData`.
 
   Only a length that must exist in memory may be assumed away; a length Go
   computes and checks *before* allocating is reachable. Overflows that a
