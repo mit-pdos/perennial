@@ -47,3 +47,54 @@ func genericConvertTP[T, U ~int | ~float64](x U) T {
 func testGenericConvertTypeParams() bool {
 	return genericConvertTP[int](3.5) == 3 && genericConvertTP[float64](2) == 2.0
 }
+
+type comparableOnly interface {
+	comparable
+}
+
+type comparableObject interface {
+	comparable
+	Name() string
+}
+
+type comparableSubObject interface {
+	comparableObject
+	ID() uint64
+}
+
+type namedObject struct {
+	name string
+	id   uint64
+}
+
+func (n namedObject) Name() string {
+	return n.name
+}
+
+func (n *namedObject) ID() uint64 {
+	return n.id
+}
+
+func sameComparable[T comparableOnly](a, b T) bool {
+	return a == b
+}
+
+func sameComparableObject[T comparableObject](a, b T) bool {
+	return a == b && a.Name() == b.Name()
+}
+
+func sameComparableSubObject[T comparableSubObject](a, b T) bool {
+	return a == b && a.Name() == b.Name() && a.ID() == b.ID()
+}
+
+func testComparableInterface() bool {
+	o1 := namedObject{name: "k8s", id: 1}
+	o2 := namedObject{name: "k8s", id: 1}
+	o3 := namedObject{name: "etcd", id: 2}
+	var x any = 3
+	var y any = 3
+	return sameComparable(1, 1) && !sameComparable(1, 2) &&
+		sameComparable(x, y) &&
+		sameComparableObject(o1, o2) && !sameComparableObject(o1, o3) &&
+		sameComparableSubObject(&o1, &o1) && !sameComparableSubObject(&o1, &o2)
+}

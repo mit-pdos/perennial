@@ -131,6 +131,21 @@ noncomputable def CaptureHead.ty [GooseExts] [GoGlobalContext] («github_com#tp�
 
 attribute [irreducible] CaptureHead.ty
 
+noncomputable def ComparableOnly.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.ComparableOnly" [])
+
+attribute [irreducible] ComparableOnly.ty
+
+noncomputable def ComparableObject.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.ComparableObject" [])
+
+attribute [irreducible] ComparableObject.ty
+
+noncomputable def ComparableSubObject.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.ComparableSubObject" [])
+
+attribute [irreducible] ComparableSubObject.ty
+
 noncomputable def Box.ty [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.Box" [«T#tp»])
 
@@ -353,6 +368,9 @@ noncomputable instance «equals_unfold_struct#388f521b» [GooseExts] [GoGlobalCo
 @[reducible] noncomputable def BlankAlias.ty [GooseExts] [GoGlobalContext] («_#tp0» : go.GoType) («T#tp» : go.GoType) : go.GoType :=
   (BlankMixed.ty «T#tp» «T#tp» «T#tp» «T#tp»)
 
+@[reducible] noncomputable def ComparableAlias.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  go.comparable
+
 noncomputable def blankFunc [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.blankFunc"
 
@@ -403,6 +421,9 @@ noncomputable def MapEqualCopy [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def RangeDerefArray [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.RangeDerefArray"
+
+noncomputable def EqualWithComparable [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.EqualWithComparable"
 
 noncomputable def BoxGet [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.BoxGet"
@@ -1083,6 +1104,22 @@ noncomputable def RangeDerefArray.impl [GooseExts] [GoGlobalContext] («A#tp» :
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
+
+/-- go: constraints.go:53:6 -/
+noncomputable def EqualWithComparable.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
+  (LamV "a"
+  (Lam "b"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "b" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "b"))
+  (Let "a" (App (Val (GoInstruction (GoAlloc «T#tp»))) (Var "a"))
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals «T#tp»))) (Pair (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "a")) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "b")))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (App (Val (GoInstruction (MethodResolve «T#tp» go!"Name"))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "a"))) (Val #())) (App (App (Val (GoInstruction (MethodResolve «T#tp» go!"Name"))) (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "b"))) (Val #())))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
 /-- BoxGet is a function getter (rather than a method)
 
@@ -2338,6 +2375,48 @@ attribute [instance] CaptureHead.TypeAssumptions.type_repr
   CaptureHead.TypeAssumptions.method_set
   CaptureHead.TypeAssumptions.ptr_method_set
 
+abbrev ComparableOnly [GooseExts] : Type := GoInterface
+
+@[reducible] noncomputable def ComparableOnly.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.InterfaceType [(go.InterfaceElem.TypeElem [(go.type_term.TypeTerm go.comparable)])])
+
+class ComparableOnly.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq ComparableOnly.ty ComparableOnly.underlying
+  method_set : go.MethodSetIs ComparableOnly.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType ComparableOnly.ty) []
+
+attribute [instance] ComparableOnly.TypeAssumptions.underlying
+  ComparableOnly.TypeAssumptions.method_set
+  ComparableOnly.TypeAssumptions.ptr_method_set
+
+abbrev ComparableObject [GooseExts] : Type := GoInterface
+
+@[reducible] noncomputable def ComparableObject.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.InterfaceType [(go.InterfaceElem.MethodElem go!"Name" (go.signature.Signature [] false [go.string])), (go.InterfaceElem.TypeElem [(go.type_term.TypeTerm go.comparable)])])
+
+class ComparableObject.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq ComparableObject.ty ComparableObject.underlying
+  method_set : go.MethodSetIs ComparableObject.ty [(go!"Name", (some (go.signature.Signature [] false [go.string])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType ComparableObject.ty) []
+
+attribute [instance] ComparableObject.TypeAssumptions.underlying
+  ComparableObject.TypeAssumptions.method_set
+  ComparableObject.TypeAssumptions.ptr_method_set
+
+abbrev ComparableSubObject [GooseExts] : Type := GoInterface
+
+@[reducible] noncomputable def ComparableSubObject.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.InterfaceType [(go.InterfaceElem.MethodElem go!"ID" (go.signature.Signature [] false [go.uint64])), (go.InterfaceElem.MethodElem go!"Name" (go.signature.Signature [] false [go.string])), (go.InterfaceElem.TypeElem [(go.type_term.TypeTerm ComparableObject.ty)])])
+
+class ComparableSubObject.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq ComparableSubObject.ty ComparableSubObject.underlying
+  method_set : go.MethodSetIs ComparableSubObject.ty [(go!"ID", (some (go.signature.Signature [] false [go.uint64]))), (go!"Name", (some (go.signature.Signature [] false [go.string])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType ComparableSubObject.ty) []
+
+attribute [instance] ComparableSubObject.TypeAssumptions.underlying
+  ComparableSubObject.TypeAssumptions.method_set
+  ComparableSubObject.TypeAssumptions.ptr_method_set
+
 structure Box [GooseExts] («T#tp» : Type) where
   mk ::
   Value' : «T#tp»
@@ -3151,6 +3230,9 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   CaptureInner_instance : CaptureInner.TypeAssumptions
   CapturePromoted_instance : CapturePromoted.TypeAssumptions
   CaptureHead_instance : CaptureHead.TypeAssumptions
+  ComparableOnly_instance : ComparableOnly.TypeAssumptions
+  ComparableObject_instance : ComparableObject.TypeAssumptions
+  ComparableSubObject_instance : ComparableSubObject.TypeAssumptions
   Box_instance : Box.TypeAssumptions
   Container_instance : Container.TypeAssumptions
   UseContainer_instance : UseContainer.TypeAssumptions
@@ -3195,6 +3277,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Clone_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold Clone [«S#tp», «E#tp»] (Clone.impl «S#tp» «E#tp»)
   MapEqualCopy_unfold : ∀ («M#tp» «K#tp» «V#tp» : go.GoType), FuncUnfold MapEqualCopy [«M#tp», «K#tp», «V#tp»] (MapEqualCopy.impl «M#tp» «K#tp» «V#tp»)
   RangeDerefArray_unfold : ∀ («A#tp» : go.GoType), FuncUnfold RangeDerefArray [«A#tp»] (RangeDerefArray.impl «A#tp»)
+  EqualWithComparable_unfold : ∀ («T#tp» : go.GoType), FuncUnfold EqualWithComparable [«T#tp»] (EqualWithComparable.impl «T#tp»)
   BoxGet_unfold : ∀ («T#tp» : go.GoType), FuncUnfold BoxGet [«T#tp»] (BoxGet.impl «T#tp»)
   BoxGet2_unfold : FuncUnfold BoxGet2 [] BoxGet2.impl
   makeGenericBox_unfold : ∀ («T#tp» : go.GoType), FuncUnfold makeGenericBox [«T#tp»] (makeGenericBox.impl «T#tp»)
@@ -3233,6 +3316,9 @@ attribute [instance] Assumptions.BlankTwo_instance
   Assumptions.CaptureInner_instance
   Assumptions.CapturePromoted_instance
   Assumptions.CaptureHead_instance
+  Assumptions.ComparableOnly_instance
+  Assumptions.ComparableObject_instance
+  Assumptions.ComparableSubObject_instance
   Assumptions.Box_instance
   Assumptions.Container_instance
   Assumptions.UseContainer_instance
@@ -3277,6 +3363,7 @@ attribute [instance] Assumptions.BlankTwo_instance
   Assumptions.Clone_unfold
   Assumptions.MapEqualCopy_unfold
   Assumptions.RangeDerefArray_unfold
+  Assumptions.EqualWithComparable_unfold
   Assumptions.BoxGet_unfold
   Assumptions.BoxGet2_unfold
   Assumptions.makeGenericBox_unfold
