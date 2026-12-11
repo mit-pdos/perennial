@@ -46,6 +46,7 @@ public import Perennial.Golang.Defn.PreLang
 public import Perennial.Golang.Defn.Predeclared
 public import Perennial.Golang.Defn.Slice
 public import Perennial.Golang.Defn.String
+public import Perennial.Golang.Defn.Unsafe
 public import Perennial.Golang.Theory
 public import Perennial.Golang.Theory.Array
 public import Perennial.Golang.Theory.ArrayLit

@@ -4,8 +4,7 @@ The proof of `testUnsafeString` (a goose semantics test, `unsafe.go`).
 module
 
 public import Perennial.Spec.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnsafeString
-public import Perennial.Golang.Theory.String
-public import Perennial.Golang.Theory.Unsafe
+public import Perennial.Golang.Theory.UnsafeString
 
 @[expose] public section
 
@@ -54,7 +53,8 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnsa
   rw [show b.len = W64 3 by word]
   ihave Hb := ownSlice_to_bytes b [W8 65, W8 66, W8 67] (by decide) $$ Hb
   wp_apply (wp_unsafe_string (sliceIndexRef w8 (sint.Z (W64 0)) b) #(W64 3) [W8 65, W8 66, W8 67]
-    (DFrac.own 1) (isPanic_intoVal _) (go.convert_int_to_int64 (W64 3))) $$ Hb with _
+    (DFrac.own 1) (isPanic_intoVal _) (go.convert_int_to_int64 (W64 3))
+    (fun h => absurd h (by decide))) $$ Hb with _
   wp_apply wp_slice_literal (V := w8) [W8 88, W8 89, W8 90]
   isplitr
   · ipureintro; rfl
@@ -69,11 +69,13 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testUnsa
   rw [show ([W8 88, W8 89, W8 90] : List w8) = [W8 88, W8 89] ++ [W8 90] from rfl]
   icases (bytesPointsto_app _ (DFrac.own 1) [W8 88, W8 89] [W8 90]).1 $$ Hb2 with ⟨Hb2_pre, _⟩
   wp_apply (wp_unsafe_string (sliceIndexRef w8 (sint.Z (W64 0)) b2) #(W8 2) [W8 88, W8 89]
-    (DFrac.own 1) (isPanic_intoVal _) (go.convert_uint8_to_int64 (W8 2))) $$ Hb2_pre with _
+    (DFrac.own 1) (isPanic_intoVal _) (go.convert_uint8_to_int64 (W8 2))
+    (fun h => absurd h (by decide))) $$ Hb2_pre with _
   ihave Hnil : bytesPointsto (GF := GF) null (DFrac.own 1) [] $$ []
   · unfold bytesPointsto; itrivial
   wp_apply (wp_unsafe_string null #(W64 0) [] (DFrac.own 1)
-    (isPanic_intoVal _) (go.convert_int_to_int64 (W64 0))) $$ Hnil with _
+    (isPanic_intoVal _) (go.convert_int_to_int64 (W64 0))
+    (fun _ => by simp [null])) $$ Hnil with _
   iexact HΦ
 
 end proof

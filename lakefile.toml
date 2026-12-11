@@ -71,6 +71,7 @@ globs = [
   "Perennial.Golang.Defn.Predeclared",
   "Perennial.Golang.Defn.Slice",
   "Perennial.Golang.Defn.String",
+  "Perennial.Golang.Defn.Unsafe",
   "Perennial.Golang.Theory",
   "Perennial.Golang.Theory.Array",
   "Perennial.Golang.Theory.ArrayLit",
