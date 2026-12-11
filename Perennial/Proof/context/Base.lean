@@ -1033,14 +1033,40 @@ theorem todoCtx_ne_stopCtx : context.todoCtx.ty ≠ context.stopCtx.ty := by
   unfold context.todoCtx.ty context.stopCtx.ty
   intro h; injection h with h1; simp at h1
 
-/-- A parent context in the scope of these specs: `Background()` or `TODO()` (the two empty
-contexts, never done: Go's `parentCancelCtx` returns `false` on their `nil` `Done()`, so
-`removeChild` and `propagateCancel` return at once for them), or a context (`isContext`). -/
+/-- **A context that is never done** (persistent): its `Done()` returns `nil`, and it is not a
+`stopCtx`. `Background()` and `TODO()` (`nilDoneCtx_background`, `nilDoneCtx_todo`), and a chain of
+`*valueCtx`s over one (`nilDoneCtx_valueCtx`: a `*valueCtx` promotes its parent's `Done`). Go's
+`propagateCancel` returns at once for such a parent (`done == nil`), as `parentCancelCtx` does
+(`false`), so `removeChild` (past its `stopCtx` assertion) does too: the parent's other methods are
+never called. -/
+def nilDoneCtx (parent : GoInterfaceOk) : IProp GF :=
+  iprop(⌜parent.ty ≠ context.stopCtx.ty⌝ ∗
+    □ (∀ Φ : val → IProp GF, ▷ Φ #chan.nil -∗
+      WP (App (Val #(methods parent.ty go!"Done" parent.v)) (Val #())) {{ Φ }}))
+
+instance nilDoneCtx_pers (parent : GoInterfaceOk) : Persistent (nilDoneCtx (GF := GF) parent) := by
+  unfold nilDoneCtx; infer_instance
+
+/-- A parent context in the scope of these specs: a context that is never done (`nilDoneCtx`:
+`Background()`, `TODO()`, a `*valueCtx` chain over one; Go's `parentCancelCtx` returns `false` on
+their `nil` `Done()`, so `removeChild` and `propagateCancel` return at once for them), or a context
+(`isContext`). Introduced by `isParentCtx_background`, `isParentCtx_todo` (`BackgroundCtx.lean`),
+`isParentCtx_nilDone`, `isParentCtx_ctx`. -/
 def isParentCtx (parent : GoInterfaceOk) : IProp GF :=
-  iprop(⌜parent = backgroundCtxVal ∨ parent = todoCtxVal⌝ ∨ ∃ s, isContext parent s)
+  iprop(nilDoneCtx parent ∨ ∃ s, isContext parent s)
 
 instance isParentCtx_pers (parent : GoInterfaceOk) : Persistent (isParentCtx (GF := GF) parent) := by
   unfold isParentCtx; infer_instance
+
+theorem isParentCtx_nilDone (parent : GoInterfaceOk) :
+    nilDoneCtx (GF := GF) parent ⊢ isParentCtx parent := by
+  iintro #H
+  unfold isParentCtx; ileft; iexact H
+
+theorem isParentCtx_ctx (parent : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
+    isContext (GF := GF) parent s ⊢ isParentCtx parent := by
+  iintro #H
+  unfold isParentCtx; iright; iexists s; iexact H
 
 theorem cancelCtxLockInv_closed (c : Loc) (γ : ContextNames) (P R : IProp GF) (x : GoChan)
     (cause : GoError) :

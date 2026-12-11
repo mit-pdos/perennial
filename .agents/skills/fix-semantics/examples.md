@@ -1998,3 +1998,51 @@ afterwards: two-phase. Qualifying every name goose writes instead: changes nearl
 **Why.** The user found the capture list ad hoc (the binders `x`, `y`, `l`, `v` especially), asked for the
 breakage of decorating every parameter on etcd-grove, accepted changing existing proofs if needed, and,
 none being needed, asked for it on a branch after #723's, explained to the maintainers for approval.
+
+## Case 62 — ACCEPTED: a loop variable goose gives one copy per iteration is refused in a file before go1.22 (branch `goose-loopvar-version/2026-12-11`, issue #734)
+
+**Symptom.** Translation wrong (unsound). Since a938c20b1, a loop variable the loop captures or takes the
+address of (`loopVarEscapes`) gets one variable per iteration, in `forStmt` and `rangeStmt`. Go does that
+only in files whose language version is go1.22 or later; in a module whose `go.mod` says `go 1.21` or
+earlier, or in a file with a `//go:build go1.21` line, the iterations share one variable. goose read no
+version, so it gave both the same translation: `testLoopVarCapture` (proved to return `true`) returns
+`false` when its file says `//go:build go1.21`, and so do eight of the nine functions of `loopvars.go`.
+
+**Witness.**
+
+```go
+//go:build go1.21
+
+package p
+
+func f() int {
+	var fs []func() int
+	for i := 0; i < 3; i++ {
+		fs = append(fs, func() int { return i })
+	}
+	return fs[0]() // Go: 3; the translation: 0
+}
+```
+
+**Taken.** Refuse: where `loopVarEscapes` holds and the variable's file's language version
+(`types.Info.FileVersions`, which `go/packages` fills from the module's go line, overridden by a
+`//go:build` line) is before go1.22, `ctx.unsupported` ("loop variable i is captured or its address taken,
+and this file's language version go1.21 (before go1.22) shares it among the iterations"). A file with no
+version (a package in no module: the standard library) has the toolchain's, at least go1.26 for goose; a
+module with no go line is reported as go1.16 by `go list`, so refused. Cost: one map in `Ctx` computed
+once per package, one helper called at the two places that already decide per-iteration allocation (the
+siblings: there is no other), no new translation, no semantics rule; 3 negative tests (`for` and `range`
+under `//go:build go1.21`, and a nested module `go 1.21`, added to `go.work` so that the test loads it).
+No regenerated file changes (`etc/update-goose-new.py --goose-examples --models --proph --std-lib
+--gokv`); etcd-grove's translated projects are all go1.22 or later except `proph` (go1.18, no loops).
+
+**Not taken.** Translating one shared variable for such files, as goose did before a938c20b1: a second
+translation of loops, selected by a context outside the loop, for code nobody translates today.
+
+**Why it is the right shape.** Stuck is an acceptable answer: a construct goose does not give Go's
+meaning is refused by a general rule. The refusal is keyed on the same condition that selects the
+per-iteration translation, so every place goose relies on go1.22 loop semantics is covered.
+
+**Sign-off.** Accepted by Upamanyu, 2026-12-11 (requested by etcd-grove, issue #734; relayed in
+etcd-grove #91). (A Case 62 for #732 was drafted on branch `goose-typeswitch-default/2026-12-10`, which
+never landed; #732's fix landed as PR #733 without a case, so this case takes the number.)
