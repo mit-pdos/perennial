@@ -1149,13 +1149,16 @@ variable [GoSemanticsFunctions] [preSem : go.PreSemantics]
 variable {s : Stuckness} {E : CoPset}
 variable {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V]
 
-theorem wp_slice_make3 {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
+/-- `make([]T, len, cap)`, which is never the nil slice: at capacity `0` its pointer is
+`GoPrealloc`'s, which is not null (as Go's `make([]T, 0, 0)` is not `nil`), and otherwise its
+capacity is not `0`. -/
+theorem wp_slice_make3_nn {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
     (len cap : w64) (hle : 0 ≤ sint.Z len ∧ sint.Z len ≤ sint.Z cap) :
     {{ (True : IProp GF) }}
       (App (App (Val #(functions go.make3 [st])) (Val #len)) (Val #cap)) @ s; E
     {{ (sl : GoSlice), RET #sl;
         sl ↦* (List.replicate (sint.nat len) (zero_val V)) ∗
-        ownSliceCapZero V sl (DFrac.own 1) ∗ ⌜sl.cap = cap⌝ }} := by
+        ownSliceCapZero V sl (DFrac.own 1) ∗ ⌜sl.cap = cap ∧ sl ≠ slice.nil⌝ }} := by
   wp_start
   wp_if_destruct
   · exfalso; omega
@@ -1174,7 +1177,8 @@ theorem wp_slice_make3 {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped
       iapply array_empty _ _ hnn
     isplitl []
     · iapply ownSliceCapZero_empty _ _ rfl (by word)
-    · ipureintro; rfl
+    · ipureintro
+      exact ⟨rfl, fun h => hnn ((slice_mk_eq_nil _ _ _).1 h).1⟩
   · iapply HΦ
     have hz : (zero_val (GoArray V (sint.Z cap))).arr =
         List.replicate (sint.Z cap).toNat (zero_val V) := rfl
@@ -1199,7 +1203,36 @@ theorem wp_slice_make3 {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped
       isplitl [Hcap]
       · iexact Hcap
       · ipureintro; exact Int.le_refl _
-    · ipureintro; first | rfl | trivial
+    · ipureintro
+      refine ⟨by first | rfl | trivial, fun h => Hif ?_⟩
+      exact congrArg (fun s : GoSlice => s.cap) h
+
+theorem wp_slice_make3 {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
+    (len cap : w64) (hle : 0 ≤ sint.Z len ∧ sint.Z len ≤ sint.Z cap) :
+    {{ (True : IProp GF) }}
+      (App (App (Val #(functions go.make3 [st])) (Val #len)) (Val #cap)) @ s; E
+    {{ (sl : GoSlice), RET #sl;
+        sl ↦* (List.replicate (sint.nat len) (zero_val V)) ∗
+        ownSliceCapZero V sl (DFrac.own 1) ∗ ⌜sl.cap = cap⌝ }} := by
+  iintro %Φ _ HΦ
+  wp_apply wp_slice_make3_nn len cap hle as %sl ⟨Hsl, Hcap, %H⟩
+  iapply HΦ
+  iframe
+  ipureintro; exact H.1
+
+/-- `make([]T, len)`, which is never the nil slice (`wp_slice_make3_nn`). -/
+theorem wp_slice_make2_nn {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
+    (len : w64) :
+    {{ (⌜0 ≤ sint.Z len⌝ : IProp GF) }}
+      (App (Val #(functions go.make2 [st])) (Val #len)) @ s; E
+    {{ (sl : GoSlice), RET #sl;
+        sl ↦* (List.replicate (sint.nat len) (zero_val V)) ∗ ownSliceCap V sl (DFrac.own 1) ∗
+        ⌜sl ≠ slice.nil⌝ }} := by
+  wp_start as %Hlen
+  wp_apply wp_slice_make3_nn len len ⟨Hlen, Int.le_refl _⟩ as %sl ⟨Hsl, Hcap, %H⟩
+  iapply HΦ
+  iframe
+  ipureintro; exact H.2
 
 /-- `make([]T, len)`: `make([]T, len, len)`. Its capacity is its length, so the capacity
 holds no elements (`wp_slice_make3`'s `ownSliceCapZero` would say nothing more). -/
@@ -1563,19 +1596,44 @@ theorem wp_slice_append_grow {st t : go.GoType} [st ↓u go.SliceType t]
     wp_auto
     iexact HΦ
 
+include preSem in
+/-- `sl[0:N]` of a non-nil slice is not nil: it has `sl`'s pointer and capacity, and a
+nil-pointer, capacity-`0` slice has length `0`, so it would be nil itself. -/
+theorem slice_slice_zero_ne_nil (sl : GoSlice) (N : w64)
+    (hwf : 0 ≤ sint.Z sl.len ∧ sint.Z sl.len ≤ sint.Z sl.cap) :
+    sl ≠ slice.nil → slice.slice sl V (W64 0) N ≠ slice.nil := by
+  intro hsl hnil
+  have hp := congrArg (fun s : GoSlice => s.ptr) hnil
+  have hc := congrArg (fun s : GoSlice => s.cap) hnil
+  simp only [slice.slice, sliceIndexRef] at hp hc
+  rw [show sint.Z (W64 0) = 0 by decide, go.arrayIndexRef_0] at hp
+  have hc' : sl.cap = W64 0 := by
+    have : (slice.nil : GoSlice).cap = W64 0 := rfl
+    rw [this] at hc; word
+  have hl : sl.len = W64 0 := by
+    have : sint.Z sl.cap = 0 := by rw [hc']; rfl
+    word
+  apply hsl
+  have hp' : sl.ptr = null := hp
+  cases sl
+  simp only at hp' hc' hl
+  subst hp' hc' hl
+  rfl
+
 /-- `append` onto a destination whose elements are held at any fraction `dq_s`.
 Go's `append` writes only the capacity slack past `len(s)` when it appends in
 place, and only reads the old elements when it reallocates, so only the slack
 has to be owned. `✓ dq_s` is needed because `s ↦*{dq_s} []` holds no resource
 (the slice may be nil), so it says nothing about `dq_s`; the appended elements
 are then handed back at `dq_s`. -/
-theorem wp_slice_append_dfrac {st t : go.GoType} [st ↓u go.SliceType t]
+theorem wp_slice_append_dfrac_nn {st t : go.GoType} [st ↓u go.SliceType t]
     [IntoValTyped (GF := GF) V t]
     (sl : GoSlice) (vs : List V) (dq_s : DFrac) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
     {{ (sl ↦*{dq_s} vs ∗ ownSliceCap V sl (DFrac.own 1) ∗ sl2 ↦*{dq} vs' ∗ ⌜✓ dq_s⌝ : IProp GF) }}
       (App (App (Val #(functions go.append [st])) (Val #sl)) (Val #sl2)) @ s; E
     {{ (s' : GoSlice), RET #s';
-        s' ↦*{dq_s} (vs ++ vs') ∗ ownSliceCap V s' (DFrac.own 1) ∗ sl2 ↦*{dq} vs' }} := by
+        s' ↦*{dq_s} (vs ++ vs') ∗ ownSliceCap V s' (DFrac.own 1) ∗ sl2 ↦*{dq} vs' ∗
+        ⌜sl ≠ slice.nil → s' ≠ slice.nil⌝ }} := by
   wp_start_folded as ⟨Hs, Hcap, Hs2, %Hdq⟩
   ihave %Hlen := ownSlice_len _ _ _ $$ Hs
   ihave %Hlen2 := ownSlice_len _ _ _ $$ Hs2
@@ -1603,8 +1661,11 @@ theorem wp_slice_append_dfrac {st t : go.GoType} [st ↓u go.SliceType t]
     · iapply ownSlice_combine sl.len sl _ vs vs' (W64 0) (sl.len + sl2.len)
         ⟨by word, by word, by word, by word⟩ $$ [Hs] Hs_new
       iapply (ownSlice_trivial_slice sl _ vs).1 $$ Hs
+    isplitl [Hcap]
     · iapply ownSliceCap_slice_change_first sl sl.len (W64 0) (sl.len + sl2.len) _
         ⟨by word, by word, by word, by word, by word⟩ $$ Hcap
+    · ipureintro
+      exact slice_slice_zero_ne_nil (GF := GF) (V := V) sl _ Hwf1
   · iapply wp_slice_append_grow sl sl2 _ ⟨Hlen.2, Hlen2.2⟩ (by omega)
     iintro %nsl %Hoverflow Hnew Hnew_cap
     ihave Hnew_cap := ownSliceCapZero_ownSliceCap _ $$ Hnew_cap
@@ -1645,6 +1706,45 @@ theorem wp_slice_append_dfrac {st t : go.GoType} [st ↓u go.SliceType t]
     imodintro
     iapply HΦ
     iframe Hs2 Hnew_cap H
+    ipureintro
+    intro _ hnil
+    have h0 := congrArg (fun s : GoSlice => sint.Z s.len) hnil
+    simp only [hnl] at h0
+    have : sint.Z (slice.nil : GoSlice).len = 0 := by decide
+    rw [this] at h0
+    have ⟨hc, _⟩ := Hwf1
+    word
+
+/-- `wp_slice_append_dfrac_nn` without its last conjunct. -/
+theorem wp_slice_append_dfrac {st t : go.GoType} [st ↓u go.SliceType t]
+    [IntoValTyped (GF := GF) V t]
+    (sl : GoSlice) (vs : List V) (dq_s : DFrac) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
+    {{ (sl ↦*{dq_s} vs ∗ ownSliceCap V sl (DFrac.own 1) ∗ sl2 ↦*{dq} vs' ∗ ⌜✓ dq_s⌝ : IProp GF) }}
+      (App (App (Val #(functions go.append [st])) (Val #sl)) (Val #sl2)) @ s; E
+    {{ (s' : GoSlice), RET #s';
+        s' ↦*{dq_s} (vs ++ vs') ∗ ownSliceCap V s' (DFrac.own 1) ∗ sl2 ↦*{dq} vs' }} := by
+  wp_start_folded as ⟨Hs, Hcap, Hs2, %Hdq⟩
+  wp_apply wp_slice_append_dfrac_nn sl vs dq_s sl2 vs' dq $$ [Hs Hcap Hs2]
+    as %s' ⟨Hs', Hcap', Hs2, -⟩
+  · iframe Hs Hcap Hs2; ipureintro; exact Hdq
+  iapply HΦ
+  iframe
+
+/-- `wp_slice_append`, adding that `append` gives a non-nil slice when its first argument is
+not nil: in place, the result has its array and capacity; reallocated, its length is
+positive. -/
+theorem wp_slice_append_nn {st t : go.GoType} [st ↓u go.SliceType t]
+    [IntoValTyped (GF := GF) V t]
+    (sl : GoSlice) (vs : List V) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
+    {{ (sl ↦* vs ∗ ownSliceCap V sl (DFrac.own 1) ∗ sl2 ↦*{dq} vs' : IProp GF) }}
+      (App (App (Val #(functions go.append [st])) (Val #sl)) (Val #sl2)) @ s; E
+    {{ (s' : GoSlice), RET #s';
+        s' ↦* (vs ++ vs') ∗ ownSliceCap V s' (DFrac.own 1) ∗ sl2 ↦*{dq} vs' ∗
+        ⌜sl ≠ slice.nil → s' ≠ slice.nil⌝ }} := by
+  iintro %Φ ⟨Hs, Hcap, Hs2⟩ HΦ
+  iapply wp_slice_append_dfrac_nn sl vs (DFrac.own 1) sl2 vs' dq $$ [Hs Hcap Hs2] HΦ
+  iframe Hs Hcap Hs2
+  ipureintro; exact DFrac.valid_own_one
 
 theorem wp_slice_append {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
     (sl : GoSlice) (vs : List V) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
