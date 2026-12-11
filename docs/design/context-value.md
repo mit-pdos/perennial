@@ -218,12 +218,19 @@ Requested by etcd-grove (`metadata.AppendToOutgoingContext`'s post needs `isCont
   `isContext_valueCtx_notIntPtr` (key no `*int`), both also giving the child's `innerCancelCtx`;
   `wp_parentCancelCtx_inner`; and `wp_WithValue_ctx`, `WithValue` over `isContext parent s ∗
   innerCancelCtx parent s`. No existing statement changes.
-- **Not done: `isParentCtx` widened to `*valueCtx` chains over `Background()`** (what would let a
-  client prove `WithCancel` over such a chain). `isParentCtx` is consumed by `removeChild`,
-  `cancelCtx.cancel` and `timerCtx.cancel`'s specs, so widening it means a new case in their proofs
-  (`Done()` of the chain is `nil`, by induction over it), a `propagateCancel` case for the chain
-  (it returns at `done == nil`), `Deadline()` of the chain (`Background()`'s), and adapting every
-  `unfold isParentCtx; ileft`/`iright` (fifteen here, more in clients). A separate change.
+- **Done (2026-12-11): `isParentCtx` widened to contexts that are never done.** `isParentCtx
+  parent` is `nilDoneCtx parent ∨ ∃ s, isContext parent s`, where `nilDoneCtx parent` (`Base.lean`)
+  is: `parent` is not a `stopCtx`, and its `Done()` returns `nil`. That is all `removeChild`
+  (`wp_parentCancelCtx_nilDone`) and `propagateCancel` (its spec's first case is now `nilDoneCtx
+  parent`, `wp_propagateCancel_nilDone`) use of such a parent. `Background()` and `TODO()` are
+  `nilDoneCtx` (`nilDoneCtx_background`, `_todo`; `isParentCtx_background`, `_todo` replace the old
+  `unfold isParentCtx; ileft; ipureintro; exact Or.inl rfl`), and so is a `*valueCtx` over one
+  (`nilDoneCtx_valueCtx`, `Done` promoted). `ctxBg c` (`CtxBg.lean`): `c` is `Background()`,
+  `TODO()` or a chain of `*valueCtx`s over one with `WithValue`'s read-only fields; it gives
+  `nilDoneCtx c` and `deadlineSpec c none` (by induction on the chain), and
+  `wp_WithCancel_ctxBg` (`WithCancel` of such a chain, as `wp_WithCancel_Background`) follows from
+  `wp_WithCancel_gen`. `CtxBgTest.lean` is the client-shaped corollary (net/http's `conn.serve`
+  chain).
 - **Not done: `innerCancelCtx` in the deadline constructors' posts.** `WithDeadlineCause.spec`
   etc. give only `isContext` of their `*timerCtx`; adding `innerCancelCtx` there changes their
   posts (and every client's destructuring pattern). `innerCancelCtx_timer` is the law to use.

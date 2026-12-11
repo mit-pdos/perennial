@@ -135,6 +135,58 @@ theorem deadlineSpec_todo : ⊢ deadlineSpec (GF := GF) todoCtxVal none := by
   iapply HΦ $$ []
   itrivial
 
+/-! ### Contexts that are never done (`nilDoneCtx`) -/
+
+theorem nilDoneCtx_background : ⊢ nilDoneCtx (GF := GF) backgroundCtxVal := by
+  unfold nilDoneCtx
+  isplitl []
+  · ipureintro; exact backgroundCtx_ne_stopCtx
+  imodintro
+  iintro %Φ HΦ
+  iapply wp_background_Done
+  · itrivial
+  inext; iintro -; iexact HΦ
+
+theorem nilDoneCtx_todo : ⊢ nilDoneCtx (GF := GF) todoCtxVal := by
+  unfold nilDoneCtx
+  isplitl []
+  · ipureintro; exact todoCtx_ne_stopCtx
+  imodintro
+  iintro %Φ HΦ
+  iapply wp_todo_Done
+  · itrivial
+  inext; iintro -; iexact HΦ
+
+theorem isParentCtx_background : ⊢ isParentCtx (GF := GF) backgroundCtxVal := by
+  iapply isParentCtx_nilDone
+  iapply nilDoneCtx_background
+
+theorem isParentCtx_todo : ⊢ isParentCtx (GF := GF) todoCtxVal := by
+  iapply isParentCtx_nilDone
+  iapply nilDoneCtx_todo
+
+/-- `parentCancelCtx(parent)` for a context that is never done: `parent.Done()` is `nil`, so it
+returns `(nil, false)`. -/
+theorem wp_parentCancelCtx_nilDone (parent : GoInterfaceOk) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ nilDoneCtx parent }}
+      (App (Val (@! context.parentCancelCtx)) (Val #(interface.ok parent)))
+    {{ RET (PairV #Loc.null #false); True }} := by
+  wp_start as #Hnd
+  ihave #Hi := isInit_access $$ Hpkg
+  icases Hi with ⟨_, ⟨%closed, #Hclosed⟩, _⟩
+  unfold nilDoneCtx
+  icases Hnd with ⟨-, #HDone⟩
+  wp_alloc par as Hpar
+  wp_auto
+  wp_apply HDone
+  by_cases h : chan.nil = closed
+  · simp only [h, _root_.decide_true]
+    wp_auto
+    iapply HΦ; itrivial
+  · simp only [h, _root_.decide_false]
+    wp_auto
+    iapply HΦ; itrivial
+
 end wps
 
 end context
