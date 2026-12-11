@@ -3557,7 +3557,7 @@ func (ctx *Ctx) finalExtraDecls() {
 
 	e = glang.NewCallExpr(glang.VerbatimExpr("exception_do"), e)
 	e = glang.NewCallExpr(glang.VerbatimExpr("package.init"),
-		ctx.termIdent(ctx.pkgIdent),
+		glang.VerbatimExpr(ctx.pkgIdent),
 		glang.FuncLit{Args: nil, Body: e},
 	)
 
