@@ -27,6 +27,15 @@
 #            prepare again, check the review record still matches the branch's
 #            changes, run the witness gate, then fast-forward origin/lean to HEAD
 #        etc/land.sh status
+#        etc/land.sh commit-review
+#            for a branch landed through the merge queue: commit the recorded
+#            verdict (mark-reviewed) as reviews/trusted/<branch>.md, which the
+#            queue's trust-review check (etc/mq-trust-review-check.sh) reads
+#        LAND_BASE=<sha> etc/land.sh ci
+#            the merge queue's check (.github/workflows/merge-queue.yml) of the
+#            commit checked out (a merge group, detached HEAD) against LAND_BASE
+#            (the group's base): prepare's checks and builds on LAND_BASE...HEAD,
+#            then the witness gate on LAND_BASE..HEAD; no fetch, merge or push
 #
 # The witness gate (criterion 1 of CRITERIA.md; `etc/trusted-delta.py --witness-gate`):
 # when the branch adds to the model of Go (an added tier-0 line with a step rule, a
@@ -49,8 +58,9 @@
 set -u
 export PATH="$HOME/.elan/bin:$PATH"
 # go (for goose's tests and modelcheck) is often installed outside the PATH
-# a non-interactive shell gets; use the first usual install location that has it
-for d in "$HOME/.local/go/bin" "/usr/local/go/bin" "$HOME/go/bin" "$HOME/sdk/go/bin"; do
+# a non-interactive shell gets; if none is on PATH, use the first usual install
+# location that has it (CI puts the pinned go on PATH, with GOTOOLCHAIN=local)
+command -v go >/dev/null 2>&1 || for d in "$HOME/.local/go/bin" "/usr/local/go/bin" "$HOME/go/bin" "$HOME/sdk/go/bin"; do
   [ -x "$d/go" ] && { export PATH="$d:$PATH"; break; }
 done
 
@@ -66,11 +76,19 @@ GITDIR=$(git rev-parse --git-dir)
 MARK="$GITDIR/review-trusted.ok"
 VERDICT="$GITDIR/review-trusted.verdict"
 CRITERIA=.agents/skills/review-trusted/CRITERIA.md
-BRANCH=$(git symbolic-ref --short -q HEAD) || die "detached HEAD; check out a branch"
-# the git hooks are part of the workflow: activate them if this clone has not
-[ "$(git config --get core.hooksPath)" = "etc/githooks" ] || bash etc/setup-hooks.sh
+# the range the checks and builds look at: origin/lean, or the merge group's base in CI
+BASE=${LAND_BASE:-origin/lean}
+if [ "$cmd" = ci ]; then
+  [ -n "${LAND_BASE:-}" ] || die "ci: set LAND_BASE to the merge group's base commit"
+  BRANCH="(ci $(git rev-parse --short HEAD))"
+else
+  BRANCH=$(git symbolic-ref --short -q HEAD) || die "detached HEAD; check out a branch"
+  # the git hooks are part of the workflow: activate them if this clone has not
+  [ "$(git config --get core.hooksPath)" = "etc/githooks" ] || bash etc/setup-hooks.sh
+fi
 
-patch_id() { git diff origin/lean...HEAD | git patch-id --stable | cut -d' ' -f1; }
+# the review's committed copy (reviews/trusted/, `commit-review`) is not part of what it reviews
+patch_id() { git diff origin/lean...HEAD -- . ':(exclude)reviews/trusted/' | git patch-id --stable | cut -d' ' -f1; }
 
 check_branch() {
   case "$BRANCH" in
@@ -96,7 +114,7 @@ fetch_and_merge() {
 }
 
 # the witness gate (criterion 1): exit status of etc/trusted-delta.py --witness-gate
-witness_gate() { python3 etc/trusted-delta.py --witness-gate "${1:-origin/lean..HEAD}"; }
+witness_gate() { python3 etc/trusted-delta.py --witness-gate "${1:-$BASE..HEAD}"; }
 
 # check the review's verdict file before recording it
 check_verdict() {
@@ -118,7 +136,7 @@ check_verdict() {
 }
 
 # the witnesses named by the branch's commits, as `<kind> <path>` lines
-witness_paths() { python3 etc/trusted-delta.py --witness-paths origin/lean..HEAD; }
+witness_paths() { python3 etc/trusted-delta.py --witness-paths "$BASE..HEAD"; }
 
 build_changed() {
   # the layout of the program proofs, and their generated Link.lean files
@@ -126,7 +144,7 @@ build_changed() {
   # the native-code library of the proof automation (lakefile.toml, PerennialMeta.lean)
   python3 etc/meta-lib.py --check || die "etc/meta-lib.py --check failed (run etc/meta-lib.py and commit)"
   [ "$NOBUILD" = 1 ] && { echo "land: build skipped (--no-build)"; return 0; }
-  mapfile -t files < <(git diff --name-only origin/lean...HEAD)
+  mapfile -t files < <(git diff --name-only "$BASE...HEAD")
   lean=(); goose=0; code=0; semtest=0
   for f in "${files[@]}"; do
     case "$f" in
@@ -211,6 +229,22 @@ case "$cmd" in
     python3 etc/model-deviations.py || echo "land: WARNING: etc/model-deviations.py failed"
     echo "land: prepared. Next: /review-trusted --fix (it checks every criterion of $CRITERIA" \
          "and writes its verdict to $VERDICT), then etc/land.sh push";;
+  ci)
+    # the merge queue's check: what prepare checks and builds, then push's witness gate
+    git rev-parse -q --verify "$BASE^{commit}" >/dev/null || die "ci: LAND_BASE $BASE is not a commit here"
+    build_changed
+    witness_gate || die "the witness gate refuses (criterion 1 of $CRITERIA; see above)"
+    python3 etc/model-deviations.py || echo "land: WARNING: etc/model-deviations.py failed"
+    echo "land: ci passed for $(git rev-parse --short HEAD) against $(git rev-parse --short "$BASE")";;
+  commit-review)
+    check_branch
+    git rev-parse -q --verify origin/lean >/dev/null || git fetch -q origin lean
+    [ -f "$MARK" ] && [ "$(cat "$MARK")" = "$(patch_id)" ] || die "no review recorded for the current changes: run /review-trusted --fix first"
+    grep -qx "Patch-id: $(patch_id)" "$VERDICT" 2>/dev/null || die "the verdict file $VERDICT is missing or of other changes"
+    out="reviews/trusted/$(printf '%s' "$BRANCH" | tr '/' '_').md"
+    mkdir -p reviews/trusted && cp "$VERDICT" "$out" && git add "$out" \
+      && git commit -q -m "review-trusted verdict for $BRANCH" -- "$out" || die "could not commit $out"
+    echo "land: committed $out";;
   verdict-path) echo "$VERDICT";;
   witness-check)
     git rev-parse -q --verify origin/lean >/dev/null || git fetch -q origin lean
@@ -249,5 +283,5 @@ case "$cmd" in
       esac
     done < <(git worktree list)
     echo "land: $BRANCH landed on lean as $(git rev-parse --short HEAD)";;
-  *) die "usage: etc/land.sh prepare|verdict-path|mark-reviewed|witness-check [A..B]|push|status [--no-build]";;
+  *) die "usage: etc/land.sh prepare|verdict-path|mark-reviewed|witness-check [A..B]|push|status|commit-review|ci [--no-build]";;
 esac

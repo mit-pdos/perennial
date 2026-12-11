@@ -70,6 +70,17 @@ this skill, whose mechanical half is `etc/land.sh`.
    fast-forwards `origin/lean` to HEAD. A rejected push means
    origin/lean moved during the build: rerun the command.
 
+   **Through the merge queue (pilot, once `lean`'s ruleset requires it).**
+   Instead of `push`: if the review recorded a verdict, `etc/land.sh
+   commit-review` (it commits the verdict as `reviews/trusted/<branch>.md`,
+   which the queue's `trust-review` check reads); then push the branch, open a
+   pull request against `lean` (`gh pr create --base lean`) and queue it
+   (`gh pr merge --merge --auto`). The queue runs `etc/land.sh ci` on the
+   merge of `lean` and the pull request (`.github/workflows/merge-queue.yml`)
+   and moves `lean` to that commit if it passes. A pull request removed from
+   the queue (a failed check, a conflict) is yours: merge `origin/lean`,
+   fix, push, queue again.
+
 5. **Delete the branch.** Once it has landed, the branch is merged into
    `lean`: delete it. Remove its worktree if it had one (`git worktree remove
    <path>`, from another checkout), the local branch (`git branch -d

@@ -1,0 +1,123 @@
+name: merge-queue
+
+# DRAFT (pilot, etcd-grove notes/land-queue-redesign.md). The checks GitHub's merge
+# queue requires before it moves `lean`:
+#
+#   trust-review  GitHub-hosted, on every pull request: a change to the trusted base
+#                 carries its committed review verdict (etc/mq-trust-review-check.sh).
+#                 On a merge group it passes at once: the pull request passed it to
+#                 enter the queue, and its patch-id survives merges of lean.
+#   verify        the build VM (self-hosted, label `perennial-vm`), on merge groups
+#                 only: `LAND_BASE=<group base> etc/land.sh ci`, which is what
+#                 `etc/land.sh prepare` and `push` check, on the exact commit the queue
+#                 will fast-forward lean to. Skipped on pull requests (a skipped job
+#                 counts as passing), so no pull request, and no fork's, runs on the VM.
+#
+# Make both required status checks of the `lean` ruleset (by these job names).
+
+on:
+  pull_request:
+    branches: [lean]
+  merge_group:
+    branches: [lean]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "commit to check against (LAND_BASE); the run checks the dispatched ref"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  # a pull request's newer push supersedes its older run; merge groups are each their own
+  group: mq-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  trust-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Merge group (checked when the pull request entered the queue)
+        if: github.event_name != 'pull_request'
+        run: echo "trust-review is checked on the pull request"
+      - uses: actions/checkout@v5
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      # trusted-delta.py calls `go doc` for its report; the version does not matter here
+      - uses: actions/setup-go@v5
+        if: github.event_name == 'pull_request'
+        with:
+          go-version: "1.26.11"
+          cache: false
+      - name: Check the review record
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: bash etc/mq-trust-review-check.sh "$BASE" "$HEAD"
+
+  verify:
+    if: github.event_name == 'merge_group' || github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, perennial-vm]
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      LAND_BASE: ${{ github.event.merge_group.base_sha || inputs.base }}
+      GOTOOLCHAIN: local
+      # Lake's artifact cache in the runner user's home, shared by its workspaces
+      LAKE_ARTIFACT_CACHE: "true"
+      LAKE_RESTORE_ARTIFACTS: "true"
+    steps:
+      # Infrastructure first, with a clear message, so that a full disk is not read as
+      # a failed proof (#91, 2026-12-10: landings refused at 44-52G free).
+      - name: Disk
+        run: |
+          free=$(df --output=avail -BG "$GITHUB_WORKSPACE" | tail -1 | tr -dc 0-9)
+          echo "free on the workspace's disk: ${free}G"
+          if [ "$free" -lt "${MQ_MIN_FREE_GB:-40}" ]; then
+            echo "::error::infrastructure: only ${free}G free on the VM (need ${MQ_MIN_FREE_GB:-40}G); not a failure of this change"
+            exit 1
+          fi
+      # The workspace persists between runs (a warm .lake/build: incremental builds).
+      # clean: false keeps the untracked .lake/; checkout still resets tracked files.
+      - uses: actions/checkout@v5
+        with:
+          clean: false
+          fetch-depth: 0
+      # A previous run's untracked files outside .gitignore (a test's leftovers) go; the
+      # ignored ones (.lake/) stay.
+      - name: Remove untracked files (not ignored ones)
+        run: git clean -ffdq
+      - name: Lean toolchain (elan in the runner user's home)
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+              | sh -s -- -y --no-modify-path --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(tr -d '[:space:]' < lean-toolchain)"
+      # The Go that etc/update-goose-new.py's modelcheck requires (its GO_VERSION), first on
+      # PATH; GOTOOLCHAIN=local (above) keeps go from switching to another one.
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.11"
+          cache: false
+      - name: Dependencies
+        run: lake env true
+      - name: etc/land.sh ci
+        run: |
+          echo "group: $(git rev-parse --short HEAD), base: $(git rev-parse --short "$LAND_BASE")"
+          bash etc/land.sh ci
+      # The root and the framework's regression tests, always: in a warm workspace an
+      # unchanged module costs nothing, and this catches a change land.sh's file list misses.
+      - name: lake build (root and regression tests)
+        run: |
+          lake build Perennial
+          mapfile -t tests < <(ls Perennial/ProgramLogic/*Test.lean 2>/dev/null)
+          [ ${#tests[@]} -eq 0 ] || lake build "${tests[@]}"
