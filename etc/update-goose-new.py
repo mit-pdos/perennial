@@ -152,6 +152,19 @@ def main():
         action="store_true",
     )
     parser.add_argument(
+        "--export-ast",
+        metavar="DIR",
+        default=None,
+        help="instead of translating, only export each package's typed syntax with goose-ast "
+        "(Lean goose's input) to DIR, a Lean source root (etc/goose-lean-diff.py)",
+    )
+    parser.add_argument(
+        "--no-lean-equiv",
+        action="store_true",
+        help="do not regenerate Perennial/Goose/Equiv (the proofs that Lean goose's "
+        "translations equal the Go translator's: etc/goose-lean-equiv.py)",
+    )
+    parser.add_argument(
         "--std-lib",
         help="translate (parts of) Go standard library",
         action="store_true",
@@ -171,7 +184,7 @@ def main():
 
     args = parser.parse_args()
     # (--modelcheck writes nothing, and etc/land.sh runs it with the go it finds)
-    if not args.any_go and not args.dry_run and not args.modelcheck:
+    if not args.any_go and not args.dry_run and not args.modelcheck and not args.export_ast:
         check_go_version()
 
     if args.all:
@@ -234,11 +247,25 @@ def main():
             check=True,
         )
 
+    # goose-ast exports each translated package to Perennial/GoSource (Lean goose's
+    # input), alongside the Go translator's output
+    export_dir = args.export_ast or path.join(perennial_dir, "Perennial/GoSource")
+    goose_ast_bin = None
+    if not args.modelcheck and not args.dry_run:
+        goose_ast_dir = tempfile.mkdtemp(prefix="goose-ast-")
+        atexit.register(shutil.rmtree, goose_ast_dir, ignore_errors=True)
+        goose_ast_bin = path.join(goose_ast_dir, "goose-ast")
+        subprocess.run(
+            ["go", "build", "-o", goose_ast_bin, "./cmd/goose-ast"],
+            cwd=goose_dir,
+            check=True,
+        )
+
     # skiplint (goose/cmd/skiplint): separate from the translator, which neither
     # runs it nor depends on it; its warnings are printed at the end
     skiplint_warnings = []
     skiplint_bin = None
-    if not args.modelcheck and not args.no_skiplint and not args.dry_run:
+    if not args.modelcheck and not args.export_ast and not args.no_skiplint and not args.dry_run:
         skiplint_dir = tempfile.mkdtemp(prefix="skiplint-")
         atexit.register(shutil.rmtree, skiplint_dir, ignore_errors=True)
         skiplint_bin = path.join(skiplint_dir, "skiplint")
@@ -277,6 +304,12 @@ def main():
                 print(" ".join(cmd))
             if not args.dry_run and subprocess.run(cmd).returncode != 0:
                 modelcheck_failures.append(f"{src_path}: {' '.join(pkgs)}")
+            return
+
+        if goose_ast_bin is not None:
+            do_run([goose_ast_bin, "-out", export_dir, "-configdir", code_dir,
+                    "-dir", src_path] + tag_args + pkgs)
+        if args.export_ast:
             return
 
         gopath = os.getenv("GOPATH", default=None)
@@ -429,6 +462,10 @@ def main():
     if args.std_lib:
         run_goose(goose_dir, "internal/runtime/atomic", "internal/runtime/sys", tags=std_tags)
     pm.wait_all()
+    # the proofs that Lean goose's translations equal the Go translator's, once
+    # every package is translated and exported
+    if not args.export_ast and not args.modelcheck and not args.dry_run and not args.no_lean_equiv:
+        subprocess.run([path.join(perennial_dir, "etc/goose-lean-equiv.py")], check=True)
     if skiplint_warnings:
         print("skiplint (best-effort; every skip reason is still reviewed):", file=sys.stderr)
         for w in skiplint_warnings:
