@@ -7,6 +7,7 @@ public import Perennial.Code.github_com.goose_lang.primitive
 public import Perennial.Code.log
 public import Perennial.Code.github_com.goose_lang.std
 public import Perennial.Code.github_com.mit_pdos.perennial.proph
+public import Perennial.Code.«unsafe»
 public import Perennial.Golang.Defn
 
 @[expose] public section
@@ -330,6 +331,11 @@ noncomputable def aliasedStruct.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.aliasedStruct" [])
 
 attribute [irreducible] aliasedStruct.ty
+
+noncomputable def myByteSlice.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.myByteSlice" [])
+
+attribute [irreducible] myByteSlice.ty
 
 @[reducible] noncomputable def my_u64.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   go.uint64
@@ -1209,6 +1215,24 @@ noncomputable def multiTypeSwitchLast [GooseExts] [GoGlobalContext] : GoString :
 
 noncomputable def defaultVarTypeSwitch [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.defaultVarTypeSwitch"
+
+noncomputable def unsafeSliceData [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.unsafeSliceData"
+
+noncomputable def unsafeSliceDataNamed [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.unsafeSliceDataNamed"
+
+noncomputable def unsafeSliceDataGeneric [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.unsafeSliceDataGeneric"
+
+noncomputable def unsafeString [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.unsafeString"
+
+noncomputable def unsafeStringUint8 [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.unsafeStringUint8"
+
+noncomputable def unsafeStringNil [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.unsafeStringNil"
 
 noncomputable def variadicFunc [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.variadicFunc"
@@ -7193,6 +7217,102 @@ noncomputable def defaultVarTypeSwitch.impl [GooseExts] [GoGlobalContext] : val 
   (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0"))))))))))))))
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")))))
 
+/-- go: unsafe_builtins.go:7:6 -/
+noncomputable def unsafeSliceData.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.int)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType go.int)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.int)))) (Var "s"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.int)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve «unsafe».SliceData [go.int]))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType go.int)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.int)))) (Var "$res0")))))
+
+/-- go: unsafe_builtins.go:11:6 -/
+noncomputable def unsafeSliceDataNamed.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc myByteSlice.ty))) (Var "s"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad myByteSlice.ty))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve «unsafe».SliceData [go.byte]))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.byte)))) (Var "$res0")))))
+
+/-- go: unsafe_builtins.go:15:6 -/
+noncomputable def unsafeSliceDataGeneric.impl [GooseExts] [GoGlobalContext] («S#tp» «T#tp» : go.GoType) : val :=
+  (LamV "s"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType «T#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType «T#tp»)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert «S#tp» (go.GoType.SliceType «T#tp»)))) (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")))
+  (App (App (Val (GoInstruction (FuncResolve «unsafe».SliceData [«T#tp»]))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType «T#tp»)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType «T#tp»)))) (Var "$res0")))))
+
+/-- go: unsafe_builtins.go:19:6 -/
+noncomputable def unsafeString.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Lam "n"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.byte)))) (Var "p"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.byte)))) (Var "p"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
+  (App (App (App (Val (GoInstruction (FuncResolve «unsafe».String [go.int]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))
+
+/-- go: unsafe_builtins.go:23:6 -/
+noncomputable def unsafeStringUint8.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Lam "n"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.uint8))) (Var "n"))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.byte)))) (Var "p"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.byte)))) (Var "p"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint8))) (Var "n"))
+  (App (App (App (Val (GoInstruction (FuncResolve «unsafe».String [go.uint8]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))
+
+/-- go: unsafe_builtins.go:27:6 -/
+noncomputable def unsafeStringNil.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType go.byte)))) (Val UntypedNil))
+  (Let "$a1" (Val #(W64 0))
+  (App (App (App (Val (GoInstruction (FuncResolve «unsafe».String [go.int]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")))))
+
 /-- go: varargs.go:3:6 -/
 noncomputable def variadicFunc.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "a"
@@ -7322,12 +7442,13 @@ noncomputable def LocalConsts.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
 
 noncomputable instance info' : PkgInfo pkg_id.github_com.mit_pdos.perennial.goose.testdata.examples.unittest where
-  pkgImportedPkgs := [pkg_id.fmt, pkg_id.sync, pkg_id.github_com.goose_lang.primitive, pkg_id.log, pkg_id.github_com.goose_lang.std, pkg_id.github_com.mit_pdos.perennial.proph]
+  pkgImportedPkgs := [pkg_id.fmt, pkg_id.sync, pkg_id.github_com.goose_lang.primitive, pkg_id.log, pkg_id.github_com.goose_lang.std, pkg_id.github_com.mit_pdos.perennial.proph, pkg_id.«unsafe»]
 
 noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (App (Val (package.init pkg_id.github_com.mit_pdos.perennial.goose.testdata.examples.unittest)) (Lam BAnon
   (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -7382,6 +7503,8 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val _root_.Perennial.github_com.goose_lang.std.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.github_com.mit_pdos.perennial.proph.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.«unsafe».initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val (go.GlobalAlloc GlobalX go.uint64)) (Val #()))))))
   (App (Val doExecute)
@@ -9274,6 +9397,20 @@ attribute [instance] aliasedStruct.TypeAssumptions.type_repr
   aliasedStruct.TypeAssumptions.method_set
   aliasedStruct.TypeAssumptions.ptr_method_set
 
+abbrev myByteSlice [GooseExts] : Type := GoSlice
+
+@[reducible] noncomputable def myByteSlice.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.SliceType go.byte)
+
+class myByteSlice.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq myByteSlice.ty myByteSlice.underlying
+  method_set : go.MethodSetIs myByteSlice.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType myByteSlice.ty) []
+
+attribute [instance] myByteSlice.TypeAssumptions.underlying
+  myByteSlice.TypeAssumptions.method_set
+  myByteSlice.TypeAssumptions.ptr_method_set
+
 class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   Foo_instance : Foo.TypeAssumptions
   assignT_instance : assignT.TypeAssumptions
@@ -9336,6 +9473,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   UseTypeAbbrev_instance : UseTypeAbbrev.TypeAssumptions
   UseNamedType_instance : UseNamedType.TypeAssumptions
   aliasedStruct_instance : aliasedStruct.TypeAssumptions
+  myByteSlice_instance : myByteSlice.TypeAssumptions
   takesArray_unfold : FuncUnfold takesArray [] takesArray.impl
   takesPtr_unfold : FuncUnfold takesPtr [] takesPtr.impl
   usesArrayElemRef_unfold : FuncUnfold usesArrayElemRef [] usesArrayElemRef.impl
@@ -9576,6 +9714,12 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   multiTypeSwitch_unfold : FuncUnfold multiTypeSwitch [] multiTypeSwitch.impl
   multiTypeSwitchLast_unfold : FuncUnfold multiTypeSwitchLast [] multiTypeSwitchLast.impl
   defaultVarTypeSwitch_unfold : FuncUnfold defaultVarTypeSwitch [] defaultVarTypeSwitch.impl
+  unsafeSliceData_unfold : FuncUnfold unsafeSliceData [] unsafeSliceData.impl
+  unsafeSliceDataNamed_unfold : FuncUnfold unsafeSliceDataNamed [] unsafeSliceDataNamed.impl
+  unsafeSliceDataGeneric_unfold : ∀ («S#tp» «T#tp» : go.GoType), FuncUnfold unsafeSliceDataGeneric [«S#tp», «T#tp»] (unsafeSliceDataGeneric.impl «S#tp» «T#tp»)
+  unsafeString_unfold : FuncUnfold unsafeString [] unsafeString.impl
+  unsafeStringUint8_unfold : FuncUnfold unsafeStringUint8 [] unsafeStringUint8.impl
+  unsafeStringNil_unfold : FuncUnfold unsafeStringNil [] unsafeStringNil.impl
   variadicFunc_unfold : FuncUnfold variadicFunc [] variadicFunc.impl
   testVariadicCall_unfold : FuncUnfold testVariadicCall [] testVariadicCall.impl
   returnMultiple_unfold : FuncUnfold returnMultiple [] returnMultiple.impl
@@ -9588,6 +9732,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   import_log_Assumption : _root_.Perennial.log.Assumptions
   import_std_Assumption : _root_.Perennial.github_com.goose_lang.std.Assumptions
   import_proph_Assumption : _root_.Perennial.github_com.mit_pdos.perennial.proph.Assumptions
+  import_unsafe_Assumption : _root_.Perennial.«unsafe».Assumptions
 
 attribute [instance] Assumptions.Foo_instance
   Assumptions.assignT_instance
@@ -9650,6 +9795,7 @@ attribute [instance] Assumptions.Foo_instance
   Assumptions.UseTypeAbbrev_instance
   Assumptions.UseNamedType_instance
   Assumptions.aliasedStruct_instance
+  Assumptions.myByteSlice_instance
   Assumptions.takesArray_unfold
   Assumptions.takesPtr_unfold
   Assumptions.usesArrayElemRef_unfold
@@ -9890,6 +10036,12 @@ attribute [instance] Assumptions.Foo_instance
   Assumptions.multiTypeSwitch_unfold
   Assumptions.multiTypeSwitchLast_unfold
   Assumptions.defaultVarTypeSwitch_unfold
+  Assumptions.unsafeSliceData_unfold
+  Assumptions.unsafeSliceDataNamed_unfold
+  Assumptions.unsafeSliceDataGeneric_unfold
+  Assumptions.unsafeString_unfold
+  Assumptions.unsafeStringUint8_unfold
+  Assumptions.unsafeStringNil_unfold
   Assumptions.variadicFunc_unfold
   Assumptions.testVariadicCall_unfold
   Assumptions.returnMultiple_unfold
@@ -9902,6 +10054,7 @@ attribute [instance] Assumptions.Foo_instance
   Assumptions.import_log_Assumption
   Assumptions.import_std_Assumption
   Assumptions.import_proph_Assumption
+  Assumptions.import_unsafe_Assumption
 
 end github_com.mit_pdos.perennial.goose.testdata.examples.unittest
 

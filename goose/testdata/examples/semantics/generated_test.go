@@ -1175,6 +1175,14 @@ func (suite *GoTestSuite) TestUnaryPlusFloat() {
 	suite.Equal(true, testUnaryPlusFloat())
 }
 
+func (suite *GoTestSuite) TestUnsafeSliceData() {
+	suite.Equal(true, testUnsafeSliceData())
+}
+
+func (suite *GoTestSuite) TestUnsafeString() {
+	suite.Equal(true, testUnsafeString())
+}
+
 func (suite *GoTestSuite) TestUntypedComplement() {
 	suite.Equal(true, testUntypedComplement())
 }

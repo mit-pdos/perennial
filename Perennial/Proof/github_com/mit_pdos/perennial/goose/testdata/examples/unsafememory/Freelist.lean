@@ -182,19 +182,14 @@ theorem writeIds_close (p : Loc) (bs : List w8) (vs : List w64) (c : w16)
   rw [List.append_assoc]
   exact page_bytes_close p _ _ hl
 
-/-- `unsafe.Slice((*Pgid)(l), n)` for a non-null `l` and a slice that ends in the address space. -/
+/-- `unsafe.Slice((*Pgid)(l), n)` for a non-null `l` and a slice that ends in `[0, maxAddr]`. -/
 theorem wp_unsafe_slice_Pgid (l : Loc) (n : w64) (hn : 0 ≤ sint.Z n) (hl : 0 < l.addr)
-    (hb : l.addr + sint.Z n * 8 ≤ 2 ^ 64) :
+    (hb : l.addr + sint.Z n * 8 ≤ maxAddr) :
     {{ (True : IProp GF) }}
       (App (App (Val #(functions «unsafe».Slice [Pgid.ty, go.int])) (Val #l)) (Val #n))
     {{ RET #(slice.mk l n n); True }} := by
-  iintro %Φ _ HΦ
-  wp_func_call
-  wp_call
-  have hnn : l ≠ null := by intro h; subst h; simp [null] at hl
-  rw [ite_eq_right (by omega), ite_eq_right hnn, ite_eq_right (by push_cast; omega)]
-  wp_auto
-  iapply HΦ; itrivial
+  exact wp_unsafe_slice (sz := 8) l _ n (go.convert_int_to_int64 _) (isPanic_intoVal _) hn hl
+    (by push_cast; omega) (by decide)
 
 /-- `writeIds(p, ids)` on a page of bytes `bs` with room for the ids. -/
 theorem wp_writeIds (p : Loc) (bs : List w8) (ids : GoSlice) (vs : List w64) (dq : DFrac)
@@ -234,7 +229,7 @@ theorem wp_writeIds (p : Loc) (bs : List w8) (ids : GoSlice) (vs : List w64) (dq
     have hfi : freelistIds vs = vs := by simp [freelistIds, hsmall]
     rw [hfi] at hlen
     wp_apply wp_unsafe_slice_Pgid (p +ₗ 16) ids.len Hlen.2 (by simp [Loc.add]; omega)
-      (by simp only [Loc.add]; simp [maxAddr] at Hbnd; omega)
+      (by simp only [Loc.add]; simp only [maxAddr] at Hbnd ⊢; omega)
     ihave Hr := bytesPointsto_congr _ _ _ _
       (List.take_append_drop (vs.length * 8) (bs.drop 16)).symm $$ Hr
     icases (bytesPointsto_app _ _ _ _).1 $$ Hr with ⟨Hr1, Hr2⟩
@@ -263,7 +258,7 @@ theorem wp_writeIds (p : Loc) (bs : List w8) (ids : GoSlice) (vs : List w64) (dq
     have hl1 : sint.Z (ids.len + W64 1) = vs.length + 1 := by rw [← hn]; word
     have hlw : ids.len = W64 vs.length := by rw [← hn]; word
     wp_apply wp_unsafe_slice_Pgid (p +ₗ 16) (ids.len + W64 1) (by omega) (by simp [Loc.add]; omega)
-      (by simp only [Loc.add]; simp [maxAddr] at Hbnd; omega)
+      (by simp only [Loc.add]; simp only [maxAddr] at Hbnd ⊢; omega)
     rw [ite_eq_left (show 0 ≤ sint.Z (W64 0) ∧ sint.Z (W64 0) < sint.Z (ids.len + W64 1) from
       ⟨by decide, by rw [hl1]; show (0 : Int) < _; omega⟩),
       show sliceIndexRef w64 (sint.Z (W64 0)) (slice.mk (p +ₗ 16) (ids.len + W64 1)
@@ -401,7 +396,7 @@ theorem wp_readIds (p : Loc) (h : Page) (vs : List w64) (rest : List w8)
     wp_apply wp_unsafeIndex_direct p (W64 16) (W64 8) (W64 1) (by rw [h24]; simp only [Loc.add]; omega)
     rw [h24, show p +ₗ 24 = p +ₗ 16 +ₗ 8 by rw [loc_add_assoc]; rfl]
     wp_apply wp_unsafe_slice_Pgid (p +ₗ 16 +ₗ 8) (W64 vs.length) (by omega)
-      (by simp [Loc.add]; omega) (by simp only [Loc.add]; simp [maxAddr] at Hbnd; omega)
+      (by simp [Loc.add]; omega) (by simp only [Loc.add]; simp only [maxAddr] at Hbnd ⊢; omega)
     wp_apply wp_slice_make2 (V := w64) (W64 vs.length) $$ [] as %out ⟨Hout, _⟩
     · ipureintro; omega
     icases (bytesPointsto_app _ _ _ _).1 $$ Hx with ⟨Hx1, Hx2⟩
@@ -459,7 +454,7 @@ theorem wp_readIds (p : Loc) (h : Page) (vs : List w64) (rest : List w8)
       (by rw [show W64 16 + W64 0 * W64 8 = W64 16 by rfl, h16']; simp only [Loc.add]; omega)
     rw [show W64 16 + W64 0 * W64 8 = W64 16 by rfl, h16']
     wp_apply wp_unsafe_slice_Pgid (p +ₗ 16) (W64 vs.length) (by omega) (by simp [Loc.add]; omega)
-      (by simp only [Loc.add]; simp [maxAddr] at Hbnd; omega)
+      (by simp only [Loc.add]; simp only [maxAddr] at Hbnd ⊢; omega)
     wp_apply wp_slice_make2 (V := w64) (W64 vs.length) $$ [] as %out ⟨Hout, _⟩
     · ipureintro; omega
     icases (bytesPointsto_app _ _ _ _).1 $$ Hx with ⟨Hx1, Hx2⟩

@@ -219,9 +219,10 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   a fatal `runtime: out of memory: cannot allocate 140737492549632-byte block` whatever the
   RAM, and `strings.Repeat("a", 1<<48+1)` panics with `makeslice: len out of range`. The
   exception is `unsafe.String`: `unsafe.String(&b[0], 1<<50)` runs in gc and has length
-  `2^50`. Goose refuses `unsafe.String`/`unsafe.StringData` today; a future rule for them
-  (`docs/design/unsafe-memory.md`) must check the backing allocation, or this exit hides a
-  real execution. The model's string `+` is unbounded (a doubling loop that gc ends with a
+  `2^50`. The model's `unsafe.String` (`unsafe.Semantics.string_unfold`,
+  `Golang/Defn/Unsafe.lean`) is stuck unless the string ends in `[0, maxAddr]` (below), and loads
+  each of its `n` bytes from memory, stuck at the first cell that is not an allocated byte, so
+  it never builds a string longer than `maxAddr`; goose refuses `unsafe.StringData`. The model's string `+` is unbounded (a doubling loop that gc ends with a
   fatal out of memory runs on in the model), so such a run reaches this exit at its next
   `len`. A heap byte slice gets the same bound from allocation (`IsFresh`), not from an exit.
   Approved by Upamanyu on 2026-11-24 (`.agents/skills/fix-semantics/examples.md`, Case 51).
@@ -355,7 +356,7 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 ## `unsafe` and layouts
 
 - **Pointers outside their allocation are not checked (unsound, accepted).** `unsafe.Add`
-  and `unsafe.Slice` are pure arithmetic (`go.PlainSemantics`, `Golang/Defn/Plain.lean`).
+  and `unsafe.Slice` are pure arithmetic (`unsafe.Semantics`, `Golang/Defn/Unsafe.lean`).
   Go makes a pointer outside its allocation invalid, past-the-end included, and gc's garbage
   collector can stop the program with a fatal, unrecoverable "found bad pointer in Go heap"
   when it finds one, even if the program never dereferences it. The model has no such
@@ -365,6 +366,36 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   `docs/design/unsafe-memory.md`), and an `unsafe.Add` whose result leaves the heap's range
   `[0, maxAddr]` is stuck (so the model never wraps an address, where gc would). The owner's decision of 2026-10-29: "If the real
   program runs into that problem, it'll be very obvious".
+- **`unsafe.Slice` and `unsafe.String` ending past `maxAddr` are stuck (Go returns them).**
+  gc's `unsafe.Slice(p, n)` (and `unsafe.String`) panics with "len out of range" only when
+  `p + n·size` passes `2^64`; it returns a slice that ends anywhere up to `2^64`. The model
+  (`«unsafe».sliceOf`, `Golang/Defn/Unsafe.lean`) is stuck where Go panics (`n < 0`, a nil `p`
+  with `n ≠ 0`), as for every run-time panic, and also when `n > maxAddr / size` or
+  `p + n·size > maxAddr`, so for a slice ending in `(maxAddr, 2^64]`, where nothing is
+  allocated: `unsafe.Slice(&b[0], 1<<50)` returns a slice in gc (whose elements past `b` are
+  invalid memory) and is stuck in the model. Stuck means no step: the `Panic` there is
+  `PrimOp0.PanicOp`, which never unwinds, so a `recover` around the call does not make it
+  return (`Perennial/ProgramLogic/PanicStuckTest.lean`). The model is less defined than Go
+  there, never different; a program has a proof only where its slices end in the address
+  space, and gives up nothing but slices over memory that cannot exist.
+- **`unsafe.String` makes its bytes read-only for good (stuck where Go is not).** gc's
+  `unsafe.String(p, n)` shares the `n` bytes at `p`; the string is immutable only while
+  nothing writes them, and once the string is dead the program may reuse them. The model
+  (`unsafe.Semantics.string_unfold`, `Golang/Defn/Unsafe.lean`) copies the bytes into the string
+  and leaves a reader on each of them for good (`StartRead` with no `FinishRead`, as
+  `strings.Builder.String`'s Go model does), so every later store to them is stuck, live
+  string or not:
+
+  ```go
+  buf := []byte("ab")
+  s := unsafe.String(&buf[0], len(buf))
+  println(s)
+  buf[0] = 'x' // fine in gc (s is dead); stuck in the model
+  ```
+
+  The model is less defined than Go there, never different: a store Go makes visible through a
+  live string (`s` would read `"xb"`) is stuck too. A program that reuses the buffer has no
+  proof; one that writes the bytes only before the call verifies.
 - **Package-variable layout is the same on every machine and every incarnation (unsound,
   accepted for now; perennial#721).**
   - **The model:** a package variable's address is `globalAddr`

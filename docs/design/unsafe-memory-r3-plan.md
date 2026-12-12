@@ -112,7 +112,13 @@ add_unfold (it : go.GoType) [go.IsInteger it] : FuncUnfold «unsafe».Add [it]
 
 ### `unsafe.Slice(p, n)`
 
-For a plain element type:
+(Implemented 2026-12-11 in this form, without an instruction of its own: `«unsafe».sliceOf`
+in `Golang/Defn/Unsafe.lean`, which adds the bound `n ≤ maxAddr / size` and the pointer
+addition `p + n·size`, stuck past `maxAddr`, before `InternalMakeSlice`; `unsafe.String` uses it
+at `byte`. The interim instruction `InternalUnsafeSlice`, which checked `p + n·size ≤ 2^64` as
+gc does, is removed; the band `(maxAddr, 2^64]` is stuck instead, `docs/KNOWN_LIMITATIONS.md`.)
+
+The plan, for a plain element type:
 ```lean
 slice_unfold (elem it : go.GoType) [go.IsInteger it] (s a : Nat) [go.PlainLayout elem s a] :
   FuncUnfold «unsafe».Slice [elem, it]
@@ -215,7 +221,8 @@ these two methods. etcd-grove is checked at its next bump.
   unsafe work);
 - allocation bounds (P7b, L3);
 - `unsafe.String`, `unsafe.StringData`, `unsafe.SliceData`: not used by unsafememory; stuck,
-  since goose rejects them;
+  since goose rejects them (since then, `unsafe.SliceData` and `unsafe.String` have rules,
+  `Golang/Defn/Unsafe.lean`; goose still refuses `unsafe.StringData`);
 - `unsafe.Slice` of a non-plain element type;
 - the program logic of design §9 (byte-view and field-split lemmas) and the target proofs,
   which follow.

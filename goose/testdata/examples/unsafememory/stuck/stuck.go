@@ -173,3 +173,36 @@ func testBlankFieldEq() bool {
 	y := (*withBlank)(unsafe.Pointer(&buf[8]))
 	return *x != *y
 }
+
+// A store to the bytes of an unsafe.String after the call: the model leaves
+// them read-only for good, so the store is stuck, here where the string is
+// dead and gc allows it. True in Go.
+func testUnsafeStringReuse() bool {
+	buf := []byte("ab")
+	s := unsafe.String(&buf[0], len(buf))
+	ok := s == "ab"
+	buf[0] = 'x'
+	return ok && buf[0] == 'x'
+}
+
+// unsafe.Slice ending past maxAddr (2^47), below 2^64: gc returns the slice
+// (no panic, so recover sees nothing) and this is true in Go. The model is
+// stuck there (a Panic with no step, which recover cannot catch either).
+func testUnsafeSlicePastMaxAddr() (ok bool) {
+	defer func() {
+		if recover() != nil {
+			ok = false
+		}
+	}()
+	b := make([]byte, 1)
+	s := unsafe.Slice(&b[0], 1<<50)
+	return len(s) == 1<<50
+}
+
+// unsafe.String past the allocation. Go reads whatever follows; the model has
+// no cell.
+func testUnsafeStringPastEnd() bool {
+	buf := make([]byte, 16)
+	s := unsafe.String(&buf[0], 32)
+	return len(s) == 32
+}

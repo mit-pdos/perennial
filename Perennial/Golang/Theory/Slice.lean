@@ -2079,6 +2079,53 @@ theorem wp_slice_literal {st t : go.GoType} [IntoValTyped (GF := GF) V t] [st �
   iintro %sl_ptr %_ Hs
   iapply HΦ $$ Hs
 
+theorem wp_unsafe_slice_data {t : go.GoType} [TypeRepr t V] (sl : GoSlice) :
+    {{ (True : IProp GF) }}
+      (App (Val #(functions «unsafe».SliceData [t])) (Val #sl)) @ s; E
+    {{ (p : Loc), RET #p;
+      ⌜(0 < sint.Z sl.cap → p = sl.ptr) ∧
+       (sint.Z sl.cap ≤ 0 ∧ sl = slice.nil → p = null) ∧
+       (sint.Z sl.cap ≤ 0 ∧ sl ≠ slice.nil → p ≠ null)⌝ }} := by
+  rw [func_unfold]
+  iintro %Φ _ HΦ
+  wp_pures
+  by_cases hcap : 0 < sint.Z sl.cap
+  · have hlt : sint.Z (W64 0) < sint.Z sl.cap := by simpa using hcap
+    have hd : decide (sint.Z (W64 0) < sint.Z sl.cap) = true := decide_eq_true hlt
+    rw [hd]
+    have hsl : 0 ≤ sint.Z (W64 0) ∧ sint.Z (W64 0) ≤ sint.Z (W64 1) ∧
+        sint.Z (W64 1) ≤ sint.Z sl.cap := by
+      simp only [show sint.Z (W64 0) = 0 from rfl, show sint.Z (W64 1) = 1 from rfl]
+      omega
+    wp_pures
+    rw [if_pos hsl]
+    simp only [slice.slice, show W64 1 - W64 0 = W64 1 from rfl,
+      show sl.cap - W64 0 = sl.cap from by word,
+      show sint.Z (W64 0) = 0 from rfl]
+    wp_pures
+    simp only [sliceIndexRef, show sint.Z (W64 0) = 0 from rfl, go.arrayIndexRef_0]
+    iapply HΦ $$ %sl.ptr
+    ipureintro
+    refine ⟨fun _ => rfl, fun h => absurd hcap (by omega), fun h => absurd hcap (by omega)⟩
+  · have hle : ¬ sint.Z (W64 0) < sint.Z sl.cap := by simpa using hcap
+    have hd : decide (sint.Z (W64 0) < sint.Z sl.cap) = false := decide_eq_false hle
+    rw [hd]
+    wp_pures
+    by_cases hnil : sl = slice.nil
+    · have hdn : decide (sl = slice.nil) = true := _root_.decide_eq_true hnil
+      rw [hnil, show decide (slice.nil = slice.nil) = true from rfl]
+      wp_pures
+      iapply HΦ $$ %null
+      ipureintro
+      exact ⟨fun h => absurd (hnil ▸ h) hcap, fun _ => rfl, fun h => absurd rfl h.2⟩
+    · have hdn : decide (sl = slice.nil) = false := decide_eq_false hnil
+      rw [hdn]
+      wp_pures
+      wp_apply wp_GoPrealloc as %p %hnn
+      iapply HΦ $$ %p
+      ipureintro
+      exact ⟨fun h => absurd h (by omega), fun h => absurd h.2 hnil, fun _ => hnn⟩
+
 end wps
 
 end Perennial

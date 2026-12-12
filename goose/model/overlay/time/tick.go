@@ -2,7 +2,7 @@
 // spliced into tick.go in place of the real declarations: NewTicker and
 // Ticker's Stop and Reset, whose Go converts between *Timer and *Ticker
 // through unsafe.Pointer (the semantics converts an unsafe.Pointer only to a
-// pointer to a plain type, Golang/Defn/Plain.lean). The timers are
+// pointer to a plain type, Golang/Defn/Unsafe.lean). The timers are
 // sleep.go's models.
 
 package time

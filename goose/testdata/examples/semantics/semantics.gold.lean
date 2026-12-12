@@ -444,6 +444,11 @@ noncomputable def plusNamed.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] plusNamed.ty
 
+noncomputable def unsafeNamedBytes.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.unsafeNamedBytes" [])
+
+attribute [irreducible] unsafeNamedBytes.ty
+
 noncomputable def variadicSlice.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.variadicSlice" [])
 
@@ -1856,6 +1861,15 @@ noncomputable def testUnaryPlusUntypedAndNamed [GooseExts] [GoGlobalContext] : G
 
 noncomputable def testUnaryPlusFloat [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testUnaryPlusFloat"
+
+noncomputable def unsafeGenericSliceData [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.unsafeGenericSliceData"
+
+noncomputable def testUnsafeSliceData [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testUnsafeSliceData"
+
+noncomputable def testUnsafeString [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testUnsafeString"
 
 noncomputable def testUntypedComplement [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testUntypedComplement"
@@ -15991,6 +16005,126 @@ noncomputable def testUnaryPlusFloat.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "f") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
+/-- go: unsafe.go:7:6 -/
+noncomputable def unsafeGenericSliceData.impl [GooseExts] [GoGlobalContext] («S#tp» «T#tp» : go.GoType) : val :=
+  (LamV "s"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType «T#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType «T#tp»)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert «S#tp» (go.GoType.SliceType «T#tp»)))) (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")))
+  (App (App (Val (GoInstruction (FuncResolve «unsafe».SliceData [«T#tp»]))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType «T#tp»)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType «T#tp»)))) (Var "$res0")))))
+
+/-- go: unsafe.go:11:6 -/
+noncomputable def testUnsafeSliceData.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "nilSlice" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "nilSlice"))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Val #(W64 0)))))
+  (Let "subNil" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.SliceType go.byte)]))) (Val #())) (Val #(W64 0)))
+  (Let "empty" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.SliceType go.byte)]))) (Val #())) (Val #(W64 4)))
+  (Let "backing" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 42))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "backing"))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 2))) (Val #(W64 2)))))
+  (Let "sub" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W8 7))
+  (Let "$v1" (Val #(W8 8))
+  (App (Val (GoInstruction (CompositeLiteral unsafeNamedBytes.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$v0"))), (KeyedElement none (ElementExpression go.byte (Var "$v1")))]))))
+  (Let "named" (App (Val (GoInstruction (GoAlloc unsafeNamedBytes.ty))) (App (Val (GoInstruction (GoZeroVal unsafeNamedBytes.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (If (If (If (If (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType go.byte)))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "nilSlice"))
+  (App (App (Val (GoInstruction (FuncResolve «unsafe».SliceData [go.byte]))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType go.byte)))) (Val UntypedNil)))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType go.byte)))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "subNil"))
+  (App (App (Val (GoInstruction (FuncResolve «unsafe».SliceData [go.byte]))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType go.byte)))) (Val UntypedNil)))) (Val #false)) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType go.byte)))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "empty"))
+  (App (App (Val (GoInstruction (FuncResolve «unsafe».SliceData [go.byte]))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType go.byte)))) (Val UntypedNil))))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType go.byte)))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "sub"))
+  (App (App (Val (GoInstruction (FuncResolve «unsafe».SliceData [go.byte]))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "backing")) (Val #(W64 2)))))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "sub"))
+  (App (App (Val (GoInstruction (FuncResolve «unsafe».SliceData [go.byte]))) (Val #())) (Var "$a0")))) (Val #(W8 42)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType go.byte)))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad unsafeNamedBytes.ty))) (Var "named"))
+  (App (App (Val (GoInstruction (FuncResolve «unsafe».SliceData [go.byte]))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (IndexRef unsafeNamedBytes.ty))) (Pair (App (Val (GoInstruction (GoLoad unsafeNamedBytes.ty))) (Var "named")) (Val #(W64 0)))))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Let "$a0" (App (Val (GoInstruction (GoLoad unsafeNamedBytes.ty))) (Var "named"))
+  (App (App (Val (GoInstruction (FuncResolve unsafeGenericSliceData [unsafeNamedBytes.ty, go.byte]))) (Val #())) (Var "$a0")))) (Val #(W8 7)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore unsafeNamedBytes.ty))) (Pair (Var "named") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "sub") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "backing")) (Val #(W64 2)))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "backing") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "empty") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "subNil") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: unsafe.go:28:6 -/
+noncomputable def testUnsafeString.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(W8 65))
+  (Let "$v1" (Val #(W8 66))
+  (Let "$v2" (Val #(W8 67))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$v0"))), (KeyedElement none (ElementExpression go.byte (Var "$v1"))), (KeyedElement none (ElementExpression go.byte (Var "$v2")))])))))
+  (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b")) (Val #(W64 0))))
+  (Let "$a1" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")))
+  (App (App (App (Val (GoInstruction (FuncResolve «unsafe».String [go.int]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W8 88))
+  (Let "$v1" (Val #(W8 89))
+  (Let "$v2" (Val #(W8 90))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$v0"))), (KeyedElement none (ElementExpression go.byte (Var "$v1"))), (KeyedElement none (ElementExpression go.byte (Var "$v2")))])))))
+  (Let "b2" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 2))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.uint8))) (App (Val (GoInstruction (GoZeroVal go.uint8))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b2")) (Val #(W64 0))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint8))) (Var "n"))
+  (App (App (App (Val (GoInstruction (FuncResolve «unsafe».String [go.uint8]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "s2" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(go!"ABC")))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s2")) (Val #(go!"XY")))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (Let "$a0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType go.byte)))) (Val UntypedNil))
+  (Let "$a1" (Val #(W64 0))
+  (App (App (App (Val (GoInstruction (FuncResolve «unsafe».String [go.int]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #(go!"")))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s2") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint8))) (Pair (Var "n") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "b2") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "b") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
 /-- go: untyped_complement.go:7:6 -/
 noncomputable def testUntypedComplement.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
@@ -19207,6 +19341,20 @@ attribute [instance] plusNamed.TypeAssumptions.underlying
   plusNamed.TypeAssumptions.method_set
   plusNamed.TypeAssumptions.ptr_method_set
 
+abbrev unsafeNamedBytes [GooseExts] : Type := GoSlice
+
+@[reducible] noncomputable def unsafeNamedBytes.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.SliceType go.byte)
+
+class unsafeNamedBytes.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq unsafeNamedBytes.ty unsafeNamedBytes.underlying
+  method_set : go.MethodSetIs unsafeNamedBytes.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType unsafeNamedBytes.ty) []
+
+attribute [instance] unsafeNamedBytes.TypeAssumptions.underlying
+  unsafeNamedBytes.TypeAssumptions.method_set
+  unsafeNamedBytes.TypeAssumptions.ptr_method_set
+
 abbrev variadicSlice [GooseExts] : Type := GoSlice
 
 @[reducible] noncomputable def variadicSlice.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
@@ -19481,6 +19629,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   DefinedStr_instance : DefinedStr.TypeAssumptions
   List_instance : List.TypeAssumptions
   plusNamed_instance : plusNamed.TypeAssumptions
+  unsafeNamedBytes_instance : unsafeNamedBytes.TypeAssumptions
   variadicSlice_instance : variadicSlice.TypeAssumptions
   «struct#7d913798_instance» : «struct#7d913798».TypeAssumptions
   «struct#3819980a_instance» : «struct#3819980a».TypeAssumptions
@@ -19896,6 +20045,9 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testUnaryPlusInt_unfold : FuncUnfold testUnaryPlusInt [] testUnaryPlusInt.impl
   testUnaryPlusUntypedAndNamed_unfold : FuncUnfold testUnaryPlusUntypedAndNamed [] testUnaryPlusUntypedAndNamed.impl
   testUnaryPlusFloat_unfold : FuncUnfold testUnaryPlusFloat [] testUnaryPlusFloat.impl
+  unsafeGenericSliceData_unfold : ∀ («S#tp» «T#tp» : go.GoType), FuncUnfold unsafeGenericSliceData [«S#tp», «T#tp»] (unsafeGenericSliceData.impl «S#tp» «T#tp»)
+  testUnsafeSliceData_unfold : FuncUnfold testUnsafeSliceData [] testUnsafeSliceData.impl
+  testUnsafeString_unfold : FuncUnfold testUnsafeString [] testUnsafeString.impl
   testUntypedComplement_unfold : FuncUnfold testUntypedComplement [] testUntypedComplement.impl
   testUntypedComplementLarge_unfold : FuncUnfold testUntypedComplementLarge [] testUntypedComplementLarge.impl
   testUntypedComplementMask_unfold : FuncUnfold testUntypedComplementMask [] testUntypedComplementMask.impl
@@ -20003,6 +20155,7 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.DefinedStr_instance
   Assumptions.List_instance
   Assumptions.plusNamed_instance
+  Assumptions.unsafeNamedBytes_instance
   Assumptions.variadicSlice_instance
   Assumptions.«struct#7d913798_instance»
   Assumptions.«struct#3819980a_instance»
@@ -20418,6 +20571,9 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testUnaryPlusInt_unfold
   Assumptions.testUnaryPlusUntypedAndNamed_unfold
   Assumptions.testUnaryPlusFloat_unfold
+  Assumptions.unsafeGenericSliceData_unfold
+  Assumptions.testUnsafeSliceData_unfold
+  Assumptions.testUnsafeString_unfold
   Assumptions.testUntypedComplement_unfold
   Assumptions.testUntypedComplementLarge_unfold
   Assumptions.testUntypedComplementMask_unfold

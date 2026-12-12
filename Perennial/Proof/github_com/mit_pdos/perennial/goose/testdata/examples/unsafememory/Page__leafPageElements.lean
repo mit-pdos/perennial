@@ -45,19 +45,13 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.unsafememory.Page.
     iframe
   · wp_apply wp_unsafeAdd
     · ipureintro; rw [h16]; simp only [Loc.add]; omega
-    wp_func_call
-    wp_call
     have hcl := hdr.count'.isLt
     have hz : sint.Z (W64 (uint.Z hdr.count')) = uint.Z hdr.count' := by
       simp only [uint.Z] at *; word
-    have h1 : ¬ sint.Z (W64 (uint.Z hdr.count')) < 0 := by omega
-    have h2 : ¬ (p +ₗ sint.Z (W64 16) = null) := by
-      rw [h16]; intro h; have := congrArg Loc.addr h; simp only [Loc.add, null] at this; omega
-    have h3 : ¬ (2 ^ 64 < p.addr + sint.Z (W64 16) + sint.Z (W64 (uint.Z hdr.count')) *
-        ((16 : Nat) : Int)) := by
-      rw [hz, h16]; simp only [maxAddr] at H; omega
-    simp only [h1, h2, h3, ite_false]
-    wp_auto
+    wp_apply wp_unsafe_slice (sz := 16) (p +ₗ sint.Z (W64 16)) _ (W64 (uint.Z hdr.count'))
+      (go.convert_int_to_int64 _) (isPanic_intoVal _) (by omega)
+      (by rw [h16]; simp only [Loc.add]; omega)
+      (by rw [hz, h16]; simp only [Loc.add]; push_cast; omega) (by decide)
     simp only [show (hdr.count' = W16 0) = False from eq_false Hif, ↓reduceIte]
     rw [h16]
     iapply HΦ

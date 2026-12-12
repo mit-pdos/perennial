@@ -868,7 +868,9 @@ so a view of byte cells as a pointer, string, bool or map read a malformed value
   heap: "Let's keep Int but bound the heap.";
 - a nil `unsafe.Pointer` converts to the nil pointer of any type; `unsafe.Slice` follows `runtime.unsafeslice`'s panics, through a pure
   instruction `InternalUnsafeSlice` (its `ptr + n·size` overflow check needs the address, which
-  a program cannot read);
+  a program cannot read). Superseded 2026-12-11 (Upamanyu, on #738): no instruction; a
+  `FuncUnfold` over existing operations (`«unsafe».sliceOf`), stuck where the slice would end in
+  `(maxAddr, 2^64]` instead of checking `2^64`;
 - goose: `unsafe.Add`/`unsafe.Slice` as calls of `«unsafe».Add`/`«unsafe».Slice` at their
   operands' types (about 15 lines);
 - `atomic.Pointer[T].Load`/`Swap` as trusted models without the conversion.

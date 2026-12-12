@@ -68,19 +68,20 @@ theorem fmt.W64_nat_inj {a b : Nat} (ha : a < 2 ^ 63) (hb : b < 2 ^ 63)
 
 /-- The model's `errorfResult s wrapped unknown a`, of the results of `doPrintf(&p.buf, format, a, true)`
 (`s` read back from `p.buf`): the
-error `Errorf` returns (`errorfErr`). -/
+error `Errorf` returns (`errorfErr`). What is known of `s` (`R s`: `SprintfOut format xs s`, or
+`SprintfOutB B format xs s` with lent arguments) passes through. -/
 theorem fmt.wp_errorfResult
     (wp_ChooseUint64 : internal.gomodel.ChooseUint64.spec (GF := GF) (hG := hG))
     (format : GoString) (args_sl : GoSlice) (xs : List GoInterface) (dq : DFrac)
-    (s : GoString) (wsl : GoSlice) (unk : Bool) (ws : List w64) :
-    {{ (args_sl ↦*{dq} xs : IProp GF) ∗ wsl ↦* ws ∗ ⌜SprintfOut format xs s⌝ ∗
+    (s : GoString) (wsl : GoSlice) (unk : Bool) (ws : List w64) (R : GoString → Prop) :
+    {{ (args_sl ↦*{dq} xs : IProp GF) ∗ wsl ↦* ws ∗ ⌜R s⌝ ∗
         ⌜(unk = true → ArgsWf xs ∧ fmt.fmtDirectives format = none) ∧
          (unk = false → ∀ ds, fmt.fmtDirectives format = some ds →
             ws = (fmt.wrapArgs ds xs.length).map (fun j : Nat => W64 (j : Int))) ∧
          (unk = false → ∀ w ∈ ws, ∃ j : Nat, w = W64 (j : Int) ∧ j < xs.length)⌝ }}
       (App (App (App (App (Val (@! fmt.errorfResult)) (Val #s)) (Val #wsl)) (Val #unk)) (Val #args_sl))
     {{ (err : GoInterfaceOk), RET #(interface.ok err);
-        args_sl ↦*{dq} xs ∗ ∃ s : GoString, ⌜SprintfOut format xs s⌝ ∗ fmt.errorfErr format xs s err }} := by
+        args_sl ↦*{dq} xs ∗ ∃ s : GoString, ⌜R s⌝ ∗ fmt.errorfErr format xs s err }} := by
   wp_start as ⟨Hsl, Hws, %Hs, %Hwr⟩
   wp_auto
   try rw [← fmt.wrapError_ty_eq, ← fmt.wrapErrors_ty_eq]
@@ -367,16 +368,27 @@ theorem fmt.fmtDirectives_noPct (f : GoString) (h : ∀ j : Nat, f[j]? ≠ some 
     rw [fmt.fmtDirectivesAux, if_neg hc]
     exact ih (fun j hj => h (j + 1) (by simpa using hj))
 
-theorem fmt.Errorf.wp_proof
+/-- A format without `%` gives itself, of no argument, whatever is lent. -/
+theorem fmt.SprintfOutB_noPct (B : GoInterface → Option fmt.Lent) (f : GoString)
+    (h : ∀ j : Nat, f[j]? ≠ some (W8 37)) : fmt.SprintfOutB B f [] f := by
+  induction f with
+  | nil => exact .done
+  | cons c f ih =>
+    have hc : c ≠ W8 37 := fun hc => h 0 (by simp [hc])
+    exact .byte c f [] f hc (ih (fun j hj => h (j + 1) (by simpa using hj)))
+
+/-- `Errorf` with the contents of its `[]byte` and `[]string` arguments lent
+(`fmt.Errorf.spec_bytes`): the model printer's `doPrintf` with them lent (`wp_doPrintfB`). -/
+theorem fmt.Errorf.wp_proof_bytes
     (wp_IndexByte : internal.stringslite.IndexByte.spec (GF := GF) (hG := hG))
     (wp_newPrinter : fmt.newPrinter.spec (GF := GF) (hG := hG))
     (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
     (wp_free : fmt.pp.free.spec (GF := GF) (hG := hG))
     (wp_Choose : internal.gomodel.Choose.spec (GF := GF) (hG := hG))
     (wp_ChooseUint64 : internal.gomodel.ChooseUint64.spec (GF := GF) (hG := hG)) :
-    fmt.Errorf.spec (GF := GF) (hG := hG) := by
-  intro format args_sl xs dq
-  wp_start as ⟨Hsl, Hok⟩
+    fmt.Errorf.spec_bytes (GF := GF) (hG := hG) := by
+  intro B dqb format args_sl xs dq
+  wp_start as ⟨Hsl, Hown, Hok⟩
   wp_auto
   -- `errorf(format, a...)`
   wp_func_call
@@ -411,7 +423,7 @@ theorem fmt.Errorf.wp_proof
       iframe
       iexists format
       isplitr
-      · ipureintro; exact fmt.SprintfOut_noPct format hnp
+      · ipureintro; exact fmt.SprintfOutB_noPct B format hnp
       unfold fmt.errorfErr
       isplitr
       · ipureintro; exact ⟨⟨_, x, rfl, rfl⟩, fmt.errorString_facts.1, fmt.errorString_facts.2, .inl rfl⟩
@@ -427,17 +439,18 @@ theorem fmt.Errorf.wp_proof
       wp_apply wp_newPrinter as %p Hp
       unfold fmt.isPrinterAny fmt.isPrinter fmt.isPrinterA
       icases Hp with ⟨%hnn, %F, %wid, %prec, %x', Hb, Hrest⟩
-      have hdo := fmt.wp_doPrintf wp_Choose wp_ChooseUint64 wp_writeString (p.[fmt.pp, go!"buf"]) []
-        format args_sl xs dq true
+      have hdo := fmt.wp_doPrintfB wp_Choose wp_ChooseUint64 wp_writeString (p.[fmt.pp, go!"buf"]) []
+        B dqb format args_sl xs dq true
       rw [fmt.modeVerbs_true] at hdo
-      wp_apply hdo $$ [$Hb $Hsl $Hok] as %wsl %unk ⟨%s, Hb, Hsl, %Hs, %ws, Hws, %Hwr⟩
+      wp_apply hdo $$ [$Hb $Hsl $Hown $Hok] as %wsl %unk ⟨%s, Hb, Hsl, Hown, %Hs, %ws, Hws, %Hwr⟩
       try wp_auto
       unfold fmt.bufferOwn
       icases Hb with ⟨%sl, Hb, Hbs, Hcap⟩
       wp_auto
       wp_apply wp_bytes_to_string sl ([] ++ s) (DFrac.own 1) $$ Hbs as Hbs
       try wp_auto
-      wp_apply (fmt.wp_errorfResult wp_ChooseUint64 format args_sl xs dq ([] ++ s) wsl unk ws) $$ [$Hsl $Hws]
+      wp_apply (fmt.wp_errorfResult wp_ChooseUint64 format args_sl xs dq ([] ++ s) wsl unk ws
+          (fmt.SprintfOutB B format xs)) $$ [$Hsl $Hws]
         as %err ⟨Hsl, HE⟩
       · ipureintro; exact ⟨Hs, Hwr⟩
       try wp_auto
@@ -455,17 +468,18 @@ theorem fmt.Errorf.wp_proof
     wp_apply wp_newPrinter as %p Hp
     unfold fmt.isPrinterAny fmt.isPrinter fmt.isPrinterA
     icases Hp with ⟨%hnn, %F, %wid, %prec, %x', Hb, Hrest⟩
-    have hdo := fmt.wp_doPrintf wp_Choose wp_ChooseUint64 wp_writeString (p.[fmt.pp, go!"buf"]) []
-      format args_sl xs dq true
+    have hdo := fmt.wp_doPrintfB wp_Choose wp_ChooseUint64 wp_writeString (p.[fmt.pp, go!"buf"]) []
+      B dqb format args_sl xs dq true
     rw [fmt.modeVerbs_true] at hdo
-    wp_apply hdo $$ [$Hb $Hsl $Hok] as %wsl %unk ⟨%s, Hb, Hsl, %Hs, %ws, Hws, %Hwr⟩
+    wp_apply hdo $$ [$Hb $Hsl $Hown $Hok] as %wsl %unk ⟨%s, Hb, Hsl, Hown, %Hs, %ws, Hws, %Hwr⟩
     try wp_auto
     unfold fmt.bufferOwn
     icases Hb with ⟨%sl, Hb, Hbs, Hcap⟩
     wp_auto
     wp_apply wp_bytes_to_string sl ([] ++ s) (DFrac.own 1) $$ Hbs as Hbs
     try wp_auto
-    wp_apply (fmt.wp_errorfResult wp_ChooseUint64 format args_sl xs dq ([] ++ s) wsl unk ws) $$ [$Hsl $Hws]
+    wp_apply (fmt.wp_errorfResult wp_ChooseUint64 format args_sl xs dq ([] ++ s) wsl unk ws
+        (fmt.SprintfOutB B format xs)) $$ [$Hsl $Hws]
       as %err ⟨Hsl, HE⟩
     · ipureintro; exact ⟨Hs, Hwr⟩
     try wp_auto
@@ -479,6 +493,35 @@ theorem fmt.Errorf.wp_proof
     try wp_auto
     iapply HΦ
     iframe
+
+/-- `Errorf`, from `fmt.Errorf.wp_proof_bytes` with nothing lent. -/
+theorem fmt.Errorf.wp_proof
+    (wp_IndexByte : internal.stringslite.IndexByte.spec (GF := GF) (hG := hG))
+    (wp_newPrinter : fmt.newPrinter.spec (GF := GF) (hG := hG))
+    (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
+    (wp_free : fmt.pp.free.spec (GF := GF) (hG := hG))
+    (wp_Choose : internal.gomodel.Choose.spec (GF := GF) (hG := hG))
+    (wp_ChooseUint64 : internal.gomodel.ChooseUint64.spec (GF := GF) (hG := hG)) :
+    fmt.Errorf.spec (GF := GF) (hG := hG) := by
+  intro format args_sl xs dq
+  iintro %Φ ⟨#Hpkg, Hsl, Hok⟩ HΦ
+  ihave Hown := fmt.bytesOwn_none (GF := GF) (DFrac.own 1) xs
+  iapply (fmt.Errorf.wp_proof_bytes wp_IndexByte wp_newPrinter wp_writeString wp_free wp_Choose
+    wp_ChooseUint64 (fun _ => none) (DFrac.own 1) format args_sl xs dq) $$ [Hsl Hown Hok]
+  · isplitr
+    · iexact Hpkg
+    isplitl [Hsl]
+    · iexact Hsl
+    isplitl [Hown]
+    · iexact Hown
+    iapply fmt.argsOkB_of_argsOk
+    iexact Hok
+  inext
+  iintro %err ⟨Hsl, -, %s, %Hs, Herr⟩
+  iapply HΦ
+  iframe
+  ipureintro
+  exact Hs.toSprintfOut
 
 end proof
 
