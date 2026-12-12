@@ -150,6 +150,82 @@ declarations (`T.ty`, structures, `TypeAssumptions`), methods, package
 variables and `init` functions, the goose config (`declfilter`) as an input, and
 the docstrings (`go: file:line:col`) of the Go translator.
 
+## Switching to Lean goose
+
+The requirement: Lean goose translates every package the Go translator
+translates today (the lists of `etc/update-goose-new.py`), and every existing
+proof stays proven.
+
+**The acceptance test is textual identity.** For each package, the declarations
+`goose_derive` elaborates must be the Go translator's, token for token (whitespace
+and the `go: file:line` docstrings aside, or those too). Then no proof can tell the
+difference, whatever tactics it uses, so the full build (`lake build Perennial`,
+`GeneratedProof`, `Proof`) passing is a confirmation, not the test. crashfs meets
+it today. The harness to build first: `etc/goose-lean-diff.py`, which runs both
+translators on every package of `update-goose-new.py` and on the 24 goose gold
+files, and reports each differing declaration; the switch happens when it reports
+none. Where Lean goose must copy a known Go translator bug to be identical
+(#739), the fix lands in both, through `/fix-semantics`.
+
+**Where things stand (measured on the goose examples and the standard library
+packages, with go1.26.0):** of the 1,878 `.impl`s in `Perennial/Code`, Lean goose
+translates 362 of the 1,332 functions without receivers and none of the 459
+methods; 87 are in external projects (goose-lang/std, tchajed/marshal,
+goose-lang/primitive, mit-pdos/go-liveness) whose sources are not checked out
+here. The Code files also hold, besides `.impl`s, 1,093 type descriptors, 758
+structures, 1,130 type-assumption classes, 3,587 `opaque` declarations
+(trusted, axiomatized and skipped code), `skipped'` lists, globals and
+`initialize'`s, none of which Lean goose emits yet.
+
+**The work, by component:**
+
+1. *Exporter* (`goose/goast`, Go). Export everything the translator reads:
+   all declarations (types, methods, constants, package variables, `init`), all
+   expressions and statements, selections (field index paths, method values,
+   promoted methods), method sets, `InitOrder`, instantiations, exact constant
+   values (floats, complex) and positions. go/types computes these; the export
+   records them, so Lean does not reimplement type checking. The package's goose
+   config is exported as decisions per declaration (translate, trust, axiomatize,
+   skip, with reasons), computed by the existing `declfilter`; model overlays
+   keep loading through `util.LoadPackages`.
+2. *Translator* (Lean). Port the rest of `goose.go` (3,600 lines), `types.go`,
+   `interface.go`, `anon_structs.go`, `layout.go` and `skip.go`: about 5,000 lines
+   of Go, in the order of the blocker counts (selectors 152 functions, indexing
+   90, addresses of fields and elements 82, `range` 78, named constants 69,
+   composite literals 55, escaping loop variables 39, then `make`/`new`, type
+   assertions, slicing, function literals, `switch`, `defer`, labels, channels,
+   `select`, `go`). `Out.Package` gains types, methods, globals, inits, and the
+   trusted/axiomatized/skipped declarations with their reasons.
+3. *Emitter* (`Emit.lean`). Port `lean_types.go` and the declaration printing of
+   `glang/lean.go`: type descriptors, structures and field lists,
+   `TypeAssumptions` classes, method sets and `MethodUnfold`, `opaque`
+   declarations, `skipped'`, globals, the general `initialize'`, anonymous
+   structs, import aliases, docstrings.
+4. *Pipeline.* `update-goose-new.py` runs goose-ast and `etc/goose-lean-code.py`
+   instead of goose, package by package as each one passes the diff (a package
+   can switch as soon as all of it translates identically).
+5. *What stays in Go.* goose-ast and `util` (loading, overlays), `declfilter`,
+   `modelcheck`, `skiplint`, and `proofgen`, which imports the Go translator's
+   packages for names and types: it keeps working while the Code files are
+   identical, and is ported (deriving `GeneratedProof` from `Out.Package`) only
+   after the switch. The Go translator's own code is deleted last.
+6. *Trust.* The trusted translator becomes the Lean files under
+   `Perennial/Goose` that produce declarations (`GoAst`, `Translate`, `Emit`,
+   `Print`, `Naming`, `Derive`) plus the exporter; `etc/trusted-delta.py` and the
+   review criteria are updated to say so.
+
+**Build cost.** Deriving semantics' 143 translated functions, with their
+per-function theorems, takes 88 s, against 25 s for the whole Go-generated file
+(473 `.impl`s): about 0.6 s per function against 0.05 s. The check that Lean goose
+computes the value is cheap (5 s for unittest, 13 s for semantics). The
+per-function theorem dominates; options: make it cheaper (strings in `Out` as
+bytes, so the kernel need not evaluate `String.toUTF8`), check it only in CI, or
+trust the printer as the Go translator's printer is trusted today.
+
+**Prerequisites:** the pinned go1.26.11 (the standard library translations come
+from its sources, and the comparison must use the same sources), and checkouts of
+the four external projects.
+
 ## Plan
 
 **Stage 1: parity with the Go translator.** Port the remaining constructs,
