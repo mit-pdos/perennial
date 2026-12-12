@@ -54,6 +54,7 @@ func (ctx *Ctx) files(fs []*ast.File) (preDecls []glang.Decl, sortedDecls []glan
 		}
 	}
 	e.do(func() { ctx.finalExtraDecls() })
+	ctx.referencedImports()
 	return ctx.out.preHeaderDecls(), ctx.out.decls(), e.errs
 }
 

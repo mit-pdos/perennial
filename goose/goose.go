@@ -17,6 +17,7 @@ import (
 	"go/version"
 	"iter"
 	"log"
+	"maps"
 	"math"
 	"math/big"
 	"path/filepath"
@@ -124,6 +125,9 @@ type Ctx struct {
 	// "import_a_v1_Assumption" and "import_b_v1_Assumption" rather than both
 	// using package name "v1".
 	importAssumptions map[string]string
+	// the packages the translation refers to (pkgRef) that it does not import
+	// (importNames), whose modules it imports too
+	referencedPkgs map[string]bool
 
 	// the package's init functions, in initialization order
 	inits []*ast.FuncDecl
@@ -157,6 +161,7 @@ func NewPkgCtx(pkg *packages.Package, filter declfilter.DeclFilter) Ctx {
 		errorReporter:     newErrorReporter(pkg.Fset),
 		importNames:       make(map[string]*types.PkgName),
 		importAssumptions: make(map[string]string),
+		referencedPkgs:    make(map[string]bool),
 		filter:            filter,
 		localTypes:        make(map[string]bool),
 		anonStructs:       make(map[string]*anonStruct),
@@ -3323,6 +3328,9 @@ func (ctx *Ctx) pkgRef(pkg *types.Package) string {
 	if pkg == nil {
 		return ""
 	}
+	if _, ok := ctx.importNames[pkg.Path()]; !ok && pkg.Path() != ctx.pkgPath {
+		ctx.referencedPkgs[pkg.Path()] = true
+	}
 	// Lean namespaces are global, so packages are referred to by their full
 	// (unique) namespace; see glang.LeanNamespace. This is unquoted since it is
 	// quoted when printed.
@@ -3331,6 +3339,17 @@ func (ctx *Ctx) pkgRef(pkg *types.Package) string {
 	// `errors.X` from inside namespace `a.errors` would resolve to
 	// `a.errors.X`.
 	return "_root_.Perennial." + strings.ReplaceAll(glang.GoPathToIdentPath(pkg.Path()), "/", ".")
+}
+
+// referencedImports adds the imports of the modules of the packages the
+// translation refers to without importing them in Go (a method of a type of
+// a package it reaches only through another's results), in path order.
+func (ctx *Ctx) referencedImports() {
+	for _, path := range slices.Sorted(maps.Keys(ctx.referencedPkgs)) {
+		if ctx.filter.ShouldImport(path) {
+			ctx.out.importDecls = append(ctx.out.importDecls, glang.ImportDecl{Path: path})
+		}
+	}
 }
 
 func (ctx *Ctx) importAssumptionName(pkg *types.Package) string {
