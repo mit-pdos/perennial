@@ -10,14 +10,15 @@ func TestGo(t *testing.T) {
 		f    func() bool
 		want bool
 	}{
-		"testOriginalUnsafeAdd": {testOriginalUnsafeAdd, true},
-		"testOriginalPos":       {testOriginalPos, true},
-		"testPointerFromBytes":  {testPointerFromBytes, true},
-		"testBytesOverPointer":  {testBytesOverPointer, true},
-		"testPaddedView":        {testPaddedView, true},
-		"testFieldResidue":      {testFieldResidue, false},
-		"testZeroSizeDistinct":  {testZeroSizeDistinct, false},
-		"testUnsafeStringReuse": {testUnsafeStringReuse, true},
+		"testOriginalUnsafeAdd":      {testOriginalUnsafeAdd, true},
+		"testOriginalPos":            {testOriginalPos, true},
+		"testPointerFromBytes":       {testPointerFromBytes, true},
+		"testBytesOverPointer":       {testBytesOverPointer, true},
+		"testPaddedView":             {testPaddedView, true},
+		"testFieldResidue":           {testFieldResidue, false},
+		"testZeroSizeDistinct":       {testZeroSizeDistinct, false},
+		"testUnsafeStringReuse":      {testUnsafeStringReuse, true},
+		"testUnsafeSlicePastMaxAddr": {testUnsafeSlicePastMaxAddr, true},
 
 		"testStringOverPointer":      {testStringOverPointer, false},
 		"testMapPun":                 {testMapPun, false},

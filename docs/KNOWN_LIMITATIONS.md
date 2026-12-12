@@ -369,12 +369,15 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 - **`unsafe.Slice` and `unsafe.String` ending past `maxAddr` are stuck (Go returns them).**
   gc's `unsafe.Slice(p, n)` (and `unsafe.String`) panics with "len out of range" only when
   `p + n·size` passes `2^64`; it returns a slice that ends anywhere up to `2^64`. The model
-  (`«unsafe».sliceOf`, `Golang/Defn/Unsafe.lean`) follows Go for `n < 0` and a nil `p`, but is
-  stuck when `n > maxAddr / size` or `p + n·size > maxAddr`, so for a slice ending in
-  `(maxAddr, 2^64]`, where nothing is allocated: `unsafe.Slice(&b[0], 1<<50)` returns a slice in
-  gc (whose elements past `b` are invalid memory) and is stuck in the model. The model is less
-  defined than Go there, never different; a program has a proof only where its slices end in the
-  address space, and gives up nothing but slices over memory that cannot exist.
+  (`«unsafe».sliceOf`, `Golang/Defn/Unsafe.lean`) is stuck where Go panics (`n < 0`, a nil `p`
+  with `n ≠ 0`), as for every run-time panic, and also when `n > maxAddr / size` or
+  `p + n·size > maxAddr`, so for a slice ending in `(maxAddr, 2^64]`, where nothing is
+  allocated: `unsafe.Slice(&b[0], 1<<50)` returns a slice in gc (whose elements past `b` are
+  invalid memory) and is stuck in the model. Stuck means no step: the `Panic` there is
+  `PrimOp0.PanicOp`, which never unwinds, so a `recover` around the call does not make it
+  return (`Perennial/ProgramLogic/PanicStuckTest.lean`). The model is less defined than Go
+  there, never different; a program has a proof only where its slices end in the address
+  space, and gives up nothing but slices over memory that cannot exist.
 - **`unsafe.String` makes its bytes read-only for good (stuck where Go is not).** gc's
   `unsafe.String(p, n)` shares the `n` bytes at `p`; the string is immutable only while
   nothing writes them, and once the string is dead the program may reuse them. The model

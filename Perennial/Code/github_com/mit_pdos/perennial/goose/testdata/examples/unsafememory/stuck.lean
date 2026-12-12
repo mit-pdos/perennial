@@ -118,6 +118,9 @@ noncomputable def testBlankFieldEq [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def testUnsafeStringReuse [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck.testUnsafeStringReuse"
 
+noncomputable def testUnsafeSlicePastMaxAddr [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck.testUnsafeSlicePastMaxAddr"
+
 noncomputable def testUnsafeStringPastEnd [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck.testUnsafeStringPastEnd"
 
@@ -631,10 +634,59 @@ noncomputable def testUnsafeStringReuse.impl [GooseExts] [GoGlobalContext] : val
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "buf") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
+/-- unsafe.Slice ending past maxAddr (2^47), below 2^64: gc returns the slice
+    (no panic, so recover sees nothing) and this is true in Go. The model is
+    stuck there (a Panic with no step, which recover cannot catch either).
+
+    go: stuck.go:191:6 -/
+noncomputable def testUnsafeSlicePastMaxAddr.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res0" (Var "ok")
+  (Seq (App (Val wrapDeferRecover)
+  (Lam "$defer"
+  (Lam "$panic"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.SliceType go.byte)]))) (Val #())) (Val #(W64 1)))
+  (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b")) (Val #(W64 0))))
+  (Let "$a1" (Val #(W64 1125899906842624))
+  (App (App (App (Val (GoInstruction (FuncResolve «unsafe».Slice [go.byte, go.int]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0"))) (Val #(W64 1125899906842624))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "b") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Let "$f" (Lam BAnon
+  (Seq (App (Val exceptionDo)
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.InterfaceType [])))) (Pair (App (Val recoverPanic)
+  (Var "$panic")) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.InterfaceType [])))) (Val UntypedNil))))))
+  (Let "$r0" (Val #false)
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))
+  (Val #())))
+  (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
+  (Lam BAnon
+  (Seq (App (Var "$f") (Val #()))
+  (App (Var "$oldf") (Val #())))))))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
 /-- unsafe.String past the allocation. Go reads whatever follows; the model has
     no cell.
 
-    go: stuck.go:190:6 -/
+    go: stuck.go:204:6 -/
 noncomputable def testUnsafeStringPastEnd.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -993,6 +1045,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testPastEndAddress_unfold : FuncUnfold testPastEndAddress [] testPastEndAddress.impl
   testBlankFieldEq_unfold : FuncUnfold testBlankFieldEq [] testBlankFieldEq.impl
   testUnsafeStringReuse_unfold : FuncUnfold testUnsafeStringReuse [] testUnsafeStringReuse.impl
+  testUnsafeSlicePastMaxAddr_unfold : FuncUnfold testUnsafeSlicePastMaxAddr [] testUnsafeSlicePastMaxAddr.impl
   testUnsafeStringPastEnd_unfold : FuncUnfold testUnsafeStringPastEnd [] testUnsafeStringPastEnd.impl
   import_io_Assumption : _root_.Perennial.io.Assumptions
   import_atomic_Assumption : _root_.Perennial.sync.atomic.Assumptions
@@ -1022,6 +1075,7 @@ attribute [instance] Assumptions.Pgid_instance
   Assumptions.testPastEndAddress_unfold
   Assumptions.testBlankFieldEq_unfold
   Assumptions.testUnsafeStringReuse_unfold
+  Assumptions.testUnsafeSlicePastMaxAddr_unfold
   Assumptions.testUnsafeStringPastEnd_unfold
   Assumptions.import_io_Assumption
   Assumptions.import_atomic_Assumption

@@ -185,6 +185,20 @@ func testUnsafeStringReuse() bool {
 	return ok && buf[0] == 'x'
 }
 
+// unsafe.Slice ending past maxAddr (2^47), below 2^64: gc returns the slice
+// (no panic, so recover sees nothing) and this is true in Go. The model is
+// stuck there (a Panic with no step, which recover cannot catch either).
+func testUnsafeSlicePastMaxAddr() (ok bool) {
+	defer func() {
+		if recover() != nil {
+			ok = false
+		}
+	}()
+	b := make([]byte, 1)
+	s := unsafe.Slice(&b[0], 1<<50)
+	return len(s) == 1<<50
+}
+
 // unsafe.String past the allocation. Go reads whatever follows; the model has
 // no cell.
 func testUnsafeStringPastEnd() bool {

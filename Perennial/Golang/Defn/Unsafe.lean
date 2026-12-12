@@ -39,12 +39,16 @@ variable [GooseExts] [GoGlobalContext]
 
 /-- `sliceOf fn elem size p n`, `n` an `int64`: the slice of the `n` elements of `elem` (`size`
 bytes each) from `p`, with `runtime.unsafeslice`'s checks; `fn` (`"unsafe.Slice"`,
-`"unsafe.String"`) names the caller in the panic messages. Built from existing operations:
+`"unsafe.String"`) names the caller in the panic messages. Built from existing operations.
+Every `Panic` here is the stuck term of the model's run-time panics (`PrimOp0.PanicOp`: it has no
+step, so it never unwinds to a `PanicV` that `recover` could catch; only `Raise`, `go.panic`'s,
+does; `Perennial/ProgramLogic/PanicStuckTest.lean`):
 
-* `n < 0`: panic, as Go;
-* `p` nil: the nil slice for `n = 0`, else panic, as Go;
-* `n > maxAddr / size`, or `p + n·size` past `maxAddr` (the pointer addition is stuck outside
-  `[0, maxAddr]`, `is_go_op_pointer_plus`): stuck. Go panics only when `p + n·size` passes
+* `n < 0`: Go panics (`panicunsafeslicelen`), the model is stuck;
+* `p` nil: the nil slice for `n = 0`; else Go panics (`panicunsafeslicenilptr`), the model is
+  stuck;
+* `n > maxAddr / size` (the `Panic` of the third branch), or `p + n·size` past `maxAddr` (the
+  pointer addition has no rule outside `[0, maxAddr]`, `is_go_op_pointer_plus`): stuck. Go panics only when `p + n·size` passes
   `2^64`, and returns a slice when it ends in `(maxAddr, 2^64]`, where nothing is allocated; the
   model is less defined than Go in that band (`docs/KNOWN_LIMITATIONS.md`). The division is
   exact integer division, so `n·size` cannot wrap; every plain type has `size ≥ 1`, and at
