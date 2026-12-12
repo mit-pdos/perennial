@@ -651,8 +651,7 @@ func (ctx *Ctx) leanPackagePropClass(typeSpecs []*ast.TypeSpec) string {
 				fmt.Sprintf("FuncUnfold %s [%s] %s", glang.LeanIdent(name),
 					strings.Join(typeArgs, ", "), impl))})
 	}
-	for _, impName := range ctx.importNamesOrdered {
-		pkg := impName.Imported()
+	for _, pkg := range ctx.assumptionPkgs() {
 		fields = append(fields, leanClassField{name: ctx.importAssumptionName(pkg),
 			ty: glang.LeanQuote(ctx.pkgRef(pkg) + ".Assumptions")})
 	}

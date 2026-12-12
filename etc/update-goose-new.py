@@ -332,6 +332,7 @@ def main():
             "./grovefile/...",
             "./unsafememory/...",
             "./xpkgalias/...",
+            "./transimport/...",
             "./modeloverlay",
             "./modelwhole",
         )

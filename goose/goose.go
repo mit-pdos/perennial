@@ -17,6 +17,7 @@ import (
 	"go/version"
 	"iter"
 	"log"
+	"maps"
 	"math"
 	"math/big"
 	"path/filepath"
@@ -124,6 +125,11 @@ type Ctx struct {
 	// "import_a_v1_Assumption" and "import_b_v1_Assumption" rather than both
 	// using package name "v1".
 	importAssumptions map[string]string
+	// the packages the translation refers to (pkgRef) that it does not import
+	// (importNames): their modules are imported and their Assumptions classes
+	// join this package's Assumptions, while initialization and pkgImportedPkgs
+	// keep following the Go imports (importNamesOrdered)
+	referencedPkgs map[string]*types.Package
 
 	// the package's init functions, in initialization order
 	inits []*ast.FuncDecl
@@ -157,6 +163,7 @@ func NewPkgCtx(pkg *packages.Package, filter declfilter.DeclFilter) Ctx {
 		errorReporter:     newErrorReporter(pkg.Fset),
 		importNames:       make(map[string]*types.PkgName),
 		importAssumptions: make(map[string]string),
+		referencedPkgs:    make(map[string]*types.Package),
 		filter:            filter,
 		localTypes:        make(map[string]bool),
 		anonStructs:       make(map[string]*anonStruct),
@@ -3282,16 +3289,15 @@ func (ctx *Ctx) finalizeImports() {
 	// First group imports by their Go package name. Different import paths can
 	// still have the same package name, for example "a/v1" and "b/v1" can both
 	// declare package "v1".
+	pkgs := ctx.assumptionPkgs()
 	importsByName := make(map[string][]*types.Package)
-	for _, impName := range ctx.importNamesOrdered {
-		pkg := impName.Imported()
+	for _, pkg := range pkgs {
 		importsByName[pkg.Name()] = append(importsByName[pkg.Name()], pkg)
 	}
 
 	// Imports with unique package names are referred to by their package name.
 	usedRefs := make(map[string]bool)
-	for _, impName := range ctx.importNamesOrdered {
-		pkg := impName.Imported()
+	for _, pkg := range pkgs {
 		if len(importsByName[pkg.Name()]) == 1 {
 			ref := glang.ToIdent(pkg.Name())
 			ctx.importAssumptions[pkg.Path()] = "import_" + ref + "_Assumption"
@@ -3301,8 +3307,7 @@ func (ctx *Ctx) finalizeImports() {
 
 	// Imports with colliding package names get path-suffix aliases.
 	seenName := make(map[string]bool)
-	for _, impName := range ctx.importNamesOrdered {
-		pkg := impName.Imported()
+	for _, pkg := range pkgs {
 		name := pkg.Name()
 		group := importsByName[name]
 		if len(group) == 1 || seenName[name] {
@@ -3323,6 +3328,9 @@ func (ctx *Ctx) pkgRef(pkg *types.Package) string {
 	if pkg == nil {
 		return ""
 	}
+	if _, ok := ctx.importNames[pkg.Path()]; !ok && pkg.Path() != ctx.pkgPath {
+		ctx.referencedPkgs[pkg.Path()] = pkg
+	}
 	// Lean namespaces are global, so packages are referred to by their full
 	// (unique) namespace; see glang.LeanNamespace. This is unquoted since it is
 	// quoted when printed.
@@ -3331,6 +3339,38 @@ func (ctx *Ctx) pkgRef(pkg *types.Package) string {
 	// `errors.X` from inside namespace `a.errors` would resolve to
 	// `a.errors.X`.
 	return "_root_.Perennial." + strings.ReplaceAll(glang.GoPathToIdentPath(pkg.Path()), "/", ".")
+}
+
+// referencedPkgsOrdered returns the packages the translation refers to without
+// importing in Go that pass filter.ShouldImport, in sorted path order.
+func (ctx *Ctx) referencedPkgsOrdered() []*types.Package {
+	var pkgs []*types.Package
+	for _, path := range slices.Sorted(maps.Keys(ctx.referencedPkgs)) {
+		if ctx.filter.ShouldImport(path) {
+			pkgs = append(pkgs, ctx.referencedPkgs[path])
+		}
+	}
+	return pkgs
+}
+
+// assumptionPkgs returns the direct Go imports (in import order) followed by
+// the filtered referenced packages (in path order): every package whose
+// Assumptions class joins this package's Assumptions class.
+func (ctx *Ctx) assumptionPkgs() []*types.Package {
+	pkgs := make([]*types.Package, 0, len(ctx.importNamesOrdered)+len(ctx.referencedPkgs))
+	for _, impName := range ctx.importNamesOrdered {
+		pkgs = append(pkgs, impName.Imported())
+	}
+	return append(pkgs, ctx.referencedPkgsOrdered()...)
+}
+
+// referencedImports adds the imports of the modules of the packages the
+// translation refers to without importing them in Go (a method of a type of
+// a package it reaches only through another's results), in path order.
+func (ctx *Ctx) referencedImports() {
+	for _, pkg := range ctx.referencedPkgsOrdered() {
+		ctx.out.importDecls = append(ctx.out.importDecls, glang.ImportDecl{Path: pkg.Path()})
+	}
 }
 
 func (ctx *Ctx) importAssumptionName(pkg *types.Package) string {
@@ -3415,6 +3455,7 @@ func (ctx *Ctx) packagePropClass() []glang.Decl {
 		decls = append(decls, ctx.anonStructDecls(ctx.anonStructOrder[i])...)
 	}
 
+	ctx.finalizeImports()
 	decls = append(decls, packageAssumptionsDecl{glang.VerbatimDecl{Content: ctx.leanPackagePropClass(ctx.namedTypeSpecs)}})
 
 	return decls

@@ -2,6 +2,7 @@
 module
 
 public import Perennial.Code.github_com.goose_lang.primitive.async_disk
+public import Perennial.Code.github_com.goose_lang.primitive.disk
 public import Perennial.Golang.Defn
 
 @[expose] public section
@@ -69,10 +70,12 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   TakesDisk_unfold : FuncUnfold TakesDisk [] TakesDisk.impl
   UseDisk_unfold : FuncUnfold UseDisk [] UseDisk.impl
   import_async_disk_Assumption : _root_.Perennial.github_com.goose_lang.primitive.async_disk.Assumptions
+  import_disk_Assumption : _root_.Perennial.github_com.goose_lang.primitive.disk.Assumptions
 
 attribute [instance] Assumptions.TakesDisk_unfold
   Assumptions.UseDisk_unfold
   Assumptions.import_async_disk_Assumption
+  Assumptions.import_disk_Assumption
 
 end github_com.mit_pdos.perennial.goose.testdata.examples.async
 

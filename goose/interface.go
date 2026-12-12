@@ -36,10 +36,10 @@ func (e *errorCatcher) do(f func()) {
 // Decls converts an entire package (possibly multiple files) to a list of decls
 func (ctx *Ctx) files(fs []*ast.File) (preDecls []glang.Decl, sortedDecls []glang.Decl, errs []error) {
 	var e errorCatcher
-	// Collect imports from every file before translating declarations. The
-	// names of the imports in the Assumptions class are package-wide, so we
-	// need the full import set before deciding how to disambiguate packages
-	// with the same Go package name.
+	// Collect Go imports from every file before translating declarations so
+	// typeNameable and pkgRef see the package-wide import set. Disambiguation
+	// for the Assumptions class runs in packagePropClass once referencedPkgs
+	// is also complete.
 	for _, f := range fs {
 		for _, d := range f.Decls {
 			if d, ok := d.(*ast.GenDecl); ok && d.Tok == token.IMPORT {
@@ -47,13 +47,13 @@ func (ctx *Ctx) files(fs []*ast.File) (preDecls []glang.Decl, sortedDecls []glan
 			}
 		}
 	}
-	e.do(func() { ctx.finalizeImports() })
 	for _, f := range fs {
 		for _, d := range f.Decls {
 			e.do(func() { ctx.decl(d) })
 		}
 	}
 	e.do(func() { ctx.finalExtraDecls() })
+	ctx.referencedImports()
 	return ctx.out.preHeaderDecls(), ctx.out.decls(), e.errs
 }
 
