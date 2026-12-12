@@ -16,7 +16,6 @@ import (
 	"go/constant"
 	"go/token"
 	"go/types"
-	"sort"
 	"strings"
 
 	"golang.org/x/tools/go/packages"
@@ -287,6 +286,13 @@ func (x *exporter) expr(e ast.Expr) string {
 			x.infoOf(e))
 	case *ast.StarExpr:
 		return "(.star " + x.expr(e.X) + " " + x.infoOf(e) + ")"
+	case *ast.SelectorExpr:
+		if x.info.Selections[e] == nil {
+			// a qualified identifier pkg.Name
+			return fmt.Sprintf("(.selector %s %s %s %s)", x.expr(e.X), q(e.Sel.Name), x.obj(e.Sel),
+				x.infoOf(e))
+		}
+		return x.unsupportedExpr(e, "a field or method selector")
 	}
 	return x.unsupportedExpr(e, fmt.Sprintf("expression %T", e))
 }
@@ -476,11 +482,20 @@ func Export(pkg *packages.Package) string {
 			fmt.Fprintf(&b, "def %s : Decl :=\n  %s\n\n", name, s)
 		}
 	}
+	// the imports in the order of their first import spec, file by file (as goose orders them)
 	var imports []string
-	for path := range pkg.Imports {
-		imports = append(imports, q(path))
+	seen := map[string]bool{}
+	for _, f := range pkg.Syntax {
+		for _, s := range f.Imports {
+			n := x.info.PkgNameOf(s)
+			if n == nil || seen[n.Imported().Path()] {
+				continue
+			}
+			seen[n.Imported().Path()] = true
+			imports = append(imports, fmt.Sprintf("{ path := %s, name := %s }",
+				q(n.Imported().Path()), q(n.Imported().Name())))
+		}
 	}
-	sort.Strings(imports)
 	// error, the one predeclared named type with an underlying type
 	x.note(types.Universe.Lookup("error").Type().(*types.Named))
 	fmt.Fprintf(&b, "def typeDecls : List TypeDecl := [\n  %s]\n\n", strings.Join(x.typeDecls(), ",\n  "))

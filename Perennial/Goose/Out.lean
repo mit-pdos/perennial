@@ -43,6 +43,9 @@ inductive GoType where
   | slice (elem : GoType)
   | map (key elem : GoType)
   | chan (dir : ChanDir) (elem : GoType)
+  /-- `t`, which goose writes as the name `name`, an abbreviation of it (`go.untypedBool`
+  for `go.bool`): it denotes `t`, and keeps goose's spelling for printing. -/
+  | alias (name : String) (t : GoType)
 
 inductive FieldDecl where
   | field (name : String) (type : GoType) (tag : String)
@@ -154,9 +157,18 @@ structure Func where
   typeParams : List String
   impl : Val
 
-/-- The translation of a Go package. So far: its translated functions. -/
+/-- An imported package: its path, and its Go package name. -/
+structure Import where
+  path : String
+  name : String
+
+/-- The translation of a Go package. So far: its imports and its translated functions; its
+initialization is that of its imports (`initPackage`, `Perennial/Goose/Denote.lean`). -/
 structure Package where
   path : String
+  name : String := ""
+  /-- The imported packages, in the order goose initializes them (last first). -/
+  imports : List Import := []
   funcs : List Func
 
 def Package.func? (p : Package) (name : String) : Option Func :=

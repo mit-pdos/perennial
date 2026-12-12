@@ -42,5 +42,9 @@ public import Perennial.Goose.Translate
 public import Perennial.Goose.Denote
 public import Perennial.Goose.Print
 public import Perennial.Goose.KernelRfl
+public import Perennial.Goose.Naming
+public import Perennial.Goose.Emit
+public import Perennial.Goose.Source
+public import Perennial.Goose.Derive
 
 @[expose] public section

@@ -335,6 +335,17 @@ def main():
             "./modeloverlay",
             "./modelwhole",
         )
+        # The packages whose Perennial/Code file Lean goose generates, from its
+        # translation (etc/goose-lean-code.py): regenerate them over the Go
+        # translator's output.
+        do_run(
+            [
+                path.join(perennial_dir, "etc/goose-lean-code.py"),
+                "-dir",
+                path.join(goose_dir, "testdata/examples"),
+                "./crashfs",
+            ]
+        )
 
     # goose/testdata/gokv is loaded through the examples module, which replaces
     # github.com/mit-pdos/gokv by it

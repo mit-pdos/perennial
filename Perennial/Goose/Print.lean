@@ -81,18 +81,35 @@ def basicName (n : String) : Option String :=
   | "untyped int" => some "go.untypedInt"
   | "untyped float" => some "go.untypedFloat"
   | "untyped nil" => some "go.untypedNil"
+  | "untyped bool" => some "go.untypedBool"
+  | "untyped string" => some "go.untypedString"
+  | "untyped rune" => some "go.untypedRune"
   | "bool" | "int" | "int8" | "int16" | "int32" | "int64" | "uint" | "uint8" | "uint16"
   | "uint32" | "uint64" | "uintptr" | "float32" | "float64" | "complex64" | "complex128"
   | "string" => some ("go." ++ n)
   | _ => none
 
+/-- How printed code refers to declarations: by Lean name where goose declares one (a
+function's `GoString` name, a named type's descriptor `T.ty`), so that the printed term is
+the one the Go translator writes. -/
+structure Naming where
+  /-- The Lean name of the function `"<pkg path>.<name>"` or predeclared `"<name>"`. -/
+  func : String → Option String := fun _ => none
+  /-- The Lean name of the descriptor of the named type `"<pkg path>.<Name>"`. -/
+  type : String → Option String := fun _ => none
+
 section
-variable (tparams : List String)
+variable (tparams : List String) (nm : Naming := {})
 
 mutual
 def GoType.toLean : GoType → String
-  | .named n [] => (basicName n).getD (lapp "go.GoType.Named" [goStrLit n, "[]"])
-  | .named n args => lapp "go.GoType.Named" [goStrLit n, listLit (GoType.toLeanList args)]
+  | .named n [] => match basicName n, nm.type n with
+    | some b, _ => b
+    | none, some t => t
+    | none, none => lapp "go.GoType.Named" [goStrLit n, "[]"]
+  | .named n args => match nm.type n with
+    | some t => lapp t (GoType.toLeanList args)
+    | none => lapp "go.GoType.Named" [goStrLit n, listLit (GoType.toLeanList args)]
   | .tparam i => "«" ++ typeParamName (tparams.getD i "_") i ++ "»"
   | .array n e => lapp "go.GoType.ArrayType" [toString n, GoType.toLean e]
   | .struct fs => lapp "go.GoType.StructType" [listLit (FieldDecl.toLeanList fs)]
@@ -102,6 +119,7 @@ def GoType.toLean : GoType → String
   | .slice e => lapp "go.GoType.SliceType" [GoType.toLean e]
   | .map k e => lapp "go.GoType.MapType" [GoType.toLean k, GoType.toLean e]
   | .chan d e => lapp "go.GoType.ChannelType" [d.toLean, GoType.toLean e]
+  | .alias n t => (basicName n).getD (GoType.toLean t)
 def GoType.toLeanList : List GoType → List String
   | [] => []
   | t :: ts => GoType.toLean t :: GoType.toLeanList ts
@@ -162,20 +180,21 @@ def Lit.toLean : Lit → String
   | .str bs => let s := bytesLit bs; if s.startsWith "(" then "#" ++ s else "#(" ++ s ++ ")"
 
 def Instr.toLean : Instr → String
-  | .goOp o t => lapp "GoOp" [o.toLean, t.toLean tparams]
-  | .goUnOp o t => lapp "GoUnOp" [o.toLean, t.toLean tparams]
-  | .convert a b => lapp "Convert" [a.toLean tparams, b.toLean tparams]
-  | .load t => lapp "GoLoad" [t.toLean tparams]
-  | .store t => lapp "GoStore" [t.toLean tparams]
-  | .alloc t => lapp "GoAlloc" [t.toLean tparams]
-  | .zeroVal t => lapp "GoZeroVal" [t.toLean tparams]
-  | .funcResolve f ts => lapp "FuncResolve" [goStrLit f, listLit (GoType.toLeanList tparams ts)]
+  | .goOp o t => lapp "GoOp" [o.toLean, t.toLean tparams nm]
+  | .goUnOp o t => lapp "GoUnOp" [o.toLean, t.toLean tparams nm]
+  | .convert a b => lapp "Convert" [a.toLean tparams nm, b.toLean tparams nm]
+  | .load t => lapp "GoLoad" [t.toLean tparams nm]
+  | .store t => lapp "GoStore" [t.toLean tparams nm]
+  | .alloc t => lapp "GoAlloc" [t.toLean tparams nm]
+  | .zeroVal t => lapp "GoZeroVal" [t.toLean tparams nm]
+  | .funcResolve f ts =>
+    lapp "FuncResolve" [(nm.func f).getD (goStrLit f), listLit (GoType.toLeanList tparams nm ts)]
 
 def Prim.toLean : Prim → String
   | .exceptionDo => "exceptionDo" | .exceptionSeq => "exceptionSeq" | .doExecute => "doExecute"
   | .doReturn => "doReturn" | .doFor => "doFor" | .doBreak => "doBreak"
   | .doContinue => "doContinue"
-  | .shiftCount t => lapp "go.shiftCount" [t.toLean tparams]
+  | .shiftCount t => lapp "go.shiftCount" [t.toLean tparams nm]
 
 mutual
 def Expr.toLean : Expr → String
@@ -193,8 +212,8 @@ def Expr.toLean : Expr → String
   | .fork e => lapp "Fork" [Expr.toLean e]
 def Val.toLean : Val → String
   | .lit l => l.toLean
-  | .instr i => lapp "GoInstruction" [i.toLean tparams]
-  | .prim p => p.toLean tparams
+  | .instr i => lapp "GoInstruction" [i.toLean tparams nm]
+  | .prim p => p.toLean tparams nm
   | .recV .anon x e => lapp "LamV" [x.toLean, Expr.toLean e]
   | .recV f x e => lapp "RecV" [f.toLean, x.toLean, Expr.toLean e]
   | .untypedNil => "UntypedNil"

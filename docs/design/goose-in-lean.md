@@ -114,6 +114,42 @@ package P" is provable by evaluation. Pitfalls found so far, all fixed:
   So far: `goose/testdata/examples/unittest`, 90 functions translated and checked
   (of 369 declarations); `goose/testdata/examples/semantics`, 130 (of 567).
 
+## Status (stage 2 prototype: Code files from the data value)
+
+One package, `goose/testdata/examples/crashfs`, has its `Perennial/Code` file
+generated from Lean goose's translation instead of by the Go translator
+(`etc/goose-lean-code.py`). The file holds:
+
+- `translation : Goose.Out.Package`, the translation as an explicit value
+  (`Perennial/Goose/Source.lean` prints it);
+- `translation_eq : translatePackage <exported source> = .ok translation`, by
+  `kernel_rfl`, so the value is what Lean goose computes from the Go source;
+- `goose_derive translation` (`Perennial/Goose/Derive.lean`), which evaluates the
+  value and elaborates the declarations the Go translator writes
+  (`Perennial/Goose/Emit.lean`): `pkg_id`, each function's name and `.impl`
+  (printed by `Print.lean`, with the Go translator's names: `Naming.lean` ports
+  `ToIdent`/`LeanQuote` and goose's keyword lists), `PkgInfo`, `initialize'`,
+  the `Assumptions` class. Each is followed by a theorem tying it to the value:
+  `F = goStr (translation.path ++ ".F")`,
+  `translation.implOf "F" tys = some F.impl`,
+  `initialize' = initPackage pkg_id.<pkg> [<imports' initialize'>]`, and
+  `Assumptions.of_translation : translation.FuncsUnfold → <imports' Assumptions> →
+  Assumptions`: the package's assumptions about the runtime follow from the
+  meaning of the translation.
+
+The derived declarations are textually the Go translator's (whitespace aside),
+and every proof about the package builds unchanged, through the end-to-end
+`crash_safety` (no `sorryAx`). The Go source of a converted package must be fully
+translated by Lean goose; for that, Lean goose gained package-qualified function
+and constant references, the predeclared functions (`panic`, `len`, ...), and
+`Out.GoType.alias`, which keeps goose's spelling of abbreviations
+(`go.untypedBool` for `go.bool`) while denoting the type itself.
+
+What a converted package still lacks, in the order other packages need it: type
+declarations (`T.ty`, structures, `TypeAssumptions`), methods, package
+variables and `init` functions, the goose config (`declfilter`) as an input, and
+the docstrings (`go: file:line:col`) of the Go translator.
+
 ## Plan
 
 **Stage 1: parity with the Go translator.** Port the remaining constructs,
@@ -161,8 +197,12 @@ adequacy theorems.
 ## Open questions
 
 - Stage 2 changes what `Perennial/Code` files contain (a data value plus
-  definitions derived from it). Is that acceptable, and should the
-  `Go.Package` exports be checked in?
-- `GoSem` is a large, independent artifact (a formal Go spec semantics). Is the
-  Go spec plus differential testing the intended bridge to "the Go compiler", or
-  is a semantics of gc's output (e.g. via an existing formal model) in scope?
+  definitions derived from it). The prototype checks in the `Go.Package` export
+  (`Perennial/GoSource`) and proves `translation_eq` in the Code file, so a
+  Code file depends on the translator; the alternative keeps the export and the
+  check out of the build, with the value alone as the source of truth.
+- The goal is theorems about the Go compiler's *implementation*. That needs, at
+  the other end of the chain, a semantics of what gc produces (or a verified
+  model of gc's passes) rather than only the Go spec; stage 4's `GoSem` would
+  then be the middle of the chain, related to gc's IR by a proof or by
+  differential testing.

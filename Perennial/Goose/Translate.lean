@@ -88,6 +88,13 @@ def BasicKind.isString : BasicKind → Bool
   | .string | .untypedString => true
   | _ => false
 
+/-- The abbreviation goose writes for an untyped kind that `leanName` spells as another
+type (`go.untypedBool`, an abbreviation of `go.bool`). -/
+def BasicKind.aliasName : BasicKind → Option String
+  | .untypedBool => "untyped bool" | .untypedString => "untyped string"
+  | .untypedRune => "untyped rune"
+  | _ => none
+
 /-- The predeclared name of a basic type, as goose writes it (`go.<name>`,
 `Perennial/Golang/Defn/Predeclared.lean`): each untyped kind by what `go.untyped<K>` is. -/
 def BasicKind.leanName : BasicKind → Option String
@@ -173,9 +180,10 @@ def assignableTo (v t : Ty) : M Bool := do
 mutual
 /-- `ctx.glangType` -/
 def glangType : Ty → M Out.GoType
-  | .basic k => match k.leanName with
-    | some n => pure (.basic n)
-    | none => unsupported "the type unsafe.Pointer or an untyped complex type"
+  | .basic k => match k.leanName, k.aliasName with
+    | some n, some a => pure (.alias a (.basic n))
+    | some n, none => pure (.basic n)
+    | none, _ => unsupported "the type unsafe.Pointer or an untyped complex type"
   | .named "" "error" [] =>
     pure (.interface [.method "Error" (.mk [] false [.basic "string"])])
   | .named "" n _ => unsupported s!"the predeclared type {n}"
@@ -339,6 +347,24 @@ def function (name : String) (pkg : String) (targs : List Ty) : M Out.Expr := do
   if pkg != ctx.pkg.path then nope "expected function ident to refer to local function"
   pure (.app (.instr (.funcResolve (pkg ++ "." ++ name) (← glangTypes targs))) .unit)
 
+/-- `builtinIdent`: the predeclared function `n`, whose type at this use is `t`. -/
+def builtinIdent (n : String) (t : Ty) : M Out.Expr := do
+  let resolve (targs : List Out.GoType) : Out.Expr := .app (.instr (.funcResolve n targs)) .unit
+  match n with
+  | "append" | "len" | "cap" | "copy" | "delete" | "close" | "clear" =>
+    match t with
+    | .func (p :: _) _ _ => pure (resolve [← glangType p])
+    | _ => nope s!"builtin {n} without parameters"
+  | "panic" => pure (resolve [])
+  | "min" | "max" =>
+    match t with
+    | .func ps@(p :: _) _ _ => do
+      let ty ← glangType p
+      pure (resolve (ps.map fun _ => ty))
+    | _ => nope "min/max with no params"
+  | "new" | "recover" => nope s!"{n} should be handled elsewhere"
+  | _ => unsupported s!"builtin identifier {n}"
+
 /-- `identExpr` of an identifier that is not a variable. -/
 def identExpr (name : String) (obj : Obj) (i : Info) : M Out.Expr := do
   match obj with
@@ -346,7 +372,7 @@ def identExpr (name : String) (obj : Obj) (i : Info) : M Out.Expr := do
   | .const _ _ _ => unsupported "a reference to a named constant"
   | .nil => pure (.val .untypedNil)
   | .func pkg targs => function name pkg targs
-  | .builtin n => unsupported s!"the builtin {n}"
+  | .builtin n => builtinIdent n i.ty
   | _ => let _ := i; unsupported s!"identifier {name}"
 
 /-- `typeJoin` -/
@@ -406,9 +432,11 @@ def signature (t : Ty) : M (List Ty × Bool × List Ty) := do
 
 /-- `callExprPrelude` and `callArgs`, after the translation of the callee `f` and of the
 arguments `args` (with their types `argTys`): bind the arguments, converted to the
-parameters' types, to `$a0`, `$a1`, ..., and call `f` with them. -/
-def callCore (fnTy : Ty) (f : Out.Expr) (args : List (Out.Expr × Ty)) (ellipsis : Bool) :
-    M Out.Expr := do
+parameters' types, to `$a0`, `$a1`, ..., and call `f` with them. With `firstParamTy`
+(`append(s, t...)` and `copy`, whose second argument may be a string), each argument is
+converted to the first parameter's type. -/
+def callCore (fnTy : Ty) (f : Out.Expr) (args : List (Out.Expr × Ty)) (ellipsis : Bool)
+    (firstParamTy : Bool := false) : M Out.Expr := do
   let (params, variadic, _) ← signature fnTy
   if variadic && !ellipsis then unsupported "a call of a variadic function"
   if args.length != params.length then
@@ -419,8 +447,14 @@ def callCore (fnTy : Ty) (f : Out.Expr) (args : List (Out.Expr × Ty)) (ellipsis
   let mut e := call
   for i in (List.range params.length).reverse do
     let (a, t) := args.getD i (default, default)
-    e := let1 ("$a" ++ natStr i) (← implicitConversion t (some (params.getD i default)) a) e
+    let paramTy := params.getD (if firstParamTy then 0 else i) default
+    e := let1 ("$a" ++ natStr i) (← implicitConversion t (some paramTy) a) e
   pure e
+
+/-- `ast.Unparen` -/
+def Go.Expr.unparen : Go.Expr → Go.Expr
+  | .paren x _ => x.unparen
+  | e => e
 
 /-- The literal 1 at a type of basic kind `k`, for `x++` (`incDecStmt`). -/
 def one : BasicKind → Option Out.Lit
@@ -475,10 +509,30 @@ def expr : Go.Expr → M Out.Expr
         if isTypeParam fn.ty then unsupported "a conversion to a type parameter"
         implicitConversion a.ty (some fn.ty) (← expr a)
       | _ => nope "expect exactly one argument in a conversion"
-    | .builtin => unsupported "a call of a builtin function"
     | _ =>
       if let some v := i.val then return ← constantLiteral i.ty v
-      callCore fn.ty (← expr fn) (← exprsWithTypes args) ell
+      -- `maybeHandleSpecialBuiltin`
+      match fn, fn.info.mode with
+      | .ident "make" (.builtin _) _, .builtin | .ident "new" (.builtin _) _, .builtin
+      | .ident "recover" (.builtin _) _, .builtin =>
+        unsupported "make, new or recover"
+      | .selector _ _ (.builtin _) _, .builtin => unsupported "unsafe.Add or unsafe.Slice"
+      | _, _ =>
+        -- `appendWithEllipsis` and `isCopy`
+        let firstParamTy := match fn.unparen with
+          | .ident "append" (.builtin _) _ => ell
+          | .ident "copy" (.builtin _) _ => true
+          | _ => false
+        callCore fn.ty (← expr fn) (← exprsWithTypes args) ell firstParamTy
+  | .selector _ sel obj i => do
+    -- `selectorExpr` of a qualified identifier `pkg.sel`
+    match obj with
+    | .func pkg targs => pure (.app (.instr (.funcResolve (pkg ++ "." ++ sel) (← glangTypes targs))) .unit)
+    | .const _ _ _ => match i.val with
+      | some v => constantLiteral i.ty v
+      | none => nope "a constant with no value"
+    | .pkgVar _ => unsupported "a variable of another package"
+    | _ => unsupported "a qualified identifier that is not a function or constant"
   | .typeExpr _ => nope "a type used as a value"
   | .unsupported w _ => unsupported w
 termination_by structural x => x
@@ -598,7 +652,7 @@ node Lean goose cannot inspect yet: a loop over such a variable needs a per-iter
 (`loopVarEscapes`), which Lean goose does not translate yet. -/
 def Go.Expr.mayEscape : Go.Expr → Bool
   | .unary .addr _ _ | .unsupported _ _ => true
-  | .paren x _ | .unary _ x _ | .star x _ => x.mayEscape
+  | .paren x _ | .unary _ x _ | .star x _ | .selector x _ _ _ => x.mayEscape
   | .binary _ x y _ => x.mayEscape || y.mayEscape
   | .call f args _ _ => f.mayEscape || Go.Expr.mayEscapeList args
   | .ident _ _ _ | .basicLit _ | .typeExpr _ => false
@@ -778,5 +832,19 @@ def translateFunc (pkg : Go.Package) (name : String) : Except String Out.Func :=
   match pkg.decls.find? (fun | .func f => f.name == name | _ => false) with
   | some (.func f) => (funcDecl f).run { pkg }
   | _ => throw s!"no function {name}"
+
+end Perennial.Goose
+
+namespace Perennial.Goose
+
+/-- Lean goose on a whole package: its translation, or why some declaration is not
+translated. So far a package must consist of functions without receivers (and imports). -/
+def translatePackage (pkg : Go.Package) : Except String Out.Package := do
+  let r := translate pkg
+  match r.failures with
+  | [] => pure { r.pkg with
+      name := pkg.name
+      imports := pkg.imports.map fun i => { path := i.path, name := i.name } }
+  | (n, e) :: _ => throw s!"{n}: {e}"
 
 end Perennial.Goose

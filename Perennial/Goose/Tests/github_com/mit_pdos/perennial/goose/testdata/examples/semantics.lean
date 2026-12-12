@@ -19,6 +19,9 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pkg
 
+theorem goose_allocate : Out.implOf (translateFunc src "allocate") [] = .ok allocate.impl := by
+  kernel_rfl
+
 theorem goose_testAllocateDistinct : Out.implOf (translateFunc src "testAllocateDistinct") [] = .ok testAllocateDistinct.impl := by
   kernel_rfl
 
@@ -33,6 +36,18 @@ theorem goose_testRangeArrayLit : Out.implOf (translateFunc src "testRangeArrayL
 
 theorem goose_testExplicitBlockStmt : Out.implOf (translateFunc src "testExplicitBlockStmt") [] = .ok testExplicitBlockStmt.impl := by
   kernel_rfl
+
+theorem goose_testMinUint64 : Out.implOf (translateFunc src "testMinUint64") [] = .ok testMinUint64.impl := by
+  kernel_rfl
+
+theorem goose_testMaxUint64 : Out.implOf (translateFunc src "testMaxUint64") [] = .ok testMaxUint64.impl := by
+  kernel_rfl
+
+theorem goose_testMinMaxNamed : Out.implOf (translateFunc src "testMinMaxNamed") [] = .ok testMinMaxNamed.impl := by
+  kernel_rfl
+
+theorem goose_minGeneric : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "minGeneric") [«T0»] = .ok (minGeneric.impl «T0») := by
+  intros; kernel_rfl
 
 theorem goose_testMinGeneric : Out.implOf (translateFunc src "testMinGeneric") [] = .ok testMinGeneric.impl := by
   kernel_rfl
@@ -53,6 +68,9 @@ theorem goose_testCompareLT : Out.implOf (translateFunc src "testCompareLT") [] 
   kernel_rfl
 
 theorem goose_testCompareLE : Out.implOf (translateFunc src "testCompareLE") [] = .ok testCompareLE.impl := by
+  kernel_rfl
+
+theorem goose_testConstantCalls : Out.implOf (translateFunc src "testConstantCalls") [] = .ok testConstantCalls.impl := by
   kernel_rfl
 
 theorem goose_testFallthrough : Out.implOf (translateFunc src "testFallthrough") [] = .ok testFallthrough.impl := by
@@ -292,6 +310,9 @@ theorem goose_testManyParentheses : Out.implOf (translateFunc src "testManyParen
 theorem goose_testPlusTimes : Out.implOf (translateFunc src "testPlusTimes") [] = .ok testPlusTimes.impl := by
   kernel_rfl
 
+theorem goose_shouldPanic : Out.implOf (translateFunc src "shouldPanic") [] = .ok shouldPanic.impl := by
+  kernel_rfl
+
 theorem goose_testRecoverPanicNil : Out.implOf (translateFunc src "testRecoverPanicNil") [] = .ok testRecoverPanicNil.impl := by
   kernel_rfl
 
@@ -305,6 +326,9 @@ theorem goose_testAndCompare : Out.implOf (translateFunc src "testAndCompare") [
   kernel_rfl
 
 theorem goose_testShiftMod : Out.implOf (translateFunc src "testShiftMod") [] = .ok testShiftMod.impl := by
+  kernel_rfl
+
+theorem goose_panicAfterYield : Out.implOf (translateFunc src "panicAfterYield") [] = .ok panicAfterYield.impl := by
   kernel_rfl
 
 theorem goose_twoResults : Out.implOf (translateFunc src "twoResults") [] = .ok twoResults.impl := by
@@ -332,6 +356,9 @@ theorem goose_testRangeStringReturn : Out.implOf (translateFunc src "testRangeSt
   kernel_rfl
 
 theorem goose_testRangeStringCount : Out.implOf (translateFunc src "testRangeStringCount") [] = .ok testRangeStringCount.impl := by
+  kernel_rfl
+
+theorem goose_panicInLoop : Out.implOf (translateFunc src "panicInLoop") [] = .ok panicInLoop.impl := by
   kernel_rfl
 
 theorem goose_panicTwoDeep : Out.implOf (translateFunc src "panicTwoDeep") [] = .ok panicTwoDeep.impl := by
@@ -364,11 +391,23 @@ theorem goose_testOuterSeenByLiteral : Out.implOf (translateFunc src "testOuterS
 theorem goose_testDefersOnlyRecovering : Out.implOf (translateFunc src "testDefersOnlyRecovering") [] = .ok testDefersOnlyRecovering.impl := by
   kernel_rfl
 
+theorem goose_testAppendStringVar : Out.implOf (translateFunc src "testAppendStringVar") [] = .ok testAppendStringVar.impl := by
+  kernel_rfl
+
+theorem goose_testAppendStringConst : Out.implOf (translateFunc src "testAppendStringConst") [] = .ok testAppendStringConst.impl := by
+  kernel_rfl
+
+theorem goose_appendBytesOrString : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "appendBytesOrString") [«T0»] = .ok (appendBytesOrString.impl «T0») := by
+  intros; kernel_rfl
+
 theorem goose_testAppendGenericString : Out.implOf (translateFunc src "testAppendGenericString") [] = .ok testAppendGenericString.impl := by
   kernel_rfl
 
 theorem goose_testAppendGenericBytes : Out.implOf (translateFunc src "testAppendGenericBytes") [] = .ok testAppendGenericBytes.impl := by
   kernel_rfl
+
+theorem goose_copyBytesOrString : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "copyBytesOrString") [«T0»] = .ok (copyBytesOrString.impl «T0») := by
+  intros; kernel_rfl
 
 theorem goose_testIndexGenericString : Out.implOf (translateFunc src "testIndexGenericString") [] = .ok testIndexGenericString.impl := by
   kernel_rfl
@@ -409,20 +448,19 @@ theorem goose_testAddressOfLocal : Out.implOf (translateFunc src "testAddressOfL
 theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymousAssign") [] = .ok testAnonymousAssign.impl := by
   kernel_rfl
 
-/-! Not translated by Lean goose yet (437):
+/-! Not translated by Lean goose yet (424):
 * (declaration): type declaration
 * findKey: unsupported: statement *ast.RangeStmt
-* allocate: unsupported: a call of a builtin function
 * freeRange: unsupported: a loop variable that may escape
-* testAnonStructFields: unsupported: expression *ast.SelectorExpr
-* testAnonStructPointer: unsupported: expression *ast.SelectorExpr
+* testAnonStructFields: unsupported: a field or method selector
+* testAnonStructPointer: unsupported: a field or method selector
 * anonStructSameType: unsupported: expression *ast.CompositeLit
-* testAnonStructSameType: unsupported: expression *ast.SelectorExpr
+* testAnonStructSameType: unsupported: a field or method selector
 * anonStructBox: unsupported: expression *ast.FuncLit
 * (declaration): type declaration
-* testAnonStructNested: unsupported: expression *ast.SelectorExpr
-* testAnonStructArray: unsupported: expression *ast.SelectorExpr
-* testAnonStructTagged: unsupported: expression *ast.SelectorExpr
+* testAnonStructNested: unsupported: a field or method selector
+* testAnonStructArray: unsupported: a field or method selector
+* testAnonStructTagged: unsupported: a field or method selector
 * testAnonStructTagTypesEqual: unsupported: expression *ast.IndexListExpr
 * testRangeArray: unsupported: statement *ast.RangeStmt
 * testRangeArrayCopy: unsupported: expression *ast.IndexExpr
@@ -431,28 +469,23 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * testRangeArrayNilPtr: unsupported: statement *ast.RangeStmt
 * testRangeArrayBreak: unsupported: statement *ast.RangeStmt
 * (declaration): type declaration
-* testLocalType: unsupported: expression *ast.SelectorExpr
+* testLocalType: unsupported: a field or method selector
 * sumArrayLit: unsupported: statement *ast.RangeStmt
-* testSliceArrayPointer: unsupported: a call of a builtin function
+* testSliceArrayPointer: unsupported: expression *ast.IndexExpr
 * (declaration): type declaration
 * testSelectSendInterface: unsupported: expression *ast.TypeAssertExpr
-* testRangeAssignInterface: unsupported: expression *ast.SelectorExpr
+* testRangeAssignInterface: unsupported: a field or method selector
 * (declaration): type declaration
 * testBlankFieldEq: unsupported: expression *ast.CompositeLit
 * testBlankFieldMapKey: unsupported: expression *ast.IndexExpr
 * testBlankFieldIdentity: unsupported: expression *ast.CompositeLit
-* testMinUint64: unsupported: a call of a builtin function
-* testMaxUint64: unsupported: a call of a builtin function
 * (declaration): type declaration
-* testMinMaxNamed: unsupported: a call of a builtin function
-* minGeneric: unsupported: a call of a builtin function
 * (declaration): type declaration
 * (declaration): type declaration
 * adder: unsupported: expression *ast.FuncLit
 * testTypeSwitchComplex: unsupported: statement *ast.TypeSwitchStmt
 * testAssertComplexFails: unsupported: expression *ast.TypeAssertExpr
 * testComplexZeroValue: unsupported: expression *ast.IndexExpr
-* testConstantCalls: unsupported: a call of a builtin function
 * fallthroughSwitch: unsupported: statement *ast.SwitchStmt
 * testFallthroughReturn: unsupported: statement *ast.SwitchStmt
 * testBreakSwitch: unsupported: a loop variable that may escape
@@ -500,33 +533,33 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * testDeferMultipleReturn: unsupported: expression *ast.FuncLit
 * (declaration): type declaration
 * (declaration): method next
-* testSliceOperandOnce: unsupported: expression *ast.SelectorExpr
+* testSliceOperandOnce: unsupported: a field or method selector
 * testAssignLhsIndexFirst: unsupported: expression *ast.IndexExpr
 * testAssignLhsDerefFirst: unsupported: an assignment of several values to non-variables
 * testAssignLhsMapFirst: unsupported: expression *ast.IndexExpr
 * (declaration): method ch
 * (declaration): method val
-* testSelectSendOrder: unsupported: a call of a builtin function
+* testSelectSendOrder: unsupported: a field or method selector
 * (declaration): type declaration
 * testFloatIncDec: unsupported: a floating-point or complex constant
 * (declaration): type declaration
 * (declaration): method AdvanceReturn
 * (declaration): type declaration
-* failing_testFunctionOrdering: unsupported: expression *ast.SelectorExpr
+* failing_testFunctionOrdering: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): method asAny
 * (declaration): method first
 * blankFirst: unsupported: expression *ast.CompositeLit
-* testGenericBlankParams: unsupported: expression *ast.SelectorExpr
+* testGenericBlankParams: unsupported: a field or method selector
 * testGenericBlankParamsDistinct: unsupported: expression *ast.TypeAssertExpr
 * testGenericBlankReceiver: unsupported: expression *ast.TypeAssertExpr
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): method setA
 * (declaration): type declaration
-* testGenericCapturedParams: unsupported: expression *ast.SelectorExpr
+* testGenericCapturedParams: unsupported: a field or method selector
 * testGenericCapturedParamsDistinct: unsupported: expression *ast.TypeAssertExpr
 * genericSliceOfAny: unsupported: expression *ast.CompositeLit
 * genericFuncToAny: unsupported: expression *ast.FuncLit
@@ -540,26 +573,26 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * (declaration): type declaration
 * (declaration): method Name
 * (declaration): method ID
-* sameComparableObject: unsupported: expression *ast.SelectorExpr
-* sameComparableSubObject: unsupported: expression *ast.SelectorExpr
+* sameComparableObject: unsupported: a field or method selector
+* sameComparableSubObject: unsupported: a field or method selector
 * testComparableInterface: unsupported: expression *ast.CompositeLit
 * (declaration): type declaration
 * (declaration): method getV
 * (declaration): method setI
-* testGenericRenamedParams: unsupported: expression *ast.SelectorExpr
+* testGenericRenamedParams: unsupported: a field or method selector
 * testGenericRenamedParamsDistinct: unsupported: expression *ast.TypeAssertExpr
 * (declaration): var declaration
 * (declaration): function init
 * (declaration): function init
-* testInitOrder: unsupported: a call of a builtin function
+* testInitOrder: unsupported: a package-level variable
 * (declaration): function init
-* testU32Len: unsupported: a call of a builtin function
+* testU32Len: unsupported: make, new or recover
 * (declaration): type declaration
-* testU32NewtypeLen: unsupported: a call of a builtin function
+* testU32NewtypeLen: unsupported: make, new or recover
 * (declaration): type declaration
-* measureArea: unsupported: expression *ast.SelectorExpr
-* measureVolumePlusNM: unsupported: expression *ast.SelectorExpr
-* measureVolume: unsupported: expression *ast.SelectorExpr
+* measureArea: unsupported: a field or method selector
+* measureVolumePlusNM: unsupported: a field or method selector
+* measureVolume: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): method Square
 * (declaration): method Volume
@@ -578,8 +611,8 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * (declaration): type declaration
 * (declaration): method describe
 * (declaration): method sides
-* testDoublePointerInterface: unsupported: expression *ast.SelectorExpr
-* testMultipleFieldsInterface: unsupported: expression *ast.SelectorExpr
+* testDoublePointerInterface: unsupported: a field or method selector
+* testMultipleFieldsInterface: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): type declaration
@@ -588,12 +621,12 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * (declaration): type declaration
 * (declaration): method Name
 * (declaration): method Weight
-* testSharedFunctionsInterface: unsupported: expression *ast.SelectorExpr
+* testSharedFunctionsInterface: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): method Assign
 * (declaration): method GetTitle
-* testAcceptAddressInterface: unsupported: expression *ast.SelectorExpr
+* testAcceptAddressInterface: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): type declaration
@@ -605,9 +638,9 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * (declaration): type declaration
 * (declaration): method Petals
 * (declaration): method Genus
-* testPolymorphismInterface: unsupported: expression *ast.SelectorExpr
-* testEmbeddingInterface: unsupported: expression *ast.SelectorExpr
-* testDowncastInterface: unsupported: expression *ast.SelectorExpr
+* testPolymorphismInterface: unsupported: a field or method selector
+* testEmbeddingInterface: unsupported: a field or method selector
+* testDowncastInterface: unsupported: a field or method selector
 * labeledContinue: unsupported: statement *ast.LabeledStmt
 * labeledBreak: unsupported: statement *ast.LabeledStmt
 * breakLoopFromSwitch: unsupported: statement *ast.LabeledStmt
@@ -627,30 +660,30 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * sameLabelNested: unsupported: statement *ast.LabeledStmt
 * countPairs: unsupported: statement *ast.LabeledStmt
 * miniPrintf: unsupported: statement *ast.LabeledStmt
-* testsUseLocks: unsupported: expression *ast.SelectorExpr
+* testsUseLocks: unsupported: a field or method selector
 * (declaration): type declaration
-* testMutexLiteral: unsupported: expression *ast.SelectorExpr
+* testMutexLiteral: unsupported: a field or method selector
 * standardForLoop: unsupported: a loop variable that may escape
 * (declaration): type declaration
 * (declaration): method forLoopWait
 * testStandardForLoop: unsupported: expression *ast.IndexExpr
-* testForLoopWait: unsupported: expression *ast.SelectorExpr
+* testForLoopWait: unsupported: a field or method selector
 * testRangeInt: unsupported: statement *ast.RangeStmt
-* testLoopVarClosures: unsupported: a call of a builtin function
+* testLoopVarClosures: unsupported: expression *ast.IndexExpr
 * testLoopVarAddress: unsupported: expression *ast.IndexExpr
-* testLoopVarContinue: unsupported: a call of a builtin function
+* testLoopVarContinue: unsupported: expression *ast.IndexExpr
 * testLoopVarsNoPost: unsupported: expression *ast.IndexExpr
 * testRangeVarClosures: unsupported: expression *ast.IndexExpr
 * testRangeVarAddress: unsupported: expression *ast.IndexExpr
 * (declaration): type declaration
 * (declaration): method ptr
-* testRangeVarMethod: unsupported: expression *ast.SelectorExpr
+* testRangeVarMethod: unsupported: a field or method selector
 * testRangeVarShared: unsupported: expression *ast.IndexExpr
 * testLoopVarCapture: unsupported: a loop variable that may escape
 * IterateMapKeys: unsupported: statement *ast.RangeStmt
 * IterateMapValues: unsupported: statement *ast.RangeStmt
 * testIterateMap: unsupported: address of this kind of expression
-* testMapSize: unsupported: a call of a builtin function
+* testMapSize: unsupported: address of this kind of expression
 * testMapLiteralStructKey: unsupported: expression *ast.IndexExpr
 * testMapLiteralEvalOrder: unsupported: statement *ast.RangeStmt
 * (declaration): type declaration
@@ -677,21 +710,21 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * (declaration): type declaration
 * testMethodSetPromotedFromPointer: unsupported: expression *ast.TypeAssertExpr
 * (declaration): type declaration
-* testMethodSetPromotedFromInterface: unsupported: expression *ast.SelectorExpr
-* testMethodSetUnnamedStruct: unsupported: expression *ast.SelectorExpr
+* testMethodSetPromotedFromInterface: unsupported: a field or method selector
+* testMethodSetUnnamedStruct: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): method Get
 * (declaration): method Set
 * testMethodSetEmbeddedInterface: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetInterfaceToInterface: unsupported: expression *ast.SelectorExpr
+* testMethodSetInterfaceToInterface: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): method Get
 * testMethodSetGeneric: unsupported: expression *ast.TypeAssertExpr
 * (declaration): type declaration
-* testMethodSetPromotedGeneric: unsupported: expression *ast.SelectorExpr
+* testMethodSetPromotedGeneric: unsupported: a field or method selector
 * (declaration): type declaration
-* testMethodSetPromotedGenericPointer: unsupported: expression *ast.SelectorExpr
+* testMethodSetPromotedGenericPointer: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): method hidden
 * testMethodSetUnexported: unsupported: expression *ast.TypeAssertExpr
@@ -702,16 +735,15 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * (declaration): method Set
 * testMethodSetRenamedParams: unsupported: expression *ast.TypeAssertExpr
 * testMultipleAssignToMap: unsupported: expression *ast.IndexExpr
-* testNilDefault: unsupported: a call of a builtin function
-* testNilVal: unsupported: a call of a builtin function
-* testCompareSliceToNil: unsupported: a call of a builtin function
-* testComparePointerToNil: unsupported: a call of a builtin function
-* testCompareNilToNil: unsupported: a call of a builtin function
-* testComparePointerWrappedToNil: unsupported: a call of a builtin function
+* testNilDefault: unsupported: make, new or recover
+* testNilVal: unsupported: make, new or recover
+* testCompareSliceToNil: unsupported: make, new or recover
+* testComparePointerToNil: unsupported: make, new or recover
+* testCompareNilToNil: unsupported: make, new or recover
+* testComparePointerWrappedToNil: unsupported: make, new or recover
 * testInterfaceNilWithType: unsupported: assignability to or from an interface
-* shouldPanic: unsupported: a call of a builtin function
-* recoverPanicNil: unsupported: a call of a builtin function
-* testLinearize: unsupported: expression *ast.SelectorExpr
+* recoverPanicNil: unsupported: statement *ast.DeferStmt
+* testLinearize: unsupported: a field or method selector
 * countTo: unsupported: expression *ast.FuncLit
 * pairsTo: unsupported: expression *ast.FuncLit
 * times: unsupported: expression *ast.FuncLit
@@ -721,7 +753,6 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * namedResultRangeFunc: unsupported: statement *ast.RangeStmt
 * shadowedResultRangeFunc: unsupported: statement *ast.RangeStmt
 * blankResultRangeFunc: unsupported: statement *ast.RangeStmt
-* panicAfterYield: unsupported: a call of a builtin function
 * unnamedResultRangeFuncRecover: unsupported: statement *ast.RangeStmt
 * unnamedResultsRangeFunc: unsupported: statement *ast.RangeStmt
 * testRangeFuncSum: unsupported: statement *ast.RangeStmt
@@ -731,7 +762,7 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * testRangeFuncBreakInSwitch: unsupported: statement *ast.RangeStmt
 * testRangeFuncAssign: unsupported: statement *ast.RangeStmt
 * testRangeFuncLoopVars: unsupported: expression *ast.IndexExpr
-* testRangeFuncDefer: unsupported: a call of a builtin function
+* testRangeFuncDefer: unsupported: expression *ast.IndexExpr
 * testRangeFuncPanic: unsupported: statement *ast.RangeStmt
 * testRangeFuncIterSeq: unsupported: statement *ast.RangeStmt
 * (declaration): type declaration
@@ -747,60 +778,55 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * testRangeStringAssign: unsupported: statement *ast.RangeStmt
 * testRangeStringEvalOnce: unsupported: statement *ast.RangeStmt
 * countRune: unsupported: statement *ast.RangeStmt
-* recoverNamed: unsupported: a call of a builtin function
-* panicInLoop: unsupported: a call of a builtin function
+* recoverNamed: unsupported: statement *ast.DeferStmt
 * catchTwoDeep: unsupported: statement *ast.DeferStmt
-* panicUnrecovered: unsupported: a call of a builtin function
+* panicUnrecovered: unsupported: statement *ast.DeferStmt
 * (declaration): type declaration
 * (declaration): method catch
-* methodRecover: unsupported: a call of a builtin function
+* methodRecover: unsupported: statement *ast.DeferStmt
 * catchTop: unsupported: assignability to or from an interface
-* topRecover: unsupported: a call of a builtin function
+* topRecover: unsupported: statement *ast.DeferStmt
 * (declaration): method catchAndRepanic
-* repanicInner: unsupported: a call of a builtin function
+* repanicInner: unsupported: statement *ast.DeferStmt
 * repanic: unsupported: statement *ast.DeferStmt
 * (declaration): method catchTwice
-* twoCells: unsupported: a call of a builtin function
-* catchNil: unsupported: a call of a builtin function
+* twoCells: unsupported: statement *ast.DeferStmt
+* catchNil: unsupported: make, new or recover
 * recoverNotPanicking: unsupported: statement *ast.DeferStmt
-* outerSeenByLiteral: unsupported: a call of a builtin function
+* outerSeenByLiteral: unsupported: statement *ast.DeferStmt
 * defersOnlyRecovering: unsupported: statement *ast.DeferStmt
 * (declaration): type declaration
-* CheckTrue: unsupported: expression *ast.SelectorExpr
-* CheckFalse: unsupported: expression *ast.SelectorExpr
-* testShortcircuitAndTF: unsupported: expression *ast.SelectorExpr
-* testShortcircuitAndFT: unsupported: expression *ast.SelectorExpr
-* testShortcircuitOrTF: unsupported: expression *ast.SelectorExpr
-* testShortcircuitOrFT: unsupported: expression *ast.SelectorExpr
+* CheckTrue: unsupported: a field or method selector
+* CheckFalse: unsupported: a field or method selector
+* testShortcircuitAndTF: unsupported: a field or method selector
+* testShortcircuitAndFT: unsupported: a field or method selector
+* testShortcircuitOrTF: unsupported: a field or method selector
+* testShortcircuitOrFT: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): method Advance
-* testSliceOps: unsupported: a call of a builtin function
+* testSliceOps: unsupported: expression *ast.IndexExpr
 * testSliceCapacityOps: unsupported: expression *ast.IndexExpr
 * testOverwriteArray: unsupported: expression *ast.IndexExpr
 * testSliceLiteral: unsupported: expression *ast.IndexExpr
 * testSliceAppend: unsupported: expression *ast.IndexExpr
 * testSliceRef: unsupported: expression *ast.IndexExpr
-* testAppendStringVar: unsupported: a call of a builtin function
-* testAppendStringConst: unsupported: a call of a builtin function
-* appendBytesOrString: unsupported: a call of a builtin function
 * (declaration): type declaration
-* testAppendNilNamed: unsupported: a call of a builtin function
-* testCopyStringVar: unsupported: a call of a builtin function
-* testCopyStringConst: unsupported: a call of a builtin function
+* testAppendNilNamed: unsupported: expression *ast.IndexExpr
+* testCopyStringVar: unsupported: make, new or recover
+* testCopyStringConst: unsupported: make, new or recover
 * testCopyStringShortDst: unsupported: expression *ast.IndexExpr
-* copyBytesOrString: unsupported: a call of a builtin function
-* testCopyGenericString: unsupported: a call of a builtin function
-* testCopyGenericBytes: unsupported: a call of a builtin function
+* testCopyGenericString: unsupported: make, new or recover
+* testCopyGenericBytes: unsupported: make, new or recover
 * indexBytesOrString: unsupported: expression *ast.IndexExpr
 * (declaration): type declaration
 * testIndexGenericBytes: unsupported: expression *ast.IndexExpr
 * testIndexGenericNamedBytes: unsupported: address of this kind of expression
-* testSliceNonIntBounds: unsupported: a call of a builtin function
+* testSliceNonIntBounds: unsupported: expression *ast.IndexExpr
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): method mutate
 * (declaration): method mutateBar
-* testFooBarMutation: unsupported: expression *ast.SelectorExpr
+* testFooBarMutation: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): type declaration
 * NewS: unsupported: address of this kind of expression
@@ -809,19 +835,19 @@ theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymous
 * (declaration): method readBVal
 * (declaration): method updateBValX
 * (declaration): method negateC
-* testStructUpdates: unsupported: expression *ast.SelectorExpr
-* testNestedStructUpdates: unsupported: expression *ast.SelectorExpr
-* testStructConstructions: unsupported: a call of a builtin function
-* testIncompleteStruct: unsupported: expression *ast.SelectorExpr
+* testStructUpdates: unsupported: a field or method selector
+* testNestedStructUpdates: unsupported: a field or method selector
+* testStructConstructions: unsupported: make, new or recover
+* testIncompleteStruct: unsupported: a field or method selector
 * (declaration): type declaration
-* testStoreInStructVar: unsupported: expression *ast.SelectorExpr
-* testStoreInStructPointerVar: unsupported: expression *ast.SelectorExpr
-* testStoreComposite: unsupported: expression *ast.SelectorExpr
-* testStoreSlice: unsupported: a call of a builtin function
+* testStoreInStructVar: unsupported: a field or method selector
+* testStoreInStructPointerVar: unsupported: a field or method selector
+* testStoreComposite: unsupported: a field or method selector
+* testStoreSlice: unsupported: make, new or recover
 * (declaration): type declaration
-* testStructFieldFunc: unsupported: expression *ast.SelectorExpr
+* testStructFieldFunc: unsupported: a field or method selector
 * (declaration): type declaration
-* testStructFieldThroughAlias: unsupported: expression *ast.SelectorExpr
+* testStructFieldThroughAlias: unsupported: a field or method selector
 * testSwitchVal: unsupported: statement *ast.SwitchStmt
 * testSwitchMultiple: unsupported: statement *ast.SwitchStmt
 * testSwitchDefaultTrue: unsupported: statement *ast.SwitchStmt

@@ -54,6 +54,7 @@ def GoType.denote : GoType → go.GoType
   | .slice e => .SliceType (GoType.denote e)
   | .map k e => .MapType (GoType.denote k) (GoType.denote e)
   | .chan d e => .ChannelType d.denote (GoType.denote e)
+  | .alias _ t => GoType.denote t
 def GoType.denoteList : List GoType → List go.GoType
   | [] => []
   | t :: ts => GoType.denote t :: GoType.denoteList ts
@@ -143,13 +144,34 @@ end
 
 end vals
 
-/-- What a package's translation says about its functions: the function named `f` of
-package `p` resolves, at every list of type arguments of its arity, to its `impl`'s
+/-- The denotation of the `impl` of the function `name` of `p` at the type arguments `tys`, if
+`p` translates a function of that name with that many type parameters. -/
+def Package.implOf [GooseExts] [GoGlobalContext] (p : Package) (name : String)
+    (tys : List go.GoType) : Option val :=
+  (p.func? name).bind fun f =>
+    if tys.length == f.typeParams.length then some (f.impl.denote tys) else none
+
+/-- What a package's translation says about its functions: the function named `name` of
+package `p` resolves, at each list of type arguments of its arity, to its `impl`'s
 denotation. -/
 def Package.FuncsUnfold [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions]
     (p : Package) : Prop :=
-  ∀ f ∈ p.funcs, ∀ tys : List go.GoType, tys.length = f.typeParams.length →
-    FuncUnfold (goStr (p.path ++ "." ++ f.name)) tys (f.impl.denote tys)
+  ∀ (name : String) (tys : List go.GoType) (v : val), p.implOf name tys = some v →
+    FuncUnfold (goStr (p.path ++ "." ++ name)) tys v
+
+/-- The package's `initialize'` (`finalExtraDecls`): under `package.init`, which runs it at
+most once, run the initialization of each import (`importInits`, in the order of
+`p.imports`), the last one first, as goose does. (So far a package Lean goose translates has
+no package variables or `init` functions.) -/
+def initPackage [GooseExts] [GoGlobalContext] (pkgId : GoString) (importInits : List val) :
+    val :=
+  let doE (e : Perennial.Expr) : Perennial.Expr := .App (.Val Perennial.doExecute) e
+  let seqE (e : Perennial.Expr) : Option Perennial.Expr → Perennial.Expr
+    | none => e
+    | some k => .App (.App (.Val Perennial.exceptionSeq) (Lam BAnon k)) e
+  let body := importInits.foldl (fun e v => some (seqE (doE (.App (.Val v) (.Val #()))) e)) none
+  LamV BAnon (.App (.Val (package.init pkgId))
+    (Lam BAnon (.App (.Val Perennial.exceptionDo) (body.getD (doE (.Val #()))))))
 
 /-- The denotation of a translated function's `impl` at the type arguments `tys`. -/
 def implOf [GooseExts] [GoGlobalContext] (f : Except String Func) (tys : List go.GoType) :

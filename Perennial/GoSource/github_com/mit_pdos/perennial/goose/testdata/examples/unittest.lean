@@ -481,9 +481,9 @@ def decl43 : Decl :=
   body := (some [
 (.varDecl [(.varSpec [(.ident "mu" (.localVar true) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .novalue })] [])]),
 (.assign [(.ident "mu" (.localVar false) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .variable })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.named "sync" "Mutex" [])] false [(.pointer (.named "sync" "Mutex" []))]), mode := .builtin }) [(.typeExpr { ty := (.named "sync" "Mutex" []), mode := .typexpr })] false { ty := (.pointer (.named "sync" "Mutex" [])), mode := .value })]),
-(.define [(.ident "cond1" (.localVar true) { ty := (.pointer (.named "sync" "Cond" [])), mode := .novalue })] [(.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.named "sync" "Locker" [])] false [(.pointer (.named "sync" "Cond" []))]), mode := .value }) [(.ident "mu" (.localVar false) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .variable })] false { ty := (.pointer (.named "sync" "Cond" [])), mode := .value })]),
+(.define [(.ident "cond1" (.localVar true) { ty := (.pointer (.named "sync" "Cond" [])), mode := .novalue })] [(.call (.selector (.ident "sync" (.pkgName "sync") { ty := (.unsupported "invalid type"), mode := .novalue }) "NewCond" (.func "sync" []) { ty := (.func [(.named "sync" "Locker" [])] false [(.pointer (.named "sync" "Cond" []))]), mode := .value }) [(.ident "mu" (.localVar false) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .variable })] false { ty := (.pointer (.named "sync" "Cond" [])), mode := .value })]),
 (.assign [(.ident "mu" (.localVar false) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .variable })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.named "sync" "Mutex" [])] false [(.pointer (.named "sync" "Mutex" []))]), mode := .builtin }) [(.typeExpr { ty := (.named "sync" "Mutex" []), mode := .typexpr })] false { ty := (.pointer (.named "sync" "Mutex" [])), mode := .value })]),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "condvar.go:5:1" })
 
 def decl44 : Decl :=
@@ -787,7 +787,7 @@ def decl80 : Decl :=
   results := []
   body := (some [
 (.define [(.ident "n" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "numWrapper" []), mode := .novalue })] [(.call (.typeExpr { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "numWrapper" []), mode := .typexpr }) [(.basicLit { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "numWrapper" []), mode := .constant, val := some (.int (0)) })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "numWrapper" []), mode := .constant, val := some (.int (0)) })]),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "conversions.go:52:1" })
 
 def decl81 : Decl :=
@@ -945,7 +945,7 @@ def decl92 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
-(.define [(.ident "r" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })]),
+(.define [(.ident "r" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.selector (.ident "primitive" (.pkgName "github.com/goose-lang/primitive") { ty := (.unsupported "invalid type"), mode := .novalue }) "RandomUint64" (.func "github.com/goose-lang/primitive" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })]),
 (.ret [(.ident "r" (.localVar false) { ty := (.basic .uint64), mode := .variable })])])
   pos := "data_structures.go:62:1" })
 
@@ -1003,11 +1003,11 @@ def decl103 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.define [(.ident "x" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .string), mode := .variable })]),
-(.assign [(.ident "x" (.localVar false) { ty := (.basic .string), mode := .variable })] [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .string), mode := .variable })]),
-(.assign [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 49]) })]),
+(.define [(.ident "x" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.unsupported "a field or method selector" { ty := (.basic .string), mode := .variable })]),
+(.assign [(.ident "x" (.localVar false) { ty := (.basic .string), mode := .variable })] [(.unsupported "a field or method selector" { ty := (.basic .string), mode := .variable })]),
+(.assign [(.unsupported "a field or method selector" { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 49]) })]),
 (.define [(.ident "y" (.localVar true) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "embedD" [])), mode := .novalue })] [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "embedD" []), mode := .value }) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "embedD" [])), mode := .value })]),
-(.assign [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 50]) })]),
+(.assign [(.unsupported "a field or method selector" { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 50]) })]),
 (.ret [(.ident "x" (.localVar false) { ty := (.basic .string), mode := .variable })])])
   pos := "embedded.go:43:1" })
 
@@ -1019,8 +1019,8 @@ def decl104 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.define [(.ident "x" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .string), mode := .value })]),
-(.assign [(.ident "x" (.localVar false) { ty := (.basic .string), mode := .variable })] [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .string), mode := .variable })]),
+(.define [(.ident "x" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.unsupported "a field or method selector" { ty := (.basic .string), mode := .value })]),
+(.assign [(.ident "x" (.localVar false) { ty := (.basic .string), mode := .variable })] [(.unsupported "a field or method selector" { ty := (.basic .string), mode := .variable })]),
 (.ret [(.ident "x" (.localVar false) { ty := (.basic .string), mode := .variable })])])
   pos := "embedded.go:54:1" })
 
@@ -1032,7 +1032,7 @@ def decl105 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ret [(.binary .eql (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) { ty := (.basic .bool), mode := .value })])])
+(.ret [(.binary .eql (.call (.unsupported "a field or method selector" { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) (.call (.unsupported "a field or method selector" { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) { ty := (.basic .bool), mode := .value })])])
   pos := "embedded.go:60:1" })
 
 def decl106 : Decl :=
@@ -1043,8 +1043,8 @@ def decl106 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value })),
-(.ret [(.binary .eql (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) { ty := (.basic .bool), mode := .value })])])
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value })),
+(.ret [(.binary .eql (.call (.unsupported "a field or method selector" { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) (.call (.unsupported "a field or method selector" { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) { ty := (.basic .bool), mode := .value })])])
   pos := "embedded.go:64:1" })
 
 def decl107 : Decl :=
@@ -1468,7 +1468,7 @@ def decl158 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "interfaces.go:18:1" })
 
 def decl159 : Decl :=
@@ -1495,8 +1495,8 @@ def decl160 : Decl :=
 (.expr (.call (.ident "fooConsumer" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" []) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "Fooer" [])] false []), mode := .value }) [(.ident "c" (.localVar false) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "concreteFooer" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.varDecl [(.varSpec [(.ident "f" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "Fooer" []), mode := .novalue })] [(.ident "c" (.localVar false) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "concreteFooer" [])), mode := .variable })])]),
 (.expr (.call (.ident "fooConsumer" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" []) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "Fooer" [])] false []), mode := .value }) [(.ident "f" (.localVar false) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "Fooer" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "interfaces.go:27:1" })
 
 def decl161 : Decl :=
@@ -1524,7 +1524,7 @@ def decl162 : Decl :=
   variadic := true
   results := []
   body := (some [
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "interfaces.go:51:1" })
 
 def decl163 : Decl :=
@@ -1653,8 +1653,8 @@ def decl176 : Decl :=
 (.define [(.ident "a" (.localVar true) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "concrete1" [])), mode := .novalue })] [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "concrete1" []), mode := .value }) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "concrete1" [])), mode := .value })]),
 (.varDecl [(.varSpec [(.ident "p" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "PointerInterface" []), mode := .novalue })] [(.ident "a" (.localVar false) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "concrete1" [])), mode := .variable })])]),
 (.varDecl [(.varSpec [(.ident "f" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "Fooer" []), mode := .novalue })] [(.star (.ident "a" (.localVar false) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "concrete1" [])), mode := .variable }) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "concrete1" []), mode := .variable })])]),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "interfaces.go:112:1" })
 
 def decl177 : Decl :=
@@ -1771,8 +1771,8 @@ def decl189 : Decl :=
   results := []
   body := (some [
 (.define [(.ident "m" (.localVar true) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.named "sync" "Mutex" [])] false [(.pointer (.named "sync" "Mutex" []))]), mode := .builtin }) [(.typeExpr { ty := (.named "sync" "Mutex" []), mode := .typexpr })] false { ty := (.pointer (.named "sync" "Mutex" [])), mode := .value })]),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "locks.go:5:1" })
 
 def decl190 : Decl :=
@@ -1784,11 +1784,11 @@ def decl190 : Decl :=
   results := []
   body := (some [
 (.define [(.ident "m" (.localVar true) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.named "sync" "Mutex" [])] false [(.pointer (.named "sync" "Mutex" []))]), mode := .builtin }) [(.typeExpr { ty := (.named "sync" "Mutex" []), mode := .typexpr })] false { ty := (.pointer (.named "sync" "Mutex" [])), mode := .value })]),
-(.define [(.ident "c" (.localVar true) { ty := (.pointer (.named "sync" "Cond" [])), mode := .novalue })] [(.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.named "sync" "Locker" [])] false [(.pointer (.named "sync" "Cond" []))]), mode := .value }) [(.ident "m" (.localVar false) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .variable })] false { ty := (.pointer (.named "sync" "Cond" [])), mode := .value })]),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.define [(.ident "c" (.localVar true) { ty := (.pointer (.named "sync" "Cond" [])), mode := .novalue })] [(.call (.selector (.ident "sync" (.pkgName "sync") { ty := (.unsupported "invalid type"), mode := .novalue }) "NewCond" (.func "sync" []) { ty := (.func [(.named "sync" "Locker" [])] false [(.pointer (.named "sync" "Cond" []))]), mode := .value }) [(.ident "m" (.localVar false) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .variable })] false { ty := (.pointer (.named "sync" "Cond" [])), mode := .value })]),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "locks.go:11:1" })
 
 def decl191 : Decl :=
@@ -1802,9 +1802,9 @@ def decl192 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.slice (.interface [] []))] true []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 97, 114, 116, 105, 110, 103, 32, 102, 117, 110, 99, 116, 105, 111, 110]) })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.basic .string), (.slice (.interface [] []))] true []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 108, 108, 101, 100, 32, 119, 105, 116, 104, 32, 37, 100]) }), (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.slice (.interface [] []))] true []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [101, 110, 100, 105, 110, 103, 32, 102, 117, 110, 99, 116, 105, 111, 110]) })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.selector (.ident "log" (.pkgName "log") { ty := (.unsupported "invalid type"), mode := .novalue }) "Println" (.func "log" []) { ty := (.func [(.slice (.interface [] []))] true []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 97, 114, 116, 105, 110, 103, 32, 102, 117, 110, 99, 116, 105, 111, 110]) })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.selector (.ident "log" (.pkgName "log") { ty := (.unsupported "invalid type"), mode := .novalue }) "Printf" (.func "log" []) { ty := (.func [(.basic .string), (.slice (.interface [] []))] true []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 108, 108, 101, 100, 32, 119, 105, 116, 104, 32, 37, 100]) }), (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.selector (.ident "log" (.pkgName "log") { ty := (.unsupported "invalid type"), mode := .novalue }) "Println" (.func "log" []) { ty := (.func [(.slice (.interface [] []))] true []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [101, 110, 100, 105, 110, 103, 32, 102, 117, 110, 99, 116, 105, 111, 110]) })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })])])
   pos := "log_debugging.go:5:1" })
 
@@ -1816,7 +1816,7 @@ def decl193 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.slice (.interface [] []))] true []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 111, 105, 110, 103, 32, 110, 111, 116, 104, 105, 110, 103]) })] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.selector (.ident "log" (.pkgName "log") { ty := (.unsupported "invalid type"), mode := .novalue }) "Println" (.func "log" []) { ty := (.func [(.slice (.interface [] []))] true []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 111, 105, 110, 103, 32, 110, 111, 116, 104, 105, 110, 103]) })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "log_debugging.go:12:1" })
 
 def decl194 : Decl :=
@@ -2100,7 +2100,7 @@ def decl216 : Decl :=
   results := []
   body := (some [
 (.define [(.ident "x" (.localVar true) { ty := (.map (.basic .uint64) (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "mapElem" []))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.map (.basic .uint64) (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "mapElem" [])))] false [(.map (.basic .uint64) (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "mapElem" [])))]), mode := .builtin }) [(.typeExpr { ty := (.map (.basic .uint64) (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "mapElem" []))), mode := .typexpr })] false { ty := (.map (.basic .uint64) (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "mapElem" []))), mode := .value })]),
-(.assign [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) })])])
+(.assign [(.unsupported "a field or method selector" { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) })])])
   pos := "maps.go:45:1" })
 
 def decl217 : Decl :=
@@ -2546,7 +2546,7 @@ def decl264 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "p" (.localVar true) { ty := (.named "github.com/goose-lang/primitive" "ProphId" []), mode := .novalue })] [(.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false [(.named "github.com/goose-lang/primitive" "ProphId" [])]), mode := .value }) [] false { ty := (.named "github.com/goose-lang/primitive" "ProphId" []), mode := .value })]),
+(.define [(.ident "p" (.localVar true) { ty := (.named "github.com/goose-lang/primitive" "ProphId" []), mode := .novalue })] [(.call (.selector (.ident "primitive" (.pkgName "github.com/goose-lang/primitive") { ty := (.unsupported "invalid type"), mode := .novalue }) "NewProph" (.func "github.com/goose-lang/primitive" []) { ty := (.func [] false [(.named "github.com/goose-lang/primitive" "ProphId" [])]), mode := .value }) [] false { ty := (.named "github.com/goose-lang/primitive" "ProphId" []), mode := .value })]),
 (.assign [(.ident "p" (.localVar false) { ty := (.named "github.com/goose-lang/primitive" "ProphId" []), mode := .variable })] [(.ident "p" (.localVar false) { ty := (.named "github.com/goose-lang/primitive" "ProphId" []), mode := .variable })])])
   pos := "proph.go:8:1" })
 
@@ -2564,11 +2564,11 @@ def decl267 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "p" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/proph" "ProphId" []), mode := .novalue })] [(.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false [(.named "github.com/mit-pdos/perennial/proph" "ProphId" [])]), mode := .value }) [] false { ty := (.named "github.com/mit-pdos/perennial/proph" "ProphId" []), mode := .value })]),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.basic .bool)] false []), mode := .value }) [(.binary .eql (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) { ty := (.basic .bool), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.basic .uint64)] false []), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.interface [] [])] false []), mode := .value }) [(.unsupported "expression *ast.CompositeLit" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "prophEvent" []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.interface [] [])] false []), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
+(.define [(.ident "p" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/proph" "ProphId" []), mode := .novalue })] [(.call (.selector (.ident "proph" (.pkgName "github.com/mit-pdos/perennial/proph") { ty := (.unsupported "invalid type"), mode := .novalue }) "NewProph" (.func "github.com/mit-pdos/perennial/proph" []) { ty := (.func [] false [(.named "github.com/mit-pdos/perennial/proph" "ProphId" [])]), mode := .value }) [] false { ty := (.named "github.com/mit-pdos/perennial/proph" "ProphId" []), mode := .value })]),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.basic .bool)] false []), mode := .value }) [(.binary .eql (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) { ty := (.basic .bool), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.basic .uint64)] false []), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.interface [] [])] false []), mode := .value }) [(.unsupported "expression *ast.CompositeLit" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "prophEvent" []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.interface [] [])] false []), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "proph.go:24:1" })
 
 def decl268 : Decl :=
@@ -2587,7 +2587,7 @@ def decl269 : Decl :=
 (.assign [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (3)) })]),
 (.varDecl [(.varSpec [(.ident "z" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "composite" []), mode := .novalue })] [(.unsupported "expression *ast.CompositeLit" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "composite" []), mode := .value })])]),
 (.assign [(.ident "z" (.localVar false) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "composite" []), mode := .variable })] [(.unsupported "expression *ast.CompositeLit" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "composite" []), mode := .value })]),
-(.assign [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })] [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .uint64), mode := .variable })])])
+(.assign [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })] [(.unsupported "a field or method selector" { ty := (.basic .uint64), mode := .variable })])])
   pos := "reassign.go:8:1" })
 
 def decl270 : Decl :=
@@ -2630,7 +2630,7 @@ def decl277 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "f" (.localVar true) { ty := (.func [(.basic .uint8), (.basic .string)] false []), mode := .novalue })] [(.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.basic .uint8), (.basic .string)] false []), mode := .value })]),
+(.define [(.ident "f" (.localVar true) { ty := (.func [(.basic .uint8), (.basic .string)] false []), mode := .novalue })] [(.unsupported "a field or method selector" { ty := (.func [(.basic .uint8), (.basic .string)] false []), mode := .value })]),
 (.unsupported "statement *ast.DeferStmt"),
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112]) })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "recover_deferred.go:56:1" })
@@ -2658,7 +2658,7 @@ def decl280 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.basic .uint8), (.basic .string)] false []), mode := .value }) [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (118)) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [83, 116, 114, 105, 110, 103]) })] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.basic .uint8), (.basic .string)] false []), mode := .value }) [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (118)) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [83, 116, 114, 105, 110, 103]) })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "recover_deferred.go:73:1" })
 
 def decl281 : Decl :=
@@ -2730,7 +2730,7 @@ def decl290 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.slice (.interface [] []))] true [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 108, 97, 104]) })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value }))])
+(.expr (.call (.selector (.ident "xfmt" (.pkgName "fmt") { ty := (.unsupported "invalid type"), mode := .novalue }) "Print" (.func "fmt" []) { ty := (.func [(.slice (.interface [] []))] true [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 108, 97, 104]) })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value }))])
   pos := "renamedImport.go:7:1" })
 
 def decl291 : Decl :=
@@ -2881,7 +2881,7 @@ def decl302 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .int32) }]
   body := (some [
-(.ret [(.binary .add (.unsupported "expression *ast.SelectorExpr" { ty := (.basic .int32), mode := .variable }) (.call (.typeExpr { ty := (.basic .int32), mode := .typexpr }) [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .int32), mode := .value }) { ty := (.basic .int32), mode := .value })])])
+(.ret [(.binary .add (.unsupported "a field or method selector" { ty := (.basic .int32), mode := .variable }) (.call (.typeExpr { ty := (.basic .int32), mode := .typexpr }) [(.unsupported "a field or method selector" { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .int32), mode := .value }) { ty := (.basic .int32), mode := .value })])])
   pos := "rune.go:18:1" })
 
 def decl303 : Decl :=
@@ -2955,9 +2955,9 @@ def decl311 : Decl :=
 (.define [(.ident "l" (.localVar true) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.named "sync" "Mutex" [])] false [(.pointer (.named "sync" "Mutex" []))]), mode := .builtin }) [(.typeExpr { ty := (.named "sync" "Mutex" []), mode := .typexpr })] false { ty := (.pointer (.named "sync" "Mutex" [])), mode := .value })]),
 (.define [(.ident "v" (.localVar true) { ty := (.pointer (.basic .uint64)), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.basic .uint64)] false [(.pointer (.basic .uint64))]), mode := .builtin }) [(.typeExpr { ty := (.basic .uint64), mode := .typexpr })] false { ty := (.pointer (.basic .uint64)), mode := .value })]),
 (.unsupported "statement *ast.GoStmt"),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.assign [(.star (.ident "v" (.localVar false) { ty := (.pointer (.basic .uint64)), mode := .variable }) { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) })]),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "spawn.go:10:1" })
 
 def decl312 : Decl :=
@@ -3048,7 +3048,7 @@ def decl321 : Decl :=
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.define [(.ident "c" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "Point" []), mode := .novalue })] [(.unsupported "expression *ast.CompositeLit" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "Point" []), mode := .value })]),
-(.define [(.ident "r" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (4)) })] false { ty := (.basic .uint64), mode := .value })]),
+(.define [(.ident "r" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.unsupported "a field or method selector" { ty := (.func [(.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (4)) })] false { ty := (.basic .uint64), mode := .value })]),
 (.ret [(.ident "r" (.localVar false) { ty := (.basic .uint64), mode := .variable })])])
   pos := "struct_method.go:18:1" })
 
@@ -3060,7 +3060,7 @@ def decl322 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
-(.define [(.ident "r" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (4)) })] false { ty := (.basic .uint64), mode := .value })]),
+(.define [(.ident "r" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.unsupported "a field or method selector" { ty := (.func [(.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (4)) })] false { ty := (.basic .uint64), mode := .value })]),
 (.ret [(.ident "r" (.localVar false) { ty := (.basic .uint64), mode := .variable })])])
   pos := "struct_method.go:24:1" })
 
@@ -3111,7 +3111,7 @@ def decl333 : Decl :=
   results := [{ name := "_", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "TwoInts" [])) }]
   body := (some [
 (.varDecl [(.varSpec [(.ident "s" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "S" []), mode := .novalue })] [])]),
-(.ret [(.unary .addr (.unsupported "expression *ast.SelectorExpr" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "TwoInts" []), mode := .variable }) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "TwoInts" [])), mode := .value })])])
+(.ret [(.unary .addr (.unsupported "a field or method selector" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "TwoInts" []), mode := .variable }) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "TwoInts" [])), mode := .value })])])
   pos := "struct_pointers.go:46:1" })
 
 def decl334 : Decl :=
@@ -3123,8 +3123,8 @@ def decl334 : Decl :=
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "S" []) }]
   body := (some [
 (.varDecl [(.varSpec [(.ident "s" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "S" []), mode := .novalue })] [])]),
-(.assign [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) })]),
-(.assign [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })]),
+(.assign [(.unsupported "a field or method selector" { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) })]),
+(.assign [(.unsupported "a field or method selector" { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })]),
 (.ret [(.ident "s" (.localVar false) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "S" []), mode := .variable })])])
   pos := "struct_pointers.go:54:1" })
 
@@ -3159,8 +3159,8 @@ def decl337 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "synchronization.go:6:1" })
 
 def decl338 : Decl :=
@@ -3183,7 +3183,7 @@ def decl339 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.expr (.call (.unsupported "expression *ast.SelectorExpr" { ty := (.func [(.basic .uint64)] false []), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1000)) })] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.selector (.ident "primitive" (.pkgName "github.com/goose-lang/primitive") { ty := (.unsupported "invalid type"), mode := .novalue }) "Sleep" (.func "github.com/goose-lang/primitive" []) { ty := (.func [(.basic .uint64)] false []), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1000)) })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "time.go:5:1" })
 
 def decl340 : Decl :=
@@ -3252,7 +3252,7 @@ def decl351 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
-(.ret [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .uint64), mode := .variable })])])
+(.ret [(.unsupported "a field or method selector" { ty := (.basic .uint64), mode := .variable })])])
   pos := "type_alias.go:22:1" })
 
 def decl352 : Decl :=
@@ -3263,7 +3263,7 @@ def decl352 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
-(.ret [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .uint64), mode := .variable })])])
+(.ret [(.unsupported "a field or method selector" { ty := (.basic .uint64), mode := .variable })])])
   pos := "type_alias.go:26:1" })
 
 def decl353 : Decl :=
@@ -3277,7 +3277,7 @@ def decl354 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
-(.ret [(.unsupported "expression *ast.SelectorExpr" { ty := (.basic .uint64), mode := .variable })])])
+(.ret [(.unsupported "a field or method selector" { ty := (.basic .uint64), mode := .variable })])])
   pos := "type_alias.go:32:1" })
 
 def decl355 : Decl :=
@@ -3503,7 +3503,7 @@ def typeDecls : List TypeDecl := [
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest"
   name := "unittest"
-  imports := ["fmt", "github.com/goose-lang/primitive", "github.com/goose-lang/std", "github.com/mit-pdos/perennial/proph", "log", "sync"]
+  imports := [{ path := "fmt", name := "fmt" }, { path := "sync", name := "sync" }, { path := "github.com/goose-lang/primitive", name := "primitive" }, { path := "log", name := "log" }, { path := "github.com/goose-lang/std", name := "std" }, { path := "github.com/mit-pdos/perennial/proph", name := "proph" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131, decl132, decl133, decl134, decl135, decl136, decl137, decl138, decl139, decl140, decl141, decl142, decl143, decl144, decl145, decl146, decl147, decl148, decl149, decl150, decl151, decl152, decl153, decl154, decl155, decl156, decl157, decl158, decl159, decl160, decl161, decl162, decl163, decl164, decl165, decl166, decl167, decl168, decl169, decl170, decl171, decl172, decl173, decl174, decl175, decl176, decl177, decl178, decl179, decl180, decl181, decl182, decl183, decl184, decl185, decl186, decl187, decl188, decl189, decl190, decl191, decl192, decl193, decl194, decl195, decl196, decl197, decl198, decl199, decl200, decl201, decl202, decl203, decl204, decl205, decl206, decl207, decl208, decl209, decl210, decl211, decl212, decl213, decl214, decl215, decl216, decl217, decl218, decl219, decl220, decl221, decl222, decl223, decl224, decl225, decl226, decl227, decl228, decl229, decl230, decl231, decl232, decl233, decl234, decl235, decl236, decl237, decl238, decl239, decl240, decl241, decl242, decl243, decl244, decl245, decl246, decl247, decl248, decl249, decl250, decl251, decl252, decl253, decl254, decl255, decl256, decl257, decl258, decl259, decl260, decl261, decl262, decl263, decl264, decl265, decl266, decl267, decl268, decl269, decl270, decl271, decl272, decl273, decl274, decl275, decl276, decl277, decl278, decl279, decl280, decl281, decl282, decl283, decl284, decl285, decl286, decl287, decl288, decl289, decl290, decl291, decl292, decl293, decl294, decl295, decl296, decl297, decl298, decl299, decl300, decl301, decl302, decl303, decl304, decl305, decl306, decl307, decl308, decl309, decl310, decl311, decl312, decl313, decl314, decl315, decl316, decl317, decl318, decl319, decl320, decl321, decl322, decl323, decl324, decl325, decl326, decl327, decl328, decl329, decl330, decl331, decl332, decl333, decl334, decl335, decl336, decl337, decl338, decl339, decl340, decl341, decl342, decl343, decl344, decl345, decl346, decl347, decl348, decl349, decl350, decl351, decl352, decl353, decl354, decl355, decl356, decl357, decl358, decl359, decl360, decl361, decl362, decl363, decl364, decl365, decl366, decl367, decl368]
   typeDecls := typeDecls
 

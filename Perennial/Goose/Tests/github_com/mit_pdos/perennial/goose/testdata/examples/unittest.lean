@@ -82,6 +82,9 @@ theorem goose_typedLiteral : Out.implOf (translateFunc src "typedLiteral") [] = 
 theorem goose_literalCast : Out.implOf (translateFunc src "literalCast") [] = .ok literalCast.impl := by
   kernel_rfl
 
+theorem goose_castInt : Out.implOf (translateFunc src "castInt") [] = .ok castInt.impl := by
+  kernel_rfl
+
 theorem goose_stringToByteSlice : Out.implOf (translateFunc src "stringToByteSlice") [] = .ok stringToByteSlice.impl := by
   kernel_rfl
 
@@ -95,6 +98,9 @@ theorem goose_stringWrapperToString : Out.implOf (translateFunc src "stringWrapp
   kernel_rfl
 
 theorem goose_atomicCreateStub : Out.implOf (translateFunc src "atomicCreateStub") [] = .ok atomicCreateStub.impl := by
+  kernel_rfl
+
+theorem goose_getRandom : Out.implOf (translateFunc src "getRandom") [] = .ok getRandom.impl := by
   kernel_rfl
 
 theorem goose_empty : Out.implOf (translateFunc src "empty") [] = .ok empty.impl := by
@@ -123,6 +129,9 @@ theorem goose_maybeConvertToString : ∀ («T0» : go.GoType), Out.implOf (trans
 
 theorem goose_maybeConvertFromString : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "maybeConvertFromString") [«T0»] = .ok (maybeConvertFromString.impl «T0») := by
   intros; kernel_rfl
+
+theorem goose_assert : Out.implOf (translateFunc src "assert") [] = .ok assert.impl := by
+  kernel_rfl
 
 theorem goose_foo : Out.implOf (translateFunc src "foo") [] = .ok foo.impl := by
   kernel_rfl
@@ -173,6 +182,9 @@ theorem goose_nestedGoStyleLoops : Out.implOf (translateFunc src "nestedGoStyleL
   kernel_rfl
 
 theorem goose_breakFromLoop : Out.implOf (translateFunc src "breakFromLoop") [] = .ok breakFromLoop.impl := by
+  kernel_rfl
+
+theorem goose_MapSize : Out.implOf (translateFunc src "MapSize") [] = .ok MapSize.impl := by
   kernel_rfl
 
 theorem goose_returnTwo : Out.implOf (translateFunc src "returnTwo") [] = .ok returnTwo.impl := by
@@ -226,10 +238,19 @@ theorem goose_BitwiseAndNot : Out.implOf (translateFunc src "BitwiseAndNot") [] 
 theorem goose_Negative : Out.implOf (translateFunc src "Negative") [] = .ok Negative.impl := by
   kernel_rfl
 
+theorem goose_PanicAtTheDisco : Out.implOf (translateFunc src "PanicAtTheDisco") [] = .ok PanicAtTheDisco.impl := by
+  kernel_rfl
+
+theorem goose_Oracle : Out.implOf (translateFunc src "Oracle") [] = .ok Oracle.impl := by
+  kernel_rfl
+
 theorem goose_convertToInterface : Out.implOf (translateFunc src "convertToInterface") [] = .ok convertToInterface.impl := by
   kernel_rfl
 
 theorem goose_recur : Out.implOf (translateFunc src "recur") [] = .ok recur.impl := by
+  kernel_rfl
+
+theorem goose_repeatLocalVars : Out.implOf (translateFunc src "repeatLocalVars") [] = .ok repeatLocalVars.impl := by
   kernel_rfl
 
 theorem goose_BasicNamedReturn : Out.implOf (translateFunc src "BasicNamedReturn") [] = .ok BasicNamedReturn.impl := by
@@ -265,7 +286,16 @@ theorem goose_threadCode : Out.implOf (translateFunc src "threadCode") [] = .ok 
 theorem goose_stringAppend : Out.implOf (translateFunc src "stringAppend") [] = .ok stringAppend.impl := by
   kernel_rfl
 
+theorem goose_stringLength : Out.implOf (translateFunc src "stringLength") [] = .ok stringLength.impl := by
+  kernel_rfl
+
 theorem goose_x : Out.implOf (translateFunc src "x") [] = .ok x.impl := by
+  kernel_rfl
+
+theorem goose_appendString : Out.implOf (translateFunc src "appendString") [] = .ok appendString.impl := by
+  kernel_rfl
+
+theorem goose_sleep : Out.implOf (translateFunc src "sleep") [] = .ok sleep.impl := by
   kernel_rfl
 
 theorem goose_mkInt : Out.implOf (translateFunc src "mkInt") [] = .ok mkInt.impl := by
@@ -289,11 +319,11 @@ theorem goose_returnMultiple : Out.implOf (translateFunc src "returnMultiple") [
 theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok LocalVars.impl := by
   kernel_rfl
 
-/-! Not translated by Lean goose yet (279):
+/-! Not translated by Lean goose yet (269):
 * (declaration): type declaration
 * takesArray: unsupported: expression *ast.IndexExpr
 * usesArrayElemRef: unsupported: address of this kind of expression
-* sum: unsupported: a call of a builtin function
+* sum: unsupported: a loop variable that may escape
 * arrayToSlice: unsupported: expression *ast.SliceExpr
 * (declaration): const declaration
 * arrayLiteralKeyed: unsupported: expression *ast.IndexExpr
@@ -320,7 +350,7 @@ theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok Lo
 * chanDirectional: unsupported: statement *ast.SendStmt
 * chanRange: unsupported: statement *ast.RangeStmt
 * (declaration): type declaration
-* condvarWrapping: unsupported: expression *ast.SelectorExpr
+* condvarWrapping: unsupported: a field or method selector
 * (declaration): const declaration
 * (declaration): const declaration
 * (declaration): const declaration
@@ -340,23 +370,21 @@ theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok Lo
 * loopLocalCopy: unsupported: statement *ast.RangeStmt
 * rangeInt: unsupported: statement *ast.RangeStmt
 * (declaration): type declaration
-* castInt: unsupported: a call of a builtin function
 * (declaration): type declaration
-* testU32NewtypeLen: unsupported: a call of a builtin function
+* testU32NewtypeLen: unsupported: make, new or recover
 * (declaration): type declaration
 * (declaration): method inc
-* testNumWrapper: unsupported: expression *ast.SelectorExpr
+* testNumWrapper: unsupported: a field or method selector
 * (declaration): type declaration
 * testConversionLiteral: unsupported: expression *ast.IndexExpr
 * testCopySimple: unsupported: expression *ast.IndexExpr
 * testCopyDifferentLengths: unsupported: expression *ast.IndexExpr
-* useSlice: unsupported: a call of a builtin function
+* useSlice: unsupported: make, new or recover
 * useSliceIndexing: unsupported: expression *ast.IndexExpr
 * useMap: unsupported: address of this kind of expression
-* usePtr: unsupported: a call of a builtin function
+* usePtr: unsupported: make, new or recover
 * iterMapKeysAndValues: unsupported: statement *ast.RangeStmt
 * iterMapKeys: unsupported: statement *ast.RangeStmt
-* getRandom: unsupported: expression *ast.SelectorExpr
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): type declaration
@@ -368,9 +396,9 @@ theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok Lo
 * returnEmbedVal: unsupported: expression *ast.CompositeLit
 * returnEmbedValWithPointer: unsupported: expression *ast.CompositeLit
 * useEmbeddedField: unsupported: address of this kind of expression
-* useEmbeddedValField: unsupported: expression *ast.SelectorExpr
-* useEmbeddedMethod: unsupported: expression *ast.SelectorExpr
-* useEmbeddedMethod2: unsupported: expression *ast.SelectorExpr
+* useEmbeddedValField: unsupported: a field or method selector
+* useEmbeddedMethod: unsupported: a field or method selector
+* useEmbeddedMethod2: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): const declaration
 * (declaration): type declaration
@@ -391,7 +419,6 @@ theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok Lo
 * forRangeNoBinding: unsupported: statement *ast.RangeStmt
 * forRangeOldVars: unsupported: statement *ast.RangeStmt
 * forRangeString: unsupported: statement *ast.RangeStmt
-* assert: unsupported: a call of a builtin function
 * nilConvert: unsupported: expression *ast.CompositeLit
 * genericConversions: unsupported: address of this kind of expression
 * (declaration): var declaration
@@ -410,11 +437,11 @@ theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok Lo
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): method Foo
-* fooConsumer: unsupported: expression *ast.SelectorExpr
+* fooConsumer: unsupported: a field or method selector
 * testAssignConcreteToInterface: unsupported: address of this kind of expression
-* testPassConcreteToInterfaceArg: unsupported: expression *ast.SelectorExpr
+* testPassConcreteToInterfaceArg: unsupported: a field or method selector
 * testPassConcreteToInterfaceArgSpecial: unsupported: expression *ast.CompositeLit
-* takesVarArgsInterface: unsupported: expression *ast.SelectorExpr
+* takesVarArgsInterface: unsupported: a field or method selector
 * test: unsupported: address of this kind of expression
 * returnConcrete: unsupported: address of this kind of expression
 * testMultiReturn: unsupported: an assignment of several values to non-variables
@@ -426,8 +453,8 @@ theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok Lo
 * (declaration): type declaration
 * (declaration): method Foo
 * (declaration): method B
-* testPtrMset: unsupported: expression *ast.SelectorExpr
-* pointerAny: unsupported: a call of a builtin function
+* testPtrMset: unsupported: a field or method selector
+* pointerAny: unsupported: make, new or recover
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): const declaration
@@ -437,17 +464,16 @@ theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok Lo
 * specialLiterals: unsupported: expression *ast.CompositeLit
 * oddLiterals: unsupported: expression *ast.CompositeLit
 * unKeyedLiteral: unsupported: expression *ast.CompositeLit
-* useLocks: unsupported: expression *ast.SelectorExpr
-* useCondVar: unsupported: expression *ast.SelectorExpr
+* useLocks: unsupported: a field or method selector
+* useCondVar: unsupported: a field or method selector
 * (declaration): type declaration
-* ToBeDebugged: unsupported: expression *ast.SelectorExpr
-* DoNothing: unsupported: expression *ast.SelectorExpr
+* ToBeDebugged: unsupported: a call of a variadic function
+* DoNothing: unsupported: a call of a variadic function
 * standardForLoop: unsupported: a loop variable that may escape
 * sumSlice: unsupported: statement *ast.RangeStmt
 * intSliceLoop: unsupported: a loop variable that may escape
 * IterateMapKeys: unsupported: statement *ast.RangeStmt
 * CopyMap: unsupported: statement *ast.RangeStmt
-* MapSize: unsupported: a call of a builtin function
 * (declaration): type declaration
 * (declaration): type declaration
 * NamedMapAssignment: unsupported: address of this kind of expression
@@ -459,7 +485,7 @@ theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok Lo
 * (declaration): var declaration
 * mapGetCall: unsupported: expression *ast.IndexExpr
 * mapLiteralTest: unsupported: expression *ast.CompositeLit
-* mapClearTest: unsupported: a call of a builtin function
+* mapClearTest: unsupported: address of this kind of expression
 * mapLookupConversion: unsupported: expression *ast.IndexExpr
 * mapLiteralStructKey: unsupported: expression *ast.CompositeLit
 * mapLiteralNestedKey: unsupported: expression *ast.CompositeLit
@@ -478,58 +504,53 @@ theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok Lo
 * multiplePassThrough: unsupported: a call whose argument count is not its parameter count (multiple results)
 * AssignNilSlice: unsupported: address of this kind of expression
 * AssignNilPointer: unsupported: address of this kind of expression
-* CompareSliceToNil: unsupported: a call of a builtin function
-* ComparePointerToNil: unsupported: a call of a builtin function
+* CompareSliceToNil: unsupported: make, new or recover
+* ComparePointerToNil: unsupported: make, new or recover
 * (declaration): type declaration
 * useNilField: unsupported: address of this kind of expression
 * (declaration): type declaration
 * (declaration): method join
-* PanicAtTheDisco: unsupported: a call of a builtin function
-* Oracle: unsupported: expression *ast.SelectorExpr
 * (declaration): type declaration
 * (declaration): type declaration
-* ResolveEvents: unsupported: expression *ast.SelectorExpr
+* ResolveEvents: unsupported: a field or method selector
 * (declaration): type declaration
-* ReassignVars: unsupported: expression *ast.SelectorExpr
+* ReassignVars: unsupported: a field or method selector
 * (declaration): type declaration
 * (declaration): method catchPanic
 * (declaration): type declaration
 * (declaration): method handleMethods
 * (declaration): type declaration
 * (declaration): method catch
-* deferValueMethod: unsupported: a call of a builtin function
-* deferMethodValue: unsupported: a call of a builtin function
+* deferValueMethod: unsupported: statement *ast.DeferStmt
+* deferMethodValue: unsupported: statement *ast.DeferStmt
 * (declaration): type declaration
-* deferInterfaceMethod: unsupported: a call of a builtin function
-* directCall: unsupported: expression *ast.SelectorExpr
-* topCatch: unsupported: a call of a builtin function
-* deferFuncValue: unsupported: a call of a builtin function
+* deferInterfaceMethod: unsupported: statement *ast.DeferStmt
+* directCall: unsupported: a field or method selector
+* topCatch: unsupported: make, new or recover
+* deferFuncValue: unsupported: statement *ast.DeferStmt
 * (declaration): type declaration
 * (declaration): method recurMethod
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): method recurEmbeddedMethod
-* useRenamedImport: unsupported: expression *ast.SelectorExpr
-* ifJoinDemo: unsupported: a call of a builtin function
-* repeatLocalVars: unsupported: a call of a builtin function
+* useRenamedImport: unsupported: a call of a variadic function
+* ifJoinDemo: unsupported: a call of a variadic function
 * (declaration): type declaration
-* useRuneStruct: unsupported: expression *ast.SelectorExpr
+* useRuneStruct: unsupported: a field or method selector
 * (declaration): type declaration
 * sliceOps: unsupported: expression *ast.IndexExpr
 * makeSingletonSlice: unsupported: expression *ast.CompositeLit
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): method getThingRef
-* makeAlias: unsupported: a call of a builtin function
-* simpleSpawn: unsupported: expression *ast.SelectorExpr
+* makeAlias: unsupported: make, new or recover
+* simpleSpawn: unsupported: a field or method selector
 * loopSpawn: unsupported: a loop variable that may escape
-* stringLength: unsupported: a call of a builtin function
-* appendString: unsupported: a call of a builtin function
 * (declaration): type declaration
 * (declaration): method Add
 * (declaration): method GetField
-* UseAdd: unsupported: expression *ast.SelectorExpr
-* UseAddWithLiteral: unsupported: expression *ast.SelectorExpr
+* UseAdd: unsupported: a field or method selector
+* UseAddWithLiteral: unsupported: a field or method selector
 * (declaration): method IgnoreReceiver
 * (declaration): type declaration
 * (declaration): type declaration
@@ -544,9 +565,8 @@ theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok Lo
 * setField: unsupported: address of this kind of expression
 * testSwitchVal: unsupported: statement *ast.SwitchStmt
 * testSwitchMultiple: unsupported: statement *ast.SwitchStmt
-* DoSomeLocking: unsupported: expression *ast.SelectorExpr
-* makeLock: unsupported: a call of a builtin function
-* sleep: unsupported: expression *ast.SelectorExpr
+* DoSomeLocking: unsupported: a field or method selector
+* makeLock: unsupported: make, new or recover
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): type declaration
@@ -555,10 +575,10 @@ theorem goose_LocalVars : Out.implOf (translateFunc src "LocalVars") [] = .ok Lo
 * (declaration): type declaration
 * (declaration): type declaration
 * (declaration): type declaration
-* readAliasField: unsupported: expression *ast.SelectorExpr
-* readAliasFieldPtr: unsupported: expression *ast.SelectorExpr
+* readAliasField: unsupported: a field or method selector
+* readAliasFieldPtr: unsupported: a field or method selector
 * (declaration): type declaration
-* readPtrAliasField: unsupported: expression *ast.SelectorExpr
+* readPtrAliasField: unsupported: a field or method selector
 * typeAssertInt: unsupported: expression *ast.TypeAssertExpr
 * checkedTypeAssert: unsupported: expression *ast.TypeAssertExpr
 * basicTypeSwitch: unsupported: statement *ast.TypeSwitchStmt

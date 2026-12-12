@@ -185,6 +185,9 @@ inductive Expr where
   /-- An expression that denotes a type (`info.mode = .typexpr`), whatever its syntax. -/
   | typeExpr (info : Info)
   | star (x : Expr) (info : Info)
+  /-- `x.sel`, where `x` is an imported package's name (a qualified identifier): `obj` is
+  the object `sel` denotes. (Field and method selectors are not exported yet.) -/
+  | selector (x : Expr) (sel : String) (obj : Obj) (info : Info)
   | unsupported (what : String) (info : Info)
 
 /-- A Go statement (`ast.Stmt`). -/
@@ -217,7 +220,7 @@ instance : Inhabited Stmt := ⟨.unsupported ""⟩
 
 def Expr.info : Expr → Info
   | .ident _ _ i | .basicLit i | .paren _ i | .unary _ _ i | .binary _ _ _ i
-  | .call _ _ _ i | .typeExpr i | .star _ i | .unsupported _ i => i
+  | .call _ _ _ i | .typeExpr i | .star _ i | .selector _ _ _ i | .unsupported _ i => i
 
 def Expr.ty (e : Expr) : Ty := e.info.ty
 
@@ -253,11 +256,18 @@ structure TypeDecl where
   underlying : Ty
 deriving Repr, Inhabited
 
+/-- An imported package: its path and package name. -/
+structure Import where
+  path : String
+  name : String
+deriving Repr, Inhabited
+
 /-- A type-checked Go package. -/
 structure Package where
   path : String
   name : String
-  imports : List String
+  /-- The imported packages, in the order of their first import declaration (file by file). -/
+  imports : List Import
   decls : List Decl
   typeDecls : List TypeDecl
 deriving Repr, Inhabited
