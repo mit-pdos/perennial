@@ -344,7 +344,7 @@ func (ctx *Ctx) glangType(n locatable, t types.Type) glang.Expr {
 			}
 			ctx.nope(n, "unexpected built-in type %v", t.Obj())
 		}
-		if ctx.spellOut && !ctx.typeNameable(t, map[types.Type]bool{}) ||
+		if !ctx.typeNameable(t, map[types.Type]bool{}) ||
 			ctx.beforeAliases && t.Obj().Pkg().Path() == ctx.pkgPath {
 			// the type it denotes
 			return ctx.glangType(n, types.Unalias(t))
