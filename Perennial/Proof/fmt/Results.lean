@@ -1,6 +1,6 @@
 /-
-Results of `fmt` derived from the linked ones: `Fprintf` with the contents of its `[]byte` and
-`[]string` arguments lent (`fmt.wp_Fprintf_bytes`); `Sprintf` without method arguments
+Results of `fmt` derived from the linked ones: `Fprintf` and `Errorf` with the contents of their
+`[]byte` and `[]string` arguments lent (`fmt.wp_Fprintf_bytes`, `fmt.wp_Errorf_bytes`); `Sprintf` without method arguments
 (`fmt.wp_Sprintf_render`) and of `%016x-%016x.wal` (`fmt.wp_Sprintf_walName`); the specs of
 `Errorf` and `Printf` (which format with the Go model's printer, `goose/model/overlay/fmt`) for
 arguments that are all `nil` or `ArgWf` (`fmt.ArgsWf`), for the callers that pass no other argument.
@@ -74,6 +74,13 @@ theorem fmt.wp_Fprintf_bytes :
   iframe
   ipureintro
   exact Hs
+
+/-- `fmt.Errorf(format, args...)` with the contents of the `[]byte` and `[]string` arguments `B`
+names lent (`fmt.Errorf.spec_bytes`): the message `s` with `SprintfOutB B format args s` (`%s` of a
+lent `[]byte` holding `bs` gives `bs`: `fmt.SprintfOutB.bytesS_inv`); the lent contents come back. -/
+theorem fmt.wp_Errorf_bytes : fmt.Errorf.spec_bytes (GF := GF) (hG := hG) :=
+  fmt.Errorf.wp_proof_bytes internal.stringslite.wp_IndexByte fmt.wp_newPrinter
+    fmt.buffer.wp_writeString fmt.pp.wp_free internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64
 
 /-- `fmt.Sprintf` without `%q` and without method arguments returns `render ps args`
 (`fmt.Out.eq_render`). -/
