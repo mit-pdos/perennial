@@ -8,7 +8,7 @@ whose elaboration is `v.denote` at the declaration's type parameters `«T#tp»`-
 uses for the same terms (`go.untypedBool` for `go.bool`, `Foo.ty` for
 `go.GoType.Named go!"<pkg>.Foo" []`), it is the text that the Go translator writes for the same
 function, which makes the two translators' outputs comparable as text
-(`Perennial/Goose/Tests/`).
+(`Perennial/Goose/Equiv/`).
 -/
 module
 

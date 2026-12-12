@@ -11,6 +11,7 @@ import (
 	"os"
 	"path"
 
+	"github.com/mit-pdos/perennial/goose/declfilter"
 	"github.com/mit-pdos/perennial/goose/glang"
 	"github.com/mit-pdos/perennial/goose/goast"
 	"github.com/mit-pdos/perennial/goose/util"
@@ -22,8 +23,10 @@ func main() {
 		flag.PrintDefaults()
 	}
 	var outRootDir, modDir, configDir string
+	var all bool
 	flag.StringVar(&outRootDir, "out", "Perennial/GoSource", "root directory for output")
 	flag.StringVar(&modDir, "dir", ".", "directory containing necessary go.mod")
+	flag.BoolVar(&all, "all", false, "export every function, not only those the package's goose config translates")
 	flag.StringVar(&configDir, "configdir", "Perennial/Code", "directory of the goose configs (for model overlays)")
 	var load util.LoadFlags
 	load.Register(flag.CommandLine, "as for goose")
@@ -46,7 +49,16 @@ func main() {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
-		if err := util.WriteFileIfChanged(outFile, []byte(goast.Export(pkg)), 0666); err != nil {
+		var filter declfilter.DeclFilter
+		if !all {
+			config, err := util.ReadConfig(configDir, pkg.PkgPath)
+			if err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(1)
+			}
+			filter = util.ExtendFilter(pkg, config, declfilter.New(config))
+		}
+		if err := util.WriteFileIfChanged(outFile, []byte(goast.Export(pkg, filter)), 0666); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}

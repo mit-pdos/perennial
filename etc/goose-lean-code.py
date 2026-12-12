@@ -18,7 +18,7 @@ Usage (from the repository root):
 
     etc/goose-lean-code.py [--build] -dir goose/testdata/examples ./crashfs
 
-As etc/goose-lean-check.py, the export uses goose-ast's -configdir (default: an empty
+As etc/goose-lean-equiv.py, the export uses goose-ast's -configdir (default: an empty
 directory).
 """
 

@@ -107,50 +107,54 @@ package P" is provable by evaluation. Pitfalls found so far, all fixed:
   labels, `return`, calls of package functions (also generic), conversions and
   implicit conversions, unary and binary operators (shifts, `&&`, `||`, `!=`),
   constants of basic types.
-- `etc/goose-lean-check.py`: exports packages, runs Lean goose, and generates
-  `Perennial/Goose/Tests/<pkg>.lean`, one theorem per function Lean goose
+- `etc/goose-lean-check.py` (now `etc/goose-lean-equiv.py`): exports packages, runs Lean goose, and generates
+  `Perennial/Goose/Tests/<pkg>.lean` (now `Equiv`), one theorem per function Lean goose
   translates: the denotation of its output is the `.impl` the Go translator
   generated, by `kernel_rfl`. It lists each function not translated and why.
   So far: `goose/testdata/examples/unittest`, 90 functions translated and checked
   (of 369 declarations); `goose/testdata/examples/semantics`, 130 (of 567).
 
-## Status (stage 2 prototype: Code files from the data value)
+## Current setup: both translators, with proofs of equivalence
 
-One package, `goose/testdata/examples/crashfs`, has its `Perennial/Code` file
-generated from Lean goose's translation instead of by the Go translator
-(`etc/goose-lean-code.py`). The file holds:
+Both translators are kept. The Go translator still writes `Perennial/Code`, which
+the proofs use. `etc/update-goose-new.py` also exports every package it translates
+with goose-ast to `Perennial/GoSource` (only the functions the package's goose
+config translates; the others by name), and then runs `etc/goose-lean-equiv.py`.
+That script runs Lean goose on every export and writes
+`Perennial/Goose/Equiv/<pkg>.lean`, with one theorem per function both translators
+translate:
 
-- `translation : Goose.Out.Package`, the translation as an explicit value
-  (`Perennial/Goose/Source.lean` prints it);
-- `translation_eq : translatePackage <exported source> = .ok translation`, by
-  `kernel_rfl`, so the value is what Lean goose computes from the Go source;
-- `goose_derive translation` (`Perennial/Goose/Derive.lean`), which evaluates the
-  value and elaborates the declarations the Go translator writes
-  (`Perennial/Goose/Emit.lean`): `pkg_id`, each function's name and `.impl`
-  (printed by `Print.lean`, with the Go translator's names: `Naming.lean` ports
-  `ToIdent`/`LeanQuote` and goose's keyword lists), `PkgInfo`, `initialize'`,
-  the `Assumptions` class. Each is followed by a theorem tying it to the value:
-  `F = goStr (translation.path ++ ".F")`,
-  `translation.implOf "F" tys = some F.impl`,
-  `initialize' = initPackage pkg_id.<pkg> [<imports' initialize'>]`, and
-  `Assumptions.of_translation : translation.FuncsUnfold → <imports' Assumptions> →
-  Assumptions`: the package's assumptions about the runtime follow from the
-  meaning of the translation.
+    theorem goose_F : ∀ (T0 ... : go.GoType),
+      Out.implOf (translateFunc src "F") [T0, ...] = .ok (F.impl T0 ...)
 
-The derived declarations are textually the Go translator's (whitespace aside),
-and every proof about the package builds unchanged, through the end-to-end
-`crash_safety` (no `sorryAx`). The Go source of a converted package must be fully
-translated by Lean goose; for that, Lean goose gained package-qualified function
-and constant references, the predeclared functions (`panic`, `len`, ...), and
-`Out.GoType.alias`, which keeps goose's spelling of abbreviations
-(`go.untypedBool` for `go.bool`) while denoting the type itself.
+The kernel checks it (`kernel_rfl`). The module also lists, in a comment, the
+Go translator's functions that Lean goose does not translate yet, with the reason.
+`Perennial/Goose/Equiv.lean` imports them all. They lie outside `Perennial.lean`'s
+closure, and `etc/lean-ci.sh` builds them in its `other` group.
 
-What a converted package still lacks, in the order other packages need it: type
-declarations (`T.ty`, structures, `TypeAssumptions`), methods, package
-variables and `init` functions, the goose config (`declfilter`) as an input, and
-the docstrings (`go: file:line:col`) of the Go translator.
+So far: 411 functions in 47 packages are proved equal (about 3 minutes to
+build). Lean goose does not yet translate methods, and each module's comment
+gives the reasons for the rest.
 
-## Switching to Lean goose
+The equality is of denotations (`val`s), so it holds through spellings that unfold
+to the same term (`go.byte` for `go.uint8`). `etc/goose-lean-diff.py` measures the
+stronger, textual equality of the declarations Lean goose would derive
+(`Perennial/Goose/Emit.lean`), the requirement for a later switch.
+
+The prototype of deriving a Code file from the translation (`goose_derive`,
+`Perennial/Goose/Derive.lean`, `etc/goose-lean-code.py`) is kept for that switch.
+Tried on crashfs, it reproduced the Go translator's declarations exactly, and the
+package's proofs built unchanged. No Code file uses it now.
+
+Sources: the standard library comes from go1.26.11. The external projects'
+checked-in translations come from goose-lang/std and goose-lang/primitive at
+their `upamanyus-fixes` branches (2026-02-17) and tchajed/marshal at its pull
+request #7 (2026-02-11). With those, today's Go translator reproduces the
+checked-in Code files except that the std and marshal files predate the
+`«T#tp»` binder names (#724, #726), and one `syscall` docstring line number
+differs.
+
+## Switching to Lean goose (later)
 
 The requirement: Lean goose translates every package the Go translator
 translates today (the lists of `etc/update-goose-new.py`), and every existing
@@ -229,7 +233,7 @@ the four external projects.
 ## Plan
 
 **Stage 1: parity with the Go translator.** Port the remaining constructs,
-measured by `etc/goose-lean-check.py` over all of `Perennial/Code`; roughly in
+measured by `etc/goose-lean-diff.py` over all of `Perennial/Code`; roughly in
 order of use: selectors (fields, methods, package-qualified names), composite
 literals, indexing and slicing, builtins (`len`, `append`, `make`, `new`, ...),
 constants and package variables, type declarations, methods and method sets,

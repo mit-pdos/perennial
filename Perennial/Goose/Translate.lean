@@ -6,7 +6,7 @@ This is a port of the Go translator (`goose/goose.go`), one Go function to one
 Lean function where possible, under the same names (`expr`, `exprAddr`,
 `binExpr`, `stmt`, `assignStmtWith`, `returnStmt`, `funcDecl`, ...), so that
 the two can be read side by side. It produces the same GooseLang terms, which
-`Perennial/Goose/Tests/` checks by `rfl` against the `.impl` definitions the Go
+`Perennial/Goose/Equiv/` checks by `rfl` against the `.impl` definitions the Go
 translator generates. A construct it does not handle yet fails with
 `unsupported: ...`; the Go translator remains the one that generates
 `Perennial/Code` until the port covers it.
