@@ -4224,6 +4224,87 @@ def decl362 : Decl :=
   pos := "type_switch.go:62:1" })
 
 def decl363 : Decl :=
+  (.unsupported "type declaration" "unsafe_builtins.go:5:1")
+
+def decl364 : Decl :=
+  (.func {
+  name := "unsafeSliceData"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.slice (.basic .int)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.basic .int)) }]
+  body := (some [
+(.ret [(.call (.selector (.ident "unsafe" (.pkgName "unsafe") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceData" (.builtin "SliceData") { ty := (.func [(.slice (.basic .int))] false [(.pointer (.basic .int))]), mode := .builtin }) [(.ident "s" (.localVar false 385) { ty := (.slice (.basic .int)), mode := .variable })] false { ty := (.pointer (.basic .int)), mode := .value })])])
+  pos := "unsafe_builtins.go:7:1" })
+
+def decl365 : Decl :=
+  (.func {
+  name := "unsafeSliceDataNamed"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "myByteSlice" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.basic .uint8)) }]
+  body := (some [
+(.ret [(.call (.selector (.ident "unsafe" (.pkgName "unsafe") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceData" (.builtin "SliceData") { ty := (.func [(.slice (.basic .uint8))] false [(.pointer (.basic .uint8))]), mode := .builtin }) [(.ident "s" (.localVar false 386) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "myByteSlice" []), mode := .variable })] false { ty := (.pointer (.basic .uint8)), mode := .value })])])
+  pos := "unsafe_builtins.go:11:1" })
+
+def decl366 : Decl :=
+  (.func {
+  name := "unsafeSliceDataGeneric"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "T" 1)))])]) }, { name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "s", ty := (.typeParam "S" 0) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.typeParam "T" 1)) }]
+  body := (some [
+(.ret [(.call (.selector (.ident "unsafe" (.pkgName "unsafe") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceData" (.builtin "SliceData") { ty := (.func [(.slice (.typeParam "T" 1))] false [(.pointer (.typeParam "T" 1))]), mode := .builtin }) [(.ident "s" (.localVar false 387) { ty := (.typeParam "S" 0), mode := .variable })] false { ty := (.pointer (.typeParam "T" 1)), mode := .value })])])
+  pos := "unsafe_builtins.go:15:1" })
+
+def decl367 : Decl :=
+  (.func {
+  name := "unsafeString"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.pointer (.basic .uint8)) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ret [(.call (.selector (.ident "unsafe" (.pkgName "unsafe") { ty := (.unsupported "invalid type"), mode := .novalue }) "String" (.builtin "String") { ty := (.func [(.pointer (.basic .uint8)), (.basic .int)] false [(.basic .string)]), mode := .builtin }) [(.ident "p" (.localVar false 388) { ty := (.pointer (.basic .uint8)), mode := .variable }), (.ident "n" (.localVar false 389) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .string), mode := .value })])])
+  pos := "unsafe_builtins.go:19:1" })
+
+def decl368 : Decl :=
+  (.func {
+  name := "unsafeStringUint8"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.pointer (.basic .uint8)) }, { name := "n", ty := (.basic .uint8) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ret [(.call (.selector (.ident "unsafe" (.pkgName "unsafe") { ty := (.unsupported "invalid type"), mode := .novalue }) "String" (.builtin "String") { ty := (.func [(.pointer (.basic .uint8)), (.basic .uint8)] false [(.basic .string)]), mode := .builtin }) [(.ident "p" (.localVar false 390) { ty := (.pointer (.basic .uint8)), mode := .variable }), (.ident "n" (.localVar false 391) { ty := (.basic .uint8), mode := .variable })] false { ty := (.basic .string), mode := .value })])])
+  pos := "unsafe_builtins.go:23:1" })
+
+def decl369 : Decl :=
+  (.func {
+  name := "unsafeStringNil"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ret [(.call (.selector (.ident "unsafe" (.pkgName "unsafe") { ty := (.unsupported "invalid type"), mode := .novalue }) "String" (.builtin "String") { ty := (.func [(.pointer (.basic .uint8)), (.basic .int)] false [(.basic .string)]), mode := .builtin }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .string), mode := .value })])])
+  pos := "unsafe_builtins.go:27:1" })
+
+def decl370 : Decl :=
   (.func {
   name := "variadicFunc"
   recv := none
@@ -4235,7 +4316,7 @@ def decl363 : Decl :=
   body := (some [])
   pos := "varargs.go:3:1" })
 
-def decl364 : Decl :=
+def decl371 : Decl :=
   (.func {
   name := "testVariadicCall"
   recv := none
@@ -4247,11 +4328,11 @@ def decl364 : Decl :=
   body := (some [
 (.expr (.call (.ident "variadicFunc" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" []) { ty := (.func [(.basic .uint64), (.basic .string), (.slice (.basic .uint8))] true []), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 98, 99]) }), (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (1)) }), (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (2)) }), (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (3)) })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.ident "variadicFunc" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" []) { ty := (.func [(.basic .uint64), (.basic .string), (.slice (.basic .uint8))] true []), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 98, 99]) })] false { ty := (.tuple []), mode := .novalue })),
-(.varDecl [(.varSpec [(.ident "c" (.localVar true 385) { ty := (.slice (.basic .uint8)), mode := .novalue })] [])]),
-(.expr (.call (.ident "variadicFunc" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" []) { ty := (.func [(.basic .uint64), (.basic .string), (.slice (.basic .uint8))] true []), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 98, 99]) }), (.ident "c" (.localVar false 385) { ty := (.slice (.basic .uint8)), mode := .variable })] true { ty := (.tuple []), mode := .novalue }))])
+(.varDecl [(.varSpec [(.ident "c" (.localVar true 392) { ty := (.slice (.basic .uint8)), mode := .novalue })] [])]),
+(.expr (.call (.ident "variadicFunc" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" []) { ty := (.func [(.basic .uint64), (.basic .string), (.slice (.basic .uint8))] true []), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 98, 99]) }), (.ident "c" (.localVar false 392) { ty := (.slice (.basic .uint8)), mode := .variable })] true { ty := (.tuple []), mode := .novalue }))])
   pos := "varargs.go:6:1" })
 
-def decl365 : Decl :=
+def decl372 : Decl :=
   (.func {
   name := "returnMultiple"
   recv := none
@@ -4264,7 +4345,7 @@ def decl365 : Decl :=
 (.ret [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [120, 121, 122]) }), (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (0)) })])])
   pos := "varargs.go:13:1" })
 
-def decl366 : Decl :=
+def decl373 : Decl :=
   (.func {
   name := "testVariadicPassThrough"
   recv := none
@@ -4277,7 +4358,7 @@ def decl366 : Decl :=
 (.expr (.call (.ident "variadicFunc" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" []) { ty := (.func [(.basic .uint64), (.basic .string), (.slice (.basic .uint8))] true []), mode := .value }) [(.call (.ident "returnMultiple" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" []) { ty := (.func [] false [(.basic .uint64), (.basic .string), (.basic .uint8), (.basic .uint8)]), mode := .value }) [] false { ty := (.tuple [(.basic .uint64), (.basic .string), (.basic .uint8), (.basic .uint8)]), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "varargs.go:17:1" })
 
-def decl367 : Decl :=
+def decl374 : Decl :=
   (.func {
   name := "LocalVars"
   recv := none
@@ -4287,12 +4368,12 @@ def decl367 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.varDecl [(.varSpec [(.ident "a" (.localVar true 386) { ty := (.basic .int), mode := .novalue })] []), (.varSpec [(.ident "b" (.localVar true 387) { ty := (.basic .string), mode := .novalue })] [])]),
-(.assignOp .add (.ident "b" (.localVar false 387) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [104, 101, 108, 108, 111]) }) true true),
-(.ret [(.ident "a" (.localVar false 386) { ty := (.basic .int), mode := .variable })])])
+(.varDecl [(.varSpec [(.ident "a" (.localVar true 393) { ty := (.basic .int), mode := .novalue })] []), (.varSpec [(.ident "b" (.localVar true 394) { ty := (.basic .string), mode := .novalue })] [])]),
+(.assignOp .add (.ident "b" (.localVar false 394) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [104, 101, 108, 108, 111]) }) true true),
+(.ret [(.ident "a" (.localVar false 393) { ty := (.basic .int), mode := .variable })])])
   pos := "vars.go:3:1" })
 
-def decl368 : Decl :=
+def decl375 : Decl :=
   (.func {
   name := "LocalConsts"
   recv := none
@@ -4304,9 +4385,9 @@ def decl368 : Decl :=
   body := (some [
 (.constDecl [(.ident "c" (.const "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" (.basic .untypedInt) (.int (10))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) }), (.ident "d" (.const "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" (.basic .untypedInt) (.int (15))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) })]),
 (.constDecl [(.ident "e" (.const "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" (.basic .untypedInt) (.int (8))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) })]),
-(.assignOp .add (.ident "x" (.localVar false 388) { ty := (.basic .int), mode := .variable }) (.ident "c" (.const "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" (.basic .untypedInt) (.int (10))) { ty := (.basic .int), mode := .constant, val := some (.int (10)) }) true true),
-(.assignOp .sub (.ident "x" (.localVar false 388) { ty := (.basic .int), mode := .variable }) (.ident "d" (.const "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" (.basic .untypedInt) (.int (15))) { ty := (.basic .int), mode := .constant, val := some (.int (15)) }) true true),
-(.ret [(.ident "x" (.localVar false 388) { ty := (.basic .int), mode := .variable })])])
+(.assignOp .add (.ident "x" (.localVar false 395) { ty := (.basic .int), mode := .variable }) (.ident "c" (.const "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" (.basic .untypedInt) (.int (10))) { ty := (.basic .int), mode := .constant, val := some (.int (10)) }) true true),
+(.assignOp .sub (.ident "x" (.localVar false 395) { ty := (.basic .int), mode := .variable }) (.ident "d" (.const "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" (.basic .untypedInt) (.int (15))) { ty := (.basic .int), mode := .constant, val := some (.int (15)) }) true true),
+(.ret [(.ident "x" (.localVar false 395) { ty := (.basic .int), mode := .variable })])])
   pos := "vars.go:12:1" })
 
 def typeDecls : List TypeDecl := [
@@ -4362,6 +4443,7 @@ def typeDecls : List TypeDecl := [
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest", name := "S", typeParams := [], underlying := (.struct [(.mk "a" (.basic .uint64) false ""), (.mk "b" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" "TwoInts" []) false ""), (.mk "c" (.basic .bool) false "")]) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest", name := "Timestamp", typeParams := [], underlying := (.basic .uint64) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest", name := "aliasedStruct", typeParams := [], underlying := (.struct [(.mk "x" (.basic .uint64) false "")]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest", name := "myByteSlice", typeParams := [], underlying := (.slice (.basic .uint8)) },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) },
   { pkg := "sync", name := "notifyList", typeParams := [], underlying := (.struct [(.mk "wait" (.basic .uint32) false ""), (.mk "notify" (.basic .uint32) false ""), (.mk "lock" (.basic .uintptr) false ""), (.mk "head" (.basic .unsafePointer) false ""), (.mk "tail" (.basic .unsafePointer) false "")]) },
@@ -4371,8 +4453,8 @@ def typeDecls : List TypeDecl := [
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest"
   name := "unittest"
-  imports := [{ path := "fmt", name := "fmt" }, { path := "sync", name := "sync" }, { path := "github.com/goose-lang/primitive", name := "primitive" }, { path := "log", name := "log" }, { path := "github.com/goose-lang/std", name := "std" }, { path := "github.com/mit-pdos/perennial/proph", name := "proph" }]
-  decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131, decl132, decl133, decl134, decl135, decl136, decl137, decl138, decl139, decl140, decl141, decl142, decl143, decl144, decl145, decl146, decl147, decl148, decl149, decl150, decl151, decl152, decl153, decl154, decl155, decl156, decl157, decl158, decl159, decl160, decl161, decl162, decl163, decl164, decl165, decl166, decl167, decl168, decl169, decl170, decl171, decl172, decl173, decl174, decl175, decl176, decl177, decl178, decl179, decl180, decl181, decl182, decl183, decl184, decl185, decl186, decl187, decl188, decl189, decl190, decl191, decl192, decl193, decl194, decl195, decl196, decl197, decl198, decl199, decl200, decl201, decl202, decl203, decl204, decl205, decl206, decl207, decl208, decl209, decl210, decl211, decl212, decl213, decl214, decl215, decl216, decl217, decl218, decl219, decl220, decl221, decl222, decl223, decl224, decl225, decl226, decl227, decl228, decl229, decl230, decl231, decl232, decl233, decl234, decl235, decl236, decl237, decl238, decl239, decl240, decl241, decl242, decl243, decl244, decl245, decl246, decl247, decl248, decl249, decl250, decl251, decl252, decl253, decl254, decl255, decl256, decl257, decl258, decl259, decl260, decl261, decl262, decl263, decl264, decl265, decl266, decl267, decl268, decl269, decl270, decl271, decl272, decl273, decl274, decl275, decl276, decl277, decl278, decl279, decl280, decl281, decl282, decl283, decl284, decl285, decl286, decl287, decl288, decl289, decl290, decl291, decl292, decl293, decl294, decl295, decl296, decl297, decl298, decl299, decl300, decl301, decl302, decl303, decl304, decl305, decl306, decl307, decl308, decl309, decl310, decl311, decl312, decl313, decl314, decl315, decl316, decl317, decl318, decl319, decl320, decl321, decl322, decl323, decl324, decl325, decl326, decl327, decl328, decl329, decl330, decl331, decl332, decl333, decl334, decl335, decl336, decl337, decl338, decl339, decl340, decl341, decl342, decl343, decl344, decl345, decl346, decl347, decl348, decl349, decl350, decl351, decl352, decl353, decl354, decl355, decl356, decl357, decl358, decl359, decl360, decl361, decl362, decl363, decl364, decl365, decl366, decl367, decl368]
+  imports := [{ path := "fmt", name := "fmt" }, { path := "sync", name := "sync" }, { path := "github.com/goose-lang/primitive", name := "primitive" }, { path := "log", name := "log" }, { path := "github.com/goose-lang/std", name := "std" }, { path := "github.com/mit-pdos/perennial/proph", name := "proph" }, { path := "unsafe", name := "unsafe" }]
+  decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131, decl132, decl133, decl134, decl135, decl136, decl137, decl138, decl139, decl140, decl141, decl142, decl143, decl144, decl145, decl146, decl147, decl148, decl149, decl150, decl151, decl152, decl153, decl154, decl155, decl156, decl157, decl158, decl159, decl160, decl161, decl162, decl163, decl164, decl165, decl166, decl167, decl168, decl169, decl170, decl171, decl172, decl173, decl174, decl175, decl176, decl177, decl178, decl179, decl180, decl181, decl182, decl183, decl184, decl185, decl186, decl187, decl188, decl189, decl190, decl191, decl192, decl193, decl194, decl195, decl196, decl197, decl198, decl199, decl200, decl201, decl202, decl203, decl204, decl205, decl206, decl207, decl208, decl209, decl210, decl211, decl212, decl213, decl214, decl215, decl216, decl217, decl218, decl219, decl220, decl221, decl222, decl223, decl224, decl225, decl226, decl227, decl228, decl229, decl230, decl231, decl232, decl233, decl234, decl235, decl236, decl237, decl238, decl239, decl240, decl241, decl242, decl243, decl244, decl245, decl246, decl247, decl248, decl249, decl250, decl251, decl252, decl253, decl254, decl255, decl256, decl257, decl258, decl259, decl260, decl261, decl262, decl263, decl264, decl265, decl266, decl267, decl268, decl269, decl270, decl271, decl272, decl273, decl274, decl275, decl276, decl277, decl278, decl279, decl280, decl281, decl282, decl283, decl284, decl285, decl286, decl287, decl288, decl289, decl290, decl291, decl292, decl293, decl294, decl295, decl296, decl297, decl298, decl299, decl300, decl301, decl302, decl303, decl304, decl305, decl306, decl307, decl308, decl309, decl310, decl311, decl312, decl313, decl314, decl315, decl316, decl317, decl318, decl319, decl320, decl321, decl322, decl323, decl324, decl325, decl326, decl327, decl328, decl329, decl330, decl331, decl332, decl333, decl334, decl335, decl336, decl337, decl338, decl339, decl340, decl341, decl342, decl343, decl344, decl345, decl346, decl347, decl348, decl349, decl350, decl351, decl352, decl353, decl354, decl355, decl356, decl357, decl358, decl359, decl360, decl361, decl362, decl363, decl364, decl365, decl366, decl367, decl368, decl369, decl370, decl371, decl372, decl373, decl374, decl375]
   typeDecls := typeDecls
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.unittest

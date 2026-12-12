@@ -1212,15 +1212,16 @@ def tr (k : Kind) : Go.Expr → M Out.Expr
         -- maybeHandleSpecialBuiltin
         match fn with
         | .selector _ s _ _ =>
-          if s == "Add" || s == "Slice" then
-            let tys ← match fn.ty with
-              | .func (p0 :: p1 :: _) _ _ =>
-                if s == "Slice" then
-                  match p0 with
-                  | .pointer e => do pure [← glangType e, ← glangType p1]
-                  | _ => nope "unsafe.Slice of a non-pointer"
-                else do pure [← glangType p1]
-              | _ => nope "unsafe.Add or unsafe.Slice without two parameters"
+          -- unsafe.{Add,Slice,SliceData,String}: a call of «unsafe».<Name> at the types of
+          -- its operands; unsafe.StringData is refused (the model keeps a string as a value)
+          if s == "StringData" then unsupported "unsafe.StringData"
+          if s == "Add" || s == "Slice" || s == "String" || s == "SliceData" then
+            let tys ← match s, fn.ty with
+              | "Slice", .func (.pointer e :: p1 :: _) _ _ => do pure [← glangType e, ← glangType p1]
+              | "SliceData", .func (.slice e :: _) _ _ => do pure [← glangType e]
+              | "Add", .func (_ :: p1 :: _) _ _ | "String", .func (_ :: p1 :: _) _ _ => do
+                pure [← glangType p1]
+              | _, _ => nope s!"unsafe.{s} with unexpected parameter types"
             let f := Out.funcResolve ("unsafe." ++ s) tys
             return ← callPrelude fn.ty (← exprList args) ell false (Out.call f (← callArgs fn.ty))
           else unsupported "builtin that isn't an ident"

@@ -308,6 +308,56 @@ def decl26 : Decl :=
 (.ret [(.binary .neq (.star (.ident "x" (.localVar false 30) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "withBlank" [])), mode := .variable }) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "withBlank" []), mode := .variable }) (.star (.ident "y" (.localVar false 31) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "withBlank" [])), mode := .variable }) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "withBlank" []), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])])
   pos := "stuck.go:169:1" })
 
+def decl27 : Decl :=
+  (.func {
+  name := "testUnsafeStringReuse"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.define [(.ident "buf" (.localVar true 32) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 98]) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.define [(.ident "s" (.localVar true 33) { ty := (.basic .string), mode := .novalue })] [(.call (.selector (.ident "unsafe" (.pkgName "unsafe") { ty := (.unsupported "invalid type"), mode := .novalue }) "String" (.builtin "String") { ty := (.func [(.pointer (.basic .uint8)), (.basic .int)] false [(.basic .string)]), mode := .builtin }) [(.unary .addr (.index (.ident "buf" (.localVar false 32) { ty := (.slice (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .variable }) { ty := (.pointer (.basic .uint8)), mode := .value }), (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "buf" (.localVar false 32) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .string), mode := .value })]),
+(.define [(.ident "ok" (.localVar true 34) { ty := (.basic .bool), mode := .novalue })] [(.binary .eql (.ident "s" (.localVar false 33) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 98]) }) true true { ty := (.basic .bool), mode := .value })]),
+(.assign [(.index (.ident "buf" (.localVar false 32) { ty := (.slice (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .variable })] [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (120)) })]),
+(.ret [(.binary .land (.ident "ok" (.localVar false 34) { ty := (.basic .bool), mode := .variable }) (.binary .eql (.index (.ident "buf" (.localVar false 32) { ty := (.slice (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .variable }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (120)) }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
+  pos := "stuck.go:180:1" })
+
+def decl28 : Decl :=
+  (.func {
+  name := "testUnsafeSlicePastMaxAddr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "ok", ty := (.basic .bool) }]
+  body := (some [
+(.dfr (.call (.funcLit [] [] [
+(.ifS none (.binary .neq (.call (.ident "recover" (.builtin "recover") { ty := (.func [] false [(.interface [] [])]), mode := .builtin }) [] false { ty := (.interface [] []), mode := .value }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "ok" (.localVar false 35) { ty := (.basic .bool), mode := .variable })] [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none)] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "b" (.localVar true 36) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.define [(.ident "s" (.localVar true 37) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.selector (.ident "unsafe" (.pkgName "unsafe") { ty := (.unsupported "invalid type"), mode := .novalue }) "Slice" (.builtin "Slice") { ty := (.func [(.pointer (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.unary .addr (.index (.ident "b" (.localVar false 36) { ty := (.slice (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .variable }) { ty := (.pointer (.basic .uint8)), mode := .value }), (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (50)) }) true true { ty := (.basic .int), mode := .constant, val := some (.int (1125899906842624)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.ret [(.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 37) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (50)) }) true true { ty := (.basic .int), mode := .constant, val := some (.int (1125899906842624)) }) true true { ty := (.basic .bool), mode := .value })])])
+  pos := "stuck.go:191:1" })
+
+def decl29 : Decl :=
+  (.func {
+  name := "testUnsafeStringPastEnd"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.define [(.ident "buf" (.localVar true 38) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (16)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.define [(.ident "s" (.localVar true 39) { ty := (.basic .string), mode := .novalue })] [(.call (.selector (.ident "unsafe" (.pkgName "unsafe") { ty := (.unsupported "invalid type"), mode := .novalue }) "String" (.builtin "String") { ty := (.func [(.pointer (.basic .uint8)), (.basic .int)] false [(.basic .string)]), mode := .builtin }) [(.unary .addr (.index (.ident "buf" (.localVar false 38) { ty := (.slice (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .variable }) { ty := (.pointer (.basic .uint8)), mode := .value }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (32)) })] false { ty := (.basic .string), mode := .value })]),
+(.ret [(.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 39) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (32)) }) true true { ty := (.basic .bool), mode := .value })])])
+  pos := "stuck.go:204:1" })
+
 def typeDecls : List TypeDecl := [
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck", name := "leafPageElement", typeParams := [], underlying := (.struct [(.mk "flags" (.basic .uint32) false ""), (.mk "pos" (.basic .uint32) false ""), (.mk "ksize" (.basic .uint32) false ""), (.mk "vsize" (.basic .uint32) false "")]) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck", name := "padded", typeParams := [], underlying := (.struct [(.mk "a" (.basic .uint8) false ""), (.mk "b" (.basic .uint64) false "")]) },
@@ -323,7 +373,7 @@ def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck"
   name := "stuck"
   imports := [{ path := "io", name := "io" }, { path := "sync/atomic", name := "atomic" }, { path := "unsafe", name := "unsafe" }]
-  decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26]
+  decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29]
   typeDecls := typeDecls
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.unsafememory.stuck

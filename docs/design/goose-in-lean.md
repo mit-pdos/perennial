@@ -132,9 +132,13 @@ Go translator's functions that Lean goose does not translate yet, with the reaso
 `Perennial/Goose/Equiv.lean` imports them all. They lie outside `Perennial.lean`'s
 closure, and `etc/lean-ci.sh` builds them in its `other` group.
 
-So far: 411 functions in 47 packages are proved equal (about 3 minutes to
-build). Lean goose does not yet translate methods, and each module's comment
-gives the reasons for the rest.
+Every function and method the Go translator translates is proved equal: the
+1,891 `.impl`s of the 72 packages whose Code files have any, including `init`
+functions and the `F'deferred` variants of functions that call `recover()`. On
+etcd-grove's translations (outside this repository), 18,100 of its 18,103
+functions and methods are proved equal. The other three are two functions that
+use a constant the project's goose config axiomatizes: the Go translator refers
+to the constant's (opaque) definition by name, and Lean goose inlines its value.
 
 The equality is of denotations (`val`s), so it holds through spellings that unfold
 to the same term (`go.byte` for `go.uint8`). `etc/goose-lean-diff.py` measures the
@@ -171,15 +175,13 @@ files, and reports each differing declaration; the switch happens when it report
 none. Where Lean goose must copy a known Go translator bug to be identical
 (#739), the fix lands in both, through `/fix-semantics`.
 
-**Where things stand (measured on the goose examples and the standard library
-packages, with go1.26.0):** of the 1,878 `.impl`s in `Perennial/Code`, Lean goose
-translates 362 of the 1,332 functions without receivers and none of the 459
-methods; 87 are in external projects (goose-lang/std, tchajed/marshal,
-goose-lang/primitive, mit-pdos/go-liveness) whose sources are not checked out
-here. The Code files also hold, besides `.impl`s, 1,093 type descriptors, 758
-structures, 1,130 type-assumption classes, 3,587 `opaque` declarations
-(trusted, axiomatized and skipped code), `skipped'` lists, globals and
-`initialize'`s, none of which Lean goose emits yet.
+**Where things stand:** Lean goose translates every `.impl` in `Perennial/Code`
+(functions, methods, `init` functions, `'deferred` variants), each proved equal
+to the Go translator's as a denotation. The Code files also hold, besides
+`.impl`s, type descriptors, structures, type-assumption classes, `opaque`
+declarations (trusted, axiomatized and skipped code), `skipped'` lists, globals
+and `initialize'`s, none of which Lean goose emits yet; textual identity of the
+`.impl`s (rather than equal denotations) is not measured yet either.
 
 **The work, by component:**
 
@@ -192,13 +194,10 @@ structures, 1,130 type-assumption classes, 3,587 `opaque` declarations
    config is exported as decisions per declaration (translate, trust, axiomatize,
    skip, with reasons), computed by the existing `declfilter`; model overlays
    keep loading through `util.LoadPackages`.
-2. *Translator* (Lean). Port the rest of `goose.go` (3,600 lines), `types.go`,
-   `interface.go`, `anon_structs.go`, `layout.go` and `skip.go`: about 5,000 lines
-   of Go, in the order of the blocker counts (selectors 152 functions, indexing
-   90, addresses of fields and elements 82, `range` 78, named constants 69,
-   composite literals 55, escaping loop variables 39, then `make`/`new`, type
-   assertions, slicing, function literals, `switch`, `defer`, labels, channels,
-   `select`, `go`). `Out.Package` gains types, methods, globals, inits, and the
+2. *Translator* (Lean). Function and method bodies are ported (`Translate.lean`,
+   from `goose.go`); what remains is the declaration level of `types.go`,
+   `interface.go`, `anon_structs.go`, `layout.go` and `skip.go`: `Out.Package`
+   gains types, globals, the package initialization, and the
    trusted/axiomatized/skipped declarations with their reasons.
 3. *Emitter* (`Emit.lean`). Port `lean_types.go` and the declaration printing of
    `glang/lean.go`: type descriptors, structures and field lists,
@@ -232,7 +231,8 @@ the four external projects.
 
 ## Plan
 
-**Stage 1: parity with the Go translator.** Port the remaining constructs,
+**Stage 1: parity with the Go translator.** (Function and method bodies: done,
+up to equal denotations.) Port the remaining constructs,
 measured by `etc/goose-lean-diff.py` over all of `Perennial/Code`; roughly in
 order of use: selectors (fields, methods, package-qualified names), composite
 literals, indexing and slicing, builtins (`len`, `append`, `make`, `new`, ...),

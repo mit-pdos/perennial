@@ -74,6 +74,15 @@ theorem goose_testPastEndAddress : Out.implOf (translateFunc src "testPastEndAdd
 theorem goose_testBlankFieldEq : Out.implOf (translateFunc src "testBlankFieldEq") [] = .ok testBlankFieldEq.impl := by
   kernel_rfl
 
+theorem goose_testUnsafeStringReuse : Out.implOf (translateFunc src "testUnsafeStringReuse") [] = .ok testUnsafeStringReuse.impl := by
+  kernel_rfl
+
+theorem goose_testUnsafeSlicePastMaxAddr : Out.implOf (translateFunc src "testUnsafeSlicePastMaxAddr") [] = .ok testUnsafeSlicePastMaxAddr.impl := by
+  kernel_rfl
+
+theorem goose_testUnsafeStringPastEnd : Out.implOf (translateFunc src "testUnsafeStringPastEnd") [] = .ok testUnsafeStringPastEnd.impl := by
+  kernel_rfl
+
 /-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 

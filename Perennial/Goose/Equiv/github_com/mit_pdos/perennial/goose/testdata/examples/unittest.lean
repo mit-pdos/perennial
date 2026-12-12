@@ -827,6 +827,24 @@ theorem goose_multiTypeSwitchLast : Out.implOf (translateFunc src "multiTypeSwit
 theorem goose_defaultVarTypeSwitch : Out.implOf (translateFunc src "defaultVarTypeSwitch") [] = .ok defaultVarTypeSwitch.impl := by
   kernel_rfl
 
+theorem goose_unsafeSliceData : Out.implOf (translateFunc src "unsafeSliceData") [] = .ok unsafeSliceData.impl := by
+  kernel_rfl
+
+theorem goose_unsafeSliceDataNamed : Out.implOf (translateFunc src "unsafeSliceDataNamed") [] = .ok unsafeSliceDataNamed.impl := by
+  kernel_rfl
+
+theorem goose_unsafeSliceDataGeneric : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "unsafeSliceDataGeneric") [«T0», «T1»] = .ok (unsafeSliceDataGeneric.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_unsafeString : Out.implOf (translateFunc src "unsafeString") [] = .ok unsafeString.impl := by
+  kernel_rfl
+
+theorem goose_unsafeStringUint8 : Out.implOf (translateFunc src "unsafeStringUint8") [] = .ok unsafeStringUint8.impl := by
+  kernel_rfl
+
+theorem goose_unsafeStringNil : Out.implOf (translateFunc src "unsafeStringNil") [] = .ok unsafeStringNil.impl := by
+  kernel_rfl
+
 theorem goose_variadicFunc : Out.implOf (translateFunc src "variadicFunc") [] = .ok variadicFunc.impl := by
   kernel_rfl
 

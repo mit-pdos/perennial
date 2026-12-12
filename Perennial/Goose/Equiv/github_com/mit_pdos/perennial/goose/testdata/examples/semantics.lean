@@ -1385,6 +1385,15 @@ theorem goose_testUnaryPlusUntypedAndNamed : Out.implOf (translateFunc src "test
 theorem goose_testUnaryPlusFloat : Out.implOf (translateFunc src "testUnaryPlusFloat") [] = .ok testUnaryPlusFloat.impl := by
   kernel_rfl
 
+theorem goose_unsafeGenericSliceData : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "unsafeGenericSliceData") [«T0», «T1»] = .ok (unsafeGenericSliceData.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_testUnsafeSliceData : Out.implOf (translateFunc src "testUnsafeSliceData") [] = .ok testUnsafeSliceData.impl := by
+  kernel_rfl
+
+theorem goose_testUnsafeString : Out.implOf (translateFunc src "testUnsafeString") [] = .ok testUnsafeString.impl := by
+  kernel_rfl
+
 theorem goose_testUntypedComplement : Out.implOf (translateFunc src "testUntypedComplement") [] = .ok testUntypedComplement.impl := by
   kernel_rfl
 
