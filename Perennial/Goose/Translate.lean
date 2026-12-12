@@ -121,13 +121,17 @@ def Ty.subst (args : List Ty) : Ty → Ty
   | .struct fs => .struct (Field.substList args fs)
   | .func ps v rs => .func (Ty.substList args ps) v (Ty.substList args rs)
   | .tuple ts => .tuple (Ty.substList args ts)
-  | t@(.basic _) | t@(.interface _ _) | t@(.unsupported _) => t
+  | .interface ms es => .interface (Method.substList args ms) (Ty.substList args es)
+  | t@(.basic _) | t@(.unsupported _) => t
 def Ty.substList (args : List Ty) : List Ty → List Ty
   | [] => []
   | t :: ts => Ty.subst args t :: Ty.substList args ts
 def Field.substList (args : List Ty) : List Field → List Field
   | [] => []
   | .mk n t e g :: fs => .mk n (Ty.subst args t) e g :: Field.substList args fs
+def Method.substList (args : List Ty) : List Method → List Method
+  | [] => []
+  | .mk n p sig :: ms => .mk n p (Ty.subst args sig) :: Method.substList args ms
 end
 
 end Go
