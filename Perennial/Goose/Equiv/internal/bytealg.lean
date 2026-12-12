@@ -20,24 +20,49 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.internal.bytealg.pkg
 
+theorem goose_HashStr : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "HashStr") [«T0»] = .ok (HashStr.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_HashStrRev : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "HashStrRev") [«T0»] = .ok (HashStrRev.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_IndexRabinKarp : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "IndexRabinKarp") [«T0»] = .ok (IndexRabinKarp.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_MakeNoZero : Out.implOf (translateFunc src "MakeNoZero") [] = .ok MakeNoZero.impl := by
+  kernel_rfl
+
 theorem goose_CompareString : Out.implOf (translateFunc src "CompareString") [] = .ok CompareString.impl := by
+  kernel_rfl
+
+theorem goose_Count : Out.implOf (translateFunc src "Count") [] = .ok Count.impl := by
+  kernel_rfl
+
+theorem goose_CountString : Out.implOf (translateFunc src "CountString") [] = .ok CountString.impl := by
+  kernel_rfl
+
+theorem goose_init_0 : Out.implOf (translateFunc src "init.0") [] = .ok init.«0».impl := by
   kernel_rfl
 
 theorem goose_Cutover : Out.implOf (translateFunc src "Cutover") [] = .ok Cutover.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (11):
-* HashStr: unsupported: a reference to a named constant
-* HashStrRev: unsupported: a reference to a named constant
-* IndexRabinKarp: unsupported: a loop variable that may escape
-* MakeNoZero: unsupported: statement *ast.RangeStmt
-* Count: unsupported: statement *ast.RangeStmt
-* CountString: unsupported: a loop variable that may escape
-* Index: unsupported: a loop variable that may escape
-* IndexString: unsupported: a loop variable that may escape
-* IndexByte: unsupported: statement *ast.RangeStmt
-* IndexByteString: unsupported: a loop variable that may escape
-* LastIndexByteString: unsupported: a loop variable that may escape
+theorem goose_Index : Out.implOf (translateFunc src "Index") [] = .ok Index.impl := by
+  kernel_rfl
+
+theorem goose_IndexString : Out.implOf (translateFunc src "IndexString") [] = .ok IndexString.impl := by
+  kernel_rfl
+
+theorem goose_IndexByte : Out.implOf (translateFunc src "IndexByte") [] = .ok IndexByte.impl := by
+  kernel_rfl
+
+theorem goose_IndexByteString : Out.implOf (translateFunc src "IndexByteString") [] = .ok IndexByteString.impl := by
+  kernel_rfl
+
+theorem goose_LastIndexByteString : Out.implOf (translateFunc src "LastIndexByteString") [] = .ok LastIndexByteString.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.internal.bytealg

@@ -20,6 +20,15 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.internal.sync.pkg
 
+theorem goose_Mutex_Lock : Out.implOf (translateFunc src "Mutex.Lock") [] = .ok Mutex.Lock.impl := by
+  kernel_rfl
+
+theorem goose_Mutex_TryLock : Out.implOf (translateFunc src "Mutex.TryLock") [] = .ok Mutex.TryLock.impl := by
+  kernel_rfl
+
+theorem goose_Mutex_Unlock : Out.implOf (translateFunc src "Mutex.Unlock") [] = .ok Mutex.Unlock.impl := by
+  kernel_rfl
+
 theorem goose_fatal : Out.implOf (translateFunc src "fatal") [] = .ok fatal.impl := by
   kernel_rfl
 

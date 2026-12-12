@@ -20,29 +20,67 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.unicode.utf8.pkg
 
+theorem goose_FullRune : Out.implOf (translateFunc src "FullRune") [] = .ok FullRune.impl := by
+  kernel_rfl
+
+theorem goose_FullRuneInString : Out.implOf (translateFunc src "FullRuneInString") [] = .ok FullRuneInString.impl := by
+  kernel_rfl
+
+theorem goose_DecodeRune : Out.implOf (translateFunc src "DecodeRune") [] = .ok DecodeRune.impl := by
+  kernel_rfl
+
+theorem goose_decodeRuneSlow : Out.implOf (translateFunc src "decodeRuneSlow") [] = .ok decodeRuneSlow.impl := by
+  kernel_rfl
+
+theorem goose_DecodeRuneInString : Out.implOf (translateFunc src "DecodeRuneInString") [] = .ok DecodeRuneInString.impl := by
+  kernel_rfl
+
+theorem goose_decodeRuneInStringSlow : Out.implOf (translateFunc src "decodeRuneInStringSlow") [] = .ok decodeRuneInStringSlow.impl := by
+  kernel_rfl
+
+theorem goose_DecodeLastRune : Out.implOf (translateFunc src "DecodeLastRune") [] = .ok DecodeLastRune.impl := by
+  kernel_rfl
+
+theorem goose_DecodeLastRuneInString : Out.implOf (translateFunc src "DecodeLastRuneInString") [] = .ok DecodeLastRuneInString.impl := by
+  kernel_rfl
+
+theorem goose_RuneLen : Out.implOf (translateFunc src "RuneLen") [] = .ok RuneLen.impl := by
+  kernel_rfl
+
+theorem goose_EncodeRune : Out.implOf (translateFunc src "EncodeRune") [] = .ok EncodeRune.impl := by
+  kernel_rfl
+
+theorem goose_encodeRuneNonASCII : Out.implOf (translateFunc src "encodeRuneNonASCII") [] = .ok encodeRuneNonASCII.impl := by
+  kernel_rfl
+
+theorem goose_AppendRune : Out.implOf (translateFunc src "AppendRune") [] = .ok AppendRune.impl := by
+  kernel_rfl
+
+theorem goose_appendRuneNonASCII : Out.implOf (translateFunc src "appendRuneNonASCII") [] = .ok appendRuneNonASCII.impl := by
+  kernel_rfl
+
+theorem goose_RuneCount : Out.implOf (translateFunc src "RuneCount") [] = .ok RuneCount.impl := by
+  kernel_rfl
+
+theorem goose_RuneCountInString : Out.implOf (translateFunc src "RuneCountInString") [] = .ok RuneCountInString.impl := by
+  kernel_rfl
+
 theorem goose_RuneStart : Out.implOf (translateFunc src "RuneStart") [] = .ok RuneStart.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (19):
-* FullRune: unsupported: expression *ast.IndexExpr
-* FullRuneInString: unsupported: expression *ast.IndexExpr
-* DecodeRune: unsupported: statement *ast.RangeStmt
-* decodeRuneSlow: unsupported: a reference to a named constant
-* DecodeRuneInString: unsupported: expression *ast.IndexExpr
-* decodeRuneInStringSlow: unsupported: a reference to a named constant
-* DecodeLastRune: unsupported: a reference to a named constant
-* DecodeLastRuneInString: unsupported: a reference to a named constant
-* RuneLen: unsupported: statement *ast.SwitchStmt
-* EncodeRune: unsupported: a reference to a named constant
-* encodeRuneNonASCII: unsupported: statement *ast.SwitchStmt
-* AppendRune: unsupported: a reference to a named constant
-* appendRuneNonASCII: unsupported: statement *ast.SwitchStmt
-* RuneCount: unsupported: a reference to a named constant
-* RuneCountInString: unsupported: statement *ast.RangeStmt
-* word: unsupported: expression *ast.IndexExpr
-* Valid: unsupported: statement *ast.SwitchStmt
-* ValidString: unsupported: statement *ast.SwitchStmt
-* ValidRune: unsupported: statement *ast.SwitchStmt
+theorem goose_word : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "word") [«T0»] = .ok (word.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Valid : Out.implOf (translateFunc src "Valid") [] = .ok Valid.impl := by
+  kernel_rfl
+
+theorem goose_ValidString : Out.implOf (translateFunc src "ValidString") [] = .ok ValidString.impl := by
+  kernel_rfl
+
+theorem goose_ValidRune : Out.implOf (translateFunc src "ValidRune") [] = .ok ValidRune.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.unicode.utf8

@@ -40,13 +40,15 @@ def decl7 : Decl :=
 def decl8 : Decl :=
   (.func {
   name := "Getenv"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "key", ty := (.basic .string) }]
   variadic := false
   results := [{ name := "value", ty := (.basic .string) }, { name := "found", ty := (.basic .bool) }]
   body := (some [
-(.ifS (some (.define [(.ident "v" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.call (.ident "envGet" (.func "syscall" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.ident "key" (.localVar false) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value })])) (.binary .neq (.ident "v" (.localVar false) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.ident "v" (.localVar false) { ty := (.basic .string), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none),
+(.ifS (some (.define [(.ident "v" (.localVar true 0) { ty := (.basic .string), mode := .novalue })] [(.call (.ident "envGet" (.func "syscall" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.ident "key" (.localVar false 1) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value })])) (.binary .neq (.ident "v" (.localVar false 0) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "v" (.localVar false 0) { ty := (.basic .string), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none),
 (.ret [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) }), (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value })])])
   pos := "env.go:48:1" })
 
@@ -234,7 +236,7 @@ def decl69 : Decl :=
   (.unsupported "type declaration" "netlink_linux.go:27:1")
 
 def decl70 : Decl :=
-  (.unsupported "method toWireFormat" "netlink_linux.go:32:1")
+  (.unsupported "not translated (goose config): toWireFormat" "netlink_linux.go:32:1")
 
 def decl71 : Decl :=
   (.unsupported "not translated (goose config): newNetlinkRouteRequest" "netlink_linux.go:43:1")
@@ -267,7 +269,23 @@ def decl80 : Decl :=
   (.unsupported "var declaration" "rlimit.go:14:1")
 
 def decl81 : Decl :=
-  (.unsupported "function init" "rlimit.go:30:1")
+  (.func {
+  name := "init.0"
+  recv := none
+  isInit := true
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.varDecl [(.varSpec [(.ident "lim" (.localVar true 2) { ty := (.named "syscall" "Rlimit" []), mode := .novalue })] [])]),
+(.ifS (some (.define [(.ident "err" (.localVar true 3) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.ident "Getrlimit" (.func "syscall" []) { ty := (.func [(.basic .int), (.pointer (.named "syscall" "Rlimit" []))] false [(.named "" "error" [])]), mode := .value }) [(.ident "RLIMIT_NOFILE" (.const "syscall" (.basic .untypedInt) (.int (7))) { ty := (.basic .int), mode := .constant, val := some (.int (7)) }), (.unary .addr (.ident "lim" (.localVar false 2) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .value })] false { ty := (.named "" "error" []), mode := .value })])) (.binary .land (.binary .land (.binary .eql (.ident "err" (.localVar false 3) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) (.binary .gtr (.fieldSel (.ident "lim" (.localVar false 2) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) "Max" { kind := .fieldVal, recv := (.named "syscall" "Rlimit" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.fieldSel (.ident "lim" (.localVar false 2) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) "Cur" { kind := .fieldVal, recv := (.named "syscall" "Rlimit" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.binary .sub (.fieldSel (.ident "lim" (.localVar false 2) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) "Max" { kind := .fieldVal, recv := (.named "syscall" "Rlimit" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.fieldSel (.ident "origRlimitNofile" (.pkgVar "syscall") { ty := (.named "sync/atomic" "Pointer" [(.named "syscall" "Rlimit" [])]), mode := .variable }) "Store" { kind := .methodVal, recv := (.named "sync/atomic" "Pointer" [(.named "syscall" "Rlimit" [])]), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.pointer (.named "syscall" "Rlimit" []))] false []), mode := .value }) [(.unary .addr (.ident "lim" (.localVar false 2) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "nlim" (.localVar true 4) { ty := (.named "syscall" "Rlimit" []), mode := .novalue })] [(.ident "lim" (.localVar false 2) { ty := (.named "syscall" "Rlimit" []), mode := .variable })]),
+(.assign [(.fieldSel (.ident "nlim" (.localVar false 4) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) "Cur" { kind := .fieldVal, recv := (.named "syscall" "Rlimit" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.binary .sub (.fieldSel (.ident "nlim" (.localVar false 4) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) "Max" { kind := .fieldVal, recv := (.named "syscall" "Rlimit" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value })]),
+(.expr (.call (.ident "adjustFileLimit" (.func "syscall" []) { ty := (.func [(.pointer (.named "syscall" "Rlimit" []))] false []), mode := .value }) [(.unary .addr (.ident "nlim" (.localVar false 4) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.ident "setrlimit" (.func "syscall" []) { ty := (.func [(.basic .int), (.pointer (.named "syscall" "Rlimit" []))] false [(.named "" "error" [])]), mode := .value }) [(.ident "RLIMIT_NOFILE" (.const "syscall" (.basic .untypedInt) (.int (7))) { ty := (.basic .int), mode := .constant, val := some (.int (7)) }), (.unary .addr (.ident "nlim" (.localVar false 4) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .value })] false { ty := (.named "" "error" []), mode := .value }))] none)])
+  pos := "rlimit.go:30:1" })
 
 def decl82 : Decl :=
   (.unsupported "not translated (goose config): Setrlimit" "rlimit.go:49:1")
@@ -275,6 +293,8 @@ def decl82 : Decl :=
 def decl83 : Decl :=
   (.func {
   name := "adjustFileLimit"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "lim", ty := (.pointer (.named "syscall" "Rlimit" [])) }]
   variadic := false
@@ -298,7 +318,7 @@ def decl88 : Decl :=
   (.unsupported "not translated (goose config): CmsgSpace" "sockcmsg_unix.go:23:1")
 
 def decl89 : Decl :=
-  (.unsupported "method data" "sockcmsg_unix.go:27:1")
+  (.unsupported "not translated (goose config): data" "sockcmsg_unix.go:27:1")
 
 def decl90 : Decl :=
   (.unsupported "type declaration" "sockcmsg_unix.go:32:1")
@@ -334,16 +354,16 @@ def decl100 : Decl :=
   (.unsupported "var declaration" "syscall.go:77:1")
 
 def decl101 : Decl :=
-  (.unsupported "method Unix" "syscall.go:80:1")
+  (.unsupported "not translated (goose config): Unix" "syscall.go:80:1")
 
 def decl102 : Decl :=
-  (.unsupported "method Unix" "syscall.go:85:1")
+  (.unsupported "not translated (goose config): Unix" "syscall.go:85:1")
 
 def decl103 : Decl :=
-  (.unsupported "method Nano" "syscall.go:90:1")
+  (.unsupported "not translated (goose config): Nano" "syscall.go:90:1")
 
 def decl104 : Decl :=
-  (.unsupported "method Nano" "syscall.go:95:1")
+  (.unsupported "not translated (goose config): Nano" "syscall.go:95:1")
 
 def decl105 : Decl :=
   (.unsupported "not translated (goose config): Getpagesize" "syscall.go:101:1")
@@ -484,31 +504,31 @@ def decl150 : Decl :=
   (.unsupported "const declaration" "syscall_linux.go:461:1")
 
 def decl151 : Decl :=
-  (.unsupported "method Exited" "syscall_linux.go:469:1")
+  (.unsupported "not translated (goose config): Exited" "syscall_linux.go:469:1")
 
 def decl152 : Decl :=
-  (.unsupported "method Signaled" "syscall_linux.go:471:1")
+  (.unsupported "not translated (goose config): Signaled" "syscall_linux.go:471:1")
 
 def decl153 : Decl :=
-  (.unsupported "method Stopped" "syscall_linux.go:473:1")
+  (.unsupported "not translated (goose config): Stopped" "syscall_linux.go:473:1")
 
 def decl154 : Decl :=
-  (.unsupported "method Continued" "syscall_linux.go:475:1")
+  (.unsupported "not translated (goose config): Continued" "syscall_linux.go:475:1")
 
 def decl155 : Decl :=
-  (.unsupported "method CoreDump" "syscall_linux.go:477:1")
+  (.unsupported "not translated (goose config): CoreDump" "syscall_linux.go:477:1")
 
 def decl156 : Decl :=
-  (.unsupported "method ExitStatus" "syscall_linux.go:479:1")
+  (.unsupported "not translated (goose config): ExitStatus" "syscall_linux.go:479:1")
 
 def decl157 : Decl :=
-  (.unsupported "method Signal" "syscall_linux.go:486:1")
+  (.unsupported "not translated (goose config): Signal" "syscall_linux.go:486:1")
 
 def decl158 : Decl :=
-  (.unsupported "method StopSignal" "syscall_linux.go:493:1")
+  (.unsupported "not translated (goose config): StopSignal" "syscall_linux.go:493:1")
 
 def decl159 : Decl :=
-  (.unsupported "method TrapCause" "syscall_linux.go:500:1")
+  (.unsupported "not translated (goose config): TrapCause" "syscall_linux.go:500:1")
 
 def decl160 : Decl :=
   (.unsupported "not translated (goose config): Wait4" "syscall_linux.go:509:1")
@@ -517,25 +537,25 @@ def decl161 : Decl :=
   (.unsupported "not translated (goose config): Mkfifo" "syscall_linux.go:518:1")
 
 def decl162 : Decl :=
-  (.unsupported "method sockaddr" "syscall_linux.go:522:1")
+  (.unsupported "not translated (goose config): sockaddr" "syscall_linux.go:522:1")
 
 def decl163 : Decl :=
-  (.unsupported "method sockaddr" "syscall_linux.go:534:1")
+  (.unsupported "not translated (goose config): sockaddr" "syscall_linux.go:534:1")
 
 def decl164 : Decl :=
-  (.unsupported "method sockaddr" "syscall_linux.go:547:1")
+  (.unsupported "not translated (goose config): sockaddr" "syscall_linux.go:547:1")
 
 def decl165 : Decl :=
   (.unsupported "type declaration" "syscall_linux.go:581:1")
 
 def decl166 : Decl :=
-  (.unsupported "method sockaddr" "syscall_linux.go:591:1")
+  (.unsupported "not translated (goose config): sockaddr" "syscall_linux.go:591:1")
 
 def decl167 : Decl :=
   (.unsupported "type declaration" "syscall_linux.go:605:1")
 
 def decl168 : Decl :=
-  (.unsupported "method sockaddr" "syscall_linux.go:613:1")
+  (.unsupported "not translated (goose config): sockaddr" "syscall_linux.go:613:1")
 
 def decl169 : Decl :=
   (.unsupported "not translated (goose config): anyToSockaddr" "syscall_linux.go:621:1")
@@ -726,23 +746,27 @@ def decl230 : Decl :=
 def decl231 : Decl :=
   (.func {
   name := "Getrlimit"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "resource", ty := (.basic .int) }, { name := "rlim", ty := (.pointer (.named "syscall" "Rlimit" [])) }]
   variadic := false
   results := [{ name := "err", ty := (.named "" "error" []) }]
   body := (some [
-(.ret [(.call (.ident "prlimit1" (.func "syscall" []) { ty := (.func [(.basic .int), (.basic .int), (.pointer (.named "syscall" "Rlimit" [])), (.pointer (.named "syscall" "Rlimit" []))] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "resource" (.localVar false) { ty := (.basic .int), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }), (.ident "rlim" (.localVar false) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable })] false { ty := (.named "" "error" []), mode := .value })])])
+(.ret [(.call (.ident "prlimit1" (.func "syscall" []) { ty := (.func [(.basic .int), (.basic .int), (.pointer (.named "syscall" "Rlimit" [])), (.pointer (.named "syscall" "Rlimit" []))] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "resource" (.localVar false 5) { ty := (.basic .int), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }), (.ident "rlim" (.localVar false 6) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable })] false { ty := (.named "" "error" []), mode := .value })])])
   pos := "syscall_linux.go:1293:1" })
 
 def decl232 : Decl :=
   (.func {
   name := "setrlimit"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "resource", ty := (.basic .int) }, { name := "rlim", ty := (.pointer (.named "syscall" "Rlimit" [])) }]
   variadic := false
   results := [{ name := "err", ty := (.named "" "error" []) }]
   body := (some [
-(.ret [(.call (.ident "prlimit1" (.func "syscall" []) { ty := (.func [(.basic .int), (.basic .int), (.pointer (.named "syscall" "Rlimit" [])), (.pointer (.named "syscall" "Rlimit" []))] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "resource" (.localVar false) { ty := (.basic .int), mode := .variable }), (.ident "rlim" (.localVar false) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.named "" "error" []), mode := .value })])])
+(.ret [(.call (.ident "prlimit1" (.func "syscall" []) { ty := (.func [(.basic .int), (.basic .int), (.pointer (.named "syscall" "Rlimit" [])), (.pointer (.named "syscall" "Rlimit" []))] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "resource" (.localVar false 7) { ty := (.basic .int), mode := .variable }), (.ident "rlim" (.localVar false 8) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.named "" "error" []), mode := .value })])])
   pos := "syscall_linux.go:1300:1" })
 
 def decl233 : Decl :=
@@ -776,19 +800,19 @@ def decl242 : Decl :=
   (.unsupported "not translated (goose config): setTimeval" "syscall_linux_amd64.go:104:1")
 
 def decl243 : Decl :=
-  (.unsupported "method PC" "syscall_linux_amd64.go:108:1")
+  (.unsupported "not translated (goose config): PC" "syscall_linux_amd64.go:108:1")
 
 def decl244 : Decl :=
-  (.unsupported "method SetPC" "syscall_linux_amd64.go:110:1")
+  (.unsupported "not translated (goose config): SetPC" "syscall_linux_amd64.go:110:1")
 
 def decl245 : Decl :=
-  (.unsupported "method SetLen" "syscall_linux_amd64.go:112:1")
+  (.unsupported "not translated (goose config): SetLen" "syscall_linux_amd64.go:112:1")
 
 def decl246 : Decl :=
-  (.unsupported "method SetControllen" "syscall_linux_amd64.go:116:1")
+  (.unsupported "not translated (goose config): SetControllen" "syscall_linux_amd64.go:116:1")
 
 def decl247 : Decl :=
-  (.unsupported "method SetLen" "syscall_linux_amd64.go:120:1")
+  (.unsupported "not translated (goose config): SetLen" "syscall_linux_amd64.go:120:1")
 
 def decl248 : Decl :=
   (.unsupported "var declaration" "syscall_unix.go:22:1")
@@ -803,25 +827,25 @@ def decl251 : Decl :=
   (.unsupported "type declaration" "syscall_unix.go:43:1")
 
 def decl252 : Decl :=
-  (.unsupported "method Mmap" "syscall_unix.go:50:1")
+  (.unsupported "not translated (goose config): Mmap" "syscall_unix.go:50:1")
 
 def decl253 : Decl :=
-  (.unsupported "method Munmap" "syscall_unix.go:72:1")
+  (.unsupported "not translated (goose config): Munmap" "syscall_unix.go:72:1")
 
 def decl254 : Decl :=
   (.unsupported "type declaration" "syscall_unix.go:108:1")
 
 def decl255 : Decl :=
-  (.unsupported "method Error" "syscall_unix.go:110:1")
+  (.unsupported "not translated (goose config): Error" "syscall_unix.go:110:1")
 
 def decl256 : Decl :=
-  (.unsupported "method Is" "syscall_unix.go:120:1")
+  (.unsupported "not translated (goose config): Is" "syscall_unix.go:120:1")
 
 def decl257 : Decl :=
-  (.unsupported "method Temporary" "syscall_unix.go:134:1")
+  (.unsupported "not translated (goose config): Temporary" "syscall_unix.go:134:1")
 
 def decl258 : Decl :=
-  (.unsupported "method Timeout" "syscall_unix.go:138:1")
+  (.unsupported "not translated (goose config): Timeout" "syscall_unix.go:138:1")
 
 def decl259 : Decl :=
   (.unsupported "var declaration" "syscall_unix.go:144:1")
@@ -829,23 +853,29 @@ def decl259 : Decl :=
 def decl260 : Decl :=
   (.func {
   name := "errnoErr"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "e", ty := (.named "syscall" "Errno" []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "" "error" []) }]
   body := (some [
-(.unsupported "statement *ast.SwitchStmt"),
-(.ret [(.ident "e" (.localVar false) { ty := (.named "syscall" "Errno" []), mode := .variable })])])
+(.switch none (some (.ident "e" (.localVar false 9) { ty := (.named "syscall" "Errno" []), mode := .variable })) [(.mk (some [(.basicLit { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (0)) })]) [(true, true)] [
+(.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])]), (.mk (some [(.ident "EAGAIN" (.const "syscall" (.named "syscall" "Errno" []) (.int (11))) { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (11)) })]) [(true, true)] [
+(.ret [(.ident "errEAGAIN" (.pkgVar "syscall") { ty := (.named "" "error" []), mode := .variable })])]), (.mk (some [(.ident "EINVAL" (.const "syscall" (.named "syscall" "Errno" []) (.int (22))) { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (22)) })]) [(true, true)] [
+(.ret [(.ident "errEINVAL" (.pkgVar "syscall") { ty := (.named "" "error" []), mode := .variable })])]), (.mk (some [(.ident "ENOENT" (.const "syscall" (.named "syscall" "Errno" []) (.int (2))) { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (2)) })]) [(true, true)] [
+(.ret [(.ident "errENOENT" (.pkgVar "syscall") { ty := (.named "" "error" []), mode := .variable })])])]),
+(.ret [(.ident "e" (.localVar false 9) { ty := (.named "syscall" "Errno" []), mode := .variable })])])
   pos := "syscall_unix.go:152:1" })
 
 def decl261 : Decl :=
   (.unsupported "type declaration" "syscall_unix.go:168:1")
 
 def decl262 : Decl :=
-  (.unsupported "method Signal" "syscall_unix.go:170:1")
+  (.unsupported "not translated (goose config): Signal" "syscall_unix.go:170:1")
 
 def decl263 : Decl :=
-  (.unsupported "method String" "syscall_unix.go:172:1")
+  (.unsupported "not translated (goose config): String" "syscall_unix.go:172:1")
 
 def decl264 : Decl :=
   (.unsupported "not translated (goose config): Read" "syscall_unix.go:182:1")
@@ -1156,19 +1186,21 @@ def decl365 : Decl :=
 def decl366 : Decl :=
   (.func {
   name := "prlimit1"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "pid", ty := (.basic .int) }, { name := "resource", ty := (.basic .int) }, { name := "newlimit", ty := (.pointer (.named "syscall" "Rlimit" [])) }, { name := "old", ty := (.pointer (.named "syscall" "Rlimit" [])) }]
   variadic := false
   results := [{ name := "err", ty := (.named "" "error" []) }]
   body := (some [
-(.ifS none (.binary .neq (.ident "newlimit" (.localVar false) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.star (.ident "newlimit" (.localVar false) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable }) { ty := (.named "syscall" "Rlimit" []), mode := .variable })])] none),
-(.ifS none (.binary .land (.binary .neq (.ident "old" (.localVar false) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .bool), mode := .value }) (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
-(.assign [(.unsupported "a field or method selector" { ty := (.basic .uint64), mode := .variable })] [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })]),
-(.assign [(.unsupported "a field or method selector" { ty := (.basic .uint64), mode := .variable })] [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })])] none),
-(.define [(.ident "e1" (.localVar true) { ty := (.named "syscall" "Errno" []), mode := .novalue })] [(.call (.typeExpr { ty := (.named "syscall" "Errno" []), mode := .typexpr }) [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.named "syscall" "Errno" []), mode := .value })]),
-(.ifS none (.binary .neq (.ident "e1" (.localVar false) { ty := (.named "syscall" "Errno" []), mode := .variable }) (.basicLit { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] [(.call (.ident "errnoErr" (.func "syscall" []) { ty := (.func [(.named "syscall" "Errno" [])] false [(.named "" "error" [])]), mode := .value }) [(.ident "e1" (.localVar false) { ty := (.named "syscall" "Errno" []), mode := .variable })] false { ty := (.named "" "error" []), mode := .value })])] none),
+(.ifS none (.binary .neq (.ident "newlimit" (.localVar false 10) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.star (.ident "newlimit" (.localVar false 10) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable }) { ty := (.named "syscall" "Rlimit" []), mode := .variable })])] none),
+(.ifS none (.binary .land (.binary .neq (.ident "old" (.localVar false 11) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .bool), mode := .value }) (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
+(.assign [(.fieldSel (.ident "old" (.localVar false 11) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable }) "Cur" { kind := .fieldVal, recv := (.pointer (.named "syscall" "Rlimit" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })]),
+(.assign [(.fieldSel (.ident "old" (.localVar false 11) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable }) "Max" { kind := .fieldVal, recv := (.pointer (.named "syscall" "Rlimit" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })])] none),
+(.define [(.ident "e1" (.localVar true 12) { ty := (.named "syscall" "Errno" []), mode := .novalue })] [(.call (.typeExpr { ty := (.named "syscall" "Errno" []), mode := .typexpr }) [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.named "syscall" "Errno" []), mode := .value })]),
+(.ifS none (.binary .neq (.ident "e1" (.localVar false 12) { ty := (.named "syscall" "Errno" []), mode := .variable }) (.basicLit { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "err" (.localVar false 13) { ty := (.named "" "error" []), mode := .variable })] [(.call (.ident "errnoErr" (.func "syscall" []) { ty := (.func [(.named "syscall" "Errno" [])] false [(.named "" "error" [])]), mode := .value }) [(.ident "e1" (.localVar false 12) { ty := (.named "syscall" "Errno" []), mode := .variable })] false { ty := (.named "" "error" []), mode := .value })])] none),
 (.ret [])])
   pos := "prlimit.go:21:1" })
 
@@ -1598,7 +1630,9 @@ def decl507 : Decl :=
 def typeDecls : List TypeDecl := [
   { pkg := "syscall", name := "Rlimit", typeParams := [], underlying := (.struct [(.mk "Cur" (.basic .uint64) false ""), (.mk "Max" (.basic .uint64) false "")]) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "syscall", name := "Errno", typeParams := [], underlying := (.basic .uintptr) }]
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")]) },
+  { pkg := "syscall", name := "Errno", typeParams := [], underlying := (.basic .uintptr) },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct []) }]
 
 def pkg : Package where
   path := "syscall"

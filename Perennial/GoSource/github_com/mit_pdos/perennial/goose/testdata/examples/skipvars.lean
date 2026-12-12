@@ -20,7 +20,17 @@ def decl1 : Decl :=
   (.unsupported "type declaration" "skipvars.go:11:1")
 
 def decl2 : Decl :=
-  (.unsupported "method Get" "skipvars.go:13:1")
+  (.func {
+  name := "Get"
+  recv := (some { name := "t", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "T" [])), typeName := "T" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := (some [
+(.ret [(.fieldSel (.ident "t" (.localVar false 0) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "T" [])), mode := .variable }) "n" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "T" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })])])
+  pos := "skipvars.go:13:1" })
 
 def decl3 : Decl :=
   (.unsupported "var declaration" "skipvars.go:16:1")
@@ -31,13 +41,15 @@ def decl4 : Decl :=
 def decl5 : Decl :=
   (.func {
   name := "newX"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.pointer (.basic .uint64)) }]
   body := (some [
-(.define [(.ident "v" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (42)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (42)) })]),
-(.ret [(.unary .addr (.ident "v" (.localVar false) { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value })])])
+(.define [(.ident "v" (.localVar true 1) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (42)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (42)) })]),
+(.ret [(.unary .addr (.ident "v" (.localVar false 1) { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value })])])
   pos := "skipvars.go:21:1" })
 
 def decl6 : Decl :=
@@ -49,6 +61,8 @@ def decl7 : Decl :=
 def decl8 : Decl :=
   (.func {
   name := "pair"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -72,6 +86,8 @@ def decl12 : Decl :=
 def decl13 : Decl :=
   (.func {
   name := "Last"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -84,6 +100,7 @@ def decl14 : Decl :=
   (.unsupported "var declaration" "skipvars.go:51:1")
 
 def typeDecls : List TypeDecl := [
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars", name := "T", typeParams := [], underlying := (.struct [(.mk "n" (.basic .uint64) false "")]) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
 
 def pkg : Package where

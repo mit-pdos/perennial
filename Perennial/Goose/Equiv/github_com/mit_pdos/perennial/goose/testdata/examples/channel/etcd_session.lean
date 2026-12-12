@@ -26,10 +26,16 @@ theorem goose_newSession : Out.implOf (translateFunc src "newSession") [] = .ok 
 theorem goose_waitForSessionExpiration : Out.implOf (translateFunc src "waitForSessionExpiration") [] = .ok waitForSessionExpiration.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (3):
-* monitorSession: unsupported: a field or method selector
-* waitSession: unsupported: statement *ast.SelectStmt
-* sessionMain: unsupported: statement *ast.GoStmt
+theorem goose_monitorSession : Out.implOf (translateFunc src "monitorSession") [] = .ok monitorSession.impl := by
+  kernel_rfl
+
+theorem goose_waitSession : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "waitSession") [«T0»] = .ok (waitSession.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_sessionMain : Out.implOf (translateFunc src "sessionMain") [] = .ok sessionMain.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_session

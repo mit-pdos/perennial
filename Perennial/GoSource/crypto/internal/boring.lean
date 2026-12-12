@@ -25,6 +25,8 @@ def decl2 : Decl :=
 def decl3 : Decl :=
   (.func {
   name := "Unreachable"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -40,7 +42,7 @@ def decl5 : Decl :=
   (.unsupported "type declaration" "notboring.go:31:1")
 
 def decl6 : Decl :=
-  (.unsupported "method Read" "notboring.go:33:1")
+  (.unsupported "not translated (goose config): Read" "notboring.go:33:1")
 
 def decl7 : Decl :=
   (.unsupported "const declaration" "notboring.go:35:1")
@@ -48,6 +50,8 @@ def decl7 : Decl :=
 def decl8 : Decl :=
   (.func {
   name := "NewSHA1"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -71,6 +75,8 @@ def decl12 : Decl :=
 def decl13 : Decl :=
   (.func {
   name := "SHA1"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "_", ty := (.slice (.basic .uint8)) }]
   variadic := false
@@ -188,15 +194,14 @@ def decl49 : Decl :=
   (.unsupported "not translated (goose config): NewPublicKeyECDH" "notboring.go:121:1")
 
 def decl50 : Decl :=
-  (.unsupported "method Bytes" "notboring.go:122:1")
+  (.unsupported "not translated (goose config): Bytes" "notboring.go:122:1")
 
 def decl51 : Decl :=
-  (.unsupported "method PublicKey" "notboring.go:123:1")
+  (.unsupported "not translated (goose config): PublicKey" "notboring.go:123:1")
 
 def typeDecls : List TypeDecl := [
-  { pkg := "hash", name := "Hash", typeParams := [], underlying := (.interface [(.mk "BlockSize" "" (.func [] false [(.basic .int)])), (.mk "Reset" "" (.func [] false [])), (.mk "Size" "" (.func [] false [(.basic .int)])), (.mk "Sum" "" (.func [(.slice (.basic .uint8))] false [(.slice (.basic .uint8))]))] [(.named "io" "Writer" [])]) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]))] []) }]
+  { pkg := "hash", name := "Hash", typeParams := [], underlying := (.interface [(.mk "BlockSize" "" (.func [] false [(.basic .int)])), (.mk "Reset" "" (.func [] false [])), (.mk "Size" "" (.func [] false [(.basic .int)])), (.mk "Sum" "" (.func [(.slice (.basic .uint8))] false [(.slice (.basic .uint8))])), (.mk "Write" "" (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
 
 def pkg : Package where
   path := "crypto/internal/boring"

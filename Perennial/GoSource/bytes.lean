@@ -35,121 +35,268 @@ def decl6 : Decl :=
   (.unsupported "const declaration" "buffer.go:53:1")
 
 def decl7 : Decl :=
-  (.unsupported "method Bytes" "buffer.go:60:1")
+  (.func {
+  name := "Bytes"
+  recv := (some { name := "b", ty := (.pointer (.named "bytes" "Buffer" [])), typeName := "Buffer" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  body := (some [
+(.ret [(.slice (.fieldSel (.ident "b" (.localVar false 0) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.fieldSel (.ident "b" (.localVar false 0) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value })])])
+  pos := "buffer.go:60:1" })
 
 def decl8 : Decl :=
-  (.unsupported "method AvailableBuffer" "buffer.go:66:1")
+  (.unsupported "not translated (goose config): AvailableBuffer" "buffer.go:66:1")
 
 def decl9 : Decl :=
-  (.unsupported "method String" "buffer.go:72:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "b", ty := (.pointer (.named "bytes" "Buffer" [])), typeName := "Buffer" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ifS none (.binary .eql (.ident "b" (.localVar false 1) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [60, 110, 105, 108, 62]) })])] none),
+(.ret [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.slice (.fieldSel (.ident "b" (.localVar false 1) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.fieldSel (.ident "b" (.localVar false 1) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.basic .string), mode := .value })])])
+  pos := "buffer.go:72:1" })
 
 def decl10 : Decl :=
-  (.unsupported "method Peek" "buffer.go:85:1")
+  (.unsupported "not translated (goose config): Peek" "buffer.go:85:1")
 
 def decl11 : Decl :=
-  (.unsupported "method empty" "buffer.go:93:1")
+  (.func {
+  name := "empty"
+  recv := (some { name := "b", ty := (.pointer (.named "bytes" "Buffer" [])), typeName := "Buffer" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.ret [(.binary .leq (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 2) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.fieldSel (.ident "b" (.localVar false 2) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])])
+  pos := "buffer.go:93:1" })
 
 def decl12 : Decl :=
-  (.unsupported "method Len" "buffer.go:97:1")
+  (.func {
+  name := "Len"
+  recv := (some { name := "b", ty := (.pointer (.named "bytes" "Buffer" [])), typeName := "Buffer" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := (some [
+(.ret [(.binary .sub (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 3) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.fieldSel (.ident "b" (.localVar false 3) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })])])
+  pos := "buffer.go:97:1" })
 
 def decl13 : Decl :=
-  (.unsupported "method Cap" "buffer.go:101:1")
+  (.unsupported "not translated (goose config): Cap" "buffer.go:101:1")
 
 def decl14 : Decl :=
-  (.unsupported "method Available" "buffer.go:104:1")
+  (.unsupported "not translated (goose config): Available" "buffer.go:104:1")
 
 def decl15 : Decl :=
-  (.unsupported "method Truncate" "buffer.go:109:1")
+  (.unsupported "not translated (goose config): Truncate" "buffer.go:109:1")
 
 def decl16 : Decl :=
-  (.unsupported "method Reset" "buffer.go:124:1")
+  (.func {
+  name := "Reset"
+  recv := (some { name := "b", ty := (.pointer (.named "bytes" "Buffer" [])), typeName := "Buffer" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.assign [(.fieldSel (.ident "b" (.localVar false 4) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] [(.slice (.fieldSel (.ident "b" (.localVar false 4) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }) none (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })) none { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.assign [(.fieldSel (.ident "b" (.localVar false 4) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
+(.assign [(.fieldSel (.ident "b" (.localVar false 4) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "lastRead" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "bytes" "readOp" []), mode := .variable })] [(.ident "opInvalid" (.const "bytes" (.named "bytes" "readOp" []) (.int (0))) { ty := (.named "bytes" "readOp" []), mode := .constant, val := some (.int (0)) })])])
+  pos := "buffer.go:124:1" })
 
 def decl17 : Decl :=
-  (.unsupported "method tryGrowByReslice" "buffer.go:133:1")
+  (.func {
+  name := "tryGrowByReslice"
+  recv := (some { name := "b", ty := (.pointer (.named "bytes" "Buffer" [])), typeName := "Buffer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.ifS (some (.define [(.ident "l" (.localVar true 5) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 6) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })])) (.binary .leq (.ident "n" (.localVar false 7) { ty := (.basic .int), mode := .variable }) (.binary .sub (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 6) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "l" (.localVar false 5) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.fieldSel (.ident "b" (.localVar false 6) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] [(.slice (.fieldSel (.ident "b" (.localVar false 6) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }) none (some (.binary .add (.ident "l" (.localVar false 5) { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 7) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })) none { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.ret [(.ident "l" (.localVar false 5) { ty := (.basic .int), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none),
+(.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])
+  pos := "buffer.go:133:1" })
 
 def decl18 : Decl :=
-  (.unsupported "method grow" "buffer.go:144:1")
+  (.func {
+  name := "grow"
+  recv := (some { name := "b", ty := (.pointer (.named "bytes" "Buffer" [])), typeName := "Buffer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := (some [
+(.define [(.ident "m" (.localVar true 8) { ty := (.basic .int), mode := .novalue })] [(.call (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "Len" { kind := .methodVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [5], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Buffer" } { ty := (.func [] false [(.basic .int)]), mode := .value }) [] false { ty := (.basic .int), mode := .value })]),
+(.ifS none (.binary .land (.binary .eql (.ident "m" (.localVar false 8) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .neq (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "Reset" { kind := .methodVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [9], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Buffer" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ifS (some (.define [(.ident "i" (.localVar true 10) { ty := (.basic .int), mode := .novalue }), (.ident "ok" (.localVar true 11) { ty := (.basic .bool), mode := .novalue })] [(.call (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "tryGrowByReslice" { kind := .methodVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [10], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Buffer" } { ty := (.func [(.basic .int)] false [(.basic .int), (.basic .bool)]), mode := .value }) [(.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple [(.basic .int), (.basic .bool)]), mode := .value })])) (.ident "ok" (.localVar false 11) { ty := (.basic .bool), mode := .variable }) [
+(.ret [(.ident "i" (.localVar false 10) { ty := (.basic .int), mode := .variable })])] none),
+(.ifS none (.binary .land (.binary .eql (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) (.binary .leq (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) (.ident "smallBufferSize" (.const "bytes" (.basic .untypedInt) (.int (64))) { ty := (.basic .int), mode := .constant, val := some (.int (64)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }), (.ident "smallBufferSize" (.const "bytes" (.basic .untypedInt) (.int (64))) { ty := (.basic .int), mode := .constant, val := some (.int (64)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])] none),
+(.define [(.ident "c" (.localVar true 13) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
+(.ifS none (.binary .leq (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) (.binary .sub (.binary .quo (.ident "c" (.localVar false 13) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) true true { ty := (.basic .int), mode := .value }) (.ident "m" (.localVar false 8) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }), (.slice (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.basic .int), mode := .value }))] (some (.ifS none (.binary .gtr (.ident "c" (.localVar false 13) { ty := (.basic .int), mode := .variable }) (.binary .sub (.binary .sub (.ident "maxInt" (.const "bytes" (.basic .int) (.int (9223372036854775807))) { ty := (.basic .int), mode := .constant, val := some (.int (9223372036854775807)) }) (.ident "c" (.localVar false 13) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.ident "ErrTooLarge" (.pkgVar "bytes") { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] (some (.block [
+(.assign [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "growSlice" (.func "bytes" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .value }) [(.slice (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value }), (.binary .add (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value })])]))))),
+(.assign [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
+(.assign [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] [(.slice (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }) none (some (.binary .add (.ident "m" (.localVar false 8) { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })) none { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.ret [(.ident "m" (.localVar false 8) { ty := (.basic .int), mode := .variable })])])
+  pos := "buffer.go:144:1" })
 
 def decl19 : Decl :=
-  (.unsupported "method Grow" "buffer.go:182:1")
+  (.unsupported "not translated (goose config): Grow" "buffer.go:182:1")
 
 def decl20 : Decl :=
-  (.unsupported "method Write" "buffer.go:193:1")
+  (.func {
+  name := "Write"
+  recv := (some { name := "b", ty := (.pointer (.named "bytes" "Buffer" [])), typeName := "Buffer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.basic .uint8)) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := (some [
+(.assign [(.fieldSel (.ident "b" (.localVar false 14) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "lastRead" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "bytes" "readOp" []), mode := .variable })] [(.ident "opInvalid" (.const "bytes" (.named "bytes" "readOp" []) (.int (0))) { ty := (.named "bytes" "readOp" []), mode := .constant, val := some (.int (0)) })]),
+(.define [(.ident "m" (.localVar true 15) { ty := (.basic .int), mode := .novalue }), (.ident "ok" (.localVar true 16) { ty := (.basic .bool), mode := .novalue })] [(.call (.fieldSel (.ident "b" (.localVar false 14) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "tryGrowByReslice" { kind := .methodVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [10], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Buffer" } { ty := (.func [(.basic .int)] false [(.basic .int), (.basic .bool)]), mode := .value }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "p" (.localVar false 17) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.tuple [(.basic .int), (.basic .bool)]), mode := .value })]),
+(.ifS none (.unary .not (.ident "ok" (.localVar false 16) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.assign [(.ident "m" (.localVar false 15) { ty := (.basic .int), mode := .variable })] [(.call (.fieldSel (.ident "b" (.localVar false 14) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "grow" { kind := .methodVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [11], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Buffer" } { ty := (.func [(.basic .int)] false [(.basic .int)]), mode := .value }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "p" (.localVar false 17) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .int), mode := .value })])] none),
+(.ret [(.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.slice (.fieldSel (.ident "b" (.localVar false 14) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.ident "m" (.localVar false 15) { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value }), (.ident "p" (.localVar false 17) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  pos := "buffer.go:193:1" })
 
 def decl21 : Decl :=
-  (.unsupported "method WriteString" "buffer.go:205:1")
+  (.unsupported "not translated (goose config): WriteString" "buffer.go:205:1")
 
 def decl22 : Decl :=
   (.unsupported "const declaration" "buffer.go:218:1")
 
 def decl23 : Decl :=
-  (.unsupported "method ReadFrom" "buffer.go:224:1")
+  (.unsupported "not translated (goose config): ReadFrom" "buffer.go:224:1")
 
 def decl24 : Decl :=
   (.func {
   name := "growSlice"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "n", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
   body := (some [
-(.unsupported "statement *ast.DeferStmt"),
-(.define [(.ident "c" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.binary .add (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false) { ty := (.basic .int), mode := .variable }) { ty := (.basic .int), mode := .value })]),
-(.ifS none (.binary .lss (.ident "c" (.localVar false) { ty := (.basic .int), mode := .variable }) (.binary .mul (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) { ty := (.basic .int), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "c" (.localVar false) { ty := (.basic .int), mode := .variable })] [(.binary .mul (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) { ty := (.basic .int), mode := .value })])] none),
-(.define [(.ident "b2" (.localVar true) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value }), (.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.ident "c" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })] true { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.define [(.ident "i" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b2" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
-(.ret [(.unsupported "expression *ast.SliceExpr" { ty := (.slice (.basic .uint8)), mode := .value })])])
+(.dfr (.call (.funcLit [] [] [
+(.ifS none (.binary .neq (.call (.ident "recover" (.builtin "recover") { ty := (.func [] false [(.interface [] [])]), mode := .builtin }) [] false { ty := (.interface [] []), mode := .value }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.ident "ErrTooLarge" (.pkgVar "bytes") { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "c" (.localVar true 18) { ty := (.basic .int), mode := .novalue })] [(.binary .add (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 19) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 20) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })]),
+(.ifS none (.binary .lss (.ident "c" (.localVar false 18) { ty := (.basic .int), mode := .variable }) (.binary .mul (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 19) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "c" (.localVar false 18) { ty := (.basic .int), mode := .variable })] [(.binary .mul (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 19) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value })])] none),
+(.define [(.ident "b2" (.localVar true 21) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value }), (.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.ident "c" (.localVar false 18) { ty := (.basic .int), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })] true { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.define [(.ident "i" (.localVar true 22) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b2" (.localVar false 21) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "b" (.localVar false 19) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
+(.ret [(.slice (.ident "b2" (.localVar false 21) { ty := (.slice (.basic .uint8)), mode := .variable }) none (some (.ident "i" (.localVar false 22) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value })])])
   pos := "buffer.go:247:1" })
 
 def decl25 : Decl :=
-  (.unsupported "method WriteTo" "buffer.go:276:1")
+  (.unsupported "not translated (goose config): WriteTo" "buffer.go:276:1")
 
 def decl26 : Decl :=
-  (.unsupported "method WriteByte" "buffer.go:303:1")
+  (.func {
+  name := "WriteByte"
+  recv := (some { name := "b", ty := (.pointer (.named "bytes" "Buffer" [])), typeName := "Buffer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.basic .uint8) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := (some [
+(.assign [(.fieldSel (.ident "b" (.localVar false 23) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "lastRead" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "bytes" "readOp" []), mode := .variable })] [(.ident "opInvalid" (.const "bytes" (.named "bytes" "readOp" []) (.int (0))) { ty := (.named "bytes" "readOp" []), mode := .constant, val := some (.int (0)) })]),
+(.define [(.ident "m" (.localVar true 24) { ty := (.basic .int), mode := .novalue }), (.ident "ok" (.localVar true 25) { ty := (.basic .bool), mode := .novalue })] [(.call (.fieldSel (.ident "b" (.localVar false 23) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "tryGrowByReslice" { kind := .methodVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [10], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Buffer" } { ty := (.func [(.basic .int)] false [(.basic .int), (.basic .bool)]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.tuple [(.basic .int), (.basic .bool)]), mode := .value })]),
+(.ifS none (.unary .not (.ident "ok" (.localVar false 25) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.assign [(.ident "m" (.localVar false 24) { ty := (.basic .int), mode := .variable })] [(.call (.fieldSel (.ident "b" (.localVar false 23) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "grow" { kind := .methodVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [11], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Buffer" } { ty := (.func [(.basic .int)] false [(.basic .int)]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .int), mode := .value })])] none),
+(.assign [(.index (.fieldSel (.ident "b" (.localVar false 23) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "m" (.localVar false 24) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.ident "c" (.localVar false 26) { ty := (.basic .uint8), mode := .variable })]),
+(.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  pos := "buffer.go:303:1" })
 
 def decl27 : Decl :=
-  (.unsupported "method WriteRune" "buffer.go:317:1")
+  (.unsupported "not translated (goose config): WriteRune" "buffer.go:317:1")
 
 def decl28 : Decl :=
-  (.unsupported "method Read" "buffer.go:336:1")
+  (.func {
+  name := "Read"
+  recv := (some { name := "b", ty := (.pointer (.named "bytes" "Buffer" [])), typeName := "Buffer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.basic .uint8)) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := (some [
+(.assign [(.fieldSel (.ident "b" (.localVar false 27) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "lastRead" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "bytes" "readOp" []), mode := .variable })] [(.ident "opInvalid" (.const "bytes" (.named "bytes" "readOp" []) (.int (0))) { ty := (.named "bytes" "readOp" []), mode := .constant, val := some (.int (0)) })]),
+(.ifS none (.call (.fieldSel (.ident "b" (.localVar false 27) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "empty" { kind := .methodVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [4], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Buffer" } { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) [
+(.expr (.call (.fieldSel (.ident "b" (.localVar false 27) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "Reset" { kind := .methodVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [9], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Buffer" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "p" (.localVar false 28) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
+(.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])] none),
+(.assign [(.ident "n" (.localVar false 29) { ty := (.basic .int), mode := .variable })] [(.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "p" (.localVar false 28) { ty := (.slice (.basic .uint8)), mode := .variable }), (.slice (.fieldSel (.ident "b" (.localVar false 27) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.fieldSel (.ident "b" (.localVar false 27) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.basic .int), mode := .value })]),
+(.assignOp .add (.fieldSel (.ident "b" (.localVar false 27) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 29) { ty := (.basic .int), mode := .variable }) true true),
+(.ifS none (.binary .gtr (.ident "n" (.localVar false 29) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.fieldSel (.ident "b" (.localVar false 27) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .variable }) "lastRead" { kind := .fieldVal, recv := (.pointer (.named "bytes" "Buffer" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "bytes" "readOp" []), mode := .variable })] [(.ident "opRead" (.const "bytes" (.named "bytes" "readOp" []) (.int (-1))) { ty := (.named "bytes" "readOp" []), mode := .constant, val := some (.int (-1)) })])] none),
+(.ret [(.ident "n" (.localVar false 29) { ty := (.basic .int), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  pos := "buffer.go:336:1" })
 
 def decl29 : Decl :=
-  (.unsupported "method Next" "buffer.go:358:1")
+  (.unsupported "not translated (goose config): Next" "buffer.go:358:1")
 
 def decl30 : Decl :=
-  (.unsupported "method ReadByte" "buffer.go:374:1")
+  (.unsupported "not translated (goose config): ReadByte" "buffer.go:374:1")
 
 def decl31 : Decl :=
-  (.unsupported "method ReadRune" "buffer.go:391:1")
+  (.unsupported "not translated (goose config): ReadRune" "buffer.go:391:1")
 
 def decl32 : Decl :=
-  (.unsupported "method UnreadRune" "buffer.go:414:1")
+  (.unsupported "not translated (goose config): UnreadRune" "buffer.go:414:1")
 
 def decl33 : Decl :=
   (.unsupported "var declaration" "buffer.go:425:1")
 
 def decl34 : Decl :=
-  (.unsupported "method UnreadByte" "buffer.go:431:1")
+  (.unsupported "not translated (goose config): UnreadByte" "buffer.go:431:1")
 
 def decl35 : Decl :=
-  (.unsupported "method ReadBytes" "buffer.go:448:1")
+  (.unsupported "not translated (goose config): ReadBytes" "buffer.go:448:1")
 
 def decl36 : Decl :=
-  (.unsupported "method readSlice" "buffer.go:457:1")
+  (.unsupported "not translated (goose config): readSlice" "buffer.go:457:1")
 
 def decl37 : Decl :=
-  (.unsupported "method ReadString" "buffer.go:476:1")
+  (.unsupported "not translated (goose config): ReadString" "buffer.go:476:1")
 
 def decl38 : Decl :=
   (.func {
   name := "NewBuffer"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "buf", ty := (.slice (.basic .uint8)) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "bytes" "Buffer" [])) }]
   body := (some [
-(.ret [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "bytes" "Buffer" []), mode := .value }) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .value })])])
+(.ret [(.unary .addr (.compositeLit true [(.kv (.ident "buf" .field { ty := (.slice (.basic .uint8)), mode := .novalue }) (.ident "buf" (.localVar false 30) { ty := (.slice (.basic .uint8)), mode := .variable }))] { ty := (.named "bytes" "Buffer" []), mode := .value }) { ty := (.pointer (.named "bytes" "Buffer" [])), mode := .value })])])
   pos := "buffer.go:490:1" })
 
 def decl39 : Decl :=
@@ -158,27 +305,31 @@ def decl39 : Decl :=
 def decl40 : Decl :=
   (.func {
   name := "Equal"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "a", ty := (.slice (.basic .uint8)) }, { name := "b", ty := (.slice (.basic .uint8)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ret [(.binary .eql (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "a" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value }) (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value }) { ty := (.basic .bool), mode := .value })])])
+(.ret [(.binary .eql (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "a" (.localVar false 31) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value }) (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "b" (.localVar false 32) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
   pos := "bytes.go:20:1" })
 
 def decl41 : Decl :=
   (.func {
   name := "Compare"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "a", ty := (.slice (.basic .uint8)) }, { name := "b", ty := (.slice (.basic .uint8)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.define [(.ident "sa" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "a" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })]),
-(.define [(.ident "sb" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })]),
-(.ifS none (.binary .lss (.ident "sa" (.localVar false) { ty := (.basic .string), mode := .variable }) (.ident "sb" (.localVar false) { ty := (.basic .string), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "sa" (.localVar true 33) { ty := (.basic .string), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "a" (.localVar false 34) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })]),
+(.define [(.ident "sb" (.localVar true 35) { ty := (.basic .string), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "b" (.localVar false 36) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })]),
+(.ifS none (.binary .lss (.ident "sa" (.localVar false 33) { ty := (.basic .string), mode := .variable }) (.ident "sb" (.localVar false 35) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])] none),
-(.ifS none (.binary .eql (.ident "sa" (.localVar false) { ty := (.basic .string), mode := .variable }) (.ident "sb" (.localVar false) { ty := (.basic .string), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "sa" (.localVar false 33) { ty := (.basic .string), mode := .variable }) (.ident "sb" (.localVar false 35) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])] none),
 (.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })])])
   pos := "bytes.go:13:1" })
@@ -252,12 +403,14 @@ def decl63 : Decl :=
 def decl64 : Decl :=
   (.func {
   name := "HasPrefix"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "s", ty := (.slice (.basic .uint8)) }, { name := "prefix", ty := (.slice (.basic .uint8)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ret [(.binary .land (.binary .geq (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "prefix" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) { ty := (.basic .bool), mode := .value }) (.call (.ident "Equal" (.func "bytes" []) { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.basic .bool)]), mode := .value }) [(.unsupported "expression *ast.SliceExpr" { ty := (.slice (.basic .uint8)), mode := .value }), (.ident "prefix" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value })])])
+(.ret [(.binary .land (.binary .geq (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 37) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "prefix" (.localVar false 38) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .bool), mode := .value }) (.call (.ident "Equal" (.func "bytes" []) { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.basic .bool)]), mode := .value }) [(.slice (.ident "s" (.localVar false 37) { ty := (.slice (.basic .uint8)), mode := .variable }) none (some (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "prefix" (.localVar false 38) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })) none { ty := (.slice (.basic .uint8)), mode := .value }), (.ident "prefix" (.localVar false 38) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
   pos := "bytes.go:594:1" })
 
 def decl65 : Decl :=
@@ -330,7 +483,7 @@ def decl87 : Decl :=
   (.unsupported "not translated (goose config): makeASCIISet" "bytes.go:950:1")
 
 def decl88 : Decl :=
-  (.unsupported "method contains" "bytes.go:962:1")
+  (.unsupported "not translated (goose config): contains" "bytes.go:962:1")
 
 def decl89 : Decl :=
   (.unsupported "not translated (goose config): containsRune" "bytes.go:969:1")
@@ -386,14 +539,16 @@ def decl105 : Decl :=
 def decl106 : Decl :=
   (.func {
   name := "Clone"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "b", ty := (.slice (.basic .uint8)) }]
   variadic := false
   results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "b" (.localVar false 39) { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
-(.ret [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.unsupported "expression *ast.CompositeLit" { ty := (.slice (.basic .uint8)), mode := .value }), (.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] true { ty := (.slice (.basic .uint8)), mode := .value })])])
+(.ret [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.compositeLit true [] { ty := (.slice (.basic .uint8)), mode := .value }), (.ident "b" (.localVar false 39) { ty := (.slice (.basic .uint8)), mode := .variable })] true { ty := (.slice (.basic .uint8)), mode := .value })])])
   pos := "bytes.go:1384:1" })
 
 def decl107 : Decl :=
@@ -424,45 +579,45 @@ def decl115 : Decl :=
   (.unsupported "type declaration" "reader.go:18:1")
 
 def decl116 : Decl :=
-  (.unsupported "method Len" "reader.go:26:1")
+  (.unsupported "not translated (goose config): Len" "reader.go:26:1")
 
 def decl117 : Decl :=
-  (.unsupported "method Size" "reader.go:36:1")
+  (.unsupported "not translated (goose config): Size" "reader.go:36:1")
 
 def decl118 : Decl :=
-  (.unsupported "method Read" "reader.go:39:1")
+  (.unsupported "not translated (goose config): Read" "reader.go:39:1")
 
 def decl119 : Decl :=
-  (.unsupported "method ReadAt" "reader.go:50:1")
+  (.unsupported "not translated (goose config): ReadAt" "reader.go:50:1")
 
 def decl120 : Decl :=
-  (.unsupported "method ReadByte" "reader.go:66:1")
+  (.unsupported "not translated (goose config): ReadByte" "reader.go:66:1")
 
 def decl121 : Decl :=
-  (.unsupported "method UnreadByte" "reader.go:77:1")
+  (.unsupported "not translated (goose config): UnreadByte" "reader.go:77:1")
 
 def decl122 : Decl :=
-  (.unsupported "method ReadRune" "reader.go:87:1")
+  (.unsupported "not translated (goose config): ReadRune" "reader.go:87:1")
 
 def decl123 : Decl :=
-  (.unsupported "method UnreadRune" "reader.go:103:1")
+  (.unsupported "not translated (goose config): UnreadRune" "reader.go:103:1")
 
 def decl124 : Decl :=
-  (.unsupported "method Seek" "reader.go:116:1")
+  (.unsupported "not translated (goose config): Seek" "reader.go:116:1")
 
 def decl125 : Decl :=
-  (.unsupported "method WriteTo" "reader.go:137:1")
+  (.unsupported "not translated (goose config): WriteTo" "reader.go:137:1")
 
 def decl126 : Decl :=
-  (.unsupported "method Reset" "reader.go:156:1")
+  (.unsupported "not translated (goose config): Reset" "reader.go:156:1")
 
 def decl127 : Decl :=
   (.unsupported "not translated (goose config): NewReader" "reader.go:159:1")
 
 def typeDecls : List TypeDecl := [
   { pkg := "bytes", name := "Buffer", typeParams := [], underlying := (.struct [(.mk "buf" (.slice (.basic .uint8)) false ""), (.mk "off" (.basic .int) false ""), (.mk "lastRead" (.named "bytes" "readOp" []) false "")]) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "bytes", name := "readOp", typeParams := [], underlying := (.basic .int8) }]
+  { pkg := "bytes", name := "readOp", typeParams := [], underlying := (.basic .int8) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
 
 def pkg : Package where
   path := "bytes"

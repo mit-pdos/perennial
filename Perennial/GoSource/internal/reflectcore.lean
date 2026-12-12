@@ -82,7 +82,9 @@ def decl21 : Decl :=
 def decl22 : Decl :=
   (.func {
   name := "tokOf"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "x", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
@@ -93,31 +95,37 @@ def decl22 : Decl :=
 def decl23 : Decl :=
   (.func {
   name := "box"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "x", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
   body := (some [
-(.define [(.ident "q" (.localVar true) { ty := (.pointer (.typeParam "T" 0)), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.typeParam "T" 0)] false [(.pointer (.typeParam "T" 0))]), mode := .builtin }) [(.typeExpr { ty := (.typeParam "T" 0), mode := .typexpr })] false { ty := (.pointer (.typeParam "T" 0)), mode := .value })]),
-(.assign [(.star (.ident "q" (.localVar false) { ty := (.pointer (.typeParam "T" 0)), mode := .variable }) { ty := (.typeParam "T" 0), mode := .variable })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.typeParam "T" 0), mode := .commaok })]),
-(.ret [(.ident "q" (.localVar false) { ty := (.pointer (.typeParam "T" 0)), mode := .variable })])])
+(.define [(.ident "q" (.localVar true 0) { ty := (.pointer (.typeParam "T" 0)), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.typeParam "T" 0)] false [(.pointer (.typeParam "T" 0))]), mode := .builtin }) [(.typeExpr { ty := (.typeParam "T" 0), mode := .typexpr })] false { ty := (.pointer (.typeParam "T" 0)), mode := .value })]),
+(.assign [(.star (.ident "q" (.localVar false 0) { ty := (.pointer (.typeParam "T" 0)), mode := .variable }) { ty := (.typeParam "T" 0), mode := .variable })] [(.typeAssert (.ident "x" (.localVar false 1) { ty := (.interface [] []), mode := .variable }) (.typeParam "T" 0) { ty := (.typeParam "T" 0), mode := .commaok })]),
+(.ret [(.ident "q" (.localVar false 0) { ty := (.pointer (.typeParam "T" 0)), mode := .variable })])])
   pos := "helpers.go:10:1" })
 
 def decl24 : Decl :=
   (.func {
   name := "load"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "p", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
   body := (some [
-(.ret [(.star (.unsupported "expression *ast.TypeAssertExpr" { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })])])
+(.ret [(.star (.typeAssert (.ident "p" (.localVar false 2) { ty := (.interface [] []), mode := .variable }) (.pointer (.typeParam "T" 0)) { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })])])
   pos := "helpers.go:16:1" })
 
 def decl25 : Decl :=
   (.func {
   name := "alloc"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "t", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
@@ -128,7 +136,9 @@ def decl25 : Decl :=
 def decl26 : Decl :=
   (.func {
   name := "ptrTok"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "t", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
@@ -139,97 +149,113 @@ def decl26 : Decl :=
 def decl27 : Decl :=
   (.func {
   name := "store"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "p", ty := (.interface [] []) }, { name := "x", ty := (.interface [] []) }]
   variadic := false
   results := []
   body := (some [
-(.ifS none (.binary .eql (.ident "x" (.localVar false) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.varDecl [(.varSpec [(.ident "zero" (.localVar true) { ty := (.typeParam "T" 0), mode := .novalue })] [])]),
-(.assign [(.star (.unsupported "expression *ast.TypeAssertExpr" { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })] [(.ident "zero" (.localVar false) { ty := (.typeParam "T" 0), mode := .variable })]),
+(.ifS none (.binary .eql (.ident "x" (.localVar false 3) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.varDecl [(.varSpec [(.ident "zero" (.localVar true 4) { ty := (.typeParam "T" 0), mode := .novalue })] [])]),
+(.assign [(.star (.typeAssert (.ident "p" (.localVar false 5) { ty := (.interface [] []), mode := .variable }) (.pointer (.typeParam "T" 0)) { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })] [(.ident "zero" (.localVar false 4) { ty := (.typeParam "T" 0), mode := .variable })]),
 (.ret [])] none),
-(.assign [(.star (.unsupported "expression *ast.TypeAssertExpr" { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.typeParam "T" 0), mode := .commaok })])])
+(.assign [(.star (.typeAssert (.ident "p" (.localVar false 5) { ty := (.interface [] []), mode := .variable }) (.pointer (.typeParam "T" 0)) { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })] [(.typeAssert (.ident "x" (.localVar false 3) { ty := (.interface [] []), mode := .variable }) (.typeParam "T" 0) { ty := (.typeParam "T" 0), mode := .commaok })])])
   pos := "helpers.go:28:1" })
 
 def decl28 : Decl :=
   (.func {
   name := "assertOk"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "x", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.define [(.ident "_" (.localVar true) { ty := (.typeParam "T" 0), mode := .novalue }), (.ident "ok" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.tuple [(.typeParam "T" 0), (.basic .bool)]), mode := .commaok })]),
-(.ret [(.ident "ok" (.localVar false) { ty := (.basic .bool), mode := .variable })])])
+(.define [(.ident "_" (.localVar true 6) { ty := (.typeParam "T" 0), mode := .novalue }), (.ident "ok" (.localVar true 7) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "x" (.localVar false 8) { ty := (.interface [] []), mode := .variable }) (.typeParam "T" 0) { ty := (.tuple [(.typeParam "T" 0), (.basic .bool)]), mode := .commaok })]),
+(.ret [(.ident "ok" (.localVar false 7) { ty := (.basic .bool), mode := .variable })])])
   pos := "helpers.go:37:1" })
 
 def decl29 : Decl :=
   (.func {
   name := "makeSlice"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "n", ty := (.basic .int) }, { name := "c", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
   body := (some [
-(.ret [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.typeParam "T" 0)), (.basic .int), (.basic .int)] false [(.slice (.typeParam "T" 0))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.typeParam "T" 0)), mode := .typexpr }), (.ident "n" (.localVar false) { ty := (.basic .int), mode := .variable }), (.ident "c" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.slice (.typeParam "T" 0)), mode := .value })])])
+(.ret [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.typeParam "T" 0)), (.basic .int), (.basic .int)] false [(.slice (.typeParam "T" 0))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.typeParam "T" 0)), mode := .typexpr }), (.ident "n" (.localVar false 9) { ty := (.basic .int), mode := .variable }), (.ident "c" (.localVar false 10) { ty := (.basic .int), mode := .variable })] false { ty := (.slice (.typeParam "T" 0)), mode := .value })])])
   pos := "helpers.go:43:1" })
 
 def decl30 : Decl :=
   (.func {
   name := "sliceLen"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "p", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.star (.unsupported "expression *ast.TypeAssertExpr" { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
+(.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.star (.typeAssert (.ident "p" (.localVar false 11) { ty := (.interface [] []), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
   pos := "helpers.go:48:1" })
 
 def decl31 : Decl :=
   (.func {
   name := "sliceCap"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "p", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.ret [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.star (.unsupported "expression *ast.TypeAssertExpr" { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
+(.ret [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.star (.typeAssert (.ident "p" (.localVar false 12) { ty := (.interface [] []), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
   pos := "helpers.go:53:1" })
 
 def decl32 : Decl :=
   (.func {
   name := "sliceIndex"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "p", ty := (.interface [] []) }, { name := "i", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
   body := (some [
-(.ret [(.unary .addr (.unsupported "expression *ast.IndexExpr" { ty := (.typeParam "T" 0), mode := .variable }) { ty := (.pointer (.typeParam "T" 0)), mode := .value })])])
+(.ret [(.unary .addr (.index (.paren (.star (.typeAssert (.ident "p" (.localVar false 13) { ty := (.interface [] []), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok }) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) (.ident "i" (.localVar false 14) { ty := (.basic .int), mode := .variable }) { ty := (.typeParam "T" 0), mode := .variable }) { ty := (.pointer (.typeParam "T" 0)), mode := .value })])])
   pos := "helpers.go:58:1" })
 
 def decl33 : Decl :=
   (.func {
   name := "sliceSetLen"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "p", ty := (.interface [] []) }, { name := "n", ty := (.basic .int) }]
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "q" (.localVar true) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .novalue })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok })]),
-(.assign [(.star (.ident "q" (.localVar false) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] [(.unsupported "expression *ast.SliceExpr" { ty := (.slice (.typeParam "T" 0)), mode := .value })])])
+(.define [(.ident "q" (.localVar true 15) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .novalue })] [(.typeAssert (.ident "p" (.localVar false 16) { ty := (.interface [] []), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok })]),
+(.assign [(.star (.ident "q" (.localVar false 15) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] [(.slice (.paren (.star (.ident "q" (.localVar false 15) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) none (some (.ident "n" (.localVar false 17) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.typeParam "T" 0)), mode := .value })])])
   pos := "helpers.go:63:1" })
 
 def decl34 : Decl :=
   (.func {
   name := "sliceGrow"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "p", ty := (.interface [] []) }, { name := "n", ty := (.basic .int) }]
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "q" (.localVar true) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .novalue })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok })]),
-(.define [(.ident "s" (.localVar true) { ty := (.slice (.typeParam "T" 0)), mode := .novalue })] [(.star (.ident "q" (.localVar false) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })]),
-(.assign [(.star (.ident "q" (.localVar false) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] [(.unsupported "expression *ast.SliceExpr" { ty := (.slice (.typeParam "T" 0)), mode := .value })])])
+(.define [(.ident "q" (.localVar true 18) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .novalue })] [(.typeAssert (.ident "p" (.localVar false 19) { ty := (.interface [] []), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok })]),
+(.define [(.ident "s" (.localVar true 20) { ty := (.slice (.typeParam "T" 0)), mode := .novalue })] [(.star (.ident "q" (.localVar false 18) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })]),
+(.assign [(.star (.ident "q" (.localVar false 18) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] [(.slice (.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.typeParam "T" 0)), (.slice (.typeParam "T" 0))] true [(.slice (.typeParam "T" 0))]), mode := .builtin }) [(.slice (.ident "s" (.localVar false 20) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) none (some (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 20) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })) none { ty := (.slice (.typeParam "T" 0)), mode := .value }), (.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.typeParam "T" 0)), (.basic .int)] false [(.slice (.typeParam "T" 0))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.typeParam "T" 0)), mode := .typexpr }), (.binary .sub (.ident "n" (.localVar false 21) { ty := (.basic .int), mode := .variable }) (.paren (.binary .sub (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 20) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 20) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value }) { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value })] false { ty := (.slice (.typeParam "T" 0)), mode := .value })] true { ty := (.slice (.typeParam "T" 0)), mode := .value }) none (some (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 20) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })) none { ty := (.slice (.typeParam "T" 0)), mode := .value })])])
   pos := "helpers.go:70:1" })
 
 def typeDecls : List TypeDecl := [

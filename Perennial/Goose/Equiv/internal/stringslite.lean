@@ -20,17 +20,31 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.internal.stringslite.pkg
 
+theorem goose_HasPrefix : Out.implOf (translateFunc src "HasPrefix") [] = .ok HasPrefix.impl := by
+  kernel_rfl
+
+theorem goose_HasSuffix : Out.implOf (translateFunc src "HasSuffix") [] = .ok HasSuffix.impl := by
+  kernel_rfl
+
 theorem goose_IndexByte : Out.implOf (translateFunc src "IndexByte") [] = .ok IndexByte.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (7):
-* HasPrefix: unsupported: expression *ast.SliceExpr
-* HasSuffix: unsupported: expression *ast.SliceExpr
-* Index: unsupported: expression *ast.SliceExpr
-* Cut: unsupported: expression *ast.SliceExpr
-* TrimPrefix: unsupported: expression *ast.SliceExpr
-* TrimSuffix: unsupported: expression *ast.SliceExpr
-* Clone: unsupported: make, new or recover
+theorem goose_Index : Out.implOf (translateFunc src "Index") [] = .ok Index.impl := by
+  kernel_rfl
+
+theorem goose_Cut : Out.implOf (translateFunc src "Cut") [] = .ok Cut.impl := by
+  kernel_rfl
+
+theorem goose_TrimPrefix : Out.implOf (translateFunc src "TrimPrefix") [] = .ok TrimPrefix.impl := by
+  kernel_rfl
+
+theorem goose_TrimSuffix : Out.implOf (translateFunc src "TrimSuffix") [] = .ok TrimSuffix.impl := by
+  kernel_rfl
+
+theorem goose_Clone : Out.implOf (translateFunc src "Clone") [] = .ok Clone.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.internal.stringslite

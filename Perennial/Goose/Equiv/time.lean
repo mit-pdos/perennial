@@ -23,6 +23,114 @@ local notation "src" => Perennial.GoSource.time.pkg
 theorem goose_when : Out.implOf (translateFunc src "when") [] = .ok when.impl := by
   kernel_rfl
 
+theorem goose_newTimer : Out.implOf (translateFunc src "newTimer") [] = .ok newTimer.impl := by
+  kernel_rfl
+
+theorem goose_stopTimer : Out.implOf (translateFunc src "stopTimer") [] = .ok stopTimer.impl := by
+  kernel_rfl
+
+theorem goose_resetTimer : Out.implOf (translateFunc src "resetTimer") [] = .ok resetTimer.impl := by
+  kernel_rfl
+
+theorem goose_Timer_Stop : Out.implOf (translateFunc src "Timer.Stop") [] = .ok Timer.Stop.impl := by
+  kernel_rfl
+
+theorem goose_NewTimer : Out.implOf (translateFunc src "NewTimer") [] = .ok NewTimer.impl := by
+  kernel_rfl
+
+theorem goose_Timer_Reset : Out.implOf (translateFunc src "Timer.Reset") [] = .ok Timer.Reset.impl := by
+  kernel_rfl
+
+theorem goose_After : Out.implOf (translateFunc src "After") [] = .ok After.impl := by
+  kernel_rfl
+
+theorem goose_AfterFunc : Out.implOf (translateFunc src "AfterFunc") [] = .ok AfterFunc.impl := by
+  kernel_rfl
+
+theorem goose_goFunc : Out.implOf (translateFunc src "goFunc") [] = .ok goFunc.impl := by
+  kernel_rfl
+
+theorem goose_NewTicker : Out.implOf (translateFunc src "NewTicker") [] = .ok NewTicker.impl := by
+  kernel_rfl
+
+theorem goose_Ticker_Stop : Out.implOf (translateFunc src "Ticker.Stop") [] = .ok Ticker.Stop.impl := by
+  kernel_rfl
+
+theorem goose_Ticker_Reset : Out.implOf (translateFunc src "Ticker.Reset") [] = .ok Ticker.Reset.impl := by
+  kernel_rfl
+
+theorem goose_Time_nsec : Out.implOf (translateFunc src "Time.nsec") [] = .ok Time.nsec.impl := by
+  kernel_rfl
+
+theorem goose_Time_sec : Out.implOf (translateFunc src "Time.sec") [] = .ok Time.sec.impl := by
+  kernel_rfl
+
+theorem goose_Time_unixSec : Out.implOf (translateFunc src "Time.unixSec") [] = .ok Time.unixSec.impl := by
+  kernel_rfl
+
+theorem goose_Time_addSec : Out.implOf (translateFunc src "Time.addSec") [] = .ok Time.addSec.impl := by
+  kernel_rfl
+
+theorem goose_Time_setLoc : Out.implOf (translateFunc src "Time.setLoc") [] = .ok Time.setLoc.impl := by
+  kernel_rfl
+
+theorem goose_Time_stripMono : Out.implOf (translateFunc src "Time.stripMono") [] = .ok Time.stripMono.impl := by
+  kernel_rfl
+
+theorem goose_Time_IsZero : Out.implOf (translateFunc src "Time.IsZero") [] = .ok Time.IsZero.impl := by
+  kernel_rfl
+
+theorem goose_Time_After : Out.implOf (translateFunc src "Time.After") [] = .ok Time.After.impl := by
+  kernel_rfl
+
+theorem goose_Time_Before : Out.implOf (translateFunc src "Time.Before") [] = .ok Time.Before.impl := by
+  kernel_rfl
+
+theorem goose_Time_Equal : Out.implOf (translateFunc src "Time.Equal") [] = .ok Time.Equal.impl := by
+  kernel_rfl
+
+theorem goose_Duration_String : Out.implOf (translateFunc src "Duration.String") [] = .ok Duration.String.impl := by
+  kernel_rfl
+
+theorem goose_Duration_format : Out.implOf (translateFunc src "Duration.format") [] = .ok Duration.format.impl := by
+  kernel_rfl
+
+theorem goose_fmtFrac : Out.implOf (translateFunc src "fmtFrac") [] = .ok fmtFrac.impl := by
+  kernel_rfl
+
+theorem goose_fmtInt : Out.implOf (translateFunc src "fmtInt") [] = .ok fmtInt.impl := by
+  kernel_rfl
+
+theorem goose_Duration_Nanoseconds : Out.implOf (translateFunc src "Duration.Nanoseconds") [] = .ok Duration.Nanoseconds.impl := by
+  kernel_rfl
+
+theorem goose_Duration_Microseconds : Out.implOf (translateFunc src "Duration.Microseconds") [] = .ok Duration.Microseconds.impl := by
+  kernel_rfl
+
+theorem goose_Duration_Milliseconds : Out.implOf (translateFunc src "Duration.Milliseconds") [] = .ok Duration.Milliseconds.impl := by
+  kernel_rfl
+
+theorem goose_Duration_Seconds : Out.implOf (translateFunc src "Duration.Seconds") [] = .ok Duration.Seconds.impl := by
+  kernel_rfl
+
+theorem goose_Duration_Abs : Out.implOf (translateFunc src "Duration.Abs") [] = .ok Duration.Abs.impl := by
+  kernel_rfl
+
+theorem goose_Time_Add : Out.implOf (translateFunc src "Time.Add") [] = .ok Time.Add.impl := by
+  kernel_rfl
+
+theorem goose_Time_Sub : Out.implOf (translateFunc src "Time.Sub") [] = .ok Time.Sub.impl := by
+  kernel_rfl
+
+theorem goose_subMono : Out.implOf (translateFunc src "subMono") [] = .ok subMono.impl := by
+  kernel_rfl
+
+theorem goose_Since : Out.implOf (translateFunc src "Since") [] = .ok Since.impl := by
+  kernel_rfl
+
+theorem goose_Until : Out.implOf (translateFunc src "Until") [] = .ok Until.impl := by
+  kernel_rfl
+
 theorem goose_runtimeNow : Out.implOf (translateFunc src "runtimeNow") [] = .ok runtimeNow.impl := by
   kernel_rfl
 
@@ -32,10 +140,40 @@ theorem goose_runtimeNano : Out.implOf (translateFunc src "runtimeNano") [] = .o
 theorem goose_runtimeIsBubbled : Out.implOf (translateFunc src "runtimeIsBubbled") [] = .ok runtimeIsBubbled.impl := by
   kernel_rfl
 
+theorem goose_Now : Out.implOf (translateFunc src "Now") [] = .ok Now.impl := by
+  kernel_rfl
+
+theorem goose_unixTime : Out.implOf (translateFunc src "unixTime") [] = .ok unixTime.impl := by
+  kernel_rfl
+
+theorem goose_Time_UTC : Out.implOf (translateFunc src "Time.UTC") [] = .ok Time.UTC.impl := by
+  kernel_rfl
+
+theorem goose_Time_Location : Out.implOf (translateFunc src "Time.Location") [] = .ok Time.Location.impl := by
+  kernel_rfl
+
+theorem goose_Time_Unix : Out.implOf (translateFunc src "Time.Unix") [] = .ok Time.Unix.impl := by
+  kernel_rfl
+
+theorem goose_Time_UnixNano : Out.implOf (translateFunc src "Time.UnixNano") [] = .ok Time.UnixNano.impl := by
+  kernel_rfl
+
 theorem goose_Unix : Out.implOf (translateFunc src "Unix") [] = .ok Unix.impl := by
   kernel_rfl
 
+theorem goose_makeTimerChan : Out.implOf (translateFunc src "makeTimerChan") [] = .ok makeTimerChan.impl := by
+  kernel_rfl
+
+theorem goose_sendTimes : Out.implOf (translateFunc src "sendTimes") [] = .ok sendTimes.impl := by
+  kernel_rfl
+
+theorem goose_timerFunc : Out.implOf (translateFunc src "timerFunc") [] = .ok timerFunc.impl := by
+  kernel_rfl
+
 theorem goose_checkWhen : Out.implOf (translateFunc src "checkWhen") [] = .ok checkWhen.impl := by
+  kernel_rfl
+
+theorem goose_startTimer : Out.implOf (translateFunc src "startTimer") [] = .ok startTimer.impl := by
   kernel_rfl
 
 theorem goose_nextWhen : Out.implOf (translateFunc src "nextWhen") [] = .ok nextWhen.impl := by
@@ -44,35 +182,22 @@ theorem goose_nextWhen : Out.implOf (translateFunc src "nextWhen") [] = .ok next
 theorem goose_sleepUntil : Out.implOf (translateFunc src "sleepUntil") [] = .ok sleepUntil.impl := by
   kernel_rfl
 
+theorem goose_stopTimerAt : Out.implOf (translateFunc src "stopTimerAt") [] = .ok stopTimerAt.impl := by
+  kernel_rfl
+
+theorem goose_resetTimerAt : Out.implOf (translateFunc src "resetTimerAt") [] = .ok resetTimerAt.impl := by
+  kernel_rfl
+
+theorem goose_runtimeClockNow : Out.implOf (translateFunc src "runtimeClockNow") [] = .ok runtimeClockNow.impl := by
+  kernel_rfl
+
 theorem goose_runtimeClockWaitUntil : Out.implOf (translateFunc src "runtimeClockWaitUntil") [] = .ok runtimeClockWaitUntil.impl := by
   kernel_rfl
 
 theorem goose_whenAt : Out.implOf (translateFunc src "whenAt") [] = .ok whenAt.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (22):
-* newTimer: unsupported: the type unsafe.Pointer or an untyped complex type
-* stopTimer: unsupported: the type unsafe.Pointer or an untyped complex type
-* resetTimer: unsupported: the type unsafe.Pointer or an untyped complex type
-* NewTimer: unsupported: address of this kind of expression
-* After: unsupported: statement *ast.GoStmt
-* AfterFunc: unsupported: the type unsafe.Pointer or an untyped complex type
-* goFunc: unsupported: statement *ast.GoStmt
-* NewTicker: unsupported: address of this kind of expression
-* fmtFrac: unsupported: address of this kind of expression
-* fmtInt: unsupported: address of this kind of expression
-* subMono: unsupported: a reference to a named constant
-* Since: unsupported: a field or method selector
-* Until: unsupported: a field or method selector
-* Now: unsupported: expression *ast.CompositeLit
-* unixTime: unsupported: expression *ast.CompositeLit
-* makeTimerChan: unsupported: make, new or recover
-* sendTimes: unsupported: statement *ast.SendStmt
-* timerFunc: unsupported: expression *ast.FuncLit
-* startTimer: unsupported: statement *ast.GoStmt
-* stopTimerAt: unsupported: the type unsafe.Pointer or an untyped complex type
-* resetTimerAt: unsupported: the type unsafe.Pointer or an untyped complex type
-* runtimeClockNow: unsupported: a package-level variable
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.time

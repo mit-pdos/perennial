@@ -16,6 +16,8 @@ open Perennial.Goose.Go
 def decl0 : Decl :=
   (.func {
   name := "f"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false

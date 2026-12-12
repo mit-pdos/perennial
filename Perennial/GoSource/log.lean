@@ -22,20 +22,35 @@ def decl1 : Decl :=
 def decl2 : Decl :=
   (.func {
   name := "New"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "out", ty := (.named "io" "Writer" []) }, { name := "prefix", ty := (.basic .string) }, { name := "flag", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "log" "Logger" [])) }]
   body := (some [
-(.define [(.ident "l" (.localVar true) { ty := (.pointer (.named "log" "Logger" [])), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.named "log" "Logger" [])] false [(.pointer (.named "log" "Logger" []))]), mode := .builtin }) [(.typeExpr { ty := (.named "log" "Logger" []), mode := .typexpr })] false { ty := (.pointer (.named "log" "Logger" [])), mode := .value })]),
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.named "io" "Writer" [])] false []), mode := .value }) [(.ident "out" (.localVar false) { ty := (.named "io" "Writer" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.basic .string)] false []), mode := .value }) [(.ident "prefix" (.localVar false) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "flag" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.ret [(.ident "l" (.localVar false) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable })])])
+(.define [(.ident "l" (.localVar true 0) { ty := (.pointer (.named "log" "Logger" [])), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.named "log" "Logger" [])] false [(.pointer (.named "log" "Logger" []))]), mode := .builtin }) [(.typeExpr { ty := (.named "log" "Logger" []), mode := .typexpr })] false { ty := (.pointer (.named "log" "Logger" [])), mode := .value })]),
+(.expr (.call (.fieldSel (.ident "l" (.localVar false 0) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "SetOutput" { kind := .methodVal, recv := (.pointer (.named "log" "Logger" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Logger" } { ty := (.func [(.named "io" "Writer" [])] false []), mode := .value }) [(.ident "out" (.localVar false 1) { ty := (.named "io" "Writer" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "l" (.localVar false 0) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "SetPrefix" { kind := .methodVal, recv := (.pointer (.named "log" "Logger" [])), index := [15], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Logger" } { ty := (.func [(.basic .string)] false []), mode := .value }) [(.ident "prefix" (.localVar false 2) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "l" (.localVar false 0) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "SetFlags" { kind := .methodVal, recv := (.pointer (.named "log" "Logger" [])), index := [13], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Logger" } { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "flag" (.localVar false 3) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.ident "l" (.localVar false 0) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable })])])
   pos := "log.go:71:1" })
 
 def decl3 : Decl :=
-  (.unsupported "method SetOutput" "log.go:80:1")
+  (.func {
+  name := "SetOutput"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }]
+  variadic := false
+  results := []
+  body := (some [
+(.expr (.call (.fieldSel (.fieldSel (.ident "l" (.localVar false 4) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "outMu" { kind := .fieldVal, recv := (.pointer (.named "log" "Logger" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.dfr (.call (.fieldSel (.fieldSel (.ident "l" (.localVar false 4) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "outMu" { kind := .fieldVal, recv := (.pointer (.named "log" "Logger" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.assign [(.fieldSel (.ident "l" (.localVar false 4) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "out" { kind := .fieldVal, recv := (.pointer (.named "log" "Logger" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "io" "Writer" []), mode := .variable })] [(.ident "w" (.localVar false 5) { ty := (.named "io" "Writer" []), mode := .variable })]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "l" (.localVar false 4) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "isDiscard" { kind := .fieldVal, recv := (.pointer (.named "log" "Logger" [])), index := [4], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Bool" []), mode := .variable }) "Store" { kind := .methodVal, recv := (.named "sync/atomic" "Bool" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.basic .bool)] false []), mode := .value }) [(.binary .eql (.ident "w" (.localVar false 5) { ty := (.named "io" "Writer" []), mode := .variable }) (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "Discard" (.pkgVar "io") { ty := (.named "io" "Writer" []), mode := .variable }) true true { ty := (.basic .bool), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "log.go:80:1" })
 
 def decl4 : Decl :=
   (.unsupported "var declaration" "log.go:87:1")
@@ -59,55 +74,75 @@ def decl10 : Decl :=
   (.unsupported "not translated (goose config): putBuffer" "log.go:174:1")
 
 def decl11 : Decl :=
-  (.unsupported "method Output" "log.go:193:1")
+  (.unsupported "not translated (goose config): Output" "log.go:193:1")
 
 def decl12 : Decl :=
-  (.unsupported "method output" "log.go:201:1")
+  (.unsupported "not translated (goose config): output" "log.go:201:1")
 
 def decl13 : Decl :=
-  (.unsupported "function init" "log.go:248:1")
+  (.unsupported "not translated (goose config): init" "log.go:248:1")
 
 def decl14 : Decl :=
-  (.unsupported "method Print" "log.go:258:1")
+  (.unsupported "not translated (goose config): Print" "log.go:258:1")
 
 def decl15 : Decl :=
-  (.unsupported "method Printf" "log.go:266:1")
+  (.unsupported "not translated (goose config): Printf" "log.go:266:1")
 
 def decl16 : Decl :=
-  (.unsupported "method Println" "log.go:274:1")
+  (.unsupported "not translated (goose config): Println" "log.go:274:1")
 
 def decl17 : Decl :=
-  (.unsupported "method Fatal" "log.go:281:1")
+  (.unsupported "not translated (goose config): Fatal" "log.go:281:1")
 
 def decl18 : Decl :=
-  (.unsupported "method Fatalf" "log.go:289:1")
+  (.unsupported "not translated (goose config): Fatalf" "log.go:289:1")
 
 def decl19 : Decl :=
-  (.unsupported "method Fatalln" "log.go:297:1")
+  (.unsupported "not translated (goose config): Fatalln" "log.go:297:1")
 
 def decl20 : Decl :=
-  (.unsupported "method Panic" "log.go:305:1")
+  (.unsupported "not translated (goose config): Panic" "log.go:305:1")
 
 def decl21 : Decl :=
-  (.unsupported "method Panicf" "log.go:314:1")
+  (.unsupported "not translated (goose config): Panicf" "log.go:314:1")
 
 def decl22 : Decl :=
-  (.unsupported "method Panicln" "log.go:323:1")
+  (.unsupported "not translated (goose config): Panicln" "log.go:323:1")
 
 def decl23 : Decl :=
-  (.unsupported "method Flags" "log.go:333:1")
+  (.unsupported "not translated (goose config): Flags" "log.go:333:1")
 
 def decl24 : Decl :=
-  (.unsupported "method SetFlags" "log.go:339:1")
+  (.func {
+  name := "SetFlags"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "flag", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := (some [
+(.expr (.call (.fieldSel (.fieldSel (.ident "l" (.localVar false 7) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "flag" { kind := .fieldVal, recv := (.pointer (.named "log" "Logger" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Int32" []), mode := .variable }) "Store" { kind := .methodVal, recv := (.named "sync/atomic" "Int32" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.basic .int32)] false []), mode := .value }) [(.call (.typeExpr { ty := (.basic .int32), mode := .typexpr }) [(.ident "flag" (.localVar false 6) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .int32), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "log.go:339:1" })
 
 def decl25 : Decl :=
-  (.unsupported "method Prefix" "log.go:344:1")
+  (.unsupported "not translated (goose config): Prefix" "log.go:344:1")
 
 def decl26 : Decl :=
-  (.unsupported "method SetPrefix" "log.go:352:1")
+  (.func {
+  name := "SetPrefix"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "prefix", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := (some [
+(.expr (.call (.fieldSel (.fieldSel (.ident "l" (.localVar false 9) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "prefix" { kind := .fieldVal, recv := (.pointer (.named "log" "Logger" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Pointer" [(.basic .string)]), mode := .variable }) "Store" { kind := .methodVal, recv := (.named "sync/atomic" "Pointer" [(.basic .string)]), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.pointer (.basic .string))] false []), mode := .value }) [(.unary .addr (.ident "prefix" (.localVar false 8) { ty := (.basic .string), mode := .variable }) { ty := (.pointer (.basic .string)), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "log.go:352:1" })
 
 def decl27 : Decl :=
-  (.unsupported "method Writer" "log.go:357:1")
+  (.unsupported "not translated (goose config): Writer" "log.go:357:1")
 
 def decl28 : Decl :=
   (.unsupported "not translated (goose config): SetOutput" "log.go:364:1")
@@ -160,11 +195,11 @@ def decl43 : Decl :=
 def typeDecls : List TypeDecl := [
   { pkg := "log", name := "Logger", typeParams := [], underlying := (.struct [(.mk "outMu" (.named "sync" "Mutex" []) false ""), (.mk "out" (.named "io" "Writer" []) false ""), (.mk "prefix" (.named "sync/atomic" "Pointer" [(.basic .string)]) false ""), (.mk "flag" (.named "sync/atomic" "Int32" []) false ""), (.mk "isDiscard" (.named "sync/atomic" "Bool" []) false "")]) },
   { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]))] []) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")]) },
-  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")]) },
-  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")]) },
   { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")]) },
+  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")]) },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")]) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) },
   { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct []) }]

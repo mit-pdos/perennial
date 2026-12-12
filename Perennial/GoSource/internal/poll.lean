@@ -38,13 +38,13 @@ def decl7 : Decl :=
   (.unsupported "type declaration" "fd.go:18:1")
 
 def decl8 : Decl :=
-  (.unsupported "method Error" "fd.go:24:1")
+  (.unsupported "not translated (goose config): Error" "fd.go:24:1")
 
 def decl9 : Decl :=
-  (.unsupported "method Timeout" "fd.go:26:1")
+  (.unsupported "not translated (goose config): Timeout" "fd.go:26:1")
 
 def decl10 : Decl :=
-  (.unsupported "method Temporary" "fd.go:27:1")
+  (.unsupported "not translated (goose config): Temporary" "fd.go:27:1")
 
 def decl11 : Decl :=
   (.unsupported "var declaration" "fd.go:31:1")
@@ -65,13 +65,13 @@ def decl16 : Decl :=
   (.unsupported "type declaration" "fd.go:54:1")
 
 def decl17 : Decl :=
-  (.unsupported "method Error" "fd.go:60:1")
+  (.unsupported "not translated (goose config): Error" "fd.go:60:1")
 
 def decl18 : Decl :=
-  (.unsupported "method Timeout" "fd.go:61:1")
+  (.unsupported "not translated (goose config): Timeout" "fd.go:61:1")
 
 def decl19 : Decl :=
-  (.unsupported "method Temporary" "fd.go:62:1")
+  (.unsupported "not translated (goose config): Temporary" "fd.go:62:1")
 
 def decl20 : Decl :=
   (.unsupported "var declaration" "fd.go:66:1")
@@ -86,7 +86,7 @@ def decl23 : Decl :=
   (.unsupported "type declaration" "fd.go:94:1")
 
 def decl24 : Decl :=
-  (.unsupported "method Fsync" "fd_fsync_posix.go:12:1")
+  (.unsupported "not translated (goose config): Fsync" "fd_fsync_posix.go:12:1")
 
 def decl25 : Decl :=
   (.unsupported "type declaration" "fd_mutex.go:12:1")
@@ -98,19 +98,19 @@ def decl27 : Decl :=
   (.unsupported "const declaration" "fd_mutex.go:37:1")
 
 def decl28 : Decl :=
-  (.unsupported "method incref" "fd_mutex.go:53:1")
+  (.unsupported "not translated (goose config): incref" "fd_mutex.go:53:1")
 
 def decl29 : Decl :=
-  (.unsupported "method increfAndClose" "fd_mutex.go:71:1")
+  (.unsupported "not translated (goose config): increfAndClose" "fd_mutex.go:71:1")
 
 def decl30 : Decl :=
-  (.unsupported "method decref" "fd_mutex.go:102:1")
+  (.unsupported "not translated (goose config): decref" "fd_mutex.go:102:1")
 
 def decl31 : Decl :=
-  (.unsupported "method rwlock" "fd_mutex.go:117:1")
+  (.unsupported "not translated (goose config): rwlock" "fd_mutex.go:117:1")
 
 def decl32 : Decl :=
-  (.unsupported "method rwunlock" "fd_mutex.go:162:1")
+  (.unsupported "not translated (goose config): rwunlock" "fd_mutex.go:162:1")
 
 def decl33 : Decl :=
   (.unsupported "not translated (goose config): runtime_Semacquire" "fd_mutex.go:196:1")
@@ -119,31 +119,31 @@ def decl34 : Decl :=
   (.unsupported "not translated (goose config): runtime_Semrelease" "fd_mutex.go:197:1")
 
 def decl35 : Decl :=
-  (.unsupported "method incref" "fd_mutex.go:201:1")
+  (.unsupported "not translated (goose config): incref" "fd_mutex.go:201:1")
 
 def decl36 : Decl :=
-  (.unsupported "method decref" "fd_mutex.go:211:1")
+  (.unsupported "not translated (goose config): decref" "fd_mutex.go:211:1")
 
 def decl37 : Decl :=
-  (.unsupported "method readLock" "fd_mutex.go:220:1")
+  (.unsupported "not translated (goose config): readLock" "fd_mutex.go:220:1")
 
 def decl38 : Decl :=
-  (.unsupported "method readUnlock" "fd_mutex.go:230:1")
+  (.unsupported "not translated (goose config): readUnlock" "fd_mutex.go:230:1")
 
 def decl39 : Decl :=
-  (.unsupported "method writeLock" "fd_mutex.go:238:1")
+  (.unsupported "not translated (goose config): writeLock" "fd_mutex.go:238:1")
 
 def decl40 : Decl :=
-  (.unsupported "method writeUnlock" "fd_mutex.go:248:1")
+  (.unsupported "not translated (goose config): writeUnlock" "fd_mutex.go:248:1")
 
 def decl41 : Decl :=
-  (.unsupported "method readWriteLock" "fd_mutex.go:256:1")
+  (.unsupported "not translated (goose config): readWriteLock" "fd_mutex.go:256:1")
 
 def decl42 : Decl :=
-  (.unsupported "method readWriteUnlock" "fd_mutex.go:266:1")
+  (.unsupported "not translated (goose config): readWriteUnlock" "fd_mutex.go:266:1")
 
 def decl43 : Decl :=
-  (.unsupported "method closing" "fd_mutex.go:274:1")
+  (.unsupported "not translated (goose config): closing" "fd_mutex.go:274:1")
 
 def decl44 : Decl :=
   (.unsupported "not translated (goose config): runtimeNano" "fd_poll_runtime.go:20:1")
@@ -182,37 +182,37 @@ def decl55 : Decl :=
   (.unsupported "var declaration" "fd_poll_runtime.go:36:1")
 
 def decl56 : Decl :=
-  (.unsupported "method init" "fd_poll_runtime.go:38:1")
+  (.unsupported "not translated (goose config): init" "fd_poll_runtime.go:38:1")
 
 def decl57 : Decl :=
-  (.unsupported "method close" "fd_poll_runtime.go:48:1")
+  (.unsupported "not translated (goose config): close" "fd_poll_runtime.go:48:1")
 
 def decl58 : Decl :=
-  (.unsupported "method evict" "fd_poll_runtime.go:57:1")
+  (.unsupported "not translated (goose config): evict" "fd_poll_runtime.go:57:1")
 
 def decl59 : Decl :=
-  (.unsupported "method prepare" "fd_poll_runtime.go:64:1")
+  (.unsupported "not translated (goose config): prepare" "fd_poll_runtime.go:64:1")
 
 def decl60 : Decl :=
-  (.unsupported "method prepareRead" "fd_poll_runtime.go:72:1")
+  (.unsupported "not translated (goose config): prepareRead" "fd_poll_runtime.go:72:1")
 
 def decl61 : Decl :=
-  (.unsupported "method prepareWrite" "fd_poll_runtime.go:76:1")
+  (.unsupported "not translated (goose config): prepareWrite" "fd_poll_runtime.go:76:1")
 
 def decl62 : Decl :=
-  (.unsupported "method wait" "fd_poll_runtime.go:80:1")
+  (.unsupported "not translated (goose config): wait" "fd_poll_runtime.go:80:1")
 
 def decl63 : Decl :=
-  (.unsupported "method waitRead" "fd_poll_runtime.go:88:1")
+  (.unsupported "not translated (goose config): waitRead" "fd_poll_runtime.go:88:1")
 
 def decl64 : Decl :=
-  (.unsupported "method waitWrite" "fd_poll_runtime.go:92:1")
+  (.unsupported "not translated (goose config): waitWrite" "fd_poll_runtime.go:92:1")
 
 def decl65 : Decl :=
-  (.unsupported "method waitCanceled" "fd_poll_runtime.go:96:1")
+  (.unsupported "not translated (goose config): waitCanceled" "fd_poll_runtime.go:96:1")
 
 def decl66 : Decl :=
-  (.unsupported "method pollable" "fd_poll_runtime.go:103:1")
+  (.unsupported "not translated (goose config): pollable" "fd_poll_runtime.go:103:1")
 
 def decl67 : Decl :=
   (.unsupported "const declaration" "fd_poll_runtime.go:109:1")
@@ -221,13 +221,13 @@ def decl68 : Decl :=
   (.unsupported "not translated (goose config): convertErr" "fd_poll_runtime.go:116:1")
 
 def decl69 : Decl :=
-  (.unsupported "method SetDeadline" "fd_poll_runtime.go:132:1")
+  (.unsupported "not translated (goose config): SetDeadline" "fd_poll_runtime.go:132:1")
 
 def decl70 : Decl :=
-  (.unsupported "method SetReadDeadline" "fd_poll_runtime.go:137:1")
+  (.unsupported "not translated (goose config): SetReadDeadline" "fd_poll_runtime.go:137:1")
 
 def decl71 : Decl :=
-  (.unsupported "method SetWriteDeadline" "fd_poll_runtime.go:142:1")
+  (.unsupported "not translated (goose config): SetWriteDeadline" "fd_poll_runtime.go:142:1")
 
 def decl72 : Decl :=
   (.unsupported "not translated (goose config): setDeadlineImpl" "fd_poll_runtime.go:146:1")
@@ -236,19 +236,19 @@ def decl73 : Decl :=
   (.unsupported "not translated (goose config): IsPollDescriptor" "fd_poll_runtime.go:178:1")
 
 def decl74 : Decl :=
-  (.unsupported "method eofError" "fd_posix.go:16:1")
+  (.unsupported "not translated (goose config): eofError" "fd_posix.go:16:1")
 
 def decl75 : Decl :=
-  (.unsupported "method Shutdown" "fd_posix.go:24:1")
+  (.unsupported "not translated (goose config): Shutdown" "fd_posix.go:24:1")
 
 def decl76 : Decl :=
-  (.unsupported "method Fchown" "fd_posix.go:33:1")
+  (.unsupported "not translated (goose config): Fchown" "fd_posix.go:33:1")
 
 def decl77 : Decl :=
-  (.unsupported "method Ftruncate" "fd_posix.go:44:1")
+  (.unsupported "not translated (goose config): Ftruncate" "fd_posix.go:44:1")
 
 def decl78 : Decl :=
-  (.unsupported "method RawControl" "fd_posix.go:56:1")
+  (.unsupported "not translated (goose config): RawControl" "fd_posix.go:56:1")
 
 def decl79 : Decl :=
   (.unsupported "not translated (goose config): ignoringEINTR" "fd_posix.go:72:1")
@@ -260,76 +260,76 @@ def decl81 : Decl :=
   (.unsupported "type declaration" "fd_unix.go:19:1")
 
 def decl82 : Decl :=
-  (.unsupported "method Init" "fd_unix.go:55:1")
+  (.unsupported "not translated (goose config): Init" "fd_unix.go:55:1")
 
 def decl83 : Decl :=
-  (.unsupported "method destroy" "fd_unix.go:77:1")
+  (.unsupported "not translated (goose config): destroy" "fd_unix.go:77:1")
 
 def decl84 : Decl :=
-  (.unsupported "method Close" "fd_unix.go:91:1")
+  (.unsupported "not translated (goose config): Close" "fd_unix.go:91:1")
 
 def decl85 : Decl :=
-  (.unsupported "method SetBlocking" "fd_unix.go:121:1")
+  (.unsupported "not translated (goose config): SetBlocking" "fd_unix.go:121:1")
 
 def decl86 : Decl :=
   (.unsupported "const declaration" "fd_unix.go:138:1")
 
 def decl87 : Decl :=
-  (.unsupported "method Read" "fd_unix.go:141:1")
+  (.unsupported "not translated (goose config): Read" "fd_unix.go:141:1")
 
 def decl88 : Decl :=
-  (.unsupported "method Pread" "fd_unix.go:176:1")
+  (.unsupported "not translated (goose config): Pread" "fd_unix.go:176:1")
 
 def decl89 : Decl :=
-  (.unsupported "method ReadFrom" "fd_unix.go:198:1")
+  (.unsupported "not translated (goose config): ReadFrom" "fd_unix.go:198:1")
 
 def decl90 : Decl :=
-  (.unsupported "method ReadFromInet4" "fd_unix.go:225:1")
+  (.unsupported "not translated (goose config): ReadFromInet4" "fd_unix.go:225:1")
 
 def decl91 : Decl :=
-  (.unsupported "method ReadFromInet6" "fd_unix.go:252:1")
+  (.unsupported "not translated (goose config): ReadFromInet6" "fd_unix.go:252:1")
 
 def decl92 : Decl :=
-  (.unsupported "method ReadMsg" "fd_unix.go:279:1")
+  (.unsupported "not translated (goose config): ReadMsg" "fd_unix.go:279:1")
 
 def decl93 : Decl :=
-  (.unsupported "method ReadMsgInet4" "fd_unix.go:306:1")
+  (.unsupported "not translated (goose config): ReadMsgInet4" "fd_unix.go:306:1")
 
 def decl94 : Decl :=
-  (.unsupported "method ReadMsgInet6" "fd_unix.go:333:1")
+  (.unsupported "not translated (goose config): ReadMsgInet6" "fd_unix.go:333:1")
 
 def decl95 : Decl :=
-  (.unsupported "method Write" "fd_unix.go:360:1")
+  (.unsupported "not translated (goose config): Write" "fd_unix.go:360:1")
 
 def decl96 : Decl :=
-  (.unsupported "method Pwrite" "fd_unix.go:404:1")
+  (.unsupported "not translated (goose config): Pwrite" "fd_unix.go:404:1")
 
 def decl97 : Decl :=
-  (.unsupported "method WriteToInet4" "fd_unix.go:438:1")
+  (.unsupported "not translated (goose config): WriteToInet4" "fd_unix.go:438:1")
 
 def decl98 : Decl :=
-  (.unsupported "method WriteToInet6" "fd_unix.go:464:1")
+  (.unsupported "not translated (goose config): WriteToInet6" "fd_unix.go:464:1")
 
 def decl99 : Decl :=
-  (.unsupported "method WriteTo" "fd_unix.go:490:1")
+  (.unsupported "not translated (goose config): WriteTo" "fd_unix.go:490:1")
 
 def decl100 : Decl :=
-  (.unsupported "method WriteMsg" "fd_unix.go:516:1")
+  (.unsupported "not translated (goose config): WriteMsg" "fd_unix.go:516:1")
 
 def decl101 : Decl :=
-  (.unsupported "method WriteMsgInet4" "fd_unix.go:542:1")
+  (.unsupported "not translated (goose config): WriteMsgInet4" "fd_unix.go:542:1")
 
 def decl102 : Decl :=
-  (.unsupported "method WriteMsgInet6" "fd_unix.go:568:1")
+  (.unsupported "not translated (goose config): WriteMsgInet6" "fd_unix.go:568:1")
 
 def decl103 : Decl :=
-  (.unsupported "method Accept" "fd_unix.go:594:1")
+  (.unsupported "not translated (goose config): Accept" "fd_unix.go:594:1")
 
 def decl104 : Decl :=
-  (.unsupported "method Fchmod" "fd_unix.go:628:1")
+  (.unsupported "not translated (goose config): Fchmod" "fd_unix.go:628:1")
 
 def decl105 : Decl :=
-  (.unsupported "method Fstat" "fd_unix.go:639:1")
+  (.unsupported "not translated (goose config): Fstat" "fd_unix.go:639:1")
 
 def decl106 : Decl :=
   (.unsupported "var declaration" "fd_unix.go:650:1")
@@ -338,19 +338,19 @@ def decl107 : Decl :=
   (.unsupported "not translated (goose config): DupCloseOnExec" "fd_unix.go:653:1")
 
 def decl108 : Decl :=
-  (.unsupported "method Dup" "fd_unix.go:673:1")
+  (.unsupported "not translated (goose config): Dup" "fd_unix.go:673:1")
 
 def decl109 : Decl :=
-  (.unsupported "method WaitWrite" "fd_unix.go:684:1")
+  (.unsupported "not translated (goose config): WaitWrite" "fd_unix.go:684:1")
 
 def decl110 : Decl :=
-  (.unsupported "method WriteOnce" "fd_unix.go:689:1")
+  (.unsupported "not translated (goose config): WriteOnce" "fd_unix.go:689:1")
 
 def decl111 : Decl :=
-  (.unsupported "method RawRead" "fd_unix.go:698:1")
+  (.unsupported "not translated (goose config): RawRead" "fd_unix.go:698:1")
 
 def decl112 : Decl :=
-  (.unsupported "method RawWrite" "fd_unix.go:717:1")
+  (.unsupported "not translated (goose config): RawWrite" "fd_unix.go:717:1")
 
 def decl113 : Decl :=
   (.unsupported "not translated (goose config): ignoringEINTRIO" "fd_unix.go:736:1")
@@ -359,28 +359,28 @@ def decl114 : Decl :=
   (.unsupported "type declaration" "fd_unixjs.go:11:1")
 
 def decl115 : Decl :=
-  (.unsupported "method init" "fd_unixjs.go:16:1")
+  (.unsupported "not translated (goose config): init" "fd_unixjs.go:16:1")
 
 def decl116 : Decl :=
-  (.unsupported "method destroy" "fd_unixjs.go:18:1")
+  (.unsupported "not translated (goose config): destroy" "fd_unixjs.go:18:1")
 
 def decl117 : Decl :=
   (.unsupported "not translated (goose config): dupCloseOnExecOld" "fd_unixjs.go:29:1")
 
 def decl118 : Decl :=
-  (.unsupported "method Fchdir" "fd_unixjs.go:41:1")
+  (.unsupported "not translated (goose config): Fchdir" "fd_unixjs.go:41:1")
 
 def decl119 : Decl :=
-  (.unsupported "method ReadDirent" "fd_unixjs.go:52:1")
+  (.unsupported "not translated (goose config): ReadDirent" "fd_unixjs.go:52:1")
 
 def decl120 : Decl :=
-  (.unsupported "method Seek" "fd_unixjs.go:73:1")
+  (.unsupported "not translated (goose config): Seek" "fd_unixjs.go:73:1")
 
 def decl121 : Decl :=
   (.unsupported "not translated (goose config): writev" "fd_writev_unix.go:14:1")
 
 def decl122 : Decl :=
-  (.unsupported "method Fstatat" "fstatat_unix.go:14:1")
+  (.unsupported "not translated (goose config): Fstatat" "fstatat_unix.go:14:1")
 
 def decl123 : Decl :=
   (.unsupported "var declaration" "hook_cloexec.go:12:1")
@@ -410,28 +410,28 @@ def decl131 : Decl :=
   (.unsupported "not translated (goose config): accept" "sock_cloexec.go:16:1")
 
 def decl132 : Decl :=
-  (.unsupported "method SetsockoptInt" "sockopt.go:12:1")
+  (.unsupported "not translated (goose config): SetsockoptInt" "sockopt.go:12:1")
 
 def decl133 : Decl :=
-  (.unsupported "method SetsockoptInet4Addr" "sockopt.go:21:1")
+  (.unsupported "not translated (goose config): SetsockoptInet4Addr" "sockopt.go:21:1")
 
 def decl134 : Decl :=
-  (.unsupported "method SetsockoptLinger" "sockopt.go:30:1")
+  (.unsupported "not translated (goose config): SetsockoptLinger" "sockopt.go:30:1")
 
 def decl135 : Decl :=
-  (.unsupported "method GetsockoptInt" "sockopt.go:39:1")
+  (.unsupported "not translated (goose config): GetsockoptInt" "sockopt.go:39:1")
 
 def decl136 : Decl :=
-  (.unsupported "method SetsockoptIPMreqn" "sockopt_linux.go:10:1")
+  (.unsupported "not translated (goose config): SetsockoptIPMreqn" "sockopt_linux.go:10:1")
 
 def decl137 : Decl :=
-  (.unsupported "method SetsockoptByte" "sockopt_unix.go:12:1")
+  (.unsupported "not translated (goose config): SetsockoptByte" "sockopt_unix.go:12:1")
 
 def decl138 : Decl :=
-  (.unsupported "method SetsockoptIPMreq" "sockoptip.go:12:1")
+  (.unsupported "not translated (goose config): SetsockoptIPMreq" "sockoptip.go:12:1")
 
 def decl139 : Decl :=
-  (.unsupported "method SetsockoptIPv6Mreq" "sockoptip.go:21:1")
+  (.unsupported "not translated (goose config): SetsockoptIPv6Mreq" "sockoptip.go:21:1")
 
 def decl140 : Decl :=
   (.unsupported "const declaration" "splice_linux.go:14:1")
@@ -473,7 +473,7 @@ def decl152 : Decl :=
   (.unsupported "not translated (goose config): destroyPipe" "splice_linux.go:241:1")
 
 def decl153 : Decl :=
-  (.unsupported "method Writev" "writev.go:16:1")
+  (.unsupported "not translated (goose config): Writev" "writev.go:16:1")
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]

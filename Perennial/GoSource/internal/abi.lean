@@ -17,19 +17,19 @@ def decl0 : Decl :=
   (.unsupported "type declaration" "abi.go:21:1")
 
 def decl1 : Decl :=
-  (.unsupported "method Dump" "abi.go:47:1")
+  (.unsupported "not translated (goose config): Dump" "abi.go:47:1")
 
 def decl2 : Decl :=
-  (.unsupported "method IntRegArgAddr" "abi.go:74:1")
+  (.unsupported "not translated (goose config): IntRegArgAddr" "abi.go:74:1")
 
 def decl3 : Decl :=
   (.unsupported "type declaration" "abi.go:87:1")
 
 def decl4 : Decl :=
-  (.unsupported "method Set" "abi.go:90:1")
+  (.unsupported "not translated (goose config): Set" "abi.go:90:1")
 
 def decl5 : Decl :=
-  (.unsupported "method Get" "abi.go:100:1")
+  (.unsupported "not translated (goose config): Get" "abi.go:100:1")
 
 def decl6 : Decl :=
   (.unsupported "const declaration" "abi_amd64.go:7:1")
@@ -110,16 +110,16 @@ def decl31 : Decl :=
   (.unsupported "const declaration" "map.go:46:1")
 
 def decl32 : Decl :=
-  (.unsupported "method NeedKeyUpdate" "map.go:53:1")
+  (.unsupported "not translated (goose config): NeedKeyUpdate" "map.go:53:1")
 
 def decl33 : Decl :=
-  (.unsupported "method HashMightPanic" "map.go:56:1")
+  (.unsupported "not translated (goose config): HashMightPanic" "map.go:56:1")
 
 def decl34 : Decl :=
-  (.unsupported "method IndirectKey" "map.go:59:1")
+  (.unsupported "not translated (goose config): IndirectKey" "map.go:59:1")
 
 def decl35 : Decl :=
-  (.unsupported "method IndirectElem" "map.go:62:1")
+  (.unsupported "not translated (goose config): IndirectElem" "map.go:62:1")
 
 def decl36 : Decl :=
   (.unsupported "type declaration" "rangefuncconsts.go:7:1")
@@ -212,7 +212,7 @@ def decl65 : Decl :=
   (.unsupported "type declaration" "type.go:140:1")
 
 def decl66 : Decl :=
-  (.unsupported "method String" "type.go:143:1")
+  (.unsupported "not translated (goose config): String" "type.go:143:1")
 
 def decl67 : Decl :=
   (.unsupported "var declaration" "type.go:150:1")
@@ -224,19 +224,19 @@ def decl69 : Decl :=
   (.unsupported "not translated (goose config): TypeFor" "type.go:192:1")
 
 def decl70 : Decl :=
-  (.unsupported "method Kind" "type.go:196:1")
+  (.unsupported "not translated (goose config): Kind" "type.go:196:1")
 
 def decl71 : Decl :=
-  (.unsupported "method HasName" "type.go:198:1")
+  (.unsupported "not translated (goose config): HasName" "type.go:198:1")
 
 def decl72 : Decl :=
-  (.unsupported "method Pointers" "type.go:203:1")
+  (.unsupported "not translated (goose config): Pointers" "type.go:203:1")
 
 def decl73 : Decl :=
-  (.unsupported "method IsDirectIface" "type.go:206:1")
+  (.unsupported "not translated (goose config): IsDirectIface" "type.go:206:1")
 
 def decl74 : Decl :=
-  (.unsupported "method GcSlice" "type.go:210:1")
+  (.unsupported "not translated (goose config): GcSlice" "type.go:210:1")
 
 def decl75 : Decl :=
   (.unsupported "type declaration" "type.go:218:1")
@@ -245,10 +245,10 @@ def decl76 : Decl :=
   (.unsupported "type declaration" "type.go:229:1")
 
 def decl77 : Decl :=
-  (.unsupported "method Methods" "type.go:237:1")
+  (.unsupported "not translated (goose config): Methods" "type.go:237:1")
 
 def decl78 : Decl :=
-  (.unsupported "method ExportedMethods" "type.go:244:1")
+  (.unsupported "not translated (goose config): ExportedMethods" "type.go:244:1")
 
 def decl79 : Decl :=
   (.unsupported "not translated (goose config): addChecked" "type.go:258:1")
@@ -260,10 +260,10 @@ def decl81 : Decl :=
   (.unsupported "type declaration" "type.go:269:1")
 
 def decl82 : Decl :=
-  (.unsupported "method Len" "type.go:277:1")
+  (.unsupported "not translated (goose config): Len" "type.go:277:1")
 
 def decl83 : Decl :=
-  (.unsupported "method Common" "type.go:284:1")
+  (.unsupported "not translated (goose config): Common" "type.go:284:1")
 
 def decl84 : Decl :=
   (.unsupported "type declaration" "type.go:288:1")
@@ -278,52 +278,52 @@ def decl87 : Decl :=
   (.unsupported "type declaration" "type.go:304:1")
 
 def decl88 : Decl :=
-  (.unsupported "method ChanDir" "type.go:310:1")
+  (.unsupported "not translated (goose config): ChanDir" "type.go:310:1")
 
 def decl89 : Decl :=
-  (.unsupported "method Uncommon" "type.go:319:1")
+  (.unsupported "not translated (goose config): Uncommon" "type.go:319:1")
 
 def decl90 : Decl :=
-  (.unsupported "method Elem" "type.go:378:1")
+  (.unsupported "not translated (goose config): Elem" "type.go:378:1")
 
 def decl91 : Decl :=
-  (.unsupported "method StructType" "type.go:400:1")
+  (.unsupported "not translated (goose config): StructType" "type.go:400:1")
 
 def decl92 : Decl :=
-  (.unsupported "method MapType" "type.go:408:1")
+  (.unsupported "not translated (goose config): MapType" "type.go:408:1")
 
 def decl93 : Decl :=
-  (.unsupported "method ArrayType" "type.go:416:1")
+  (.unsupported "not translated (goose config): ArrayType" "type.go:416:1")
 
 def decl94 : Decl :=
-  (.unsupported "method FuncType" "type.go:424:1")
+  (.unsupported "not translated (goose config): FuncType" "type.go:424:1")
 
 def decl95 : Decl :=
-  (.unsupported "method InterfaceType" "type.go:432:1")
+  (.unsupported "not translated (goose config): InterfaceType" "type.go:432:1")
 
 def decl96 : Decl :=
-  (.unsupported "method Size" "type.go:440:1")
+  (.unsupported "not translated (goose config): Size" "type.go:440:1")
 
 def decl97 : Decl :=
-  (.unsupported "method Align" "type.go:443:1")
+  (.unsupported "not translated (goose config): Align" "type.go:443:1")
 
 def decl98 : Decl :=
-  (.unsupported "method FieldAlign" "type.go:445:1")
+  (.unsupported "not translated (goose config): FieldAlign" "type.go:445:1")
 
 def decl99 : Decl :=
   (.unsupported "type declaration" "type.go:447:1")
 
 def decl100 : Decl :=
-  (.unsupported "method ExportedMethods" "type.go:453:1")
+  (.unsupported "not translated (goose config): ExportedMethods" "type.go:453:1")
 
 def decl101 : Decl :=
-  (.unsupported "method NumMethod" "type.go:461:1")
+  (.unsupported "not translated (goose config): NumMethod" "type.go:461:1")
 
 def decl102 : Decl :=
-  (.unsupported "method NumMethod" "type.go:470:1")
+  (.unsupported "not translated (goose config): NumMethod" "type.go:470:1")
 
 def decl103 : Decl :=
-  (.unsupported "method Key" "type.go:472:1")
+  (.unsupported "not translated (goose config): Key" "type.go:472:1")
 
 def decl104 : Decl :=
   (.unsupported "type declaration" "type.go:479:1")
@@ -332,25 +332,25 @@ def decl105 : Decl :=
   (.unsupported "type declaration" "type.go:495:1")
 
 def decl106 : Decl :=
-  (.unsupported "method In" "type.go:501:1")
+  (.unsupported "not translated (goose config): In" "type.go:501:1")
 
 def decl107 : Decl :=
-  (.unsupported "method NumIn" "type.go:505:1")
+  (.unsupported "not translated (goose config): NumIn" "type.go:505:1")
 
 def decl108 : Decl :=
-  (.unsupported "method NumOut" "type.go:509:1")
+  (.unsupported "not translated (goose config): NumOut" "type.go:509:1")
 
 def decl109 : Decl :=
-  (.unsupported "method Out" "type.go:513:1")
+  (.unsupported "not translated (goose config): Out" "type.go:513:1")
 
 def decl110 : Decl :=
-  (.unsupported "method InSlice" "type.go:517:1")
+  (.unsupported "not translated (goose config): InSlice" "type.go:517:1")
 
 def decl111 : Decl :=
-  (.unsupported "method OutSlice" "type.go:527:1")
+  (.unsupported "not translated (goose config): OutSlice" "type.go:527:1")
 
 def decl112 : Decl :=
-  (.unsupported "method IsVariadic" "type.go:539:1")
+  (.unsupported "not translated (goose config): IsVariadic" "type.go:539:1")
 
 def decl113 : Decl :=
   (.unsupported "type declaration" "type.go:543:1")
@@ -359,7 +359,7 @@ def decl114 : Decl :=
   (.unsupported "type declaration" "type.go:548:1")
 
 def decl115 : Decl :=
-  (.unsupported "method Embedded" "type.go:554:1")
+  (.unsupported "not translated (goose config): Embedded" "type.go:554:1")
 
 def decl116 : Decl :=
   (.unsupported "type declaration" "type.go:558:1")
@@ -368,34 +368,34 @@ def decl117 : Decl :=
   (.unsupported "type declaration" "type.go:590:1")
 
 def decl118 : Decl :=
-  (.unsupported "method DataChecked" "type.go:596:1")
+  (.unsupported "not translated (goose config): DataChecked" "type.go:596:1")
 
 def decl119 : Decl :=
-  (.unsupported "method Data" "type.go:602:1")
+  (.unsupported "not translated (goose config): Data" "type.go:602:1")
 
 def decl120 : Decl :=
-  (.unsupported "method IsExported" "type.go:607:1")
+  (.unsupported "not translated (goose config): IsExported" "type.go:607:1")
 
 def decl121 : Decl :=
-  (.unsupported "method HasTag" "type.go:612:1")
+  (.unsupported "not translated (goose config): HasTag" "type.go:612:1")
 
 def decl122 : Decl :=
-  (.unsupported "method IsEmbedded" "type.go:617:1")
+  (.unsupported "not translated (goose config): IsEmbedded" "type.go:617:1")
 
 def decl123 : Decl :=
-  (.unsupported "method ReadVarint" "type.go:623:1")
+  (.unsupported "not translated (goose config): ReadVarint" "type.go:623:1")
 
 def decl124 : Decl :=
-  (.unsupported "method IsBlank" "type.go:635:1")
+  (.unsupported "not translated (goose config): IsBlank" "type.go:635:1")
 
 def decl125 : Decl :=
   (.unsupported "not translated (goose config): writeVarint" "type.go:646:1")
 
 def decl126 : Decl :=
-  (.unsupported "method Name" "type.go:659:1")
+  (.unsupported "not translated (goose config): Name" "type.go:659:1")
 
 def decl127 : Decl :=
-  (.unsupported "method Tag" "type.go:668:1")
+  (.unsupported "not translated (goose config): Tag" "type.go:668:1")
 
 def decl128 : Decl :=
   (.unsupported "not translated (goose config): NewName" "type.go:677:1")

@@ -29,8 +29,10 @@ theorem goose_Compare : ∀ («T0» : go.GoType), Out.implOf (translateFunc src 
 theorem goose_isNaN : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "isNaN") [«T0»] = .ok (isNaN.impl «T0») := by
   intros; kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (1):
-* Or: unsupported: statement *ast.RangeStmt
+theorem goose_Or : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Or") [«T0»] = .ok (Or.impl «T0») := by
+  intros; kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.cmp

@@ -23,13 +23,46 @@ local notation "src" => Perennial.GoSource.math.pkg
 theorem goose_Abs : Out.implOf (translateFunc src "Abs") [] = .ok Abs.impl := by
   kernel_rfl
 
+theorem goose_Inf : Out.implOf (translateFunc src "Inf") [] = .ok Inf.impl := by
+  kernel_rfl
+
+theorem goose_NaN : Out.implOf (translateFunc src "NaN") [] = .ok NaN.impl := by
+  kernel_rfl
+
 theorem goose_IsNaN : Out.implOf (translateFunc src "IsNaN") [] = .ok IsNaN.impl := by
+  kernel_rfl
+
+theorem goose_IsInf : Out.implOf (translateFunc src "IsInf") [] = .ok IsInf.impl := by
+  kernel_rfl
+
+theorem goose_normalize : Out.implOf (translateFunc src "normalize") [] = .ok normalize.impl := by
+  kernel_rfl
+
+theorem goose_Copysign : Out.implOf (translateFunc src "Copysign") [] = .ok Copysign.impl := by
+  kernel_rfl
+
+theorem goose_Exp : Out.implOf (translateFunc src "Exp") [] = .ok Exp.impl := by
   kernel_rfl
 
 theorem goose_archExp : Out.implOf (translateFunc src "archExp") [] = .ok archExp.impl := by
   kernel_rfl
 
+theorem goose_Floor : Out.implOf (translateFunc src "Floor") [] = .ok Floor.impl := by
+  kernel_rfl
+
+theorem goose_floor : Out.implOf (translateFunc src "floor") [] = .ok floor.impl := by
+  kernel_rfl
+
+theorem goose_Ceil : Out.implOf (translateFunc src "Ceil") [] = .ok Ceil.impl := by
+  kernel_rfl
+
 theorem goose_ceil : Out.implOf (translateFunc src "ceil") [] = .ok ceil.impl := by
+  kernel_rfl
+
+theorem goose_Trunc : Out.implOf (translateFunc src "Trunc") [] = .ok Trunc.impl := by
+  kernel_rfl
+
+theorem goose_trunc : Out.implOf (translateFunc src "trunc") [] = .ok trunc.impl := by
   kernel_rfl
 
 theorem goose_archFloor : Out.implOf (translateFunc src "archFloor") [] = .ok archFloor.impl := by
@@ -41,10 +74,34 @@ theorem goose_archCeil : Out.implOf (translateFunc src "archCeil") [] = .ok arch
 theorem goose_archTrunc : Out.implOf (translateFunc src "archTrunc") [] = .ok archTrunc.impl := by
   kernel_rfl
 
+theorem goose_Frexp : Out.implOf (translateFunc src "Frexp") [] = .ok Frexp.impl := by
+  kernel_rfl
+
+theorem goose_frexp : Out.implOf (translateFunc src "frexp") [] = .ok frexp.impl := by
+  kernel_rfl
+
+theorem goose_Ldexp : Out.implOf (translateFunc src "Ldexp") [] = .ok Ldexp.impl := by
+  kernel_rfl
+
+theorem goose_ldexp : Out.implOf (translateFunc src "ldexp") [] = .ok ldexp.impl := by
+  kernel_rfl
+
+theorem goose_Log : Out.implOf (translateFunc src "Log") [] = .ok Log.impl := by
+  kernel_rfl
+
 theorem goose_archLog : Out.implOf (translateFunc src "archLog") [] = .ok archLog.impl := by
   kernel_rfl
 
 theorem goose_Modf : Out.implOf (translateFunc src "Modf") [] = .ok Modf.impl := by
+  kernel_rfl
+
+theorem goose_isOddInt : Out.implOf (translateFunc src "isOddInt") [] = .ok isOddInt.impl := by
+  kernel_rfl
+
+theorem goose_Pow : Out.implOf (translateFunc src "Pow") [] = .ok Pow.impl := by
+  kernel_rfl
+
+theorem goose_pow : Out.implOf (translateFunc src "pow") [] = .ok pow.impl := by
   kernel_rfl
 
 theorem goose_Signbit : Out.implOf (translateFunc src "Signbit") [] = .ok Signbit.impl := by
@@ -53,31 +110,16 @@ theorem goose_Signbit : Out.implOf (translateFunc src "Signbit") [] = .ok Signbi
 theorem goose_Sqrt : Out.implOf (translateFunc src "Sqrt") [] = .ok Sqrt.impl := by
   kernel_rfl
 
+theorem goose_Float64bits : Out.implOf (translateFunc src "Float64bits") [] = .ok Float64bits.impl := by
+  kernel_rfl
+
+theorem goose_Float64frombits : Out.implOf (translateFunc src "Float64frombits") [] = .ok Float64frombits.impl := by
+  kernel_rfl
+
 theorem goose_chooseNaN : Out.implOf (translateFunc src "chooseNaN") [] = .ok chooseNaN.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (21):
-* Inf: unsupported: a reference to a named constant
-* NaN: unsupported: a reference to a named constant
-* IsInf: unsupported: a floating-point or complex constant
-* normalize: unsupported: a floating-point or complex constant
-* Copysign: unsupported: a reference to a named constant
-* Exp: unsupported: a reference to a named constant
-* Floor: unsupported: a reference to a named constant
-* floor: unsupported: a floating-point or complex constant
-* Ceil: unsupported: a reference to a named constant
-* Trunc: unsupported: a reference to a named constant
-* trunc: unsupported: a reference to a named constant
-* Frexp: unsupported: a reference to a named constant
-* frexp: unsupported: a reference to a named constant
-* Ldexp: unsupported: a reference to a named constant
-* ldexp: unsupported: a reference to a named constant
-* Log: unsupported: a reference to a named constant
-* isOddInt: unsupported: a floating-point or complex constant
-* Pow: unsupported: a reference to a named constant
-* pow: unsupported: a floating-point or complex constant
-* Float64bits: unsupported: the type unsafe.Pointer or an untyped complex type
-* Float64frombits: unsupported: the type unsafe.Pointer or an untyped complex type
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.math

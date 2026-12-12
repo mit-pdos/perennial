@@ -20,48 +20,172 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.unsafememory.pkg
 
+theorem goose_cloneBytes : Out.implOf (translateFunc src "cloneBytes") [] = .ok cloneBytes.impl := by
+  kernel_rfl
+
+theorem goose_writeInlineBucket : Out.implOf (translateFunc src "writeInlineBucket") [] = .ok writeInlineBucket.impl := by
+  kernel_rfl
+
+theorem goose_openInlineBucket : Out.implOf (translateFunc src "openInlineBucket") [] = .ok openInlineBucket.impl := by
+  kernel_rfl
+
+theorem goose_writeIds : Out.implOf (translateFunc src "writeIds") [] = .ok writeIds.impl := by
+  kernel_rfl
+
+theorem goose_Page_freelistPageCount : Out.implOf (translateFunc src "Page.freelistPageCount") [] = .ok Page.freelistPageCount.impl := by
+  kernel_rfl
+
+theorem goose_readIds : Out.implOf (translateFunc src "readIds") [] = .ok readIds.impl := by
+  kernel_rfl
+
+theorem goose_freelistSize : Out.implOf (translateFunc src "freelistSize") [] = .ok freelistSize.impl := by
+  kernel_rfl
+
+theorem goose_Page_meta : Out.implOf (translateFunc src "Page.meta") [] = .ok Page.«meta».impl := by
+  kernel_rfl
+
+theorem goose_Meta_sum64 : Out.implOf (translateFunc src "Meta.sum64") [] = .ok Meta.sum64.impl := by
+  kernel_rfl
+
+theorem goose_Meta_validate : Out.implOf (translateFunc src "Meta.validate") [] = .ok Meta.validate.impl := by
+  kernel_rfl
+
+theorem goose_Meta_write : Out.implOf (translateFunc src "Meta.write") [] = .ok Meta.write.impl := by
+  kernel_rfl
+
+theorem goose_unsafeAdd : Out.implOf (translateFunc src "unsafeAdd") [] = .ok unsafeAdd.impl := by
+  kernel_rfl
+
+theorem goose_unsafeIndex : Out.implOf (translateFunc src "unsafeIndex") [] = .ok unsafeIndex.impl := by
+  kernel_rfl
+
+theorem goose_unsafeByteSlice : Out.implOf (translateFunc src "unsafeByteSlice") [] = .ok unsafeByteSlice.impl := by
+  kernel_rfl
+
+theorem goose_pageAt : Out.implOf (translateFunc src "pageAt") [] = .ok pageAt.impl := by
+  kernel_rfl
+
+theorem goose_pageBytes : Out.implOf (translateFunc src "pageBytes") [] = .ok pageBytes.impl := by
+  kernel_rfl
+
+theorem goose_Page_leafPageElement : Out.implOf (translateFunc src "Page.leafPageElement") [] = .ok Page.leafPageElement.impl := by
+  kernel_rfl
+
+theorem goose_Page_leafPageElements : Out.implOf (translateFunc src "Page.leafPageElements") [] = .ok Page.leafPageElements.impl := by
+  kernel_rfl
+
+theorem goose_Page_branchPageElement : Out.implOf (translateFunc src "Page.branchPageElement") [] = .ok Page.branchPageElement.impl := by
+  kernel_rfl
+
+theorem goose_Page_branchPageElements : Out.implOf (translateFunc src "Page.branchPageElements") [] = .ok Page.branchPageElements.impl := by
+  kernel_rfl
+
+theorem goose_leafPageElement_key : Out.implOf (translateFunc src "leafPageElement.key") [] = .ok leafPageElement.key.impl := by
+  kernel_rfl
+
+theorem goose_leafPageElement_value : Out.implOf (translateFunc src "leafPageElement.value") [] = .ok leafPageElement.value.impl := by
+  kernel_rfl
+
+theorem goose_branchPageElement_key : Out.implOf (translateFunc src "branchPageElement.key") [] = .ok branchPageElement.key.impl := by
+  kernel_rfl
+
+theorem goose_Page_pageElementSize : Out.implOf (translateFunc src "Page.pageElementSize") [] = .ok Page.pageElementSize.impl := by
+  kernel_rfl
+
+theorem goose_searchLeaf : Out.implOf (translateFunc src "searchLeaf") [] = .ok searchLeaf.impl := by
+  kernel_rfl
+
+theorem goose_writeInodeToPage : Out.implOf (translateFunc src "writeInodeToPage") [] = .ok writeInodeToPage.impl := by
+  kernel_rfl
+
+theorem goose_readInodeFromPage : Out.implOf (translateFunc src "readInodeFromPage") [] = .ok readInodeFromPage.impl := by
+  kernel_rfl
+
+theorem goose_writeLeaf : Out.implOf (translateFunc src "writeLeaf") [] = .ok writeLeaf.impl := by
+  kernel_rfl
+
+theorem goose_pageSize : Out.implOf (translateFunc src "pageSize") [] = .ok pageSize.impl := by
+  kernel_rfl
+
+theorem goose_TxStats_IncPageCount : Out.implOf (translateFunc src "TxStats.IncPageCount") [] = .ok TxStats.IncPageCount.impl := by
+  kernel_rfl
+
+theorem goose_TxStats_IncWriteTime : Out.implOf (translateFunc src "TxStats.IncWriteTime") [] = .ok TxStats.IncWriteTime.impl := by
+  kernel_rfl
+
+theorem goose_TxStats_GetWriteTime : Out.implOf (translateFunc src "TxStats.GetWriteTime") [] = .ok TxStats.GetWriteTime.impl := by
+  kernel_rfl
+
+theorem goose_atomicAddDuration : Out.implOf (translateFunc src "atomicAddDuration") [] = .ok atomicAddDuration.impl := by
+  kernel_rfl
+
+theorem goose_atomicLoadDuration : Out.implOf (translateFunc src "atomicLoadDuration") [] = .ok atomicLoadDuration.impl := by
+  kernel_rfl
+
+theorem goose_leafInodes : Out.implOf (translateFunc src "leafInodes") [] = .ok leafInodes.impl := by
+  kernel_rfl
+
+theorem goose_inodesEqual : Out.implOf (translateFunc src "inodesEqual") [] = .ok inodesEqual.impl := by
+  kernel_rfl
+
+theorem goose_testEndianness : Out.implOf (translateFunc src "testEndianness") [] = .ok testEndianness.impl := by
+  kernel_rfl
+
+theorem goose_testLeafRoundTrip : Out.implOf (translateFunc src "testLeafRoundTrip") [] = .ok testLeafRoundTrip.impl := by
+  kernel_rfl
+
+theorem goose_testBranchRoundTrip : Out.implOf (translateFunc src "testBranchRoundTrip") [] = .ok testBranchRoundTrip.impl := by
+  kernel_rfl
+
+theorem goose_testPageAtOffset : Out.implOf (translateFunc src "testPageAtOffset") [] = .ok testPageAtOffset.impl := by
+  kernel_rfl
+
+theorem goose_testAliasing : Out.implOf (translateFunc src "testAliasing") [] = .ok testAliasing.impl := by
+  kernel_rfl
+
+theorem goose_testSearch : Out.implOf (translateFunc src "testSearch") [] = .ok testSearch.impl := by
+  kernel_rfl
+
+theorem goose_testMetaChecksum : Out.implOf (translateFunc src "testMetaChecksum") [] = .ok testMetaChecksum.impl := by
+  kernel_rfl
+
+theorem goose_testFreelistRoundTrip : Out.implOf (translateFunc src "testFreelistRoundTrip") [] = .ok testFreelistRoundTrip.impl := by
+  kernel_rfl
+
+theorem goose_testFreelistOverflow : Out.implOf (translateFunc src "testFreelistOverflow") [] = .ok testFreelistOverflow.impl := by
+  kernel_rfl
+
+theorem goose_testInlineBucket : Out.implOf (translateFunc src "testInlineBucket") [] = .ok testInlineBucket.impl := by
+  kernel_rfl
+
+theorem goose_testStatsConcurrent : Out.implOf (translateFunc src "testStatsConcurrent") [] = .ok testStatsConcurrent.impl := by
+  kernel_rfl
+
+theorem goose_testDisjointStructCopy : Out.implOf (translateFunc src "testDisjointStructCopy") [] = .ok testDisjointStructCopy.impl := by
+  kernel_rfl
+
+theorem goose_testBufferReuseShifted : Out.implOf (translateFunc src "testBufferReuseShifted") [] = .ok testBufferReuseShifted.impl := by
+  kernel_rfl
+
+theorem goose_testOverlappingLoads : Out.implOf (translateFunc src "testOverlappingLoads") [] = .ok testOverlappingLoads.impl := by
+  kernel_rfl
+
+theorem goose_testFloatBits : Out.implOf (translateFunc src "testFloatBits") [] = .ok testFloatBits.impl := by
+  kernel_rfl
+
+theorem goose_testMixedWidthAtomics : Out.implOf (translateFunc src "testMixedWidthAtomics") [] = .ok testMixedWidthAtomics.impl := by
+  kernel_rfl
+
 theorem goose_copyWordsViaTemp : Out.implOf (translateFunc src "copyWordsViaTemp") [] = .ok copyWordsViaTemp.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (38):
-* cloneBytes: unsupported: make, new or recover
-* writeInlineBucket: unsupported: address of this kind of expression
-* openInlineBucket: unsupported: address of this kind of expression
-* writeIds: unsupported: expression *ast.SliceExpr
-* readIds: unsupported: make, new or recover
-* freelistSize: unsupported: a reference to a named constant
-* unsafeAdd: unsupported: unsafe.Add or unsafe.Slice
-* unsafeIndex: unsupported: unsafe.Add or unsafe.Slice
-* unsafeByteSlice: unsupported: expression *ast.SliceExpr
-* pageAt: unsupported: address of this kind of expression
-* pageBytes: unsupported: the type unsafe.Pointer or an untyped complex type
-* searchLeaf: unsupported: a field or method selector
-* writeInodeToPage: unsupported: statement *ast.RangeStmt
-* readInodeFromPage: unsupported: a loop variable that may escape
-* writeLeaf: unsupported: address of this kind of expression
-* pageSize: unsupported: statement *ast.RangeStmt
-* atomicAddDuration: unsupported: the type unsafe.Pointer or an untyped complex type
-* atomicLoadDuration: unsupported: the type unsafe.Pointer or an untyped complex type
-* leafInodes: unsupported: expression *ast.CompositeLit
-* inodesEqual: unsupported: statement *ast.RangeStmt
-* testEndianness: unsupported: expression *ast.IndexExpr
-* testLeafRoundTrip: unsupported: make, new or recover
-* testBranchRoundTrip: unsupported: address of this kind of expression
-* testPageAtOffset: unsupported: a field or method selector
-* testAliasing: unsupported: a field or method selector
-* testSearch: unsupported: make, new or recover
-* testMetaChecksum: unsupported: a field or method selector
-* testFreelistRoundTrip: unsupported: make, new or recover
-* testFreelistOverflow: unsupported: statement *ast.RangeStmt
-* testInlineBucket: unsupported: a loop variable that may escape
-* testStatsConcurrent: unsupported: a field or method selector
-* testDisjointStructCopy: unsupported: a field or method selector
-* testBufferReuseShifted: unsupported: a field or method selector
-* testOverlappingLoads: unsupported: a field or method selector
-* testFloatBits: unsupported: the type unsafe.Pointer or an untyped complex type
-* testMixedWidthAtomics: unsupported: the type unsafe.Pointer or an untyped complex type
-* testOverlappingCopyViaTemp: unsupported: expression *ast.IndexExpr
-* testAddPastEnd: unsupported: unsafe.Add or unsafe.Slice
+theorem goose_testOverlappingCopyViaTemp : Out.implOf (translateFunc src "testOverlappingCopyViaTemp") [] = .ok testOverlappingCopyViaTemp.impl := by
+  kernel_rfl
+
+theorem goose_testAddPastEnd : Out.implOf (translateFunc src "testAddPastEnd") [] = .ok testAddPastEnd.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unsafememory

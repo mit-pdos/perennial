@@ -20,7 +20,46 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.strings.pkg
 
+theorem goose_Builder_copyCheck : Out.implOf (translateFunc src "Builder.copyCheck") [] = .ok Builder.copyCheck.impl := by
+  kernel_rfl
+
+theorem goose_Builder_String : Out.implOf (translateFunc src "Builder.String") [] = .ok Builder.String.impl := by
+  kernel_rfl
+
+theorem goose_Builder_Len : Out.implOf (translateFunc src "Builder.Len") [] = .ok Builder.Len.impl := by
+  kernel_rfl
+
+theorem goose_Builder_Cap : Out.implOf (translateFunc src "Builder.Cap") [] = .ok Builder.Cap.impl := by
+  kernel_rfl
+
+theorem goose_Builder_Reset : Out.implOf (translateFunc src "Builder.Reset") [] = .ok Builder.Reset.impl := by
+  kernel_rfl
+
+theorem goose_Builder_grow : Out.implOf (translateFunc src "Builder.grow") [] = .ok Builder.grow.impl := by
+  kernel_rfl
+
+theorem goose_Builder_Grow : Out.implOf (translateFunc src "Builder.Grow") [] = .ok Builder.Grow.impl := by
+  kernel_rfl
+
+theorem goose_Builder_Write : Out.implOf (translateFunc src "Builder.Write") [] = .ok Builder.Write.impl := by
+  kernel_rfl
+
+theorem goose_Builder_WriteByte : Out.implOf (translateFunc src "Builder.WriteByte") [] = .ok Builder.WriteByte.impl := by
+  kernel_rfl
+
+theorem goose_Builder_WriteRune : Out.implOf (translateFunc src "Builder.WriteRune") [] = .ok Builder.WriteRune.impl := by
+  kernel_rfl
+
+theorem goose_Builder_WriteString : Out.implOf (translateFunc src "Builder.WriteString") [] = .ok Builder.WriteString.impl := by
+  kernel_rfl
+
 theorem goose_Compare : Out.implOf (translateFunc src "Compare") [] = .ok Compare.impl := by
+  kernel_rfl
+
+theorem goose_NewReplacer : Out.implOf (translateFunc src "NewReplacer") [] = .ok NewReplacer.impl := by
+  kernel_rfl
+
+theorem goose_Count : Out.implOf (translateFunc src "Count") [] = .ok Count.impl := by
   kernel_rfl
 
 theorem goose_Contains : Out.implOf (translateFunc src "Contains") [] = .ok Contains.impl := by
@@ -29,7 +68,22 @@ theorem goose_Contains : Out.implOf (translateFunc src "Contains") [] = .ok Cont
 theorem goose_ContainsAny : Out.implOf (translateFunc src "ContainsAny") [] = .ok ContainsAny.impl := by
   kernel_rfl
 
+theorem goose_LastIndex : Out.implOf (translateFunc src "LastIndex") [] = .ok LastIndex.impl := by
+  kernel_rfl
+
 theorem goose_IndexByte : Out.implOf (translateFunc src "IndexByte") [] = .ok IndexByte.impl := by
+  kernel_rfl
+
+theorem goose_IndexRune : Out.implOf (translateFunc src "IndexRune") [] = .ok IndexRune.impl := by
+  kernel_rfl
+
+theorem goose_IndexAny : Out.implOf (translateFunc src "IndexAny") [] = .ok IndexAny.impl := by
+  kernel_rfl
+
+theorem goose_Split : Out.implOf (translateFunc src "Split") [] = .ok Split.impl := by
+  kernel_rfl
+
+theorem goose_Join : Out.implOf (translateFunc src "Join") [] = .ok Join.impl := by
   kernel_rfl
 
 theorem goose_HasPrefix : Out.implOf (translateFunc src "HasPrefix") [] = .ok HasPrefix.impl := by
@@ -38,10 +92,28 @@ theorem goose_HasPrefix : Out.implOf (translateFunc src "HasPrefix") [] = .ok Ha
 theorem goose_HasSuffix : Out.implOf (translateFunc src "HasSuffix") [] = .ok HasSuffix.impl := by
   kernel_rfl
 
+theorem goose_makeASCIISet : Out.implOf (translateFunc src "makeASCIISet") [] = .ok makeASCIISet.impl := by
+  kernel_rfl
+
+theorem goose_asciiSet_contains : Out.implOf (translateFunc src "asciiSet.contains") [] = .ok asciiSet.contains.impl := by
+  kernel_rfl
+
+theorem goose_TrimLeft : Out.implOf (translateFunc src "TrimLeft") [] = .ok TrimLeft.impl := by
+  kernel_rfl
+
+theorem goose_trimLeftByte : Out.implOf (translateFunc src "trimLeftByte") [] = .ok trimLeftByte.impl := by
+  kernel_rfl
+
+theorem goose_trimLeftASCII : Out.implOf (translateFunc src "trimLeftASCII") [] = .ok trimLeftASCII.impl := by
+  kernel_rfl
+
 theorem goose_TrimPrefix : Out.implOf (translateFunc src "TrimPrefix") [] = .ok TrimPrefix.impl := by
   kernel_rfl
 
 theorem goose_TrimSuffix : Out.implOf (translateFunc src "TrimSuffix") [] = .ok TrimSuffix.impl := by
+  kernel_rfl
+
+theorem goose_EqualFold : Out.implOf (translateFunc src "EqualFold") [] = .ok EqualFold.impl := by
   kernel_rfl
 
 theorem goose_Index : Out.implOf (translateFunc src "Index") [] = .ok Index.impl := by
@@ -50,19 +122,7 @@ theorem goose_Index : Out.implOf (translateFunc src "Index") [] = .ok Index.impl
 theorem goose_Cut : Out.implOf (translateFunc src "Cut") [] = .ok Cut.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (12):
-* NewReplacer: unsupported: address of this kind of expression
-* Count: unsupported: expression *ast.SliceExpr
-* LastIndex: unsupported: a loop variable that may escape
-* IndexRune: unsupported: statement *ast.SwitchStmt
-* IndexAny: unsupported: statement *ast.RangeStmt
-* Split: unsupported: a call of a variadic function
-* Join: unsupported: a field or method selector
-* makeASCIISet: unsupported: a loop variable that may escape
-* TrimLeft: unsupported: expression *ast.IndexExpr
-* trimLeftByte: unsupported: expression *ast.IndexExpr
-* trimLeftASCII: unsupported: expression *ast.SliceExpr
-* EqualFold: unsupported: statement *ast.RangeStmt
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.strings

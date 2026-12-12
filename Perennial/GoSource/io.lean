@@ -106,59 +106,67 @@ def decl29 : Decl :=
 def decl30 : Decl :=
   (.func {
   name := "ReadAtLeast"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "r", ty := (.named "io" "Reader" []) }, { name := "buf", ty := (.slice (.basic .uint8)) }, { name := "min", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
   body := (some [
-(.ifS none (.binary .lss (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "buf" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "min" (.localVar false) { ty := (.basic .int), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .lss (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "buf" (.localVar false 0) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "min" (.localVar false 1) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "ErrShortBuffer" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])] none),
-(.forS none (some (.binary .land (.binary .lss (.ident "n" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "min" (.localVar false) { ty := (.basic .int), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) { ty := (.basic .untypedBool), mode := .value })) none [
-(.varDecl [(.varSpec [(.ident "nn" (.localVar true) { ty := (.basic .int), mode := .novalue })] [])]),
-(.assign [(.ident "nn" (.localVar false) { ty := (.basic .int), mode := .variable }), (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] [(.call (.unsupported "a field or method selector" { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.unsupported "expression *ast.SliceExpr" { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
-(.assignOp .add (.ident "n" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "nn" (.localVar false) { ty := (.basic .int), mode := .variable }))]),
-(.ifS none (.binary .geq (.ident "n" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "min" (.localVar false) { ty := (.basic .int), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] (some (.ifS none (.binary .land (.binary .gtr (.ident "n" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] [(.ident "ErrUnexpectedEOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])] none))),
+(.forS none (some (.binary .land (.binary .lss (.ident "n" (.localVar false 2) { ty := (.basic .int), mode := .variable }) (.ident "min" (.localVar false 1) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "err" (.localVar false 3) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value })) none [
+(.varDecl [(.varSpec [(.ident "nn" (.localVar true 4) { ty := (.basic .int), mode := .novalue })] [])]),
+(.assign [(.ident "nn" (.localVar false 4) { ty := (.basic .int), mode := .variable }), (.ident "err" (.localVar false 3) { ty := (.named "" "error" []), mode := .variable })] [(.call (.fieldSel (.ident "r" (.localVar false 5) { ty := (.named "io" "Reader" []), mode := .variable }) "Read" { kind := .methodVal, recv := (.named "io" "Reader" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Reader" } { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.slice (.ident "buf" (.localVar false 0) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.ident "n" (.localVar false 2) { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
+(.assignOp .add (.ident "n" (.localVar false 2) { ty := (.basic .int), mode := .variable }) (.ident "nn" (.localVar false 4) { ty := (.basic .int), mode := .variable }) true true)]),
+(.ifS none (.binary .geq (.ident "n" (.localVar false 2) { ty := (.basic .int), mode := .variable }) (.ident "min" (.localVar false 1) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "err" (.localVar false 3) { ty := (.named "" "error" []), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] (some (.ifS none (.binary .land (.binary .gtr (.ident "n" (.localVar false 2) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "err" (.localVar false 3) { ty := (.named "" "error" []), mode := .variable }) (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "err" (.localVar false 3) { ty := (.named "" "error" []), mode := .variable })] [(.ident "ErrUnexpectedEOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])] none))),
 (.ret [])])
   pos := "io.go:329:1" })
 
 def decl31 : Decl :=
   (.func {
   name := "ReadFull"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "r", ty := (.named "io" "Reader" []) }, { name := "buf", ty := (.slice (.basic .uint8)) }]
   variadic := false
   results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
   body := (some [
-(.ret [(.call (.ident "ReadAtLeast" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.slice (.basic .uint8)), (.basic .int)] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "r" (.localVar false) { ty := (.named "io" "Reader" []), mode := .variable }), (.ident "buf" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable }), (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "buf" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })])])
+(.ret [(.call (.ident "ReadAtLeast" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.slice (.basic .uint8)), (.basic .int)] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "r" (.localVar false 6) { ty := (.named "io" "Reader" []), mode := .variable }), (.ident "buf" (.localVar false 7) { ty := (.slice (.basic .uint8)), mode := .variable }), (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "buf" (.localVar false 7) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })])])
   pos := "io.go:353:1" })
 
 def decl32 : Decl :=
   (.func {
   name := "CopyN"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "dst", ty := (.named "io" "Writer" []) }, { name := "src", ty := (.named "io" "Reader" []) }, { name := "n", ty := (.basic .int64) }]
   variadic := false
   results := [{ name := "written", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
   body := (some [
-(.assign [(.ident "written" (.localVar false) { ty := (.basic .int64), mode := .variable }), (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] [(.call (.ident "Copy" (.func "io" []) { ty := (.func [(.named "io" "Writer" []), (.named "io" "Reader" [])] false [(.basic .int64), (.named "" "error" [])]), mode := .value }) [(.ident "dst" (.localVar false) { ty := (.named "io" "Writer" []), mode := .variable }), (.call (.ident "LimitReader" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.basic .int64)] false [(.named "io" "Reader" [])]), mode := .value }) [(.ident "src" (.localVar false) { ty := (.named "io" "Reader" []), mode := .variable }), (.ident "n" (.localVar false) { ty := (.basic .int64), mode := .variable })] false { ty := (.named "io" "Reader" []), mode := .value })] false { ty := (.tuple [(.basic .int64), (.named "" "error" [])]), mode := .value })]),
-(.ifS none (.binary .eql (.ident "written" (.localVar false) { ty := (.basic .int64), mode := .variable }) (.ident "n" (.localVar false) { ty := (.basic .int64), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.ident "n" (.localVar false) { ty := (.basic .int64), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
-(.ifS none (.binary .land (.binary .lss (.ident "written" (.localVar false) { ty := (.basic .int64), mode := .variable }) (.ident "n" (.localVar false) { ty := (.basic .int64), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] [(.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])] none),
+(.assign [(.ident "written" (.localVar false 8) { ty := (.basic .int64), mode := .variable }), (.ident "err" (.localVar false 9) { ty := (.named "" "error" []), mode := .variable })] [(.call (.ident "Copy" (.func "io" []) { ty := (.func [(.named "io" "Writer" []), (.named "io" "Reader" [])] false [(.basic .int64), (.named "" "error" [])]), mode := .value }) [(.ident "dst" (.localVar false 10) { ty := (.named "io" "Writer" []), mode := .variable }), (.call (.ident "LimitReader" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.basic .int64)] false [(.named "io" "Reader" [])]), mode := .value }) [(.ident "src" (.localVar false 11) { ty := (.named "io" "Reader" []), mode := .variable }), (.ident "n" (.localVar false 12) { ty := (.basic .int64), mode := .variable })] false { ty := (.named "io" "Reader" []), mode := .value })] false { ty := (.tuple [(.basic .int64), (.named "" "error" [])]), mode := .value })]),
+(.ifS none (.binary .eql (.ident "written" (.localVar false 8) { ty := (.basic .int64), mode := .variable }) (.ident "n" (.localVar false 12) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "n" (.localVar false 12) { ty := (.basic .int64), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
+(.ifS none (.binary .land (.binary .lss (.ident "written" (.localVar false 8) { ty := (.basic .int64), mode := .variable }) (.ident "n" (.localVar false 12) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "err" (.localVar false 9) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "err" (.localVar false 9) { ty := (.named "" "error" []), mode := .variable })] [(.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])] none),
 (.ret [])])
   pos := "io.go:363:1" })
 
 def decl33 : Decl :=
   (.func {
   name := "Copy"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "dst", ty := (.named "io" "Writer" []) }, { name := "src", ty := (.named "io" "Reader" []) }]
   variadic := false
   results := [{ name := "written", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
   body := (some [
-(.ret [(.call (.ident "copyBuffer" (.func "io" []) { ty := (.func [(.named "io" "Writer" []), (.named "io" "Reader" []), (.slice (.basic .uint8))] false [(.basic .int64), (.named "" "error" [])]), mode := .value }) [(.ident "dst" (.localVar false) { ty := (.named "io" "Writer" []), mode := .variable }), (.ident "src" (.localVar false) { ty := (.named "io" "Reader" []), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.tuple [(.basic .int64), (.named "" "error" [])]), mode := .value })])])
+(.ret [(.call (.ident "copyBuffer" (.func "io" []) { ty := (.func [(.named "io" "Writer" []), (.named "io" "Reader" []), (.slice (.basic .uint8))] false [(.basic .int64), (.named "" "error" [])]), mode := .value }) [(.ident "dst" (.localVar false 13) { ty := (.named "io" "Writer" []), mode := .variable }), (.ident "src" (.localVar false 14) { ty := (.named "io" "Reader" []), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.tuple [(.basic .int64), (.named "" "error" [])]), mode := .value })])])
   pos := "io.go:387:1" })
 
 def decl34 : Decl :=
@@ -167,82 +175,120 @@ def decl34 : Decl :=
 def decl35 : Decl :=
   (.func {
   name := "copyBuffer"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "dst", ty := (.named "io" "Writer" []) }, { name := "src", ty := (.named "io" "Reader" []) }, { name := "buf", ty := (.slice (.basic .uint8)) }]
   variadic := false
   results := [{ name := "written", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
   body := (some [
-(.ifS (some (.define [(.ident "wt" (.localVar true) { ty := (.named "io" "WriterTo" []), mode := .novalue }), (.ident "ok" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.tuple [(.named "io" "WriterTo" []), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false) { ty := (.basic .bool), mode := .variable }) [
-(.ret [(.call (.unsupported "a field or method selector" { ty := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.named "" "error" [])]), mode := .value }) [(.ident "dst" (.localVar false) { ty := (.named "io" "Writer" []), mode := .variable })] false { ty := (.tuple [(.basic .int64), (.named "" "error" [])]), mode := .value })])] none),
-(.ifS (some (.define [(.ident "rf" (.localVar true) { ty := (.named "io" "ReaderFrom" []), mode := .novalue }), (.ident "ok" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.tuple [(.named "io" "ReaderFrom" []), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false) { ty := (.basic .bool), mode := .variable }) [
-(.ret [(.call (.unsupported "a field or method selector" { ty := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.named "" "error" [])]), mode := .value }) [(.ident "src" (.localVar false) { ty := (.named "io" "Reader" []), mode := .variable })] false { ty := (.tuple [(.basic .int64), (.named "" "error" [])]), mode := .value })])] none),
-(.ifS none (.binary .eql (.ident "buf" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.define [(.ident "size" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.binary .mul (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) }) { ty := (.basic .int), mode := .constant, val := some (.int (32768)) })]),
-(.ifS (some (.define [(.ident "l" (.localVar true) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .novalue }), (.ident "ok" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.tuple [(.pointer (.named "io" "LimitedReader" [])), (.basic .bool)]), mode := .commaok })])) (.binary .land (.ident "ok" (.localVar false) { ty := (.basic .bool), mode := .variable }) (.binary .gtr (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "size" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .int64), mode := .value }) (.unsupported "a field or method selector" { ty := (.basic .int64), mode := .variable }) { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
-(.ifS none (.binary .lss (.unsupported "a field or method selector" { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "size" (.localVar false) { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })])] (some (.block [
-(.assign [(.ident "size" (.localVar false) { ty := (.basic .int), mode := .variable })] [(.call (.typeExpr { ty := (.basic .int), mode := .typexpr }) [(.unsupported "a field or method selector" { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .int), mode := .value })])])))] none),
-(.assign [(.ident "buf" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.ident "size" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })])] none),
+(.ifS (some (.define [(.ident "wt" (.localVar true 15) { ty := (.named "io" "WriterTo" []), mode := .novalue }), (.ident "ok" (.localVar true 16) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "src" (.localVar false 17) { ty := (.named "io" "Reader" []), mode := .variable }) (.named "io" "WriterTo" []) { ty := (.tuple [(.named "io" "WriterTo" []), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false 16) { ty := (.basic .bool), mode := .variable }) [
+(.ret [(.call (.fieldSel (.ident "wt" (.localVar false 15) { ty := (.named "io" "WriterTo" []), mode := .variable }) "WriteTo" { kind := .methodVal, recv := (.named "io" "WriterTo" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "WriterTo" } { ty := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.named "" "error" [])]), mode := .value }) [(.ident "dst" (.localVar false 18) { ty := (.named "io" "Writer" []), mode := .variable })] false { ty := (.tuple [(.basic .int64), (.named "" "error" [])]), mode := .value })])] none),
+(.ifS (some (.define [(.ident "rf" (.localVar true 19) { ty := (.named "io" "ReaderFrom" []), mode := .novalue }), (.ident "ok" (.localVar true 20) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "dst" (.localVar false 18) { ty := (.named "io" "Writer" []), mode := .variable }) (.named "io" "ReaderFrom" []) { ty := (.tuple [(.named "io" "ReaderFrom" []), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false 20) { ty := (.basic .bool), mode := .variable }) [
+(.ret [(.call (.fieldSel (.ident "rf" (.localVar false 19) { ty := (.named "io" "ReaderFrom" []), mode := .variable }) "ReadFrom" { kind := .methodVal, recv := (.named "io" "ReaderFrom" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "ReaderFrom" } { ty := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.named "" "error" [])]), mode := .value }) [(.ident "src" (.localVar false 17) { ty := (.named "io" "Reader" []), mode := .variable })] false { ty := (.tuple [(.basic .int64), (.named "" "error" [])]), mode := .value })])] none),
+(.ifS none (.binary .eql (.ident "buf" (.localVar false 21) { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "size" (.localVar true 22) { ty := (.basic .int), mode := .novalue })] [(.binary .mul (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) }) true true { ty := (.basic .int), mode := .constant, val := some (.int (32768)) })]),
+(.ifS (some (.define [(.ident "l" (.localVar true 23) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .novalue }), (.ident "ok" (.localVar true 24) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "src" (.localVar false 17) { ty := (.named "io" "Reader" []), mode := .variable }) (.pointer (.named "io" "LimitedReader" [])) { ty := (.tuple [(.pointer (.named "io" "LimitedReader" [])), (.basic .bool)]), mode := .commaok })])) (.binary .land (.ident "ok" (.localVar false 24) { ty := (.basic .bool), mode := .variable }) (.binary .gtr (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "size" (.localVar false 22) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .int64), mode := .value }) (.fieldSel (.ident "l" (.localVar false 23) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .variable }) "N" { kind := .fieldVal, recv := (.pointer (.named "io" "LimitedReader" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.binary .lss (.fieldSel (.ident "l" (.localVar false 23) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .variable }) "N" { kind := .fieldVal, recv := (.pointer (.named "io" "LimitedReader" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "size" (.localVar false 22) { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })])] (some (.block [
+(.assign [(.ident "size" (.localVar false 22) { ty := (.basic .int), mode := .variable })] [(.call (.typeExpr { ty := (.basic .int), mode := .typexpr }) [(.fieldSel (.ident "l" (.localVar false 23) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .variable }) "N" { kind := .fieldVal, recv := (.pointer (.named "io" "LimitedReader" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .int), mode := .value })])])))] none),
+(.assign [(.ident "buf" (.localVar false 21) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.ident "size" (.localVar false 22) { ty := (.basic .int), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })])] none),
 (.forS none none none [
-(.define [(.ident "nr" (.localVar true) { ty := (.basic .int), mode := .novalue }), (.ident "er" (.localVar true) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.unsupported "a field or method selector" { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "buf" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
-(.ifS none (.binary .gtr (.ident "nr" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.define [(.ident "nw" (.localVar true) { ty := (.basic .int), mode := .novalue }), (.ident "ew" (.localVar true) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.unsupported "a field or method selector" { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.unsupported "expression *ast.SliceExpr" { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
-(.ifS none (.binary .lor (.binary .lss (.ident "nw" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.ident "nr" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "nw" (.localVar false) { ty := (.basic .int), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "nw" (.localVar false) { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
-(.ifS none (.binary .eql (.ident "ew" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "ew" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] [(.ident "errInvalidWrite" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])] none)] none),
-(.assignOp .add (.ident "written" (.localVar false) { ty := (.basic .int64), mode := .variable }) (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "nw" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .int64), mode := .value })),
-(.ifS none (.binary .neq (.ident "ew" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] [(.ident "ew" (.localVar false) { ty := (.named "" "error" []), mode := .variable })]),
+(.define [(.ident "nr" (.localVar true 25) { ty := (.basic .int), mode := .novalue }), (.ident "er" (.localVar true 26) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.fieldSel (.ident "src" (.localVar false 17) { ty := (.named "io" "Reader" []), mode := .variable }) "Read" { kind := .methodVal, recv := (.named "io" "Reader" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Reader" } { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "buf" (.localVar false 21) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
+(.ifS none (.binary .gtr (.ident "nr" (.localVar false 25) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "nw" (.localVar true 27) { ty := (.basic .int), mode := .novalue }), (.ident "ew" (.localVar true 28) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.fieldSel (.ident "dst" (.localVar false 18) { ty := (.named "io" "Writer" []), mode := .variable }) "Write" { kind := .methodVal, recv := (.named "io" "Writer" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Writer" } { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.slice (.ident "buf" (.localVar false 21) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })) (some (.ident "nr" (.localVar false 25) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
+(.ifS none (.binary .lor (.binary .lss (.ident "nw" (.localVar false 27) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.ident "nr" (.localVar false 25) { ty := (.basic .int), mode := .variable }) (.ident "nw" (.localVar false 27) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "nw" (.localVar false 27) { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
+(.ifS none (.binary .eql (.ident "ew" (.localVar false 28) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "ew" (.localVar false 28) { ty := (.named "" "error" []), mode := .variable })] [(.ident "errInvalidWrite" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])] none)] none),
+(.assignOp .add (.ident "written" (.localVar false 29) { ty := (.basic .int64), mode := .variable }) (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "nw" (.localVar false 27) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .int64), mode := .value }) true true),
+(.ifS none (.binary .neq (.ident "ew" (.localVar false 28) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable })] [(.ident "ew" (.localVar false 28) { ty := (.named "" "error" []), mode := .variable })]),
 .brk] none),
-(.ifS none (.binary .neq (.ident "nr" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "nw" (.localVar false) { ty := (.basic .int), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] [(.ident "ErrShortWrite" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })]),
+(.ifS none (.binary .neq (.ident "nr" (.localVar false 25) { ty := (.basic .int), mode := .variable }) (.ident "nw" (.localVar false 27) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable })] [(.ident "ErrShortWrite" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })]),
 .brk] none)] none),
-(.ifS none (.binary .neq (.ident "er" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ifS none (.binary .neq (.ident "er" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] [(.ident "er" (.localVar false) { ty := (.named "" "error" []), mode := .variable })])] none),
+(.ifS none (.binary .neq (.ident "er" (.localVar false 26) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .neq (.ident "er" (.localVar false 26) { ty := (.named "" "error" []), mode := .variable }) (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable })] [(.ident "er" (.localVar false 26) { ty := (.named "" "error" []), mode := .variable })])] none),
 .brk] none)]),
-(.ret [(.ident "written" (.localVar false) { ty := (.basic .int64), mode := .variable }), (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })])])
+(.ret [(.ident "written" (.localVar false 29) { ty := (.basic .int64), mode := .variable }), (.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable })])])
   pos := "io.go:407:1" })
 
 def decl36 : Decl :=
   (.func {
   name := "LimitReader"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "r", ty := (.named "io" "Reader" []) }, { name := "n", ty := (.basic .int64) }]
   variadic := false
   results := [{ name := "_", ty := (.named "io" "Reader" []) }]
   body := (some [
-(.ret [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "io" "LimitedReader" []), mode := .value }) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .value })])])
+(.ret [(.unary .addr (.compositeLit true [(.val (.ident "r" (.localVar false 31) { ty := (.named "io" "Reader" []), mode := .variable })), (.val (.ident "n" (.localVar false 32) { ty := (.basic .int64), mode := .variable }))] { ty := (.named "io" "LimitedReader" []), mode := .value }) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .value })])])
   pos := "io.go:461:1" })
 
 def decl37 : Decl :=
   (.unsupported "type declaration" "io.go:467:1")
 
 def decl38 : Decl :=
-  (.unsupported "method Read" "io.go:472:1")
+  (.func {
+  name := "Read"
+  recv := (some { name := "l", ty := (.pointer (.named "io" "LimitedReader" [])), typeName := "LimitedReader" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.basic .uint8)) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := (some [
+(.ifS none (.binary .leq (.fieldSel (.ident "l" (.localVar false 33) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .variable }) "N" { kind := .fieldVal, recv := (.pointer (.named "io" "LimitedReader" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])] none),
+(.ifS none (.binary .gtr (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "p" (.localVar false 34) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .int64), mode := .value }) (.fieldSel (.ident "l" (.localVar false 33) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .variable }) "N" { kind := .fieldVal, recv := (.pointer (.named "io" "LimitedReader" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "p" (.localVar false 34) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.slice (.ident "p" (.localVar false 34) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })) (some (.fieldSel (.ident "l" (.localVar false 33) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .variable }) "N" { kind := .fieldVal, recv := (.pointer (.named "io" "LimitedReader" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value })])] none),
+(.assign [(.ident "n" (.localVar false 35) { ty := (.basic .int), mode := .variable }), (.ident "err" (.localVar false 36) { ty := (.named "" "error" []), mode := .variable })] [(.call (.fieldSel (.fieldSel (.ident "l" (.localVar false 33) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .variable }) "R" { kind := .fieldVal, recv := (.pointer (.named "io" "LimitedReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "io" "Reader" []), mode := .variable }) "Read" { kind := .methodVal, recv := (.named "io" "Reader" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Reader" } { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "p" (.localVar false 34) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
+(.assignOp .sub (.fieldSel (.ident "l" (.localVar false 33) { ty := (.pointer (.named "io" "LimitedReader" [])), mode := .variable }) "N" { kind := .fieldVal, recv := (.pointer (.named "io" "LimitedReader" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "n" (.localVar false 35) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .int64), mode := .value }) true true),
+(.ret [])])
+  pos := "io.go:472:1" })
 
 def decl39 : Decl :=
   (.func {
   name := "NewSectionReader"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "r", ty := (.named "io" "ReaderAt" []) }, { name := "off", ty := (.basic .int64) }, { name := "n", ty := (.basic .int64) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "io" "SectionReader" [])) }]
   body := (some [
-(.varDecl [(.varSpec [(.ident "remaining" (.localVar true) { ty := (.basic .int64), mode := .novalue })] [])]),
-(.unsupported "a declaration other than var"),
-(.ifS none (.binary .leq (.ident "off" (.localVar false) { ty := (.basic .int64), mode := .variable }) (.binary .sub (.ident "maxint64" (.const "io" (.basic .untypedInt) (.int (9223372036854775807))) { ty := (.basic .int64), mode := .constant, val := some (.int (9223372036854775807)) }) (.ident "n" (.localVar false) { ty := (.basic .int64), mode := .variable }) { ty := (.basic .int64), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "remaining" (.localVar false) { ty := (.basic .int64), mode := .variable })] [(.binary .add (.ident "n" (.localVar false) { ty := (.basic .int64), mode := .variable }) (.ident "off" (.localVar false) { ty := (.basic .int64), mode := .variable }) { ty := (.basic .int64), mode := .value })])] (some (.block [
-(.assign [(.ident "remaining" (.localVar false) { ty := (.basic .int64), mode := .variable })] [(.ident "maxint64" (.const "io" (.basic .untypedInt) (.int (9223372036854775807))) { ty := (.basic .int64), mode := .constant, val := some (.int (9223372036854775807)) })])]))),
-(.ret [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "io" "SectionReader" []), mode := .value }) { ty := (.pointer (.named "io" "SectionReader" [])), mode := .value })])])
+(.varDecl [(.varSpec [(.ident "remaining" (.localVar true 37) { ty := (.basic .int64), mode := .novalue })] [])]),
+(.constDecl [(.ident "maxint64" (.const "io" (.basic .untypedInt) (.int (9223372036854775807))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775807)) })]),
+(.ifS none (.binary .leq (.ident "off" (.localVar false 38) { ty := (.basic .int64), mode := .variable }) (.binary .sub (.ident "maxint64" (.const "io" (.basic .untypedInt) (.int (9223372036854775807))) { ty := (.basic .int64), mode := .constant, val := some (.int (9223372036854775807)) }) (.ident "n" (.localVar false 39) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .int64), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "remaining" (.localVar false 37) { ty := (.basic .int64), mode := .variable })] [(.binary .add (.ident "n" (.localVar false 39) { ty := (.basic .int64), mode := .variable }) (.ident "off" (.localVar false 38) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .int64), mode := .value })])] (some (.block [
+(.assign [(.ident "remaining" (.localVar false 37) { ty := (.basic .int64), mode := .variable })] [(.ident "maxint64" (.const "io" (.basic .untypedInt) (.int (9223372036854775807))) { ty := (.basic .int64), mode := .constant, val := some (.int (9223372036854775807)) })])]))),
+(.ret [(.unary .addr (.compositeLit true [(.val (.ident "r" (.localVar false 40) { ty := (.named "io" "ReaderAt" []), mode := .variable })), (.val (.ident "off" (.localVar false 38) { ty := (.basic .int64), mode := .variable })), (.val (.ident "off" (.localVar false 38) { ty := (.basic .int64), mode := .variable })), (.val (.ident "remaining" (.localVar false 37) { ty := (.basic .int64), mode := .variable })), (.val (.ident "n" (.localVar false 39) { ty := (.basic .int64), mode := .variable }))] { ty := (.named "io" "SectionReader" []), mode := .value }) { ty := (.pointer (.named "io" "SectionReader" [])), mode := .value })])])
   pos := "io.go:486:1" })
 
 def decl40 : Decl :=
   (.unsupported "type declaration" "io.go:501:1")
 
 def decl41 : Decl :=
-  (.unsupported "method Read" "io.go:509:1")
+  (.func {
+  name := "Read"
+  recv := (some { name := "s", ty := (.pointer (.named "io" "SectionReader" [])), typeName := "SectionReader" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.basic .uint8)) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := (some [
+(.ifS none (.binary .geq (.fieldSel (.ident "s" (.localVar false 41) { ty := (.pointer (.named "io" "SectionReader" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "io" "SectionReader" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) (.fieldSel (.ident "s" (.localVar false 41) { ty := (.pointer (.named "io" "SectionReader" [])), mode := .variable }) "limit" { kind := .fieldVal, recv := (.pointer (.named "io" "SectionReader" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])] none),
+(.ifS (some (.define [(.ident "max" (.localVar true 42) { ty := (.basic .int64), mode := .novalue })] [(.binary .sub (.fieldSel (.ident "s" (.localVar false 41) { ty := (.pointer (.named "io" "SectionReader" [])), mode := .variable }) "limit" { kind := .fieldVal, recv := (.pointer (.named "io" "SectionReader" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) (.fieldSel (.ident "s" (.localVar false 41) { ty := (.pointer (.named "io" "SectionReader" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "io" "SectionReader" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .int64), mode := .value })])) (.binary .gtr (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "p" (.localVar false 43) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .int64), mode := .value }) (.ident "max" (.localVar false 42) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "p" (.localVar false 43) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.slice (.ident "p" (.localVar false 43) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })) (some (.ident "max" (.localVar false 42) { ty := (.basic .int64), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value })])] none),
+(.assign [(.ident "n" (.localVar false 44) { ty := (.basic .int), mode := .variable }), (.ident "err" (.localVar false 45) { ty := (.named "" "error" []), mode := .variable })] [(.call (.fieldSel (.fieldSel (.ident "s" (.localVar false 41) { ty := (.pointer (.named "io" "SectionReader" [])), mode := .variable }) "r" { kind := .fieldVal, recv := (.pointer (.named "io" "SectionReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "io" "ReaderAt" []), mode := .variable }) "ReadAt" { kind := .methodVal, recv := (.named "io" "ReaderAt" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "ReaderAt" } { ty := (.func [(.slice (.basic .uint8)), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "p" (.localVar false 43) { ty := (.slice (.basic .uint8)), mode := .variable }), (.fieldSel (.ident "s" (.localVar false 41) { ty := (.pointer (.named "io" "SectionReader" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "io" "SectionReader" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
+(.assignOp .add (.fieldSel (.ident "s" (.localVar false 41) { ty := (.pointer (.named "io" "SectionReader" [])), mode := .variable }) "off" { kind := .fieldVal, recv := (.pointer (.named "io" "SectionReader" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "n" (.localVar false 44) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .int64), mode := .value }) true true),
+(.ret [])])
+  pos := "io.go:509:1" })
 
 def decl42 : Decl :=
   (.unsupported "var declaration" "io.go:521:1")
@@ -251,16 +297,16 @@ def decl43 : Decl :=
   (.unsupported "var declaration" "io.go:522:1")
 
 def decl44 : Decl :=
-  (.unsupported "method Seek" "io.go:524:1")
+  (.unsupported "not translated (goose config): Seek" "io.go:524:1")
 
 def decl45 : Decl :=
-  (.unsupported "method ReadAt" "io.go:542:1")
+  (.unsupported "not translated (goose config): ReadAt" "io.go:542:1")
 
 def decl46 : Decl :=
-  (.unsupported "method Size" "io.go:559:1")
+  (.unsupported "not translated (goose config): Size" "io.go:559:1")
 
 def decl47 : Decl :=
-  (.unsupported "method Outer" "io.go:565:1")
+  (.unsupported "not translated (goose config): Outer" "io.go:565:1")
 
 def decl48 : Decl :=
   (.unsupported "type declaration" "io.go:570:1")
@@ -269,13 +315,13 @@ def decl49 : Decl :=
   (.unsupported "not translated (goose config): NewOffsetWriter" "io.go:578:1")
 
 def decl50 : Decl :=
-  (.unsupported "method Write" "io.go:582:1")
+  (.unsupported "not translated (goose config): Write" "io.go:582:1")
 
 def decl51 : Decl :=
-  (.unsupported "method WriteAt" "io.go:588:1")
+  (.unsupported "not translated (goose config): WriteAt" "io.go:588:1")
 
 def decl52 : Decl :=
-  (.unsupported "method Seek" "io.go:597:1")
+  (.unsupported "not translated (goose config): Seek" "io.go:597:1")
 
 def decl53 : Decl :=
   (.unsupported "not translated (goose config): TeeReader" "io.go:618:1")
@@ -284,7 +330,7 @@ def decl54 : Decl :=
   (.unsupported "type declaration" "io.go:622:1")
 
 def decl55 : Decl :=
-  (.unsupported "method Read" "io.go:627:1")
+  (.unsupported "not translated (goose config): Read" "io.go:627:1")
 
 def decl56 : Decl :=
   (.unsupported "var declaration" "io.go:639:1")
@@ -296,16 +342,35 @@ def decl58 : Decl :=
   (.unsupported "var declaration" "io.go:645:1")
 
 def decl59 : Decl :=
-  (.unsupported "method Write" "io.go:647:1")
+  (.unsupported "not translated (goose config): Write" "io.go:647:1")
 
 def decl60 : Decl :=
-  (.unsupported "method WriteString" "io.go:651:1")
+  (.unsupported "not translated (goose config): WriteString" "io.go:651:1")
 
 def decl61 : Decl :=
   (.unsupported "var declaration" "io.go:655:1")
 
 def decl62 : Decl :=
-  (.unsupported "method ReadFrom" "io.go:662:1")
+  (.func {
+  name := "ReadFrom"
+  recv := (some { name := "_", ty := (.named "io" "discard" []), typeName := "discard" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "Reader" []) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
+  body := (some [
+(.define [(.ident "bufp" (.localVar true 46) { ty := (.pointer (.slice (.basic .uint8))), mode := .novalue })] [(.typeAssert (.call (.fieldSel (.ident "blackHolePool" (.pkgVar "io") { ty := (.named "sync" "Pool" []), mode := .variable }) "Get" { kind := .methodVal, recv := (.named "sync" "Pool" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value }) (.pointer (.slice (.basic .uint8))) { ty := (.pointer (.slice (.basic .uint8))), mode := .commaok })]),
+(.define [(.ident "readSize" (.localVar true 47) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
+(.forS none none none [
+(.assign [(.ident "readSize" (.localVar false 47) { ty := (.basic .int), mode := .variable }), (.ident "err" (.localVar false 48) { ty := (.named "" "error" []), mode := .variable })] [(.call (.fieldSel (.ident "r" (.localVar false 49) { ty := (.named "io" "Reader" []), mode := .variable }) "Read" { kind := .methodVal, recv := (.named "io" "Reader" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Reader" } { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.star (.ident "bufp" (.localVar false 46) { ty := (.pointer (.slice (.basic .uint8))), mode := .variable }) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
+(.assignOp .add (.ident "n" (.localVar false 50) { ty := (.basic .int64), mode := .variable }) (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "readSize" (.localVar false 47) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .int64), mode := .value }) true true),
+(.ifS none (.binary .neq (.ident "err" (.localVar false 48) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.fieldSel (.ident "blackHolePool" (.pkgVar "io") { ty := (.named "sync" "Pool" []), mode := .variable }) "Put" { kind := .methodVal, recv := (.named "sync" "Pool" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.interface [] [])] false []), mode := .value }) [(.ident "bufp" (.localVar false 46) { ty := (.pointer (.slice (.basic .uint8))), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.binary .eql (.ident "err" (.localVar false 48) { ty := (.named "" "error" []), mode := .variable }) (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "n" (.localVar false 50) { ty := (.basic .int64), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
+(.ret [])] none)])])
+  pos := "io.go:662:1" })
 
 def decl63 : Decl :=
   (.unsupported "not translated (goose config): NopCloser" "io.go:682:1")
@@ -314,66 +379,102 @@ def decl64 : Decl :=
   (.unsupported "type declaration" "io.go:689:1")
 
 def decl65 : Decl :=
-  (.unsupported "method Close" "io.go:693:1")
+  (.unsupported "not translated (goose config): Close" "io.go:693:1")
 
 def decl66 : Decl :=
   (.unsupported "type declaration" "io.go:695:1")
 
 def decl67 : Decl :=
-  (.unsupported "method Close" "io.go:699:1")
+  (.unsupported "not translated (goose config): Close" "io.go:699:1")
 
 def decl68 : Decl :=
-  (.unsupported "method WriteTo" "io.go:701:1")
+  (.unsupported "not translated (goose config): WriteTo" "io.go:701:1")
 
 def decl69 : Decl :=
   (.func {
   name := "ReadAll"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "r", ty := (.named "io" "Reader" []) }]
   variadic := false
   results := [{ name := "_", ty := (.slice (.basic .uint8)) }, { name := "_", ty := (.named "" "error" []) }]
   body := (some [
-(.define [(.ident "b" (.localVar true) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (512)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.define [(.ident "next" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (256)) })]),
-(.define [(.ident "chunks" (.localVar true) { ty := (.slice (.slice (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.slice (.basic .uint8))), (.basic .int), (.basic .int)] false [(.slice (.slice (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.slice (.basic .uint8))), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (4)) })] false { ty := (.slice (.slice (.basic .uint8))), mode := .value })]),
-(.varDecl [(.varSpec [(.ident "finalSize" (.localVar true) { ty := (.basic .int), mode := .novalue })] [])]),
+(.define [(.ident "b" (.localVar true 51) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (512)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.define [(.ident "next" (.localVar true 52) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (256)) })]),
+(.define [(.ident "chunks" (.localVar true 53) { ty := (.slice (.slice (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.slice (.basic .uint8))), (.basic .int), (.basic .int)] false [(.slice (.slice (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.slice (.basic .uint8))), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (4)) })] false { ty := (.slice (.slice (.basic .uint8))), mode := .value })]),
+(.varDecl [(.varSpec [(.ident "finalSize" (.localVar true 54) { ty := (.basic .int), mode := .novalue })] [])]),
 (.forS none none none [
-(.define [(.ident "n" (.localVar true) { ty := (.basic .int), mode := .novalue }), (.ident "err" (.localVar true) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.unsupported "a field or method selector" { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.unsupported "expression *ast.SliceExpr" { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
-(.assign [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.unsupported "expression *ast.SliceExpr" { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.ifS none (.binary .neq (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ifS none (.binary .eql (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
-(.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.slice (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "chunks" (.localVar false) { ty := (.slice (.slice (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })])] none),
-(.assignOp .add (.ident "finalSize" (.localVar false) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })),
-(.define [(.ident "final" (.localVar true) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.unsupported "expression *ast.SliceExpr" { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.unsupported "statement *ast.RangeStmt"),
-(.assign [(.ident "final" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.ident "final" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] true { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.ret [(.ident "final" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })])] none),
-(.ifS none (.binary .lss (.binary .sub (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) { ty := (.basic .int), mode := .value }) (.binary .quo (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (16)) }) { ty := (.basic .int), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "chunks" (.localVar false) { ty := (.slice (.slice (.basic .uint8))), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.slice (.basic .uint8))), (.slice (.slice (.basic .uint8)))] true [(.slice (.slice (.basic .uint8)))]), mode := .builtin }) [(.ident "chunks" (.localVar false) { ty := (.slice (.slice (.basic .uint8))), mode := .variable }), (.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.slice (.slice (.basic .uint8))), mode := .value })]),
-(.assignOp .add (.ident "finalSize" (.localVar false) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })),
-(.assign [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.unsupported "expression *ast.SliceExpr" { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.assignOp .add (.ident "next" (.localVar false) { ty := (.basic .int), mode := .variable }) (.binary .quo (.ident "next" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) { ty := (.basic .int), mode := .value }))] none)])])
+(.define [(.ident "n" (.localVar true 55) { ty := (.basic .int), mode := .novalue }), (.ident "err" (.localVar true 56) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.fieldSel (.ident "r" (.localVar false 57) { ty := (.named "io" "Reader" []), mode := .variable }) "Read" { kind := .methodVal, recv := (.named "io" "Reader" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Reader" } { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.slice (.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })) (some (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })) none { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
+(.assign [(.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.slice (.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable }) none (some (.binary .add (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 55) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })) none { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.ifS none (.binary .neq (.ident "err" (.localVar false 56) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "err" (.localVar false 56) { ty := (.named "" "error" []), mode := .variable }) (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "err" (.localVar false 56) { ty := (.named "" "error" []), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
+(.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.slice (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "chunks" (.localVar false 53) { ty := (.slice (.slice (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "err" (.localVar false 56) { ty := (.named "" "error" []), mode := .variable })])] none),
+(.assignOp .add (.ident "finalSize" (.localVar false 54) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true),
+(.define [(.ident "final" (.localVar true 58) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.slice (.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value }), (.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.ident "finalSize" (.localVar false 54) { ty := (.basic .int), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })] true { ty := (.slice (.basic .uint8)), mode := .value }) none (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })) none { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.range (some (.ident "_" (.localVar true 59) { ty := (.basic .int), mode := .novalue })) (some (.ident "chunk" (.localVar true 60) { ty := (.slice (.basic .uint8)), mode := .novalue })) true (.ident "chunks" (.localVar false 53) { ty := (.slice (.slice (.basic .uint8))), mode := .variable }) [
+(.assign [(.ident "final" (.localVar false 58) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.ident "final" (.localVar false 58) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "chunk" (.localVar false 60) { ty := (.slice (.basic .uint8)), mode := .variable })] true { ty := (.slice (.basic .uint8)), mode := .value })])]),
+(.assign [(.ident "final" (.localVar false 58) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.ident "final" (.localVar false 58) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] true { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.ret [(.ident "final" (.localVar false 58) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "err" (.localVar false 56) { ty := (.named "" "error" []), mode := .variable })])] none),
+(.ifS none (.binary .lss (.binary .sub (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value }) (.binary .quo (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (16)) }) true true { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "chunks" (.localVar false 53) { ty := (.slice (.slice (.basic .uint8))), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.slice (.basic .uint8))), (.slice (.slice (.basic .uint8)))] true [(.slice (.slice (.basic .uint8)))]), mode := .builtin }) [(.ident "chunks" (.localVar false 53) { ty := (.slice (.slice (.basic .uint8))), mode := .variable }), (.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.slice (.slice (.basic .uint8))), mode := .value })]),
+(.assignOp .add (.ident "finalSize" (.localVar false 54) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true),
+(.assign [(.ident "b" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.slice (.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value }), (.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.ident "next" (.localVar false 52) { ty := (.basic .int), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })] true { ty := (.slice (.basic .uint8)), mode := .value }) none (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })) none { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.assignOp .add (.ident "next" (.localVar false 52) { ty := (.basic .int), mode := .variable }) (.binary .quo (.ident "next" (.localVar false 52) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) true true { ty := (.basic .int), mode := .value }) true true)] none)])])
   pos := "io.go:709:1" })
 
 def decl70 : Decl :=
   (.unsupported "type declaration" "multi.go:7:1")
 
 def decl71 : Decl :=
-  (.unsupported "method Read" "multi.go:9:1")
+  (.func {
+  name := "Read"
+  recv := (some { name := "_", ty := (.named "io" "eofReader" []), typeName := "eofReader" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := (some [
+(.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])])
+  pos := "multi.go:9:1" })
 
 def decl72 : Decl :=
   (.unsupported "type declaration" "multi.go:13:1")
 
 def decl73 : Decl :=
-  (.unsupported "method Read" "multi.go:17:1")
+  (.func {
+  name := "Read"
+  recv := (some { name := "mr", ty := (.pointer (.named "io" "multiReader" [])), typeName := "multiReader" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.basic .uint8)) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := (some [
+(.forS none (some (.binary .gtr (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.named "io" "Reader" []))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "mr" (.localVar false 61) { ty := (.pointer (.named "io" "multiReader" [])), mode := .variable }) "readers" { kind := .fieldVal, recv := (.pointer (.named "io" "multiReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "io" "Reader" [])), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value })) none [
+(.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.named "io" "Reader" []))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "mr" (.localVar false 61) { ty := (.pointer (.named "io" "multiReader" [])), mode := .variable }) "readers" { kind := .fieldVal, recv := (.pointer (.named "io" "multiReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "io" "Reader" [])), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS (some (.define [(.ident "r" (.localVar true 62) { ty := (.pointer (.named "io" "multiReader" [])), mode := .novalue }), (.ident "ok" (.localVar true 63) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.index (.fieldSel (.ident "mr" (.localVar false 61) { ty := (.pointer (.named "io" "multiReader" [])), mode := .variable }) "readers" { kind := .fieldVal, recv := (.pointer (.named "io" "multiReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "io" "Reader" [])), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.named "io" "Reader" []), mode := .variable }) (.pointer (.named "io" "multiReader" [])) { ty := (.tuple [(.pointer (.named "io" "multiReader" [])), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false 63) { ty := (.basic .bool), mode := .variable }) [
+(.assign [(.fieldSel (.ident "mr" (.localVar false 61) { ty := (.pointer (.named "io" "multiReader" [])), mode := .variable }) "readers" { kind := .fieldVal, recv := (.pointer (.named "io" "multiReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "io" "Reader" [])), mode := .variable })] [(.fieldSel (.ident "r" (.localVar false 62) { ty := (.pointer (.named "io" "multiReader" [])), mode := .variable }) "readers" { kind := .fieldVal, recv := (.pointer (.named "io" "multiReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "io" "Reader" [])), mode := .variable })]),
+.cont] none)] none),
+(.assign [(.ident "n" (.localVar false 64) { ty := (.basic .int), mode := .variable }), (.ident "err" (.localVar false 65) { ty := (.named "" "error" []), mode := .variable })] [(.call (.fieldSel (.index (.fieldSel (.ident "mr" (.localVar false 61) { ty := (.pointer (.named "io" "multiReader" [])), mode := .variable }) "readers" { kind := .fieldVal, recv := (.pointer (.named "io" "multiReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "io" "Reader" [])), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.named "io" "Reader" []), mode := .variable }) "Read" { kind := .methodVal, recv := (.named "io" "Reader" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Reader" } { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "p" (.localVar false 66) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
+(.ifS none (.binary .eql (.ident "err" (.localVar false 65) { ty := (.named "" "error" []), mode := .variable }) (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.index (.fieldSel (.ident "mr" (.localVar false 61) { ty := (.pointer (.named "io" "multiReader" [])), mode := .variable }) "readers" { kind := .fieldVal, recv := (.pointer (.named "io" "multiReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "io" "Reader" [])), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.named "io" "Reader" []), mode := .variable })] [(.compositeLit true [] { ty := (.named "io" "eofReader" []), mode := .value })]),
+(.assign [(.fieldSel (.ident "mr" (.localVar false 61) { ty := (.pointer (.named "io" "multiReader" [])), mode := .variable }) "readers" { kind := .fieldVal, recv := (.pointer (.named "io" "multiReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "io" "Reader" [])), mode := .variable })] [(.slice (.fieldSel (.ident "mr" (.localVar false 61) { ty := (.pointer (.named "io" "multiReader" [])), mode := .variable }) "readers" { kind := .fieldVal, recv := (.pointer (.named "io" "multiReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "io" "Reader" [])), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })) none none { ty := (.slice (.named "io" "Reader" [])), mode := .value })])] none),
+(.ifS none (.binary .lor (.binary .gtr (.ident "n" (.localVar false 64) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .neq (.ident "err" (.localVar false 65) { ty := (.named "" "error" []), mode := .variable }) (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .land (.binary .eql (.ident "err" (.localVar false 65) { ty := (.named "" "error" []), mode := .variable }) (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .gtr (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.named "io" "Reader" []))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "mr" (.localVar false 61) { ty := (.pointer (.named "io" "multiReader" [])), mode := .variable }) "readers" { kind := .fieldVal, recv := (.pointer (.named "io" "multiReader" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "io" "Reader" [])), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "err" (.localVar false 65) { ty := (.named "" "error" []), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
+(.ret [])] none)]),
+(.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "EOF" (.pkgVar "io") { ty := (.named "" "error" []), mode := .variable })])])
+  pos := "multi.go:17:1" })
 
 def decl74 : Decl :=
-  (.unsupported "method WriteTo" "multi.go:44:1")
+  (.unsupported "not translated (goose config): WriteTo" "multi.go:44:1")
 
 def decl75 : Decl :=
-  (.unsupported "method writeToWithBuffer" "multi.go:48:1")
+  (.unsupported "not translated (goose config): writeToWithBuffer" "multi.go:48:1")
 
 def decl76 : Decl :=
   (.unsupported "var declaration" "multi.go:67:1")
@@ -381,27 +482,29 @@ def decl76 : Decl :=
 def decl77 : Decl :=
   (.func {
   name := "MultiReader"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "readers", ty := (.slice (.named "io" "Reader" [])) }]
   variadic := true
   results := [{ name := "_", ty := (.named "io" "Reader" []) }]
   body := (some [
-(.define [(.ident "r" (.localVar true) { ty := (.slice (.named "io" "Reader" [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.named "io" "Reader" [])), (.basic .int)] false [(.slice (.named "io" "Reader" []))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.named "io" "Reader" [])), mode := .typexpr }), (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.named "io" "Reader" []))] false [(.basic .int)]), mode := .builtin }) [(.ident "readers" (.localVar false) { ty := (.slice (.named "io" "Reader" [])), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.slice (.named "io" "Reader" [])), mode := .value })]),
-(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.named "io" "Reader" [])), (.slice (.named "io" "Reader" []))] false [(.basic .int)]), mode := .builtin }) [(.ident "r" (.localVar false) { ty := (.slice (.named "io" "Reader" [])), mode := .variable }), (.ident "readers" (.localVar false) { ty := (.slice (.named "io" "Reader" [])), mode := .variable })] false { ty := (.basic .int), mode := .value })),
-(.ret [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "io" "multiReader" []), mode := .value }) { ty := (.pointer (.named "io" "multiReader" [])), mode := .value })])])
+(.define [(.ident "r" (.localVar true 67) { ty := (.slice (.named "io" "Reader" [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.named "io" "Reader" [])), (.basic .int)] false [(.slice (.named "io" "Reader" []))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.named "io" "Reader" [])), mode := .typexpr }), (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.named "io" "Reader" []))] false [(.basic .int)]), mode := .builtin }) [(.ident "readers" (.localVar false 68) { ty := (.slice (.named "io" "Reader" [])), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.slice (.named "io" "Reader" [])), mode := .value })]),
+(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.named "io" "Reader" [])), (.slice (.named "io" "Reader" []))] false [(.basic .int)]), mode := .builtin }) [(.ident "r" (.localVar false 67) { ty := (.slice (.named "io" "Reader" [])), mode := .variable }), (.ident "readers" (.localVar false 68) { ty := (.slice (.named "io" "Reader" [])), mode := .variable })] false { ty := (.basic .int), mode := .value })),
+(.ret [(.unary .addr (.compositeLit true [(.val (.ident "r" (.localVar false 67) { ty := (.slice (.named "io" "Reader" [])), mode := .variable }))] { ty := (.named "io" "multiReader" []), mode := .value }) { ty := (.pointer (.named "io" "multiReader" [])), mode := .value })])])
   pos := "multi.go:73:1" })
 
 def decl78 : Decl :=
   (.unsupported "type declaration" "multi.go:79:1")
 
 def decl79 : Decl :=
-  (.unsupported "method Write" "multi.go:83:1")
+  (.unsupported "not translated (goose config): Write" "multi.go:83:1")
 
 def decl80 : Decl :=
   (.unsupported "var declaration" "multi.go:97:1")
 
 def decl81 : Decl :=
-  (.unsupported "method WriteString" "multi.go:99:1")
+  (.unsupported "not translated (goose config): WriteString" "multi.go:99:1")
 
 def decl82 : Decl :=
   (.unsupported "not translated (goose config): MultiWriter" "multi.go:127:1")
@@ -410,10 +513,10 @@ def decl83 : Decl :=
   (.unsupported "type declaration" "pipe.go:16:1")
 
 def decl84 : Decl :=
-  (.unsupported "method Store" "pipe.go:21:1")
+  (.unsupported "not translated (goose config): Store" "pipe.go:21:1")
 
 def decl85 : Decl :=
-  (.unsupported "method Load" "pipe.go:29:1")
+  (.unsupported "not translated (goose config): Load" "pipe.go:29:1")
 
 def decl86 : Decl :=
   (.unsupported "var declaration" "pipe.go:36:1")
@@ -422,46 +525,46 @@ def decl87 : Decl :=
   (.unsupported "type declaration" "pipe.go:39:1")
 
 def decl88 : Decl :=
-  (.unsupported "method read" "pipe.go:50:1")
+  (.unsupported "not translated (goose config): read" "pipe.go:50:1")
 
 def decl89 : Decl :=
-  (.unsupported "method closeRead" "pipe.go:67:1")
+  (.unsupported "not translated (goose config): closeRead" "pipe.go:67:1")
 
 def decl90 : Decl :=
-  (.unsupported "method write" "pipe.go:76:1")
+  (.unsupported "not translated (goose config): write" "pipe.go:76:1")
 
 def decl91 : Decl :=
-  (.unsupported "method closeWrite" "pipe.go:98:1")
+  (.unsupported "not translated (goose config): closeWrite" "pipe.go:98:1")
 
 def decl92 : Decl :=
-  (.unsupported "method readCloseError" "pipe.go:108:1")
+  (.unsupported "not translated (goose config): readCloseError" "pipe.go:108:1")
 
 def decl93 : Decl :=
-  (.unsupported "method writeCloseError" "pipe.go:117:1")
+  (.unsupported "not translated (goose config): writeCloseError" "pipe.go:117:1")
 
 def decl94 : Decl :=
   (.unsupported "type declaration" "pipe.go:126:1")
 
 def decl95 : Decl :=
-  (.unsupported "method Read" "pipe.go:133:1")
+  (.unsupported "not translated (goose config): Read" "pipe.go:133:1")
 
 def decl96 : Decl :=
-  (.unsupported "method Close" "pipe.go:139:1")
+  (.unsupported "not translated (goose config): Close" "pipe.go:139:1")
 
 def decl97 : Decl :=
-  (.unsupported "method CloseWithError" "pipe.go:148:1")
+  (.unsupported "not translated (goose config): CloseWithError" "pipe.go:148:1")
 
 def decl98 : Decl :=
   (.unsupported "type declaration" "pipe.go:153:1")
 
 def decl99 : Decl :=
-  (.unsupported "method Write" "pipe.go:160:1")
+  (.unsupported "not translated (goose config): Write" "pipe.go:160:1")
 
 def decl100 : Decl :=
-  (.unsupported "method Close" "pipe.go:166:1")
+  (.unsupported "not translated (goose config): Close" "pipe.go:166:1")
 
 def decl101 : Decl :=
-  (.unsupported "method CloseWithError" "pipe.go:176:1")
+  (.unsupported "not translated (goose config): CloseWithError" "pipe.go:176:1")
 
 def decl102 : Decl :=
   (.unsupported "not translated (goose config): Pipe" "pipe.go:195:1")
@@ -473,9 +576,13 @@ def typeDecls : List TypeDecl := [
   { pkg := "io", name := "WriterTo", typeParams := [], underlying := (.interface [(.mk "WriteTo" "" (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.named "" "error" [])]))] []) },
   { pkg := "io", name := "ReaderFrom", typeParams := [], underlying := (.interface [(.mk "ReadFrom" "" (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.named "" "error" [])]))] []) },
   { pkg := "io", name := "LimitedReader", typeParams := [], underlying := (.struct [(.mk "R" (.named "io" "Reader" []) false ""), (.mk "N" (.basic .int64) false "")]) },
-  { pkg := "io", name := "SectionReader", typeParams := [], underlying := (.struct [(.mk "r" (.named "io" "ReaderAt" []) false ""), (.mk "base" (.basic .int64) false ""), (.mk "off" (.basic .int64) false ""), (.mk "limit" (.basic .int64) false ""), (.mk "n" (.basic .int64) false "")]) },
   { pkg := "io", name := "ReaderAt", typeParams := [], underlying := (.interface [(.mk "ReadAt" "" (.func [(.slice (.basic .uint8)), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]))] []) },
-  { pkg := "io", name := "multiReader", typeParams := [], underlying := (.struct [(.mk "readers" (.slice (.named "io" "Reader" [])) false "")]) }]
+  { pkg := "io", name := "SectionReader", typeParams := [], underlying := (.struct [(.mk "r" (.named "io" "ReaderAt" []) false ""), (.mk "base" (.basic .int64) false ""), (.mk "off" (.basic .int64) false ""), (.mk "limit" (.basic .int64) false ""), (.mk "n" (.basic .int64) false "")]) },
+  { pkg := "io", name := "discard", typeParams := [], underlying := (.struct []) },
+  { pkg := "sync", name := "Pool", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "local" (.basic .unsafePointer) false ""), (.mk "localSize" (.basic .uintptr) false ""), (.mk "victim" (.basic .unsafePointer) false ""), (.mk "victimSize" (.basic .uintptr) false ""), (.mk "New" (.func [] false [(.interface [] [])]) false "")]) },
+  { pkg := "io", name := "eofReader", typeParams := [], underlying := (.struct []) },
+  { pkg := "io", name := "multiReader", typeParams := [], underlying := (.struct [(.mk "readers" (.slice (.named "io" "Reader" [])) false "")]) },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) }]
 
 def pkg : Package where
   path := "io"

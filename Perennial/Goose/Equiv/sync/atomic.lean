@@ -20,7 +20,109 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.sync.atomic.pkg
 
+theorem goose_Bool_Load : Out.implOf (translateFunc src "Bool.Load") [] = .ok Bool.Load.impl := by
+  kernel_rfl
+
+theorem goose_Bool_Store : Out.implOf (translateFunc src "Bool.Store") [] = .ok Bool.Store.impl := by
+  kernel_rfl
+
+theorem goose_Bool_Swap : Out.implOf (translateFunc src "Bool.Swap") [] = .ok Bool.Swap.impl := by
+  kernel_rfl
+
+theorem goose_Bool_CompareAndSwap : Out.implOf (translateFunc src "Bool.CompareAndSwap") [] = .ok Bool.CompareAndSwap.impl := by
+  kernel_rfl
+
 theorem goose_b32 : Out.implOf (translateFunc src "b32") [] = .ok b32.impl := by
+  kernel_rfl
+
+theorem goose_Pointer_Store : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Pointer.Store") [«T0»] = .ok (Pointer.Store.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Pointer_CompareAndSwap : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Pointer.CompareAndSwap") [«T0»] = .ok (Pointer.CompareAndSwap.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Int32_Load : Out.implOf (translateFunc src "Int32.Load") [] = .ok Int32.Load.impl := by
+  kernel_rfl
+
+theorem goose_Int32_Store : Out.implOf (translateFunc src "Int32.Store") [] = .ok Int32.Store.impl := by
+  kernel_rfl
+
+theorem goose_Int32_Swap : Out.implOf (translateFunc src "Int32.Swap") [] = .ok Int32.Swap.impl := by
+  kernel_rfl
+
+theorem goose_Int32_CompareAndSwap : Out.implOf (translateFunc src "Int32.CompareAndSwap") [] = .ok Int32.CompareAndSwap.impl := by
+  kernel_rfl
+
+theorem goose_Int32_Add : Out.implOf (translateFunc src "Int32.Add") [] = .ok Int32.Add.impl := by
+  kernel_rfl
+
+theorem goose_Int32_And : Out.implOf (translateFunc src "Int32.And") [] = .ok Int32.And.impl := by
+  kernel_rfl
+
+theorem goose_Int32_Or : Out.implOf (translateFunc src "Int32.Or") [] = .ok Int32.Or.impl := by
+  kernel_rfl
+
+theorem goose_Int64_Load : Out.implOf (translateFunc src "Int64.Load") [] = .ok Int64.Load.impl := by
+  kernel_rfl
+
+theorem goose_Int64_Store : Out.implOf (translateFunc src "Int64.Store") [] = .ok Int64.Store.impl := by
+  kernel_rfl
+
+theorem goose_Int64_Swap : Out.implOf (translateFunc src "Int64.Swap") [] = .ok Int64.Swap.impl := by
+  kernel_rfl
+
+theorem goose_Int64_CompareAndSwap : Out.implOf (translateFunc src "Int64.CompareAndSwap") [] = .ok Int64.CompareAndSwap.impl := by
+  kernel_rfl
+
+theorem goose_Int64_Add : Out.implOf (translateFunc src "Int64.Add") [] = .ok Int64.Add.impl := by
+  kernel_rfl
+
+theorem goose_Int64_And : Out.implOf (translateFunc src "Int64.And") [] = .ok Int64.And.impl := by
+  kernel_rfl
+
+theorem goose_Int64_Or : Out.implOf (translateFunc src "Int64.Or") [] = .ok Int64.Or.impl := by
+  kernel_rfl
+
+theorem goose_Uint32_Load : Out.implOf (translateFunc src "Uint32.Load") [] = .ok Uint32.Load.impl := by
+  kernel_rfl
+
+theorem goose_Uint32_Store : Out.implOf (translateFunc src "Uint32.Store") [] = .ok Uint32.Store.impl := by
+  kernel_rfl
+
+theorem goose_Uint32_Swap : Out.implOf (translateFunc src "Uint32.Swap") [] = .ok Uint32.Swap.impl := by
+  kernel_rfl
+
+theorem goose_Uint32_CompareAndSwap : Out.implOf (translateFunc src "Uint32.CompareAndSwap") [] = .ok Uint32.CompareAndSwap.impl := by
+  kernel_rfl
+
+theorem goose_Uint32_Add : Out.implOf (translateFunc src "Uint32.Add") [] = .ok Uint32.Add.impl := by
+  kernel_rfl
+
+theorem goose_Uint32_And : Out.implOf (translateFunc src "Uint32.And") [] = .ok Uint32.And.impl := by
+  kernel_rfl
+
+theorem goose_Uint32_Or : Out.implOf (translateFunc src "Uint32.Or") [] = .ok Uint32.Or.impl := by
+  kernel_rfl
+
+theorem goose_Uint64_Load : Out.implOf (translateFunc src "Uint64.Load") [] = .ok Uint64.Load.impl := by
+  kernel_rfl
+
+theorem goose_Uint64_Store : Out.implOf (translateFunc src "Uint64.Store") [] = .ok Uint64.Store.impl := by
+  kernel_rfl
+
+theorem goose_Uint64_Swap : Out.implOf (translateFunc src "Uint64.Swap") [] = .ok Uint64.Swap.impl := by
+  kernel_rfl
+
+theorem goose_Uint64_CompareAndSwap : Out.implOf (translateFunc src "Uint64.CompareAndSwap") [] = .ok Uint64.CompareAndSwap.impl := by
+  kernel_rfl
+
+theorem goose_Uint64_Add : Out.implOf (translateFunc src "Uint64.Add") [] = .ok Uint64.Add.impl := by
+  kernel_rfl
+
+theorem goose_Uint64_And : Out.implOf (translateFunc src "Uint64.And") [] = .ok Uint64.And.impl := by
+  kernel_rfl
+
+theorem goose_Uint64_Or : Out.implOf (translateFunc src "Uint64.Or") [] = .ok Uint64.Or.impl := by
   kernel_rfl
 
 /-! The Go translator's functions Lean goose does not translate yet (0):

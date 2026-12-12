@@ -20,7 +20,13 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pkg
 
+theorem goose_findKey : Out.implOf (translateFunc src "findKey") [] = .ok findKey.impl := by
+  kernel_rfl
+
 theorem goose_allocate : Out.implOf (translateFunc src "allocate") [] = .ok allocate.impl := by
+  kernel_rfl
+
+theorem goose_freeRange : Out.implOf (translateFunc src "freeRange") [] = .ok freeRange.impl := by
   kernel_rfl
 
 theorem goose_testAllocateDistinct : Out.implOf (translateFunc src "testAllocateDistinct") [] = .ok testAllocateDistinct.impl := by
@@ -29,10 +35,79 @@ theorem goose_testAllocateDistinct : Out.implOf (translateFunc src "testAllocate
 theorem goose_testAllocateFull : Out.implOf (translateFunc src "testAllocateFull") [] = .ok testAllocateFull.impl := by
   kernel_rfl
 
+theorem goose_testAnonStructFields : Out.implOf (translateFunc src "testAnonStructFields") [] = .ok testAnonStructFields.impl := by
+  kernel_rfl
+
+theorem goose_testAnonStructPointer : Out.implOf (translateFunc src "testAnonStructPointer") [] = .ok testAnonStructPointer.impl := by
+  kernel_rfl
+
+theorem goose_anonStructSameType : Out.implOf (translateFunc src "anonStructSameType") [] = .ok anonStructSameType.impl := by
+  kernel_rfl
+
+theorem goose_testAnonStructSameType : Out.implOf (translateFunc src "testAnonStructSameType") [] = .ok testAnonStructSameType.impl := by
+  kernel_rfl
+
+theorem goose_anonStructBox : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "anonStructBox") [«T0»] = .ok (anonStructBox.impl «T0») := by
+  intros; kernel_rfl
+
 theorem goose_testAnonStructGeneric : Out.implOf (translateFunc src "testAnonStructGeneric") [] = .ok testAnonStructGeneric.impl := by
   kernel_rfl
 
+theorem goose_testAnonStructNested : Out.implOf (translateFunc src "testAnonStructNested") [] = .ok testAnonStructNested.impl := by
+  kernel_rfl
+
+theorem goose_testAnonStructArray : Out.implOf (translateFunc src "testAnonStructArray") [] = .ok testAnonStructArray.impl := by
+  kernel_rfl
+
+theorem goose_testAnonStructTagged : Out.implOf (translateFunc src "testAnonStructTagged") [] = .ok testAnonStructTagged.impl := by
+  kernel_rfl
+
+theorem goose_testAnonStructTagTypesEqual : Out.implOf (translateFunc src "testAnonStructTagTypesEqual") [] = .ok testAnonStructTagTypesEqual.impl := by
+  kernel_rfl
+
+theorem goose_testRangeArray : Out.implOf (translateFunc src "testRangeArray") [] = .ok testRangeArray.impl := by
+  kernel_rfl
+
+theorem goose_testRangeArrayCopy : Out.implOf (translateFunc src "testRangeArrayCopy") [] = .ok testRangeArrayCopy.impl := by
+  kernel_rfl
+
+theorem goose_testRangeArrayPtr : Out.implOf (translateFunc src "testRangeArrayPtr") [] = .ok testRangeArrayPtr.impl := by
+  kernel_rfl
+
+theorem goose_testRangeArrayKeys : Out.implOf (translateFunc src "testRangeArrayKeys") [] = .ok testRangeArrayKeys.impl := by
+  kernel_rfl
+
+theorem goose_testRangeArrayNilPtr : Out.implOf (translateFunc src "testRangeArrayNilPtr") [] = .ok testRangeArrayNilPtr.impl := by
+  kernel_rfl
+
+theorem goose_testRangeArrayBreak : Out.implOf (translateFunc src "testRangeArrayBreak") [] = .ok testRangeArrayBreak.impl := by
+  kernel_rfl
+
+theorem goose_testLocalType : Out.implOf (translateFunc src "testLocalType") [] = .ok testLocalType.impl := by
+  kernel_rfl
+
+theorem goose_sumArrayLit : Out.implOf (translateFunc src "sumArrayLit") [] = .ok sumArrayLit.impl := by
+  kernel_rfl
+
 theorem goose_testRangeArrayLit : Out.implOf (translateFunc src "testRangeArrayLit") [] = .ok testRangeArrayLit.impl := by
+  kernel_rfl
+
+theorem goose_testSliceArrayPointer : Out.implOf (translateFunc src "testSliceArrayPointer") [] = .ok testSliceArrayPointer.impl := by
+  kernel_rfl
+
+theorem goose_testSelectSendInterface : Out.implOf (translateFunc src "testSelectSendInterface") [] = .ok testSelectSendInterface.impl := by
+  kernel_rfl
+
+theorem goose_testRangeAssignInterface : Out.implOf (translateFunc src "testRangeAssignInterface") [] = .ok testRangeAssignInterface.impl := by
+  kernel_rfl
+
+theorem goose_testBlankFieldEq : Out.implOf (translateFunc src "testBlankFieldEq") [] = .ok testBlankFieldEq.impl := by
+  kernel_rfl
+
+theorem goose_testBlankFieldMapKey : Out.implOf (translateFunc src "testBlankFieldMapKey") [] = .ok testBlankFieldMapKey.impl := by
+  kernel_rfl
+
+theorem goose_testBlankFieldIdentity : Out.implOf (translateFunc src "testBlankFieldIdentity") [] = .ok testBlankFieldIdentity.impl := by
   kernel_rfl
 
 theorem goose_testExplicitBlockStmt : Out.implOf (translateFunc src "testExplicitBlockStmt") [] = .ok testExplicitBlockStmt.impl := by
@@ -53,6 +128,9 @@ theorem goose_minGeneric : ∀ («T0» : go.GoType), Out.implOf (translateFunc s
 theorem goose_testMinGeneric : Out.implOf (translateFunc src "testMinGeneric") [] = .ok testMinGeneric.impl := by
   kernel_rfl
 
+theorem goose_adder : Out.implOf (translateFunc src "adder") [] = .ok adder.impl := by
+  kernel_rfl
+
 theorem goose_testClosureBasic : Out.implOf (translateFunc src "testClosureBasic") [] = .ok testClosureBasic.impl := by
   kernel_rfl
 
@@ -71,10 +149,49 @@ theorem goose_testCompareLT : Out.implOf (translateFunc src "testCompareLT") [] 
 theorem goose_testCompareLE : Out.implOf (translateFunc src "testCompareLE") [] = .ok testCompareLE.impl := by
   kernel_rfl
 
+theorem goose_testTypeSwitchComplex : Out.implOf (translateFunc src "testTypeSwitchComplex") [] = .ok testTypeSwitchComplex.impl := by
+  kernel_rfl
+
+theorem goose_testAssertComplexFails : Out.implOf (translateFunc src "testAssertComplexFails") [] = .ok testAssertComplexFails.impl := by
+  kernel_rfl
+
+theorem goose_testComplexZeroValue : Out.implOf (translateFunc src "testComplexZeroValue") [] = .ok testComplexZeroValue.impl := by
+  kernel_rfl
+
 theorem goose_testConstantCalls : Out.implOf (translateFunc src "testConstantCalls") [] = .ok testConstantCalls.impl := by
   kernel_rfl
 
+theorem goose_fallthroughSwitch : Out.implOf (translateFunc src "fallthroughSwitch") [] = .ok fallthroughSwitch.impl := by
+  kernel_rfl
+
 theorem goose_testFallthrough : Out.implOf (translateFunc src "testFallthrough") [] = .ok testFallthrough.impl := by
+  kernel_rfl
+
+theorem goose_testFallthroughReturn : Out.implOf (translateFunc src "testFallthroughReturn") [] = .ok testFallthroughReturn.impl := by
+  kernel_rfl
+
+theorem goose_testBreakSwitch : Out.implOf (translateFunc src "testBreakSwitch") [] = .ok testBreakSwitch.impl := by
+  kernel_rfl
+
+theorem goose_testBreakLoopInSwitch : Out.implOf (translateFunc src "testBreakLoopInSwitch") [] = .ok testBreakLoopInSwitch.impl := by
+  kernel_rfl
+
+theorem goose_testFallthroughBreak : Out.implOf (translateFunc src "testFallthroughBreak") [] = .ok testFallthroughBreak.impl := by
+  kernel_rfl
+
+theorem goose_testBreakTypeSwitch : Out.implOf (translateFunc src "testBreakTypeSwitch") [] = .ok testBreakTypeSwitch.impl := by
+  kernel_rfl
+
+theorem goose_testTypeSwitchLastType : Out.implOf (translateFunc src "testTypeSwitchLastType") [] = .ok testTypeSwitchLastType.impl := by
+  kernel_rfl
+
+theorem goose_testTypeSwitchDefaultVar : Out.implOf (translateFunc src "testTypeSwitchDefaultVar") [] = .ok testTypeSwitchDefaultVar.impl := by
+  kernel_rfl
+
+theorem goose_testTypeSwitchDefaultShadow : Out.implOf (translateFunc src "testTypeSwitchDefaultShadow") [] = .ok testTypeSwitchDefaultShadow.impl := by
+  kernel_rfl
+
+theorem goose_testBreakSelect : Out.implOf (translateFunc src "testBreakSelect") [] = .ok testBreakSelect.impl := by
   kernel_rfl
 
 theorem goose_testEmptyBlock : Out.implOf (translateFunc src "testEmptyBlock") [] = .ok testEmptyBlock.impl := by
@@ -92,19 +209,115 @@ theorem goose_byteSliceToString : Out.implOf (translateFunc src "byteSliceToStri
 theorem goose_testStringToBytesEmptyNonNil : Out.implOf (translateFunc src "testStringToBytesEmptyNonNil") [] = .ok testStringToBytesEmptyNonNil.impl := by
   kernel_rfl
 
+theorem goose_testByteSliceToString : Out.implOf (translateFunc src "testByteSliceToString") [] = .ok testByteSliceToString.impl := by
+  kernel_rfl
+
 theorem goose_testByteToString : Out.implOf (translateFunc src "testByteToString") [] = .ok testByteToString.impl := by
+  kernel_rfl
+
+theorem goose_testRuneToString : Out.implOf (translateFunc src "testRuneToString") [] = .ok testRuneToString.impl := by
+  kernel_rfl
+
+theorem goose_testUntypedRuneConst : Out.implOf (translateFunc src "testUntypedRuneConst") [] = .ok testUntypedRuneConst.impl := by
+  kernel_rfl
+
+theorem goose_testNegUnderflowConstIsPosZero : Out.implOf (translateFunc src "testNegUnderflowConstIsPosZero") [] = .ok testNegUnderflowConstIsPosZero.impl := by
   kernel_rfl
 
 theorem goose_float32Id : Out.implOf (translateFunc src "float32Id") [] = .ok float32Id.impl := by
   kernel_rfl
 
+theorem goose_testFloat32ConstRoundsOnce : Out.implOf (translateFunc src "testFloat32ConstRoundsOnce") [] = .ok testFloat32ConstRoundsOnce.impl := by
+  kernel_rfl
+
+theorem goose_offTieAt : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "offTieAt") [«T0»] = .ok (offTieAt.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_offTieConvertedAt : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "offTieConvertedAt") [«T0»] = .ok (offTieConvertedAt.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_negUnderflowAt : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "negUnderflowAt") [«T0»] = .ok (negUnderflowAt.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_bigIntegralAt : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "bigIntegralAt") [«T0»] = .ok (bigIntegralAt.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_testUntypedFloatConstAtTypeParam : Out.implOf (translateFunc src "testUntypedFloatConstAtTypeParam") [] = .ok testUntypedFloatConstAtTypeParam.impl := by
+  kernel_rfl
+
+theorem goose_testUntypedFloatConvertAtTypeParam : Out.implOf (translateFunc src "testUntypedFloatConvertAtTypeParam") [] = .ok testUntypedFloatConvertAtTypeParam.impl := by
+  kernel_rfl
+
+theorem goose_testUntypedFloatConstToInt : Out.implOf (translateFunc src "testUntypedFloatConstToInt") [] = .ok testUntypedFloatConstToInt.impl := by
+  kernel_rfl
+
+theorem goose_testFloat64ConstExprIsConst : Out.implOf (translateFunc src "testFloat64ConstExprIsConst") [] = .ok testFloat64ConstExprIsConst.impl := by
+  kernel_rfl
+
+theorem goose_testUntypedIntToFloat64 : Out.implOf (translateFunc src "testUntypedIntToFloat64") [] = .ok testUntypedIntToFloat64.impl := by
+  kernel_rfl
+
+theorem goose_testIntToFloat32 : Out.implOf (translateFunc src "testIntToFloat32") [] = .ok testIntToFloat32.impl := by
+  kernel_rfl
+
+theorem goose_testIntToFloat64 : Out.implOf (translateFunc src "testIntToFloat64") [] = .ok testIntToFloat64.impl := by
+  kernel_rfl
+
+theorem goose_testCopySimple : Out.implOf (translateFunc src "testCopySimple") [] = .ok testCopySimple.impl := by
+  kernel_rfl
+
+theorem goose_testCopyShorterDst : Out.implOf (translateFunc src "testCopyShorterDst") [] = .ok testCopyShorterDst.impl := by
+  kernel_rfl
+
+theorem goose_testCopyShorterSrc : Out.implOf (translateFunc src "testCopyShorterSrc") [] = .ok testCopyShorterSrc.impl := by
+  kernel_rfl
+
+theorem goose_deferSimple : Out.implOf (translateFunc src "deferSimple") [] = .ok deferSimple.impl := by
+  kernel_rfl
+
 theorem goose_testDefer : Out.implOf (translateFunc src "testDefer") [] = .ok testDefer.impl := by
+  kernel_rfl
+
+theorem goose_testDeferFuncLit : Out.implOf (translateFunc src "testDeferFuncLit") [] = .ok testDeferFuncLit.impl := by
+  kernel_rfl
+
+theorem goose_deferVariadicCount : Out.implOf (translateFunc src "deferVariadicCount") [] = .ok deferVariadicCount.impl := by
   kernel_rfl
 
 theorem goose_deferVariadicPair : Out.implOf (translateFunc src "deferVariadicPair") [] = .ok deferVariadicPair.impl := by
   kernel_rfl
 
+theorem goose_testDeferVariadic : Out.implOf (translateFunc src "testDeferVariadic") [] = .ok testDeferVariadic.impl := by
+  kernel_rfl
+
 theorem goose_deferPairSet : Out.implOf (translateFunc src "deferPairSet") [] = .ok deferPairSet.impl := by
+  kernel_rfl
+
+theorem goose_testDeferMultipleReturn : Out.implOf (translateFunc src "testDeferMultipleReturn") [] = .ok testDeferMultipleReturn.impl := by
+  kernel_rfl
+
+theorem goose_evalCounter_next : Out.implOf (translateFunc src "evalCounter.next") [] = .ok evalCounter.next.impl := by
+  kernel_rfl
+
+theorem goose_testSliceOperandOnce : Out.implOf (translateFunc src "testSliceOperandOnce") [] = .ok testSliceOperandOnce.impl := by
+  kernel_rfl
+
+theorem goose_testAssignLhsIndexFirst : Out.implOf (translateFunc src "testAssignLhsIndexFirst") [] = .ok testAssignLhsIndexFirst.impl := by
+  kernel_rfl
+
+theorem goose_testAssignLhsDerefFirst : Out.implOf (translateFunc src "testAssignLhsDerefFirst") [] = .ok testAssignLhsDerefFirst.impl := by
+  kernel_rfl
+
+theorem goose_testAssignLhsMapFirst : Out.implOf (translateFunc src "testAssignLhsMapFirst") [] = .ok testAssignLhsMapFirst.impl := by
+  kernel_rfl
+
+theorem goose_evalCounter_ch : Out.implOf (translateFunc src "evalCounter.ch") [] = .ok evalCounter.ch.impl := by
+  kernel_rfl
+
+theorem goose_evalCounter_val : Out.implOf (translateFunc src "evalCounter.val") [] = .ok evalCounter.val.impl := by
+  kernel_rfl
+
+theorem goose_testSelectSendOrder : Out.implOf (translateFunc src "testSelectSendOrder") [] = .ok testSelectSendOrder.impl := by
   kernel_rfl
 
 theorem goose_FirstClassFunction : Out.implOf (translateFunc src "FirstClassFunction") [] = .ok FirstClassFunction.impl := by
@@ -116,7 +329,16 @@ theorem goose_ApplyF : Out.implOf (translateFunc src "ApplyF") [] = .ok ApplyF.i
 theorem goose_testFirstClassFunction : Out.implOf (translateFunc src "testFirstClassFunction") [] = .ok testFirstClassFunction.impl := by
   kernel_rfl
 
+theorem goose_testFloatIncDec : Out.implOf (translateFunc src "testFloatIncDec") [] = .ok testFloatIncDec.impl := by
+  kernel_rfl
+
+theorem goose_Editor_AdvanceReturn : Out.implOf (translateFunc src "Editor.AdvanceReturn") [] = .ok Editor.AdvanceReturn.impl := by
+  kernel_rfl
+
 theorem goose_addFour64 : Out.implOf (translateFunc src "addFour64") [] = .ok addFour64.impl := by
+  kernel_rfl
+
+theorem goose_failing_testFunctionOrdering : Out.implOf (translateFunc src "failing_testFunctionOrdering") [] = .ok failing_testFunctionOrdering.impl := by
   kernel_rfl
 
 theorem goose_storeAndReturn : Out.implOf (translateFunc src "storeAndReturn") [] = .ok storeAndReturn.impl := by
@@ -125,14 +347,98 @@ theorem goose_storeAndReturn : Out.implOf (translateFunc src "storeAndReturn") [
 theorem goose_failing_testArgumentOrder : Out.implOf (translateFunc src "failing_testArgumentOrder") [] = .ok failing_testArgumentOrder.impl := by
   kernel_rfl
 
+theorem goose_blankPair_asAny : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "blankPair.asAny") [«T0», «T1»] = .ok (blankPair.asAny.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_blankPair_first : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "blankPair.first") [«T0», «T1»] = .ok (blankPair.first.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_blankFirst : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "blankFirst") [«T0», «T1»] = .ok (blankFirst.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_testGenericBlankParams : Out.implOf (translateFunc src "testGenericBlankParams") [] = .ok testGenericBlankParams.impl := by
+  kernel_rfl
+
+theorem goose_testGenericBlankParamsDistinct : Out.implOf (translateFunc src "testGenericBlankParamsDistinct") [] = .ok testGenericBlankParamsDistinct.impl := by
+  kernel_rfl
+
+theorem goose_testGenericBlankReceiver : Out.implOf (translateFunc src "testGenericBlankReceiver") [] = .ok testGenericBlankReceiver.impl := by
+  kernel_rfl
+
+theorem goose_capturedField_setA : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "capturedField.setA") [«T0», «T1»] = .ok (capturedField.setA.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_testGenericCapturedParams : Out.implOf (translateFunc src "testGenericCapturedParams") [] = .ok testGenericCapturedParams.impl := by
+  kernel_rfl
+
+theorem goose_testGenericCapturedParamsDistinct : Out.implOf (translateFunc src "testGenericCapturedParamsDistinct") [] = .ok testGenericCapturedParamsDistinct.impl := by
+  kernel_rfl
+
 theorem goose_genericAnyArg : Out.implOf (translateFunc src "genericAnyArg") [] = .ok genericAnyArg.impl := by
   kernel_rfl
 
 theorem goose_genericToAny : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "genericToAny") [«T0»] = .ok (genericToAny.impl «T0») := by
   intros; kernel_rfl
 
+theorem goose_genericSliceOfAny : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "genericSliceOfAny") [«T0»] = .ok (genericSliceOfAny.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_genericFuncToAny : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "genericFuncToAny") [«T0»] = .ok (genericFuncToAny.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_testGenericToInterface : Out.implOf (translateFunc src "testGenericToInterface") [] = .ok testGenericToInterface.impl := by
+  kernel_rfl
+
+theorem goose_testGenericToInterfaceLiteralClosure : Out.implOf (translateFunc src "testGenericToInterfaceLiteralClosure") [] = .ok testGenericToInterfaceLiteralClosure.impl := by
+  kernel_rfl
+
+theorem goose_genericConvertTP : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "genericConvertTP") [«T0», «T1»] = .ok (genericConvertTP.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_testGenericConvertTypeParams : Out.implOf (translateFunc src "testGenericConvertTypeParams") [] = .ok testGenericConvertTypeParams.impl := by
+  kernel_rfl
+
+theorem goose_namedObject_Name : Out.implOf (translateFunc src "namedObject.Name") [] = .ok namedObject.Name.impl := by
+  kernel_rfl
+
+theorem goose_namedObject_ID : Out.implOf (translateFunc src "namedObject.ID") [] = .ok namedObject.ID.impl := by
+  kernel_rfl
+
 theorem goose_sameComparable : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "sameComparable") [«T0»] = .ok (sameComparable.impl «T0») := by
   intros; kernel_rfl
+
+theorem goose_sameComparableObject : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "sameComparableObject") [«T0»] = .ok (sameComparableObject.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_sameComparableSubObject : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "sameComparableSubObject") [«T0»] = .ok (sameComparableSubObject.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_testComparableInterface : Out.implOf (translateFunc src "testComparableInterface") [] = .ok testComparableInterface.impl := by
+  kernel_rfl
+
+theorem goose_renamedParams_getV : ∀ («T0» «T1» «T2» : go.GoType), Out.implOf (translateFunc src "renamedParams.getV") [«T0», «T1», «T2»] = .ok (renamedParams.getV.impl «T0» «T1» «T2») := by
+  intros; kernel_rfl
+
+theorem goose_renamedParams_setI : ∀ («T0» «T1» «T2» : go.GoType), Out.implOf (translateFunc src "renamedParams.setI") [«T0», «T1», «T2»] = .ok (renamedParams.setI.impl «T0» «T1» «T2») := by
+  intros; kernel_rfl
+
+theorem goose_testGenericRenamedParams : Out.implOf (translateFunc src "testGenericRenamedParams") [] = .ok testGenericRenamedParams.impl := by
+  kernel_rfl
+
+theorem goose_testGenericRenamedParamsDistinct : Out.implOf (translateFunc src "testGenericRenamedParamsDistinct") [] = .ok testGenericRenamedParamsDistinct.impl := by
+  kernel_rfl
+
+theorem goose_init_0 : Out.implOf (translateFunc src "init.0") [] = .ok init.«0».impl := by
+  kernel_rfl
+
+theorem goose_init_1 : Out.implOf (translateFunc src "init.1") [] = .ok init.«1».impl := by
+  kernel_rfl
+
+theorem goose_testInitOrder : Out.implOf (translateFunc src "testInitOrder") [] = .ok testInitOrder.impl := by
+  kernel_rfl
+
+theorem goose_init_2 : Out.implOf (translateFunc src "init.2") [] = .ok init.«2».impl := by
+  kernel_rfl
 
 theorem goose_testU64ToU32 : Out.implOf (translateFunc src "testU64ToU32") [] = .ok testU64ToU32.impl := by
   kernel_rfl
@@ -140,13 +446,178 @@ theorem goose_testU64ToU32 : Out.implOf (translateFunc src "testU64ToU32") [] = 
 theorem goose_testU32ToU64 : Out.implOf (translateFunc src "testU32ToU64") [] = .ok testU32ToU64.impl := by
   kernel_rfl
 
+theorem goose_testU32Len : Out.implOf (translateFunc src "testU32Len") [] = .ok testU32Len.impl := by
+  kernel_rfl
+
+theorem goose_testU32NewtypeLen : Out.implOf (translateFunc src "testU32NewtypeLen") [] = .ok testU32NewtypeLen.impl := by
+  kernel_rfl
+
 theorem goose_testUint32Untyped : Out.implOf (translateFunc src "testUint32Untyped") [] = .ok testUint32Untyped.impl := by
+  kernel_rfl
+
+theorem goose_measureArea : Out.implOf (translateFunc src "measureArea") [] = .ok measureArea.impl := by
+  kernel_rfl
+
+theorem goose_measureVolumePlusNM : Out.implOf (translateFunc src "measureVolumePlusNM") [] = .ok measureVolumePlusNM.impl := by
+  kernel_rfl
+
+theorem goose_measureVolume : Out.implOf (translateFunc src "measureVolume") [] = .ok measureVolume.impl := by
+  kernel_rfl
+
+theorem goose_SquareStruct_Square : Out.implOf (translateFunc src "SquareStruct.Square") [] = .ok SquareStruct.Square.impl := by
+  kernel_rfl
+
+theorem goose_SquareStruct_Volume : Out.implOf (translateFunc src "SquareStruct.Volume") [] = .ok SquareStruct.Volume.impl := by
+  kernel_rfl
+
+theorem goose_testBasicInterface : Out.implOf (translateFunc src "testBasicInterface") [] = .ok testBasicInterface.impl := by
+  kernel_rfl
+
+theorem goose_testAssignInterface : Out.implOf (translateFunc src "testAssignInterface") [] = .ok testAssignInterface.impl := by
+  kernel_rfl
+
+theorem goose_testMultipleInterface : Out.implOf (translateFunc src "testMultipleInterface") [] = .ok testMultipleInterface.impl := by
+  kernel_rfl
+
+theorem goose_testBinaryExprInterface : Out.implOf (translateFunc src "testBinaryExprInterface") [] = .ok testBinaryExprInterface.impl := by
+  kernel_rfl
+
+theorem goose_testIfStmtInterface : Out.implOf (translateFunc src "testIfStmtInterface") [] = .ok testIfStmtInterface.impl := by
+  kernel_rfl
+
+theorem goose_testParamsInterface : Out.implOf (translateFunc src "testParamsInterface") [] = .ok testParamsInterface.impl := by
   kernel_rfl
 
 theorem goose_testEmptyInterface : Out.implOf (translateFunc src "testEmptyInterface") [] = .ok testEmptyInterface.impl := by
   kernel_rfl
 
 theorem goose_testStringInterface : Out.implOf (translateFunc src "testStringInterface") [] = .ok testStringInterface.impl := by
+  kernel_rfl
+
+theorem goose_testTypeAssertionInterface : Out.implOf (translateFunc src "testTypeAssertionInterface") [] = .ok testTypeAssertionInterface.impl := by
+  kernel_rfl
+
+theorem goose_shapeStruct_describe : Out.implOf (translateFunc src "shapeStruct.describe") [] = .ok shapeStruct.describe.impl := by
+  kernel_rfl
+
+theorem goose_polygonStruct_describe : Out.implOf (translateFunc src "polygonStruct.describe") [] = .ok polygonStruct.describe.impl := by
+  kernel_rfl
+
+theorem goose_polygonStruct_sides : Out.implOf (translateFunc src "polygonStruct.sides") [] = .ok polygonStruct.sides.impl := by
+  kernel_rfl
+
+theorem goose_testDoublePointerInterface : Out.implOf (translateFunc src "testDoublePointerInterface") [] = .ok testDoublePointerInterface.impl := by
+  kernel_rfl
+
+theorem goose_testMultipleFieldsInterface : Out.implOf (translateFunc src "testMultipleFieldsInterface") [] = .ok testMultipleFieldsInterface.impl := by
+  kernel_rfl
+
+theorem goose_Puppy_Name : Out.implOf (translateFunc src "Puppy.Name") [] = .ok Puppy.Name.impl := by
+  kernel_rfl
+
+theorem goose_Puppy_Speed : Out.implOf (translateFunc src "Puppy.Speed") [] = .ok Puppy.Speed.impl := by
+  kernel_rfl
+
+theorem goose_Kitten_Name : Out.implOf (translateFunc src "Kitten.Name") [] = .ok Kitten.Name.impl := by
+  kernel_rfl
+
+theorem goose_Kitten_Weight : Out.implOf (translateFunc src "Kitten.Weight") [] = .ok Kitten.Weight.impl := by
+  kernel_rfl
+
+theorem goose_testSharedFunctionsInterface : Out.implOf (translateFunc src "testSharedFunctionsInterface") [] = .ok testSharedFunctionsInterface.impl := by
+  kernel_rfl
+
+theorem goose_PaperStruct_Assign : Out.implOf (translateFunc src "PaperStruct.Assign") [] = .ok PaperStruct.Assign.impl := by
+  kernel_rfl
+
+theorem goose_PaperStruct_GetTitle : Out.implOf (translateFunc src "PaperStruct.GetTitle") [] = .ok PaperStruct.GetTitle.impl := by
+  kernel_rfl
+
+theorem goose_testAcceptAddressInterface : Out.implOf (translateFunc src "testAcceptAddressInterface") [] = .ok testAcceptAddressInterface.impl := by
+  kernel_rfl
+
+theorem goose_Lily_Petals : Out.implOf (translateFunc src "Lily.Petals") [] = .ok Lily.Petals.impl := by
+  kernel_rfl
+
+theorem goose_Lily_Genus : Out.implOf (translateFunc src "Lily.Genus") [] = .ok Lily.Genus.impl := by
+  kernel_rfl
+
+theorem goose_Rose_Petals : Out.implOf (translateFunc src "Rose.Petals") [] = .ok Rose.Petals.impl := by
+  kernel_rfl
+
+theorem goose_Rose_Genus : Out.implOf (translateFunc src "Rose.Genus") [] = .ok Rose.Genus.impl := by
+  kernel_rfl
+
+theorem goose_Daisy_Petals : Out.implOf (translateFunc src "Daisy.Petals") [] = .ok Daisy.Petals.impl := by
+  kernel_rfl
+
+theorem goose_Daisy_Genus : Out.implOf (translateFunc src "Daisy.Genus") [] = .ok Daisy.Genus.impl := by
+  kernel_rfl
+
+theorem goose_testPolymorphismInterface : Out.implOf (translateFunc src "testPolymorphismInterface") [] = .ok testPolymorphismInterface.impl := by
+  kernel_rfl
+
+theorem goose_testEmbeddingInterface : Out.implOf (translateFunc src "testEmbeddingInterface") [] = .ok testEmbeddingInterface.impl := by
+  kernel_rfl
+
+theorem goose_testDowncastInterface : Out.implOf (translateFunc src "testDowncastInterface") [] = .ok testDowncastInterface.impl := by
+  kernel_rfl
+
+theorem goose_labeledContinue : Out.implOf (translateFunc src "labeledContinue") [] = .ok labeledContinue.impl := by
+  kernel_rfl
+
+theorem goose_labeledBreak : Out.implOf (translateFunc src "labeledBreak") [] = .ok labeledBreak.impl := by
+  kernel_rfl
+
+theorem goose_breakLoopFromSwitch : Out.implOf (translateFunc src "breakLoopFromSwitch") [] = .ok breakLoopFromSwitch.impl := by
+  kernel_rfl
+
+theorem goose_continueFromNestedSwitch : Out.implOf (translateFunc src "continueFromNestedSwitch") [] = .ok continueFromNestedSwitch.impl := by
+  kernel_rfl
+
+theorem goose_labeledSwitch : Out.implOf (translateFunc src "labeledSwitch") [] = .ok labeledSwitch.impl := by
+  kernel_rfl
+
+theorem goose_labeledSelect : Out.implOf (translateFunc src "labeledSelect") [] = .ok labeledSelect.impl := by
+  kernel_rfl
+
+theorem goose_labeledTypeSwitch : Out.implOf (translateFunc src "labeledTypeSwitch") [] = .ok labeledTypeSwitch.impl := by
+  kernel_rfl
+
+theorem goose_rangeSliceLabeled : Out.implOf (translateFunc src "rangeSliceLabeled") [] = .ok rangeSliceLabeled.impl := by
+  kernel_rfl
+
+theorem goose_rangeMapLabeled : Out.implOf (translateFunc src "rangeMapLabeled") [] = .ok rangeMapLabeled.impl := by
+  kernel_rfl
+
+theorem goose_rangeMapBreakLabeled : Out.implOf (translateFunc src "rangeMapBreakLabeled") [] = .ok rangeMapBreakLabeled.impl := by
+  kernel_rfl
+
+theorem goose_rangeIntLabeled : Out.implOf (translateFunc src "rangeIntLabeled") [] = .ok rangeIntLabeled.impl := by
+  kernel_rfl
+
+theorem goose_seq : Out.implOf (translateFunc src "seq") [] = .ok seq.impl := by
+  kernel_rfl
+
+theorem goose_rangeFuncLabeled : Out.implOf (translateFunc src "rangeFuncLabeled") [] = .ok rangeFuncLabeled.impl := by
+  kernel_rfl
+
+theorem goose_breakThroughRangeFunc : Out.implOf (translateFunc src "breakThroughRangeFunc") [] = .ok breakThroughRangeFunc.impl := by
+  kernel_rfl
+
+theorem goose_returnInLabeledLoop : Out.implOf (translateFunc src "returnInLabeledLoop") [] = .ok returnInLabeledLoop.impl := by
+  kernel_rfl
+
+theorem goose_closureAcrossContinue : Out.implOf (translateFunc src "closureAcrossContinue") [] = .ok closureAcrossContinue.impl := by
+  kernel_rfl
+
+theorem goose_sameLabelNested : Out.implOf (translateFunc src "sameLabelNested") [] = .ok sameLabelNested.impl := by
+  kernel_rfl
+
+theorem goose_countPairs : Out.implOf (translateFunc src "countPairs") [] = .ok countPairs.impl := by
+  kernel_rfl
+
+theorem goose_miniPrintf : Out.implOf (translateFunc src "miniPrintf") [] = .ok miniPrintf.impl := by
   kernel_rfl
 
 theorem goose_testLabeledContinue : Out.implOf (translateFunc src "testLabeledContinue") [] = .ok testLabeledContinue.impl := by
@@ -203,6 +674,24 @@ theorem goose_testCountPairs : Out.implOf (translateFunc src "testCountPairs") [
 theorem goose_testMiniPrintf : Out.implOf (translateFunc src "testMiniPrintf") [] = .ok testMiniPrintf.impl := by
   kernel_rfl
 
+theorem goose_testsUseLocks : Out.implOf (translateFunc src "testsUseLocks") [] = .ok testsUseLocks.impl := by
+  kernel_rfl
+
+theorem goose_testMutexLiteral : Out.implOf (translateFunc src "testMutexLiteral") [] = .ok testMutexLiteral.impl := by
+  kernel_rfl
+
+theorem goose_standardForLoop : Out.implOf (translateFunc src "standardForLoop") [] = .ok standardForLoop.impl := by
+  kernel_rfl
+
+theorem goose_LoopStruct_forLoopWait : Out.implOf (translateFunc src "LoopStruct.forLoopWait") [] = .ok LoopStruct.forLoopWait.impl := by
+  kernel_rfl
+
+theorem goose_testStandardForLoop : Out.implOf (translateFunc src "testStandardForLoop") [] = .ok testStandardForLoop.impl := by
+  kernel_rfl
+
+theorem goose_testForLoopWait : Out.implOf (translateFunc src "testForLoopWait") [] = .ok testForLoopWait.impl := by
+  kernel_rfl
+
 theorem goose_testBreakFromLoopWithContinue : Out.implOf (translateFunc src "testBreakFromLoopWithContinue") [] = .ok testBreakFromLoopWithContinue.impl := by
   kernel_rfl
 
@@ -227,7 +716,151 @@ theorem goose_testNestedGoStyleLoops : Out.implOf (translateFunc src "testNested
 theorem goose_testNestedGoStyleLoopsNoComparison : Out.implOf (translateFunc src "testNestedGoStyleLoopsNoComparison") [] = .ok testNestedGoStyleLoopsNoComparison.impl := by
   kernel_rfl
 
+theorem goose_testRangeInt : Out.implOf (translateFunc src "testRangeInt") [] = .ok testRangeInt.impl := by
+  kernel_rfl
+
+theorem goose_testLoopVarClosures : Out.implOf (translateFunc src "testLoopVarClosures") [] = .ok testLoopVarClosures.impl := by
+  kernel_rfl
+
+theorem goose_testLoopVarAddress : Out.implOf (translateFunc src "testLoopVarAddress") [] = .ok testLoopVarAddress.impl := by
+  kernel_rfl
+
+theorem goose_testLoopVarContinue : Out.implOf (translateFunc src "testLoopVarContinue") [] = .ok testLoopVarContinue.impl := by
+  kernel_rfl
+
+theorem goose_testLoopVarsNoPost : Out.implOf (translateFunc src "testLoopVarsNoPost") [] = .ok testLoopVarsNoPost.impl := by
+  kernel_rfl
+
+theorem goose_testRangeVarClosures : Out.implOf (translateFunc src "testRangeVarClosures") [] = .ok testRangeVarClosures.impl := by
+  kernel_rfl
+
+theorem goose_testRangeVarAddress : Out.implOf (translateFunc src "testRangeVarAddress") [] = .ok testRangeVarAddress.impl := by
+  kernel_rfl
+
+theorem goose_loopCounter_ptr : Out.implOf (translateFunc src "loopCounter.ptr") [] = .ok loopCounter.ptr.impl := by
+  kernel_rfl
+
+theorem goose_testRangeVarMethod : Out.implOf (translateFunc src "testRangeVarMethod") [] = .ok testRangeVarMethod.impl := by
+  kernel_rfl
+
+theorem goose_testRangeVarShared : Out.implOf (translateFunc src "testRangeVarShared") [] = .ok testRangeVarShared.impl := by
+  kernel_rfl
+
+theorem goose_testLoopVarCapture : Out.implOf (translateFunc src "testLoopVarCapture") [] = .ok testLoopVarCapture.impl := by
+  kernel_rfl
+
+theorem goose_IterateMapKeys : Out.implOf (translateFunc src "IterateMapKeys") [] = .ok IterateMapKeys.impl := by
+  kernel_rfl
+
+theorem goose_IterateMapValues : Out.implOf (translateFunc src "IterateMapValues") [] = .ok IterateMapValues.impl := by
+  kernel_rfl
+
+theorem goose_testIterateMap : Out.implOf (translateFunc src "testIterateMap") [] = .ok testIterateMap.impl := by
+  kernel_rfl
+
+theorem goose_testMapSize : Out.implOf (translateFunc src "testMapSize") [] = .ok testMapSize.impl := by
+  kernel_rfl
+
+theorem goose_testMapLiteralStructKey : Out.implOf (translateFunc src "testMapLiteralStructKey") [] = .ok testMapLiteralStructKey.impl := by
+  kernel_rfl
+
 theorem goose_mapLitOrderStep : Out.implOf (translateFunc src "mapLitOrderStep") [] = .ok mapLitOrderStep.impl := by
+  kernel_rfl
+
+theorem goose_testMapLiteralEvalOrder : Out.implOf (translateFunc src "testMapLiteralEvalOrder") [] = .ok testMapLiteralEvalOrder.impl := by
+  kernel_rfl
+
+theorem goose_msValRecv_Get : Out.implOf (translateFunc src "msValRecv.Get") [] = .ok msValRecv.Get.impl := by
+  kernel_rfl
+
+theorem goose_msPtrRecv_Set : Out.implOf (translateFunc src "msPtrRecv.Set") [] = .ok msPtrRecv.Set.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetValueReceiver : Out.implOf (translateFunc src "testMethodSetValueReceiver") [] = .ok testMethodSetValueReceiver.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetPointerHasValueMethods : Out.implOf (translateFunc src "testMethodSetPointerHasValueMethods") [] = .ok testMethodSetPointerHasValueMethods.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetValueLacksPointerMethods : Out.implOf (translateFunc src "testMethodSetValueLacksPointerMethods") [] = .ok testMethodSetValueLacksPointerMethods.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetMissingMethod : Out.implOf (translateFunc src "testMethodSetMissingMethod") [] = .ok testMethodSetMissingMethod.impl := by
+  kernel_rfl
+
+theorem goose_msGetU32_Get : Out.implOf (translateFunc src "msGetU32.Get") [] = .ok msGetU32.Get.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetWrongSignature : Out.implOf (translateFunc src "testMethodSetWrongSignature") [] = .ok testMethodSetWrongSignature.impl := by
+  kernel_rfl
+
+theorem goose_msVariadic_Put : Out.implOf (translateFunc src "msVariadic.Put") [] = .ok msVariadic.Put.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetVariadic : Out.implOf (translateFunc src "testMethodSetVariadic") [] = .ok testMethodSetVariadic.impl := by
+  kernel_rfl
+
+theorem goose_msInt_Get : Out.implOf (translateFunc src "msInt.Get") [] = .ok msInt.Get.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetBasicType : Out.implOf (translateFunc src "testMethodSetBasicType") [] = .ok testMethodSetBasicType.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetPromotedFromStruct : Out.implOf (translateFunc src "testMethodSetPromotedFromStruct") [] = .ok testMethodSetPromotedFromStruct.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetPromotedFromPointer : Out.implOf (translateFunc src "testMethodSetPromotedFromPointer") [] = .ok testMethodSetPromotedFromPointer.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetPromotedFromInterface : Out.implOf (translateFunc src "testMethodSetPromotedFromInterface") [] = .ok testMethodSetPromotedFromInterface.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetUnnamedStruct : Out.implOf (translateFunc src "testMethodSetUnnamedStruct") [] = .ok testMethodSetUnnamedStruct.impl := by
+  kernel_rfl
+
+theorem goose_msBoth_Get : Out.implOf (translateFunc src "msBoth.Get") [] = .ok msBoth.Get.impl := by
+  kernel_rfl
+
+theorem goose_msBoth_Set : Out.implOf (translateFunc src "msBoth.Set") [] = .ok msBoth.Set.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetEmbeddedInterface : Out.implOf (translateFunc src "testMethodSetEmbeddedInterface") [] = .ok testMethodSetEmbeddedInterface.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetInterfaceToInterface : Out.implOf (translateFunc src "testMethodSetInterfaceToInterface") [] = .ok testMethodSetInterfaceToInterface.impl := by
+  kernel_rfl
+
+theorem goose_msBox_Get : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "msBox.Get") [«T0»] = .ok (msBox.Get.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_testMethodSetGeneric : Out.implOf (translateFunc src "testMethodSetGeneric") [] = .ok testMethodSetGeneric.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetPromotedGeneric : Out.implOf (translateFunc src "testMethodSetPromotedGeneric") [] = .ok testMethodSetPromotedGeneric.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetPromotedGenericPointer : Out.implOf (translateFunc src "testMethodSetPromotedGenericPointer") [] = .ok testMethodSetPromotedGenericPointer.impl := by
+  kernel_rfl
+
+theorem goose_msHidden_hidden : Out.implOf (translateFunc src "msHidden.hidden") [] = .ok msHidden.hidden.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetUnexported : Out.implOf (translateFunc src "testMethodSetUnexported") [] = .ok testMethodSetUnexported.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetTypeSwitch : Out.implOf (translateFunc src "testMethodSetTypeSwitch") [] = .ok testMethodSetTypeSwitch.impl := by
+  kernel_rfl
+
+theorem goose_testMethodSetAssertPanics : Out.implOf (translateFunc src "testMethodSetAssertPanics") [] = .ok testMethodSetAssertPanics.impl := by
+  kernel_rfl
+
+theorem goose_msRenamed_Get : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "msRenamed.Get") [«T0», «T1»] = .ok (msRenamed.Get.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_msRenamed_Set : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "msRenamed.Set") [«T0», «T1»] = .ok (msRenamed.Set.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_testMethodSetRenamedParams : Out.implOf (translateFunc src "testMethodSetRenamedParams") [] = .ok testMethodSetRenamedParams.impl := by
   kernel_rfl
 
 theorem goose_multReturnTwo : Out.implOf (translateFunc src "multReturnTwo") [] = .ok multReturnTwo.impl := by
@@ -240,6 +873,9 @@ theorem goose_multReturnThree : Out.implOf (translateFunc src "multReturnThree")
   kernel_rfl
 
 theorem goose_testAssignThree : Out.implOf (translateFunc src "testAssignThree") [] = .ok testAssignThree.impl := by
+  kernel_rfl
+
+theorem goose_testMultipleAssignToMap : Out.implOf (translateFunc src "testMultipleAssignToMap") [] = .ok testMultipleAssignToMap.impl := by
   kernel_rfl
 
 theorem goose_returnTwo : Out.implOf (translateFunc src "returnTwo") [] = .ok returnTwo.impl := by
@@ -263,7 +899,28 @@ theorem goose_returnFour : Out.implOf (translateFunc src "returnFour") [] = .ok 
 theorem goose_testReturnFour : Out.implOf (translateFunc src "testReturnFour") [] = .ok testReturnFour.impl := by
   kernel_rfl
 
+theorem goose_testNilDefault : Out.implOf (translateFunc src "testNilDefault") [] = .ok testNilDefault.impl := by
+  kernel_rfl
+
+theorem goose_testNilVal : Out.implOf (translateFunc src "testNilVal") [] = .ok testNilVal.impl := by
+  kernel_rfl
+
+theorem goose_testCompareSliceToNil : Out.implOf (translateFunc src "testCompareSliceToNil") [] = .ok testCompareSliceToNil.impl := by
+  kernel_rfl
+
+theorem goose_testComparePointerToNil : Out.implOf (translateFunc src "testComparePointerToNil") [] = .ok testComparePointerToNil.impl := by
+  kernel_rfl
+
+theorem goose_testCompareNilToNil : Out.implOf (translateFunc src "testCompareNilToNil") [] = .ok testCompareNilToNil.impl := by
+  kernel_rfl
+
+theorem goose_testComparePointerWrappedToNil : Out.implOf (translateFunc src "testComparePointerWrappedToNil") [] = .ok testComparePointerWrappedToNil.impl := by
+  kernel_rfl
+
 theorem goose_testComparePointerWrappedDefaultToNil : Out.implOf (translateFunc src "testComparePointerWrappedDefaultToNil") [] = .ok testComparePointerWrappedDefaultToNil.impl := by
+  kernel_rfl
+
+theorem goose_testInterfaceNilWithType : Out.implOf (translateFunc src "testInterfaceNilWithType") [] = .ok testInterfaceNilWithType.impl := by
   kernel_rfl
 
 theorem goose_reverseAssignOps64 : Out.implOf (translateFunc src "reverseAssignOps64") [] = .ok reverseAssignOps64.impl := by
@@ -314,6 +971,9 @@ theorem goose_testPlusTimes : Out.implOf (translateFunc src "testPlusTimes") [] 
 theorem goose_shouldPanic : Out.implOf (translateFunc src "shouldPanic") [] = .ok shouldPanic.impl := by
   kernel_rfl
 
+theorem goose_recoverPanicNil : Out.implOf (translateFunc src "recoverPanicNil") [] = .ok recoverPanicNil.impl := by
+  kernel_rfl
+
 theorem goose_testRecoverPanicNil : Out.implOf (translateFunc src "testRecoverPanicNil") [] = .ok testRecoverPanicNil.impl := by
   kernel_rfl
 
@@ -329,10 +989,61 @@ theorem goose_testAndCompare : Out.implOf (translateFunc src "testAndCompare") [
 theorem goose_testShiftMod : Out.implOf (translateFunc src "testShiftMod") [] = .ok testShiftMod.impl := by
   kernel_rfl
 
+theorem goose_testLinearize : Out.implOf (translateFunc src "testLinearize") [] = .ok testLinearize.impl := by
+  kernel_rfl
+
+theorem goose_countTo : Out.implOf (translateFunc src "countTo") [] = .ok countTo.impl := by
+  kernel_rfl
+
+theorem goose_pairsTo : Out.implOf (translateFunc src "pairsTo") [] = .ok pairsTo.impl := by
+  kernel_rfl
+
+theorem goose_times : Out.implOf (translateFunc src "times") [] = .ok times.impl := by
+  kernel_rfl
+
+theorem goose_seqOf : Out.implOf (translateFunc src "seqOf") [] = .ok seqOf.impl := by
+  kernel_rfl
+
+theorem goose_findRangeFunc : Out.implOf (translateFunc src "findRangeFunc") [] = .ok findRangeFunc.impl := by
+  kernel_rfl
+
+theorem goose_findNestedRangeFunc : Out.implOf (translateFunc src "findNestedRangeFunc") [] = .ok findNestedRangeFunc.impl := by
+  kernel_rfl
+
+theorem goose_namedResultRangeFunc : Out.implOf (translateFunc src "namedResultRangeFunc") [] = .ok namedResultRangeFunc.impl := by
+  kernel_rfl
+
+theorem goose_shadowedResultRangeFunc : Out.implOf (translateFunc src "shadowedResultRangeFunc") [] = .ok shadowedResultRangeFunc.impl := by
+  kernel_rfl
+
+theorem goose_blankResultRangeFunc : Out.implOf (translateFunc src "blankResultRangeFunc") [] = .ok blankResultRangeFunc.impl := by
+  kernel_rfl
+
 theorem goose_panicAfterYield : Out.implOf (translateFunc src "panicAfterYield") [] = .ok panicAfterYield.impl := by
   kernel_rfl
 
+theorem goose_unnamedResultRangeFuncRecover : Out.implOf (translateFunc src "unnamedResultRangeFuncRecover") [] = .ok unnamedResultRangeFuncRecover.impl := by
+  kernel_rfl
+
 theorem goose_twoResults : Out.implOf (translateFunc src "twoResults") [] = .ok twoResults.impl := by
+  kernel_rfl
+
+theorem goose_unnamedResultsRangeFunc : Out.implOf (translateFunc src "unnamedResultsRangeFunc") [] = .ok unnamedResultsRangeFunc.impl := by
+  kernel_rfl
+
+theorem goose_testRangeFuncSum : Out.implOf (translateFunc src "testRangeFuncSum") [] = .ok testRangeFuncSum.impl := by
+  kernel_rfl
+
+theorem goose_testRangeFuncPairs : Out.implOf (translateFunc src "testRangeFuncPairs") [] = .ok testRangeFuncPairs.impl := by
+  kernel_rfl
+
+theorem goose_testRangeFuncNoValues : Out.implOf (translateFunc src "testRangeFuncNoValues") [] = .ok testRangeFuncNoValues.impl := by
+  kernel_rfl
+
+theorem goose_testRangeFuncBreakContinue : Out.implOf (translateFunc src "testRangeFuncBreakContinue") [] = .ok testRangeFuncBreakContinue.impl := by
+  kernel_rfl
+
+theorem goose_testRangeFuncBreakInSwitch : Out.implOf (translateFunc src "testRangeFuncBreakInSwitch") [] = .ok testRangeFuncBreakInSwitch.impl := by
   kernel_rfl
 
 theorem goose_testRangeFuncReturn : Out.implOf (translateFunc src "testRangeFuncReturn") [] = .ok testRangeFuncReturn.impl := by
@@ -344,6 +1055,21 @@ theorem goose_testRangeFuncNestedReturn : Out.implOf (translateFunc src "testRan
 theorem goose_testRangeFuncNamedResult : Out.implOf (translateFunc src "testRangeFuncNamedResult") [] = .ok testRangeFuncNamedResult.impl := by
   kernel_rfl
 
+theorem goose_testRangeFuncAssign : Out.implOf (translateFunc src "testRangeFuncAssign") [] = .ok testRangeFuncAssign.impl := by
+  kernel_rfl
+
+theorem goose_testRangeFuncLoopVars : Out.implOf (translateFunc src "testRangeFuncLoopVars") [] = .ok testRangeFuncLoopVars.impl := by
+  kernel_rfl
+
+theorem goose_testRangeFuncDefer : Out.implOf (translateFunc src "testRangeFuncDefer") [] = .ok testRangeFuncDefer.impl := by
+  kernel_rfl
+
+theorem goose_testRangeFuncPanic : Out.implOf (translateFunc src "testRangeFuncPanic") [] = .ok testRangeFuncPanic.impl := by
+  kernel_rfl
+
+theorem goose_testRangeFuncIterSeq : Out.implOf (translateFunc src "testRangeFuncIterSeq") [] = .ok testRangeFuncIterSeq.impl := by
+  kernel_rfl
+
 theorem goose_testRangeFuncShadowedBlankResults : Out.implOf (translateFunc src "testRangeFuncShadowedBlankResults") [] = .ok testRangeFuncShadowedBlankResults.impl := by
   kernel_rfl
 
@@ -353,10 +1079,49 @@ theorem goose_testRangeFuncUnnamedResultRecover : Out.implOf (translateFunc src 
 theorem goose_testRangeFuncUnnamedResults : Out.implOf (translateFunc src "testRangeFuncUnnamedResults") [] = .ok testRangeFuncUnnamedResults.impl := by
   kernel_rfl
 
+theorem goose_testRangeStringASCII : Out.implOf (translateFunc src "testRangeStringASCII") [] = .ok testRangeStringASCII.impl := by
+  kernel_rfl
+
+theorem goose_testRangeStringMultibyte : Out.implOf (translateFunc src "testRangeStringMultibyte") [] = .ok testRangeStringMultibyte.impl := by
+  kernel_rfl
+
+theorem goose_testRangeStringInvalid : Out.implOf (translateFunc src "testRangeStringInvalid") [] = .ok testRangeStringInvalid.impl := by
+  kernel_rfl
+
+theorem goose_testRangeStringKeysOnly : Out.implOf (translateFunc src "testRangeStringKeysOnly") [] = .ok testRangeStringKeysOnly.impl := by
+  kernel_rfl
+
+theorem goose_testRangeStringValuesOnly : Out.implOf (translateFunc src "testRangeStringValuesOnly") [] = .ok testRangeStringValuesOnly.impl := by
+  kernel_rfl
+
+theorem goose_testRangeStringBreakContinue : Out.implOf (translateFunc src "testRangeStringBreakContinue") [] = .ok testRangeStringBreakContinue.impl := by
+  kernel_rfl
+
+theorem goose_rangeStringFind : Out.implOf (translateFunc src "rangeStringFind") [] = .ok rangeStringFind.impl := by
+  kernel_rfl
+
 theorem goose_testRangeStringReturn : Out.implOf (translateFunc src "testRangeStringReturn") [] = .ok testRangeStringReturn.impl := by
   kernel_rfl
 
+theorem goose_testRangeStringEmpty : Out.implOf (translateFunc src "testRangeStringEmpty") [] = .ok testRangeStringEmpty.impl := by
+  kernel_rfl
+
+theorem goose_testRangeStringNamed : Out.implOf (translateFunc src "testRangeStringNamed") [] = .ok testRangeStringNamed.impl := by
+  kernel_rfl
+
+theorem goose_testRangeStringAssign : Out.implOf (translateFunc src "testRangeStringAssign") [] = .ok testRangeStringAssign.impl := by
+  kernel_rfl
+
+theorem goose_testRangeStringEvalOnce : Out.implOf (translateFunc src "testRangeStringEvalOnce") [] = .ok testRangeStringEvalOnce.impl := by
+  kernel_rfl
+
+theorem goose_countRune : Out.implOf (translateFunc src "countRune") [] = .ok countRune.impl := by
+  kernel_rfl
+
 theorem goose_testRangeStringCount : Out.implOf (translateFunc src "testRangeStringCount") [] = .ok testRangeStringCount.impl := by
+  kernel_rfl
+
+theorem goose_recoverNamed : Out.implOf (translateFunc src "recoverNamed") [] = .ok recoverNamed.impl := by
   kernel_rfl
 
 theorem goose_panicInLoop : Out.implOf (translateFunc src "panicInLoop") [] = .ok panicInLoop.impl := by
@@ -365,10 +1130,49 @@ theorem goose_panicInLoop : Out.implOf (translateFunc src "panicInLoop") [] = .o
 theorem goose_panicTwoDeep : Out.implOf (translateFunc src "panicTwoDeep") [] = .ok panicTwoDeep.impl := by
   kernel_rfl
 
+theorem goose_catchTwoDeep : Out.implOf (translateFunc src "catchTwoDeep") [] = .ok catchTwoDeep.impl := by
+  kernel_rfl
+
+theorem goose_panicUnrecovered : Out.implOf (translateFunc src "panicUnrecovered") [] = .ok panicUnrecovered.impl := by
+  kernel_rfl
+
 theorem goose_testRecoverNamed : Out.implOf (translateFunc src "testRecoverNamed") [] = .ok testRecoverNamed.impl := by
   kernel_rfl
 
 theorem goose_testCatchTwoDeep : Out.implOf (translateFunc src "testCatchTwoDeep") [] = .ok testCatchTwoDeep.impl := by
+  kernel_rfl
+
+theorem goose_catcher_catch_deferred : Out.implOf (translateFunc src "catcher.catch'deferred") [] = .ok catcher.catch'deferred.impl := by
+  kernel_rfl
+
+theorem goose_methodRecover : Out.implOf (translateFunc src "methodRecover") [] = .ok methodRecover.impl := by
+  kernel_rfl
+
+theorem goose_catchTop_deferred : Out.implOf (translateFunc src "catchTop'deferred") [] = .ok catchTop'deferred.impl := by
+  kernel_rfl
+
+theorem goose_topRecover : Out.implOf (translateFunc src "topRecover") [] = .ok topRecover.impl := by
+  kernel_rfl
+
+theorem goose_catcher_catchAndRepanic_deferred : Out.implOf (translateFunc src "catcher.catchAndRepanic'deferred") [] = .ok catcher.catchAndRepanic'deferred.impl := by
+  kernel_rfl
+
+theorem goose_repanicInner : Out.implOf (translateFunc src "repanicInner") [] = .ok repanicInner.impl := by
+  kernel_rfl
+
+theorem goose_repanic : Out.implOf (translateFunc src "repanic") [] = .ok repanic.impl := by
+  kernel_rfl
+
+theorem goose_catcher_catchTwice_deferred : Out.implOf (translateFunc src "catcher.catchTwice'deferred") [] = .ok catcher.catchTwice'deferred.impl := by
+  kernel_rfl
+
+theorem goose_twoCells : Out.implOf (translateFunc src "twoCells") [] = .ok twoCells.impl := by
+  kernel_rfl
+
+theorem goose_catchNil_deferred : Out.implOf (translateFunc src "catchNil'deferred") [] = .ok catchNil'deferred.impl := by
+  kernel_rfl
+
+theorem goose_recoverNotPanicking : Out.implOf (translateFunc src "recoverNotPanicking") [] = .ok recoverNotPanicking.impl := by
   kernel_rfl
 
 theorem goose_testMethodRecover : Out.implOf (translateFunc src "testMethodRecover") [] = .ok testMethodRecover.impl := by
@@ -386,10 +1190,55 @@ theorem goose_testTwoCells : Out.implOf (translateFunc src "testTwoCells") [] = 
 theorem goose_testRecoverNotPanicking : Out.implOf (translateFunc src "testRecoverNotPanicking") [] = .ok testRecoverNotPanicking.impl := by
   kernel_rfl
 
+theorem goose_outerSeenByLiteral : Out.implOf (translateFunc src "outerSeenByLiteral") [] = .ok outerSeenByLiteral.impl := by
+  kernel_rfl
+
 theorem goose_testOuterSeenByLiteral : Out.implOf (translateFunc src "testOuterSeenByLiteral") [] = .ok testOuterSeenByLiteral.impl := by
   kernel_rfl
 
+theorem goose_defersOnlyRecovering : Out.implOf (translateFunc src "defersOnlyRecovering") [] = .ok defersOnlyRecovering.impl := by
+  kernel_rfl
+
 theorem goose_testDefersOnlyRecovering : Out.implOf (translateFunc src "testDefersOnlyRecovering") [] = .ok testDefersOnlyRecovering.impl := by
+  kernel_rfl
+
+theorem goose_CheckTrue : Out.implOf (translateFunc src "CheckTrue") [] = .ok CheckTrue.impl := by
+  kernel_rfl
+
+theorem goose_CheckFalse : Out.implOf (translateFunc src "CheckFalse") [] = .ok CheckFalse.impl := by
+  kernel_rfl
+
+theorem goose_testShortcircuitAndTF : Out.implOf (translateFunc src "testShortcircuitAndTF") [] = .ok testShortcircuitAndTF.impl := by
+  kernel_rfl
+
+theorem goose_testShortcircuitAndFT : Out.implOf (translateFunc src "testShortcircuitAndFT") [] = .ok testShortcircuitAndFT.impl := by
+  kernel_rfl
+
+theorem goose_testShortcircuitOrTF : Out.implOf (translateFunc src "testShortcircuitOrTF") [] = .ok testShortcircuitOrTF.impl := by
+  kernel_rfl
+
+theorem goose_testShortcircuitOrFT : Out.implOf (translateFunc src "testShortcircuitOrFT") [] = .ok testShortcircuitOrFT.impl := by
+  kernel_rfl
+
+theorem goose_ArrayEditor_Advance : Out.implOf (translateFunc src "ArrayEditor.Advance") [] = .ok ArrayEditor.Advance.impl := by
+  kernel_rfl
+
+theorem goose_testSliceOps : Out.implOf (translateFunc src "testSliceOps") [] = .ok testSliceOps.impl := by
+  kernel_rfl
+
+theorem goose_testSliceCapacityOps : Out.implOf (translateFunc src "testSliceCapacityOps") [] = .ok testSliceCapacityOps.impl := by
+  kernel_rfl
+
+theorem goose_testOverwriteArray : Out.implOf (translateFunc src "testOverwriteArray") [] = .ok testOverwriteArray.impl := by
+  kernel_rfl
+
+theorem goose_testSliceLiteral : Out.implOf (translateFunc src "testSliceLiteral") [] = .ok testSliceLiteral.impl := by
+  kernel_rfl
+
+theorem goose_testSliceAppend : Out.implOf (translateFunc src "testSliceAppend") [] = .ok testSliceAppend.impl := by
+  kernel_rfl
+
+theorem goose_testSliceRef : Out.implOf (translateFunc src "testSliceRef") [] = .ok testSliceRef.impl := by
   kernel_rfl
 
 theorem goose_testAppendStringVar : Out.implOf (translateFunc src "testAppendStringVar") [] = .ok testAppendStringVar.impl := by
@@ -407,14 +1256,125 @@ theorem goose_testAppendGenericString : Out.implOf (translateFunc src "testAppen
 theorem goose_testAppendGenericBytes : Out.implOf (translateFunc src "testAppendGenericBytes") [] = .ok testAppendGenericBytes.impl := by
   kernel_rfl
 
+theorem goose_testAppendNilNamed : Out.implOf (translateFunc src "testAppendNilNamed") [] = .ok testAppendNilNamed.impl := by
+  kernel_rfl
+
+theorem goose_testCopyStringVar : Out.implOf (translateFunc src "testCopyStringVar") [] = .ok testCopyStringVar.impl := by
+  kernel_rfl
+
+theorem goose_testCopyStringConst : Out.implOf (translateFunc src "testCopyStringConst") [] = .ok testCopyStringConst.impl := by
+  kernel_rfl
+
+theorem goose_testCopyStringShortDst : Out.implOf (translateFunc src "testCopyStringShortDst") [] = .ok testCopyStringShortDst.impl := by
+  kernel_rfl
+
 theorem goose_copyBytesOrString : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "copyBytesOrString") [«T0»] = .ok (copyBytesOrString.impl «T0») := by
   intros; kernel_rfl
+
+theorem goose_testCopyGenericString : Out.implOf (translateFunc src "testCopyGenericString") [] = .ok testCopyGenericString.impl := by
+  kernel_rfl
+
+theorem goose_testCopyGenericBytes : Out.implOf (translateFunc src "testCopyGenericBytes") [] = .ok testCopyGenericBytes.impl := by
+  kernel_rfl
+
+theorem goose_indexBytesOrString : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "indexBytesOrString") [«T0»] = .ok (indexBytesOrString.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_testIndexGenericBytes : Out.implOf (translateFunc src "testIndexGenericBytes") [] = .ok testIndexGenericBytes.impl := by
+  kernel_rfl
+
+theorem goose_testIndexGenericNamedBytes : Out.implOf (translateFunc src "testIndexGenericNamedBytes") [] = .ok testIndexGenericNamedBytes.impl := by
+  kernel_rfl
 
 theorem goose_testIndexGenericString : Out.implOf (translateFunc src "testIndexGenericString") [] = .ok testIndexGenericString.impl := by
   kernel_rfl
 
+theorem goose_testSliceNonIntBounds : Out.implOf (translateFunc src "testSliceNonIntBounds") [] = .ok testSliceNonIntBounds.impl := by
+  kernel_rfl
+
+theorem goose_Bar_mutate : Out.implOf (translateFunc src "Bar.mutate") [] = .ok Bar.mutate.impl := by
+  kernel_rfl
+
+theorem goose_Foo_mutateBar : Out.implOf (translateFunc src "Foo.mutateBar") [] = .ok Foo.mutateBar.impl := by
+  kernel_rfl
+
+theorem goose_testFooBarMutation : Out.implOf (translateFunc src "testFooBarMutation") [] = .ok testFooBarMutation.impl := by
+  kernel_rfl
+
+theorem goose_NewS : Out.implOf (translateFunc src "NewS") [] = .ok NewS.impl := by
+  kernel_rfl
+
+theorem goose_S_readA : Out.implOf (translateFunc src "S.readA") [] = .ok S.readA.impl := by
+  kernel_rfl
+
+theorem goose_S_readB : Out.implOf (translateFunc src "S.readB") [] = .ok S.readB.impl := by
+  kernel_rfl
+
+theorem goose_S_readBVal : Out.implOf (translateFunc src "S.readBVal") [] = .ok S.readBVal.impl := by
+  kernel_rfl
+
+theorem goose_S_updateBValX : Out.implOf (translateFunc src "S.updateBValX") [] = .ok S.updateBValX.impl := by
+  kernel_rfl
+
+theorem goose_S_negateC : Out.implOf (translateFunc src "S.negateC") [] = .ok S.negateC.impl := by
+  kernel_rfl
+
+theorem goose_testStructUpdates : Out.implOf (translateFunc src "testStructUpdates") [] = .ok testStructUpdates.impl := by
+  kernel_rfl
+
+theorem goose_testNestedStructUpdates : Out.implOf (translateFunc src "testNestedStructUpdates") [] = .ok testNestedStructUpdates.impl := by
+  kernel_rfl
+
+theorem goose_testStructConstructions : Out.implOf (translateFunc src "testStructConstructions") [] = .ok testStructConstructions.impl := by
+  kernel_rfl
+
+theorem goose_testIncompleteStruct : Out.implOf (translateFunc src "testIncompleteStruct") [] = .ok testIncompleteStruct.impl := by
+  kernel_rfl
+
+theorem goose_testStoreInStructVar : Out.implOf (translateFunc src "testStoreInStructVar") [] = .ok testStoreInStructVar.impl := by
+  kernel_rfl
+
+theorem goose_testStoreInStructPointerVar : Out.implOf (translateFunc src "testStoreInStructPointerVar") [] = .ok testStoreInStructPointerVar.impl := by
+  kernel_rfl
+
+theorem goose_testStoreComposite : Out.implOf (translateFunc src "testStoreComposite") [] = .ok testStoreComposite.impl := by
+  kernel_rfl
+
+theorem goose_testStoreSlice : Out.implOf (translateFunc src "testStoreSlice") [] = .ok testStoreSlice.impl := by
+  kernel_rfl
+
+theorem goose_testStructFieldFunc : Out.implOf (translateFunc src "testStructFieldFunc") [] = .ok testStructFieldFunc.impl := by
+  kernel_rfl
+
+theorem goose_testStructFieldThroughAlias : Out.implOf (translateFunc src "testStructFieldThroughAlias") [] = .ok testStructFieldThroughAlias.impl := by
+  kernel_rfl
+
+theorem goose_testSwitchVal : Out.implOf (translateFunc src "testSwitchVal") [] = .ok testSwitchVal.impl := by
+  kernel_rfl
+
+theorem goose_testSwitchMultiple : Out.implOf (translateFunc src "testSwitchMultiple") [] = .ok testSwitchMultiple.impl := by
+  kernel_rfl
+
+theorem goose_testSwitchDefaultTrue : Out.implOf (translateFunc src "testSwitchDefaultTrue") [] = .ok testSwitchDefaultTrue.impl := by
+  kernel_rfl
+
+theorem goose_switchConcrete_marker : Out.implOf (translateFunc src "switchConcrete.marker") [] = .ok switchConcrete.marker.impl := by
+  kernel_rfl
+
+theorem goose_testSwitchConversion : Out.implOf (translateFunc src "testSwitchConversion") [] = .ok testSwitchConversion.impl := by
+  kernel_rfl
+
 theorem goose_TypesEqual : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "TypesEqual") [«T0», «T1»] = .ok (TypesEqual.impl «T0» «T1») := by
   intros; kernel_rfl
+
+theorem goose_testPrimitiveTypesEqual : Out.implOf (translateFunc src "testPrimitiveTypesEqual") [] = .ok testPrimitiveTypesEqual.impl := by
+  kernel_rfl
+
+theorem goose_testDefinedStrTypesEqual : Out.implOf (translateFunc src "testDefinedStrTypesEqual") [] = .ok testDefinedStrTypesEqual.impl := by
+  kernel_rfl
+
+theorem goose_testListTypesEqual : Out.implOf (translateFunc src "testListTypesEqual") [] = .ok testListTypesEqual.impl := by
+  kernel_rfl
 
 theorem goose_testUnaryPlusInt : Out.implOf (translateFunc src "testUnaryPlusInt") [] = .ok testUnaryPlusInt.impl := by
   kernel_rfl
@@ -422,7 +1382,13 @@ theorem goose_testUnaryPlusInt : Out.implOf (translateFunc src "testUnaryPlusInt
 theorem goose_testUnaryPlusUntypedAndNamed : Out.implOf (translateFunc src "testUnaryPlusUntypedAndNamed") [] = .ok testUnaryPlusUntypedAndNamed.impl := by
   kernel_rfl
 
+theorem goose_testUnaryPlusFloat : Out.implOf (translateFunc src "testUnaryPlusFloat") [] = .ok testUnaryPlusFloat.impl := by
+  kernel_rfl
+
 theorem goose_testUntypedComplement : Out.implOf (translateFunc src "testUntypedComplement") [] = .ok testUntypedComplement.impl := by
+  kernel_rfl
+
+theorem goose_testUntypedComplementLarge : Out.implOf (translateFunc src "testUntypedComplementLarge") [] = .ok testUntypedComplementLarge.impl := by
   kernel_rfl
 
 theorem goose_testUntypedComplementMask : Out.implOf (translateFunc src "testUntypedComplementMask") [] = .ok testUntypedComplementMask.impl := by
@@ -431,13 +1397,37 @@ theorem goose_testUntypedComplementMask : Out.implOf (translateFunc src "testUnt
 theorem goose_testTypedComplement : Out.implOf (translateFunc src "testTypedComplement") [] = .ok testTypedComplement.impl := by
   kernel_rfl
 
+theorem goose_variadicSum : Out.implOf (translateFunc src "variadicSum") [] = .ok variadicSum.impl := by
+  kernel_rfl
+
 theorem goose_variadicTriple : Out.implOf (translateFunc src "variadicTriple") [] = .ok variadicTriple.impl := by
   kernel_rfl
 
 theorem goose_variadicSingle : Out.implOf (translateFunc src "variadicSingle") [] = .ok variadicSingle.impl := by
   kernel_rfl
 
+theorem goose_testVariadicCall : Out.implOf (translateFunc src "testVariadicCall") [] = .ok testVariadicCall.impl := by
+  kernel_rfl
+
+theorem goose_variadicSet : Out.implOf (translateFunc src "variadicSet") [] = .ok variadicSet.impl := by
+  kernel_rfl
+
+theorem goose_testVariadicSliceAliases : Out.implOf (translateFunc src "testVariadicSliceAliases") [] = .ok testVariadicSliceAliases.impl := by
+  kernel_rfl
+
+theorem goose_variadicSend : Out.implOf (translateFunc src "variadicSend") [] = .ok variadicSend.impl := by
+  kernel_rfl
+
 theorem goose_variadicChanPair : Out.implOf (translateFunc src "variadicChanPair") [] = .ok variadicChanPair.impl := by
+  kernel_rfl
+
+theorem goose_testGoVariadic : Out.implOf (translateFunc src "testGoVariadic") [] = .ok testGoVariadic.impl := by
+  kernel_rfl
+
+theorem goose_goPairSend : Out.implOf (translateFunc src "goPairSend") [] = .ok goPairSend.impl := by
+  kernel_rfl
+
+theorem goose_testGoMultipleReturn : Out.implOf (translateFunc src "testGoMultipleReturn") [] = .ok testGoMultipleReturn.impl := by
   kernel_rfl
 
 theorem goose_testPointerAssignment : Out.implOf (translateFunc src "testPointerAssignment") [] = .ok testPointerAssignment.impl := by
@@ -449,279 +1439,7 @@ theorem goose_testAddressOfLocal : Out.implOf (translateFunc src "testAddressOfL
 theorem goose_testAnonymousAssign : Out.implOf (translateFunc src "testAnonymousAssign") [] = .ok testAnonymousAssign.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (272):
-* findKey: unsupported: statement *ast.RangeStmt
-* freeRange: unsupported: a loop variable that may escape
-* testAnonStructFields: unsupported: a field or method selector
-* testAnonStructPointer: unsupported: a field or method selector
-* anonStructSameType: unsupported: expression *ast.CompositeLit
-* testAnonStructSameType: unsupported: a field or method selector
-* anonStructBox: unsupported: expression *ast.FuncLit
-* testAnonStructNested: unsupported: a field or method selector
-* testAnonStructArray: unsupported: a field or method selector
-* testAnonStructTagged: unsupported: a field or method selector
-* testAnonStructTagTypesEqual: unsupported: expression *ast.IndexListExpr
-* testRangeArray: unsupported: statement *ast.RangeStmt
-* testRangeArrayCopy: unsupported: expression *ast.IndexExpr
-* testRangeArrayPtr: unsupported: statement *ast.RangeStmt
-* testRangeArrayKeys: unsupported: statement *ast.RangeStmt
-* testRangeArrayNilPtr: unsupported: statement *ast.RangeStmt
-* testRangeArrayBreak: unsupported: statement *ast.RangeStmt
-* testLocalType: unsupported: a field or method selector
-* sumArrayLit: unsupported: statement *ast.RangeStmt
-* testSliceArrayPointer: unsupported: expression *ast.IndexExpr
-* testSelectSendInterface: unsupported: expression *ast.TypeAssertExpr
-* testRangeAssignInterface: unsupported: a field or method selector
-* testBlankFieldEq: unsupported: expression *ast.CompositeLit
-* testBlankFieldMapKey: unsupported: expression *ast.IndexExpr
-* testBlankFieldIdentity: unsupported: expression *ast.CompositeLit
-* adder: unsupported: expression *ast.FuncLit
-* testTypeSwitchComplex: unsupported: statement *ast.TypeSwitchStmt
-* testAssertComplexFails: unsupported: expression *ast.TypeAssertExpr
-* testComplexZeroValue: unsupported: expression *ast.IndexExpr
-* fallthroughSwitch: unsupported: statement *ast.SwitchStmt
-* testFallthroughReturn: unsupported: statement *ast.SwitchStmt
-* testBreakSwitch: unsupported: a loop variable that may escape
-* testBreakLoopInSwitch: unsupported: statement *ast.SwitchStmt
-* testFallthroughBreak: unsupported: a loop variable that may escape
-* testBreakTypeSwitch: unsupported: a loop variable that may escape
-* testTypeSwitchLastType: unsupported: statement *ast.TypeSwitchStmt
-* testTypeSwitchDefaultVar: unsupported: statement *ast.TypeSwitchStmt
-* testTypeSwitchDefaultShadow: unsupported: expression *ast.TypeAssertExpr
-* testBreakSelect: unsupported: a loop variable that may escape
-* testByteSliceToString: unsupported: address of this kind of expression
-* testRuneToString: unsupported: a declaration other than var
-* testUntypedRuneConst: unsupported: a reference to a named constant
-* testNegUnderflowConstIsPosZero: unsupported: a floating-point or complex constant
-* testFloat32ConstRoundsOnce: unsupported: a floating-point or complex constant
-* offTieAt: unsupported: a reference to a named constant
-* offTieConvertedAt: unsupported: a conversion to a type parameter
-* negUnderflowAt: unsupported: a reference to a named constant
-* bigIntegralAt: unsupported: a reference to a named constant
-* testUntypedFloatConstAtTypeParam: unsupported: expression *ast.IndexExpr
-* testUntypedFloatConvertAtTypeParam: unsupported: expression *ast.IndexExpr
-* testUntypedFloatConstToInt: unsupported: expression *ast.IndexExpr
-* testFloat64ConstExprIsConst: unsupported: a floating-point or complex constant
-* testUntypedIntToFloat64: unsupported: a floating-point or complex constant
-* testIntToFloat32: unsupported: a floating-point or complex constant
-* testIntToFloat64: unsupported: a floating-point or complex constant
-* testCopySimple: unsupported: expression *ast.IndexExpr
-* testCopyShorterDst: unsupported: expression *ast.IndexExpr
-* testCopyShorterSrc: unsupported: expression *ast.IndexExpr
-* deferSimple: unsupported: a loop variable that may escape
-* testDeferFuncLit: unsupported: expression *ast.FuncLit
-* deferVariadicCount: unsupported: statement *ast.RangeStmt
-* testDeferVariadic: unsupported: expression *ast.FuncLit
-* testDeferMultipleReturn: unsupported: expression *ast.FuncLit
-* testSliceOperandOnce: unsupported: a field or method selector
-* testAssignLhsIndexFirst: unsupported: expression *ast.IndexExpr
-* testAssignLhsDerefFirst: unsupported: an assignment of several values to non-variables
-* testAssignLhsMapFirst: unsupported: expression *ast.IndexExpr
-* testSelectSendOrder: unsupported: a field or method selector
-* testFloatIncDec: unsupported: a floating-point or complex constant
-* failing_testFunctionOrdering: unsupported: a field or method selector
-* blankFirst: unsupported: expression *ast.CompositeLit
-* testGenericBlankParams: unsupported: a field or method selector
-* testGenericBlankParamsDistinct: unsupported: expression *ast.TypeAssertExpr
-* testGenericBlankReceiver: unsupported: expression *ast.TypeAssertExpr
-* testGenericCapturedParams: unsupported: a field or method selector
-* testGenericCapturedParamsDistinct: unsupported: expression *ast.TypeAssertExpr
-* genericSliceOfAny: unsupported: expression *ast.CompositeLit
-* genericFuncToAny: unsupported: expression *ast.FuncLit
-* testGenericToInterface: unsupported: expression *ast.IndexExpr
-* testGenericToInterfaceLiteralClosure: unsupported: expression *ast.IndexExpr
-* genericConvertTP: unsupported: a conversion to a type parameter
-* testGenericConvertTypeParams: unsupported: expression *ast.IndexExpr
-* sameComparableObject: unsupported: a field or method selector
-* sameComparableSubObject: unsupported: a field or method selector
-* testComparableInterface: unsupported: expression *ast.CompositeLit
-* testGenericRenamedParams: unsupported: a field or method selector
-* testGenericRenamedParamsDistinct: unsupported: expression *ast.TypeAssertExpr
-* testInitOrder: unsupported: a package-level variable
-* testU32Len: unsupported: make, new or recover
-* testU32NewtypeLen: unsupported: make, new or recover
-* measureArea: unsupported: a field or method selector
-* measureVolumePlusNM: unsupported: a field or method selector
-* measureVolume: unsupported: a field or method selector
-* testBasicInterface: unsupported: expression *ast.CompositeLit
-* testAssignInterface: unsupported: expression *ast.CompositeLit
-* testMultipleInterface: unsupported: expression *ast.CompositeLit
-* testBinaryExprInterface: unsupported: expression *ast.CompositeLit
-* testIfStmtInterface: unsupported: expression *ast.CompositeLit
-* testParamsInterface: unsupported: expression *ast.CompositeLit
-* testTypeAssertionInterface: unsupported: expression *ast.TypeAssertExpr
-* testDoublePointerInterface: unsupported: a field or method selector
-* testMultipleFieldsInterface: unsupported: a field or method selector
-* testSharedFunctionsInterface: unsupported: a field or method selector
-* testAcceptAddressInterface: unsupported: a field or method selector
-* testPolymorphismInterface: unsupported: a field or method selector
-* testEmbeddingInterface: unsupported: a field or method selector
-* testDowncastInterface: unsupported: a field or method selector
-* labeledContinue: unsupported: statement *ast.LabeledStmt
-* labeledBreak: unsupported: statement *ast.LabeledStmt
-* breakLoopFromSwitch: unsupported: statement *ast.LabeledStmt
-* continueFromNestedSwitch: unsupported: statement *ast.LabeledStmt
-* labeledSwitch: unsupported: statement *ast.LabeledStmt
-* labeledSelect: unsupported: statement *ast.LabeledStmt
-* labeledTypeSwitch: unsupported: statement *ast.LabeledStmt
-* rangeSliceLabeled: unsupported: statement *ast.LabeledStmt
-* rangeMapLabeled: unsupported: statement *ast.LabeledStmt
-* rangeMapBreakLabeled: unsupported: statement *ast.LabeledStmt
-* rangeIntLabeled: unsupported: statement *ast.LabeledStmt
-* seq: unsupported: expression *ast.FuncLit
-* rangeFuncLabeled: unsupported: statement *ast.LabeledStmt
-* breakThroughRangeFunc: unsupported: statement *ast.LabeledStmt
-* returnInLabeledLoop: unsupported: statement *ast.LabeledStmt
-* closureAcrossContinue: unsupported: statement *ast.RangeStmt
-* sameLabelNested: unsupported: statement *ast.LabeledStmt
-* countPairs: unsupported: statement *ast.LabeledStmt
-* miniPrintf: unsupported: statement *ast.LabeledStmt
-* testsUseLocks: unsupported: a field or method selector
-* testMutexLiteral: unsupported: a field or method selector
-* standardForLoop: unsupported: a loop variable that may escape
-* testStandardForLoop: unsupported: expression *ast.IndexExpr
-* testForLoopWait: unsupported: a field or method selector
-* testRangeInt: unsupported: statement *ast.RangeStmt
-* testLoopVarClosures: unsupported: expression *ast.IndexExpr
-* testLoopVarAddress: unsupported: expression *ast.IndexExpr
-* testLoopVarContinue: unsupported: expression *ast.IndexExpr
-* testLoopVarsNoPost: unsupported: expression *ast.IndexExpr
-* testRangeVarClosures: unsupported: expression *ast.IndexExpr
-* testRangeVarAddress: unsupported: expression *ast.IndexExpr
-* testRangeVarMethod: unsupported: a field or method selector
-* testRangeVarShared: unsupported: expression *ast.IndexExpr
-* testLoopVarCapture: unsupported: a loop variable that may escape
-* IterateMapKeys: unsupported: statement *ast.RangeStmt
-* IterateMapValues: unsupported: statement *ast.RangeStmt
-* testIterateMap: unsupported: address of this kind of expression
-* testMapSize: unsupported: address of this kind of expression
-* testMapLiteralStructKey: unsupported: expression *ast.IndexExpr
-* testMapLiteralEvalOrder: unsupported: statement *ast.RangeStmt
-* testMethodSetValueReceiver: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetPointerHasValueMethods: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetValueLacksPointerMethods: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetMissingMethod: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetWrongSignature: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetVariadic: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetBasicType: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetPromotedFromStruct: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetPromotedFromPointer: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetPromotedFromInterface: unsupported: a field or method selector
-* testMethodSetUnnamedStruct: unsupported: a field or method selector
-* testMethodSetEmbeddedInterface: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetInterfaceToInterface: unsupported: a field or method selector
-* testMethodSetGeneric: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetPromotedGeneric: unsupported: a field or method selector
-* testMethodSetPromotedGenericPointer: unsupported: a field or method selector
-* testMethodSetUnexported: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetTypeSwitch: unsupported: statement *ast.TypeSwitchStmt
-* testMethodSetAssertPanics: unsupported: expression *ast.TypeAssertExpr
-* testMethodSetRenamedParams: unsupported: expression *ast.TypeAssertExpr
-* testMultipleAssignToMap: unsupported: expression *ast.IndexExpr
-* testNilDefault: unsupported: make, new or recover
-* testNilVal: unsupported: make, new or recover
-* testCompareSliceToNil: unsupported: make, new or recover
-* testComparePointerToNil: unsupported: make, new or recover
-* testCompareNilToNil: unsupported: make, new or recover
-* testComparePointerWrappedToNil: unsupported: make, new or recover
-* testInterfaceNilWithType: unsupported: assignability to or from an interface
-* recoverPanicNil: unsupported: statement *ast.DeferStmt
-* testLinearize: unsupported: a field or method selector
-* countTo: unsupported: expression *ast.FuncLit
-* pairsTo: unsupported: expression *ast.FuncLit
-* times: unsupported: expression *ast.FuncLit
-* seqOf: unsupported: expression *ast.FuncLit
-* findRangeFunc: unsupported: statement *ast.RangeStmt
-* findNestedRangeFunc: unsupported: statement *ast.RangeStmt
-* namedResultRangeFunc: unsupported: statement *ast.RangeStmt
-* shadowedResultRangeFunc: unsupported: statement *ast.RangeStmt
-* blankResultRangeFunc: unsupported: statement *ast.RangeStmt
-* unnamedResultRangeFuncRecover: unsupported: statement *ast.RangeStmt
-* unnamedResultsRangeFunc: unsupported: statement *ast.RangeStmt
-* testRangeFuncSum: unsupported: statement *ast.RangeStmt
-* testRangeFuncPairs: unsupported: statement *ast.RangeStmt
-* testRangeFuncNoValues: unsupported: statement *ast.RangeStmt
-* testRangeFuncBreakContinue: unsupported: statement *ast.RangeStmt
-* testRangeFuncBreakInSwitch: unsupported: statement *ast.RangeStmt
-* testRangeFuncAssign: unsupported: statement *ast.RangeStmt
-* testRangeFuncLoopVars: unsupported: expression *ast.IndexExpr
-* testRangeFuncDefer: unsupported: expression *ast.IndexExpr
-* testRangeFuncPanic: unsupported: statement *ast.RangeStmt
-* testRangeFuncIterSeq: unsupported: statement *ast.RangeStmt
-* testRangeStringASCII: unsupported: statement *ast.RangeStmt
-* testRangeStringMultibyte: unsupported: expression *ast.CompositeLit
-* testRangeStringInvalid: unsupported: statement *ast.RangeStmt
-* testRangeStringKeysOnly: unsupported: statement *ast.RangeStmt
-* testRangeStringValuesOnly: unsupported: statement *ast.RangeStmt
-* testRangeStringBreakContinue: unsupported: statement *ast.RangeStmt
-* rangeStringFind: unsupported: statement *ast.RangeStmt
-* testRangeStringEmpty: unsupported: statement *ast.RangeStmt
-* testRangeStringNamed: unsupported: statement *ast.RangeStmt
-* testRangeStringAssign: unsupported: statement *ast.RangeStmt
-* testRangeStringEvalOnce: unsupported: statement *ast.RangeStmt
-* countRune: unsupported: statement *ast.RangeStmt
-* recoverNamed: unsupported: statement *ast.DeferStmt
-* catchTwoDeep: unsupported: statement *ast.DeferStmt
-* panicUnrecovered: unsupported: statement *ast.DeferStmt
-* methodRecover: unsupported: statement *ast.DeferStmt
-* topRecover: unsupported: statement *ast.DeferStmt
-* repanicInner: unsupported: statement *ast.DeferStmt
-* repanic: unsupported: statement *ast.DeferStmt
-* twoCells: unsupported: statement *ast.DeferStmt
-* recoverNotPanicking: unsupported: statement *ast.DeferStmt
-* outerSeenByLiteral: unsupported: statement *ast.DeferStmt
-* defersOnlyRecovering: unsupported: statement *ast.DeferStmt
-* CheckTrue: unsupported: a field or method selector
-* CheckFalse: unsupported: a field or method selector
-* testShortcircuitAndTF: unsupported: a field or method selector
-* testShortcircuitAndFT: unsupported: a field or method selector
-* testShortcircuitOrTF: unsupported: a field or method selector
-* testShortcircuitOrFT: unsupported: a field or method selector
-* testSliceOps: unsupported: expression *ast.IndexExpr
-* testSliceCapacityOps: unsupported: expression *ast.IndexExpr
-* testOverwriteArray: unsupported: expression *ast.IndexExpr
-* testSliceLiteral: unsupported: expression *ast.IndexExpr
-* testSliceAppend: unsupported: expression *ast.IndexExpr
-* testSliceRef: unsupported: expression *ast.IndexExpr
-* testAppendNilNamed: unsupported: expression *ast.IndexExpr
-* testCopyStringVar: unsupported: make, new or recover
-* testCopyStringConst: unsupported: make, new or recover
-* testCopyStringShortDst: unsupported: expression *ast.IndexExpr
-* testCopyGenericString: unsupported: make, new or recover
-* testCopyGenericBytes: unsupported: make, new or recover
-* indexBytesOrString: unsupported: expression *ast.IndexExpr
-* testIndexGenericBytes: unsupported: expression *ast.IndexExpr
-* testIndexGenericNamedBytes: unsupported: address of this kind of expression
-* testSliceNonIntBounds: unsupported: expression *ast.IndexExpr
-* testFooBarMutation: unsupported: a field or method selector
-* NewS: unsupported: address of this kind of expression
-* testStructUpdates: unsupported: a field or method selector
-* testNestedStructUpdates: unsupported: a field or method selector
-* testStructConstructions: unsupported: make, new or recover
-* testIncompleteStruct: unsupported: a field or method selector
-* testStoreInStructVar: unsupported: a field or method selector
-* testStoreInStructPointerVar: unsupported: a field or method selector
-* testStoreComposite: unsupported: a field or method selector
-* testStoreSlice: unsupported: make, new or recover
-* testStructFieldFunc: unsupported: a field or method selector
-* testStructFieldThroughAlias: unsupported: a field or method selector
-* testSwitchVal: unsupported: statement *ast.SwitchStmt
-* testSwitchMultiple: unsupported: statement *ast.SwitchStmt
-* testSwitchDefaultTrue: unsupported: statement *ast.SwitchStmt
-* testSwitchConversion: unsupported: statement *ast.SwitchStmt
-* testPrimitiveTypesEqual: unsupported: expression *ast.IndexListExpr
-* testDefinedStrTypesEqual: unsupported: expression *ast.IndexListExpr
-* testListTypesEqual: unsupported: expression *ast.IndexListExpr
-* testUnaryPlusFloat: unsupported: a floating-point or complex constant
-* testUntypedComplementLarge: unsupported: a floating-point or complex constant
-* variadicSum: unsupported: statement *ast.RangeStmt
-* testVariadicCall: unsupported: a call of a variadic function
-* variadicSet: unsupported: address of this kind of expression
-* testVariadicSliceAliases: unsupported: expression *ast.IndexExpr
-* variadicSend: unsupported: statement *ast.SendStmt
-* testGoVariadic: unsupported: channel receive
-* goPairSend: unsupported: statement *ast.SendStmt
-* testGoMultipleReturn: unsupported: channel receive
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics

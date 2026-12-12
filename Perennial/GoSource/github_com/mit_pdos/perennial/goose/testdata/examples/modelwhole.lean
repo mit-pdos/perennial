@@ -17,18 +17,50 @@ def decl0 : Decl :=
   (.unsupported "type declaration" "model.go:4:1")
 
 def decl1 : Decl :=
-  (.unsupported "method get" "model.go:9:1")
+  (.func {
+  name := "get"
+  recv := (some { name := "c", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "counter" []), typeName := "counter" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := (some [
+(.ret [(.fieldSel (.ident "c" (.localVar false 0) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "counter" []), mode := .variable }) "n" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "counter" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })])])
+  pos := "model.go:9:1" })
 
 def decl2 : Decl :=
-  (.unsupported "method inc" "model.go:12:1")
+  (.func {
+  name := "inc"
+  recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "counter" [])), typeName := "counter" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.assign [(.fieldSel (.ident "c" (.localVar false 1) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "counter" [])), mode := .variable }) "n" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "counter" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.binary .add (.fieldSel (.ident "c" (.localVar false 1) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "counter" [])), mode := .variable }) "n" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "counter" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value })])])
+  pos := "model.go:12:1" })
 
 def decl3 : Decl :=
   (.unsupported "type declaration" "model.go:15:1")
 
 def decl4 : Decl :=
-  (.unsupported "method Get" "model.go:20:1")
+  (.func {
+  name := "Get"
+  recv := (some { name := "w", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "W" []), typeName := "W" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := (some [
+(.ret [(.call (.fieldSel (.ident "w" (.localVar false 2) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "W" []), mode := .variable }) "get" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "W" []), index := [0, 0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "counter" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })])])
+  pos := "model.go:20:1" })
 
 def typeDecls : List TypeDecl := [
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole", name := "counter", typeParams := [], underlying := (.struct [(.mk "n" (.basic .uint64) false "")]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole", name := "W", typeParams := [], underlying := (.struct [(.mk "counter" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "counter" []) true "")]) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
 
 def pkg : Package where

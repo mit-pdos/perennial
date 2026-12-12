@@ -20,7 +20,58 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel.pkg
 
+theorem goose_DSPExample : Out.implOf (translateFunc src "DSPExample") [] = .ok DSPExample.impl := by
+  kernel_rfl
+
+theorem goose_NewCond : Out.implOf (translateFunc src "NewCond") [] = .ok NewCond.impl := by
+  kernel_rfl
+
+theorem goose_Cond_Wait : Out.implOf (translateFunc src "Cond.Wait") [] = .ok Cond.Wait.impl := by
+  kernel_rfl
+
+theorem goose_Cond_Signal : Out.implOf (translateFunc src "Cond.Signal") [] = .ok Cond.Signal.impl := by
+  kernel_rfl
+
+theorem goose_Cond_Broadcast : Out.implOf (translateFunc src "Cond.Broadcast") [] = .ok Cond.Broadcast.impl := by
+  kernel_rfl
+
+theorem goose_Cond_WaitFor : Out.implOf (translateFunc src "Cond.WaitFor") [] = .ok Cond.WaitFor.impl := by
+  kernel_rfl
+
+theorem goose_Cond_WaitUntil : Out.implOf (translateFunc src "Cond.WaitUntil") [] = .ok Cond.WaitUntil.impl := by
+  kernel_rfl
+
 theorem goose_sys_hello_world : Out.implOf (translateFunc src "sys_hello_world") [] = .ok sys_hello_world.impl := by
+  kernel_rfl
+
+theorem goose_HelloWorldAsync : Out.implOf (translateFunc src "HelloWorldAsync") [] = .ok HelloWorldAsync.impl := by
+  kernel_rfl
+
+theorem goose_HelloWorldSync : Out.implOf (translateFunc src "HelloWorldSync") [] = .ok HelloWorldSync.impl := by
+  kernel_rfl
+
+theorem goose_HelloWorldCancellable : Out.implOf (translateFunc src "HelloWorldCancellable") [] = .ok HelloWorldCancellable.impl := by
+  kernel_rfl
+
+theorem goose_HelloWorldWithTimeout : Out.implOf (translateFunc src "HelloWorldWithTimeout") [] = .ok HelloWorldWithTimeout.impl := by
+  kernel_rfl
+
+theorem goose_simple_join : Out.implOf (translateFunc src "simple_join") [] = .ok simple_join.impl := by
+  kernel_rfl
+
+theorem goose_simple_multi_join : Out.implOf (translateFunc src "simple_multi_join") [] = .ok simple_multi_join.impl := by
+  kernel_rfl
+
+theorem goose_exchangePointer : Out.implOf (translateFunc src "exchangePointer") [] = .ok exchangePointer.impl := by
+  kernel_rfl
+
+theorem goose_BroadcastExample : Out.implOf (translateFunc src "BroadcastExample") [] = .ok BroadcastExample.impl := by
+  kernel_rfl
+
+theorem goose_fibonacci : Out.implOf (translateFunc src "fibonacci") [] = .ok fibonacci.impl := by
+  kernel_rfl
+
+theorem goose_fib_consumer : Out.implOf (translateFunc src "fib_consumer") [] = .ok fib_consumer.impl := by
   kernel_rfl
 
 theorem goose_Web : Out.implOf (translateFunc src "Web") [] = .ok Web.impl := by
@@ -32,10 +83,25 @@ theorem goose_Image : Out.implOf (translateFunc src "Image") [] = .ok Image.impl
 theorem goose_Video : Out.implOf (translateFunc src "Video") [] = .ok Video.impl := by
   kernel_rfl
 
+theorem goose_Google : Out.implOf (translateFunc src "Google") [] = .ok Google.impl := by
+  kernel_rfl
+
 theorem goose_GetPrimary : Out.implOf (translateFunc src "GetPrimary") [] = .ok GetPrimary.impl := by
   kernel_rfl
 
 theorem goose_GetSecondary : Out.implOf (translateFunc src "GetSecondary") [] = .ok GetSecondary.impl := by
+  kernel_rfl
+
+theorem goose_CancellableHedgedRequest : Out.implOf (translateFunc src "CancellableHedgedRequest") [] = .ok CancellableHedgedRequest.impl := by
+  kernel_rfl
+
+theorem goose_mkRequest : Out.implOf (translateFunc src "mkRequest") [] = .ok mkRequest.impl := by
+  kernel_rfl
+
+theorem goose_ho_worker : Out.implOf (translateFunc src "ho_worker") [] = .ok ho_worker.impl := by
+  kernel_rfl
+
+theorem goose_HigherOrderExample : Out.implOf (translateFunc src "HigherOrderExample") [] = .ok HigherOrderExample.impl := by
   kernel_rfl
 
 theorem goose_load : Out.implOf (translateFunc src "load") [] = .ok load.impl := by
@@ -44,43 +110,58 @@ theorem goose_load : Out.implOf (translateFunc src "load") [] = .ok load.impl :=
 theorem goose_process : Out.implOf (translateFunc src "process") [] = .ok process.impl := by
   kernel_rfl
 
+theorem goose_client : Out.implOf (translateFunc src "client") [] = .ok client.impl := by
+  kernel_rfl
+
+theorem goose_server : Out.implOf (translateFunc src "server") [] = .ok server.impl := by
+  kernel_rfl
+
+theorem goose_LeakyBufferPipeline : Out.implOf (translateFunc src "LeakyBufferPipeline") [] = .ok LeakyBufferPipeline.impl := by
+  kernel_rfl
+
+theorem goose_mkStream : Out.implOf (translateFunc src "mkStream") [] = .ok mkStream.impl := by
+  kernel_rfl
+
+theorem goose_Async : Out.implOf (translateFunc src "Async") [] = .ok Async.impl := by
+  kernel_rfl
+
+theorem goose_Serve : Out.implOf (translateFunc src "Serve") [] = .ok Serve.impl := by
+  kernel_rfl
+
 theorem goose_appWrld : Out.implOf (translateFunc src "appWrld") [] = .ok appWrld.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (33):
-* DSPExample: unsupported: channel receive
-* NewCond: unsupported: address of this kind of expression
-* HelloWorldAsync: unsupported: statement *ast.GoStmt
-* HelloWorldSync: unsupported: channel receive
-* HelloWorldCancellable: unsupported: statement *ast.SelectStmt
-* HelloWorldWithTimeout: unsupported: statement *ast.GoStmt
-* simple_join: unsupported: channel receive
-* simple_multi_join: unsupported: channel receive
-* exchangePointer: unsupported: channel receive
-* BroadcastExample: unsupported: channel receive
-* fibonacci: unsupported: a loop variable that may escape
-* fib_consumer: unsupported: statement *ast.RangeStmt
-* Google: unsupported: a call of a variadic function
-* CancellableHedgedRequest: unsupported: statement *ast.SelectStmt
-* mkRequest: unsupported: expression *ast.CompositeLit
-* ho_worker: unsupported: statement *ast.RangeStmt
-* HigherOrderExample: unsupported: expression *ast.CompositeLit
-* client: unsupported: statement *ast.RangeStmt
-* server: unsupported: statement *ast.SelectStmt
-* LeakyBufferPipeline: unsupported: channel receive
-* mkStream: unsupported: expression *ast.CompositeLit
-* Async: unsupported: statement *ast.GoStmt
-* Serve: unsupported: statement *ast.GoStmt
-* Client: unsupported: channel receive
-* MapServer: unsupported: statement *ast.SendStmt
-* ClientOld: unsupported: channel receive
-* Muxer: unsupported: statement *ast.RangeStmt
-* makeGreeting: unsupported: channel receive
-* CancellableMapServer: unsupported: statement *ast.SelectStmt
-* CancellableMuxer: unsupported: statement *ast.SelectStmt
-* select_nb_not_ready: unsupported: statement *ast.SelectStmt
-* select_nb_guaranteed_ready: unsupported: statement *ast.SelectStmt
-* select_nb_full_buffer_not_ready: unsupported: statement *ast.SelectStmt
+theorem goose_Client : Out.implOf (translateFunc src "Client") [] = .ok Client.impl := by
+  kernel_rfl
+
+theorem goose_MapServer : Out.implOf (translateFunc src "MapServer") [] = .ok MapServer.impl := by
+  kernel_rfl
+
+theorem goose_ClientOld : Out.implOf (translateFunc src "ClientOld") [] = .ok ClientOld.impl := by
+  kernel_rfl
+
+theorem goose_Muxer : Out.implOf (translateFunc src "Muxer") [] = .ok Muxer.impl := by
+  kernel_rfl
+
+theorem goose_makeGreeting : Out.implOf (translateFunc src "makeGreeting") [] = .ok makeGreeting.impl := by
+  kernel_rfl
+
+theorem goose_CancellableMapServer : Out.implOf (translateFunc src "CancellableMapServer") [] = .ok CancellableMapServer.impl := by
+  kernel_rfl
+
+theorem goose_CancellableMuxer : Out.implOf (translateFunc src "CancellableMuxer") [] = .ok CancellableMuxer.impl := by
+  kernel_rfl
+
+theorem goose_select_nb_not_ready : Out.implOf (translateFunc src "select_nb_not_ready") [] = .ok select_nb_not_ready.impl := by
+  kernel_rfl
+
+theorem goose_select_nb_guaranteed_ready : Out.implOf (translateFunc src "select_nb_guaranteed_ready") [] = .ok select_nb_guaranteed_ready.impl := by
+  kernel_rfl
+
+theorem goose_select_nb_full_buffer_not_ready : Out.implOf (translateFunc src "select_nb_full_buffer_not_ready") [] = .ok select_nb_full_buffer_not_ready.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.channel

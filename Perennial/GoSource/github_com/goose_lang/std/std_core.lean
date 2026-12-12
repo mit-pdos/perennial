@@ -16,81 +16,93 @@ open Perennial.Goose.Go
 def decl0 : Decl :=
   (.func {
   name := "SumNoOverflow"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .uint64) }, { name := "y", ty := (.basic .uint64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ret [(.binary .geq (.binary .add (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.ident "y" (.localVar false) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .value }) (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .bool), mode := .value })])])
+(.ret [(.binary .geq (.binary .add (.ident "x" (.localVar false 0) { ty := (.basic .uint64), mode := .variable }) (.ident "y" (.localVar false 1) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.ident "x" (.localVar false 0) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])])
   pos := "std_core.go:11:1" })
 
 def decl1 : Decl :=
   (.func {
   name := "SumAssumeNoOverflow"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .uint64) }, { name := "y", ty := (.basic .uint64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
-(.expr (.call (.selector (.ident "primitive" (.pkgName "github.com/goose-lang/primitive") { ty := (.unsupported "invalid type"), mode := .novalue }) "Assume" (.func "github.com/goose-lang/primitive" []) { ty := (.func [(.basic .bool)] false []), mode := .value }) [(.call (.ident "SumNoOverflow" (.func "github.com/goose-lang/std/std_core" []) { ty := (.func [(.basic .uint64), (.basic .uint64)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }), (.ident "y" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .bool), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
-(.ret [(.binary .add (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.ident "y" (.localVar false) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .value })])])
+(.expr (.call (.selector (.ident "primitive" (.pkgName "github.com/goose-lang/primitive") { ty := (.unsupported "invalid type"), mode := .novalue }) "Assume" (.func "github.com/goose-lang/primitive" []) { ty := (.func [(.basic .bool)] false []), mode := .value }) [(.call (.ident "SumNoOverflow" (.func "github.com/goose-lang/std/std_core" []) { ty := (.func [(.basic .uint64), (.basic .uint64)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 2) { ty := (.basic .uint64), mode := .variable }), (.ident "y" (.localVar false 3) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .bool), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.binary .add (.ident "x" (.localVar false 2) { ty := (.basic .uint64), mode := .variable }) (.ident "y" (.localVar false 3) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value })])])
   pos := "std_core.go:18:1" })
 
 def decl2 : Decl :=
   (.func {
   name := "MulNoOverflow"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .uint64) }, { name := "y", ty := (.basic .uint64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ifS none (.binary .lor (.binary .eql (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "y" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .lor (.binary .eql (.ident "x" (.localVar false 4) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "y" (.localVar false 5) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none),
-(.ret [(.binary .leq (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.binary .quo (.paren (.binary .sub (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18446744073709551616)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (18446744073709551615)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (18446744073709551615)) }) (.ident "y" (.localVar false) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .value }) { ty := (.basic .bool), mode := .value })])])
+(.ret [(.binary .leq (.ident "x" (.localVar false 4) { ty := (.basic .uint64), mode := .variable }) (.binary .quo (.paren (.binary .sub (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18446744073709551616)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .constant, val := some (.int (18446744073709551615)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (18446744073709551615)) }) (.ident "y" (.localVar false 5) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
   pos := "std_core.go:24:1" })
 
 def decl3 : Decl :=
   (.func {
   name := "MulAssumeNoOverflow"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .uint64) }, { name := "y", ty := (.basic .uint64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
-(.expr (.call (.selector (.ident "primitive" (.pkgName "github.com/goose-lang/primitive") { ty := (.unsupported "invalid type"), mode := .novalue }) "Assume" (.func "github.com/goose-lang/primitive" []) { ty := (.func [(.basic .bool)] false []), mode := .value }) [(.call (.ident "MulNoOverflow" (.func "github.com/goose-lang/std/std_core" []) { ty := (.func [(.basic .uint64), (.basic .uint64)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }), (.ident "y" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .bool), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
-(.ret [(.binary .mul (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.ident "y" (.localVar false) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .value })])])
+(.expr (.call (.selector (.ident "primitive" (.pkgName "github.com/goose-lang/primitive") { ty := (.unsupported "invalid type"), mode := .novalue }) "Assume" (.func "github.com/goose-lang/primitive" []) { ty := (.func [(.basic .bool)] false []), mode := .value }) [(.call (.ident "MulNoOverflow" (.func "github.com/goose-lang/std/std_core" []) { ty := (.func [(.basic .uint64), (.basic .uint64)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 6) { ty := (.basic .uint64), mode := .variable }), (.ident "y" (.localVar false 7) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .bool), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.binary .mul (.ident "x" (.localVar false 6) { ty := (.basic .uint64), mode := .variable }) (.ident "y" (.localVar false 7) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value })])])
   pos := "std_core.go:34:1" })
 
 def decl4 : Decl :=
   (.func {
   name := "Shuffle"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "xs", ty := (.slice (.basic .uint64)) }]
   variadic := false
   results := []
   body := (some [
-(.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint64))] false [(.basic .int)]), mode := .builtin }) [(.ident "xs" (.localVar false) { ty := (.slice (.basic .uint64)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint64))] false [(.basic .int)]), mode := .builtin }) [(.ident "xs" (.localVar false 8) { ty := (.slice (.basic .uint64)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [])] none),
-(.forS (some (.define [(.ident "i" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.binary .sub (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint64))] false [(.basic .int)]), mode := .builtin }) [(.ident "xs" (.localVar false) { ty := (.slice (.basic .uint64)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value })])) (some (.binary .gtr (.ident "i" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false) { ty := (.basic .uint64), mode := .variable }) false)) [
-(.define [(.ident "j" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.binary .rem (.call (.selector (.ident "primitive" (.pkgName "github.com/goose-lang/primitive") { ty := (.unsupported "invalid type"), mode := .novalue }) "RandomUint64" (.func "github.com/goose-lang/primitive" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.binary .add (.ident "i" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uint64), mode := .value }) { ty := (.basic .uint64), mode := .value })]),
-(.define [(.ident "temp" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.unsupported "expression *ast.IndexExpr" { ty := (.basic .uint64), mode := .variable })]),
-(.assign [(.unsupported "expression *ast.IndexExpr" { ty := (.basic .uint64), mode := .variable })] [(.unsupported "expression *ast.IndexExpr" { ty := (.basic .uint64), mode := .variable })]),
-(.assign [(.unsupported "expression *ast.IndexExpr" { ty := (.basic .uint64), mode := .variable })] [(.ident "temp" (.localVar false) { ty := (.basic .uint64), mode := .variable })])])])
+(.forS (some (.define [(.ident "i" (.localVar true 9) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.binary .sub (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint64))] false [(.basic .int)]), mode := .builtin }) [(.ident "xs" (.localVar false 8) { ty := (.slice (.basic .uint64)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value })])) (some (.binary .gtr (.ident "i" (.localVar false 9) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 9) { ty := (.basic .uint64), mode := .variable }) false)) [
+(.define [(.ident "j" (.localVar true 10) { ty := (.basic .uint64), mode := .novalue })] [(.binary .rem (.call (.selector (.ident "primitive" (.pkgName "github.com/goose-lang/primitive") { ty := (.unsupported "invalid type"), mode := .novalue }) "RandomUint64" (.func "github.com/goose-lang/primitive" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.binary .add (.ident "i" (.localVar false 9) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value })]),
+(.define [(.ident "temp" (.localVar true 11) { ty := (.basic .uint64), mode := .novalue })] [(.index (.ident "xs" (.localVar false 8) { ty := (.slice (.basic .uint64)), mode := .variable }) (.ident "i" (.localVar false 9) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .variable })]),
+(.assign [(.index (.ident "xs" (.localVar false 8) { ty := (.slice (.basic .uint64)), mode := .variable }) (.ident "i" (.localVar false 9) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .variable })] [(.index (.ident "xs" (.localVar false 8) { ty := (.slice (.basic .uint64)), mode := .variable }) (.ident "j" (.localVar false 10) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .variable })]),
+(.assign [(.index (.ident "xs" (.localVar false 8) { ty := (.slice (.basic .uint64)), mode := .variable }) (.ident "j" (.localVar false 10) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .variable })] [(.ident "temp" (.localVar false 11) { ty := (.basic .uint64), mode := .variable })])])])
   pos := "std_core.go:40:1" })
 
 def decl5 : Decl :=
   (.func {
   name := "Permutation"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "n", ty := (.basic .uint64) }]
   variadic := false
   results := [{ name := "_", ty := (.slice (.basic .uint64)) }]
   body := (some [
-(.define [(.ident "order" (.localVar true) { ty := (.slice (.basic .uint64)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint64)), (.basic .uint64)] false [(.slice (.basic .uint64))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint64)), mode := .typexpr }), (.ident "n" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.slice (.basic .uint64)), mode := .value })]),
-(.forS (some (.define [(.ident "i" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.ident "n" (.localVar false) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false) { ty := (.basic .uint64), mode := .variable }) true)) [
-(.assign [(.unsupported "expression *ast.IndexExpr" { ty := (.basic .uint64), mode := .variable })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "i" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })])]),
-(.expr (.call (.ident "Shuffle" (.func "github.com/goose-lang/std/std_core" []) { ty := (.func [(.slice (.basic .uint64))] false []), mode := .value }) [(.ident "order" (.localVar false) { ty := (.slice (.basic .uint64)), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.ret [(.ident "order" (.localVar false) { ty := (.slice (.basic .uint64)), mode := .variable })])])
+(.define [(.ident "order" (.localVar true 12) { ty := (.slice (.basic .uint64)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint64)), (.basic .uint64)] false [(.slice (.basic .uint64))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint64)), mode := .typexpr }), (.ident "n" (.localVar false 13) { ty := (.basic .uint64), mode := .variable })] false { ty := (.slice (.basic .uint64)), mode := .value })]),
+(.forS (some (.define [(.ident "i" (.localVar true 14) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false 14) { ty := (.basic .uint64), mode := .variable }) (.ident "n" (.localVar false 13) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 14) { ty := (.basic .uint64), mode := .variable }) true)) [
+(.assign [(.index (.ident "order" (.localVar false 12) { ty := (.slice (.basic .uint64)), mode := .variable }) (.ident "i" (.localVar false 14) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .variable })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "i" (.localVar false 14) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })])]),
+(.expr (.call (.ident "Shuffle" (.func "github.com/goose-lang/std/std_core" []) { ty := (.func [(.slice (.basic .uint64))] false []), mode := .value }) [(.ident "order" (.localVar false 12) { ty := (.slice (.basic .uint64)), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.ident "order" (.localVar false 12) { ty := (.slice (.basic .uint64)), mode := .variable })])])
   pos := "std_core.go:54:1" })
 
 def typeDecls : List TypeDecl := [

@@ -23,21 +23,43 @@ local notation "src" => Perennial.GoSource.internal.reflectcore.pkg
 theorem goose_tokOf : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "tokOf") [«T0»] = .ok (tokOf.impl «T0») := by
   intros; kernel_rfl
 
+theorem goose_box : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "box") [«T0»] = .ok (box.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_load : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "load") [«T0»] = .ok (load.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_alloc : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "alloc") [«T0»] = .ok (alloc.impl «T0») := by
+  intros; kernel_rfl
+
 theorem goose_ptrTok : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "ptrTok") [«T0»] = .ok (ptrTok.impl «T0») := by
   intros; kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (11):
-* box: unsupported: expression *ast.TypeAssertExpr
-* load: unsupported: expression *ast.TypeAssertExpr
-* alloc: unsupported: make, new or recover
-* store: unsupported: expression *ast.TypeAssertExpr
-* assertOk: unsupported: expression *ast.TypeAssertExpr
-* makeSlice: unsupported: make, new or recover
-* sliceLen: unsupported: expression *ast.TypeAssertExpr
-* sliceCap: unsupported: expression *ast.TypeAssertExpr
-* sliceIndex: unsupported: address of this kind of expression
-* sliceSetLen: unsupported: expression *ast.SliceExpr
-* sliceGrow: unsupported: expression *ast.SliceExpr
+theorem goose_store : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "store") [«T0»] = .ok (store.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_assertOk : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "assertOk") [«T0»] = .ok (assertOk.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_makeSlice : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "makeSlice") [«T0»] = .ok (makeSlice.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_sliceLen : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "sliceLen") [«T0»] = .ok (sliceLen.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_sliceCap : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "sliceCap") [«T0»] = .ok (sliceCap.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_sliceIndex : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "sliceIndex") [«T0»] = .ok (sliceIndex.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_sliceSetLen : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "sliceSetLen") [«T0»] = .ok (sliceSetLen.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_sliceGrow : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "sliceGrow") [«T0»] = .ok (sliceGrow.impl «T0») := by
+  intros; kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.internal.reflectcore

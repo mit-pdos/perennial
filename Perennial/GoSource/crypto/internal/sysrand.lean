@@ -28,12 +28,15 @@ def decl3 : Decl :=
 def decl4 : Decl :=
   (.func {
   name := "Read"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "b", ty := (.slice (.basic .uint8)) }]
   variadic := false
   results := []
   body := (some [
-(.unsupported "statement *ast.RangeStmt"),
+(.range (some (.ident "i" (.localVar true 0) { ty := (.basic .int), mode := .novalue })) none true (.ident "b" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable }) [
+(.assign [(.index (.ident "b" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "i" (.localVar false 0) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.call (.typeExpr { ty := (.basic .uint8), mode := .typexpr }) [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uint8), mode := .value })])]),
 (.ifS none (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Exit" (.func "internal/gomodel" []) { ty := (.func [(.basic .int)] false []), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) })] false { ty := (.tuple []), mode := .novalue }))] none)])
   pos := "rand.go:24:1" })

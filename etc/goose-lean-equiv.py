@@ -6,7 +6,8 @@ use, and Lean goose (`Perennial.Goose.translate`) translates the same packages f
 their exports, Perennial/GoSource (goose-ast, written by
 `etc/update-goose-new.py`). For each package with a Code file, this writes
 Perennial/Goose/Equiv/<path>.lean: for each function both translate, the theorem
-that the denotation of Lean goose's translation is the Go translator's `.impl`,
+that the denotation of Lean goose's translation is the Go translator's `.impl` (of a
+function `F`, a method `T.M`, or the variant `F'deferred` of a function that recovers),
 
     theorem goose_F : ∀ (T0 ... : go.GoType),
       Out.implOf (translateFunc src "F") [T0, ...] = .ok (F.impl T0 ...)
@@ -126,9 +127,8 @@ def write_equiv(pkg_path, t):
     impls = {}
     for m in re.finditer(r"^noncomputable def (\S+)\.impl \[GooseExts\] \[GoGlobalContext\]", code, re.M):
         lean = m.group(1)
-        if "." in lean.replace("«", "").replace("»", ""):
-            continue  # a method, T.M.impl
-        impls[lean.replace("«", "").replace("»", "").rstrip("'")] = lean
+        # a function F, a method T.M, or the variant F'deferred of a recovering one
+        impls[lean.replace("«", "").replace("»", "")] = lean
     proved = [(n, k) for n, k in t["ok"] if n in impls]
     if not proved:
         if path.exists(out_file):
@@ -154,11 +154,15 @@ def write_equiv(pkg_path, t):
         "variable [GooseExts] [GoGlobalContext]", "",
         f"local notation \"src\" => {src_mod}.pkg", "",
     ]
+    thms = set()
     for name, k in proved:
         binders = [f"«T{i}»" for i in range(k)]
         quant = f"∀ ({' '.join(binders)} : go.GoType), " if binders else ""
         impl = f"({impls[name]}.impl {' '.join(binders)})" if binders else f"{impls[name]}.impl"
         thm = "goose_" + re.sub(r"[^A-Za-z0-9_]", "_", name)
+        while thm in thms:
+            thm += "'"
+        thms.add(thm)
         lines.append(f"theorem {thm} : {quant}Out.implOf (translateFunc src {quote(name)}) "
                      f"[{', '.join(binders)}] = .ok {impl} := by")
         lines.append(("  intros; " if binders else "  ") + "kernel_rfl")

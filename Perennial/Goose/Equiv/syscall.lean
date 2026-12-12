@@ -23,6 +23,9 @@ local notation "src" => Perennial.GoSource.syscall.pkg
 theorem goose_Getenv : Out.implOf (translateFunc src "Getenv") [] = .ok Getenv.impl := by
   kernel_rfl
 
+theorem goose_init_0 : Out.implOf (translateFunc src "init.0") [] = .ok init.«0».impl := by
+  kernel_rfl
+
 theorem goose_adjustFileLimit : Out.implOf (translateFunc src "adjustFileLimit") [] = .ok adjustFileLimit.impl := by
   kernel_rfl
 
@@ -32,9 +35,13 @@ theorem goose_Getrlimit : Out.implOf (translateFunc src "Getrlimit") [] = .ok Ge
 theorem goose_setrlimit : Out.implOf (translateFunc src "setrlimit") [] = .ok setrlimit.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (2):
-* errnoErr: unsupported: statement *ast.SwitchStmt
-* prlimit1: unsupported: address of this kind of expression
+theorem goose_errnoErr : Out.implOf (translateFunc src "errnoErr") [] = .ok errnoErr.impl := by
+  kernel_rfl
+
+theorem goose_prlimit1 : Out.implOf (translateFunc src "prlimit1") [] = .ok prlimit1.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.syscall

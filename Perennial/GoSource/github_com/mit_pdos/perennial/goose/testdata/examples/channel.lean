@@ -16,17 +16,22 @@ open Perennial.Goose.Go
 def decl0 : Decl :=
   (.func {
   name := "DSPExample"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.define [(.ident "c" (.localVar true) { ty := (.chan .sendRecv (.interface [] [])), mode := .novalue }), (.ident "signal" (.localVar true) { ty := (.chan .sendRecv (.interface [] [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.interface [] []))] false [(.chan .sendRecv (.interface [] []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.interface [] [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.interface [] [])), mode := .value }), (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.interface [] []))] false [(.chan .sendRecv (.interface [] []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.interface [] [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.interface [] [])), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.define [(.ident "ptr" (.localVar true) { ty := (.pointer (.basic .int)), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.basic .int)] false [(.pointer (.basic .int))]), mode := .builtin }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (40)) })] false { ty := (.pointer (.basic .int)), mode := .value })]),
-(.unsupported "statement *ast.SendStmt"),
-(.expr (.unary .arrow (.ident "signal" (.localVar false) { ty := (.chan .sendRecv (.interface [] [])), mode := .variable }) { ty := (.interface [] []), mode := .commaok })),
-(.ret [(.star (.ident "ptr" (.localVar false) { ty := (.pointer (.basic .int)), mode := .variable }) { ty := (.basic .int), mode := .variable })])])
+(.define [(.ident "c" (.localVar true 0) { ty := (.chan .sendRecv (.interface [] [])), mode := .novalue }), (.ident "signal" (.localVar true 1) { ty := (.chan .sendRecv (.interface [] [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.interface [] []))] false [(.chan .sendRecv (.interface [] []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.interface [] [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.interface [] [])), mode := .value }), (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.interface [] []))] false [(.chan .sendRecv (.interface [] []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.interface [] [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.interface [] [])), mode := .value })]),
+(.go (.call (.funcLit [] [] [
+(.define [(.ident "ptr" (.localVar true 2) { ty := (.pointer (.basic .int)), mode := .novalue })] [(.typeAssert (.paren (.unary .arrow (.ident "c" (.localVar false 0) { ty := (.chan .sendRecv (.interface [] [])), mode := .variable }) { ty := (.interface [] []), mode := .commaok }) { ty := (.interface [] []), mode := .commaok }) (.pointer (.basic .int)) { ty := (.pointer (.basic .int)), mode := .commaok })]),
+(.assign [(.star (.ident "ptr" (.localVar false 2) { ty := (.pointer (.basic .int)), mode := .variable }) { ty := (.basic .int), mode := .variable })] [(.binary .add (.star (.ident "ptr" (.localVar false 2) { ty := (.pointer (.basic .int)), mode := .variable }) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) true true { ty := (.basic .int), mode := .value })]),
+(.send (.ident "signal" (.localVar false 1) { ty := (.chan .sendRecv (.interface [] [])), mode := .variable }) (.compositeLit true [] { ty := (.struct []), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "ptr" (.localVar true 3) { ty := (.pointer (.basic .int)), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.basic .int)] false [(.pointer (.basic .int))]), mode := .builtin }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (40)) })] false { ty := (.pointer (.basic .int)), mode := .value })]),
+(.send (.ident "c" (.localVar false 0) { ty := (.chan .sendRecv (.interface [] [])), mode := .variable }) (.ident "ptr" (.localVar false 3) { ty := (.pointer (.basic .int)), mode := .variable })),
+(.expr (.unary .arrow (.ident "signal" (.localVar false 1) { ty := (.chan .sendRecv (.interface [] [])), mode := .variable }) { ty := (.interface [] []), mode := .commaok })),
+(.ret [(.star (.ident "ptr" (.localVar false 3) { ty := (.pointer (.basic .int)), mode := .variable }) { ty := (.basic .int), mode := .variable })])])
   pos := "actris_example.go:4:1" })
 
 def decl1 : Decl :=
@@ -35,32 +40,119 @@ def decl1 : Decl :=
 def decl2 : Decl :=
   (.func {
   name := "NewCond"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "L", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])) }]
   body := (some [
-(.ret [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" []), mode := .value }) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .value })])])
+(.ret [(.unary .addr (.compositeLit true [(.kv (.ident "L" .field { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .novalue }) (.ident "L" (.localVar false 4) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" []), mode := .value }) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .value })])])
   pos := "cv_unverified.go:14:1" })
 
 def decl3 : Decl :=
-  (.unsupported "method Wait" "cv_unverified.go:19:1")
+  (.func {
+  name := "Wait"
+  recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), typeName := "Cond" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.define [(.ident "ch" (.localVar true 5) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
+(.assign [(.fieldSel (.ident "c" (.localVar false 6) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.chan .sendRecv (.struct []))), (.slice (.chan .sendRecv (.struct [])))] true [(.slice (.chan .sendRecv (.struct [])))]), mode := .builtin }) [(.fieldSel (.ident "c" (.localVar false 6) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }), (.ident "ch" (.localVar false 5) { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.slice (.chan .sendRecv (.struct []))), mode := .value })]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 6) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "L" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.unary .arrow (.ident "ch" (.localVar false 5) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 6) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "L" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "cv_unverified.go:19:1" })
 
 def decl4 : Decl :=
-  (.unsupported "method Signal" "cv_unverified.go:29:1")
+  (.func {
+  name := "Signal"
+  recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), typeName := "Cond" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.chan .sendRecv (.struct [])))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "c" (.localVar false 7) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [])] none),
+(.define [(.ident "ch" (.localVar true 8) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.index (.fieldSel (.ident "c" (.localVar false 7) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.chan .sendRecv (.struct [])), mode := .variable })]),
+(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.chan .sendRecv (.struct []))), (.slice (.chan .sendRecv (.struct [])))] false [(.basic .int)]), mode := .builtin }) [(.slice (.fieldSel (.ident "c" (.localVar false 7) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })) none none { ty := (.slice (.chan .sendRecv (.struct []))), mode := .value }), (.slice (.fieldSel (.ident "c" (.localVar false 7) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })) none none { ty := (.slice (.chan .sendRecv (.struct []))), mode := .value })] false { ty := (.basic .int), mode := .value })),
+(.assign [(.fieldSel (.ident "c" (.localVar false 7) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable })] [(.slice (.fieldSel (.ident "c" (.localVar false 7) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }) none (some (.binary .sub (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.chan .sendRecv (.struct [])))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "c" (.localVar false 7) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })) none { ty := (.slice (.chan .sendRecv (.struct []))), mode := .value })]),
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.struct []))] false []), mode := .builtin }) [(.ident "ch" (.localVar false 8) { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "cv_unverified.go:29:1" })
 
 def decl5 : Decl :=
-  (.unsupported "method Broadcast" "cv_unverified.go:40:1")
+  (.func {
+  name := "Broadcast"
+  recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), typeName := "Cond" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.range (some (.ident "_" (.localVar true 9) { ty := (.basic .int), mode := .novalue })) (some (.ident "ch" (.localVar true 10) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })) true (.fieldSel (.ident "c" (.localVar false 11) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }) [
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.struct []))] false []), mode := .builtin }) [(.ident "ch" (.localVar false 10) { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))]),
+(.assign [(.fieldSel (.ident "c" (.localVar false 11) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  pos := "cv_unverified.go:40:1" })
 
 def decl6 : Decl :=
-  (.unsupported "method WaitFor" "cv_unverified.go:47:1")
+  (.func {
+  name := "WaitFor"
+  recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), typeName := "Cond" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "d", ty := (.named "time" "Duration" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.ifS none (.binary .leq (.ident "d" (.localVar false 12) { ty := (.named "time" "Duration" []), mode := .variable }) (.basicLit { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
+(.define [(.ident "ch" (.localVar true 13) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
+(.assign [(.fieldSel (.ident "c" (.localVar false 14) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.chan .sendRecv (.struct []))), (.slice (.chan .sendRecv (.struct [])))] true [(.slice (.chan .sendRecv (.struct [])))]), mode := .builtin }) [(.fieldSel (.ident "c" (.localVar false 14) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }), (.ident "ch" (.localVar false 13) { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.slice (.chan .sendRecv (.struct []))), mode := .value })]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 14) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "L" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "done" (.localVar true 15) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
+(.go (.call (.funcLit [] [] [
+(.expr (.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "Sleep" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false []), mode := .value }) [(.ident "d" (.localVar false 12) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.struct []))] false []), mode := .builtin }) [(.ident "done" (.localVar false 15) { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "signaled" (.localVar true 16) { ty := (.basic .bool), mode := .novalue })] [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })]),
+(.select [(.recv (.ident "ch" (.localVar false 13) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok } none [] [
+(.assign [(.ident "signaled" (.localVar false 16) { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.recv (.ident "done" (.localVar false 15) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok } none [] [
+(.assign [(.ident "signaled" (.localVar false 16) { ty := (.basic .bool), mode := .variable })] [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 14) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "L" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.unary .not (.ident "signaled" (.localVar false 16) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.select [(.recv (.ident "ch" (.localVar false 13) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok } none [] [
+(.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.dflt [])]),
+(.range (some (.ident "i" (.localVar true 17) { ty := (.basic .int), mode := .novalue })) none true (.fieldSel (.ident "c" (.localVar false 14) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }) [
+(.ifS none (.binary .eql (.index (.fieldSel (.ident "c" (.localVar false 14) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }) (.ident "i" (.localVar false 17) { ty := (.basic .int), mode := .variable }) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.ident "ch" (.localVar false 13) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.chan .sendRecv (.struct []))), (.slice (.chan .sendRecv (.struct [])))] false [(.basic .int)]), mode := .builtin }) [(.slice (.fieldSel (.ident "c" (.localVar false 14) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }) (some (.ident "i" (.localVar false 17) { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.chan .sendRecv (.struct []))), mode := .value }), (.slice (.fieldSel (.ident "c" (.localVar false 14) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }) (some (.binary .add (.ident "i" (.localVar false 17) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })) none none { ty := (.slice (.chan .sendRecv (.struct []))), mode := .value })] false { ty := (.basic .int), mode := .value })),
+(.assign [(.fieldSel (.ident "c" (.localVar false 14) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable })] [(.slice (.fieldSel (.ident "c" (.localVar false 14) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable }) none (some (.binary .sub (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.chan .sendRecv (.struct [])))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "c" (.localVar false 14) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "waiters" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.chan .sendRecv (.struct []))), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })) none { ty := (.slice (.chan .sendRecv (.struct []))), mode := .value })]),
+.brk] none)])] none),
+(.ret [(.ident "signaled" (.localVar false 16) { ty := (.basic .bool), mode := .variable })])])
+  pos := "cv_unverified.go:47:1" })
 
 def decl7 : Decl :=
-  (.unsupported "method WaitUntil" "cv_unverified.go:92:1")
+  (.func {
+  name := "WaitUntil"
+  recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), typeName := "Cond" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "deadline", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.ret [(.call (.fieldSel (.ident "c" (.localVar false 19) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), mode := .variable }) "WaitFor" { kind := .methodVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Cond" [])), index := [3], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Cond" } { ty := (.func [(.named "time" "Duration" [])] false [(.basic .bool)]), mode := .value }) [(.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "Until" (.func "time" []) { ty := (.func [(.named "time" "Time" [])] false [(.named "time" "Duration" [])]), mode := .value }) [(.ident "deadline" (.localVar false 18) { ty := (.named "time" "Time" []), mode := .variable })] false { ty := (.named "time" "Duration" []), mode := .value })] false { ty := (.basic .bool), mode := .value })])])
+  pos := "cv_unverified.go:92:1" })
 
 def decl8 : Decl :=
   (.func {
   name := "sys_hello_world"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -72,19 +164,24 @@ def decl8 : Decl :=
 def decl9 : Decl :=
   (.func {
   name := "HelloWorldAsync"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.chan .sendRecv (.basic .string)) }]
   body := (some [
-(.define [(.ident "ch" (.localVar true) { ty := (.chan .sendRecv (.basic .string)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string)), (.basic .int)] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.ret [(.ident "ch" (.localVar false) { ty := (.chan .sendRecv (.basic .string)), mode := .variable })])])
+(.define [(.ident "ch" (.localVar true 20) { ty := (.chan .sendRecv (.basic .string)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string)), (.basic .int)] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value })]),
+(.go (.call (.funcLit [] [] [
+(.send (.ident "ch" (.localVar false 20) { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.call (.ident "sys_hello_world" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.ident "ch" (.localVar false 20) { ty := (.chan .sendRecv (.basic .string)), mode := .variable })])])
   pos := "examples.go:12:1" })
 
 def decl10 : Decl :=
   (.func {
   name := "HelloWorldSync"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -96,183 +193,232 @@ def decl10 : Decl :=
 def decl11 : Decl :=
   (.func {
   name := "HelloWorldCancellable"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "done", ty := (.chan .sendRecv (.struct [])) }, { name := "err", ty := (.pointer (.basic .string)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.define [(.ident "future" (.localVar true) { ty := (.chan .sendRecv (.basic .string)), mode := .novalue })] [(.call (.ident "HelloWorldAsync" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [] false [(.chan .sendRecv (.basic .string))]), mode := .value }) [] false { ty := (.chan .sendRecv (.basic .string)), mode := .value })]),
-(.unsupported "statement *ast.SelectStmt")])
+(.define [(.ident "future" (.localVar true 21) { ty := (.chan .sendRecv (.basic .string)), mode := .novalue })] [(.call (.ident "HelloWorldAsync" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [] false [(.chan .sendRecv (.basic .string))]), mode := .value }) [] false { ty := (.chan .sendRecv (.basic .string)), mode := .value })]),
+(.select [(.recv (.ident "future" (.localVar false 21) { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok } (some true) [(.ident "resolved" (.localVar true 22) { ty := (.basic .string), mode := .novalue })] [
+(.ret [(.ident "resolved" (.localVar false 22) { ty := (.basic .string), mode := .variable })])]), (.recv (.ident "done" (.localVar false 24) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok } none [] [
+(.ret [(.star (.ident "err" (.localVar false 23) { ty := (.pointer (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .variable })])])])])
   pos := "examples.go:25:1" })
 
 def decl12 : Decl :=
   (.func {
   name := "HelloWorldWithTimeout"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.define [(.ident "done" (.localVar true) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
-(.define [(.ident "errMsg" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) })]),
-(.unsupported "statement *ast.GoStmt"),
-(.ret [(.call (.ident "HelloWorldCancellable" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.chan .sendRecv (.struct [])), (.pointer (.basic .string))] false [(.basic .string)]), mode := .value }) [(.ident "done" (.localVar false) { ty := (.chan .sendRecv (.struct [])), mode := .variable }), (.unary .addr (.ident "errMsg" (.localVar false) { ty := (.basic .string), mode := .variable }) { ty := (.pointer (.basic .string)), mode := .value })] false { ty := (.basic .string), mode := .value })])])
+(.define [(.ident "done" (.localVar true 25) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
+(.define [(.ident "errMsg" (.localVar true 26) { ty := (.basic .string), mode := .novalue })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) })]),
+(.go (.call (.funcLit [] [] [
+(.expr (.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "Sleep" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false []), mode := .value }) [(.binary .mul (.basicLit { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (10)) }) (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "Millisecond" (.const "time" (.named "time" "Duration" []) (.int (1000000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000000)) }) true true { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (10000000)) })] false { ty := (.tuple []), mode := .novalue })),
+(.assign [(.ident "errMsg" (.localVar false 26) { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 112, 101, 114, 97, 116, 105, 111, 110, 32, 116, 105, 109, 101, 100, 32, 111, 117, 116]) })]),
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.struct []))] false []), mode := .builtin }) [(.ident "done" (.localVar false 25) { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.call (.ident "HelloWorldCancellable" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.chan .sendRecv (.struct [])), (.pointer (.basic .string))] false [(.basic .string)]), mode := .value }) [(.ident "done" (.localVar false 25) { ty := (.chan .sendRecv (.struct [])), mode := .variable }), (.unary .addr (.ident "errMsg" (.localVar false 26) { ty := (.basic .string), mode := .variable }) { ty := (.pointer (.basic .string)), mode := .value })] false { ty := (.basic .string), mode := .value })])])
   pos := "examples.go:36:1" })
 
 def decl13 : Decl :=
   (.func {
   name := "simple_join"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.define [(.ident "ch" (.localVar true) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [])), (.basic .int)] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
-(.varDecl [(.varSpec [(.ident "message" (.localVar true) { ty := (.basic .string), mode := .novalue })] [])]),
-(.unsupported "statement *ast.GoStmt"),
-(.expr (.unary .arrow (.ident "ch" (.localVar false) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
-(.ret [(.ident "message" (.localVar false) { ty := (.basic .string), mode := .variable })])])
+(.define [(.ident "ch" (.localVar true 27) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [])), (.basic .int)] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
+(.varDecl [(.varSpec [(.ident "message" (.localVar true 28) { ty := (.basic .string), mode := .novalue })] [])]),
+(.go (.call (.funcLit [] [] [
+(.assign [(.ident "message" (.localVar false 28) { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [72, 101, 108, 108, 111, 44, 32, 87, 111, 114, 108, 100, 33]) })]),
+(.send (.ident "ch" (.localVar false 27) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.compositeLit true [] { ty := (.struct []), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.unary .arrow (.ident "ch" (.localVar false 27) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
+(.ret [(.ident "message" (.localVar false 28) { ty := (.basic .string), mode := .variable })])])
   pos := "examples.go:50:1" })
 
 def decl14 : Decl :=
   (.func {
   name := "simple_multi_join"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.define [(.ident "ch" (.localVar true) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [])), (.basic .int)] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
-(.varDecl [(.varSpec [(.ident "hello" (.localVar true) { ty := (.basic .string), mode := .novalue }), (.ident "world" (.localVar true) { ty := (.basic .string), mode := .novalue })] [])]),
-(.unsupported "statement *ast.GoStmt"),
-(.unsupported "statement *ast.GoStmt"),
-(.expr (.unary .arrow (.ident "ch" (.localVar false) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
-(.expr (.unary .arrow (.ident "ch" (.localVar false) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
-(.ret [(.binary .add (.binary .add (.ident "hello" (.localVar false) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32]) }) { ty := (.basic .string), mode := .value }) (.ident "world" (.localVar false) { ty := (.basic .string), mode := .variable }) { ty := (.basic .string), mode := .value })])])
+(.define [(.ident "ch" (.localVar true 29) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [])), (.basic .int)] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
+(.varDecl [(.varSpec [(.ident "hello" (.localVar true 30) { ty := (.basic .string), mode := .novalue }), (.ident "world" (.localVar true 31) { ty := (.basic .string), mode := .novalue })] [])]),
+(.go (.call (.funcLit [] [] [
+(.assign [(.ident "hello" (.localVar false 30) { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [72, 101, 108, 108, 111]) })]),
+(.send (.ident "ch" (.localVar false 29) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.compositeLit true [] { ty := (.struct []), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.go (.call (.funcLit [] [] [
+(.assign [(.ident "world" (.localVar false 31) { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [87, 111, 114, 108, 100]) })]),
+(.send (.ident "ch" (.localVar false 29) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.compositeLit true [] { ty := (.struct []), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.unary .arrow (.ident "ch" (.localVar false 29) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
+(.expr (.unary .arrow (.ident "ch" (.localVar false 29) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
+(.ret [(.binary .add (.binary .add (.ident "hello" (.localVar false 30) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32]) }) true true { ty := (.basic .string), mode := .value }) (.ident "world" (.localVar false 31) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .string), mode := .value })])])
   pos := "examples.go:63:1" })
 
 def decl15 : Decl :=
   (.func {
   name := "exchangePointer"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "x" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
-(.define [(.ident "y" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
-(.define [(.ident "ch" (.localVar true) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.assign [(.ident "y" (.localVar false) { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) })]),
-(.expr (.unary .arrow (.ident "ch" (.localVar false) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
-(.ifS none (.binary .neq (.ident "x" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "x" (.localVar true 32) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
+(.define [(.ident "y" (.localVar true 33) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
+(.define [(.ident "ch" (.localVar true 34) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
+(.go (.call (.funcLit [] [] [
+(.assign [(.ident "x" (.localVar false 32) { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })]),
+(.send (.ident "ch" (.localVar false 34) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.compositeLit true [] { ty := (.struct []), mode := .value })),
+(.ifS none (.binary .neq (.ident "y" (.localVar false 33) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 97, 100]) })] false { ty := (.tuple []), mode := .novalue }))] none)] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.assign [(.ident "y" (.localVar false 33) { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) })]),
+(.expr (.unary .arrow (.ident "ch" (.localVar false 34) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
+(.ifS none (.binary .neq (.ident "x" (.localVar false 32) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 97, 100]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
   pos := "examples.go:81:1" })
 
 def decl16 : Decl :=
   (.func {
   name := "BroadcastExample"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "done" (.localVar true) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
-(.define [(.ident "result1" (.localVar true) { ty := (.chan .sendRecv (.basic .uint64)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .uint64))] false [(.chan .sendRecv (.basic .uint64))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .uint64)), mode := .typexpr })] false { ty := (.chan .sendRecv (.basic .uint64)), mode := .value })]),
-(.define [(.ident "result2" (.localVar true) { ty := (.chan .sendRecv (.basic .uint64)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .uint64))] false [(.chan .sendRecv (.basic .uint64))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .uint64)), mode := .typexpr })] false { ty := (.chan .sendRecv (.basic .uint64)), mode := .value })]),
-(.varDecl [(.varSpec [(.ident "sharedValue" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [])]),
-(.unsupported "statement *ast.GoStmt"),
-(.unsupported "statement *ast.GoStmt"),
-(.assign [(.ident "sharedValue" (.localVar false) { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (2)) })]),
-(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.struct []))] false []), mode := .builtin }) [(.ident "done" (.localVar false) { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.define [(.ident "r1" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.unary .arrow (.ident "result1" (.localVar false) { ty := (.chan .sendRecv (.basic .uint64)), mode := .variable }) { ty := (.basic .uint64), mode := .commaok })]),
-(.define [(.ident "r2" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.unary .arrow (.ident "result2" (.localVar false) { ty := (.chan .sendRecv (.basic .uint64)), mode := .variable }) { ty := (.basic .uint64), mode := .commaok })]),
-(.ifS none (.binary .neq (.ident "r1" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (6)) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "done" (.localVar true 35) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
+(.define [(.ident "result1" (.localVar true 36) { ty := (.chan .sendRecv (.basic .uint64)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .uint64))] false [(.chan .sendRecv (.basic .uint64))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .uint64)), mode := .typexpr })] false { ty := (.chan .sendRecv (.basic .uint64)), mode := .value })]),
+(.define [(.ident "result2" (.localVar true 37) { ty := (.chan .sendRecv (.basic .uint64)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .uint64))] false [(.chan .sendRecv (.basic .uint64))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .uint64)), mode := .typexpr })] false { ty := (.chan .sendRecv (.basic .uint64)), mode := .value })]),
+(.varDecl [(.varSpec [(.ident "sharedValue" (.localVar true 38) { ty := (.basic .uint64), mode := .novalue })] [])]),
+(.go (.call (.funcLit [] [] [
+(.expr (.unary .arrow (.ident "done" (.localVar false 35) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
+(.define [(.ident "val" (.localVar true 39) { ty := (.basic .uint64), mode := .novalue })] [(.ident "sharedValue" (.localVar false 38) { ty := (.basic .uint64), mode := .variable })]),
+(.send (.ident "result1" (.localVar false 36) { ty := (.chan .sendRecv (.basic .uint64)), mode := .variable }) (.binary .mul (.ident "val" (.localVar false 39) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (3)) }) true true { ty := (.basic .uint64), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.go (.call (.funcLit [] [] [
+(.expr (.unary .arrow (.ident "done" (.localVar false 35) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
+(.define [(.ident "val" (.localVar true 40) { ty := (.basic .uint64), mode := .novalue })] [(.ident "sharedValue" (.localVar false 38) { ty := (.basic .uint64), mode := .variable })]),
+(.send (.ident "result2" (.localVar false 37) { ty := (.chan .sendRecv (.basic .uint64)), mode := .variable }) (.binary .mul (.ident "val" (.localVar false 40) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (5)) }) true true { ty := (.basic .uint64), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.assign [(.ident "sharedValue" (.localVar false 38) { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (2)) })]),
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.struct []))] false []), mode := .builtin }) [(.ident "done" (.localVar false 35) { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "r1" (.localVar true 41) { ty := (.basic .uint64), mode := .novalue })] [(.unary .arrow (.ident "result1" (.localVar false 36) { ty := (.chan .sendRecv (.basic .uint64)), mode := .variable }) { ty := (.basic .uint64), mode := .commaok })]),
+(.define [(.ident "r2" (.localVar true 42) { ty := (.basic .uint64), mode := .novalue })] [(.unary .arrow (.ident "result2" (.localVar false 37) { ty := (.chan .sendRecv (.basic .uint64)), mode := .variable }) { ty := (.basic .uint64), mode := .commaok })]),
+(.ifS none (.binary .neq (.ident "r1" (.localVar false 41) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (6)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 99, 101, 105, 118, 101, 114, 32, 49, 32, 103, 111, 116, 32, 119, 114, 111, 110, 103, 32, 118, 97, 108, 117, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ifS none (.binary .neq (.ident "r2" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .neq (.ident "r2" (.localVar false 42) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 99, 101, 105, 118, 101, 114, 32, 50, 32, 103, 111, 116, 32, 119, 114, 111, 110, 103, 32, 118, 97, 108, 117, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
   pos := "examples.go:101:1" })
 
 def decl17 : Decl :=
   (.func {
   name := "fibonacci"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "n", ty := (.basic .int) }, { name := "c", ty := (.chan .sendRecv (.basic .int)) }]
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "x" (.localVar true) { ty := (.basic .int), mode := .novalue }), (.ident "y" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })]),
-(.forS (some (.define [(.ident "i" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false) { ty := (.basic .int), mode := .variable }) { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false) { ty := (.basic .int), mode := .variable }) true)) [
-(.unsupported "statement *ast.SendStmt"),
-(.assign [(.ident "x" (.localVar false) { ty := (.basic .int), mode := .variable }), (.ident "y" (.localVar false) { ty := (.basic .int), mode := .variable })] [(.ident "y" (.localVar false) { ty := (.basic .int), mode := .variable }), (.binary .add (.ident "x" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "y" (.localVar false) { ty := (.basic .int), mode := .variable }) { ty := (.basic .int), mode := .value })])]),
-(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.basic .int))] false []), mode := .builtin }) [(.ident "c" (.localVar false) { ty := (.chan .sendRecv (.basic .int)), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
+(.define [(.ident "x" (.localVar true 43) { ty := (.basic .int), mode := .novalue }), (.ident "y" (.localVar true 44) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })]),
+(.forS (some (.define [(.ident "i" (.localVar true 45) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false 45) { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 46) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 45) { ty := (.basic .int), mode := .variable }) true)) [
+(.send (.ident "c" (.localVar false 47) { ty := (.chan .sendRecv (.basic .int)), mode := .variable }) (.ident "x" (.localVar false 43) { ty := (.basic .int), mode := .variable })),
+(.assign [(.ident "x" (.localVar false 43) { ty := (.basic .int), mode := .variable }), (.ident "y" (.localVar false 44) { ty := (.basic .int), mode := .variable })] [(.ident "y" (.localVar false 44) { ty := (.basic .int), mode := .variable }), (.binary .add (.ident "x" (.localVar false 43) { ty := (.basic .int), mode := .variable }) (.ident "y" (.localVar false 44) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })])]),
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.basic .int))] false []), mode := .builtin }) [(.ident "c" (.localVar false 47) { ty := (.chan .sendRecv (.basic .int)), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "fibonacci.go:4:1" })
 
 def decl18 : Decl :=
   (.func {
   name := "fib_consumer"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.slice (.basic .int)) }]
   body := (some [
-(.define [(.ident "c" (.localVar true) { ty := (.chan .sendRecv (.basic .int)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .int)), (.basic .int)] false [(.chan .sendRecv (.basic .int))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .int)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (10)) })] false { ty := (.chan .sendRecv (.basic .int)), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.define [(.ident "results" (.localVar true) { ty := (.slice (.basic .int)), mode := .novalue })] [(.unsupported "expression *ast.CompositeLit" { ty := (.slice (.basic .int)), mode := .value })]),
-(.unsupported "statement *ast.RangeStmt"),
-(.ret [(.ident "results" (.localVar false) { ty := (.slice (.basic .int)), mode := .variable })])])
+(.define [(.ident "c" (.localVar true 48) { ty := (.chan .sendRecv (.basic .int)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .int)), (.basic .int)] false [(.chan .sendRecv (.basic .int))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .int)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (10)) })] false { ty := (.chan .sendRecv (.basic .int)), mode := .value })]),
+(.go (.call (.ident "fibonacci" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.basic .int), (.chan .sendRecv (.basic .int))] false []), mode := .value }) [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.chan .sendRecv (.basic .int))] false [(.basic .int)]), mode := .builtin }) [(.ident "c" (.localVar false 48) { ty := (.chan .sendRecv (.basic .int)), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.ident "c" (.localVar false 48) { ty := (.chan .sendRecv (.basic .int)), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "results" (.localVar true 49) { ty := (.slice (.basic .int)), mode := .novalue })] [(.compositeLit true [] { ty := (.slice (.basic .int)), mode := .value })]),
+(.range (some (.ident "i" (.localVar true 50) { ty := (.basic .int), mode := .novalue })) none true (.ident "c" (.localVar false 48) { ty := (.chan .sendRecv (.basic .int)), mode := .variable }) [
+(.assign [(.ident "results" (.localVar false 49) { ty := (.slice (.basic .int)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .int)), (.slice (.basic .int))] true [(.slice (.basic .int))]), mode := .builtin }) [(.ident "results" (.localVar false 49) { ty := (.slice (.basic .int)), mode := .variable }), (.ident "i" (.localVar false 50) { ty := (.basic .int), mode := .variable })] false { ty := (.slice (.basic .int)), mode := .value })])]),
+(.ret [(.ident "results" (.localVar false 49) { ty := (.slice (.basic .int)), mode := .variable })])])
   pos := "fibonacci.go:13:1" })
 
 def decl19 : Decl :=
   (.func {
   name := "Web"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "query", ty := (.basic .string) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.ret [(.binary .add (.ident "query" (.localVar false) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [46, 104, 116, 109, 108]) }) { ty := (.basic .string), mode := .value })])])
+(.ret [(.binary .add (.ident "query" (.localVar false 51) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [46, 104, 116, 109, 108]) }) true true { ty := (.basic .string), mode := .value })])])
   pos := "google_search.go:3:1" })
 
 def decl20 : Decl :=
   (.func {
   name := "Image"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "query", ty := (.basic .string) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.ret [(.binary .add (.ident "query" (.localVar false) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [46, 112, 110, 103]) }) { ty := (.basic .string), mode := .value })])])
+(.ret [(.binary .add (.ident "query" (.localVar false 52) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [46, 112, 110, 103]) }) true true { ty := (.basic .string), mode := .value })])])
   pos := "google_search.go:7:1" })
 
 def decl21 : Decl :=
   (.func {
   name := "Video"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "query", ty := (.basic .string) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.ret [(.binary .add (.ident "query" (.localVar false) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [46, 109, 112, 52]) }) { ty := (.basic .string), mode := .value })])])
+(.ret [(.binary .add (.ident "query" (.localVar false 53) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [46, 109, 112, 52]) }) true true { ty := (.basic .string), mode := .value })])])
   pos := "google_search.go:11:1" })
 
 def decl22 : Decl :=
   (.func {
   name := "Google"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "query", ty := (.basic .string) }]
   variadic := false
   results := [{ name := "_", ty := (.slice (.basic .string)) }]
   body := (some [
-(.define [(.ident "c" (.localVar true) { ty := (.chan .sendRecv (.basic .string)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string)), (.basic .int)] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (3)) })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.unsupported "statement *ast.GoStmt"),
-(.unsupported "statement *ast.GoStmt"),
-(.define [(.ident "results" (.localVar true) { ty := (.slice (.basic .string)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .string)), (.basic .int), (.basic .int)] false [(.slice (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .string)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (3)) })] false { ty := (.slice (.basic .string)), mode := .value })]),
-(.forS (some (.define [(.ident "i" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (3)) }) { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false) { ty := (.basic .int), mode := .variable }) true)) [
-(.define [(.ident "r" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.unary .arrow (.ident "c" (.localVar false) { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok })]),
-(.assign [(.ident "results" (.localVar false) { ty := (.slice (.basic .string)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .string)), (.slice (.basic .string))] true [(.slice (.basic .string))]), mode := .builtin }) [(.ident "results" (.localVar false) { ty := (.slice (.basic .string)), mode := .variable }), (.ident "r" (.localVar false) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.basic .string)), mode := .value })])]),
-(.ret [(.ident "results" (.localVar false) { ty := (.slice (.basic .string)), mode := .variable })])])
+(.define [(.ident "c" (.localVar true 54) { ty := (.chan .sendRecv (.basic .string)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string)), (.basic .int)] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (3)) })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value })]),
+(.go (.call (.funcLit [] [] [
+(.send (.ident "c" (.localVar false 54) { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.call (.ident "Web" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.ident "query" (.localVar false 55) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.go (.call (.funcLit [] [] [
+(.send (.ident "c" (.localVar false 54) { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.call (.ident "Image" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.ident "query" (.localVar false 55) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.go (.call (.funcLit [] [] [
+(.send (.ident "c" (.localVar false 54) { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.call (.ident "Video" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.ident "query" (.localVar false 55) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "results" (.localVar true 56) { ty := (.slice (.basic .string)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .string)), (.basic .int), (.basic .int)] false [(.slice (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .string)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (3)) })] false { ty := (.slice (.basic .string)), mode := .value })]),
+(.forS (some (.define [(.ident "i" (.localVar true 57) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false 57) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (3)) }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 57) { ty := (.basic .int), mode := .variable }) true)) [
+(.define [(.ident "r" (.localVar true 58) { ty := (.basic .string), mode := .novalue })] [(.unary .arrow (.ident "c" (.localVar false 54) { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok })]),
+(.assign [(.ident "results" (.localVar false 56) { ty := (.slice (.basic .string)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .string)), (.slice (.basic .string))] true [(.slice (.basic .string))]), mode := .builtin }) [(.ident "results" (.localVar false 56) { ty := (.slice (.basic .string)), mode := .variable }), (.ident "r" (.localVar false 58) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.basic .string)), mode := .value })])]),
+(.ret [(.ident "results" (.localVar false 56) { ty := (.slice (.basic .string)), mode := .variable })])])
   pos := "google_search.go:16:1" })
 
 def decl23 : Decl :=
@@ -281,37 +427,52 @@ def decl23 : Decl :=
 def decl24 : Decl :=
   (.func {
   name := "GetPrimary"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "query", ty := (.basic .string) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.ret [(.binary .add (.ident "query" (.localVar false) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [95, 112, 114, 105, 109, 97, 114, 121, 46, 104, 116, 109, 108]) }) { ty := (.basic .string), mode := .value })])])
+(.ret [(.binary .add (.ident "query" (.localVar false 59) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [95, 112, 114, 105, 109, 97, 114, 121, 46, 104, 116, 109, 108]) }) true true { ty := (.basic .string), mode := .value })])])
   pos := "hedged.go:13:1" })
 
 def decl25 : Decl :=
   (.func {
   name := "GetSecondary"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "query", ty := (.basic .string) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.ret [(.binary .add (.ident "query" (.localVar false) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [95, 115, 101, 99, 111, 110, 100, 97, 114, 121, 46, 104, 116, 109, 108]) }) { ty := (.basic .string), mode := .value })])])
+(.ret [(.binary .add (.ident "query" (.localVar false 60) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [95, 115, 101, 99, 111, 110, 100, 97, 114, 121, 46, 104, 116, 109, 108]) }) true true { ty := (.basic .string), mode := .value })])])
   pos := "hedged.go:17:1" })
 
 def decl26 : Decl :=
   (.func {
   name := "CancellableHedgedRequest"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "query", ty := (.basic .string) }, { name := "threshold", ty := (.named "time" "Duration" []) }, { name := "errStr", ty := (.pointer (.basic .string)) }, { name := "done", ty := (.chan .recvOnly (.struct [])) }]
   variadic := false
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []) }]
   body := (some [
-(.define [(.ident "c" (.localVar true) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), (.basic .int)] false [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) })] false { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.unsupported "statement *ast.SelectStmt"),
-(.unsupported "statement *ast.SelectStmt")])
+(.define [(.ident "c" (.localVar true 61) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), (.basic .int)] false [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) })] false { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), mode := .value })]),
+(.go (.call (.funcLit [] [] [
+(.send (.ident "c" (.localVar false 61) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), mode := .variable }) (.compositeLit true [(.val (.call (.ident "GetPrimary" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.ident "query" (.localVar false 62) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value })), (.val (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.select [(.recv (.ident "c" (.localVar false 61) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), mode := .variable }) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []), mode := .commaok } (some true) [(.ident "r" (.localVar true 63) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []), mode := .novalue })] [
+(.ret [(.ident "r" (.localVar false 63) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []), mode := .variable })])]), (.recv (.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "After" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false [(.chan .recvOnly (.named "time" "Time" []))]), mode := .value }) [(.ident "threshold" (.localVar false 64) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.chan .recvOnly (.named "time" "Time" [])), mode := .value }) { ty := (.named "time" "Time" []), mode := .commaok } none [] [
+(.go (.call (.funcLit [] [] [
+(.send (.ident "c" (.localVar false 61) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), mode := .variable }) (.compositeLit true [(.val (.call (.ident "GetSecondary" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.ident "query" (.localVar false 62) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value })), (.val (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))]), (.recv (.ident "done" (.localVar false 66) { ty := (.chan .recvOnly (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok } none [] [
+(.assign [(.star (.ident "errStr" (.localVar false 65) { ty := (.pointer (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 99, 101, 108, 108, 101, 100]) })]),
+(.ret [(.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []), mode := .value })])])]),
+(.select [(.recv (.ident "c" (.localVar false 61) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" [])), mode := .variable }) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []), mode := .commaok } (some true) [(.ident "r" (.localVar true 67) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []), mode := .novalue })] [
+(.ret [(.ident "r" (.localVar false 67) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []), mode := .variable })])]), (.recv (.ident "done" (.localVar false 66) { ty := (.chan .recvOnly (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok } none [] [
+(.assign [(.star (.ident "errStr" (.localVar false 65) { ty := (.pointer (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 99, 101, 108, 108, 101, 100]) })]),
+(.ret [(.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "Result" []), mode := .value })])])])])
   pos := "hedged.go:29:1" })
 
 def decl27 : Decl :=
@@ -320,113 +481,138 @@ def decl27 : Decl :=
 def decl28 : Decl :=
   (.func {
   name := "mkRequest"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "f", ty := (.func [] false [(.basic .string)]) }]
   variadic := false
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []) }]
   body := (some [
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .value })])])
+(.ret [(.compositeLit true [(.kv (.ident "f" .field { ty := (.func [] false [(.basic .string)]), mode := .novalue }) (.ident "f" (.localVar false 68) { ty := (.func [] false [(.basic .string)]), mode := .variable })), (.kv (.ident "result" .field { ty := (.chan .sendRecv (.basic .string)), mode := .novalue }) (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string)), (.basic .int)] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .value })])])
   pos := "higher_order.go:8:1" })
 
 def decl29 : Decl :=
   (.func {
   name := "ho_worker"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "c", ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])) }]
   variadic := false
   results := []
   body := (some [
-(.unsupported "statement *ast.RangeStmt")])
+(.range (some (.ident "r" (.localVar true 69) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .novalue })) none true (.ident "c" (.localVar false 70) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .variable }) [
+(.send (.fieldSel (.ident "r" (.localVar false 69) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .variable }) "result" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.call (.fieldSel (.ident "r" (.localVar false 69) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .variable }) "f" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.basic .string)]), mode := .variable }) [] false { ty := (.basic .string), mode := .value }))])])
   pos := "higher_order.go:12:1" })
 
 def decl30 : Decl :=
   (.func {
   name := "HigherOrderExample"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.slice (.basic .string)) }]
   body := (some [
-(.define [(.ident "c" (.localVar true) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []))] false [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.unsupported "statement *ast.GoStmt"),
-(.define [(.ident "r1" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .novalue })] [(.call (.ident "mkRequest" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])]), mode := .value }) [(.unsupported "expression *ast.FuncLit" { ty := (.func [] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .value })]),
-(.define [(.ident "r2" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .novalue })] [(.call (.ident "mkRequest" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])]), mode := .value }) [(.unsupported "expression *ast.FuncLit" { ty := (.func [] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .value })]),
-(.define [(.ident "r3" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .novalue })] [(.call (.ident "mkRequest" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])]), mode := .value }) [(.unsupported "expression *ast.FuncLit" { ty := (.func [] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .value })]),
-(.unsupported "statement *ast.SendStmt"),
-(.unsupported "statement *ast.SendStmt"),
-(.unsupported "statement *ast.SendStmt"),
-(.define [(.ident "responses" (.localVar true) { ty := (.slice (.basic .string)), mode := .novalue })] [(.unsupported "expression *ast.CompositeLit" { ty := (.slice (.basic .string)), mode := .value })]),
-(.ret [(.ident "responses" (.localVar false) { ty := (.slice (.basic .string)), mode := .variable })])])
+(.define [(.ident "c" (.localVar true 71) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []))] false [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .value })]),
+(.go (.call (.ident "ho_worker" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []))] false []), mode := .value }) [(.ident "c" (.localVar false 71) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.go (.call (.ident "ho_worker" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []))] false []), mode := .value }) [(.ident "c" (.localVar false 71) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "r1" (.localVar true 72) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .novalue })] [(.call (.ident "mkRequest" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])]), mode := .value }) [(.funcLit [] [{ name := "_", ty := (.basic .string) }] [
+(.ret [(.binary .add (.basicLit { ty := (.basic .untypedString), mode := .constant, val := some (.string [104, 101, 108, 108, 111]) }) (.basicLit { ty := (.basic .untypedString), mode := .constant, val := some (.string [32, 119, 111, 114, 108, 100]) }) true true { ty := (.basic .string), mode := .constant, val := some (.string [104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100]) })])] { ty := (.func [] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .value })]),
+(.define [(.ident "r2" (.localVar true 73) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .novalue })] [(.call (.ident "mkRequest" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])]), mode := .value }) [(.funcLit [] [{ name := "_", ty := (.basic .string) }] [
+(.ret [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [72, 69, 76, 76, 79]) })])] { ty := (.func [] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .value })]),
+(.define [(.ident "r3" (.localVar true 74) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .novalue })] [(.call (.ident "mkRequest" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])]), mode := .value }) [(.funcLit [] [{ name := "_", ty := (.basic .string) }] [
+(.ret [(.binary .add (.binary .add (.basicLit { ty := (.basic .untypedString), mode := .constant, val := some (.string [119]) }) (.basicLit { ty := (.basic .untypedString), mode := .constant, val := some (.string [111]) }) true true { ty := (.basic .untypedString), mode := .constant, val := some (.string [119, 111]) }) (.basicLit { ty := (.basic .untypedString), mode := .constant, val := some (.string [114, 108, 100]) }) true true { ty := (.basic .string), mode := .constant, val := some (.string [119, 111, 114, 108, 100]) })])] { ty := (.func [] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .value })]),
+(.send (.ident "c" (.localVar false 71) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .variable }) (.ident "r1" (.localVar false 72) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .variable })),
+(.send (.ident "c" (.localVar false 71) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .variable }) (.ident "r2" (.localVar false 73) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .variable })),
+(.send (.ident "c" (.localVar false 71) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" [])), mode := .variable }) (.ident "r3" (.localVar false 74) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .variable })),
+(.define [(.ident "responses" (.localVar true 75) { ty := (.slice (.basic .string)), mode := .novalue })] [(.compositeLit true [(.val (.unary .arrow (.fieldSel (.ident "r1" (.localVar false 72) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .variable }) "result" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok })), (.val (.unary .arrow (.fieldSel (.ident "r2" (.localVar false 73) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .variable }) "result" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok })), (.val (.unary .arrow (.fieldSel (.ident "r3" (.localVar false 74) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), mode := .variable }) "result" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "request" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok }))] { ty := (.slice (.basic .string)), mode := .value })]),
+(.ret [(.ident "responses" (.localVar false 75) { ty := (.slice (.basic .string)), mode := .variable })])])
   pos := "higher_order.go:18:1" })
 
 def decl31 : Decl :=
   (.func {
   name := "load"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "b", ty := (.pointer (.slice (.basic .uint8))) }, { name := "letter", ty := (.basic .string) }]
   variadic := false
   results := []
   body := (some [
-(.assign [(.star (.ident "b" (.localVar false) { ty := (.pointer (.slice (.basic .uint8))), mode := .variable }) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.ident "letter" (.localVar false) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })])])
+(.assign [(.star (.ident "b" (.localVar false 76) { ty := (.pointer (.slice (.basic .uint8))), mode := .variable }) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.ident "letter" (.localVar false 77) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })])])
   pos := "leaky_buffer_unverified.go:9:1" })
 
 def decl32 : Decl :=
   (.func {
   name := "process"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "b", ty := (.pointer (.slice (.basic .uint8))) }, { name := "output", ty := (.pointer (.basic .string)) }]
   variadic := false
   results := []
   body := (some [
-(.assignOp .add (.star (.ident "output" (.localVar false) { ty := (.pointer (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .variable }) (.call (.selector (.ident "strings" (.pkgName "strings") { ty := (.unsupported "invalid type"), mode := .novalue }) "ToUpper" (.func "strings" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.star (.ident "b" (.localVar false) { ty := (.pointer (.slice (.basic .uint8))), mode := .variable }) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })] false { ty := (.basic .string), mode := .value }))])
+(.assignOp .add (.star (.ident "output" (.localVar false 78) { ty := (.pointer (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .variable }) (.call (.selector (.ident "strings" (.pkgName "strings") { ty := (.unsupported "invalid type"), mode := .novalue }) "ToUpper" (.func "strings" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.star (.ident "b" (.localVar false 79) { ty := (.pointer (.slice (.basic .uint8))), mode := .variable }) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })] false { ty := (.basic .string), mode := .value }) true true)])
   pos := "leaky_buffer_unverified.go:14:1" })
 
 def decl33 : Decl :=
   (.func {
   name := "client"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "input", ty := (.slice (.basic .string)) }, { name := "freeList", ty := (.chan .sendRecv (.slice (.basic .uint8))) }, { name := "serverChan", ty := (.chan .sendRecv (.slice (.basic .uint8))) }]
   variadic := false
   results := []
   body := (some [
-(.unsupported "statement *ast.RangeStmt"),
-(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.slice (.basic .uint8)))] false []), mode := .builtin }) [(.ident "serverChan" (.localVar false) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
+(.range (some (.ident "_" (.localVar true 80) { ty := (.basic .int), mode := .novalue })) (some (.ident "letter" (.localVar true 81) { ty := (.basic .string), mode := .novalue })) true (.ident "input" (.localVar false 82) { ty := (.slice (.basic .string)), mode := .variable }) [
+(.varDecl [(.varSpec [(.ident "b" (.localVar true 83) { ty := (.slice (.basic .uint8)), mode := .novalue })] [])]),
+(.select [(.recv (.ident "freeList" (.localVar false 84) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable }) { ty := (.slice (.basic .uint8)), mode := .commaok } (some false) [(.ident "b" (.localVar false 83) { ty := (.slice (.basic .uint8)), mode := .variable })] []), (.dflt [
+(.assign [(.ident "b" (.localVar false 83) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.compositeLit true [(.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (0)) }))] { ty := (.slice (.basic .uint8)), mode := .value })])])]),
+(.expr (.call (.ident "load" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.pointer (.slice (.basic .uint8))), (.basic .string)] false []), mode := .value }) [(.unary .addr (.ident "b" (.localVar false 83) { ty := (.slice (.basic .uint8)), mode := .variable }) { ty := (.pointer (.slice (.basic .uint8))), mode := .value }), (.ident "letter" (.localVar false 81) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.send (.ident "serverChan" (.localVar false 85) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable }) (.ident "b" (.localVar false 83) { ty := (.slice (.basic .uint8)), mode := .variable }))]),
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.slice (.basic .uint8)))] false []), mode := .builtin }) [(.ident "serverChan" (.localVar false 85) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "leaky_buffer_unverified.go:18:1" })
 
 def decl34 : Decl :=
   (.func {
   name := "server"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "output", ty := (.pointer (.basic .string)) }, { name := "freeList", ty := (.chan .sendRecv (.slice (.basic .uint8))) }, { name := "serverChan", ty := (.chan .sendRecv (.slice (.basic .uint8))) }, { name := "done", ty := (.chan .sendRecv (.struct [])) }]
   variadic := false
   results := []
   body := (some [
 (.forS none none none [
-(.define [(.ident "b" (.localVar true) { ty := (.slice (.basic .uint8)), mode := .novalue }), (.ident "ok" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.unary .arrow (.ident "serverChan" (.localVar false) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable }) { ty := (.tuple [(.slice (.basic .uint8)), (.basic .bool)]), mode := .commaok })]),
-(.ifS none (.unary .not (.ident "ok" (.localVar false) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
-(.unsupported "statement *ast.SendStmt"),
+(.define [(.ident "b" (.localVar true 86) { ty := (.slice (.basic .uint8)), mode := .novalue }), (.ident "ok" (.localVar true 87) { ty := (.basic .bool), mode := .novalue })] [(.unary .arrow (.ident "serverChan" (.localVar false 88) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable }) { ty := (.tuple [(.slice (.basic .uint8)), (.basic .bool)]), mode := .commaok })]),
+(.ifS none (.unary .not (.ident "ok" (.localVar false 87) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.send (.ident "done" (.localVar false 89) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.compositeLit true [] { ty := (.struct []), mode := .value })),
 (.ret [])] none),
-(.expr (.call (.ident "process" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.pointer (.slice (.basic .uint8))), (.pointer (.basic .string))] false []), mode := .value }) [(.unary .addr (.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable }) { ty := (.pointer (.slice (.basic .uint8))), mode := .value }), (.ident "output" (.localVar false) { ty := (.pointer (.basic .string)), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.unsupported "statement *ast.SelectStmt")])])
+(.expr (.call (.ident "process" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.pointer (.slice (.basic .uint8))), (.pointer (.basic .string))] false []), mode := .value }) [(.unary .addr (.ident "b" (.localVar false 86) { ty := (.slice (.basic .uint8)), mode := .variable }) { ty := (.pointer (.slice (.basic .uint8))), mode := .value }), (.ident "output" (.localVar false 90) { ty := (.pointer (.basic .string)), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.select [(.send (.ident "freeList" (.localVar false 91) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable }) (.ident "b" (.localVar false 86) { ty := (.slice (.basic .uint8)), mode := .variable }) []), (.dflt [])])])])
   pos := "leaky_buffer_unverified.go:39:1" })
 
 def decl35 : Decl :=
   (.func {
   name := "LeakyBufferPipeline"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "freeList" (.localVar true) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.slice (.basic .uint8))), (.basic .int)] false [(.chan .sendRecv (.slice (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (5)) })] false { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .value })]),
-(.define [(.ident "serverChan" (.localVar true) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.slice (.basic .uint8))), (.basic .int)] false [(.chan .sendRecv (.slice (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .value })]),
-(.define [(.ident "done" (.localVar true) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [])), (.basic .int)] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
-(.define [(.ident "output" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) })]),
-(.unsupported "statement *ast.GoStmt"),
-(.expr (.call (.ident "client" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.slice (.basic .string)), (.chan .sendRecv (.slice (.basic .uint8))), (.chan .sendRecv (.slice (.basic .uint8)))] false []), mode := .value }) [(.unsupported "expression *ast.CompositeLit" { ty := (.slice (.basic .string)), mode := .value }), (.ident "freeList" (.localVar false) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable }), (.ident "serverChan" (.localVar false) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.unary .arrow (.ident "done" (.localVar false) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
-(.ifS none (.binary .neq (.ident "output" (.localVar false) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [72, 69, 76, 76, 79, 44, 32, 87, 79, 82, 76, 68]) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "freeList" (.localVar true 92) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.slice (.basic .uint8))), (.basic .int)] false [(.chan .sendRecv (.slice (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (5)) })] false { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .value })]),
+(.define [(.ident "serverChan" (.localVar true 93) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.slice (.basic .uint8))), (.basic .int)] false [(.chan .sendRecv (.slice (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .value })]),
+(.define [(.ident "done" (.localVar true 94) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [])), (.basic .int)] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
+(.define [(.ident "output" (.localVar true 95) { ty := (.basic .string), mode := .novalue })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) })]),
+(.go (.call (.ident "server" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.pointer (.basic .string)), (.chan .sendRecv (.slice (.basic .uint8))), (.chan .sendRecv (.slice (.basic .uint8))), (.chan .sendRecv (.struct []))] false []), mode := .value }) [(.unary .addr (.ident "output" (.localVar false 95) { ty := (.basic .string), mode := .variable }) { ty := (.pointer (.basic .string)), mode := .value }), (.ident "freeList" (.localVar false 92) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable }), (.ident "serverChan" (.localVar false 93) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable }), (.ident "done" (.localVar false 94) { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.ident "client" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.slice (.basic .string)), (.chan .sendRecv (.slice (.basic .uint8))), (.chan .sendRecv (.slice (.basic .uint8)))] false []), mode := .value }) [(.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [104]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [101]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [44]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [119]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100]) }))] { ty := (.slice (.basic .string)), mode := .value }), (.ident "freeList" (.localVar false 92) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable }), (.ident "serverChan" (.localVar false 93) { ty := (.chan .sendRecv (.slice (.basic .uint8))), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.unary .arrow (.ident "done" (.localVar false 94) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok })),
+(.ifS none (.binary .neq (.ident "output" (.localVar false 95) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [72, 69, 76, 76, 79, 44, 32, 87, 79, 82, 76, 68]) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 99, 111, 114, 114, 101, 99, 116, 32, 111, 117, 116, 112, 117, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
   pos := "leaky_buffer_unverified.go:61:1" })
 
@@ -439,196 +625,249 @@ def decl37 : Decl :=
 def decl38 : Decl :=
   (.func {
   name := "mkStream"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "f", ty := (.func [(.basic .string)] false [(.basic .string)]) }]
   variadic := false
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []) }]
   body := (some [
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .value })])])
+(.ret [(.compositeLit true [(.val (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string))] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value })), (.val (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string))] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value })), (.val (.ident "f" (.localVar false 96) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .variable }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .value })])])
   pos := "muxer.go:14:1" })
 
 def decl39 : Decl :=
   (.func {
   name := "Async"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "f", ty := (.func [] false [(.basic .string)]) }]
   variadic := false
   results := [{ name := "_", ty := (.chan .sendRecv (.basic .string)) }]
   body := (some [
-(.define [(.ident "ch" (.localVar true) { ty := (.chan .sendRecv (.basic .string)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string)), (.basic .int)] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.ret [(.ident "ch" (.localVar false) { ty := (.chan .sendRecv (.basic .string)), mode := .variable })])])
+(.define [(.ident "ch" (.localVar true 97) { ty := (.chan .sendRecv (.basic .string)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string)), (.basic .int)] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value })]),
+(.go (.call (.funcLit [] [] [
+(.send (.ident "ch" (.localVar false 97) { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.call (.ident "f" (.localVar false 98) { ty := (.func [] false [(.basic .string)]), mode := .variable }) [] false { ty := (.basic .string), mode := .value }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.ident "ch" (.localVar false 97) { ty := (.chan .sendRecv (.basic .string)), mode := .variable })])])
   pos := "muxer.go:18:1" })
 
 def decl40 : Decl :=
   (.func {
   name := "Serve"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "f", ty := (.func [(.basic .string)] false [(.basic .string)]) }]
   variadic := false
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []) }]
   body := (some [
-(.define [(.ident "s" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .novalue })] [(.unsupported "expression *ast.CompositeLit" { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.ret [(.ident "s" (.localVar false) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .variable })])])
+(.define [(.ident "s" (.localVar true 99) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .novalue })] [(.compositeLit true [(.kv (.ident "req" .field { ty := (.chan .sendRecv (.basic .string)), mode := .novalue }) (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string))] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value })), (.kv (.ident "res" .field { ty := (.chan .sendRecv (.basic .string)), mode := .novalue }) (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string))] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .value })]),
+(.go (.call (.funcLit [] [] [
+(.forS none none none [
+(.send (.fieldSel (.ident "s" (.localVar false 99) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .variable }) "res" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.call (.ident "f" (.localVar false 100) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .variable }) [(.unary .arrow (.fieldSel (.ident "s" (.localVar false 99) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .variable }) "req" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok })] false { ty := (.basic .string), mode := .value }))])] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.ident "s" (.localVar false 99) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .variable })])])
   pos := "muxer.go:26:1" })
 
 def decl41 : Decl :=
   (.func {
   name := "appWrld"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "s", ty := (.basic .string) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.ret [(.binary .add (.ident "s" (.localVar false) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [44, 32, 87, 111, 114, 108, 100, 33]) }) { ty := (.basic .string), mode := .value })])])
+(.ret [(.binary .add (.ident "s" (.localVar false 101) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [44, 32, 87, 111, 114, 108, 100, 33]) }) true true { ty := (.basic .string), mode := .value })])])
   pos := "muxer.go:39:1" })
 
 def decl42 : Decl :=
   (.func {
   name := "Client"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.define [(.ident "hw" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .novalue })] [(.call (.ident "Serve" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [(.basic .string)] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" [])]), mode := .value }) [(.ident "appWrld" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .value })]),
-(.unsupported "statement *ast.SendStmt"),
-(.ret [(.unary .arrow (.unsupported "a field or method selector" { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok })])])
+(.define [(.ident "hw" (.localVar true 102) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .novalue })] [(.call (.ident "Serve" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [(.basic .string)] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" [])]), mode := .value }) [(.ident "appWrld" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .value })]),
+(.send (.fieldSel (.ident "hw" (.localVar false 102) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .variable }) "req" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [72, 101, 108, 108, 111]) })),
+(.ret [(.unary .arrow (.fieldSel (.ident "hw" (.localVar false 102) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), mode := .variable }) "res" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "stream" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok })])])
   pos := "muxer.go:43:1" })
 
 def decl43 : Decl :=
   (.func {
   name := "MapServer"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "s", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []) }]
   variadic := false
   results := []
   body := (some [
 (.forS none none none [
-(.define [(.ident "in" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.unary .arrow (.unsupported "a field or method selector" { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok })]),
-(.unsupported "statement *ast.SendStmt")])])
+(.define [(.ident "in" (.localVar true 103) { ty := (.basic .string), mode := .novalue })] [(.unary .arrow (.fieldSel (.ident "s" (.localVar false 104) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "req" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok })]),
+(.send (.fieldSel (.ident "s" (.localVar false 104) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "res" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.call (.fieldSel (.ident "s" (.localVar false 104) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "f" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .variable }) [(.ident "in" (.localVar false 103) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value }))])])
   pos := "muxer.go:49:1" })
 
 def decl44 : Decl :=
   (.func {
   name := "ClientOld"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.define [(.ident "comma" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .novalue })] [(.call (.ident "mkStream" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [(.basic .string)] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])]), mode := .value }) [(.unsupported "expression *ast.FuncLit" { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .value })]),
-(.define [(.ident "exclaim" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .novalue })] [(.call (.ident "mkStream" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [(.basic .string)] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])]), mode := .value }) [(.unsupported "expression *ast.FuncLit" { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.unsupported "statement *ast.GoStmt"),
-(.unsupported "statement *ast.SendStmt"),
-(.unsupported "statement *ast.SendStmt"),
-(.ret [(.binary .add (.binary .add (.unary .arrow (.unsupported "a field or method selector" { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32]) }) { ty := (.basic .string), mode := .value }) (.unary .arrow (.unsupported "a field or method selector" { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok }) { ty := (.basic .string), mode := .value })])])
+(.define [(.ident "comma" (.localVar true 105) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .novalue })] [(.call (.ident "mkStream" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [(.basic .string)] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])]), mode := .value }) [(.funcLit [{ name := "s", ty := (.basic .string) }] [{ name := "_", ty := (.basic .string) }] [
+(.ret [(.binary .add (.ident "s" (.localVar false 106) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [44]) }) true true { ty := (.basic .string), mode := .value })])] { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .value })]),
+(.define [(.ident "exclaim" (.localVar true 107) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .novalue })] [(.call (.ident "mkStream" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [(.basic .string)] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])]), mode := .value }) [(.funcLit [{ name := "s", ty := (.basic .string) }] [{ name := "_", ty := (.basic .string) }] [
+(.ret [(.binary .add (.ident "s" (.localVar false 108) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [33]) }) true true { ty := (.basic .string), mode := .value })])] { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .value })]),
+(.go (.call (.ident "MapServer" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])] false []), mode := .value }) [(.ident "comma" (.localVar false 105) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.go (.call (.ident "MapServer" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])] false []), mode := .value }) [(.ident "exclaim" (.localVar false 107) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.send (.fieldSel (.ident "comma" (.localVar false 105) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "req" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [72, 101, 108, 108, 111]) })),
+(.send (.fieldSel (.ident "exclaim" (.localVar false 107) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "req" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [87, 111, 114, 108, 100]) })),
+(.ret [(.binary .add (.binary .add (.unary .arrow (.fieldSel (.ident "comma" (.localVar false 105) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "res" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32]) }) true true { ty := (.basic .string), mode := .value }) (.unary .arrow (.fieldSel (.ident "exclaim" (.localVar false 107) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "res" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok }) true true { ty := (.basic .string), mode := .value })])])
   pos := "muxer.go:56:1" })
 
 def decl45 : Decl :=
   (.func {
   name := "Muxer"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "c", ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])) }]
   variadic := false
   results := []
   body := (some [
-(.unsupported "statement *ast.RangeStmt")])
+(.range (some (.ident "s" (.localVar true 109) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .novalue })) none true (.ident "c" (.localVar false 110) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), mode := .variable }) [
+(.go (.call (.ident "MapServer" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])] false []), mode := .value }) [(.ident "s" (.localVar false 109) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])])
   pos := "muxer.go:71:1" })
 
 def decl46 : Decl :=
   (.func {
   name := "makeGreeting"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.define [(.ident "mux" (.localVar true) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), (.basic .int)] false [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) })] false { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.define [(.ident "comma" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .novalue })] [(.call (.ident "mkStream" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [(.basic .string)] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])]), mode := .value }) [(.unsupported "expression *ast.FuncLit" { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .value })]),
-(.define [(.ident "exclaim" (.localVar true) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .novalue })] [(.call (.ident "mkStream" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [(.basic .string)] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])]), mode := .value }) [(.unsupported "expression *ast.FuncLit" { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .value })]),
-(.unsupported "statement *ast.SendStmt"),
-(.unsupported "statement *ast.SendStmt"),
-(.unsupported "statement *ast.SendStmt"),
-(.unsupported "statement *ast.SendStmt"),
-(.ret [(.binary .add (.binary .add (.unary .arrow (.unsupported "a field or method selector" { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32]) }) { ty := (.basic .string), mode := .value }) (.unary .arrow (.unsupported "a field or method selector" { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok }) { ty := (.basic .string), mode := .value })])])
+(.define [(.ident "mux" (.localVar true 111) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), (.basic .int)] false [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) })] false { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), mode := .value })]),
+(.go (.call (.ident "Muxer" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []))] false []), mode := .value }) [(.ident "mux" (.localVar false 111) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "comma" (.localVar true 112) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .novalue })] [(.call (.ident "mkStream" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [(.basic .string)] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])]), mode := .value }) [(.funcLit [{ name := "s", ty := (.basic .string) }] [{ name := "_", ty := (.basic .string) }] [
+(.ret [(.binary .add (.ident "s" (.localVar false 113) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [44]) }) true true { ty := (.basic .string), mode := .value })])] { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .value })]),
+(.define [(.ident "exclaim" (.localVar true 114) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .novalue })] [(.call (.ident "mkStream" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.func [(.basic .string)] false [(.basic .string)])] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])]), mode := .value }) [(.funcLit [{ name := "s", ty := (.basic .string) }] [{ name := "_", ty := (.basic .string) }] [
+(.ret [(.binary .add (.ident "s" (.localVar false 115) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [33]) }) true true { ty := (.basic .string), mode := .value })])] { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .value })]),
+(.send (.ident "mux" (.localVar false 111) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), mode := .variable }) (.ident "comma" (.localVar false 112) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable })),
+(.send (.ident "mux" (.localVar false 111) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), mode := .variable }) (.ident "exclaim" (.localVar false 114) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable })),
+(.send (.fieldSel (.ident "comma" (.localVar false 112) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "req" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [72, 101, 108, 108, 111]) })),
+(.send (.fieldSel (.ident "exclaim" (.localVar false 114) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "req" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [87, 111, 114, 108, 100]) })),
+(.ret [(.binary .add (.binary .add (.unary .arrow (.fieldSel (.ident "comma" (.localVar false 112) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "res" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32]) }) true true { ty := (.basic .string), mode := .value }) (.unary .arrow (.fieldSel (.ident "exclaim" (.localVar false 114) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "res" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok }) true true { ty := (.basic .string), mode := .value })])])
   pos := "muxer.go:77:1" })
 
 def decl47 : Decl :=
   (.func {
   name := "CancellableMapServer"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "s", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []) }, { name := "done", ty := (.chan .sendRecv (.struct [])) }]
   variadic := false
   results := []
   body := (some [
 (.forS none none none [
-(.unsupported "statement *ast.SelectStmt")])])
+(.select [(.recv (.fieldSel (.ident "s" (.localVar false 117) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "req" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.tuple [(.basic .string), (.basic .bool)]), mode := .commaok } (some true) [(.ident "in" (.localVar true 118) { ty := (.basic .string), mode := .novalue }), (.ident "ok" (.localVar true 116) { ty := (.basic .bool), mode := .novalue })] [
+(.ifS none (.unary .not (.ident "ok" (.localVar false 116) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.ret [])] none),
+(.send (.fieldSel (.ident "s" (.localVar false 117) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "res" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.call (.fieldSel (.ident "s" (.localVar false 117) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }) "f" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .variable }) [(.ident "in" (.localVar false 118) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value }))]), (.recv (.ident "done" (.localVar false 119) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok } none [] [
+(.ret [])])])])])
   pos := "muxer_unverified.go:3:1" })
 
 def decl48 : Decl :=
   (.func {
   name := "CancellableMuxer"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "c", ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])) }, { name := "done", ty := (.chan .sendRecv (.struct [])) }, { name := "errMsg", ty := (.pointer (.basic .string)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
 (.forS none none none [
-(.unsupported "statement *ast.SelectStmt")])])
+(.select [(.recv (.ident "c" (.localVar false 123) { ty := (.chan .sendRecv (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" [])), mode := .variable }) { ty := (.tuple [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), (.basic .bool)]), mode := .commaok } (some true) [(.ident "s" (.localVar true 121) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .novalue }), (.ident "ok" (.localVar true 120) { ty := (.basic .bool), mode := .novalue })] [
+(.ifS none (.unary .not (.ident "ok" (.localVar false 120) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.ret [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 101, 114, 118, 105, 99, 101, 100, 32, 97, 108, 108, 32, 114, 101, 113, 117, 101, 115, 116, 115]) })])] none),
+(.go (.call (.ident "CancellableMapServer" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel" []) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), (.chan .sendRecv (.struct []))] false []), mode := .value }) [(.ident "s" (.localVar false 121) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel" "streamold" []), mode := .variable }), (.ident "done" (.localVar false 122) { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))]), (.recv (.ident "done" (.localVar false 122) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok } none [] [
+(.ret [(.star (.ident "errMsg" (.localVar false 124) { ty := (.pointer (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .variable })])])])])])
   pos := "muxer_unverified.go:18:1" })
 
 def decl49 : Decl :=
   (.func {
   name := "select_nb_not_ready"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "ch" (.localVar true) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
-(.unsupported "statement *ast.GoStmt"),
-(.unsupported "statement *ast.SelectStmt")])
+(.define [(.ident "ch" (.localVar true 125) { ty := (.chan .sendRecv (.struct [])), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
+(.go (.call (.funcLit [] [] [
+(.select [(.recv (.ident "ch" (.localVar false 125) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok } none [] [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 97, 100]) })] false { ty := (.tuple []), mode := .novalue }))]), (.dflt [])])] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.select [(.send (.ident "ch" (.localVar false 125) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.compositeLit true [] { ty := (.struct []), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 97, 100]) })] false { ty := (.tuple []), mode := .novalue }))]), (.dflt [])])])
   pos := "select_tricky_examples.go:4:1" })
 
 def decl50 : Decl :=
   (.func {
   name := "select_nb_guaranteed_ready"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "x" (.localVar true) { ty := (.chan .sendRecv (.basic .int)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .int))] false [(.chan .sendRecv (.basic .int))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .int)), mode := .typexpr })] false { ty := (.chan .sendRecv (.basic .int)), mode := .value })]),
-(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.basic .int))] false []), mode := .builtin }) [(.ident "x" (.localVar false) { ty := (.chan .sendRecv (.basic .int)), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.unsupported "statement *ast.SelectStmt")])
+(.define [(.ident "x" (.localVar true 126) { ty := (.chan .sendRecv (.basic .int)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .int))] false [(.chan .sendRecv (.basic .int))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .int)), mode := .typexpr })] false { ty := (.chan .sendRecv (.basic .int)), mode := .value })]),
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.basic .int))] false []), mode := .builtin }) [(.ident "x" (.localVar false 126) { ty := (.chan .sendRecv (.basic .int)), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.select [(.recv (.ident "x" (.localVar false 126) { ty := (.chan .sendRecv (.basic .int)), mode := .variable }) { ty := (.basic .int), mode := .commaok } none [] []), (.dflt [
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.basic .int))] false []), mode := .builtin }) [(.ident "x" (.localVar false 126) { ty := (.chan .sendRecv (.basic .int)), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])])])
   pos := "select_tricky_examples.go:21:1" })
 
 def decl51 : Decl :=
   (.func {
   name := "select_nb_full_buffer_not_ready"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "ch" (.localVar true) { ty := (.chan .sendRecv (.basic .int)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .int)), (.basic .int)] false [(.chan .sendRecv (.basic .int))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .int)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.basic .int)), mode := .value })]),
-(.unsupported "statement *ast.SendStmt"),
-(.unsupported "statement *ast.SelectStmt")])
+(.define [(.ident "ch" (.localVar true 127) { ty := (.chan .sendRecv (.basic .int)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .int)), (.basic .int)] false [(.chan .sendRecv (.basic .int))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .int)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.basic .int)), mode := .value })]),
+(.send (.ident "ch" (.localVar false 127) { ty := (.chan .sendRecv (.basic .int)), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })),
+(.select [(.send (.ident "ch" (.localVar false 127) { ty := (.chan .sendRecv (.basic .int)), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 114, 101, 97, 99, 104, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))]), (.dflt [])])])
   pos := "select_tricky_examples.go:34:1" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel", name := "Cond", typeParams := [], underlying := (.struct [(.mk "L" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []) false ""), (.mk "waiters" (.slice (.chan .sendRecv (.struct []))) false "")]) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock", name := "Lock", typeParams := [], underlying := (.struct [(.mk "ch" (.chan .sendRecv (.struct [])) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel", name := "Result", typeParams := [], underlying := (.struct [(.mk "value" (.basic .string) false ""), (.mk "primary_won" (.basic .bool) false "")]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel", name := "Cond", typeParams := [], underlying := (.struct [(.mk "L" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []) false ""), (.mk "waiters" (.slice (.chan .sendRecv (.struct []))) false "")]) },
   { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
+  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel", name := "Result", typeParams := [], underlying := (.struct [(.mk "value" (.basic .string) false ""), (.mk "primary_won" (.basic .bool) false "")]) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel", name := "request", typeParams := [], underlying := (.struct [(.mk "f" (.func [] false [(.basic .string)]) false ""), (.mk "result" (.chan .sendRecv (.basic .string)) false "")]) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel", name := "streamold", typeParams := [], underlying := (.struct [(.mk "req" (.chan .sendRecv (.basic .string)) false ""), (.mk "res" (.chan .sendRecv (.basic .string)) false ""), (.mk "f" (.func [(.basic .string)] false [(.basic .string)]) false "")]) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel", name := "stream", typeParams := [], underlying := (.struct [(.mk "req" (.chan .sendRecv (.basic .string)) false ""), (.mk "res" (.chan .sendRecv (.basic .string)) false "")]) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")]) },
+  { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")]) },
+  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")]) }]
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel"

@@ -17,7 +17,17 @@ def decl0 : Decl :=
   (.unsupported "not translated (goose config): makeMethodValue" "makefunc.go:20:1")
 
 def decl1 : Decl :=
-  (.unsupported "method panicNotMap" "map.go:12:1")
+  (.func {
+  name := "panicNotMap"
+  recv := (some { name := "f", ty := (.named "reflect" "flag" []), typeName := "flag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.expr (.call (.fieldSel (.ident "f" (.localVar false 0) { ty := (.named "reflect" "flag" []), mode := .variable }) "mustBe" { kind := .methodVal, recv := (.named "reflect" "flag" []), index := [3], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [(.named "reflect" "Kind" [])] false []), mode := .value }) [(.ident "Map" (.const "reflect" (.named "reflect" "Kind" []) (.int (21))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (21)) })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "map.go:12:1" })
 
 def decl2 : Decl :=
   (.unsupported "type declaration" "type.go:36:1")
@@ -35,7 +45,17 @@ def decl6 : Decl :=
   (.unsupported "type declaration" "type.go:339:1")
 
 def decl7 : Decl :=
-  (.unsupported "method tok" "type.go:343:1")
+  (.func {
+  name := "tok"
+  recv := (some { name := "t", ty := (.named "reflect" "rtype" []), typeName := "rtype" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.interface [] []) }]
+  body := (some [
+(.ret [(.fieldSel (.ident "t" (.localVar false 1) { ty := (.named "reflect" "rtype" []), mode := .variable }) "t" { kind := .fieldVal, recv := (.named "reflect" "rtype" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })])])
+  pos := "type.go:343:1" })
 
 def decl8 : Decl :=
   (.unsupported "type declaration" "type.go:348:1")
@@ -44,136 +64,216 @@ def decl9 : Decl :=
   (.unsupported "const declaration" "type.go:350:1")
 
 def decl10 : Decl :=
-  (.unsupported "method String" "type.go:357:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "k", ty := (.named "reflect" "Kind" []), typeName := "Kind" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ifS none (.binary .lss (.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.ident "k" (.localVar false 2) { ty := (.named "reflect" "Kind" []), mode := .variable })] false { ty := (.basic .uint), mode := .value }) (.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .string))] false [(.basic .int)]), mode := .builtin }) [(.ident "kindNames" (.pkgVar "reflect") { ty := (.slice (.basic .string)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.index (.ident "kindNames" (.pkgVar "reflect") { ty := (.slice (.basic .string)), mode := .variable }) (.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.ident "k" (.localVar false 2) { ty := (.named "reflect" "Kind" []), mode := .variable })] false { ty := (.basic .uint), mode := .value }) { ty := (.basic .string), mode := .variable })])] none),
+(.ret [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [107, 105, 110, 100]) }) (.call (.selector (.ident "strconv" (.pkgName "strconv") { ty := (.unsupported "invalid type"), mode := .novalue }) "Itoa" (.func "strconv" []) { ty := (.func [(.basic .int)] false [(.basic .string)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .int), mode := .typexpr }) [(.ident "k" (.localVar false 2) { ty := (.named "reflect" "Kind" []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value })])])
+  pos := "type.go:357:1" })
 
 def decl11 : Decl :=
   (.unsupported "var declaration" "type.go:364:1")
 
 def decl12 : Decl :=
-  (.unsupported "method Kind" "type.go:394:1")
+  (.func {
+  name := "Kind"
+  recv := (some { name := "t", ty := (.named "reflect" "rtype" []), typeName := "rtype" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "reflect" "Kind" []) }]
+  body := (some [
+(.ret [(.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.fieldSel (.ident "t" (.localVar false 3) { ty := (.named "reflect" "rtype" []), mode := .variable }) "t" { kind := .fieldVal, recv := (.named "reflect" "rtype" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value })])])
+  pos := "type.go:394:1" })
 
 def decl13 : Decl :=
   (.func {
   name := "toRType"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "t", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "reflect" "rtype" []) }]
   body := (some [
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "reflect" "rtype" []), mode := .value })])])
+(.ret [(.compositeLit true [(.val (.ident "t" (.localVar false 4) { ty := (.interface [] []), mode := .variable }))] { ty := (.named "reflect" "rtype" []), mode := .value })])])
   pos := "type.go:396:1" })
 
 def decl14 : Decl :=
   (.func {
   name := "elem"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "t", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
   body := (some [
-(.unsupported "statement *ast.SwitchStmt"),
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32, 69, 108, 101, 109, 32, 111, 102, 32, 105, 110, 118, 97, 108, 105, 100, 32, 116, 121, 112, 101, 32]) }) (.call (.ident "stringFor" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .string)]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .string), mode := .value }) { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+(.switch none (some (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 5) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value })) [(.mk (some [(.ident "Array" (.const "reflect" (.named "reflect" "Kind" []) (.int (17))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (17)) }), (.ident "Chan" (.const "reflect" (.named "reflect" "Kind" []) (.int (18))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (18)) }), (.ident "Map" (.const "reflect" (.named "reflect" "Kind" []) (.int (21))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (21)) }), (.ident "Pointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) }), (.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) })]) [(true, true), (true, true), (true, true), (true, true), (true, true)] [
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 5) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])])]),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32, 69, 108, 101, 109, 32, 111, 102, 32, 105, 110, 118, 97, 108, 105, 100, 32, 116, 121, 112, 101, 32]) }) (.call (.ident "stringFor" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .string)]), mode := .value }) [(.ident "t" (.localVar false 5) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "type.go:402:1" })
 
 def decl15 : Decl :=
-  (.unsupported "method Elem" "type.go:410:1")
+  (.func {
+  name := "Elem"
+  recv := (some { name := "t", ty := (.named "reflect" "rtype" []), typeName := "rtype" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "reflect" "Type" []) }]
+  body := (some [
+(.ret [(.call (.ident "toType" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.named "reflect" "Type" [])]), mode := .value }) [(.call (.ident "elem" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.fieldSel (.ident "t" (.localVar false 6) { ty := (.named "reflect" "rtype" []), mode := .variable }) "t" { kind := .fieldVal, recv := (.named "reflect" "rtype" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.named "reflect" "Type" []), mode := .value })])])
+  pos := "type.go:410:1" })
 
 def decl16 : Decl :=
-  (.unsupported "method String" "type.go:414:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "d", ty := (.named "reflect" "ChanDir" []), typeName := "ChanDir" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.switch none (some (.ident "d" (.localVar false 7) { ty := (.named "reflect" "ChanDir" []), mode := .variable })) [(.mk (some [(.ident "SendDir" (.const "reflect" (.named "reflect" "ChanDir" []) (.int (2))) { ty := (.named "reflect" "ChanDir" []), mode := .constant, val := some (.int (2)) })]) [(true, true)] [
+(.ret [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 104, 97, 110, 60, 45]) })])]), (.mk (some [(.ident "RecvDir" (.const "reflect" (.named "reflect" "ChanDir" []) (.int (1))) { ty := (.named "reflect" "ChanDir" []), mode := .constant, val := some (.int (1)) })]) [(true, true)] [
+(.ret [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [60, 45, 99, 104, 97, 110]) })])]), (.mk (some [(.ident "BothDir" (.const "reflect" (.named "reflect" "ChanDir" []) (.int (3))) { ty := (.named "reflect" "ChanDir" []), mode := .constant, val := some (.int (3)) })]) [(true, true)] [
+(.ret [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 104, 97, 110]) })])])]),
+(.ret [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [67, 104, 97, 110, 68, 105, 114]) }) (.call (.selector (.ident "strconv" (.pkgName "strconv") { ty := (.unsupported "invalid type"), mode := .novalue }) "Itoa" (.func "strconv" []) { ty := (.func [(.basic .int)] false [(.basic .string)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .int), mode := .typexpr }) [(.ident "d" (.localVar false 7) { ty := (.named "reflect" "ChanDir" []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value })])])
+  pos := "type.go:414:1" })
 
 def decl17 : Decl :=
   (.func {
   name := "TypeOf"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "i", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "reflect" "Type" []) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "i" (.localVar false) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "i" (.localVar false 8) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
-(.ret [(.call (.ident "toRType" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.named "reflect" "rtype" [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TokOf" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "i" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.named "reflect" "rtype" []), mode := .value })])])
+(.ret [(.call (.ident "toRType" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.named "reflect" "rtype" [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TokOf" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "i" (.localVar false 8) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.named "reflect" "rtype" []), mode := .value })])])
   pos := "type.go:428:1" })
 
 def decl18 : Decl :=
   (.func {
   name := "stringFor"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "t", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.ret [(.call (.unsupported "a field or method selector" { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value })])])
+(.ret [(.call (.fieldSel (.call (.ident "toRType" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.named "reflect" "rtype" [])]), mode := .value }) [(.ident "t" (.localVar false 9) { ty := (.interface [] []), mode := .variable })] false { ty := (.named "reflect" "rtype" []), mode := .value }) "String" { kind := .methodVal, recv := (.named "reflect" "rtype" []), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "rtype" } { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value })])])
   pos := "type.go:437:1" })
 
 def decl19 : Decl :=
   (.func {
   name := "toType"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "t", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "reflect" "Type" []) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "t" (.localVar false 10) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
-(.ret [(.call (.ident "toRType" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.named "reflect" "rtype" [])]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.named "reflect" "rtype" []), mode := .value })])])
+(.ret [(.call (.ident "toRType" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.named "reflect" "rtype" [])]), mode := .value }) [(.ident "t" (.localVar false 10) { ty := (.interface [] []), mode := .variable })] false { ty := (.named "reflect" "rtype" []), mode := .value })])])
   pos := "type.go:446:1" })
 
 def decl20 : Decl :=
   (.func {
   name := "isDirectIface"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "t", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.unsupported "statement *ast.SwitchStmt"),
+(.switch none (some (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 11) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value })) [(.mk (some [(.ident "Pointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) }), (.ident "Chan" (.const "reflect" (.named "reflect" "Kind" []) (.int (18))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (18)) }), (.ident "Map" (.const "reflect" (.named "reflect" "Kind" []) (.int (21))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (21)) }), (.ident "Func" (.const "reflect" (.named "reflect" "Kind" []) (.int (19))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (19)) }), (.ident "UnsafePointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (26))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (26)) })]) [(true, true), (true, true), (true, true), (true, true), (true, true)] [
+(.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.mk (some [(.ident "Array" (.const "reflect" (.named "reflect" "Kind" []) (.int (17))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (17)) })]) [(true, true)] [
+(.ret [(.binary .land (.binary .eql (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 11) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .bool), mode := .value }) (.call (.ident "isDirectIface" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 11) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])]), (.mk (some [(.ident "Struct" (.const "reflect" (.named "reflect" "Kind" []) (.int (25))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (25)) })]) [(true, true)] [
+(.define [(.ident "n" (.localVar true 12) { ty := (.basic .int), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeNumField" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 11) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
+(.ifS none (.binary .lor (.binary .eql (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value }) (.unary .not (.call (.ident "isDirectIface" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeFieldType" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.basic .int)] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 11) { ty := (.interface [] []), mode := .variable }), (.binary .sub (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
+(.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
+(.forS (some (.define [(.ident "i" (.localVar true 13) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false 13) { ty := (.basic .int), mode := .variable }) (.binary .sub (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 13) { ty := (.basic .int), mode := .variable }) true)) [
+(.ifS none (.unary .not (.call (.ident "isZeroSize" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeFieldType" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.basic .int)] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 11) { ty := (.interface [] []), mode := .variable }), (.ident "i" (.localVar false 13) { ty := (.basic .int), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none)]),
+(.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])]),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])
   pos := "type.go:460:1" })
 
 def decl21 : Decl :=
   (.func {
   name := "isZeroSize"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "t", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.unsupported "statement *ast.SwitchStmt"),
+(.switch none (some (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 14) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value })) [(.mk (some [(.ident "Array" (.const "reflect" (.named "reflect" "Kind" []) (.int (17))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (17)) })]) [(true, true)] [
+(.ret [(.binary .lor (.binary .eql (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 14) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value }) (.call (.ident "isZeroSize" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 14) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])]), (.mk (some [(.ident "Struct" (.const "reflect" (.named "reflect" "Kind" []) (.int (25))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (25)) })]) [(true, true)] [
+(.forS (some (.define [(.ident "i" (.localVar true 15) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false 15) { ty := (.basic .int), mode := .variable }) (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeNumField" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 14) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 15) { ty := (.basic .int), mode := .variable }) true)) [
+(.ifS none (.unary .not (.call (.ident "isZeroSize" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeFieldType" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.basic .int)] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 14) { ty := (.interface [] []), mode := .variable }), (.ident "i" (.localVar false 15) { ty := (.basic .int), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none)]),
+(.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])]),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])
   pos := "type.go:483:1" })
 
 def decl22 : Decl :=
   (.func {
   name := "implements"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "T", ty := (.interface [] []) }, { name := "V", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ifS none (.binary .neq (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "T" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .neq (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "T" (.localVar false 16) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
-(.ifS none (.binary .eql (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "V" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "V" (.localVar false 17) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "AssertOk" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "T" (.localVar false) { ty := (.interface [] []), mode := .variable }), (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Alloc" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "V" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .bool), mode := .value })])])
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "AssertOk" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "T" (.localVar false 16) { ty := (.interface [] []), mode := .variable }), (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Alloc" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "V" (.localVar false 17) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .bool), mode := .value })])])
   pos := "type.go:504:1" })
 
 def decl23 : Decl :=
   (.func {
   name := "directlyAssignable"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "T", ty := (.interface [] []) }, { name := "V", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "T" (.localVar false) { ty := (.interface [] []), mode := .variable }) (.ident "V" (.localVar false) { ty := (.interface [] []), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ifS none (.call (.ident "tokIdent" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "T" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "T" (.localVar false 18) { ty := (.interface [] []), mode := .variable }) (.ident "V" (.localVar false 19) { ty := (.interface [] []), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.call (.ident "tokIdent" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "T" (.localVar false 18) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none),
 (.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] none),
-(.define [(.ident "kind" (.localVar true) { ty := (.named "reflect" "Kind" []), mode := .novalue })] [(.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "T" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value })]),
-(.ifS none (.binary .lor (.binary .land (.call (.ident "isDefined" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "T" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) (.call (.ident "isDefined" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "V" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) (.binary .neq (.ident "kind" (.localVar false) { ty := (.named "reflect" "Kind" []), mode := .variable }) (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "V" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value }) { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.define [(.ident "kind" (.localVar true 20) { ty := (.named "reflect" "Kind" []), mode := .novalue })] [(.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "T" (.localVar false 18) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value })]),
+(.ifS none (.binary .lor (.binary .land (.call (.ident "isDefined" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "T" (.localVar false 18) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) (.call (.ident "isDefined" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "V" (.localVar false 19) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) (.binary .neq (.ident "kind" (.localVar false 20) { ty := (.named "reflect" "Kind" []), mode := .variable }) (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "V" (.localVar false 19) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
-(.unsupported "statement *ast.SwitchStmt"),
-(.ifS none (.binary .neq (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeUnderlying" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "T" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value }) (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeUnderlying" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "V" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.switch none (some (.ident "kind" (.localVar false 20) { ty := (.named "reflect" "Kind" []), mode := .variable })) [(.mk (some [(.ident "Chan" (.const "reflect" (.named "reflect" "Kind" []) (.int (18))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (18)) }), (.ident "Func" (.const "reflect" (.named "reflect" "Kind" []) (.int (19))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (19)) }), (.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) }), (.ident "Struct" (.const "reflect" (.named "reflect" "Kind" []) (.int (25))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (25)) })]) [(true, true), (true, true), (true, true), (true, true)] [
+(.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])]),
+(.ifS none (.binary .neq (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeUnderlying" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "T" (.localVar false 18) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value }) (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeUnderlying" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "V" (.localVar false 19) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
 (.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 114, 101, 97, 99, 104, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))])
@@ -182,27 +282,32 @@ def decl23 : Decl :=
 def decl24 : Decl :=
   (.func {
   name := "isDefined"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "t", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ifS none (.unary .not (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeIdentByName" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.unary .not (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeIdentByName" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "t" (.localVar false 21) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
-(.ret [(.binary .lor (.binary .neq (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Pointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) }) { ty := (.basic .bool), mode := .value }) (.binary .neq (.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable }) (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "PtrTok" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value }) { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value })])])
+(.ret [(.binary .lor (.binary .neq (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 21) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Pointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) }) true true { ty := (.basic .bool), mode := .value }) (.binary .neq (.ident "t" (.localVar false 21) { ty := (.interface [] []), mode := .variable }) (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "PtrTok" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 21) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
   pos := "type.go:561:1" })
 
 def decl25 : Decl :=
   (.func {
   name := "tokIdent"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "t", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ifS none (.binary .lor (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeIdentByName" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) (.binary .eql (.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable }) (.call (.typeExpr { ty := (.interface [] []), mode := .typexpr }) [(.call (.typeExpr { ty := (.pointer (.interface [] [])), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.pointer (.interface [] [])), mode := .value })] false { ty := (.interface [] []), mode := .value }) { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.binary .lor (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeIdentByName" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "t" (.localVar false 22) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) (.binary .eql (.ident "t" (.localVar false 22) { ty := (.interface [] []), mode := .variable }) (.call (.typeExpr { ty := (.interface [] []), mode := .typexpr }) [(.call (.typeExpr { ty := (.pointer (.interface [] [])), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.pointer (.interface [] [])), mode := .value })] false { ty := (.interface [] []), mode := .value }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none),
-(.unsupported "statement *ast.SwitchStmt"),
+(.switch none (some (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 22) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value })) [(.mk (some [(.ident "Pointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) }), (.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) }), (.ident "Array" (.const "reflect" (.named "reflect" "Kind" []) (.int (17))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (17)) })]) [(true, true), (true, true), (true, true)] [
+(.ret [(.binary .land (.binary .eql (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeUnderlying" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 22) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value }) (.ident "t" (.localVar false 22) { ty := (.interface [] []), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.call (.ident "tokIdent" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 22) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])]),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])
   pos := "type.go:574:1" })
 
@@ -210,52 +315,52 @@ def decl26 : Decl :=
   (.unsupported "not translated (goose config): DeepEqual" "unmodelled.go:21:1")
 
 def decl27 : Decl :=
-  (.unsupported "method Seq" "unmodelled.go:28:1")
+  (.unsupported "not translated (goose config): Seq" "unmodelled.go:28:1")
 
 def decl28 : Decl :=
-  (.unsupported "method Seq2" "unmodelled.go:33:1")
+  (.unsupported "not translated (goose config): Seq2" "unmodelled.go:33:1")
 
 def decl29 : Decl :=
   (.unsupported "not translated (goose config): MakeFunc" "unmodelled.go:40:1")
 
 def decl30 : Decl :=
-  (.unsupported "method Key" "unmodelled.go:47:1")
+  (.unsupported "not translated (goose config): Key" "unmodelled.go:47:1")
 
 def decl31 : Decl :=
   (.unsupported "not translated (goose config): MapOf" "unmodelled.go:52:1")
 
 def decl32 : Decl :=
-  (.unsupported "method MapIndex" "unmodelled.go:57:1")
+  (.unsupported "not translated (goose config): MapIndex" "unmodelled.go:57:1")
 
 def decl33 : Decl :=
-  (.unsupported "method MapKeys" "unmodelled.go:62:1")
+  (.unsupported "not translated (goose config): MapKeys" "unmodelled.go:62:1")
 
 def decl34 : Decl :=
   (.unsupported "type declaration" "unmodelled.go:67:1")
 
 def decl35 : Decl :=
-  (.unsupported "method Key" "unmodelled.go:69:1")
+  (.unsupported "not translated (goose config): Key" "unmodelled.go:69:1")
 
 def decl36 : Decl :=
-  (.unsupported "method SetIterKey" "unmodelled.go:74:1")
+  (.unsupported "not translated (goose config): SetIterKey" "unmodelled.go:74:1")
 
 def decl37 : Decl :=
-  (.unsupported "method Value" "unmodelled.go:78:1")
+  (.unsupported "not translated (goose config): Value" "unmodelled.go:78:1")
 
 def decl38 : Decl :=
-  (.unsupported "method SetIterValue" "unmodelled.go:83:1")
+  (.unsupported "not translated (goose config): SetIterValue" "unmodelled.go:83:1")
 
 def decl39 : Decl :=
-  (.unsupported "method Next" "unmodelled.go:87:1")
+  (.unsupported "not translated (goose config): Next" "unmodelled.go:87:1")
 
 def decl40 : Decl :=
-  (.unsupported "method Reset" "unmodelled.go:92:1")
+  (.unsupported "not translated (goose config): Reset" "unmodelled.go:92:1")
 
 def decl41 : Decl :=
-  (.unsupported "method MapRange" "unmodelled.go:96:1")
+  (.unsupported "not translated (goose config): MapRange" "unmodelled.go:96:1")
 
 def decl42 : Decl :=
-  (.unsupported "method SetMapIndex" "unmodelled.go:101:1")
+  (.unsupported "not translated (goose config): SetMapIndex" "unmodelled.go:101:1")
 
 def decl43 : Decl :=
   (.unsupported "not translated (goose config): Swapper" "unmodelled.go:107:1")
@@ -264,118 +369,118 @@ def decl44 : Decl :=
   (.unsupported "type declaration" "unmodelled.go:114:1")
 
 def decl45 : Decl :=
-  (.unsupported "method IsExported" "unmodelled.go:130:1")
+  (.unsupported "not translated (goose config): IsExported" "unmodelled.go:130:1")
 
 def decl46 : Decl :=
-  (.unsupported "method String" "unmodelled.go:135:1")
+  (.unsupported "not translated (goose config): String" "unmodelled.go:135:1")
 
 def decl47 : Decl :=
-  (.unsupported "method Size" "unmodelled.go:140:1")
+  (.unsupported "not translated (goose config): Size" "unmodelled.go:140:1")
 
 def decl48 : Decl :=
-  (.unsupported "method Bits" "unmodelled.go:145:1")
+  (.unsupported "not translated (goose config): Bits" "unmodelled.go:145:1")
 
 def decl49 : Decl :=
-  (.unsupported "method Align" "unmodelled.go:150:1")
+  (.unsupported "not translated (goose config): Align" "unmodelled.go:150:1")
 
 def decl50 : Decl :=
-  (.unsupported "method FieldAlign" "unmodelled.go:155:1")
+  (.unsupported "not translated (goose config): FieldAlign" "unmodelled.go:155:1")
 
 def decl51 : Decl :=
-  (.unsupported "method NumMethod" "unmodelled.go:160:1")
+  (.unsupported "not translated (goose config): NumMethod" "unmodelled.go:160:1")
 
 def decl52 : Decl :=
-  (.unsupported "method Method" "unmodelled.go:165:1")
+  (.unsupported "not translated (goose config): Method" "unmodelled.go:165:1")
 
 def decl53 : Decl :=
-  (.unsupported "method MethodByName" "unmodelled.go:170:1")
+  (.unsupported "not translated (goose config): MethodByName" "unmodelled.go:170:1")
 
 def decl54 : Decl :=
-  (.unsupported "method PkgPath" "unmodelled.go:175:1")
+  (.unsupported "not translated (goose config): PkgPath" "unmodelled.go:175:1")
 
 def decl55 : Decl :=
-  (.unsupported "method Name" "unmodelled.go:180:1")
+  (.unsupported "not translated (goose config): Name" "unmodelled.go:180:1")
 
 def decl56 : Decl :=
-  (.unsupported "method ChanDir" "unmodelled.go:185:1")
+  (.unsupported "not translated (goose config): ChanDir" "unmodelled.go:185:1")
 
 def decl57 : Decl :=
-  (.unsupported "method Field" "unmodelled.go:190:1")
+  (.unsupported "not translated (goose config): Field" "unmodelled.go:190:1")
 
 def decl58 : Decl :=
-  (.unsupported "method FieldByIndex" "unmodelled.go:195:1")
+  (.unsupported "not translated (goose config): FieldByIndex" "unmodelled.go:195:1")
 
 def decl59 : Decl :=
-  (.unsupported "method FieldByName" "unmodelled.go:200:1")
+  (.unsupported "not translated (goose config): FieldByName" "unmodelled.go:200:1")
 
 def decl60 : Decl :=
-  (.unsupported "method FieldByNameFunc" "unmodelled.go:205:1")
+  (.unsupported "not translated (goose config): FieldByNameFunc" "unmodelled.go:205:1")
 
 def decl61 : Decl :=
-  (.unsupported "method Len" "unmodelled.go:210:1")
+  (.unsupported "not translated (goose config): Len" "unmodelled.go:210:1")
 
 def decl62 : Decl :=
-  (.unsupported "method NumField" "unmodelled.go:215:1")
+  (.unsupported "not translated (goose config): NumField" "unmodelled.go:215:1")
 
 def decl63 : Decl :=
-  (.unsupported "method In" "unmodelled.go:220:1")
+  (.unsupported "not translated (goose config): In" "unmodelled.go:220:1")
 
 def decl64 : Decl :=
-  (.unsupported "method NumIn" "unmodelled.go:225:1")
+  (.unsupported "not translated (goose config): NumIn" "unmodelled.go:225:1")
 
 def decl65 : Decl :=
-  (.unsupported "method NumOut" "unmodelled.go:230:1")
+  (.unsupported "not translated (goose config): NumOut" "unmodelled.go:230:1")
 
 def decl66 : Decl :=
-  (.unsupported "method Out" "unmodelled.go:235:1")
+  (.unsupported "not translated (goose config): Out" "unmodelled.go:235:1")
 
 def decl67 : Decl :=
-  (.unsupported "method IsVariadic" "unmodelled.go:240:1")
+  (.unsupported "not translated (goose config): IsVariadic" "unmodelled.go:240:1")
 
 def decl68 : Decl :=
-  (.unsupported "method OverflowComplex" "unmodelled.go:245:1")
+  (.unsupported "not translated (goose config): OverflowComplex" "unmodelled.go:245:1")
 
 def decl69 : Decl :=
-  (.unsupported "method OverflowFloat" "unmodelled.go:250:1")
+  (.unsupported "not translated (goose config): OverflowFloat" "unmodelled.go:250:1")
 
 def decl70 : Decl :=
-  (.unsupported "method OverflowInt" "unmodelled.go:255:1")
+  (.unsupported "not translated (goose config): OverflowInt" "unmodelled.go:255:1")
 
 def decl71 : Decl :=
-  (.unsupported "method OverflowUint" "unmodelled.go:260:1")
+  (.unsupported "not translated (goose config): OverflowUint" "unmodelled.go:260:1")
 
 def decl72 : Decl :=
-  (.unsupported "method CanSeq" "unmodelled.go:265:1")
+  (.unsupported "not translated (goose config): CanSeq" "unmodelled.go:265:1")
 
 def decl73 : Decl :=
-  (.unsupported "method CanSeq2" "unmodelled.go:270:1")
+  (.unsupported "not translated (goose config): CanSeq2" "unmodelled.go:270:1")
 
 def decl74 : Decl :=
-  (.unsupported "method Fields" "unmodelled.go:275:1")
+  (.unsupported "not translated (goose config): Fields" "unmodelled.go:275:1")
 
 def decl75 : Decl :=
-  (.unsupported "method Methods" "unmodelled.go:280:1")
+  (.unsupported "not translated (goose config): Methods" "unmodelled.go:280:1")
 
 def decl76 : Decl :=
-  (.unsupported "method Ins" "unmodelled.go:285:1")
+  (.unsupported "not translated (goose config): Ins" "unmodelled.go:285:1")
 
 def decl77 : Decl :=
-  (.unsupported "method Outs" "unmodelled.go:290:1")
+  (.unsupported "not translated (goose config): Outs" "unmodelled.go:290:1")
 
 def decl78 : Decl :=
   (.unsupported "type declaration" "unmodelled.go:295:1")
 
 def decl79 : Decl :=
-  (.unsupported "method IsExported" "unmodelled.go:311:1")
+  (.unsupported "not translated (goose config): IsExported" "unmodelled.go:311:1")
 
 def decl80 : Decl :=
   (.unsupported "type declaration" "unmodelled.go:316:1")
 
 def decl81 : Decl :=
-  (.unsupported "method Get" "unmodelled.go:318:1")
+  (.unsupported "not translated (goose config): Get" "unmodelled.go:318:1")
 
 def decl82 : Decl :=
-  (.unsupported "method Lookup" "unmodelled.go:323:1")
+  (.unsupported "not translated (goose config): Lookup" "unmodelled.go:323:1")
 
 def decl83 : Decl :=
   (.unsupported "not translated (goose config): TypeFor" "unmodelled.go:328:1")
@@ -387,16 +492,16 @@ def decl85 : Decl :=
   (.unsupported "not translated (goose config): PointerTo" "unmodelled.go:338:1")
 
 def decl86 : Decl :=
-  (.unsupported "method Implements" "unmodelled.go:343:1")
+  (.unsupported "not translated (goose config): Implements" "unmodelled.go:343:1")
 
 def decl87 : Decl :=
-  (.unsupported "method AssignableTo" "unmodelled.go:348:1")
+  (.unsupported "not translated (goose config): AssignableTo" "unmodelled.go:348:1")
 
 def decl88 : Decl :=
-  (.unsupported "method ConvertibleTo" "unmodelled.go:353:1")
+  (.unsupported "not translated (goose config): ConvertibleTo" "unmodelled.go:353:1")
 
 def decl89 : Decl :=
-  (.unsupported "method Comparable" "unmodelled.go:358:1")
+  (.unsupported "not translated (goose config): Comparable" "unmodelled.go:358:1")
 
 def decl90 : Decl :=
   (.unsupported "not translated (goose config): ChanOf" "unmodelled.go:363:1")
@@ -414,160 +519,160 @@ def decl94 : Decl :=
   (.unsupported "not translated (goose config): ArrayOf" "unmodelled.go:383:1")
 
 def decl95 : Decl :=
-  (.unsupported "method Addr" "unmodelled.go:390:1")
+  (.unsupported "not translated (goose config): Addr" "unmodelled.go:390:1")
 
 def decl96 : Decl :=
-  (.unsupported "method Bool" "unmodelled.go:395:1")
+  (.unsupported "not translated (goose config): Bool" "unmodelled.go:395:1")
 
 def decl97 : Decl :=
-  (.unsupported "method Bytes" "unmodelled.go:400:1")
+  (.unsupported "not translated (goose config): Bytes" "unmodelled.go:400:1")
 
 def decl98 : Decl :=
-  (.unsupported "method Call" "unmodelled.go:405:1")
+  (.unsupported "not translated (goose config): Call" "unmodelled.go:405:1")
 
 def decl99 : Decl :=
-  (.unsupported "method CallSlice" "unmodelled.go:410:1")
+  (.unsupported "not translated (goose config): CallSlice" "unmodelled.go:410:1")
 
 def decl100 : Decl :=
-  (.unsupported "method Close" "unmodelled.go:415:1")
+  (.unsupported "not translated (goose config): Close" "unmodelled.go:415:1")
 
 def decl101 : Decl :=
-  (.unsupported "method CanComplex" "unmodelled.go:419:1")
+  (.unsupported "not translated (goose config): CanComplex" "unmodelled.go:419:1")
 
 def decl102 : Decl :=
-  (.unsupported "method Complex" "unmodelled.go:424:1")
+  (.unsupported "not translated (goose config): Complex" "unmodelled.go:424:1")
 
 def decl103 : Decl :=
-  (.unsupported "method Field" "unmodelled.go:429:1")
+  (.unsupported "not translated (goose config): Field" "unmodelled.go:429:1")
 
 def decl104 : Decl :=
-  (.unsupported "method FieldByIndex" "unmodelled.go:434:1")
+  (.unsupported "not translated (goose config): FieldByIndex" "unmodelled.go:434:1")
 
 def decl105 : Decl :=
-  (.unsupported "method FieldByIndexErr" "unmodelled.go:439:1")
+  (.unsupported "not translated (goose config): FieldByIndexErr" "unmodelled.go:439:1")
 
 def decl106 : Decl :=
-  (.unsupported "method FieldByName" "unmodelled.go:444:1")
+  (.unsupported "not translated (goose config): FieldByName" "unmodelled.go:444:1")
 
 def decl107 : Decl :=
-  (.unsupported "method FieldByNameFunc" "unmodelled.go:449:1")
+  (.unsupported "not translated (goose config): FieldByNameFunc" "unmodelled.go:449:1")
 
 def decl108 : Decl :=
-  (.unsupported "method CanFloat" "unmodelled.go:454:1")
+  (.unsupported "not translated (goose config): CanFloat" "unmodelled.go:454:1")
 
 def decl109 : Decl :=
-  (.unsupported "method Float" "unmodelled.go:459:1")
+  (.unsupported "not translated (goose config): Float" "unmodelled.go:459:1")
 
 def decl110 : Decl :=
-  (.unsupported "method CanInt" "unmodelled.go:464:1")
+  (.unsupported "not translated (goose config): CanInt" "unmodelled.go:464:1")
 
 def decl111 : Decl :=
-  (.unsupported "method Int" "unmodelled.go:469:1")
+  (.unsupported "not translated (goose config): Int" "unmodelled.go:469:1")
 
 def decl112 : Decl :=
   (.unsupported "not translated (goose config): TypeAssert" "unmodelled.go:474:1")
 
 def decl113 : Decl :=
-  (.unsupported "method InterfaceData" "unmodelled.go:479:1")
+  (.unsupported "not translated (goose config): InterfaceData" "unmodelled.go:479:1")
 
 def decl114 : Decl :=
-  (.unsupported "method IsZero" "unmodelled.go:484:1")
+  (.unsupported "not translated (goose config): IsZero" "unmodelled.go:484:1")
 
 def decl115 : Decl :=
-  (.unsupported "method SetZero" "unmodelled.go:489:1")
+  (.unsupported "not translated (goose config): SetZero" "unmodelled.go:489:1")
 
 def decl116 : Decl :=
-  (.unsupported "method Method" "unmodelled.go:493:1")
+  (.unsupported "not translated (goose config): Method" "unmodelled.go:493:1")
 
 def decl117 : Decl :=
-  (.unsupported "method NumMethod" "unmodelled.go:498:1")
+  (.unsupported "not translated (goose config): NumMethod" "unmodelled.go:498:1")
 
 def decl118 : Decl :=
-  (.unsupported "method MethodByName" "unmodelled.go:503:1")
+  (.unsupported "not translated (goose config): MethodByName" "unmodelled.go:503:1")
 
 def decl119 : Decl :=
-  (.unsupported "method NumField" "unmodelled.go:508:1")
+  (.unsupported "not translated (goose config): NumField" "unmodelled.go:508:1")
 
 def decl120 : Decl :=
-  (.unsupported "method OverflowComplex" "unmodelled.go:513:1")
+  (.unsupported "not translated (goose config): OverflowComplex" "unmodelled.go:513:1")
 
 def decl121 : Decl :=
-  (.unsupported "method OverflowFloat" "unmodelled.go:518:1")
+  (.unsupported "not translated (goose config): OverflowFloat" "unmodelled.go:518:1")
 
 def decl122 : Decl :=
-  (.unsupported "method OverflowInt" "unmodelled.go:523:1")
+  (.unsupported "not translated (goose config): OverflowInt" "unmodelled.go:523:1")
 
 def decl123 : Decl :=
-  (.unsupported "method OverflowUint" "unmodelled.go:528:1")
+  (.unsupported "not translated (goose config): OverflowUint" "unmodelled.go:528:1")
 
 def decl124 : Decl :=
-  (.unsupported "method Pointer" "unmodelled.go:533:1")
+  (.unsupported "not translated (goose config): Pointer" "unmodelled.go:533:1")
 
 def decl125 : Decl :=
-  (.unsupported "method Recv" "unmodelled.go:538:1")
+  (.unsupported "not translated (goose config): Recv" "unmodelled.go:538:1")
 
 def decl126 : Decl :=
-  (.unsupported "method Send" "unmodelled.go:543:1")
+  (.unsupported "not translated (goose config): Send" "unmodelled.go:543:1")
 
 def decl127 : Decl :=
-  (.unsupported "method SetBool" "unmodelled.go:547:1")
+  (.unsupported "not translated (goose config): SetBool" "unmodelled.go:547:1")
 
 def decl128 : Decl :=
-  (.unsupported "method SetBytes" "unmodelled.go:551:1")
+  (.unsupported "not translated (goose config): SetBytes" "unmodelled.go:551:1")
 
 def decl129 : Decl :=
-  (.unsupported "method SetComplex" "unmodelled.go:555:1")
+  (.unsupported "not translated (goose config): SetComplex" "unmodelled.go:555:1")
 
 def decl130 : Decl :=
-  (.unsupported "method SetFloat" "unmodelled.go:559:1")
+  (.unsupported "not translated (goose config): SetFloat" "unmodelled.go:559:1")
 
 def decl131 : Decl :=
-  (.unsupported "method SetInt" "unmodelled.go:563:1")
+  (.unsupported "not translated (goose config): SetInt" "unmodelled.go:563:1")
 
 def decl132 : Decl :=
-  (.unsupported "method SetCap" "unmodelled.go:567:1")
+  (.unsupported "not translated (goose config): SetCap" "unmodelled.go:567:1")
 
 def decl133 : Decl :=
-  (.unsupported "method SetUint" "unmodelled.go:571:1")
+  (.unsupported "not translated (goose config): SetUint" "unmodelled.go:571:1")
 
 def decl134 : Decl :=
-  (.unsupported "method SetPointer" "unmodelled.go:575:1")
+  (.unsupported "not translated (goose config): SetPointer" "unmodelled.go:575:1")
 
 def decl135 : Decl :=
-  (.unsupported "method SetString" "unmodelled.go:579:1")
+  (.unsupported "not translated (goose config): SetString" "unmodelled.go:579:1")
 
 def decl136 : Decl :=
-  (.unsupported "method Slice" "unmodelled.go:583:1")
+  (.unsupported "not translated (goose config): Slice" "unmodelled.go:583:1")
 
 def decl137 : Decl :=
-  (.unsupported "method Slice3" "unmodelled.go:588:1")
+  (.unsupported "not translated (goose config): Slice3" "unmodelled.go:588:1")
 
 def decl138 : Decl :=
-  (.unsupported "method String" "unmodelled.go:593:1")
+  (.unsupported "not translated (goose config): String" "unmodelled.go:593:1")
 
 def decl139 : Decl :=
-  (.unsupported "method TryRecv" "unmodelled.go:598:1")
+  (.unsupported "not translated (goose config): TryRecv" "unmodelled.go:598:1")
 
 def decl140 : Decl :=
-  (.unsupported "method TrySend" "unmodelled.go:603:1")
+  (.unsupported "not translated (goose config): TrySend" "unmodelled.go:603:1")
 
 def decl141 : Decl :=
-  (.unsupported "method CanUint" "unmodelled.go:608:1")
+  (.unsupported "not translated (goose config): CanUint" "unmodelled.go:608:1")
 
 def decl142 : Decl :=
-  (.unsupported "method Uint" "unmodelled.go:613:1")
+  (.unsupported "not translated (goose config): Uint" "unmodelled.go:613:1")
 
 def decl143 : Decl :=
-  (.unsupported "method UnsafeAddr" "unmodelled.go:618:1")
+  (.unsupported "not translated (goose config): UnsafeAddr" "unmodelled.go:618:1")
 
 def decl144 : Decl :=
-  (.unsupported "method UnsafePointer" "unmodelled.go:623:1")
+  (.unsupported "not translated (goose config): UnsafePointer" "unmodelled.go:623:1")
 
 def decl145 : Decl :=
-  (.unsupported "method Fields" "unmodelled.go:628:1")
+  (.unsupported "not translated (goose config): Fields" "unmodelled.go:628:1")
 
 def decl146 : Decl :=
-  (.unsupported "method Methods" "unmodelled.go:633:1")
+  (.unsupported "not translated (goose config): Methods" "unmodelled.go:633:1")
 
 def decl147 : Decl :=
   (.unsupported "type declaration" "unmodelled.go:638:1")
@@ -576,7 +681,7 @@ def decl148 : Decl :=
   (.unsupported "type declaration" "unmodelled.go:643:1")
 
 def decl149 : Decl :=
-  (.unsupported "method Clear" "unmodelled.go:649:1")
+  (.unsupported "not translated (goose config): Clear" "unmodelled.go:649:1")
 
 def decl150 : Decl :=
   (.unsupported "not translated (goose config): AppendSlice" "unmodelled.go:653:1")
@@ -612,16 +717,16 @@ def decl160 : Decl :=
   (.unsupported "not translated (goose config): NewAt" "unmodelled.go:703:1")
 
 def decl161 : Decl :=
-  (.unsupported "method Convert" "unmodelled.go:708:1")
+  (.unsupported "not translated (goose config): Convert" "unmodelled.go:708:1")
 
 def decl162 : Decl :=
-  (.unsupported "method CanConvert" "unmodelled.go:713:1")
+  (.unsupported "not translated (goose config): CanConvert" "unmodelled.go:713:1")
 
 def decl163 : Decl :=
-  (.unsupported "method Comparable" "unmodelled.go:718:1")
+  (.unsupported "not translated (goose config): Comparable" "unmodelled.go:718:1")
 
 def decl164 : Decl :=
-  (.unsupported "method Equal" "unmodelled.go:723:1")
+  (.unsupported "not translated (goose config): Equal" "unmodelled.go:723:1")
 
 def decl165 : Decl :=
   (.unsupported "not translated (goose config): VisibleFields" "unmodelled.go:730:1")
@@ -636,297 +741,765 @@ def decl168 : Decl :=
   (.unsupported "const declaration" "value.go:72:1")
 
 def decl169 : Decl :=
-  (.unsupported "method kind" "value.go:84:1")
+  (.func {
+  name := "kind"
+  recv := (some { name := "f", ty := (.named "reflect" "flag" []), typeName := "flag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "reflect" "Kind" []) }]
+  body := (some [
+(.ret [(.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.binary .and (.ident "f" (.localVar false 23) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagKindMask" (.const "reflect" (.named "reflect" "flag" []) (.int (31))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (31)) }) true true { ty := (.named "reflect" "flag" []), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value })])])
+  pos := "value.go:84:1" })
 
 def decl170 : Decl :=
-  (.unsupported "method ro" "value.go:88:1")
+  (.func {
+  name := "ro"
+  recv := (some { name := "f", ty := (.named "reflect" "flag" []), typeName := "flag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "reflect" "flag" []) }]
+  body := (some [
+(.ifS none (.binary .neq (.binary .and (.ident "f" (.localVar false 24) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagRO" (.const "reflect" (.named "reflect" "flag" []) (.int (96))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (96)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "flagStickyRO" (.const "reflect" (.named "reflect" "flag" []) (.int (32))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (32)) })])] none),
+(.ret [(.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) })])])
+  pos := "value.go:88:1" })
 
 def decl171 : Decl :=
-  (.unsupported "method typ" "value.go:100:1")
+  (.func {
+  name := "typ"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.interface [] []) }]
+  body := (some [
+(.ret [(.fieldSel (.ident "v" (.localVar false 25) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ_" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })])])
+  pos := "value.go:100:1" })
 
 def decl172 : Decl :=
   (.func {
   name := "packEface"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "v", ty := (.named "reflect" "Value" []) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
   body := (some [
-(.ret [(.call (.ident "packEfaceData" (.func "reflect" []) { ty := (.func [(.named "reflect" "Value" [])] false [(.interface [] [])]), mode := .value }) [(.ident "v" (.localVar false) { ty := (.named "reflect" "Value" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])])
+(.ret [(.call (.ident "packEfaceData" (.func "reflect" []) { ty := (.func [(.named "reflect" "Value" [])] false [(.interface [] [])]), mode := .value }) [(.ident "v" (.localVar false 26) { ty := (.named "reflect" "Value" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])])
   pos := "value.go:105:1" })
 
 def decl173 : Decl :=
   (.func {
   name := "packEfaceData"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "v", ty := (.named "reflect" "Value" []) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
   body := (some [
-(.define [(.ident "t" (.localVar true) { ty := (.interface [] []), mode := .novalue })] [(.call (.unsupported "a field or method selector" { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })]),
-(.unsupported "statement *ast.SwitchStmt")])
+(.define [(.ident "t" (.localVar true 27) { ty := (.interface [] []), mode := .novalue })] [(.call (.fieldSel (.ident "v" (.localVar false 28) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })]),
+(.switch none none [(.mk (some [(.unary .not (.call (.ident "isDirectIface" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "t" (.localVar false 27) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ifS none (.binary .eql (.binary .and (.fieldSel (.ident "v" (.localVar false 28) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 97, 100, 32, 105, 110, 100, 105, 114]) })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.fieldSel (.ident "v" (.localVar false 28) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])]), (.mk (some [(.binary .neq (.binary .and (.fieldSel (.ident "v" (.localVar false 28) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.fieldSel (.ident "v" (.localVar false 28) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])]), (.mk none [] [
+(.ret [(.fieldSel (.ident "v" (.localVar false 28) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })])])])])
   pos := "value.go:114:1" })
 
 def decl174 : Decl :=
   (.func {
   name := "unpackEface"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "i", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "reflect" "Value" []) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "i" (.localVar false) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "reflect" "Value" []), mode := .value })])] none),
-(.define [(.ident "t" (.localVar true) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TokOf" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "i" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
-(.define [(.ident "f" (.localVar true) { ty := (.named "reflect" "flag" []), mode := .novalue })] [(.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "flag" []), mode := .value })]),
-(.ifS none (.unary .not (.call (.ident "isDirectIface" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
-(.assignOp .or (.ident "f" (.localVar false) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) })),
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "reflect" "Value" []), mode := .value })])] none),
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "reflect" "Value" []), mode := .value })])])
+(.ifS none (.binary .eql (.ident "i" (.localVar false 29) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.compositeLit true [] { ty := (.named "reflect" "Value" []), mode := .value })])] none),
+(.define [(.ident "t" (.localVar true 30) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TokOf" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "i" (.localVar false 29) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "f" (.localVar true 31) { ty := (.named "reflect" "flag" []), mode := .novalue })] [(.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 30) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "flag" []), mode := .value })]),
+(.ifS none (.unary .not (.call (.ident "isDirectIface" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "t" (.localVar false 30) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.assignOp .or (.ident "f" (.localVar false 31) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) true true),
+(.ret [(.compositeLit true [(.val (.ident "t" (.localVar false 30) { ty := (.interface [] []), mode := .variable })), (.val (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Box" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "i" (.localVar false 29) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })), (.val (.ident "f" (.localVar false 31) { ty := (.named "reflect" "flag" []), mode := .variable }))] { ty := (.named "reflect" "Value" []), mode := .value })])] none),
+(.ret [(.compositeLit true [(.val (.ident "t" (.localVar false 30) { ty := (.interface [] []), mode := .variable })), (.val (.ident "i" (.localVar false 29) { ty := (.interface [] []), mode := .variable })), (.val (.ident "f" (.localVar false 31) { ty := (.named "reflect" "flag" []), mode := .variable }))] { ty := (.named "reflect" "Value" []), mode := .value })])])
   pos := "value.go:136:1" })
 
 def decl175 : Decl :=
   (.unsupported "type declaration" "value.go:152:1")
 
 def decl176 : Decl :=
-  (.unsupported "method Error" "value.go:157:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "e", ty := (.pointer (.named "reflect" "ValueError" [])), typeName := "ValueError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ifS none (.binary .eql (.fieldSel (.ident "e" (.localVar false 32) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .variable }) "Kind" { kind := .fieldVal, recv := (.pointer (.named "reflect" "ValueError" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "Kind" []), mode := .variable }) (.basicLit { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.binary .add (.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32, 99, 97, 108, 108, 32, 111, 102, 32]) }) (.fieldSel (.ident "e" (.localVar false 32) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .variable }) "Method" { kind := .fieldVal, recv := (.pointer (.named "reflect" "ValueError" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32, 111, 110, 32, 122, 101, 114, 111, 32, 86, 97, 108, 117, 101]) }) true true { ty := (.basic .string), mode := .value })])] none),
+(.ret [(.binary .add (.binary .add (.binary .add (.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32, 99, 97, 108, 108, 32, 111, 102, 32]) }) (.fieldSel (.ident "e" (.localVar false 32) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .variable }) "Method" { kind := .fieldVal, recv := (.pointer (.named "reflect" "ValueError" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32, 111, 110, 32]) }) true true { ty := (.basic .string), mode := .value }) (.call (.fieldSel (.fieldSel (.ident "e" (.localVar false 32) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .variable }) "Kind" { kind := .fieldVal, recv := (.pointer (.named "reflect" "ValueError" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "Kind" []), mode := .variable }) "String" { kind := .methodVal, recv := (.named "reflect" "Kind" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Kind" } { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32, 86, 97, 108, 117, 101]) }) true true { ty := (.basic .string), mode := .value })])])
+  pos := "value.go:157:1" })
 
 def decl177 : Decl :=
   (.unsupported "not translated (goose config): valueMethodName" "value.go:169:1")
 
 def decl178 : Decl :=
-  (.unsupported "method mustBe" "value.go:180:1")
+  (.func {
+  name := "mustBe"
+  recv := (some { name := "f", ty := (.named "reflect" "flag" []), typeName := "flag" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "expected", ty := (.named "reflect" "Kind" []) }]
+  variadic := false
+  results := []
+  body := (some [
+(.ifS none (.binary .neq (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.binary .and (.ident "f" (.localVar false 33) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagKindMask" (.const "reflect" (.named "reflect" "flag" []) (.int (31))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (31)) }) true true { ty := (.named "reflect" "flag" []), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "expected" (.localVar false 34) { ty := (.named "reflect" "Kind" []), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.compositeLit true [(.val (.call (.ident "valueMethodName" (.func "reflect" []) { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value })), (.val (.call (.fieldSel (.ident "f" (.localVar false 33) { ty := (.named "reflect" "flag" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "flag" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }))] { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none)])
+  pos := "value.go:180:1" })
 
 def decl179 : Decl :=
-  (.unsupported "method mustBeExported" "value.go:189:1")
+  (.func {
+  name := "mustBeExported"
+  recv := (some { name := "f", ty := (.named "reflect" "flag" []), typeName := "flag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.ifS none (.binary .lor (.binary .eql (.ident "f" (.localVar false 35) { ty := (.named "reflect" "flag" []), mode := .variable }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .neq (.binary .and (.ident "f" (.localVar false 35) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagRO" (.const "reflect" (.named "reflect" "flag" []) (.int (96))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (96)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.fieldSel (.ident "f" (.localVar false 35) { ty := (.named "reflect" "flag" []), mode := .variable }) "mustBeExportedSlow" { kind := .methodVal, recv := (.named "reflect" "flag" []), index := [5], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] none)])
+  pos := "value.go:189:1" })
 
 def decl180 : Decl :=
-  (.unsupported "method mustBeExportedSlow" "value.go:195:1")
+  (.func {
+  name := "mustBeExportedSlow"
+  recv := (some { name := "f", ty := (.named "reflect" "flag" []), typeName := "flag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.ifS none (.binary .eql (.ident "f" (.localVar false 36) { ty := (.named "reflect" "flag" []), mode := .variable }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.compositeLit true [(.val (.call (.ident "valueMethodName" (.func "reflect" []) { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value })), (.val (.ident "Invalid" (.const "reflect" (.named "reflect" "Kind" []) (.int (0))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (0)) }))] { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ifS none (.binary .neq (.binary .and (.ident "f" (.localVar false 36) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagRO" (.const "reflect" (.named "reflect" "flag" []) (.int (96))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (96)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32]) }) (.call (.ident "valueMethodName" (.func "reflect" []) { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32, 117, 115, 105, 110, 103, 32, 118, 97, 108, 117, 101, 32, 111, 98, 116, 97, 105, 110, 101, 100, 32, 117, 115, 105, 110, 103, 32, 117, 110, 101, 120, 112, 111, 114, 116, 101, 100, 32, 102, 105, 101, 108, 100]) }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none)])
+  pos := "value.go:195:1" })
 
 def decl181 : Decl :=
-  (.unsupported "method mustBeAssignable" "value.go:207:1")
+  (.func {
+  name := "mustBeAssignable"
+  recv := (some { name := "f", ty := (.named "reflect" "flag" []), typeName := "flag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.ifS none (.binary .lor (.binary .neq (.binary .and (.ident "f" (.localVar false 37) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagRO" (.const "reflect" (.named "reflect" "flag" []) (.int (96))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (96)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.binary .and (.ident "f" (.localVar false 37) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagAddr" (.const "reflect" (.named "reflect" "flag" []) (.int (256))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (256)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.fieldSel (.ident "f" (.localVar false 37) { ty := (.named "reflect" "flag" []), mode := .variable }) "mustBeAssignableSlow" { kind := .methodVal, recv := (.named "reflect" "flag" []), index := [7], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] none)])
+  pos := "value.go:207:1" })
 
 def decl182 : Decl :=
-  (.unsupported "method mustBeAssignableSlow" "value.go:213:1")
+  (.func {
+  name := "mustBeAssignableSlow"
+  recv := (some { name := "f", ty := (.named "reflect" "flag" []), typeName := "flag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.ifS none (.binary .eql (.ident "f" (.localVar false 38) { ty := (.named "reflect" "flag" []), mode := .variable }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.compositeLit true [(.val (.call (.ident "valueMethodName" (.func "reflect" []) { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value })), (.val (.ident "Invalid" (.const "reflect" (.named "reflect" "Kind" []) (.int (0))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (0)) }))] { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ifS none (.binary .neq (.binary .and (.ident "f" (.localVar false 38) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagRO" (.const "reflect" (.named "reflect" "flag" []) (.int (96))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (96)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32]) }) (.call (.ident "valueMethodName" (.func "reflect" []) { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32, 117, 115, 105, 110, 103, 32, 118, 97, 108, 117, 101, 32, 111, 98, 116, 97, 105, 110, 101, 100, 32, 117, 115, 105, 110, 103, 32, 117, 110, 101, 120, 112, 111, 114, 116, 101, 100, 32, 102, 105, 101, 108, 100]) }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ifS none (.binary .eql (.binary .and (.ident "f" (.localVar false 38) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagAddr" (.const "reflect" (.named "reflect" "flag" []) (.int (256))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (256)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32]) }) (.call (.ident "valueMethodName" (.func "reflect" []) { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32, 117, 115, 105, 110, 103, 32, 117, 110, 97, 100, 100, 114, 101, 115, 115, 97, 98, 108, 101, 32, 118, 97, 108, 117, 101]) }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none)])
+  pos := "value.go:213:1" })
 
 def decl183 : Decl :=
-  (.unsupported "method CanAddr" "value.go:231:1")
+  (.func {
+  name := "CanAddr"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.ret [(.binary .neq (.binary .and (.fieldSel (.ident "v" (.localVar false 39) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagAddr" (.const "reflect" (.named "reflect" "flag" []) (.int (256))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (256)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
+  pos := "value.go:231:1" })
 
 def decl184 : Decl :=
-  (.unsupported "method CanSet" "value.go:240:1")
+  (.func {
+  name := "CanSet"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.ret [(.binary .eql (.binary .and (.fieldSel (.ident "v" (.localVar false 40) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.paren (.binary .or (.ident "flagAddr" (.const "reflect" (.named "reflect" "flag" []) (.int (256))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (256)) }) (.ident "flagRO" (.const "reflect" (.named "reflect" "flag" []) (.int (96))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (96)) }) true true { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (352)) }) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (352)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.ident "flagAddr" (.const "reflect" (.named "reflect" "flag" []) (.int (256))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (256)) }) true true { ty := (.basic .bool), mode := .value })])])
+  pos := "value.go:240:1" })
 
 def decl185 : Decl :=
-  (.unsupported "method Elem" "value.go:248:1")
+  (.func {
+  name := "Elem"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "reflect" "Value" []) }]
+  body := (some [
+(.define [(.ident "k" (.localVar true 41) { ty := (.named "reflect" "Kind" []), mode := .novalue })] [(.call (.fieldSel (.ident "v" (.localVar false 42) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value })]),
+(.switch none (some (.ident "k" (.localVar false 41) { ty := (.named "reflect" "Kind" []), mode := .variable })) [(.mk (some [(.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) })]) [(true, true)] [
+(.define [(.ident "x" (.localVar true 43) { ty := (.named "reflect" "Value" []), mode := .novalue })] [(.call (.ident "unpackEface" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.named "reflect" "Value" [])]), mode := .value }) [(.call (.ident "packIfaceValueIntoEmptyIface" (.func "reflect" []) { ty := (.func [(.named "reflect" "Value" [])] false [(.interface [] [])]), mode := .value }) [(.ident "v" (.localVar false 42) { ty := (.named "reflect" "Value" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.named "reflect" "Value" []), mode := .value })]),
+(.ifS none (.binary .neq (.fieldSel (.ident "x" (.localVar false 43) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assignOp .or (.fieldSel (.ident "x" (.localVar false 43) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.call (.fieldSel (.fieldSel (.ident "v" (.localVar false 42) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) "ro" { kind := .methodVal, recv := (.named "reflect" "flag" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "flag" [])]), mode := .value }) [] false { ty := (.named "reflect" "flag" []), mode := .value }) true true)] none),
+(.ret [(.ident "x" (.localVar false 43) { ty := (.named "reflect" "Value" []), mode := .variable })])]), (.mk (some [(.ident "Pointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) })]) [(true, true)] [
+(.define [(.ident "ptr" (.localVar true 44) { ty := (.interface [] []), mode := .novalue })] [(.fieldSel (.ident "v" (.localVar false 42) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })]),
+(.ifS none (.binary .neq (.binary .and (.fieldSel (.ident "v" (.localVar false 42) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "ptr" (.localVar false 44) { ty := (.interface [] []), mode := .variable })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "ptr" (.localVar false 44) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])] none),
+(.ifS none (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "EqNilAt" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "ptr" (.localVar false 44) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
+(.ret [(.compositeLit true [] { ty := (.named "reflect" "Value" []), mode := .value })])] none),
+(.define [(.ident "typ" (.localVar true 45) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 42) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "fl" (.localVar true 46) { ty := (.named "reflect" "flag" []), mode := .novalue })] [(.binary .or (.binary .or (.binary .and (.fieldSel (.ident "v" (.localVar false 42) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagRO" (.const "reflect" (.named "reflect" "flag" []) (.int (96))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (96)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.ident "flagAddr" (.const "reflect" (.named "reflect" "flag" []) (.int (256))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (256)) }) true true { ty := (.named "reflect" "flag" []), mode := .value })]),
+(.assignOp .or (.ident "fl" (.localVar false 46) { ty := (.named "reflect" "flag" []), mode := .variable }) (.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "typ" (.localVar false 45) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "flag" []), mode := .value }) true true),
+(.ret [(.compositeLit true [(.val (.ident "typ" (.localVar false 45) { ty := (.interface [] []), mode := .variable })), (.val (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "ConvertAt" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "ptr" (.localVar false 44) { ty := (.interface [] []), mode := .variable }), (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "PtrTok" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "typ" (.localVar false 45) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })), (.val (.ident "fl" (.localVar false 46) { ty := (.named "reflect" "flag" []), mode := .variable }))] { ty := (.named "reflect" "Value" []), mode := .value })])])]),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 69, 108, 101, 109]) })), (.val (.call (.fieldSel (.ident "v" (.localVar false 42) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }))] { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "value.go:248:1" })
 
 def decl186 : Decl :=
-  (.unsupported "method CanInterface" "value.go:275:1")
+  (.func {
+  name := "CanInterface"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.ifS none (.binary .eql (.fieldSel (.ident "v" (.localVar false 47) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 67, 97, 110, 73, 110, 116, 101, 114, 102, 97, 99, 101]) })), (.val (.ident "Invalid" (.const "reflect" (.named "reflect" "Kind" []) (.int (0))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (0)) }))] { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ret [(.binary .eql (.binary .and (.fieldSel (.ident "v" (.localVar false 47) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagRO" (.const "reflect" (.named "reflect" "flag" []) (.int (96))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (96)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
+  pos := "value.go:275:1" })
 
 def decl187 : Decl :=
-  (.unsupported "method Interface" "value.go:289:1")
+  (.func {
+  name := "Interface"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "i", ty := (.interface [] []) }]
+  body := (some [
+(.ret [(.call (.ident "valueInterface" (.func "reflect" []) { ty := (.func [(.named "reflect" "Value" []), (.basic .bool)] false [(.interface [] [])]), mode := .value }) [(.ident "v" (.localVar false 48) { ty := (.named "reflect" "Value" []), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })] false { ty := (.interface [] []), mode := .value })])])
+  pos := "value.go:289:1" })
 
 def decl188 : Decl :=
   (.func {
   name := "valueInterface"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "v", ty := (.named "reflect" "Value" []) }, { name := "safe", ty := (.basic .bool) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
   body := (some [
-(.ifS none (.binary .eql (.unsupported "a field or method selector" { ty := (.named "reflect" "flag" []), mode := .variable }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ifS none (.binary .land (.ident "safe" (.localVar false) { ty := (.basic .bool), mode := .variable }) (.binary .neq (.binary .and (.unsupported "a field or method selector" { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagRO" (.const "reflect" (.named "reflect" "flag" []) (.int (96))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (96)) }) { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.binary .eql (.fieldSel (.ident "v" (.localVar false 49) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 73, 110, 116, 101, 114, 102, 97, 99, 101]) })), (.val (.ident "Invalid" (.const "reflect" (.named "reflect" "Kind" []) (.int (0))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (0)) }))] { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ifS none (.binary .land (.ident "safe" (.localVar false 50) { ty := (.basic .bool), mode := .variable }) (.binary .neq (.binary .and (.fieldSel (.ident "v" (.localVar false 49) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagRO" (.const "reflect" (.named "reflect" "flag" []) (.int (96))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (96)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 73, 110, 116, 101, 114, 102, 97, 99, 101, 58, 32, 99, 97, 110, 110, 111, 116, 32, 114, 101, 116, 117, 114, 110, 32, 118, 97, 108, 117, 101, 32, 111, 98, 116, 97, 105, 110, 101, 100, 32, 102, 114, 111, 109, 32, 117, 110, 101, 120, 112, 111, 114, 116, 101, 100, 32, 102, 105, 101, 108, 100, 32, 111, 114, 32, 109, 101, 116, 104, 111, 100]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ifS none (.binary .neq (.binary .and (.unsupported "a field or method selector" { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagMethod" (.const "reflect" (.named "reflect" "flag" []) (.int (512))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (512)) }) { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "v" (.localVar false) { ty := (.named "reflect" "Value" []), mode := .variable })] [(.call (.ident "makeMethodValue" (.func "reflect" []) { ty := (.func [(.basic .string), (.named "reflect" "Value" [])] false [(.named "reflect" "Value" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [73, 110, 116, 101, 114, 102, 97, 99, 101]) }), (.ident "v" (.localVar false) { ty := (.named "reflect" "Value" []), mode := .variable })] false { ty := (.named "reflect" "Value" []), mode := .value })])] none),
-(.ifS none (.binary .eql (.call (.unsupported "a field or method selector" { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.call (.ident "packIfaceValueIntoEmptyIface" (.func "reflect" []) { ty := (.func [(.named "reflect" "Value" [])] false [(.interface [] [])]), mode := .value }) [(.ident "v" (.localVar false) { ty := (.named "reflect" "Value" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])] none),
-(.ret [(.call (.ident "packEface" (.func "reflect" []) { ty := (.func [(.named "reflect" "Value" [])] false [(.interface [] [])]), mode := .value }) [(.ident "v" (.localVar false) { ty := (.named "reflect" "Value" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])])
+(.ifS none (.binary .neq (.binary .and (.fieldSel (.ident "v" (.localVar false 49) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagMethod" (.const "reflect" (.named "reflect" "flag" []) (.int (512))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (512)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "v" (.localVar false 49) { ty := (.named "reflect" "Value" []), mode := .variable })] [(.call (.ident "makeMethodValue" (.func "reflect" []) { ty := (.func [(.basic .string), (.named "reflect" "Value" [])] false [(.named "reflect" "Value" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [73, 110, 116, 101, 114, 102, 97, 99, 101]) }), (.ident "v" (.localVar false 49) { ty := (.named "reflect" "Value" []), mode := .variable })] false { ty := (.named "reflect" "Value" []), mode := .value })])] none),
+(.ifS none (.binary .eql (.call (.fieldSel (.ident "v" (.localVar false 49) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.call (.ident "packIfaceValueIntoEmptyIface" (.func "reflect" []) { ty := (.func [(.named "reflect" "Value" [])] false [(.interface [] [])]), mode := .value }) [(.ident "v" (.localVar false 49) { ty := (.named "reflect" "Value" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])] none),
+(.ret [(.call (.ident "packEface" (.func "reflect" []) { ty := (.func [(.named "reflect" "Value" [])] false [(.interface [] [])]), mode := .value }) [(.ident "v" (.localVar false 49) { ty := (.named "reflect" "Value" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])])
   pos := "value.go:293:1" })
 
 def decl189 : Decl :=
   (.func {
   name := "packIfaceValueIntoEmptyIface"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "v", ty := (.named "reflect" "Value" []) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
   body := (some [
-(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.unsupported "a field or method selector" { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])])
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.fieldSel (.ident "v" (.localVar false 51) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])])
   pos := "value.go:320:1" })
 
 def decl190 : Decl :=
-  (.unsupported "method IsNil" "value.go:331:1")
+  (.func {
+  name := "IsNil"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.define [(.ident "k" (.localVar true 52) { ty := (.named "reflect" "Kind" []), mode := .novalue })] [(.call (.fieldSel (.ident "v" (.localVar false 53) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value })]),
+(.switch none (some (.ident "k" (.localVar false 52) { ty := (.named "reflect" "Kind" []), mode := .variable })) [(.mk (some [(.ident "Chan" (.const "reflect" (.named "reflect" "Kind" []) (.int (18))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (18)) }), (.ident "Func" (.const "reflect" (.named "reflect" "Kind" []) (.int (19))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (19)) }), (.ident "Map" (.const "reflect" (.named "reflect" "Kind" []) (.int (21))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (21)) }), (.ident "Pointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) }), (.ident "UnsafePointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (26))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (26)) })]) [(true, true), (true, true), (true, true), (true, true), (true, true)] [
+(.ifS none (.binary .neq (.binary .and (.fieldSel (.ident "v" (.localVar false 53) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagMethod" (.const "reflect" (.named "reflect" "flag" []) (.int (512))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (512)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
+(.define [(.ident "ptr" (.localVar true 54) { ty := (.interface [] []), mode := .novalue })] [(.fieldSel (.ident "v" (.localVar false 53) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })]),
+(.ifS none (.binary .neq (.binary .and (.fieldSel (.ident "v" (.localVar false 53) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "ptr" (.localVar false 54) { ty := (.interface [] []), mode := .variable })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "ptr" (.localVar false 54) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])] none),
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "EqNilAt" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "ptr" (.localVar false 54) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value })])]), (.mk (some [(.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) })]) [(true, true)] [
+(.ret [(.binary .eql (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.fieldSel (.ident "v" (.localVar false 53) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .bool), mode := .value })])]), (.mk (some [(.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) })]) [(true, true)] [
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "EqNilAt" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.fieldSel (.ident "v" (.localVar false 53) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .bool), mode := .value })])])]),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 73, 115, 78, 105, 108]) })), (.val (.call (.fieldSel (.ident "v" (.localVar false 53) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }))] { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "value.go:331:1" })
 
 def decl191 : Decl :=
-  (.unsupported "method IsValid" "value.go:358:1")
+  (.func {
+  name := "IsValid"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.ret [(.binary .neq (.fieldSel (.ident "v" (.localVar false 55) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
+  pos := "value.go:358:1" })
 
 def decl192 : Decl :=
-  (.unsupported "method Kind" "value.go:364:1")
+  (.func {
+  name := "Kind"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "reflect" "Kind" []) }]
+  body := (some [
+(.ret [(.call (.fieldSel (.ident "v" (.localVar false 56) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value })])])
+  pos := "value.go:364:1" })
 
 def decl193 : Decl :=
-  (.unsupported "method Type" "value.go:369:1")
+  (.func {
+  name := "Type"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "reflect" "Type" []) }]
+  body := (some [
+(.ifS none (.binary .land (.binary .neq (.fieldSel (.ident "v" (.localVar false 57) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.binary .and (.fieldSel (.ident "v" (.localVar false 57) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagMethod" (.const "reflect" (.named "reflect" "flag" []) (.int (512))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (512)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.call (.ident "toRType" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.named "reflect" "rtype" [])]), mode := .value }) [(.fieldSel (.ident "v" (.localVar false 57) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ_" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.named "reflect" "rtype" []), mode := .value })])] none),
+(.ret [(.call (.fieldSel (.ident "v" (.localVar false 57) { ty := (.named "reflect" "Value" []), mode := .variable }) "typeSlow" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [74], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.named "reflect" "Type" [])]), mode := .value }) [] false { ty := (.named "reflect" "Type" []), mode := .value })])])
+  pos := "value.go:369:1" })
 
 def decl194 : Decl :=
-  (.unsupported "method typeSlow" "value.go:376:1")
+  (.func {
+  name := "typeSlow"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "reflect" "Type" []) }]
+  body := (some [
+(.ret [(.call (.ident "toRType" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.named "reflect" "rtype" [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 58) { ty := (.named "reflect" "Value" []), mode := .variable }) "abiTypeSlow" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [75], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.named "reflect" "rtype" []), mode := .value })])])
+  pos := "value.go:376:1" })
 
 def decl195 : Decl :=
-  (.unsupported "method abiTypeSlow" "value.go:380:1")
+  (.func {
+  name := "abiTypeSlow"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.interface [] []) }]
+  body := (some [
+(.ifS none (.binary .eql (.fieldSel (.ident "v" (.localVar false 59) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 84, 121, 112, 101]) })), (.val (.ident "Invalid" (.const "reflect" (.named "reflect" "Kind" []) (.int (0))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (0)) }))] { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ifS none (.binary .eql (.binary .and (.fieldSel (.ident "v" (.localVar false 59) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagMethod" (.const "reflect" (.named "reflect" "flag" []) (.int (512))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (512)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.call (.fieldSel (.ident "v" (.localVar false 59) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })])] none),
+(.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 114, 101, 97, 99, 104, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "value.go:380:1" })
 
 def decl196 : Decl :=
   (.func {
   name := "Indirect"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "v", ty := (.named "reflect" "Value" []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "reflect" "Value" []) }]
   body := (some [
-(.ifS none (.binary .neq (.call (.unsupported "a field or method selector" { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Pointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.ident "v" (.localVar false) { ty := (.named "reflect" "Value" []), mode := .variable })])] none),
-(.ret [(.call (.unsupported "a field or method selector" { ty := (.func [] false [(.named "reflect" "Value" [])]), mode := .value }) [] false { ty := (.named "reflect" "Value" []), mode := .value })])])
+(.ifS none (.binary .neq (.call (.fieldSel (.ident "v" (.localVar false 60) { ty := (.named "reflect" "Value" []), mode := .variable }) "Kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [72], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Pointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "v" (.localVar false 60) { ty := (.named "reflect" "Value" []), mode := .variable })])] none),
+(.ret [(.call (.fieldSel (.ident "v" (.localVar false 60) { ty := (.named "reflect" "Value" []), mode := .variable }) "Elem" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [67], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.named "reflect" "Value" [])]), mode := .value }) [] false { ty := (.named "reflect" "Value" []), mode := .value })])])
   pos := "value.go:400:1" })
 
 def decl197 : Decl :=
   (.func {
   name := "ValueOf"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "i", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "reflect" "Value" []) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "i" (.localVar false) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "reflect" "Value" []), mode := .value })])] none),
-(.ret [(.call (.ident "unpackEface" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.named "reflect" "Value" [])]), mode := .value }) [(.ident "i" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.named "reflect" "Value" []), mode := .value })])])
+(.ifS none (.binary .eql (.ident "i" (.localVar false 61) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.compositeLit true [] { ty := (.named "reflect" "Value" []), mode := .value })])] none),
+(.ret [(.call (.ident "unpackEface" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.named "reflect" "Value" [])]), mode := .value }) [(.ident "i" (.localVar false 61) { ty := (.interface [] []), mode := .variable })] false { ty := (.named "reflect" "Value" []), mode := .value })])])
   pos := "value.go:409:1" })
 
 def decl198 : Decl :=
-  (.unsupported "method slicePtr" "value.go:420:1")
+  (.func {
+  name := "slicePtr"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.interface [] []) }]
+  body := (some [
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "ConvertAt" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.fieldSel (.ident "v" (.localVar false 62) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable }), (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "PtrTok" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeUnderlying" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 62) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })])])
+  pos := "value.go:420:1" })
 
 def decl199 : Decl :=
-  (.unsupported "method Cap" "value.go:429:1")
+  (.func {
+  name := "Cap"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := (some [
+(.ifS none (.binary .eql (.call (.fieldSel (.ident "v" (.localVar false 63) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceCap" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .int)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 63) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value }), (.call (.fieldSel (.ident "v" (.localVar false 63) { ty := (.named "reflect" "Value" []), mode := .variable }) "slicePtr" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [76], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .int), mode := .value })])] none),
+(.ret [(.call (.fieldSel (.ident "v" (.localVar false 63) { ty := (.named "reflect" "Value" []), mode := .variable }) "capNonSlice" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [78], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.basic .int)]), mode := .value }) [] false { ty := (.basic .int), mode := .value })])])
+  pos := "value.go:429:1" })
 
 def decl200 : Decl :=
-  (.unsupported "method capNonSlice" "value.go:440:1")
+  (.func {
+  name := "capNonSlice"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := (some [
+(.define [(.ident "k" (.localVar true 64) { ty := (.named "reflect" "Kind" []), mode := .novalue })] [(.call (.fieldSel (.ident "v" (.localVar false 65) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value })]),
+(.switch none (some (.ident "k" (.localVar false 64) { ty := (.named "reflect" "Kind" []), mode := .variable })) [(.mk (some [(.ident "Array" (.const "reflect" (.named "reflect" "Kind" []) (.int (17))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (17)) })]) [(true, true)] [
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 65) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .int), mode := .value })])]), (.mk (some [(.ident "Chan" (.const "reflect" (.named "reflect" "Kind" []) (.int (18))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (18)) })]) [(true, true)] [
+(.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))]), (.mk (some [(.ident "Ptr" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) })]) [(true, true)] [
+(.ifS none (.binary .eql (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 65) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Array" (.const "reflect" (.named "reflect" "Kind" []) (.int (17))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (17)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 65) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .int), mode := .value })])] none),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32, 99, 97, 108, 108, 32, 111, 102, 32, 114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 67, 97, 112, 32, 111, 110, 32, 112, 116, 114, 32, 116, 111, 32, 110, 111, 110, 45, 97, 114, 114, 97, 121, 32, 86, 97, 108, 117, 101]) })] false { ty := (.tuple []), mode := .novalue }))])]),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 67, 97, 112]) })), (.val (.call (.fieldSel (.ident "v" (.localVar false 65) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }))] { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "value.go:440:1" })
 
 def decl201 : Decl :=
-  (.unsupported "method Index" "value.go:461:1")
+  (.func {
+  name := "Index"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "reflect" "Value" []) }]
+  body := (some [
+(.switch none (some (.call (.fieldSel (.ident "v" (.localVar false 66) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value })) [(.mk (some [(.ident "Array" (.const "reflect" (.named "reflect" "Kind" []) (.int (17))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (17)) })]) [(true, true)] [
+(.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))]), (.mk (some [(.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) })]) [(true, true)] [
+(.define [(.ident "typ" (.localVar true 67) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 66) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "s" (.localVar true 68) { ty := (.interface [] []), mode := .novalue })] [(.call (.fieldSel (.ident "v" (.localVar false 66) { ty := (.named "reflect" "Value" []), mode := .variable }) "slicePtr" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [76], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })]),
+(.ifS none (.binary .geq (.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.ident "i" (.localVar false 69) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .uint), mode := .value }) (.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "typ" (.localVar false 67) { ty := (.interface [] []), mode := .variable }), (.ident "s" (.localVar false 68) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32, 115, 108, 105, 99, 101, 32, 105, 110, 100, 101, 120, 32, 111, 117, 116, 32, 111, 102, 32, 114, 97, 110, 103, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.define [(.ident "val" (.localVar true 70) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceIndex" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] []), (.basic .int)] false [(.interface [] [])]), mode := .value }) [(.ident "typ" (.localVar false 67) { ty := (.interface [] []), mode := .variable }), (.ident "s" (.localVar false 68) { ty := (.interface [] []), mode := .variable }), (.ident "i" (.localVar false 69) { ty := (.basic .int), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "fl" (.localVar true 71) { ty := (.named "reflect" "flag" []), mode := .novalue })] [(.binary .or (.binary .or (.binary .or (.ident "flagAddr" (.const "reflect" (.named "reflect" "flag" []) (.int (256))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (256)) }) (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) true true { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (384)) }) (.call (.fieldSel (.fieldSel (.ident "v" (.localVar false 66) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) "ro" { kind := .methodVal, recv := (.named "reflect" "flag" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "flag" [])]), mode := .value }) [] false { ty := (.named "reflect" "flag" []), mode := .value }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "typ" (.localVar false 67) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "flag" []), mode := .value }) true true { ty := (.named "reflect" "flag" []), mode := .value })]),
+(.ret [(.compositeLit true [(.val (.ident "typ" (.localVar false 67) { ty := (.interface [] []), mode := .variable })), (.val (.ident "val" (.localVar false 70) { ty := (.interface [] []), mode := .variable })), (.val (.ident "fl" (.localVar false 71) { ty := (.named "reflect" "flag" []), mode := .variable }))] { ty := (.named "reflect" "Value" []), mode := .value })])]), (.mk (some [(.ident "String" (.const "reflect" (.named "reflect" "Kind" []) (.int (24))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (24)) })]) [(true, true)] [
+(.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])]),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 73, 110, 100, 101, 120]) })), (.val (.call (.fieldSel (.ident "v" (.localVar false 66) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }))] { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "value.go:461:1" })
 
 def decl202 : Decl :=
-  (.unsupported "method Len" "value.go:489:1")
+  (.func {
+  name := "Len"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := (some [
+(.ifS none (.binary .eql (.call (.fieldSel (.ident "v" (.localVar false 72) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .int)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 72) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value }), (.call (.fieldSel (.ident "v" (.localVar false 72) { ty := (.named "reflect" "Value" []), mode := .variable }) "slicePtr" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [76], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .int), mode := .value })])] none),
+(.ret [(.call (.fieldSel (.ident "v" (.localVar false 72) { ty := (.named "reflect" "Value" []), mode := .variable }) "lenNonSlice" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [81], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.basic .int)]), mode := .value }) [] false { ty := (.basic .int), mode := .value })])])
+  pos := "value.go:489:1" })
 
 def decl203 : Decl :=
-  (.unsupported "method lenNonSlice" "value.go:500:1")
+  (.func {
+  name := "lenNonSlice"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := (some [
+(.switch (some (.define [(.ident "k" (.localVar true 73) { ty := (.named "reflect" "Kind" []), mode := .novalue })] [(.call (.fieldSel (.ident "v" (.localVar false 74) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value })])) (some (.ident "k" (.localVar false 73) { ty := (.named "reflect" "Kind" []), mode := .variable })) [(.mk (some [(.ident "Array" (.const "reflect" (.named "reflect" "Kind" []) (.int (17))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (17)) })]) [(true, true)] [
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 74) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .int), mode := .value })])]), (.mk (some [(.ident "Chan" (.const "reflect" (.named "reflect" "Kind" []) (.int (18))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (18)) }), (.ident "Map" (.const "reflect" (.named "reflect" "Kind" []) (.int (21))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (21)) }), (.ident "String" (.const "reflect" (.named "reflect" "Kind" []) (.int (24))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (24)) })]) [(true, true), (true, true), (true, true)] [
+(.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))]), (.mk (some [(.ident "Ptr" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) })]) [(true, true)] [
+(.ifS none (.binary .eql (.call (.typeExpr { ty := (.named "reflect" "Kind" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 74) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Array" (.const "reflect" (.named "reflect" "Kind" []) (.int (17))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (17)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 74) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .int), mode := .value })])] none),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32, 99, 97, 108, 108, 32, 111, 102, 32, 114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 76, 101, 110, 32, 111, 110, 32, 112, 116, 114, 32, 116, 111, 32, 110, 111, 110, 45, 97, 114, 114, 97, 121, 32, 86, 97, 108, 117, 101]) })] false { ty := (.tuple []), mode := .novalue }))])]),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.unary .addr (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 76, 101, 110]) })), (.val (.call (.fieldSel (.ident "v" (.localVar false 74) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }))] { ty := (.named "reflect" "ValueError" []), mode := .value }) { ty := (.pointer (.named "reflect" "ValueError" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "value.go:500:1" })
 
 def decl204 : Decl :=
-  (.unsupported "method Set" "value.go:523:1")
+  (.func {
+  name := "Set"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "reflect" "Value" []) }]
+  variadic := false
+  results := []
+  body := (some [
+(.expr (.call (.fieldSel (.ident "v" (.localVar false 75) { ty := (.named "reflect" "Value" []), mode := .variable }) "mustBeAssignable" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 6], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "x" (.localVar false 76) { ty := (.named "reflect" "Value" []), mode := .variable }) "mustBeExported" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 4], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.varDecl [(.varSpec [(.ident "target" (.localVar true 77) { ty := (.interface [] []), mode := .novalue })] [])]),
+(.ifS none (.binary .eql (.call (.fieldSel (.ident "v" (.localVar false 75) { ty := (.named "reflect" "Value" []), mode := .variable }) "kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "target" (.localVar false 77) { ty := (.interface [] []), mode := .variable })] [(.fieldSel (.ident "v" (.localVar false 75) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })])] none),
+(.assign [(.ident "x" (.localVar false 76) { ty := (.named "reflect" "Value" []), mode := .variable })] [(.call (.fieldSel (.ident "x" (.localVar false 76) { ty := (.named "reflect" "Value" []), mode := .variable }) "assignTo" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [87], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [(.basic .string), (.interface [] []), (.interface [] [])] false [(.named "reflect" "Value" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 83, 101, 116]) }), (.call (.fieldSel (.ident "v" (.localVar false 75) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value }), (.ident "target" (.localVar false 77) { ty := (.interface [] []), mode := .variable })] false { ty := (.named "reflect" "Value" []), mode := .value })]),
+(.ifS none (.binary .neq (.binary .and (.fieldSel (.ident "x" (.localVar false 76) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Store" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false []), mode := .value }) [(.fieldSel (.ident "v" (.localVar false 75) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable }), (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.fieldSel (.ident "x" (.localVar false 76) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] (some (.block [
+(.expr (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Store" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false []), mode := .value }) [(.fieldSel (.ident "v" (.localVar false 75) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable }), (.fieldSel (.ident "x" (.localVar false 76) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])))])
+  pos := "value.go:523:1" })
 
 def decl205 : Decl :=
-  (.unsupported "method SetLen" "value.go:544:1")
+  (.func {
+  name := "SetLen"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := (some [
+(.expr (.call (.fieldSel (.ident "v" (.localVar false 78) { ty := (.named "reflect" "Value" []), mode := .variable }) "mustBeAssignable" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 6], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "v" (.localVar false 78) { ty := (.named "reflect" "Value" []), mode := .variable }) "mustBe" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 3], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [(.named "reflect" "Kind" [])] false []), mode := .value }) [(.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) })] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "t" (.localVar true 79) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 78) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "s" (.localVar true 80) { ty := (.interface [] []), mode := .novalue })] [(.call (.fieldSel (.ident "v" (.localVar false 78) { ty := (.named "reflect" "Value" []), mode := .variable }) "slicePtr" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [76], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })]),
+(.ifS none (.binary .gtr (.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.ident "n" (.localVar false 81) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .uint), mode := .value }) (.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceCap" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 79) { ty := (.interface [] []), mode := .variable }), (.ident "s" (.localVar false 80) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32, 115, 108, 105, 99, 101, 32, 108, 101, 110, 103, 116, 104, 32, 111, 117, 116, 32, 111, 102, 32, 114, 97, 110, 103, 101, 32, 105, 110, 32, 83, 101, 116, 76, 101, 110]) })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.expr (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceSetLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] []), (.basic .int)] false []), mode := .value }) [(.ident "t" (.localVar false 79) { ty := (.interface [] []), mode := .variable }), (.ident "s" (.localVar false 80) { ty := (.interface [] []), mode := .variable }), (.ident "n" (.localVar false 81) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "value.go:544:1" })
 
 def decl206 : Decl :=
-  (.unsupported "method Grow" "value.go:561:1")
+  (.func {
+  name := "Grow"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := (some [
+(.expr (.call (.fieldSel (.ident "v" (.localVar false 82) { ty := (.named "reflect" "Value" []), mode := .variable }) "mustBeAssignable" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 6], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "v" (.localVar false 82) { ty := (.named "reflect" "Value" []), mode := .variable }) "mustBe" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 3], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [(.named "reflect" "Kind" [])] false []), mode := .value }) [(.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "v" (.localVar false 82) { ty := (.named "reflect" "Value" []), mode := .variable }) "grow" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [85], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "n" (.localVar false 83) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "value.go:561:1" })
 
 def decl207 : Decl :=
-  (.unsupported "method grow" "value.go:571:1")
+  (.func {
+  name := "grow"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := (some [
+(.define [(.ident "t" (.localVar true 84) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 85) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "p" (.localVar true 86) { ty := (.interface [] []), mode := .novalue })] [(.call (.fieldSel (.ident "v" (.localVar false 85) { ty := (.named "reflect" "Value" []), mode := .variable }) "slicePtr" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [76], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })]),
+(.switch none none [(.mk (some [(.binary .lss (.ident "n" (.localVar false 87) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 71, 114, 111, 119, 58, 32, 110, 101, 103, 97, 116, 105, 118, 101, 32, 108, 101, 110]) })] false { ty := (.tuple []), mode := .novalue }))]), (.mk (some [(.binary .lss (.binary .add (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 84) { ty := (.interface [] []), mode := .variable }), (.ident "p" (.localVar false 86) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 87) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 86, 97, 108, 117, 101, 46, 71, 114, 111, 119, 58, 32, 115, 108, 105, 99, 101, 32, 111, 118, 101, 114, 102, 108, 111, 119]) })] false { ty := (.tuple []), mode := .novalue }))]), (.mk (some [(.binary .gtr (.binary .add (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 84) { ty := (.interface [] []), mode := .variable }), (.ident "p" (.localVar false 86) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 87) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }) (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceCap" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 84) { ty := (.interface [] []), mode := .variable }), (.ident "p" (.localVar false 86) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.expr (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceGrow" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] []), (.basic .int)] false []), mode := .value }) [(.ident "t" (.localVar false 84) { ty := (.interface [] []), mode := .variable }), (.ident "p" (.localVar false 86) { ty := (.interface [] []), mode := .variable }), (.ident "n" (.localVar false 87) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])])])
+  pos := "value.go:571:1" })
 
 def decl208 : Decl :=
-  (.unsupported "method extendSlice" "value.go:593:1")
+  (.func {
+  name := "extendSlice"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "reflect" "Value" []) }]
+  body := (some [
+(.expr (.call (.fieldSel (.ident "v" (.localVar false 88) { ty := (.named "reflect" "Value" []), mode := .variable }) "mustBeExported" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 4], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "v" (.localVar false 88) { ty := (.named "reflect" "Value" []), mode := .variable }) "mustBe" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 3], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [(.named "reflect" "Kind" [])] false []), mode := .value }) [(.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) })] false { ty := (.tuple []), mode := .novalue })),
+(.assign [(.fieldSel (.ident "v" (.localVar false 88) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Box" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.fieldSel (.ident "v" (.localVar false 88) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })]),
+(.assign [(.fieldSel (.ident "v" (.localVar false 88) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable })] [(.binary .or (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) (.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) })] false { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (23)) }) true true { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (151)) })]),
+(.expr (.call (.fieldSel (.ident "v" (.localVar false 88) { ty := (.named "reflect" "Value" []), mode := .variable }) "grow" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [85], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "n" (.localVar false 89) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "t" (.localVar true 90) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 88) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "s" (.localVar true 91) { ty := (.interface [] []), mode := .novalue })] [(.call (.fieldSel (.ident "v" (.localVar false 88) { ty := (.named "reflect" "Value" []), mode := .variable }) "slicePtr" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [76], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })]),
+(.expr (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceSetLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] []), (.basic .int)] false []), mode := .value }) [(.ident "t" (.localVar false 90) { ty := (.interface [] []), mode := .variable }), (.ident "s" (.localVar false 91) { ty := (.interface [] []), mode := .variable }), (.binary .add (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "SliceLen" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 90) { ty := (.interface [] []), mode := .variable }), (.ident "s" (.localVar false 91) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 89) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.ident "v" (.localVar false 88) { ty := (.named "reflect" "Value" []), mode := .variable })])])
+  pos := "value.go:593:1" })
 
 def decl209 : Decl :=
   (.func {
   name := "Append"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "s", ty := (.named "reflect" "Value" []) }, { name := "x", ty := (.slice (.named "reflect" "Value" [])) }]
   variadic := true
   results := [{ name := "_", ty := (.named "reflect" "Value" []) }]
   body := (some [
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.named "reflect" "Kind" [])] false []), mode := .value }) [(.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) })] false { ty := (.tuple []), mode := .novalue })),
-(.define [(.ident "n" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.call (.unsupported "a field or method selector" { ty := (.func [] false [(.basic .int)]), mode := .value }) [] false { ty := (.basic .int), mode := .value })]),
-(.assign [(.ident "s" (.localVar false) { ty := (.named "reflect" "Value" []), mode := .variable })] [(.call (.unsupported "a field or method selector" { ty := (.func [(.basic .int)] false [(.named "reflect" "Value" [])]), mode := .value }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.named "reflect" "Value" []))] false [(.basic .int)]), mode := .builtin }) [(.ident "x" (.localVar false) { ty := (.slice (.named "reflect" "Value" [])), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Value" []), mode := .value })]),
-(.unsupported "statement *ast.RangeStmt"),
-(.ret [(.ident "s" (.localVar false) { ty := (.named "reflect" "Value" []), mode := .variable })])])
+(.expr (.call (.fieldSel (.ident "s" (.localVar false 92) { ty := (.named "reflect" "Value" []), mode := .variable }) "mustBe" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [2, 3], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [(.named "reflect" "Kind" [])] false []), mode := .value }) [(.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) })] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "n" (.localVar true 93) { ty := (.basic .int), mode := .novalue })] [(.call (.fieldSel (.ident "s" (.localVar false 92) { ty := (.named "reflect" "Value" []), mode := .variable }) "Len" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [80], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.basic .int)]), mode := .value }) [] false { ty := (.basic .int), mode := .value })]),
+(.assign [(.ident "s" (.localVar false 92) { ty := (.named "reflect" "Value" []), mode := .variable })] [(.call (.fieldSel (.ident "s" (.localVar false 92) { ty := (.named "reflect" "Value" []), mode := .variable }) "extendSlice" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [86], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [(.basic .int)] false [(.named "reflect" "Value" [])]), mode := .value }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.named "reflect" "Value" []))] false [(.basic .int)]), mode := .builtin }) [(.ident "x" (.localVar false 94) { ty := (.slice (.named "reflect" "Value" [])), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Value" []), mode := .value })]),
+(.range (some (.ident "i" (.localVar true 95) { ty := (.basic .int), mode := .novalue })) (some (.ident "v" (.localVar true 96) { ty := (.named "reflect" "Value" []), mode := .novalue })) true (.ident "x" (.localVar false 94) { ty := (.slice (.named "reflect" "Value" [])), mode := .variable }) [
+(.expr (.call (.fieldSel (.call (.fieldSel (.ident "s" (.localVar false 92) { ty := (.named "reflect" "Value" []), mode := .variable }) "Index" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [79], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [(.basic .int)] false [(.named "reflect" "Value" [])]), mode := .value }) [(.binary .add (.ident "n" (.localVar false 93) { ty := (.basic .int), mode := .variable }) (.ident "i" (.localVar false 95) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "Value" []), mode := .value }) "Set" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [82], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Value" } { ty := (.func [(.named "reflect" "Value" [])] false []), mode := .value }) [(.ident "v" (.localVar false 96) { ty := (.named "reflect" "Value" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))]),
+(.ret [(.ident "s" (.localVar false 92) { ty := (.named "reflect" "Value" []), mode := .variable })])])
   pos := "value.go:610:1" })
 
 def decl210 : Decl :=
   (.func {
   name := "MakeSlice"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "typ", ty := (.named "reflect" "Type" []) }, { name := "len", ty := (.basic .int) }, { name := "cap", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.named "reflect" "Value" []) }]
   body := (some [
-(.ifS none (.binary .neq (.call (.unsupported "a field or method selector" { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .neq (.call (.fieldSel (.ident "typ" (.localVar false 97) { ty := (.named "reflect" "Type" []), mode := .variable }) "Kind" { kind := .methodVal, recv := (.named "reflect" "Type" []), index := [20], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Type" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 77, 97, 107, 101, 83, 108, 105, 99, 101, 32, 111, 102, 32, 110, 111, 110, 45, 115, 108, 105, 99, 101, 32, 116, 121, 112, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ifS none (.binary .lss (.ident "len" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .lss (.ident "len" (.localVar false 98) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 77, 97, 107, 101, 83, 108, 105, 99, 101, 58, 32, 110, 101, 103, 97, 116, 105, 118, 101, 32, 108, 101, 110]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ifS none (.binary .lss (.ident "cap" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .lss (.ident "cap" (.localVar false 99) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 77, 97, 107, 101, 83, 108, 105, 99, 101, 58, 32, 110, 101, 103, 97, 116, 105, 118, 101, 32, 99, 97, 112]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ifS none (.binary .gtr (.ident "len" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "cap" (.localVar false) { ty := (.basic .int), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .gtr (.ident "len" (.localVar false 98) { ty := (.basic .int), mode := .variable }) (.ident "cap" (.localVar false 99) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 46, 77, 97, 107, 101, 83, 108, 105, 99, 101, 58, 32, 108, 101, 110, 32, 62, 32, 99, 97, 112]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.define [(.ident "t" (.localVar true) { ty := (.interface [] []), mode := .novalue })] [(.call (.ident "typeTok" (.func "reflect" []) { ty := (.func [(.named "reflect" "Type" [])] false [(.interface [] [])]), mode := .value }) [(.ident "typ" (.localVar false) { ty := (.named "reflect" "Type" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
-(.define [(.ident "s" (.localVar true) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "ConvertAt" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "MakeSliceAt" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.basic .int), (.basic .int)] false [(.interface [] [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value }), (.ident "len" (.localVar false) { ty := (.basic .int), mode := .variable }), (.ident "cap" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.interface [] []), mode := .value }), (.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "reflect" "Value" []), mode := .value })])])
+(.define [(.ident "t" (.localVar true 100) { ty := (.interface [] []), mode := .novalue })] [(.call (.ident "typeTok" (.func "reflect" []) { ty := (.func [(.named "reflect" "Type" [])] false [(.interface [] [])]), mode := .value }) [(.ident "typ" (.localVar false 97) { ty := (.named "reflect" "Type" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "s" (.localVar true 101) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "ConvertAt" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "MakeSliceAt" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.basic .int), (.basic .int)] false [(.interface [] [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeElem" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 100) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value }), (.ident "len" (.localVar false 98) { ty := (.basic .int), mode := .variable }), (.ident "cap" (.localVar false 99) { ty := (.basic .int), mode := .variable })] false { ty := (.interface [] []), mode := .value }), (.ident "t" (.localVar false 100) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
+(.ret [(.compositeLit true [(.val (.ident "t" (.localVar false 100) { ty := (.interface [] []), mode := .variable })), (.val (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Box" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "s" (.localVar false 101) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })), (.val (.binary .or (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) (.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.ident "Slice" (.const "reflect" (.named "reflect" "Kind" []) (.int (23))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (23)) })] false { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (23)) }) true true { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (151)) }))] { ty := (.named "reflect" "Value" []), mode := .value })])])
   pos := "value.go:626:1" })
 
 def decl211 : Decl :=
   (.func {
   name := "Zero"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "typ", ty := (.named "reflect" "Type" []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "reflect" "Value" []) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "typ" (.localVar false) { ty := (.named "reflect" "Type" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "typ" (.localVar false 102) { ty := (.named "reflect" "Type" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32, 90, 101, 114, 111, 40, 110, 105, 108, 41]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.define [(.ident "t" (.localVar true) { ty := (.interface [] []), mode := .novalue })] [(.call (.ident "typeTok" (.func "reflect" []) { ty := (.func [(.named "reflect" "Type" [])] false [(.interface [] [])]), mode := .value }) [(.ident "typ" (.localVar false) { ty := (.named "reflect" "Type" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
-(.define [(.ident "fl" (.localVar true) { ty := (.named "reflect" "flag" []), mode := .novalue })] [(.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "flag" []), mode := .value })]),
-(.ifS none (.unary .not (.call (.ident "isDirectIface" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "reflect" "Value" []), mode := .value })])] none),
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "reflect" "Value" []), mode := .value })])])
+(.define [(.ident "t" (.localVar true 103) { ty := (.interface [] []), mode := .novalue })] [(.call (.ident "typeTok" (.func "reflect" []) { ty := (.func [(.named "reflect" "Type" [])] false [(.interface [] [])]), mode := .value }) [(.ident "typ" (.localVar false 102) { ty := (.named "reflect" "Type" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "fl" (.localVar true 104) { ty := (.named "reflect" "flag" []), mode := .novalue })] [(.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 103) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "flag" []), mode := .value })]),
+(.ifS none (.unary .not (.call (.ident "isDirectIface" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "t" (.localVar false 103) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.ret [(.compositeLit true [(.val (.ident "t" (.localVar false 103) { ty := (.interface [] []), mode := .variable })), (.val (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Alloc" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 103) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })), (.val (.binary .or (.ident "fl" (.localVar false 104) { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }))] { ty := (.named "reflect" "Value" []), mode := .value })])] none),
+(.ret [(.compositeLit true [(.val (.ident "t" (.localVar false 103) { ty := (.interface [] []), mode := .variable })), (.val (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Load" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Alloc" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 103) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })] false { ty := (.interface [] []), mode := .value })), (.val (.ident "fl" (.localVar false 104) { ty := (.named "reflect" "flag" []), mode := .variable }))] { ty := (.named "reflect" "Value" []), mode := .value })])])
   pos := "value.go:655:1" })
 
 def decl212 : Decl :=
   (.func {
   name := "New"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "typ", ty := (.named "reflect" "Type" []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "reflect" "Value" []) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "typ" (.localVar false) { ty := (.named "reflect" "Type" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "typ" (.localVar false 105) { ty := (.named "reflect" "Type" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 102, 108, 101, 99, 116, 58, 32, 78, 101, 119, 40, 110, 105, 108, 41]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.define [(.ident "t" (.localVar true) { ty := (.interface [] []), mode := .novalue })] [(.call (.ident "typeTok" (.func "reflect" []) { ty := (.func [(.named "reflect" "Type" [])] false [(.interface [] [])]), mode := .value }) [(.ident "typ" (.localVar false) { ty := (.named "reflect" "Type" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
-(.define [(.ident "pt" (.localVar true) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "PtrTok" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
-(.define [(.ident "ptr" (.localVar true) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Alloc" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
-(.define [(.ident "fl" (.localVar true) { ty := (.named "reflect" "flag" []), mode := .novalue })] [(.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.ident "Pointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) })] false { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (22)) })]),
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "reflect" "Value" []), mode := .value })])])
+(.define [(.ident "t" (.localVar true 106) { ty := (.interface [] []), mode := .novalue })] [(.call (.ident "typeTok" (.func "reflect" []) { ty := (.func [(.named "reflect" "Type" [])] false [(.interface [] [])]), mode := .value }) [(.ident "typ" (.localVar false 105) { ty := (.named "reflect" "Type" []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "pt" (.localVar true 107) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "PtrTok" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 106) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "ptr" (.localVar true 108) { ty := (.interface [] []), mode := .novalue })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Alloc" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "t" (.localVar false 106) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })]),
+(.define [(.ident "fl" (.localVar true 109) { ty := (.named "reflect" "flag" []), mode := .novalue })] [(.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.ident "Pointer" (.const "reflect" (.named "reflect" "Kind" []) (.int (22))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (22)) })] false { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (22)) })]),
+(.ret [(.compositeLit true [(.val (.ident "pt" (.localVar false 107) { ty := (.interface [] []), mode := .variable })), (.val (.ident "ptr" (.localVar false 108) { ty := (.interface [] []), mode := .variable })), (.val (.ident "fl" (.localVar false 109) { ty := (.named "reflect" "flag" []), mode := .variable }))] { ty := (.named "reflect" "Value" []), mode := .value })])])
   pos := "value.go:673:1" })
 
 def decl213 : Decl :=
   (.func {
   name := "typeTok"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "typ", ty := (.named "reflect" "Type" []) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
   body := (some [
-(.define [(.ident "rt" (.localVar true) { ty := (.named "reflect" "rtype" []), mode := .novalue }), (.ident "ok" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.tuple [(.named "reflect" "rtype" []), (.basic .bool)]), mode := .commaok })]),
-(.ifS none (.unary .not (.ident "ok" (.localVar false) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.define [(.ident "rt" (.localVar true 110) { ty := (.named "reflect" "rtype" []), mode := .novalue }), (.ident "ok" (.localVar true 111) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "typ" (.localVar false 112) { ty := (.named "reflect" "Type" []), mode := .variable }) (.named "reflect" "rtype" []) { ty := (.tuple [(.named "reflect" "rtype" []), (.basic .bool)]), mode := .commaok })]),
+(.ifS none (.unary .not (.ident "ok" (.localVar false 111) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ret [(.call (.unsupported "a field or method selector" { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })])])
+(.ret [(.call (.fieldSel (.ident "rt" (.localVar false 110) { ty := (.named "reflect" "rtype" []), mode := .variable }) "tok" { kind := .methodVal, recv := (.named "reflect" "rtype" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "rtype" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })])])
   pos := "value.go:689:1" })
 
 def decl214 : Decl :=
-  (.unsupported "method assignTo" "value.go:706:1")
+  (.func {
+  name := "assignTo"
+  recv := (some { name := "v", ty := (.named "reflect" "Value" []), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "context", ty := (.basic .string) }, { name := "dst", ty := (.interface [] []) }, { name := "target", ty := (.interface [] []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "reflect" "Value" []) }]
+  body := (some [
+(.ifS none (.binary .neq (.binary .and (.fieldSel (.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.ident "flagMethod" (.const "reflect" (.named "reflect" "flag" []) (.int (512))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (512)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.basicLit { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable })] [(.call (.ident "makeMethodValue" (.func "reflect" []) { ty := (.func [(.basic .string), (.named "reflect" "Value" [])] false [(.named "reflect" "Value" [])]), mode := .value }) [(.ident "context" (.localVar false 114) { ty := (.basic .string), mode := .variable }), (.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable })] false { ty := (.named "reflect" "Value" []), mode := .value })])] none),
+(.switch none none [(.mk (some [(.call (.ident "directlyAssignable" (.func "reflect" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "dst" (.localVar false 115) { ty := (.interface [] []), mode := .variable }), (.call (.fieldSel (.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.define [(.ident "fl" (.localVar true 116) { ty := (.named "reflect" "flag" []), mode := .novalue })] [(.binary .or (.binary .and (.fieldSel (.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) (.paren (.binary .or (.ident "flagAddr" (.const "reflect" (.named "reflect" "flag" []) (.int (256))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (256)) }) (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) true true { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (384)) }) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (384)) }) true true { ty := (.named "reflect" "flag" []), mode := .value }) (.call (.fieldSel (.fieldSel (.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable }) "flag" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "reflect" "flag" []), mode := .variable }) "ro" { kind := .methodVal, recv := (.named "reflect" "flag" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "flag" } { ty := (.func [] false [(.named "reflect" "flag" [])]), mode := .value }) [] false { ty := (.named "reflect" "flag" []), mode := .value }) true true { ty := (.named "reflect" "flag" []), mode := .value })]),
+(.assignOp .or (.ident "fl" (.localVar false 116) { ty := (.named "reflect" "flag" []), mode := .variable }) (.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeKind" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.basic .int)]), mode := .value }) [(.ident "dst" (.localVar false 115) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.named "reflect" "flag" []), mode := .value }) true true),
+(.ret [(.compositeLit true [(.val (.ident "dst" (.localVar false 115) { ty := (.interface [] []), mode := .variable })), (.val (.fieldSel (.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable }) "ptr" { kind := .fieldVal, recv := (.named "reflect" "Value" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })), (.val (.ident "fl" (.localVar false 116) { ty := (.named "reflect" "flag" []), mode := .variable }))] { ty := (.named "reflect" "Value" []), mode := .value })])]), (.mk (some [(.call (.ident "implements" (.func "reflect" []) { ty := (.func [(.interface [] []), (.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "dst" (.localVar false 115) { ty := (.interface [] []), mode := .variable }), (.call (.fieldSel (.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ifS none (.binary .land (.binary .eql (.call (.fieldSel (.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable }) "Kind" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [72], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.named "reflect" "Kind" [])]), mode := .value }) [] false { ty := (.named "reflect" "Kind" []), mode := .value }) (.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) }) true true { ty := (.basic .bool), mode := .value }) (.call (.fieldSel (.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable }) "IsNil" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [70], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
+(.ret [(.compositeLit true [(.val (.ident "dst" (.localVar false 115) { ty := (.interface [] []), mode := .variable })), (.val (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })), (.val (.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) })] false { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (20)) }))] { ty := (.named "reflect" "Value" []), mode := .value })])] none),
+(.define [(.ident "x" (.localVar true 117) { ty := (.interface [] []), mode := .novalue })] [(.call (.ident "valueInterface" (.func "reflect" []) { ty := (.func [(.named "reflect" "Value" []), (.basic .bool)] false [(.interface [] [])]), mode := .value }) [(.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable }), (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })] false { ty := (.interface [] []), mode := .value })]),
+(.ifS none (.binary .eql (.ident "target" (.localVar false 118) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "target" (.localVar false 118) { ty := (.interface [] []), mode := .variable })] [(.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Alloc" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "dst" (.localVar false 115) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])] none),
+(.expr (.call (.selector (.ident "reflectcore" (.pkgName "internal/reflectcore") { ty := (.unsupported "invalid type"), mode := .novalue }) "Store" (.func "internal/reflectcore" []) { ty := (.func [(.interface [] []), (.interface [] [])] false []), mode := .value }) [(.ident "target" (.localVar false 118) { ty := (.interface [] []), mode := .variable }), (.ident "x" (.localVar false 117) { ty := (.interface [] []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.compositeLit true [(.val (.ident "dst" (.localVar false 115) { ty := (.interface [] []), mode := .variable })), (.val (.ident "target" (.localVar false 118) { ty := (.interface [] []), mode := .variable })), (.val (.binary .or (.ident "flagIndir" (.const "reflect" (.named "reflect" "flag" []) (.int (128))) { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (128)) }) (.call (.typeExpr { ty := (.named "reflect" "flag" []), mode := .typexpr }) [(.ident "Interface" (.const "reflect" (.named "reflect" "Kind" []) (.int (20))) { ty := (.named "reflect" "Kind" []), mode := .constant, val := some (.int (20)) })] false { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (20)) }) true true { ty := (.named "reflect" "flag" []), mode := .constant, val := some (.int (148)) }))] { ty := (.named "reflect" "Value" []), mode := .value })])])]),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.binary .add (.binary .add (.binary .add (.ident "context" (.localVar false 114) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [58, 32, 118, 97, 108, 117, 101, 32, 111, 102, 32, 116, 121, 112, 101, 32]) }) true true { ty := (.basic .string), mode := .value }) (.call (.ident "stringFor" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .string)]), mode := .value }) [(.call (.fieldSel (.ident "v" (.localVar false 113) { ty := (.named "reflect" "Value" []), mode := .variable }) "typ" { kind := .methodVal, recv := (.named "reflect" "Value" []), index := [64], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Value" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32, 105, 115, 32, 110, 111, 116, 32, 97, 115, 115, 105, 103, 110, 97, 98, 108, 101, 32, 116, 111, 32, 116, 121, 112, 101, 32]) }) true true { ty := (.basic .string), mode := .value }) (.call (.ident "stringFor" (.func "reflect" []) { ty := (.func [(.interface [] [])] false [(.basic .string)]), mode := .value }) [(.ident "dst" (.localVar false 115) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "value.go:706:1" })
 
 def typeDecls : List TypeDecl := [
+  { pkg := "reflect", name := "flag", typeParams := [], underlying := (.basic .uintptr) },
+  { pkg := "reflect", name := "Kind", typeParams := [], underlying := (.basic .uint) },
   { pkg := "reflect", name := "rtype", typeParams := [], underlying := (.struct [(.mk "t" (.interface [] []) false "")]) },
   { pkg := "reflect", name := "Type", typeParams := [], underlying := (.interface [(.mk "Align" "" (.func [] false [(.basic .int)])), (.mk "AssignableTo" "" (.func [(.named "reflect" "Type" [])] false [(.basic .bool)])), (.mk "Bits" "" (.func [] false [(.basic .int)])), (.mk "CanSeq" "" (.func [] false [(.basic .bool)])), (.mk "CanSeq2" "" (.func [] false [(.basic .bool)])), (.mk "ChanDir" "" (.func [] false [(.named "reflect" "ChanDir" [])])), (.mk "Comparable" "" (.func [] false [(.basic .bool)])), (.mk "ConvertibleTo" "" (.func [(.named "reflect" "Type" [])] false [(.basic .bool)])), (.mk "Elem" "" (.func [] false [(.named "reflect" "Type" [])])), (.mk "Field" "" (.func [(.basic .int)] false [(.named "reflect" "StructField" [])])), (.mk "FieldAlign" "" (.func [] false [(.basic .int)])), (.mk "FieldByIndex" "" (.func [(.slice (.basic .int))] false [(.named "reflect" "StructField" [])])), (.mk "FieldByName" "" (.func [(.basic .string)] false [(.named "reflect" "StructField" []), (.basic .bool)])), (.mk "FieldByNameFunc" "" (.func [(.func [(.basic .string)] false [(.basic .bool)])] false [(.named "reflect" "StructField" []), (.basic .bool)])), (.mk "Fields" "" (.func [] false [(.named "iter" "Seq" [(.named "reflect" "StructField" [])])])), (.mk "Implements" "" (.func [(.named "reflect" "Type" [])] false [(.basic .bool)])), (.mk "In" "" (.func [(.basic .int)] false [(.named "reflect" "Type" [])])), (.mk "Ins" "" (.func [] false [(.named "iter" "Seq" [(.named "reflect" "Type" [])])])), (.mk "IsVariadic" "" (.func [] false [(.basic .bool)])), (.mk "Key" "" (.func [] false [(.named "reflect" "Type" [])])), (.mk "Kind" "" (.func [] false [(.named "reflect" "Kind" [])])), (.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Method" "" (.func [(.basic .int)] false [(.named "reflect" "Method" [])])), (.mk "MethodByName" "" (.func [(.basic .string)] false [(.named "reflect" "Method" []), (.basic .bool)])), (.mk "Methods" "" (.func [] false [(.named "iter" "Seq" [(.named "reflect" "Method" [])])])), (.mk "Name" "" (.func [] false [(.basic .string)])), (.mk "NumField" "" (.func [] false [(.basic .int)])), (.mk "NumIn" "" (.func [] false [(.basic .int)])), (.mk "NumMethod" "" (.func [] false [(.basic .int)])), (.mk "NumOut" "" (.func [] false [(.basic .int)])), (.mk "Out" "" (.func [(.basic .int)] false [(.named "reflect" "Type" [])])), (.mk "Outs" "" (.func [] false [(.named "iter" "Seq" [(.named "reflect" "Type" [])])])), (.mk "OverflowComplex" "" (.func [(.basic .complex128)] false [(.basic .bool)])), (.mk "OverflowFloat" "" (.func [(.basic .float64)] false [(.basic .bool)])), (.mk "OverflowInt" "" (.func [(.basic .int64)] false [(.basic .bool)])), (.mk "OverflowUint" "" (.func [(.basic .uint64)] false [(.basic .bool)])), (.mk "PkgPath" "" (.func [] false [(.basic .string)])), (.mk "Size" "" (.func [] false [(.basic .uintptr)])), (.mk "String" "" (.func [] false [(.basic .string)])), (.mk "tok" "reflect" (.func [] false [(.interface [] [])]))] []) },
-  { pkg := "reflect", name := "Kind", typeParams := [], underlying := (.basic .uint) },
+  { pkg := "reflect", name := "ChanDir", typeParams := [], underlying := (.basic .int) },
   { pkg := "reflect", name := "Value", typeParams := [], underlying := (.struct [(.mk "typ_" (.interface [] []) false ""), (.mk "ptr" (.interface [] []) false ""), (.mk "flag" (.named "reflect" "flag" []) true "")]) },
-  { pkg := "reflect", name := "flag", typeParams := [], underlying := (.basic .uintptr) },
   { pkg := "reflect", name := "ValueError", typeParams := [], underlying := (.struct [(.mk "Method" (.basic .string) false ""), (.mk "Kind" (.named "reflect" "Kind" []) false "")]) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "reflect", name := "ChanDir", typeParams := [], underlying := (.basic .int) },
   { pkg := "reflect", name := "StructField", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "PkgPath" (.basic .string) false ""), (.mk "Type" (.named "reflect" "Type" []) false ""), (.mk "Tag" (.named "reflect" "StructTag" []) false ""), (.mk "Offset" (.basic .uintptr) false ""), (.mk "Index" (.slice (.basic .int)) false ""), (.mk "Anonymous" (.basic .bool) false "")]) },
   { pkg := "iter", name := "Seq", typeParams := ["V"], underlying := (.func [(.func [(.typeParam "V" 0)] false [(.basic .bool)])] false []) },
   { pkg := "reflect", name := "Method", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "PkgPath" (.basic .string) false ""), (.mk "Type" (.named "reflect" "Type" []) false ""), (.mk "Func" (.named "reflect" "Value" []) false ""), (.mk "Index" (.basic .int) false "")]) },

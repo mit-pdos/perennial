@@ -23,12 +23,19 @@ local notation "src" => Perennial.GoSource.os.pkg
 theorem goose_Getenv : Out.implOf (translateFunc src "Getenv") [] = .ok Getenv.impl := by
   kernel_rfl
 
+theorem goose_errNoDeadline : Out.implOf (translateFunc src "errNoDeadline") [] = .ok errNoDeadline.impl := by
+  kernel_rfl
+
+theorem goose_errDeadlineExceeded : Out.implOf (translateFunc src "errDeadlineExceeded") [] = .ok errDeadlineExceeded.impl := by
+  kernel_rfl
+
+theorem goose_init_0 : Out.implOf (translateFunc src "init.0") [] = .ok init.«0».impl := by
+  kernel_rfl
+
 theorem goose_Exit : Out.implOf (translateFunc src "Exit") [] = .ok Exit.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (2):
-* errNoDeadline: unsupported: a variable of another package
-* errDeadlineExceeded: unsupported: a variable of another package
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.os

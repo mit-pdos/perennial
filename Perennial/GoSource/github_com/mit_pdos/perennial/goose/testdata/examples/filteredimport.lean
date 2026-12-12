@@ -23,10 +23,10 @@ def decl2 : Decl :=
   (.unsupported "type declaration" "filteredimport.go:21:1")
 
 def decl3 : Decl :=
-  (.unsupported "method Use" "filteredimport.go:23:1")
+  (.unsupported "not translated (goose config): Use" "filteredimport.go:23:1")
 
 def decl4 : Decl :=
-  (.unsupported "method Get" "filteredimport.go:25:1")
+  (.unsupported "not translated (goose config): Get" "filteredimport.go:25:1")
 
 def decl5 : Decl :=
   (.unsupported "type declaration" "filteredimport.go:28:1")

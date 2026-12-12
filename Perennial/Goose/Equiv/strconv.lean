@@ -20,7 +20,19 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.strconv.pkg
 
+theorem goose_ParseBool : Out.implOf (translateFunc src "ParseBool") [] = .ok ParseBool.impl := by
+  kernel_rfl
+
 theorem goose_FormatBool : Out.implOf (translateFunc src "FormatBool") [] = .ok FormatBool.impl := by
+  kernel_rfl
+
+theorem goose_ParseUint : Out.implOf (translateFunc src "ParseUint") [] = .ok ParseUint.impl := by
+  kernel_rfl
+
+theorem goose_ParseInt : Out.implOf (translateFunc src "ParseInt") [] = .ok ParseInt.impl := by
+  kernel_rfl
+
+theorem goose_Atoi : Out.implOf (translateFunc src "Atoi") [] = .ok Atoi.impl := by
   kernel_rfl
 
 theorem goose_FormatUint : Out.implOf (translateFunc src "FormatUint") [] = .ok FormatUint.impl := by
@@ -32,27 +44,49 @@ theorem goose_FormatInt : Out.implOf (translateFunc src "FormatInt") [] = .ok Fo
 theorem goose_Itoa : Out.implOf (translateFunc src "Itoa") [] = .ok Itoa.impl := by
   kernel_rfl
 
+theorem goose_toError : Out.implOf (translateFunc src "toError") [] = .ok toError.impl := by
+  kernel_rfl
+
+theorem goose_NumError_Error : Out.implOf (translateFunc src "NumError.Error") [] = .ok NumError.Error.impl := by
+  kernel_rfl
+
+theorem goose_NumError_Unwrap : Out.implOf (translateFunc src "NumError.Unwrap") [] = .ok NumError.Unwrap.impl := by
+  kernel_rfl
+
+theorem goose_syntaxError : Out.implOf (translateFunc src "syntaxError") [] = .ok syntaxError.impl := by
+  kernel_rfl
+
+theorem goose_rangeError : Out.implOf (translateFunc src "rangeError") [] = .ok rangeError.impl := by
+  kernel_rfl
+
+theorem goose_baseError : Out.implOf (translateFunc src "baseError") [] = .ok baseError.impl := by
+  kernel_rfl
+
+theorem goose_bitSizeError : Out.implOf (translateFunc src "bitSizeError") [] = .ok bitSizeError.impl := by
+  kernel_rfl
+
+theorem goose_quoteWith : Out.implOf (translateFunc src "quoteWith") [] = .ok quoteWith.impl := by
+  kernel_rfl
+
+theorem goose_appendQuotedWith : Out.implOf (translateFunc src "appendQuotedWith") [] = .ok appendQuotedWith.impl := by
+  kernel_rfl
+
+theorem goose_appendEscapedRune : Out.implOf (translateFunc src "appendEscapedRune") [] = .ok appendEscapedRune.impl := by
+  kernel_rfl
+
 theorem goose_Quote : Out.implOf (translateFunc src "Quote") [] = .ok Quote.impl := by
   kernel_rfl
 
 theorem goose_AppendQuote : Out.implOf (translateFunc src "AppendQuote") [] = .ok AppendQuote.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (14):
-* ParseBool: unsupported: assignability to or from an interface
-* ParseUint: unsupported: assignability to or from an interface
-* ParseInt: unsupported: assignability to or from an interface
-* Atoi: unsupported: assignability to or from an interface
-* toError: unsupported: statement *ast.SwitchStmt
-* syntaxError: unsupported: address of this kind of expression
-* rangeError: unsupported: address of this kind of expression
-* baseError: unsupported: address of this kind of expression
-* bitSizeError: unsupported: address of this kind of expression
-* quoteWith: unsupported: make, new or recover
-* appendQuotedWith: unsupported: a call of a variadic function
-* appendEscapedRune: unsupported: statement *ast.SwitchStmt
-* bsearch: unsupported: expression *ast.IndexExpr
-* IsPrint: unsupported: expression *ast.IndexExpr
+theorem goose_bsearch : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "bsearch") [«T0», «T1»] = .ok (bsearch.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_IsPrint : Out.implOf (translateFunc src "IsPrint") [] = .ok IsPrint.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.strconv

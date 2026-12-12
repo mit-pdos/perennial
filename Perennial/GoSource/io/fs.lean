@@ -40,6 +40,8 @@ def decl7 : Decl :=
 def decl8 : Decl :=
   (.func {
   name := "errInvalid"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -51,6 +53,8 @@ def decl8 : Decl :=
 def decl9 : Decl :=
   (.func {
   name := "errPermission"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -62,6 +66,8 @@ def decl9 : Decl :=
 def decl10 : Decl :=
   (.func {
   name := "errExist"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -73,6 +79,8 @@ def decl10 : Decl :=
 def decl11 : Decl :=
   (.func {
   name := "errNotExist"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -84,6 +92,8 @@ def decl11 : Decl :=
 def decl12 : Decl :=
   (.func {
   name := "errClosed"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -102,31 +112,31 @@ def decl15 : Decl :=
   (.unsupported "const declaration" "fs.go:189:1")
 
 def decl16 : Decl :=
-  (.unsupported "method String" "fs.go:212:1")
+  (.unsupported "not translated (goose config): String" "fs.go:212:1")
 
 def decl17 : Decl :=
-  (.unsupported "method IsDir" "fs.go:240:1")
+  (.unsupported "not translated (goose config): IsDir" "fs.go:240:1")
 
 def decl18 : Decl :=
-  (.unsupported "method IsRegular" "fs.go:246:1")
+  (.unsupported "not translated (goose config): IsRegular" "fs.go:246:1")
 
 def decl19 : Decl :=
-  (.unsupported "method Perm" "fs.go:251:1")
+  (.unsupported "not translated (goose config): Perm" "fs.go:251:1")
 
 def decl20 : Decl :=
-  (.unsupported "method Type" "fs.go:256:1")
+  (.unsupported "not translated (goose config): Type" "fs.go:256:1")
 
 def decl21 : Decl :=
   (.unsupported "type declaration" "fs.go:261:1")
 
 def decl22 : Decl :=
-  (.unsupported "method Error" "fs.go:267:1")
+  (.unsupported "not translated (goose config): Error" "fs.go:267:1")
 
 def decl23 : Decl :=
-  (.unsupported "method Unwrap" "fs.go:269:1")
+  (.unsupported "not translated (goose config): Unwrap" "fs.go:269:1")
 
 def decl24 : Decl :=
-  (.unsupported "method Timeout" "fs.go:272:1")
+  (.unsupported "not translated (goose config): Timeout" "fs.go:272:1")
 
 def decl25 : Decl :=
   (.unsupported "type declaration" "glob.go:12:1")
@@ -156,19 +166,19 @@ def decl33 : Decl :=
   (.unsupported "type declaration" "readdir.go:53:1")
 
 def decl34 : Decl :=
-  (.unsupported "method IsDir" "readdir.go:57:1")
+  (.unsupported "not translated (goose config): IsDir" "readdir.go:57:1")
 
 def decl35 : Decl :=
-  (.unsupported "method Type" "readdir.go:61:1")
+  (.unsupported "not translated (goose config): Type" "readdir.go:61:1")
 
 def decl36 : Decl :=
-  (.unsupported "method Info" "readdir.go:65:1")
+  (.unsupported "not translated (goose config): Info" "readdir.go:65:1")
 
 def decl37 : Decl :=
-  (.unsupported "method Name" "readdir.go:69:1")
+  (.unsupported "not translated (goose config): Name" "readdir.go:69:1")
 
 def decl38 : Decl :=
-  (.unsupported "method String" "readdir.go:73:1")
+  (.unsupported "not translated (goose config): String" "readdir.go:73:1")
 
 def decl39 : Decl :=
   (.unsupported "not translated (goose config): FileInfoToDirEntry" "readdir.go:79:1")
@@ -219,34 +229,34 @@ def decl54 : Decl :=
   (.unsupported "type declaration" "sub.go:54:1")
 
 def decl55 : Decl :=
-  (.unsupported "method fullName" "sub.go:60:1")
+  (.unsupported "not translated (goose config): fullName" "sub.go:60:1")
 
 def decl56 : Decl :=
-  (.unsupported "method shorten" "sub.go:68:1")
+  (.unsupported "not translated (goose config): shorten" "sub.go:68:1")
 
 def decl57 : Decl :=
-  (.unsupported "method fixErr" "sub.go:79:1")
+  (.unsupported "not translated (goose config): fixErr" "sub.go:79:1")
 
 def decl58 : Decl :=
-  (.unsupported "method Open" "sub.go:88:1")
+  (.unsupported "not translated (goose config): Open" "sub.go:88:1")
 
 def decl59 : Decl :=
-  (.unsupported "method ReadDir" "sub.go:97:1")
+  (.unsupported "not translated (goose config): ReadDir" "sub.go:97:1")
 
 def decl60 : Decl :=
-  (.unsupported "method ReadFile" "sub.go:106:1")
+  (.unsupported "not translated (goose config): ReadFile" "sub.go:106:1")
 
 def decl61 : Decl :=
-  (.unsupported "method ReadLink" "sub.go:115:1")
+  (.unsupported "not translated (goose config): ReadLink" "sub.go:115:1")
 
 def decl62 : Decl :=
-  (.unsupported "method Lstat" "sub.go:127:1")
+  (.unsupported "not translated (goose config): Lstat" "sub.go:127:1")
 
 def decl63 : Decl :=
-  (.unsupported "method Glob" "sub.go:139:1")
+  (.unsupported "not translated (goose config): Glob" "sub.go:139:1")
 
 def decl64 : Decl :=
-  (.unsupported "method Sub" "sub.go:160:1")
+  (.unsupported "not translated (goose config): Sub" "sub.go:160:1")
 
 def decl65 : Decl :=
   (.unsupported "var declaration" "walk.go:15:1")

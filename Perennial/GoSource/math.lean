@@ -16,12 +16,14 @@ open Perennial.Goose.Go
 def decl0 : Decl :=
   (.func {
   name := "Abs"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.binary .andNot (.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.paren (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (63)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.binary .andNot (.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "x" (.localVar false 0) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.paren (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (63)) }) true true { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .float64), mode := .value })])])
   pos := "abs.go:13:1" })
 
 def decl1 : Decl :=
@@ -78,21 +80,25 @@ def decl17 : Decl :=
 def decl18 : Decl :=
   (.func {
   name := "Inf"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "sign", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.varDecl [(.varSpec [(.ident "v" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [])]),
-(.ifS none (.binary .geq (.ident "sign" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "v" (.localVar false) { ty := (.basic .uint64), mode := .variable })] [(.ident "uvinf" (.const "math" (.basic .untypedInt) (.int (9218868437227405312))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9218868437227405312)) })])] (some (.block [
-(.assign [(.ident "v" (.localVar false) { ty := (.basic .uint64), mode := .variable })] [(.ident "uvneginf" (.const "math" (.basic .untypedInt) (.int (18442240474082181120))) { ty := (.basic .uint64), mode := .constant, val := some (.int (18442240474082181120)) })])]))),
-(.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "v" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.varDecl [(.varSpec [(.ident "v" (.localVar true 1) { ty := (.basic .uint64), mode := .novalue })] [])]),
+(.ifS none (.binary .geq (.ident "sign" (.localVar false 2) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "v" (.localVar false 1) { ty := (.basic .uint64), mode := .variable })] [(.ident "uvinf" (.const "math" (.basic .untypedInt) (.int (9218868437227405312))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9218868437227405312)) })])] (some (.block [
+(.assign [(.ident "v" (.localVar false 1) { ty := (.basic .uint64), mode := .variable })] [(.ident "uvneginf" (.const "math" (.basic .untypedInt) (.int (18442240474082181120))) { ty := (.basic .uint64), mode := .constant, val := some (.int (18442240474082181120)) })])]))),
+(.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "v" (.localVar false 1) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "bits.go:20:1" })
 
 def decl19 : Decl :=
   (.func {
   name := "NaN"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -104,40 +110,46 @@ def decl19 : Decl :=
 def decl20 : Decl :=
   (.func {
   name := "IsNaN"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "f", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "is", ty := (.basic .bool) }]
   body := (some [
-(.ret [(.binary .neq (.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .bool), mode := .value })])])
+(.ret [(.binary .neq (.ident "f" (.localVar false 3) { ty := (.basic .float64), mode := .variable }) (.ident "f" (.localVar false 3) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])])
   pos := "bits.go:34:1" })
 
 def decl21 : Decl :=
   (.func {
   name := "IsInf"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "f", ty := (.basic .float64) }, { name := "sign", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "sign" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] (some (.ifS none (.binary .lss (.ident "sign" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable })] [(.unary .neg (.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })])] none))),
-(.ret [(.binary .gtr (.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.ident "MaxFloat64" (.const "math" (.basic .untypedFloat) (.float (179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368) 1)) { ty := (.basic .float64), mode := .constant, val := some (.float (179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368) 1) }) { ty := (.basic .bool), mode := .value })])])
+(.ifS none (.binary .eql (.ident "sign" (.localVar false 4) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "f" (.localVar false 5) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "f" (.localVar false 5) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] (some (.ifS none (.binary .lss (.ident "sign" (.localVar false 4) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "f" (.localVar false 5) { ty := (.basic .float64), mode := .variable })] [(.unary .neg (.ident "f" (.localVar false 5) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })])] none))),
+(.ret [(.binary .gtr (.ident "f" (.localVar false 5) { ty := (.basic .float64), mode := .variable }) (.ident "MaxFloat64" (.const "math" (.basic .untypedFloat) (.float (179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368) 1)) { ty := (.basic .float64), mode := .constant, val := some (.float (179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368) 1), bits := some (9218868437227405311, 2139095040) }) true true { ty := (.basic .bool), mode := .value })])])
   pos := "bits.go:46:1" })
 
 def decl22 : Decl :=
   (.func {
   name := "normalize"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "y", ty := (.basic .float64) }, { name := "exp", ty := (.basic .int) }]
   body := (some [
-(.unsupported "a declaration other than var"),
-(.ifS none (.binary .lss (.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) (.ident "SmallestNormal" (.const "math" (.basic .untypedFloat) (.float (11125369292536007) 500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)) { ty := (.basic .float64), mode := .constant, val := some (.float (1) 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.binary .mul (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.paren (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .float64), mode := .constant, val := some (.int (4503599627370496)) }) { ty := (.basic .float64), mode := .constant, val := some (.float (4503599627370496) 1) }) { ty := (.basic .float64), mode := .value }), (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-52)) })])] none),
-(.ret [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])])
+(.constDecl [(.ident "SmallestNormal" (.const "math" (.basic .untypedFloat) (.float (11125369292536007) 500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)) { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (11125369292536007) 500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), bits := some (4503599627370496, 0) })]),
+(.ifS none (.binary .lss (.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 6) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) (.ident "SmallestNormal" (.const "math" (.basic .untypedFloat) (.float (11125369292536007) 500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)) { ty := (.basic .float64), mode := .constant, val := some (.float (1) 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304), bits := some (4503599627370496, 0) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.binary .mul (.ident "x" (.localVar false 6) { ty := (.basic .float64), mode := .variable }) (.paren (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) true true { ty := (.basic .float64), mode := .constant, val := some (.int (4503599627370496)), bits := some (4841369599423283200, 1501560832) }) { ty := (.basic .float64), mode := .constant, val := some (.float (4503599627370496) 1), bits := some (4841369599423283200, 1501560832) }) true true { ty := (.basic .float64), mode := .value }), (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-52)) })])] none),
+(.ret [(.ident "x" (.localVar false 6) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])])
   pos := "bits.go:61:1" })
 
 def decl23 : Decl :=
@@ -158,13 +170,15 @@ def decl27 : Decl :=
 def decl28 : Decl :=
   (.func {
   name := "Copysign"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "f", ty := (.basic .float64) }, { name := "sign", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.unsupported "a declaration other than var"),
-(.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.binary .or (.binary .andNot (.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.ident "signBit" (.const "math" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) { ty := (.basic .uint64), mode := .value }) (.binary .and (.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "sign" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.ident "signBit" (.const "math" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) { ty := (.basic .uint64), mode := .value }) { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .float64), mode := .value })])])
+(.constDecl [(.ident "signBit" (.const "math" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775808)) })]),
+(.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.binary .or (.binary .andNot (.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "f" (.localVar false 7) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.ident "signBit" (.const "math" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) true true { ty := (.basic .uint64), mode := .value }) (.binary .and (.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "sign" (.localVar false 8) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.ident "signBit" (.const "math" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) true true { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .float64), mode := .value })])])
   pos := "copysign.go:9:1" })
 
 def decl29 : Decl :=
@@ -221,14 +235,16 @@ def decl45 : Decl :=
 def decl46 : Decl :=
   (.func {
   name := "Exp"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ifS none (.ident "haveArchExp" (.const "math" (.basic .untypedBool) (.bool true)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) }) [
-(.ret [(.call (.ident "archExp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
-(.ret [(.call (.ident "exp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "archExp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 9) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
+(.ret [(.call (.ident "exp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 9) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "exp.go:16:1" })
 
 def decl47 : Decl :=
@@ -258,6 +274,8 @@ def decl54 : Decl :=
 def decl55 : Decl :=
   (.func {
   name := "archExp"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
@@ -275,87 +293,99 @@ def decl57 : Decl :=
 def decl58 : Decl :=
   (.func {
   name := "Floor"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ifS none (.ident "haveArchFloor" (.const "math" (.basic .untypedBool) (.bool true)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) }) [
-(.ret [(.call (.ident "archFloor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
-(.ret [(.call (.ident "floor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "archFloor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 10) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
+(.ret [(.call (.ident "floor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 10) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "floor.go:14:1" })
 
 def decl59 : Decl :=
   (.func {
   name := "floor"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.ifS none (.binary .lor (.binary .lor (.binary .eql (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1) }) { ty := (.basic .bool), mode := .value }) (.call (.ident "IsNaN" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) (.call (.ident "IsInf" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
-(.ret [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })])] none),
-(.ifS none (.binary .lss (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.define [(.ident "d" (.localVar true) { ty := (.basic .float64), mode := .novalue }), (.ident "fract" (.localVar true) { ty := (.basic .float64), mode := .novalue })] [(.call (.ident "Modf" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .float64)]), mode := .value }) [(.unary .neg (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })] false { ty := (.tuple [(.basic .float64), (.basic .float64)]), mode := .value })]),
-(.ifS none (.binary .neq (.ident "fract" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "d" (.localVar false) { ty := (.basic .float64), mode := .variable })] [(.binary .add (.ident "d" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1) }) { ty := (.basic .float64), mode := .value })])] none),
-(.ret [(.unary .neg (.ident "d" (.localVar false) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })])] none),
-(.define [(.ident "d" (.localVar true) { ty := (.basic .float64), mode := .novalue }), (.ident "_" (.localVar true) { ty := (.basic .float64), mode := .novalue })] [(.call (.ident "Modf" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .float64)]), mode := .value })]),
-(.ret [(.ident "d" (.localVar false) { ty := (.basic .float64), mode := .variable })])])
+(.ifS none (.binary .lor (.binary .lor (.binary .eql (.ident "x" (.localVar false 11) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value }) (.call (.ident "IsNaN" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 11) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) (.call (.ident "IsInf" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 11) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
+(.ret [(.ident "x" (.localVar false 11) { ty := (.basic .float64), mode := .variable })])] none),
+(.ifS none (.binary .lss (.ident "x" (.localVar false 11) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "d" (.localVar true 12) { ty := (.basic .float64), mode := .novalue }), (.ident "fract" (.localVar true 13) { ty := (.basic .float64), mode := .novalue })] [(.call (.ident "Modf" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .float64)]), mode := .value }) [(.unary .neg (.ident "x" (.localVar false 11) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })] false { ty := (.tuple [(.basic .float64), (.basic .float64)]), mode := .value })]),
+(.ifS none (.binary .neq (.ident "fract" (.localVar false 13) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "d" (.localVar false 12) { ty := (.basic .float64), mode := .variable })] [(.binary .add (.ident "d" (.localVar false 12) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }) true true { ty := (.basic .float64), mode := .value })])] none),
+(.ret [(.unary .neg (.ident "d" (.localVar false 12) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })])] none),
+(.define [(.ident "d" (.localVar true 14) { ty := (.basic .float64), mode := .novalue }), (.ident "_" (.localVar true 15) { ty := (.basic .float64), mode := .novalue })] [(.call (.ident "Modf" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 11) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .float64)]), mode := .value })]),
+(.ret [(.ident "d" (.localVar false 14) { ty := (.basic .float64), mode := .variable })])])
   pos := "floor.go:21:1" })
 
 def decl60 : Decl :=
   (.func {
   name := "Ceil"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ifS none (.ident "haveArchCeil" (.const "math" (.basic .untypedBool) (.bool true)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) }) [
-(.ret [(.call (.ident "archCeil" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
-(.ret [(.call (.ident "ceil" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "archCeil" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 16) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
+(.ret [(.call (.ident "ceil" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 16) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "floor.go:43:1" })
 
 def decl61 : Decl :=
   (.func {
   name := "ceil"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.ret [(.unary .neg (.call (.ident "Floor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.unary .neg (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })] false { ty := (.basic .float64), mode := .value }) { ty := (.basic .float64), mode := .value })])])
+(.ret [(.unary .neg (.call (.ident "Floor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.unary .neg (.ident "x" (.localVar false 17) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })] false { ty := (.basic .float64), mode := .value }) { ty := (.basic .float64), mode := .value })])])
   pos := "floor.go:50:1" })
 
 def decl62 : Decl :=
   (.func {
   name := "Trunc"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ifS none (.ident "haveArchTrunc" (.const "math" (.basic .untypedBool) (.bool true)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) }) [
-(.ret [(.call (.ident "archTrunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
-(.ret [(.call (.ident "trunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "archTrunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 18) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
+(.ret [(.call (.ident "trunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 18) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "floor.go:61:1" })
 
 def decl63 : Decl :=
   (.func {
   name := "trunc"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.ifS none (.binary .lss (.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.call (.ident "Copysign" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1) }), (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
-(.define [(.ident "b" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
-(.define [(.ident "e" (.localVar true) { ty := (.basic .uint), mode := .novalue })] [(.binary .sub (.binary .and (.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.binary .shr (.ident "b" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uint), mode := .value }) (.ident "mask" (.const "math" (.basic .untypedInt) (.int (2047))) { ty := (.basic .uint), mode := .constant, val := some (.int (2047)) }) { ty := (.basic .uint), mode := .value }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .uint), mode := .constant, val := some (.int (1023)) }) { ty := (.basic .uint), mode := .value })]),
-(.ifS none (.binary .lss (.ident "e" (.localVar false) { ty := (.basic .uint), mode := .variable }) (.binary .sub (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) }) { ty := (.basic .uint), mode := .constant, val := some (.int (52)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assignOp .andNot (.ident "b" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.binary .sub (.binary .shl (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) (.paren (.binary .sub (.binary .sub (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) }) { ty := (.basic .uint), mode := .constant, val := some (.int (52)) }) (.ident "e" (.localVar false) { ty := (.basic .uint), mode := .variable }) { ty := (.basic .uint), mode := .value }) { ty := (.basic .uint), mode := .value }) { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) { ty := (.basic .uint64), mode := .value }))] none),
-(.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "b" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ifS none (.binary .lss (.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 19) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.call (.ident "Copysign" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }), (.ident "x" (.localVar false 19) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
+(.define [(.ident "b" (.localVar true 20) { ty := (.basic .uint64), mode := .novalue })] [(.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "x" (.localVar false 19) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
+(.define [(.ident "e" (.localVar true 21) { ty := (.basic .uint), mode := .novalue })] [(.binary .sub (.binary .and (.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.binary .shr (.ident "b" (.localVar false 20) { ty := (.basic .uint64), mode := .variable }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) false true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uint), mode := .value }) (.ident "mask" (.const "math" (.basic .untypedInt) (.int (2047))) { ty := (.basic .uint), mode := .constant, val := some (.int (2047)) }) true true { ty := (.basic .uint), mode := .value }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .uint), mode := .constant, val := some (.int (1023)) }) true true { ty := (.basic .uint), mode := .value })]),
+(.ifS none (.binary .lss (.ident "e" (.localVar false 21) { ty := (.basic .uint), mode := .variable }) (.binary .sub (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) }) true true { ty := (.basic .uint), mode := .constant, val := some (.int (52)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assignOp .andNot (.ident "b" (.localVar false 20) { ty := (.basic .uint64), mode := .variable }) (.binary .sub (.binary .shl (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) (.paren (.binary .sub (.binary .sub (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) }) true true { ty := (.basic .uint), mode := .constant, val := some (.int (52)) }) (.ident "e" (.localVar false 21) { ty := (.basic .uint), mode := .variable }) true true { ty := (.basic .uint), mode := .value }) { ty := (.basic .uint), mode := .value }) false false { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value }) true true)] none),
+(.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "b" (.localVar false 20) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "floor.go:68:1" })
 
 def decl64 : Decl :=
@@ -370,14 +400,16 @@ def decl66 : Decl :=
 def decl67 : Decl :=
   (.func {
   name := "archFloor"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.ifS none (.binary .neq (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .neq (.ident "x" (.localVar false 22) { ty := (.basic .float64), mode := .variable }) (.ident "x" (.localVar false 22) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.call (.ident "chooseNaN" (.func "math" []) { ty := (.func [] false [(.basic .float64)]), mode := .value }) [] false { ty := (.basic .float64), mode := .value })])] none),
-(.ret [(.call (.ident "floor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "floor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 22) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "arch.go:20:1" })
 
 def decl68 : Decl :=
@@ -386,14 +418,16 @@ def decl68 : Decl :=
 def decl69 : Decl :=
   (.func {
   name := "archCeil"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.ifS none (.binary .neq (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .neq (.ident "x" (.localVar false 23) { ty := (.basic .float64), mode := .variable }) (.ident "x" (.localVar false 23) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.call (.ident "chooseNaN" (.func "math" []) { ty := (.func [] false [(.basic .float64)]), mode := .value }) [] false { ty := (.basic .float64), mode := .value })])] none),
-(.ret [(.call (.ident "ceil" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "ceil" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 23) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "arch.go:30:1" })
 
 def decl70 : Decl :=
@@ -402,14 +436,16 @@ def decl70 : Decl :=
 def decl71 : Decl :=
   (.func {
   name := "archTrunc"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.ifS none (.binary .neq (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .neq (.ident "x" (.localVar false 24) { ty := (.basic .float64), mode := .variable }) (.ident "x" (.localVar false 24) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.call (.ident "chooseNaN" (.func "math" []) { ty := (.func [] false [(.basic .float64)]), mode := .value }) [] false { ty := (.basic .float64), mode := .value })])] none),
-(.ret [(.call (.ident "trunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "trunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 24) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "arch.go:40:1" })
 
 def decl72 : Decl :=
@@ -439,31 +475,37 @@ def decl79 : Decl :=
 def decl80 : Decl :=
   (.func {
   name := "Frexp"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "f", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "frac", ty := (.basic .float64) }, { name := "exp", ty := (.basic .int) }]
   body := (some [
 (.ifS none (.ident "haveArchFrexp" (.const "math" (.basic .untypedBool) (.bool false)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
-(.ret [(.call (.ident "archFrexp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })])] none),
-(.ret [(.call (.ident "frexp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })])])
+(.ret [(.call (.ident "archFrexp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "f" (.localVar false 25) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })])] none),
+(.ret [(.call (.ident "frexp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "f" (.localVar false 25) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })])])
   pos := "frexp.go:17:1" })
 
 def decl81 : Decl :=
   (.func {
   name := "frexp"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "f", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "frac", ty := (.basic .float64) }, { name := "exp", ty := (.basic .int) }]
   body := (some [
-(.unsupported "statement *ast.SwitchStmt"),
-(.assign [(.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable }), (.ident "exp" (.localVar false) { ty := (.basic .int), mode := .variable })] [(.call (.ident "normalize" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })]),
-(.define [(.ident "x" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
-(.assignOp .add (.ident "exp" (.localVar false) { ty := (.basic .int), mode := .variable }) (.binary .add (.binary .sub (.call (.typeExpr { ty := (.basic .int), mode := .typexpr }) [(.binary .and (.paren (.binary .shr (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .uint64), mode := .value }) { ty := (.basic .uint64), mode := .value }) (.ident "mask" (.const "math" (.basic .untypedInt) (.int (2047))) { ty := (.basic .uint64), mode := .constant, val := some (.int (2047)) }) { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int), mode := .value }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .int), mode := .constant, val := some (.int (1023)) }) { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .value })),
-(.assignOp .andNot (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.binary .shl (.ident "mask" (.const "math" (.basic .untypedInt) (.int (2047))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2047)) }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (9218868437227405312)) })),
-(.assignOp .or (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.binary .shl (.paren (.binary .add (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-1)) }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1023)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1022)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1022)) }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (4602678819172646912)) })),
-(.assign [(.ident "frac" (.localVar false) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })]),
+(.switch none none [(.mk (some [(.binary .eql (.ident "f" (.localVar false 26) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.ident "f" (.localVar false 26) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])]), (.mk (some [(.binary .lor (.call (.ident "IsInf" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.ident "f" (.localVar false 26) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .bool), mode := .value }) (.call (.ident "IsNaN" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .bool)]), mode := .value }) [(.ident "f" (.localVar false 26) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.ident "f" (.localVar false 26) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])])]),
+(.assign [(.ident "f" (.localVar false 26) { ty := (.basic .float64), mode := .variable }), (.ident "exp" (.localVar false 27) { ty := (.basic .int), mode := .variable })] [(.call (.ident "normalize" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "f" (.localVar false 26) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })]),
+(.define [(.ident "x" (.localVar true 28) { ty := (.basic .uint64), mode := .novalue })] [(.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "f" (.localVar false 26) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
+(.assignOp .add (.ident "exp" (.localVar false 27) { ty := (.basic .int), mode := .variable }) (.binary .add (.binary .sub (.call (.typeExpr { ty := (.basic .int), mode := .typexpr }) [(.binary .and (.paren (.binary .shr (.ident "x" (.localVar false 28) { ty := (.basic .uint64), mode := .variable }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) false true { ty := (.basic .uint64), mode := .value }) { ty := (.basic .uint64), mode := .value }) (.ident "mask" (.const "math" (.basic .untypedInt) (.int (2047))) { ty := (.basic .uint64), mode := .constant, val := some (.int (2047)) }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int), mode := .value }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .int), mode := .constant, val := some (.int (1023)) }) true true { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value }) true true),
+(.assignOp .andNot (.ident "x" (.localVar false 28) { ty := (.basic .uint64), mode := .variable }) (.binary .shl (.ident "mask" (.const "math" (.basic .untypedInt) (.int (2047))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2047)) }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) true true { ty := (.basic .uint64), mode := .constant, val := some (.int (9218868437227405312)) }) true true),
+(.assignOp .or (.ident "x" (.localVar false 28) { ty := (.basic .uint64), mode := .variable }) (.binary .shl (.paren (.binary .add (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-1)) }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1023)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1022)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1022)) }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) true true { ty := (.basic .uint64), mode := .constant, val := some (.int (4602678819172646912)) }) true true),
+(.assign [(.ident "frac" (.localVar false 29) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 28) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })]),
 (.ret [])])
   pos := "frexp.go:24:1" })
 
@@ -626,42 +668,48 @@ def decl133 : Decl :=
 def decl134 : Decl :=
   (.func {
   name := "Ldexp"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "frac", ty := (.basic .float64) }, { name := "exp", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ifS none (.ident "haveArchLdexp" (.const "math" (.basic .untypedBool) (.bool false)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
-(.ret [(.call (.ident "archLdexp" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .float64)]), mode := .value }) [(.ident "frac" (.localVar false) { ty := (.basic .float64), mode := .variable }), (.ident "exp" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
-(.ret [(.call (.ident "ldexp" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .float64)]), mode := .value }) [(.ident "frac" (.localVar false) { ty := (.basic .float64), mode := .variable }), (.ident "exp" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "archLdexp" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .float64)]), mode := .value }) [(.ident "frac" (.localVar false 30) { ty := (.basic .float64), mode := .variable }), (.ident "exp" (.localVar false 31) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
+(.ret [(.call (.ident "ldexp" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .float64)]), mode := .value }) [(.ident "frac" (.localVar false 30) { ty := (.basic .float64), mode := .variable }), (.ident "exp" (.localVar false 31) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "ldexp.go:15:1" })
 
 def decl135 : Decl :=
   (.func {
   name := "ldexp"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "frac", ty := (.basic .float64) }, { name := "exp", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.unsupported "statement *ast.SwitchStmt"),
-(.define [(.ident "frac" (.localVar false) { ty := (.basic .float64), mode := .novalue }), (.ident "e" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "normalize" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "frac" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })]),
-(.assignOp .add (.ident "exp" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "e" (.localVar false) { ty := (.basic .int), mode := .variable })),
-(.define [(.ident "x" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "frac" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
-(.assignOp .add (.ident "exp" (.localVar false) { ty := (.basic .int), mode := .variable }) (.binary .sub (.binary .and (.call (.typeExpr { ty := (.basic .int), mode := .typexpr }) [(.binary .shr (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int), mode := .value }) (.ident "mask" (.const "math" (.basic .untypedInt) (.int (2047))) { ty := (.basic .int), mode := .constant, val := some (.int (2047)) }) { ty := (.basic .int), mode := .value }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .int), mode := .constant, val := some (.int (1023)) }) { ty := (.basic .int), mode := .value })),
-(.ifS none (.binary .lss (.ident "exp" (.localVar false) { ty := (.basic .int), mode := .variable }) (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1075)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1075)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.call (.ident "Copysign" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1) }), (.ident "frac" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
-(.ifS none (.binary .gtr (.ident "exp" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1023)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ifS none (.binary .lss (.ident "frac" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.switch none none [(.mk (some [(.binary .eql (.ident "frac" (.localVar false 32) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.ident "frac" (.localVar false 32) { ty := (.basic .float64), mode := .variable })])]), (.mk (some [(.binary .lor (.call (.ident "IsInf" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.ident "frac" (.localVar false 32) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .bool), mode := .value }) (.call (.ident "IsNaN" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .bool)]), mode := .value }) [(.ident "frac" (.localVar false 32) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.ident "frac" (.localVar false 32) { ty := (.basic .float64), mode := .variable })])])]),
+(.define [(.ident "frac" (.localVar false 32) { ty := (.basic .float64), mode := .novalue }), (.ident "e" (.localVar true 33) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "normalize" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "frac" (.localVar false 32) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })]),
+(.assignOp .add (.ident "exp" (.localVar false 34) { ty := (.basic .int), mode := .variable }) (.ident "e" (.localVar false 33) { ty := (.basic .int), mode := .variable }) true true),
+(.define [(.ident "x" (.localVar true 35) { ty := (.basic .uint64), mode := .novalue })] [(.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "frac" (.localVar false 32) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
+(.assignOp .add (.ident "exp" (.localVar false 34) { ty := (.basic .int), mode := .variable }) (.binary .sub (.binary .and (.call (.typeExpr { ty := (.basic .int), mode := .typexpr }) [(.binary .shr (.ident "x" (.localVar false 35) { ty := (.basic .uint64), mode := .variable }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) false true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int), mode := .value }) (.ident "mask" (.const "math" (.basic .untypedInt) (.int (2047))) { ty := (.basic .int), mode := .constant, val := some (.int (2047)) }) true true { ty := (.basic .int), mode := .value }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .int), mode := .constant, val := some (.int (1023)) }) true true { ty := (.basic .int), mode := .value }) true true),
+(.ifS none (.binary .lss (.ident "exp" (.localVar false 34) { ty := (.basic .int), mode := .variable }) (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1075)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1075)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.call (.ident "Copysign" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }), (.ident "frac" (.localVar false 32) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
+(.ifS none (.binary .gtr (.ident "exp" (.localVar false 34) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1023)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .lss (.ident "frac" (.localVar false 32) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.call (.ident "Inf" (.func "math" []) { ty := (.func [(.basic .int)] false [(.basic .float64)]), mode := .value }) [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })] false { ty := (.basic .float64), mode := .value })])] none),
 (.ret [(.call (.ident "Inf" (.func "math" []) { ty := (.func [(.basic .int)] false [(.basic .float64)]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .float64), mode := .value })])] none),
-(.varDecl [(.varSpec [(.ident "m" (.localVar true) { ty := (.basic .float64), mode := .novalue })] [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1) })])]),
-(.ifS none (.binary .lss (.ident "exp" (.localVar false) { ty := (.basic .int), mode := .variable }) (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1022)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1022)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assignOp .add (.ident "exp" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (53)) })),
-(.assign [(.ident "m" (.localVar false) { ty := (.basic .float64), mode := .variable })] [(.binary .quo (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1) 1) }) (.paren (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (53)) }) { ty := (.basic .untypedFloat), mode := .constant, val := some (.int (9007199254740992)) }) { ty := (.basic .untypedFloat), mode := .constant, val := some (.int (9007199254740992)) }) { ty := (.basic .float64), mode := .constant, val := some (.float (1) 9007199254740992) })])] none),
-(.assignOp .andNot (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.binary .shl (.ident "mask" (.const "math" (.basic .untypedInt) (.int (2047))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2047)) }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (9218868437227405312)) })),
-(.assignOp .or (.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.binary .shl (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.binary .add (.ident "exp" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .int), mode := .constant, val := some (.int (1023)) }) { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .uint64), mode := .value })),
-(.ret [(.binary .mul (.ident "m" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) { ty := (.basic .float64), mode := .value })])])
+(.varDecl [(.varSpec [(.ident "m" (.localVar true 36) { ty := (.basic .float64), mode := .novalue })] [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) })])]),
+(.ifS none (.binary .lss (.ident "exp" (.localVar false 34) { ty := (.basic .int), mode := .variable }) (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1022)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1022)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assignOp .add (.ident "exp" (.localVar false 34) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (53)) }) true true),
+(.assign [(.ident "m" (.localVar false 36) { ty := (.basic .float64), mode := .variable })] [(.binary .quo (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }) (.paren (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (53)) }) true true { ty := (.basic .untypedFloat), mode := .constant, val := some (.int (9007199254740992)), bits := some (4845873199050653696, 1509949440) }) { ty := (.basic .untypedFloat), mode := .constant, val := some (.int (9007199254740992)), bits := some (4845873199050653696, 1509949440) }) true true { ty := (.basic .float64), mode := .constant, val := some (.float (1) 9007199254740992), bits := some (4368491638549381120, 620756992) })])] none),
+(.assignOp .andNot (.ident "x" (.localVar false 35) { ty := (.basic .uint64), mode := .variable }) (.binary .shl (.ident "mask" (.const "math" (.basic .untypedInt) (.int (2047))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2047)) }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) true true { ty := (.basic .uint64), mode := .constant, val := some (.int (9218868437227405312)) }) true true),
+(.assignOp .or (.ident "x" (.localVar false 35) { ty := (.basic .uint64), mode := .variable }) (.binary .shl (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.binary .add (.ident "exp" (.localVar false 34) { ty := (.basic .int), mode := .variable }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .int), mode := .constant, val := some (.int (1023)) }) true true { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) false true { ty := (.basic .uint64), mode := .value }) true true),
+(.ret [(.binary .mul (.ident "m" (.localVar false 36) { ty := (.basic .float64), mode := .variable }) (.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 35) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) true true { ty := (.basic .float64), mode := .value })])])
   pos := "ldexp.go:22:1" })
 
 def decl136 : Decl :=
@@ -694,14 +742,16 @@ def decl144 : Decl :=
 def decl145 : Decl :=
   (.func {
   name := "Log"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ifS none (.ident "haveArchLog" (.const "math" (.basic .untypedBool) (.bool true)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) }) [
-(.ret [(.call (.ident "archLog" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
-(.ret [(.call (.ident "log" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "archLog" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 37) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
+(.ret [(.call (.ident "log" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 37) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "log.go:81:1" })
 
 def decl146 : Decl :=
@@ -731,6 +781,8 @@ def decl153 : Decl :=
 def decl154 : Decl :=
   (.func {
   name := "archLog"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
@@ -757,13 +809,15 @@ def decl159 : Decl :=
 def decl160 : Decl :=
   (.func {
   name := "Modf"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "f", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "integer", ty := (.basic .float64) }, { name := "fractional", ty := (.basic .float64) }]
   body := (some [
-(.assign [(.ident "integer" (.localVar false) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Trunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })]),
-(.assign [(.ident "fractional" (.localVar false) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Copysign" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.binary .sub (.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.ident "integer" (.localVar false) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value }), (.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })]),
+(.assign [(.ident "integer" (.localVar false 38) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Trunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "f" (.localVar false 39) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })]),
+(.assign [(.ident "fractional" (.localVar false 40) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Copysign" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.binary .sub (.ident "f" (.localVar false 39) { ty := (.basic .float64), mode := .variable }) (.ident "integer" (.localVar false 38) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .float64), mode := .value }), (.ident "f" (.localVar false 39) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })]),
 (.ret [])])
   pos := "modf.go:14:1" })
 
@@ -776,68 +830,98 @@ def decl162 : Decl :=
 def decl163 : Decl :=
   (.func {
   name := "isOddInt"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ifS none (.binary .geq (.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) (.paren (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (53)) }) { ty := (.basic .float64), mode := .constant, val := some (.int (9007199254740992)) }) { ty := (.basic .float64), mode := .constant, val := some (.float (9007199254740992) 1) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .geq (.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 41) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) (.paren (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (53)) }) true true { ty := (.basic .float64), mode := .constant, val := some (.int (9007199254740992)), bits := some (4845873199050653696, 1509949440) }) { ty := (.basic .float64), mode := .constant, val := some (.float (9007199254740992) 1), bits := some (4845873199050653696, 1509949440) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
-(.define [(.ident "xi" (.localVar true) { ty := (.basic .float64), mode := .novalue }), (.ident "xf" (.localVar true) { ty := (.basic .float64), mode := .novalue })] [(.call (.ident "Modf" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .float64)]), mode := .value })]),
-(.ret [(.binary .land (.binary .eql (.ident "xf" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1) }) { ty := (.basic .bool), mode := .value }) (.binary .eql (.binary .and (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "xi" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value })])])
+(.define [(.ident "xi" (.localVar true 42) { ty := (.basic .float64), mode := .novalue }), (.ident "xf" (.localVar true 43) { ty := (.basic .float64), mode := .novalue })] [(.call (.ident "Modf" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 41) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .float64)]), mode := .value })]),
+(.ret [(.binary .land (.binary .eql (.ident "xf" (.localVar false 43) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value }) (.binary .eql (.binary .and (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "xi" (.localVar false 42) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
   pos := "pow.go:7:1" })
 
 def decl164 : Decl :=
   (.func {
   name := "Pow"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ifS none (.ident "haveArchPow" (.const "math" (.basic .untypedBool) (.bool false)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
-(.ret [(.call (.ident "archPow" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }), (.ident "y" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
-(.ret [(.call (.ident "pow" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }), (.ident "y" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "archPow" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 44) { ty := (.basic .float64), mode := .variable }), (.ident "y" (.localVar false 45) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
+(.ret [(.call (.ident "pow" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 44) { ty := (.basic .float64), mode := .variable }), (.ident "y" (.localVar false 45) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "pow.go:48:1" })
 
 def decl165 : Decl :=
   (.func {
   name := "pow"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.unsupported "statement *ast.SwitchStmt"),
-(.define [(.ident "yi" (.localVar true) { ty := (.basic .float64), mode := .novalue }), (.ident "yf" (.localVar true) { ty := (.basic .float64), mode := .novalue })] [(.call (.ident "Modf" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .float64)]), mode := .value }) [(.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "y" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })] false { ty := (.tuple [(.basic .float64), (.basic .float64)]), mode := .value })]),
-(.ifS none (.binary .land (.binary .neq (.ident "yf" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1) }) { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1) }) { ty := (.basic .untypedBool), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.switch none none [(.mk (some [(.binary .lor (.binary .eql (.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value }) (.binary .eql (.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) })])]), (.mk (some [(.binary .eql (.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable })])]), (.mk (some [(.binary .lor (.call (.ident "IsNaN" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .bool), mode := .value }) (.call (.ident "IsNaN" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .bool)]), mode := .value }) [(.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.call (.ident "NaN" (.func "math" []) { ty := (.func [] false [(.basic .float64)]), mode := .value }) [] false { ty := (.basic .float64), mode := .value })])]), (.mk (some [(.binary .eql (.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.switch none none [(.mk (some [(.binary .lss (.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ifS none (.binary .land (.call (.ident "Signbit" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .bool), mode := .value }) (.call (.ident "isOddInt" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .bool)]), mode := .value }) [(.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
+(.ret [(.call (.ident "Inf" (.func "math" []) { ty := (.func [(.basic .int)] false [(.basic .float64)]), mode := .value }) [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })] false { ty := (.basic .float64), mode := .value })])] none),
+(.ret [(.call (.ident "Inf" (.func "math" []) { ty := (.func [(.basic .int)] false [(.basic .float64)]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .float64), mode := .value })])]), (.mk (some [(.binary .gtr (.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ifS none (.binary .land (.call (.ident "Signbit" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .bool), mode := .value }) (.call (.ident "isOddInt" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .bool)]), mode := .value }) [(.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
+(.ret [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable })])] none),
+(.ret [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) })])])])]), (.mk (some [(.call (.ident "IsInf" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.switch none none [(.mk (some [(.binary .eql (.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable }) (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1) 1), bits := some (13830554455654793216, 3212836864) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) })])]), (.mk (some [(.binary .eql (.paren (.binary .lss (.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }) true true { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) (.call (.ident "IsInf" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) })])]), (.mk none [] [
+(.ret [(.call (.ident "Inf" (.func "math" []) { ty := (.func [(.basic .int)] false [(.basic .float64)]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .float64), mode := .value })])])])]), (.mk (some [(.call (.ident "IsInf" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ifS none (.call (.ident "IsInf" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable }), (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })] false { ty := (.basic .bool), mode := .value }) [
+(.ret [(.call (.ident "Pow" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.binary .quo (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }) (.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .float64), mode := .value }), (.unary .neg (.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })] false { ty := (.basic .float64), mode := .value })])] none),
+(.switch none none [(.mk (some [(.binary .lss (.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) })])]), (.mk (some [(.binary .gtr (.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.call (.ident "Inf" (.func "math" []) { ty := (.func [(.basic .int)] false [(.basic .float64)]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .float64), mode := .value })])])])]), (.mk (some [(.binary .eql (.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 2), bits := some (4602678819172646912, 1056964608) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.call (.ident "Sqrt" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])]), (.mk (some [(.binary .eql (.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }) (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1) 2), bits := some (4602678819172646912, 1056964608) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1) 2), bits := some (13826050856027422720, 3204448256) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.binary .quo (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }) (.call (.ident "Sqrt" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) true true { ty := (.basic .float64), mode := .value })])])]),
+(.define [(.ident "yi" (.localVar true 48) { ty := (.basic .float64), mode := .novalue }), (.ident "yf" (.localVar true 49) { ty := (.basic .float64), mode := .novalue })] [(.call (.ident "Modf" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .float64)]), mode := .value }) [(.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })] false { ty := (.tuple [(.basic .float64), (.basic .float64)]), mode := .value })]),
+(.ifS none (.binary .land (.binary .neq (.ident "yf" (.localVar false 49) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.call (.ident "NaN" (.func "math" []) { ty := (.func [] false [(.basic .float64)]), mode := .value }) [] false { ty := (.basic .float64), mode := .value })])] none),
-(.ifS none (.binary .geq (.ident "yi" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (63)) }) { ty := (.basic .float64), mode := .constant, val := some (.float (9223372036854775808) 1) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.unsupported "statement *ast.SwitchStmt")] none),
-(.define [(.ident "a1" (.localVar true) { ty := (.basic .float64), mode := .novalue })] [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1) })]),
-(.define [(.ident "ae" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
-(.ifS none (.binary .neq (.ident "yf" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ifS none (.binary .gtr (.ident "yf" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 2) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.incDec (.ident "yf" (.localVar false) { ty := (.basic .float64), mode := .variable }) false),
-(.incDec (.ident "yi" (.localVar false) { ty := (.basic .float64), mode := .variable }) true)] none),
-(.assign [(.ident "a1" (.localVar false) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Exp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.binary .mul (.ident "yf" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.call (.ident "Log" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) { ty := (.basic .float64), mode := .value })] false { ty := (.basic .float64), mode := .value })])] none),
-(.define [(.ident "x1" (.localVar true) { ty := (.basic .float64), mode := .novalue }), (.ident "xe" (.localVar true) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "Frexp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })]),
-(.forS (some (.define [(.ident "i" (.localVar true) { ty := (.basic .int64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "yi" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .int64), mode := .value })])) (some (.binary .neq (.ident "i" (.localVar false) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value })) (some (.assignOp .shr (.ident "i" (.localVar false) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }))) [
-(.ifS none (.binary .lor (.binary .lss (.ident "xe" (.localVar false) { ty := (.basic .int), mode := .variable }) (.binary .shl (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-4096)) }) { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) }) { ty := (.basic .int), mode := .constant, val := some (.int (4096)) }) (.ident "xe" (.localVar false) { ty := (.basic .int), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assignOp .add (.ident "ae" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "xe" (.localVar false) { ty := (.basic .int), mode := .variable })),
+(.ifS none (.binary .geq (.ident "yi" (.localVar false 48) { ty := (.basic .float64), mode := .variable }) (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (63)) }) true true { ty := (.basic .float64), mode := .constant, val := some (.float (9223372036854775808) 1), bits := some (4890909195324358656, 1593835520) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.switch none none [(.mk (some [(.binary .eql (.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable }) (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1) 1), bits := some (13830554455654793216, 3212836864) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) })])]), (.mk (some [(.binary .eql (.paren (.binary .lss (.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }) true true { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) (.paren (.binary .gtr (.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) })])]), (.mk none [] [
+(.ret [(.call (.ident "Inf" (.func "math" []) { ty := (.func [(.basic .int)] false [(.basic .float64)]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .float64), mode := .value })])])])] none),
+(.define [(.ident "a1" (.localVar true 50) { ty := (.basic .float64), mode := .novalue })] [(.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) })]),
+(.define [(.ident "ae" (.localVar true 51) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
+(.ifS none (.binary .neq (.ident "yf" (.localVar false 49) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .gtr (.ident "yf" (.localVar false 49) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 2), bits := some (4602678819172646912, 1056964608) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.incDec (.ident "yf" (.localVar false 49) { ty := (.basic .float64), mode := .variable }) false),
+(.incDec (.ident "yi" (.localVar false 48) { ty := (.basic .float64), mode := .variable }) true)] none),
+(.assign [(.ident "a1" (.localVar false 50) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Exp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.binary .mul (.ident "yf" (.localVar false 49) { ty := (.basic .float64), mode := .variable }) (.call (.ident "Log" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) true true { ty := (.basic .float64), mode := .value })] false { ty := (.basic .float64), mode := .value })])] none),
+(.define [(.ident "x1" (.localVar true 52) { ty := (.basic .float64), mode := .novalue }), (.ident "xe" (.localVar true 53) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "Frexp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "x" (.localVar false 47) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })]),
+(.forS (some (.define [(.ident "i" (.localVar true 54) { ty := (.basic .int64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "yi" (.localVar false 48) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .int64), mode := .value })])) (some (.binary .neq (.ident "i" (.localVar false 54) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.assignOp .shr (.ident "i" (.localVar false 54) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) false true)) [
+(.ifS none (.binary .lor (.binary .lss (.ident "xe" (.localVar false 53) { ty := (.basic .int), mode := .variable }) (.binary .shl (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) }) true true { ty := (.basic .int), mode := .constant, val := some (.int (-4096)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) }) true true { ty := (.basic .int), mode := .constant, val := some (.int (4096)) }) (.ident "xe" (.localVar false 53) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assignOp .add (.ident "ae" (.localVar false 51) { ty := (.basic .int), mode := .variable }) (.ident "xe" (.localVar false 53) { ty := (.basic .int), mode := .variable }) true true),
 .brk] none),
-(.ifS none (.binary .eql (.binary .and (.ident "i" (.localVar false) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assignOp .mul (.ident "a1" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.ident "x1" (.localVar false) { ty := (.basic .float64), mode := .variable })),
-(.assignOp .add (.ident "ae" (.localVar false) { ty := (.basic .int), mode := .variable }) (.ident "xe" (.localVar false) { ty := (.basic .int), mode := .variable }))] none),
-(.assignOp .mul (.ident "x1" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.ident "x1" (.localVar false) { ty := (.basic .float64), mode := .variable })),
-(.assignOp .shl (.ident "xe" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) })),
-(.ifS none (.binary .lss (.ident "x1" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 2) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assignOp .add (.ident "x1" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.ident "x1" (.localVar false) { ty := (.basic .float64), mode := .variable })),
-(.incDec (.ident "xe" (.localVar false) { ty := (.basic .int), mode := .variable }) false)] none)]),
-(.ifS none (.binary .lss (.ident "y" (.localVar false) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "a1" (.localVar false) { ty := (.basic .float64), mode := .variable })] [(.binary .quo (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1) }) (.ident "a1" (.localVar false) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })]),
-(.assign [(.ident "ae" (.localVar false) { ty := (.basic .int), mode := .variable })] [(.unary .neg (.ident "ae" (.localVar false) { ty := (.basic .int), mode := .variable }) { ty := (.basic .int), mode := .value })])] none),
-(.ret [(.call (.ident "Ldexp" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .float64)]), mode := .value }) [(.ident "a1" (.localVar false) { ty := (.basic .float64), mode := .variable }), (.ident "ae" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ifS none (.binary .eql (.binary .and (.ident "i" (.localVar false 54) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assignOp .mul (.ident "a1" (.localVar false 50) { ty := (.basic .float64), mode := .variable }) (.ident "x1" (.localVar false 52) { ty := (.basic .float64), mode := .variable }) true true),
+(.assignOp .add (.ident "ae" (.localVar false 51) { ty := (.basic .int), mode := .variable }) (.ident "xe" (.localVar false 53) { ty := (.basic .int), mode := .variable }) true true)] none),
+(.assignOp .mul (.ident "x1" (.localVar false 52) { ty := (.basic .float64), mode := .variable }) (.ident "x1" (.localVar false 52) { ty := (.basic .float64), mode := .variable }) true true),
+(.assignOp .shl (.ident "xe" (.localVar false 53) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) false true),
+(.ifS none (.binary .lss (.ident "x1" (.localVar false 52) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 2), bits := some (4602678819172646912, 1056964608) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assignOp .add (.ident "x1" (.localVar false 52) { ty := (.basic .float64), mode := .variable }) (.ident "x1" (.localVar false 52) { ty := (.basic .float64), mode := .variable }) true true),
+(.incDec (.ident "xe" (.localVar false 53) { ty := (.basic .int), mode := .variable }) false)] none)]),
+(.ifS none (.binary .lss (.ident "y" (.localVar false 46) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "a1" (.localVar false 50) { ty := (.basic .float64), mode := .variable })] [(.binary .quo (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }) (.ident "a1" (.localVar false 50) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .float64), mode := .value })]),
+(.assign [(.ident "ae" (.localVar false 51) { ty := (.basic .int), mode := .variable })] [(.unary .neg (.ident "ae" (.localVar false 51) { ty := (.basic .int), mode := .variable }) { ty := (.basic .int), mode := .value })])] none),
+(.ret [(.call (.ident "Ldexp" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .float64)]), mode := .value }) [(.ident "a1" (.localVar false 50) { ty := (.basic .float64), mode := .variable }), (.ident "ae" (.localVar false 51) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "pow.go:55:1" })
 
 def decl166 : Decl :=
@@ -861,12 +945,14 @@ def decl171 : Decl :=
 def decl172 : Decl :=
   (.func {
   name := "Signbit"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ret [(.binary .lss (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) { ty := (.basic .bool), mode := .value })])])
+(.ret [(.binary .lss (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "x" (.localVar false 55) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
   pos := "signbit.go:8:1" })
 
 def decl173 : Decl :=
@@ -905,12 +991,14 @@ def decl183 : Decl :=
 def decl184 : Decl :=
   (.func {
   name := "Sqrt"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.ret [(.call (.ident "sqrt" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.ret [(.call (.ident "sqrt" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 56) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "sqrt.go:93:1" })
 
 def decl185 : Decl :=
@@ -1108,37 +1196,43 @@ def decl248 : Decl :=
 def decl249 : Decl :=
   (.func {
   name := "Float64bits"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "f", ty := (.basic .float64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
-(.ret [(.star (.call (.typeExpr { ty := (.pointer (.basic .uint64)), mode := .typexpr }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.ident "f" (.localVar false) { ty := (.basic .float64), mode := .variable }) { ty := (.pointer (.basic .float64)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.pointer (.basic .uint64)), mode := .value }) { ty := (.basic .uint64), mode := .variable })])])
+(.ret [(.star (.call (.typeExpr { ty := (.pointer (.basic .uint64)), mode := .typexpr }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.ident "f" (.localVar false 57) { ty := (.basic .float64), mode := .variable }) { ty := (.pointer (.basic .float64)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.pointer (.basic .uint64)), mode := .value }) { ty := (.basic .uint64), mode := .variable })])])
   pos := "unsafe.go:35:1" })
 
 def decl250 : Decl :=
   (.func {
   name := "Float64frombits"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "b", ty := (.basic .uint64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.ret [(.star (.call (.typeExpr { ty := (.pointer (.basic .float64)), mode := .typexpr }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.ident "b" (.localVar false) { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.pointer (.basic .float64)), mode := .value }) { ty := (.basic .float64), mode := .variable })])])
+(.ret [(.star (.call (.typeExpr { ty := (.pointer (.basic .float64)), mode := .typexpr }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.ident "b" (.localVar false 58) { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.pointer (.basic .float64)), mode := .value }) { ty := (.basic .float64), mode := .variable })])])
   pos := "unsafe.go:41:1" })
 
 def decl251 : Decl :=
   (.func {
   name := "chooseNaN"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
-(.define [(.ident "b" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.binary .or (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (9218868437227405312)) }) { ty := (.basic .uint64), mode := .value })]),
-(.ifS none (.binary .eql (.binary .and (.ident "b" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.paren (.binary .sub (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4503599627370496)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (4503599627370495)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (4503599627370495)) }) { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assignOp .or (.ident "b" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }))] none),
-(.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "b" (.localVar false) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
+(.define [(.ident "b" (.localVar true 59) { ty := (.basic .uint64), mode := .novalue })] [(.binary .or (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (9218868437227405312)) }) true true { ty := (.basic .uint64), mode := .value })]),
+(.ifS none (.binary .eql (.binary .and (.ident "b" (.localVar false 59) { ty := (.basic .uint64), mode := .variable }) (.paren (.binary .sub (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4503599627370496)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .constant, val := some (.int (4503599627370495)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (4503599627370495)) }) true true { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assignOp .or (.ident "b" (.localVar false 59) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true)] none),
+(.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "b" (.localVar false 59) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
   pos := "arch.go:63:1" })
 
 def typeDecls : List TypeDecl := [

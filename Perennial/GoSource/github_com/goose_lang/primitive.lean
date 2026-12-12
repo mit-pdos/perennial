@@ -41,10 +41,10 @@ def decl8 : Decl :=
   (.unsupported "type declaration" "prims.go:80:1")
 
 def decl9 : Decl :=
-  (.unsupported "method Lock" "prims.go:85:1")
+  (.unsupported "not translated (goose config): Lock" "prims.go:85:1")
 
 def decl10 : Decl :=
-  (.unsupported "method Unlock" "prims.go:90:1")
+  (.unsupported "not translated (goose config): Unlock" "prims.go:90:1")
 
 def decl11 : Decl :=
   (.unsupported "type declaration" "proph.go:3:1")
@@ -53,10 +53,10 @@ def decl12 : Decl :=
   (.unsupported "not translated (goose config): NewProph" "proph.go:5:1")
 
 def decl13 : Decl :=
-  (.unsupported "method ResolveBool" "proph.go:9:1")
+  (.unsupported "not translated (goose config): ResolveBool" "proph.go:9:1")
 
 def decl14 : Decl :=
-  (.unsupported "method ResolveU64" "proph.go:10:1")
+  (.unsupported "not translated (goose config): ResolveU64" "proph.go:10:1")
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]

@@ -164,166 +164,166 @@ def decl49 : Decl :=
   (.unsupported "type declaration" "types.go:12:1")
 
 def decl50 : Decl :=
-  (.unsupported "method Load" "types.go:20:1")
+  (.unsupported "not translated (goose config): Load" "types.go:20:1")
 
 def decl51 : Decl :=
-  (.unsupported "method Store" "types.go:27:1")
+  (.unsupported "not translated (goose config): Store" "types.go:27:1")
 
 def decl52 : Decl :=
-  (.unsupported "method CompareAndSwap" "types.go:36:1")
+  (.unsupported "not translated (goose config): CompareAndSwap" "types.go:36:1")
 
 def decl53 : Decl :=
-  (.unsupported "method Swap" "types.go:44:1")
+  (.unsupported "not translated (goose config): Swap" "types.go:44:1")
 
 def decl54 : Decl :=
-  (.unsupported "method Add" "types.go:55:1")
+  (.unsupported "not translated (goose config): Add" "types.go:55:1")
 
 def decl55 : Decl :=
   (.unsupported "type declaration" "types.go:64:1")
 
 def decl56 : Decl :=
-  (.unsupported "method Load" "types.go:73:1")
+  (.unsupported "not translated (goose config): Load" "types.go:73:1")
 
 def decl57 : Decl :=
-  (.unsupported "method Store" "types.go:80:1")
+  (.unsupported "not translated (goose config): Store" "types.go:80:1")
 
 def decl58 : Decl :=
-  (.unsupported "method CompareAndSwap" "types.go:89:1")
+  (.unsupported "not translated (goose config): CompareAndSwap" "types.go:89:1")
 
 def decl59 : Decl :=
-  (.unsupported "method Swap" "types.go:97:1")
+  (.unsupported "not translated (goose config): Swap" "types.go:97:1")
 
 def decl60 : Decl :=
-  (.unsupported "method Add" "types.go:108:1")
+  (.unsupported "not translated (goose config): Add" "types.go:108:1")
 
 def decl61 : Decl :=
   (.unsupported "type declaration" "types.go:115:1")
 
 def decl62 : Decl :=
-  (.unsupported "method Load" "types.go:123:1")
+  (.unsupported "not translated (goose config): Load" "types.go:123:1")
 
 def decl63 : Decl :=
-  (.unsupported "method Store" "types.go:130:1")
+  (.unsupported "not translated (goose config): Store" "types.go:130:1")
 
 def decl64 : Decl :=
-  (.unsupported "method And" "types.go:141:1")
+  (.unsupported "not translated (goose config): And" "types.go:141:1")
 
 def decl65 : Decl :=
-  (.unsupported "method Or" "types.go:152:1")
+  (.unsupported "not translated (goose config): Or" "types.go:152:1")
 
 def decl66 : Decl :=
   (.unsupported "type declaration" "types.go:159:1")
 
 def decl67 : Decl :=
-  (.unsupported "method Load" "types.go:167:1")
+  (.unsupported "not translated (goose config): Load" "types.go:167:1")
 
 def decl68 : Decl :=
-  (.unsupported "method Store" "types.go:174:1")
+  (.unsupported "not translated (goose config): Store" "types.go:174:1")
 
 def decl69 : Decl :=
   (.unsupported "type declaration" "types.go:185:1")
 
 def decl70 : Decl :=
-  (.unsupported "method Load" "types.go:193:1")
+  (.unsupported "not translated (goose config): Load" "types.go:193:1")
 
 def decl71 : Decl :=
-  (.unsupported "method LoadAcquire" "types.go:206:1")
+  (.unsupported "not translated (goose config): LoadAcquire" "types.go:206:1")
 
 def decl72 : Decl :=
-  (.unsupported "method Store" "types.go:213:1")
+  (.unsupported "not translated (goose config): Store" "types.go:213:1")
 
 def decl73 : Decl :=
-  (.unsupported "method StoreRelease" "types.go:226:1")
+  (.unsupported "not translated (goose config): StoreRelease" "types.go:226:1")
 
 def decl74 : Decl :=
-  (.unsupported "method CompareAndSwap" "types.go:235:1")
+  (.unsupported "not translated (goose config): CompareAndSwap" "types.go:235:1")
 
 def decl75 : Decl :=
-  (.unsupported "method CompareAndSwapRelease" "types.go:249:1")
+  (.unsupported "not translated (goose config): CompareAndSwapRelease" "types.go:249:1")
 
 def decl76 : Decl :=
-  (.unsupported "method Swap" "types.go:257:1")
+  (.unsupported "not translated (goose config): Swap" "types.go:257:1")
 
 def decl77 : Decl :=
-  (.unsupported "method And" "types.go:268:1")
+  (.unsupported "not translated (goose config): And" "types.go:268:1")
 
 def decl78 : Decl :=
-  (.unsupported "method Or" "types.go:279:1")
+  (.unsupported "not translated (goose config): Or" "types.go:279:1")
 
 def decl79 : Decl :=
-  (.unsupported "method Add" "types.go:290:1")
+  (.unsupported "not translated (goose config): Add" "types.go:290:1")
 
 def decl80 : Decl :=
   (.unsupported "type declaration" "types.go:299:1")
 
 def decl81 : Decl :=
-  (.unsupported "method Load" "types.go:308:1")
+  (.unsupported "not translated (goose config): Load" "types.go:308:1")
 
 def decl82 : Decl :=
-  (.unsupported "method Store" "types.go:315:1")
+  (.unsupported "not translated (goose config): Store" "types.go:315:1")
 
 def decl83 : Decl :=
-  (.unsupported "method CompareAndSwap" "types.go:324:1")
+  (.unsupported "not translated (goose config): CompareAndSwap" "types.go:324:1")
 
 def decl84 : Decl :=
-  (.unsupported "method Swap" "types.go:332:1")
+  (.unsupported "not translated (goose config): Swap" "types.go:332:1")
 
 def decl85 : Decl :=
-  (.unsupported "method Add" "types.go:343:1")
+  (.unsupported "not translated (goose config): Add" "types.go:343:1")
 
 def decl86 : Decl :=
   (.unsupported "type declaration" "types.go:350:1")
 
 def decl87 : Decl :=
-  (.unsupported "method Load" "types.go:358:1")
+  (.unsupported "not translated (goose config): Load" "types.go:358:1")
 
 def decl88 : Decl :=
-  (.unsupported "method LoadAcquire" "types.go:371:1")
+  (.unsupported "not translated (goose config): LoadAcquire" "types.go:371:1")
 
 def decl89 : Decl :=
-  (.unsupported "method Store" "types.go:378:1")
+  (.unsupported "not translated (goose config): Store" "types.go:378:1")
 
 def decl90 : Decl :=
-  (.unsupported "method StoreRelease" "types.go:391:1")
+  (.unsupported "not translated (goose config): StoreRelease" "types.go:391:1")
 
 def decl91 : Decl :=
-  (.unsupported "method CompareAndSwap" "types.go:400:1")
+  (.unsupported "not translated (goose config): CompareAndSwap" "types.go:400:1")
 
 def decl92 : Decl :=
-  (.unsupported "method Swap" "types.go:408:1")
+  (.unsupported "not translated (goose config): Swap" "types.go:408:1")
 
 def decl93 : Decl :=
-  (.unsupported "method Add" "types.go:419:1")
+  (.unsupported "not translated (goose config): Add" "types.go:419:1")
 
 def decl94 : Decl :=
   (.unsupported "type declaration" "types.go:428:1")
 
 def decl95 : Decl :=
-  (.unsupported "method Load" "types.go:436:1")
+  (.unsupported "not translated (goose config): Load" "types.go:436:1")
 
 def decl96 : Decl :=
-  (.unsupported "method Store" "types.go:444:1")
+  (.unsupported "not translated (goose config): Store" "types.go:444:1")
 
 def decl97 : Decl :=
   (.unsupported "type declaration" "types.go:457:1")
 
 def decl98 : Decl :=
-  (.unsupported "method Load" "types.go:465:1")
+  (.unsupported "not translated (goose config): Load" "types.go:465:1")
 
 def decl99 : Decl :=
-  (.unsupported "method StoreNoWB" "types.go:478:1")
+  (.unsupported "not translated (goose config): StoreNoWB" "types.go:478:1")
 
 def decl100 : Decl :=
-  (.unsupported "method Store" "types.go:483:1")
+  (.unsupported "not translated (goose config): Store" "types.go:483:1")
 
 def decl101 : Decl :=
   (.unsupported "not translated (goose config): storePointer" "types.go:490:1")
 
 def decl102 : Decl :=
-  (.unsupported "method CompareAndSwapNoWB" "types.go:504:1")
+  (.unsupported "not translated (goose config): CompareAndSwapNoWB" "types.go:504:1")
 
 def decl103 : Decl :=
-  (.unsupported "method CompareAndSwap" "types.go:511:1")
+  (.unsupported "not translated (goose config): CompareAndSwap" "types.go:511:1")
 
 def decl104 : Decl :=
   (.unsupported "not translated (goose config): casPointer" "types.go:515:1")
@@ -332,37 +332,37 @@ def decl105 : Decl :=
   (.unsupported "type declaration" "types.go:518:1")
 
 def decl106 : Decl :=
-  (.unsupported "method Load" "types.go:525:1")
+  (.unsupported "not translated (goose config): Load" "types.go:525:1")
 
 def decl107 : Decl :=
-  (.unsupported "method StoreNoWB" "types.go:538:1")
+  (.unsupported "not translated (goose config): StoreNoWB" "types.go:538:1")
 
 def decl108 : Decl :=
-  (.unsupported "method Store" "types.go:545:1")
+  (.unsupported "not translated (goose config): Store" "types.go:545:1")
 
 def decl109 : Decl :=
-  (.unsupported "method CompareAndSwapNoWB" "types.go:561:1")
+  (.unsupported "not translated (goose config): CompareAndSwapNoWB" "types.go:561:1")
 
 def decl110 : Decl :=
-  (.unsupported "method CompareAndSwap" "types.go:569:1")
+  (.unsupported "not translated (goose config): CompareAndSwap" "types.go:569:1")
 
 def decl111 : Decl :=
   (.unsupported "type declaration" "types.go:578:1")
 
 def decl112 : Decl :=
-  (.unsupported "method Lock" "types.go:581:1")
+  (.unsupported "not translated (goose config): Lock" "types.go:581:1")
 
 def decl113 : Decl :=
-  (.unsupported "method Unlock" "types.go:582:1")
+  (.unsupported "not translated (goose config): Unlock" "types.go:582:1")
 
 def decl114 : Decl :=
   (.unsupported "type declaration" "types.go:587:1")
 
 def decl115 : Decl :=
-  (.unsupported "method LoadAcquire" "types_64bit.go:18:1")
+  (.unsupported "not translated (goose config): LoadAcquire" "types_64bit.go:18:1")
 
 def decl116 : Decl :=
-  (.unsupported "method StoreRelease" "types_64bit.go:31:1")
+  (.unsupported "not translated (goose config): StoreRelease" "types_64bit.go:31:1")
 
 def decl117 : Decl :=
   (.unsupported "not translated (goose config): panicUnaligned" "unaligned.go:7:1")

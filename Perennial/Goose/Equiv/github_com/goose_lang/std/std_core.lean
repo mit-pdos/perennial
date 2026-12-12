@@ -32,9 +32,13 @@ theorem goose_MulNoOverflow : Out.implOf (translateFunc src "MulNoOverflow") [] 
 theorem goose_MulAssumeNoOverflow : Out.implOf (translateFunc src "MulAssumeNoOverflow") [] = .ok MulAssumeNoOverflow.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (2):
-* Shuffle: unsupported: a loop variable that may escape
-* Permutation: unsupported: a loop variable that may escape
+theorem goose_Shuffle : Out.implOf (translateFunc src "Shuffle") [] = .ok Shuffle.impl := by
+  kernel_rfl
+
+theorem goose_Permutation : Out.implOf (translateFunc src "Permutation") [] = .ok Permutation.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.github_com.goose_lang.std.std_core

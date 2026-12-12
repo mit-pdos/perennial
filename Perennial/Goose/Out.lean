@@ -90,6 +90,14 @@ inductive Lit where
   | int (z : Int)
   /-- `#s`, a `GoString` of the bytes `bytes` -/
   | str (bytes : List Nat)
+  /-- `#(mkRat num den)`, an untyped floating-point constant -/
+  | rat (num : Int) (den : Nat)
+  /-- `#(go!"s")`, a `GoString` of the UTF-8 bytes of `s` (a label) -/
+  | name (s : String)
+  /-- `#slice.nil` -/
+  | sliceNil
+  /-- `#interface.nil` -/
+  | interfaceNil
 
 /-- The `GoInstruction`s goose emits, with `Out.GoType`s. -/
 inductive Instr where
@@ -103,6 +111,20 @@ inductive Instr where
   /-- `FuncResolve f targs`: `f` is the function's full name, `"<pkg path>.<name>"`, or a
   predeclared function's (`"len"`). -/
   | funcResolve (f : String) (targs : List GoType)
+  /-- `MethodResolve t m` -/
+  | methodResolve (t : GoType) (m : String)
+  /-- `GlobalVarAddr x`: `x` is the variable's full name, `"<pkg path>.<name>"`. -/
+  | globalVarAddr (x : String)
+  | structFieldRef (t : GoType) (f : String)
+  | structFieldGet (t : GoType) (f : String)
+  | index (t : GoType)
+  | indexRef (t : GoType)
+  | slice (t : GoType)
+  | fullSlice (t : GoType)
+  | typeAssert (t : GoType)
+  | typeAssert2 (t : GoType)
+  | compositeLiteral (t : GoType)
+  | selectStmt
 
 /-- The framework's definitions that goose refers to. -/
 inductive Prim where
@@ -110,6 +132,21 @@ inductive Prim where
   | doFor | doBreak | doContinue
   /-- `go.shiftCount t` -/
   | shiftCount (t : GoType)
+  | wrapDefer | wrapDeferRecover | recoverPanic
+  | catchBreak | catchLabel | doBreakTo | doContinueTo
+  | sliceForRange (t : GoType)
+  | arrayForRange (n : Int) (t : GoType)
+  | arrayForRangePtr (n : Int) (t : GoType)
+  | arrayForRangeIndex (n : Int)
+  | stringForRange
+  | chanForRange (t : GoType)
+  | funcForRange (arity : Nat)
+  | mapForRange (k v : GoType)
+  | chanReceive (t : GoType)
+  | chanSend (t : GoType)
+  | mapLookup1 (k v : GoType)
+  | mapLookup2 (k v : GoType)
+  | mapInsert (k : GoType)
 
 mutual
 /-- GooseLang `Expr` (`recE` is `Rec`). -/
@@ -123,6 +160,35 @@ inductive Expr where
   | fst (e : Expr)
   | snd (e : Expr)
   | fork (e : Expr)
+  /-- `LiteralValue l`, the operand of `CompositeLiteral` -/
+  | litValue (l : List KeyedElement)
+  /-- `SelectStmtClauses default clauses`, the operand of `SelectStmt` -/
+  | selectClauses (dflt : Option Expr) (clauses : List CommClause)
+
+/-- `keyed_element` -/
+inductive KeyedElement where
+  | mk (k : Option Key) (v : Element)
+
+/-- `key` -/
+inductive Key where
+  | field (f : String)
+  | integer (i : Int)
+  | expression (t : GoType) (e : Expr)
+  | litValue (l : List KeyedElement)
+
+/-- `Element` -/
+inductive Element where
+  | expression (t : GoType) (e : Expr)
+  | litValue (l : List KeyedElement)
+
+/-- `comm_clause` -/
+inductive CommClause where
+  | mk (c : CommCase) (body : Expr)
+
+/-- `CommCase` -/
+inductive CommCase where
+  | send (t : GoType) (ch e : Expr)
+  | recv (t : GoType) (ch : Expr)
 
 /-- GooseLang `val`. -/
 inductive Val where
@@ -149,9 +215,11 @@ abbrev Expr.instr (i : Instr) : Expr := .val (.instr i)
 abbrev Expr.prim (p : Prim) : Expr := .val (.prim p)
 abbrev Expr.unit : Expr := .lit .unit
 
-/-- A translated function (without a receiver). -/
+/-- A translated function or method. -/
 structure Func where
-  /-- The Go name, `f`, or `init.<i>` for the `i`th `init` function. -/
+  /-- The Go name, `f`, `T.M` for a method `M` of `T`, or `init.<i>` for the `i`th `init`
+  function (with `'deferred` appended for the variant a recovering function is translated
+  as). -/
   name : String
   /-- The names of its type parameters, which its `impl` refers to by position (`tparam i`). -/
   typeParams : List String

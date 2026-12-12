@@ -143,7 +143,7 @@ def decl42 : Decl :=
   (.unsupported "const declaration" "siginfo_linux.go:33:1")
 
 def decl43 : Decl :=
-  (.unsupported "method WaitStatus" "siginfo_linux.go:50:1")
+  (.unsupported "not translated (goose config): WaitStatus" "siginfo_linux.go:50:1")
 
 def decl44 : Decl :=
   (.unsupported "type declaration" "siginfo_linux_other.go:9:1")

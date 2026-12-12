@@ -20,14 +20,19 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.skipvars.pkg
 
+theorem goose_T_Get : Out.implOf (translateFunc src "T.Get") [] = .ok T.Get.impl := by
+  kernel_rfl
+
 theorem goose_newX : Out.implOf (translateFunc src "newX") [] = .ok newX.impl := by
   kernel_rfl
 
 theorem goose_pair : Out.implOf (translateFunc src "pair") [] = .ok pair.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (1):
-* Last: unsupported: a package-level variable
+theorem goose_Last : Out.implOf (translateFunc src "Last") [] = .ok Last.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.skipvars

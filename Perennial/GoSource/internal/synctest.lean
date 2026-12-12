@@ -62,10 +62,10 @@ def decl15 : Decl :=
   (.unsupported "not translated (goose config): Acquire" "synctest.go:80:1")
 
 def decl16 : Decl :=
-  (.unsupported "method Release" "synctest.go:89:1")
+  (.unsupported "not translated (goose config): Release" "synctest.go:89:1")
 
 def decl17 : Decl :=
-  (.unsupported "method Run" "synctest.go:99:1")
+  (.unsupported "not translated (goose config): Run" "synctest.go:99:1")
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]

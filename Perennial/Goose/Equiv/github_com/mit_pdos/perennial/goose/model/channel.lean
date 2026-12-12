@@ -23,13 +23,55 @@ local notation "src" => Perennial.GoSource.github_com.mit_pdos.perennial.goose.m
 theorem goose_runtimePanic : Out.implOf (translateFunc src "runtimePanic") [] = .ok runtimePanic.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (6):
-* NewChannel: unsupported: address of this kind of expression
-* NonBlockingSelect1: unsupported: a field or method selector
-* BlockingSelect2: unsupported: a field or method selector
-* NonBlockingSelect2: unsupported: a field or method selector
-* BlockingSelect3: unsupported: statement *ast.SwitchStmt
-* NonBlockingSelect3: unsupported: a loop variable that may escape
+theorem goose_NewChannel : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "NewChannel") [«T0»] = .ok (NewChannel.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Channel_TrySend : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Channel.TrySend") [«T0»] = .ok (Channel.TrySend.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Channel_Send : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Channel.Send") [«T0»] = .ok (Channel.Send.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Channel_TryReceive : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Channel.TryReceive") [«T0»] = .ok (Channel.TryReceive.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Channel_Receive : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Channel.Receive") [«T0»] = .ok (Channel.Receive.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Channel_tryClose : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Channel.tryClose") [«T0»] = .ok (Channel.tryClose.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Channel_Close : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Channel.Close") [«T0»] = .ok (Channel.Close.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Channel_ReceiveDiscardOk : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Channel.ReceiveDiscardOk") [«T0»] = .ok (Channel.ReceiveDiscardOk.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Channel_Len : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Channel.Len") [«T0»] = .ok (Channel.Len.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Channel_Cap : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Channel.Cap") [«T0»] = .ok (Channel.Cap.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_Channel_Iter : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Channel.Iter") [«T0»] = .ok (Channel.Iter.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_NonBlockingSelect1 : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "NonBlockingSelect1") [«T0»] = .ok (NonBlockingSelect1.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_BlockingSelect2 : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "BlockingSelect2") [«T0», «T1»] = .ok (BlockingSelect2.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_NonBlockingSelect2 : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "NonBlockingSelect2") [«T0», «T1»] = .ok (NonBlockingSelect2.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_BlockingSelect3 : ∀ («T0» «T1» «T2» : go.GoType), Out.implOf (translateFunc src "BlockingSelect3") [«T0», «T1», «T2»] = .ok (BlockingSelect3.impl «T0» «T1» «T2») := by
+  intros; kernel_rfl
+
+theorem goose_NonBlockingSelect3 : ∀ («T0» «T1» «T2» : go.GoType), Out.implOf (translateFunc src "NonBlockingSelect3") [«T0», «T1», «T2»] = .ok (NonBlockingSelect3.impl «T0» «T1» «T2») := by
+  intros; kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.github_com.mit_pdos.perennial.goose.model.channel

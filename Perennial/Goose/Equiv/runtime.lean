@@ -20,14 +20,25 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.runtime.pkg
 
+theorem goose_Caller : Out.implOf (translateFunc src "Caller") [] = .ok Caller.impl := by
+  kernel_rfl
+
 theorem goose_Callers : Out.implOf (translateFunc src "Callers") [] = .ok Callers.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (4):
-* Caller: unsupported: a field or method selector
-* Version: unsupported: a package-level variable
-* CallersFrames: unsupported: address of this kind of expression
-* callersModel: unsupported: address of this kind of expression
+theorem goose_Version : Out.implOf (translateFunc src "Version") [] = .ok Version.impl := by
+  kernel_rfl
+
+theorem goose_CallersFrames : Out.implOf (translateFunc src "CallersFrames") [] = .ok CallersFrames.impl := by
+  kernel_rfl
+
+theorem goose_Frames_Next : Out.implOf (translateFunc src "Frames.Next") [] = .ok Frames.Next.impl := by
+  kernel_rfl
+
+theorem goose_callersModel : Out.implOf (translateFunc src "callersModel") [] = .ok callersModel.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.runtime

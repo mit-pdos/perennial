@@ -20,32 +20,190 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.reflect.pkg
 
+theorem goose_flag_panicNotMap : Out.implOf (translateFunc src "flag.panicNotMap") [] = .ok flag.panicNotMap.impl := by
+  kernel_rfl
+
+theorem goose_rtype_tok : Out.implOf (translateFunc src "rtype.tok") [] = .ok rtype.tok.impl := by
+  kernel_rfl
+
+theorem goose_Kind_String : Out.implOf (translateFunc src "Kind.String") [] = .ok Kind.String.impl := by
+  kernel_rfl
+
+theorem goose_rtype_Kind : Out.implOf (translateFunc src "rtype.Kind") [] = .ok rtype.Kind.impl := by
+  kernel_rfl
+
+theorem goose_toRType : Out.implOf (translateFunc src "toRType") [] = .ok toRType.impl := by
+  kernel_rfl
+
+theorem goose_elem : Out.implOf (translateFunc src "elem") [] = .ok elem.impl := by
+  kernel_rfl
+
+theorem goose_rtype_Elem : Out.implOf (translateFunc src "rtype.Elem") [] = .ok rtype.Elem.impl := by
+  kernel_rfl
+
+theorem goose_ChanDir_String : Out.implOf (translateFunc src "ChanDir.String") [] = .ok ChanDir.String.impl := by
+  kernel_rfl
+
+theorem goose_TypeOf : Out.implOf (translateFunc src "TypeOf") [] = .ok TypeOf.impl := by
+  kernel_rfl
+
+theorem goose_stringFor : Out.implOf (translateFunc src "stringFor") [] = .ok stringFor.impl := by
+  kernel_rfl
+
+theorem goose_toType : Out.implOf (translateFunc src "toType") [] = .ok toType.impl := by
+  kernel_rfl
+
+theorem goose_isDirectIface : Out.implOf (translateFunc src "isDirectIface") [] = .ok isDirectIface.impl := by
+  kernel_rfl
+
+theorem goose_isZeroSize : Out.implOf (translateFunc src "isZeroSize") [] = .ok isZeroSize.impl := by
+  kernel_rfl
+
+theorem goose_implements : Out.implOf (translateFunc src "implements") [] = .ok implements.impl := by
+  kernel_rfl
+
+theorem goose_directlyAssignable : Out.implOf (translateFunc src "directlyAssignable") [] = .ok directlyAssignable.impl := by
+  kernel_rfl
+
+theorem goose_isDefined : Out.implOf (translateFunc src "isDefined") [] = .ok isDefined.impl := by
+  kernel_rfl
+
+theorem goose_tokIdent : Out.implOf (translateFunc src "tokIdent") [] = .ok tokIdent.impl := by
+  kernel_rfl
+
+theorem goose_flag_kind : Out.implOf (translateFunc src "flag.kind") [] = .ok flag.kind.impl := by
+  kernel_rfl
+
+theorem goose_flag_ro : Out.implOf (translateFunc src "flag.ro") [] = .ok flag.ro.impl := by
+  kernel_rfl
+
+theorem goose_Value_typ : Out.implOf (translateFunc src "Value.typ") [] = .ok Value.typ.impl := by
+  kernel_rfl
+
 theorem goose_packEface : Out.implOf (translateFunc src "packEface") [] = .ok packEface.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (22):
-* toRType: unsupported: expression *ast.CompositeLit
-* elem: unsupported: statement *ast.SwitchStmt
-* TypeOf: unsupported: assignability to or from an interface
-* stringFor: unsupported: a field or method selector
-* toType: unsupported: assignability to or from an interface
-* isDirectIface: unsupported: statement *ast.SwitchStmt
-* isZeroSize: unsupported: statement *ast.SwitchStmt
-* implements: unsupported: a reference to a named constant
-* directlyAssignable: unsupported: statement *ast.SwitchStmt
-* isDefined: unsupported: a reference to a named constant
-* tokIdent: unsupported: statement *ast.SwitchStmt
-* packEfaceData: unsupported: statement *ast.SwitchStmt
-* unpackEface: unsupported: expression *ast.CompositeLit
-* valueInterface: unsupported: a field or method selector
-* packIfaceValueIntoEmptyIface: unsupported: a field or method selector
-* Indirect: unsupported: a field or method selector
-* ValueOf: unsupported: assignability to or from an interface
-* Append: unsupported: statement *ast.RangeStmt
-* MakeSlice: unsupported: expression *ast.CompositeLit
-* Zero: unsupported: expression *ast.CompositeLit
-* New: unsupported: expression *ast.CompositeLit
-* typeTok: unsupported: a field or method selector
+theorem goose_packEfaceData : Out.implOf (translateFunc src "packEfaceData") [] = .ok packEfaceData.impl := by
+  kernel_rfl
+
+theorem goose_unpackEface : Out.implOf (translateFunc src "unpackEface") [] = .ok unpackEface.impl := by
+  kernel_rfl
+
+theorem goose_ValueError_Error : Out.implOf (translateFunc src "ValueError.Error") [] = .ok ValueError.Error.impl := by
+  kernel_rfl
+
+theorem goose_flag_mustBe : Out.implOf (translateFunc src "flag.mustBe") [] = .ok flag.mustBe.impl := by
+  kernel_rfl
+
+theorem goose_flag_mustBeExported : Out.implOf (translateFunc src "flag.mustBeExported") [] = .ok flag.mustBeExported.impl := by
+  kernel_rfl
+
+theorem goose_flag_mustBeExportedSlow : Out.implOf (translateFunc src "flag.mustBeExportedSlow") [] = .ok flag.mustBeExportedSlow.impl := by
+  kernel_rfl
+
+theorem goose_flag_mustBeAssignable : Out.implOf (translateFunc src "flag.mustBeAssignable") [] = .ok flag.mustBeAssignable.impl := by
+  kernel_rfl
+
+theorem goose_flag_mustBeAssignableSlow : Out.implOf (translateFunc src "flag.mustBeAssignableSlow") [] = .ok flag.mustBeAssignableSlow.impl := by
+  kernel_rfl
+
+theorem goose_Value_CanAddr : Out.implOf (translateFunc src "Value.CanAddr") [] = .ok Value.CanAddr.impl := by
+  kernel_rfl
+
+theorem goose_Value_CanSet : Out.implOf (translateFunc src "Value.CanSet") [] = .ok Value.CanSet.impl := by
+  kernel_rfl
+
+theorem goose_Value_Elem : Out.implOf (translateFunc src "Value.Elem") [] = .ok Value.Elem.impl := by
+  kernel_rfl
+
+theorem goose_Value_CanInterface : Out.implOf (translateFunc src "Value.CanInterface") [] = .ok Value.CanInterface.impl := by
+  kernel_rfl
+
+theorem goose_Value_Interface : Out.implOf (translateFunc src "Value.Interface") [] = .ok Value.Interface.impl := by
+  kernel_rfl
+
+theorem goose_valueInterface : Out.implOf (translateFunc src "valueInterface") [] = .ok valueInterface.impl := by
+  kernel_rfl
+
+theorem goose_packIfaceValueIntoEmptyIface : Out.implOf (translateFunc src "packIfaceValueIntoEmptyIface") [] = .ok packIfaceValueIntoEmptyIface.impl := by
+  kernel_rfl
+
+theorem goose_Value_IsNil : Out.implOf (translateFunc src "Value.IsNil") [] = .ok Value.IsNil.impl := by
+  kernel_rfl
+
+theorem goose_Value_IsValid : Out.implOf (translateFunc src "Value.IsValid") [] = .ok Value.IsValid.impl := by
+  kernel_rfl
+
+theorem goose_Value_Kind : Out.implOf (translateFunc src "Value.Kind") [] = .ok Value.Kind.impl := by
+  kernel_rfl
+
+theorem goose_Value_Type : Out.implOf (translateFunc src "Value.Type") [] = .ok Value.«Type».impl := by
+  kernel_rfl
+
+theorem goose_Value_typeSlow : Out.implOf (translateFunc src "Value.typeSlow") [] = .ok Value.typeSlow.impl := by
+  kernel_rfl
+
+theorem goose_Value_abiTypeSlow : Out.implOf (translateFunc src "Value.abiTypeSlow") [] = .ok Value.abiTypeSlow.impl := by
+  kernel_rfl
+
+theorem goose_Indirect : Out.implOf (translateFunc src "Indirect") [] = .ok Indirect.impl := by
+  kernel_rfl
+
+theorem goose_ValueOf : Out.implOf (translateFunc src "ValueOf") [] = .ok ValueOf.impl := by
+  kernel_rfl
+
+theorem goose_Value_slicePtr : Out.implOf (translateFunc src "Value.slicePtr") [] = .ok Value.slicePtr.impl := by
+  kernel_rfl
+
+theorem goose_Value_Cap : Out.implOf (translateFunc src "Value.Cap") [] = .ok Value.Cap.impl := by
+  kernel_rfl
+
+theorem goose_Value_capNonSlice : Out.implOf (translateFunc src "Value.capNonSlice") [] = .ok Value.capNonSlice.impl := by
+  kernel_rfl
+
+theorem goose_Value_Index : Out.implOf (translateFunc src "Value.Index") [] = .ok Value.Index.impl := by
+  kernel_rfl
+
+theorem goose_Value_Len : Out.implOf (translateFunc src "Value.Len") [] = .ok Value.Len.impl := by
+  kernel_rfl
+
+theorem goose_Value_lenNonSlice : Out.implOf (translateFunc src "Value.lenNonSlice") [] = .ok Value.lenNonSlice.impl := by
+  kernel_rfl
+
+theorem goose_Value_Set : Out.implOf (translateFunc src "Value.Set") [] = .ok Value.Set.impl := by
+  kernel_rfl
+
+theorem goose_Value_SetLen : Out.implOf (translateFunc src "Value.SetLen") [] = .ok Value.SetLen.impl := by
+  kernel_rfl
+
+theorem goose_Value_Grow : Out.implOf (translateFunc src "Value.Grow") [] = .ok Value.Grow.impl := by
+  kernel_rfl
+
+theorem goose_Value_grow : Out.implOf (translateFunc src "Value.grow") [] = .ok Value.grow.impl := by
+  kernel_rfl
+
+theorem goose_Value_extendSlice : Out.implOf (translateFunc src "Value.extendSlice") [] = .ok Value.extendSlice.impl := by
+  kernel_rfl
+
+theorem goose_Append : Out.implOf (translateFunc src "Append") [] = .ok Append.impl := by
+  kernel_rfl
+
+theorem goose_MakeSlice : Out.implOf (translateFunc src "MakeSlice") [] = .ok MakeSlice.impl := by
+  kernel_rfl
+
+theorem goose_Zero : Out.implOf (translateFunc src "Zero") [] = .ok Zero.impl := by
+  kernel_rfl
+
+theorem goose_New : Out.implOf (translateFunc src "New") [] = .ok New.impl := by
+  kernel_rfl
+
+theorem goose_typeTok : Out.implOf (translateFunc src "typeTok") [] = .ok typeTok.impl := by
+  kernel_rfl
+
+theorem goose_Value_assignTo : Out.implOf (translateFunc src "Value.assignTo") [] = .ok Value.assignTo.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.reflect

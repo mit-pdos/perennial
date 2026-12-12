@@ -22,13 +22,15 @@ def decl1 : Decl :=
 def decl2 : Decl :=
   (.func {
   name := "CAST"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "name", ty := (.basic .string) }, { name := "f", ty := (.func [] false [(.named "" "error" [])]) }]
   variadic := false
   results := []
   body := (some [
-(.ifS none (.call (.selector (.ident "strings" (.pkgName "strings") { ty := (.unsupported "invalid type"), mode := .novalue }) "ContainsAny" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool)]), mode := .value }) [(.ident "name" (.localVar false) { ty := (.basic .string), mode := .variable }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [44, 35, 61, 58]) })] false { ty := (.basic .bool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 112, 115, 58, 32, 105, 110, 118, 97, 108, 105, 100, 32, 115, 101, 108, 102, 45, 116, 101, 115, 116, 32, 110, 97, 109, 101, 58, 32]) }) (.ident "name" (.localVar false) { ty := (.basic .string), mode := .variable }) { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ifS none (.call (.selector (.ident "strings" (.pkgName "strings") { ty := (.unsupported "invalid type"), mode := .novalue }) "ContainsAny" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool)]), mode := .value }) [(.ident "name" (.localVar false 0) { ty := (.basic .string), mode := .variable }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [44, 35, 61, 58]) })] false { ty := (.basic .bool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 112, 115, 58, 32, 105, 110, 118, 97, 108, 105, 100, 32, 115, 101, 108, 102, 45, 116, 101, 115, 116, 32, 110, 97, 109, 101, 58, 32]) }) (.ident "name" (.localVar false 0) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ifS none (.unary .not (.ident "Enabled" (.pkgVar "crypto/internal/fips140") { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none),
 (.expr (.call (.ident "stuck" (.func "crypto/internal/fips140" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
@@ -44,7 +46,22 @@ def decl5 : Decl :=
   (.unsupported "var declaration" "fips140.go:15:1")
 
 def decl6 : Decl :=
-  (.unsupported "function init" "fips140.go:17:1")
+  (.func {
+  name := "init.0"
+  recv := none
+  isInit := true
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.define [(.ident "v" (.localVar true 1) { ty := (.basic .string), mode := .novalue })] [(.call (.selector (.ident "godebug" (.pkgName "crypto/internal/fips140deps/godebug") { ty := (.unsupported "invalid type"), mode := .novalue }) "Value" (.func "crypto/internal/fips140deps/godebug" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [35, 102, 105, 112, 115, 49, 52, 48]) })] false { ty := (.basic .string), mode := .value })]),
+(.switch none (some (.ident "v" (.localVar false 1) { ty := (.basic .string), mode := .variable })) [(.mk (some [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 110]) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 110, 108, 121]) })]) [(true, true), (true, true)] [
+(.assign [(.ident "Enabled" (.pkgVar "crypto/internal/fips140") { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.mk (some [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 101, 98, 117, 103]) })]) [(true, true)] [
+(.assign [(.ident "Enabled" (.pkgVar "crypto/internal/fips140") { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })]),
+(.assign [(.ident "debug" (.pkgVar "crypto/internal/fips140") { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.mk (some [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 102, 102]) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) })]) [(true, true), (true, true)] []), (.mk none [] [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 112, 115, 49, 52, 48, 58, 32, 117, 110, 107, 110, 111, 119, 110, 32, 71, 79, 68, 69, 66, 85, 71, 32, 115, 101, 116, 116, 105, 110, 103, 32, 102, 105, 112, 115, 49, 52, 48, 61]) }) (.ident "v" (.localVar false 1) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])])])
+  pos := "fips140.go:17:1" })
 
 def decl7 : Decl :=
   (.unsupported "not translated (goose config): Supported" "fips140.go:32:1")

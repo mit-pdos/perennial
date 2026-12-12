@@ -22,12 +22,14 @@ def decl1 : Decl :=
 def decl2 : Decl :=
   (.func {
   name := "Enforced"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ret [(.binary .land (.ident "enabled" (.pkgVar "crypto/fips140") { ty := (.basic .bool), mode := .variable }) (.unary .not (.call (.ident "isBypassed" (.func "crypto/fips140" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value })])])
+(.ret [(.binary .land (.ident "enabled" (.pkgVar "crypto/fips140") { ty := (.basic .bool), mode := .variable }) (.unary .not (.call (.ident "isBypassed" (.func "crypto/fips140" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
   pos := "enforcement.go:36:1" })
 
 def decl3 : Decl :=

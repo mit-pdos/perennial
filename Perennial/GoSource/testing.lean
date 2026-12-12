@@ -26,10 +26,10 @@ def decl3 : Decl :=
   (.unsupported "type declaration" "benchmark.go:38:1")
 
 def decl4 : Decl :=
-  (.unsupported "method String" "benchmark.go:44:1")
+  (.unsupported "not translated (goose config): String" "benchmark.go:44:1")
 
 def decl5 : Decl :=
-  (.unsupported "method Set" "benchmark.go:51:1")
+  (.unsupported "not translated (goose config): Set" "benchmark.go:51:1")
 
 def decl6 : Decl :=
   (.unsupported "var declaration" "benchmark.go:69:1")
@@ -44,34 +44,34 @@ def decl9 : Decl :=
   (.unsupported "type declaration" "benchmark.go:94:1")
 
 def decl10 : Decl :=
-  (.unsupported "method StartTimer" "benchmark.go:138:1")
+  (.unsupported "not translated (goose config): StartTimer" "benchmark.go:138:1")
 
 def decl11 : Decl :=
-  (.unsupported "method StopTimer" "benchmark.go:151:1")
+  (.unsupported "not translated (goose config): StopTimer" "benchmark.go:151:1")
 
 def decl12 : Decl :=
-  (.unsupported "method ResetTimer" "benchmark.go:166:1")
+  (.unsupported "not translated (goose config): ResetTimer" "benchmark.go:166:1")
 
 def decl13 : Decl :=
-  (.unsupported "method SetBytes" "benchmark.go:187:1")
+  (.unsupported "not translated (goose config): SetBytes" "benchmark.go:187:1")
 
 def decl14 : Decl :=
-  (.unsupported "method ReportAllocs" "benchmark.go:192:1")
+  (.unsupported "not translated (goose config): ReportAllocs" "benchmark.go:192:1")
 
 def decl15 : Decl :=
-  (.unsupported "method runN" "benchmark.go:197:1")
+  (.unsupported "not translated (goose config): runN" "benchmark.go:197:1")
 
 def decl16 : Decl :=
-  (.unsupported "method run1" "benchmark.go:231:1")
+  (.unsupported "not translated (goose config): run1" "benchmark.go:231:1")
 
 def decl17 : Decl :=
   (.unsupported "var declaration" "benchmark.go:271:1")
 
 def decl18 : Decl :=
-  (.unsupported "method run" "benchmark.go:275:1")
+  (.unsupported "not translated (goose config): run" "benchmark.go:275:1")
 
 def decl19 : Decl :=
-  (.unsupported "method doBench" "benchmark.go:295:1")
+  (.unsupported "not translated (goose config): doBench" "benchmark.go:295:1")
 
 def decl20 : Decl :=
   (.unsupported "const declaration" "benchmark.go:302:1")
@@ -80,22 +80,22 @@ def decl21 : Decl :=
   (.unsupported "not translated (goose config): predictN" "benchmark.go:304:1")
 
 def decl22 : Decl :=
-  (.unsupported "method launch" "benchmark.go:331:1")
+  (.unsupported "not translated (goose config): launch" "benchmark.go:331:1")
 
 def decl23 : Decl :=
-  (.unsupported "method Elapsed" "benchmark.go:367:1")
+  (.unsupported "not translated (goose config): Elapsed" "benchmark.go:367:1")
 
 def decl24 : Decl :=
-  (.unsupported "method ReportMetric" "benchmark.go:384:1")
+  (.unsupported "not translated (goose config): ReportMetric" "benchmark.go:384:1")
 
 def decl25 : Decl :=
-  (.unsupported "method stopOrScaleBLoop" "benchmark.go:394:1")
+  (.unsupported "not translated (goose config): stopOrScaleBLoop" "benchmark.go:394:1")
 
 def decl26 : Decl :=
-  (.unsupported "method loopSlowPath" "benchmark.go:414:1")
+  (.unsupported "not translated (goose config): loopSlowPath" "benchmark.go:414:1")
 
 def decl27 : Decl :=
-  (.unsupported "method Loop" "benchmark.go:502:1")
+  (.unsupported "not translated (goose config): Loop" "benchmark.go:502:1")
 
 def decl28 : Decl :=
   (.unsupported "const declaration" "benchmark.go:524:1")
@@ -104,25 +104,25 @@ def decl29 : Decl :=
   (.unsupported "type declaration" "benchmark.go:536:1")
 
 def decl30 : Decl :=
-  (.unsupported "method NsPerOp" "benchmark.go:548:1")
+  (.unsupported "not translated (goose config): NsPerOp" "benchmark.go:548:1")
 
 def decl31 : Decl :=
-  (.unsupported "method mbPerSec" "benchmark.go:559:1")
+  (.unsupported "not translated (goose config): mbPerSec" "benchmark.go:559:1")
 
 def decl32 : Decl :=
-  (.unsupported "method AllocsPerOp" "benchmark.go:571:1")
+  (.unsupported "not translated (goose config): AllocsPerOp" "benchmark.go:571:1")
 
 def decl33 : Decl :=
-  (.unsupported "method AllocedBytesPerOp" "benchmark.go:583:1")
+  (.unsupported "not translated (goose config): AllocedBytesPerOp" "benchmark.go:583:1")
 
 def decl34 : Decl :=
-  (.unsupported "method String" "benchmark.go:600:1")
+  (.unsupported "not translated (goose config): String" "benchmark.go:600:1")
 
 def decl35 : Decl :=
   (.unsupported "not translated (goose config): prettyPrint" "benchmark.go:637:1")
 
 def decl36 : Decl :=
-  (.unsupported "method MemString" "benchmark.go:665:1")
+  (.unsupported "not translated (goose config): MemString" "benchmark.go:665:1")
 
 def decl37 : Decl :=
   (.unsupported "not translated (goose config): benchmarkName" "benchmark.go:671:1")
@@ -137,31 +137,31 @@ def decl40 : Decl :=
   (.unsupported "not translated (goose config): runBenchmarks" "benchmark.go:691:1")
 
 def decl41 : Decl :=
-  (.unsupported "method processBench" "benchmark.go:740:1")
+  (.unsupported "not translated (goose config): processBench" "benchmark.go:740:1")
 
 def decl42 : Decl :=
   (.unsupported "var declaration" "benchmark.go:801:1")
 
 def decl43 : Decl :=
-  (.unsupported "method Run" "benchmark.go:808:1")
+  (.unsupported "not translated (goose config): Run" "benchmark.go:808:1")
 
 def decl44 : Decl :=
-  (.unsupported "method add" "benchmark.go:877:1")
+  (.unsupported "not translated (goose config): add" "benchmark.go:877:1")
 
 def decl45 : Decl :=
-  (.unsupported "method trimOutput" "benchmark.go:897:1")
+  (.unsupported "not translated (goose config): trimOutput" "benchmark.go:897:1")
 
 def decl46 : Decl :=
   (.unsupported "type declaration" "benchmark.go:914:1")
 
 def decl47 : Decl :=
-  (.unsupported "method Next" "benchmark.go:922:1")
+  (.unsupported "not translated (goose config): Next" "benchmark.go:922:1")
 
 def decl48 : Decl :=
-  (.unsupported "method RunParallel" "benchmark.go:950:1")
+  (.unsupported "not translated (goose config): RunParallel" "benchmark.go:950:1")
 
 def decl49 : Decl :=
-  (.unsupported "method SetParallelism" "benchmark.go:994:1")
+  (.unsupported "not translated (goose config): SetParallelism" "benchmark.go:994:1")
 
 def decl50 : Decl :=
   (.unsupported "not translated (goose config): Benchmark" "benchmark.go:1008:1")
@@ -170,7 +170,7 @@ def decl51 : Decl :=
   (.unsupported "type declaration" "benchmark.go:1024:1")
 
 def decl52 : Decl :=
-  (.unsupported "method Write" "benchmark.go:1026:1")
+  (.unsupported "not translated (goose config): Write" "benchmark.go:1026:1")
 
 def decl53 : Decl :=
   (.unsupported "type declaration" "cover.go:15:1")
@@ -191,7 +191,7 @@ def decl58 : Decl :=
   (.unsupported "not translated (goose config): runExamples" "example.go:29:1")
 
 def decl59 : Decl :=
-  (.unsupported "method processRunResult" "example.go:58:1")
+  (.unsupported "not translated (goose config): processRunResult" "example.go:58:1")
 
 def decl60 : Decl :=
   (.unsupported "not translated (goose config): initFuzzFlags" "fuzz.go:21:1")
@@ -215,31 +215,31 @@ def decl66 : Decl :=
   (.unsupported "type declaration" "fuzz.go:91:1")
 
 def decl67 : Decl :=
-  (.unsupported "method Helper" "fuzz.go:103:1")
+  (.unsupported "not translated (goose config): Helper" "fuzz.go:103:1")
 
 def decl68 : Decl :=
-  (.unsupported "method Fail" "fuzz.go:129:1")
+  (.unsupported "not translated (goose config): Fail" "fuzz.go:129:1")
 
 def decl69 : Decl :=
-  (.unsupported "method Skipped" "fuzz.go:140:1")
+  (.unsupported "not translated (goose config): Skipped" "fuzz.go:140:1")
 
 def decl70 : Decl :=
-  (.unsupported "method Add" "fuzz.go:153:1")
+  (.unsupported "not translated (goose config): Add" "fuzz.go:153:1")
 
 def decl71 : Decl :=
   (.unsupported "var declaration" "fuzz.go:165:1")
 
 def decl72 : Decl :=
-  (.unsupported "method Fuzz" "fuzz.go:211:1")
+  (.unsupported "not translated (goose config): Fuzz" "fuzz.go:211:1")
 
 def decl73 : Decl :=
-  (.unsupported "method report" "fuzz.go:414:1")
+  (.unsupported "not translated (goose config): report" "fuzz.go:414:1")
 
 def decl74 : Decl :=
   (.unsupported "type declaration" "fuzz.go:432:1")
 
 def decl75 : Decl :=
-  (.unsupported "method String" "fuzz.go:438:1")
+  (.unsupported "not translated (goose config): String" "fuzz.go:438:1")
 
 def decl76 : Decl :=
   (.unsupported "type declaration" "fuzz.go:449:1")
@@ -284,28 +284,28 @@ def decl89 : Decl :=
   (.unsupported "not translated (goose config): newMatcher" "match.go:55:1")
 
 def decl90 : Decl :=
-  (.unsupported "method fullName" "match.go:83:1")
+  (.unsupported "not translated (goose config): fullName" "match.go:83:1")
 
 def decl91 : Decl :=
-  (.unsupported "method clearSubNames" "match.go:119:1")
+  (.unsupported "not translated (goose config): clearSubNames" "match.go:119:1")
 
 def decl92 : Decl :=
-  (.unsupported "method matches" "match.go:125:1")
+  (.unsupported "not translated (goose config): matches" "match.go:125:1")
 
 def decl93 : Decl :=
-  (.unsupported "method verify" "match.go:137:1")
+  (.unsupported "not translated (goose config): verify" "match.go:137:1")
 
 def decl94 : Decl :=
-  (.unsupported "method matches" "match.go:150:1")
+  (.unsupported "not translated (goose config): matches" "match.go:150:1")
 
 def decl95 : Decl :=
-  (.unsupported "method verify" "match.go:159:1")
+  (.unsupported "not translated (goose config): verify" "match.go:159:1")
 
 def decl96 : Decl :=
   (.unsupported "not translated (goose config): splitRegexp" "match.go:168:1")
 
 def decl97 : Decl :=
-  (.unsupported "method unique" "match.go:220:1")
+  (.unsupported "not translated (goose config): unique" "match.go:220:1")
 
 def decl98 : Decl :=
   (.unsupported "not translated (goose config): parseSubtestNumber" "match.go:255:1")
@@ -347,22 +347,22 @@ def decl110 : Decl :=
   (.unsupported "type declaration" "testing.go:527:1")
 
 def decl111 : Decl :=
-  (.unsupported "method IsBoolFlag" "testing.go:532:1")
+  (.unsupported "not translated (goose config): IsBoolFlag" "testing.go:532:1")
 
 def decl112 : Decl :=
-  (.unsupported "method Set" "testing.go:534:1")
+  (.unsupported "not translated (goose config): Set" "testing.go:534:1")
 
 def decl113 : Decl :=
-  (.unsupported "method String" "testing.go:548:1")
+  (.unsupported "not translated (goose config): String" "testing.go:548:1")
 
 def decl114 : Decl :=
-  (.unsupported "method Get" "testing.go:558:1")
+  (.unsupported "not translated (goose config): Get" "testing.go:558:1")
 
 def decl115 : Decl :=
   (.unsupported "const declaration" "testing.go:565:1")
 
 def decl116 : Decl :=
-  (.unsupported "method prefix" "testing.go:567:1")
+  (.unsupported "not translated (goose config): prefix" "testing.go:567:1")
 
 def decl117 : Decl :=
   (.unsupported "type declaration" "testing.go:574:1")
@@ -371,13 +371,13 @@ def decl118 : Decl :=
   (.unsupported "not translated (goose config): newChattyPrinter" "testing.go:581:1")
 
 def decl119 : Decl :=
-  (.unsupported "method prefix" "testing.go:589:1")
+  (.unsupported "not translated (goose config): prefix" "testing.go:589:1")
 
 def decl120 : Decl :=
-  (.unsupported "method Updatef" "testing.go:599:1")
+  (.unsupported "not translated (goose config): Updatef" "testing.go:599:1")
 
 def decl121 : Decl :=
-  (.unsupported "method Printf" "testing.go:613:1")
+  (.unsupported "not translated (goose config): Printf" "testing.go:613:1")
 
 def decl122 : Decl :=
   (.unsupported "const declaration" "testing.go:629:1")
@@ -401,13 +401,13 @@ def decl128 : Decl :=
   (.unsupported "not translated (goose config): Verbose" "testing.go:723:1")
 
 def decl129 : Decl :=
-  (.unsupported "method checkFuzzFn" "testing.go:731:1")
+  (.unsupported "not translated (goose config): checkFuzzFn" "testing.go:731:1")
 
 def decl130 : Decl :=
-  (.unsupported "method frameSkip" "testing.go:742:1")
+  (.unsupported "not translated (goose config): frameSkip" "testing.go:742:1")
 
 def decl131 : Decl :=
-  (.unsupported "method flushToParent" "testing.go:815:1")
+  (.unsupported "not translated (goose config): flushToParent" "testing.go:815:1")
 
 def decl132 : Decl :=
   (.unsupported "type declaration" "testing.go:854:1")
@@ -416,7 +416,7 @@ def decl133 : Decl :=
   (.unsupported "const declaration" "testing.go:858:1")
 
 def decl134 : Decl :=
-  (.unsupported "method Write" "testing.go:860:1")
+  (.unsupported "not translated (goose config): Write" "testing.go:860:1")
 
 def decl135 : Decl :=
   (.unsupported "not translated (goose config): fmtDuration" "testing.go:884:1")
@@ -431,118 +431,118 @@ def decl138 : Decl :=
   (.unsupported "type declaration" "testing.go:934:1")
 
 def decl139 : Decl :=
-  (.unsupported "method private" "testing.go:940:1")
+  (.unsupported "not translated (goose config): private" "testing.go:940:1")
 
 def decl140 : Decl :=
-  (.unsupported "method Name" "testing.go:947:1")
+  (.unsupported "not translated (goose config): Name" "testing.go:947:1")
 
 def decl141 : Decl :=
-  (.unsupported "method setRan" "testing.go:951:1")
+  (.unsupported "not translated (goose config): setRan" "testing.go:951:1")
 
 def decl142 : Decl :=
-  (.unsupported "method Fail" "testing.go:961:1")
+  (.unsupported "not translated (goose config): Fail" "testing.go:961:1")
 
 def decl143 : Decl :=
-  (.unsupported "method Failed" "testing.go:975:1")
+  (.unsupported "not translated (goose config): Failed" "testing.go:975:1")
 
 def decl144 : Decl :=
-  (.unsupported "method FailNow" "testing.go:996:1")
+  (.unsupported "not translated (goose config): FailNow" "testing.go:996:1")
 
 def decl145 : Decl :=
-  (.unsupported "method log" "testing.go:1028:1")
+  (.unsupported "not translated (goose config): log" "testing.go:1028:1")
 
 def decl146 : Decl :=
-  (.unsupported "method destination" "testing.go:1054:1")
+  (.unsupported "not translated (goose config): destination" "testing.go:1054:1")
 
 def decl147 : Decl :=
-  (.unsupported "method callSite" "testing.go:1072:1")
+  (.unsupported "not translated (goose config): callSite" "testing.go:1072:1")
 
 def decl148 : Decl :=
-  (.unsupported "method flushPartial" "testing.go:1096:1")
+  (.unsupported "not translated (goose config): flushPartial" "testing.go:1096:1")
 
 def decl149 : Decl :=
-  (.unsupported "method Output" "testing.go:1114:1")
+  (.unsupported "not translated (goose config): Output" "testing.go:1114:1")
 
 def decl150 : Decl :=
-  (.unsupported "method setOutputWriter" "testing.go:1124:1")
+  (.unsupported "not translated (goose config): setOutputWriter" "testing.go:1124:1")
 
 def decl151 : Decl :=
   (.unsupported "type declaration" "testing.go:1129:1")
 
 def decl152 : Decl :=
-  (.unsupported "method Write" "testing.go:1136:1")
+  (.unsupported "not translated (goose config): Write" "testing.go:1136:1")
 
 def decl153 : Decl :=
-  (.unsupported "method writeLine" "testing.go:1167:1")
+  (.unsupported "not translated (goose config): writeLine" "testing.go:1167:1")
 
 def decl154 : Decl :=
-  (.unsupported "method Log" "testing.go:1187:1")
+  (.unsupported "not translated (goose config): Log" "testing.go:1187:1")
 
 def decl155 : Decl :=
-  (.unsupported "method Logf" "testing.go:1198:1")
+  (.unsupported "not translated (goose config): Logf" "testing.go:1198:1")
 
 def decl156 : Decl :=
-  (.unsupported "method Error" "testing.go:1204:1")
+  (.unsupported "not translated (goose config): Error" "testing.go:1204:1")
 
 def decl157 : Decl :=
-  (.unsupported "method Errorf" "testing.go:1211:1")
+  (.unsupported "not translated (goose config): Errorf" "testing.go:1211:1")
 
 def decl158 : Decl :=
-  (.unsupported "method Fatal" "testing.go:1218:1")
+  (.unsupported "not translated (goose config): Fatal" "testing.go:1218:1")
 
 def decl159 : Decl :=
-  (.unsupported "method Fatalf" "testing.go:1225:1")
+  (.unsupported "not translated (goose config): Fatalf" "testing.go:1225:1")
 
 def decl160 : Decl :=
-  (.unsupported "method Skip" "testing.go:1232:1")
+  (.unsupported "not translated (goose config): Skip" "testing.go:1232:1")
 
 def decl161 : Decl :=
-  (.unsupported "method Skipf" "testing.go:1239:1")
+  (.unsupported "not translated (goose config): Skipf" "testing.go:1239:1")
 
 def decl162 : Decl :=
-  (.unsupported "method SkipNow" "testing.go:1253:1")
+  (.unsupported "not translated (goose config): SkipNow" "testing.go:1253:1")
 
 def decl163 : Decl :=
-  (.unsupported "method Skipped" "testing.go:1263:1")
+  (.unsupported "not translated (goose config): Skipped" "testing.go:1263:1")
 
 def decl164 : Decl :=
-  (.unsupported "method Helper" "testing.go:1272:1")
+  (.unsupported "not translated (goose config): Helper" "testing.go:1272:1")
 
 def decl165 : Decl :=
-  (.unsupported "method Cleanup" "testing.go:1296:1")
+  (.unsupported "not translated (goose config): Cleanup" "testing.go:1296:1")
 
 def decl166 : Decl :=
-  (.unsupported "method ArtifactDir" "testing.go:1333:1")
+  (.unsupported "not translated (goose config): ArtifactDir" "testing.go:1333:1")
 
 def decl167 : Decl :=
   (.unsupported "not translated (goose config): hashString" "testing.go:1344:1")
 
 def decl168 : Decl :=
-  (.unsupported "method makeArtifactDir" "testing.go:1361:1")
+  (.unsupported "not translated (goose config): makeArtifactDir" "testing.go:1361:1")
 
 def decl169 : Decl :=
   (.unsupported "not translated (goose config): removeSymbolsExcept" "testing.go:1403:1")
 
 def decl170 : Decl :=
-  (.unsupported "method TempDir" "testing.go:1422:1")
+  (.unsupported "not translated (goose config): TempDir" "testing.go:1422:1")
 
 def decl171 : Decl :=
-  (.unsupported "method makeTempDir" "testing.go:1431:1")
+  (.unsupported "not translated (goose config): makeTempDir" "testing.go:1431:1")
 
 def decl172 : Decl :=
   (.unsupported "not translated (goose config): removeAll" "testing.go:1496:1")
 
 def decl173 : Decl :=
-  (.unsupported "method Setenv" "testing.go:1523:1")
+  (.unsupported "not translated (goose config): Setenv" "testing.go:1523:1")
 
 def decl174 : Decl :=
-  (.unsupported "method Chdir" "testing.go:1548:1")
+  (.unsupported "not translated (goose config): Chdir" "testing.go:1548:1")
 
 def decl175 : Decl :=
-  (.unsupported "method Context" "testing.go:1589:1")
+  (.unsupported "not translated (goose config): Context" "testing.go:1589:1")
 
 def decl176 : Decl :=
-  (.unsupported "method Attr" "testing.go:1604:1")
+  (.unsupported "not translated (goose config): Attr" "testing.go:1604:1")
 
 def decl177 : Decl :=
   (.unsupported "type declaration" "testing.go:1620:1")
@@ -551,13 +551,13 @@ def decl178 : Decl :=
   (.unsupported "const declaration" "testing.go:1622:1")
 
 def decl179 : Decl :=
-  (.unsupported "method runCleanup" "testing.go:1630:1")
+  (.unsupported "not translated (goose config): runCleanup" "testing.go:1630:1")
 
 def decl180 : Decl :=
-  (.unsupported "method resetRaces" "testing.go:1676:1")
+  (.unsupported "not translated (goose config): resetRaces" "testing.go:1676:1")
 
 def decl181 : Decl :=
-  (.unsupported "method checkRaces" "testing.go:1694:1")
+  (.unsupported "not translated (goose config): checkRaces" "testing.go:1694:1")
 
 def decl182 : Decl :=
   (.unsupported "not translated (goose config): callerName" "testing.go:1736:1")
@@ -569,19 +569,19 @@ def decl184 : Decl :=
   (.unsupported "const declaration" "testing.go:1752:1")
 
 def decl185 : Decl :=
-  (.unsupported "method Parallel" "testing.go:1758:1")
+  (.unsupported "not translated (goose config): Parallel" "testing.go:1758:1")
 
 def decl186 : Decl :=
   (.unsupported "not translated (goose config): checkParallel" "testing.go:1826:1")
 
 def decl187 : Decl :=
-  (.unsupported "method checkParallel" "testing.go:1830:1")
+  (.unsupported "not translated (goose config): checkParallel" "testing.go:1830:1")
 
 def decl188 : Decl :=
-  (.unsupported "method Setenv" "testing.go:1851:1")
+  (.unsupported "not translated (goose config): Setenv" "testing.go:1851:1")
 
 def decl189 : Decl :=
-  (.unsupported "method Chdir" "testing.go:1862:1")
+  (.unsupported "not translated (goose config): Chdir" "testing.go:1862:1")
 
 def decl190 : Decl :=
   (.unsupported "type declaration" "testing.go:1869:1")
@@ -593,13 +593,13 @@ def decl192 : Decl :=
   (.unsupported "not translated (goose config): tRunner" "testing.go:1876:1")
 
 def decl193 : Decl :=
-  (.unsupported "method Run" "testing.go:2050:1")
+  (.unsupported "not translated (goose config): Run" "testing.go:2050:1")
 
 def decl194 : Decl :=
   (.unsupported "not translated (goose config): testingSynctestTest" "testing.go:2125:1")
 
 def decl195 : Decl :=
-  (.unsupported "method Deadline" "testing.go:2163:1")
+  (.unsupported "not translated (goose config): Deadline" "testing.go:2163:1")
 
 def decl196 : Decl :=
   (.unsupported "type declaration" "testing.go:2176:1")
@@ -608,10 +608,10 @@ def decl197 : Decl :=
   (.unsupported "not translated (goose config): newTestState" "testing.go:2202:1")
 
 def decl198 : Decl :=
-  (.unsupported "method waitParallel" "testing.go:2211:1")
+  (.unsupported "not translated (goose config): waitParallel" "testing.go:2211:1")
 
 def decl199 : Decl :=
-  (.unsupported "method release" "testing.go:2223:1")
+  (.unsupported "not translated (goose config): release" "testing.go:2223:1")
 
 def decl200 : Decl :=
   (.unsupported "var declaration" "testing.go:2237:1")
@@ -620,52 +620,52 @@ def decl201 : Decl :=
   (.unsupported "type declaration" "testing.go:2239:1")
 
 def decl202 : Decl :=
-  (.unsupported "method MatchString" "testing.go:2241:1")
+  (.unsupported "not translated (goose config): MatchString" "testing.go:2241:1")
 
 def decl203 : Decl :=
-  (.unsupported "method StartCPUProfile" "testing.go:2242:1")
+  (.unsupported "not translated (goose config): StartCPUProfile" "testing.go:2242:1")
 
 def decl204 : Decl :=
-  (.unsupported "method StopCPUProfile" "testing.go:2243:1")
+  (.unsupported "not translated (goose config): StopCPUProfile" "testing.go:2243:1")
 
 def decl205 : Decl :=
-  (.unsupported "method WriteProfileTo" "testing.go:2244:1")
+  (.unsupported "not translated (goose config): WriteProfileTo" "testing.go:2244:1")
 
 def decl206 : Decl :=
-  (.unsupported "method ModulePath" "testing.go:2245:1")
+  (.unsupported "not translated (goose config): ModulePath" "testing.go:2245:1")
 
 def decl207 : Decl :=
-  (.unsupported "method ImportPath" "testing.go:2246:1")
+  (.unsupported "not translated (goose config): ImportPath" "testing.go:2246:1")
 
 def decl208 : Decl :=
-  (.unsupported "method StartTestLog" "testing.go:2247:1")
+  (.unsupported "not translated (goose config): StartTestLog" "testing.go:2247:1")
 
 def decl209 : Decl :=
-  (.unsupported "method StopTestLog" "testing.go:2248:1")
+  (.unsupported "not translated (goose config): StopTestLog" "testing.go:2248:1")
 
 def decl210 : Decl :=
-  (.unsupported "method SetPanicOnExit0" "testing.go:2249:1")
+  (.unsupported "not translated (goose config): SetPanicOnExit0" "testing.go:2249:1")
 
 def decl211 : Decl :=
-  (.unsupported "method CoordinateFuzzing" "testing.go:2250:1")
+  (.unsupported "not translated (goose config): CoordinateFuzzing" "testing.go:2250:1")
 
 def decl212 : Decl :=
-  (.unsupported "method RunFuzzWorker" "testing.go:2253:1")
+  (.unsupported "not translated (goose config): RunFuzzWorker" "testing.go:2253:1")
 
 def decl213 : Decl :=
-  (.unsupported "method ReadCorpus" "testing.go:2254:1")
+  (.unsupported "not translated (goose config): ReadCorpus" "testing.go:2254:1")
 
 def decl214 : Decl :=
-  (.unsupported "method CheckCorpus" "testing.go:2257:1")
+  (.unsupported "not translated (goose config): CheckCorpus" "testing.go:2257:1")
 
 def decl215 : Decl :=
-  (.unsupported "method ResetCoverage" "testing.go:2258:1")
+  (.unsupported "not translated (goose config): ResetCoverage" "testing.go:2258:1")
 
 def decl216 : Decl :=
-  (.unsupported "method SnapshotCoverage" "testing.go:2259:1")
+  (.unsupported "not translated (goose config): SnapshotCoverage" "testing.go:2259:1")
 
 def decl217 : Decl :=
-  (.unsupported "method InitRuntimeCoverage" "testing.go:2261:1")
+  (.unsupported "not translated (goose config): InitRuntimeCoverage" "testing.go:2261:1")
 
 def decl218 : Decl :=
   (.unsupported "not translated (goose config): Main" "testing.go:2271:1")
@@ -683,10 +683,10 @@ def decl222 : Decl :=
   (.unsupported "var declaration" "testing.go:2331:1")
 
 def decl223 : Decl :=
-  (.unsupported "method Run" "testing.go:2340:1")
+  (.unsupported "not translated (goose config): Run" "testing.go:2340:1")
 
 def decl224 : Decl :=
-  (.unsupported "method report" "testing.go:2489:1")
+  (.unsupported "not translated (goose config): report" "testing.go:2489:1")
 
 def decl225 : Decl :=
   (.unsupported "not translated (goose config): listTests" "testing.go:2509:1")
@@ -698,25 +698,25 @@ def decl227 : Decl :=
   (.unsupported "not translated (goose config): runTests" "testing.go:2551:1")
 
 def decl228 : Decl :=
-  (.unsupported "method before" "testing.go:2601:1")
+  (.unsupported "not translated (goose config): before" "testing.go:2601:1")
 
 def decl229 : Decl :=
-  (.unsupported "method after" "testing.go:2683:1")
+  (.unsupported "not translated (goose config): after" "testing.go:2683:1")
 
 def decl230 : Decl :=
-  (.unsupported "method writeProfiles" "testing.go:2696:1")
+  (.unsupported "not translated (goose config): writeProfiles" "testing.go:2696:1")
 
 def decl231 : Decl :=
   (.unsupported "not translated (goose config): toOutputDir" "testing.go:2757:1")
 
 def decl232 : Decl :=
-  (.unsupported "method startAlarm" "testing.go:2782:1")
+  (.unsupported "not translated (goose config): startAlarm" "testing.go:2782:1")
 
 def decl233 : Decl :=
   (.unsupported "not translated (goose config): runningList" "testing.go:2808:1")
 
 def decl234 : Decl :=
-  (.unsupported "method stopAlarm" "testing.go:2819:1")
+  (.unsupported "not translated (goose config): stopAlarm" "testing.go:2819:1")
 
 def decl235 : Decl :=
   (.unsupported "not translated (goose config): parseCpuList" "testing.go:2825:1")

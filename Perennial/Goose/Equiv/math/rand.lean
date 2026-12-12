@@ -23,15 +23,61 @@ local notation "src" => Perennial.GoSource.math.rand.pkg
 theorem goose_NewSource : Out.implOf (translateFunc src "NewSource") [] = .ok NewSource.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (8):
-* newSource: unsupported: a field or method selector
-* New: unsupported: address of this kind of expression
-* Int63: unsupported: a field or method selector
-* Int31: unsupported: a field or method selector
-* Int63n: unsupported: a field or method selector
-* Int31n: unsupported: a field or method selector
-* Intn: unsupported: a field or method selector
-* seedrand: unsupported: a reference to a named constant
+theorem goose_newSource : Out.implOf (translateFunc src "newSource") [] = .ok newSource.impl := by
+  kernel_rfl
+
+theorem goose_New : Out.implOf (translateFunc src "New") [] = .ok New.impl := by
+  kernel_rfl
+
+theorem goose_Rand_Int63 : Out.implOf (translateFunc src "Rand.Int63") [] = .ok Rand.Int63.impl := by
+  kernel_rfl
+
+theorem goose_Rand_Int31 : Out.implOf (translateFunc src "Rand.Int31") [] = .ok Rand.Int31.impl := by
+  kernel_rfl
+
+theorem goose_Rand_Int63n : Out.implOf (translateFunc src "Rand.Int63n") [] = .ok Rand.Int63n.impl := by
+  kernel_rfl
+
+theorem goose_Rand_Int31n : Out.implOf (translateFunc src "Rand.Int31n") [] = .ok Rand.Int31n.impl := by
+  kernel_rfl
+
+theorem goose_Rand_Intn : Out.implOf (translateFunc src "Rand.Intn") [] = .ok Rand.Intn.impl := by
+  kernel_rfl
+
+theorem goose_runtimeSource_Int63 : Out.implOf (translateFunc src "runtimeSource.Int63") [] = .ok runtimeSource.Int63.impl := by
+  kernel_rfl
+
+theorem goose_runtimeSource_Uint64 : Out.implOf (translateFunc src "runtimeSource.Uint64") [] = .ok runtimeSource.Uint64.impl := by
+  kernel_rfl
+
+theorem goose_Int63 : Out.implOf (translateFunc src "Int63") [] = .ok Int63.impl := by
+  kernel_rfl
+
+theorem goose_Int31 : Out.implOf (translateFunc src "Int31") [] = .ok Int31.impl := by
+  kernel_rfl
+
+theorem goose_Int63n : Out.implOf (translateFunc src "Int63n") [] = .ok Int63n.impl := by
+  kernel_rfl
+
+theorem goose_Int31n : Out.implOf (translateFunc src "Int31n") [] = .ok Int31n.impl := by
+  kernel_rfl
+
+theorem goose_Intn : Out.implOf (translateFunc src "Intn") [] = .ok Intn.impl := by
+  kernel_rfl
+
+theorem goose_seedrand : Out.implOf (translateFunc src "seedrand") [] = .ok seedrand.impl := by
+  kernel_rfl
+
+theorem goose_rngSource_Seed : Out.implOf (translateFunc src "rngSource.Seed") [] = .ok rngSource.Seed.impl := by
+  kernel_rfl
+
+theorem goose_rngSource_Int63 : Out.implOf (translateFunc src "rngSource.Int63") [] = .ok rngSource.Int63.impl := by
+  kernel_rfl
+
+theorem goose_rngSource_Uint64 : Out.implOf (translateFunc src "rngSource.Uint64") [] = .ok rngSource.Uint64.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.math.rand

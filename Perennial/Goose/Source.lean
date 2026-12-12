@@ -83,6 +83,9 @@ def Lit.source : Lit → Format
   | .w16 z => ctor "w16" [fInt z] | .w8 z => ctor "w8" [fInt z]
   | .int z => ctor "int" [fInt z]
   | .str bs => ctor "str" [fList (bs.map fun b => .text (toString b))]
+  | .rat n d => ctor "rat" [fInt n, .text (toString d)]
+  | .name s => ctor "name" [fStr s]
+  | .sliceNil => ".sliceNil" | .interfaceNil => ".interfaceNil"
 
 def Instr.source : Instr → Format
   | .goOp o t => ctor "goOp" [o.source, t.source]
@@ -93,12 +96,40 @@ def Instr.source : Instr → Format
   | .alloc t => ctor "alloc" [t.source]
   | .zeroVal t => ctor "zeroVal" [t.source]
   | .funcResolve f ts => ctor "funcResolve" [fStr f, fList (GoType.sourceList ts)]
+  | .methodResolve t m => ctor "methodResolve" [t.source, fStr m]
+  | .globalVarAddr x => ctor "globalVarAddr" [fStr x]
+  | .structFieldRef t f => ctor "structFieldRef" [t.source, fStr f]
+  | .structFieldGet t f => ctor "structFieldGet" [t.source, fStr f]
+  | .index t => ctor "index" [t.source]
+  | .indexRef t => ctor "indexRef" [t.source]
+  | .slice t => ctor "slice" [t.source]
+  | .fullSlice t => ctor "fullSlice" [t.source]
+  | .typeAssert t => ctor "typeAssert" [t.source]
+  | .typeAssert2 t => ctor "typeAssert2" [t.source]
+  | .compositeLiteral t => ctor "compositeLiteral" [t.source]
+  | .selectStmt => ".selectStmt"
 
 def Prim.source : Prim → Format
   | .exceptionDo => ".exceptionDo" | .exceptionSeq => ".exceptionSeq"
   | .doExecute => ".doExecute" | .doReturn => ".doReturn" | .doFor => ".doFor"
   | .doBreak => ".doBreak" | .doContinue => ".doContinue"
   | .shiftCount t => ctor "shiftCount" [t.source]
+  | .wrapDefer => ".wrapDefer" | .wrapDeferRecover => ".wrapDeferRecover"
+  | .recoverPanic => ".recoverPanic" | .catchBreak => ".catchBreak" | .catchLabel => ".catchLabel"
+  | .doBreakTo => ".doBreakTo" | .doContinueTo => ".doContinueTo"
+  | .sliceForRange t => ctor "sliceForRange" [t.source]
+  | .arrayForRange n t => ctor "arrayForRange" [fInt n, t.source]
+  | .arrayForRangePtr n t => ctor "arrayForRangePtr" [fInt n, t.source]
+  | .arrayForRangeIndex n => ctor "arrayForRangeIndex" [fInt n]
+  | .stringForRange => ".stringForRange"
+  | .chanForRange t => ctor "chanForRange" [t.source]
+  | .funcForRange n => ctor "funcForRange" [.text (toString n)]
+  | .mapForRange k v => ctor "mapForRange" [k.source, v.source]
+  | .chanReceive t => ctor "chanReceive" [t.source]
+  | .chanSend t => ctor "chanSend" [t.source]
+  | .mapLookup1 k v => ctor "mapLookup1" [k.source, v.source]
+  | .mapLookup2 k v => ctor "mapLookup2" [k.source, v.source]
+  | .mapInsert k => ctor "mapInsert" [k.source]
 
 mutual
 def Expr.source : Expr → Format
@@ -111,6 +142,29 @@ def Expr.source : Expr → Format
   | .fst e => ctor "fst" [Expr.source e]
   | .snd e => ctor "snd" [Expr.source e]
   | .fork e => ctor "fork" [Expr.source e]
+  | .litValue l => ctor "litValue" [fList (KeyedElement.sourceList l)]
+  | .selectClauses d cs => ctor "selectClauses" [Expr.sourceOpt d, fList (CommClause.sourceList cs)]
+def Expr.sourceOpt : Option Expr → Format
+  | none => "none"
+  | some e => .paren ("some" ++ .nest 1 (.line ++ Expr.source e))
+def KeyedElement.sourceList : List KeyedElement → List Format
+  | [] => []
+  | .mk k v :: es => ctor "mk" [Key.sourceOpt k, Element.source v] :: KeyedElement.sourceList es
+def Key.sourceOpt : Option Key → Format
+  | none => "none"
+  | some (.field f) => .paren ("some " ++ ctor "field" [fStr f])
+  | some (.integer i) => .paren ("some " ++ ctor "integer" [fInt i])
+  | some (.expression t e) => .paren ("some " ++ ctor "expression" [t.source, Expr.source e])
+  | some (.litValue l) => .paren ("some " ++ ctor "litValue" [fList (KeyedElement.sourceList l)])
+def Element.source : Element → Format
+  | .expression t e => ctor "expression" [t.source, Expr.source e]
+  | .litValue l => ctor "litValue" [fList (KeyedElement.sourceList l)]
+def CommClause.sourceList : List CommClause → List Format
+  | [] => []
+  | .mk (.send t ch e) b :: cs =>
+    ctor "mk" [ctor "send" [t.source, Expr.source ch, Expr.source e], Expr.source b] :: CommClause.sourceList cs
+  | .mk (.recv t ch) b :: cs =>
+    ctor "mk" [ctor "recv" [t.source, Expr.source ch], Expr.source b] :: CommClause.sourceList cs
 def Val.source : Val → Format
   | .lit l => ctor "lit" [l.source]
   | .instr i => ctor "instr" [i.source]

@@ -20,13 +20,13 @@ def decl1 : Decl :=
   (.unsupported "not translated (goose config): NewProph" "proph.go:16:1")
 
 def decl2 : Decl :=
-  (.unsupported "method ResolveBool" "proph.go:21:1")
+  (.unsupported "not translated (goose config): ResolveBool" "proph.go:21:1")
 
 def decl3 : Decl :=
-  (.unsupported "method ResolveU64" "proph.go:24:1")
+  (.unsupported "not translated (goose config): ResolveU64" "proph.go:24:1")
 
 def decl4 : Decl :=
-  (.unsupported "method Resolve" "proph.go:29:1")
+  (.unsupported "not translated (goose config): Resolve" "proph.go:29:1")
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]

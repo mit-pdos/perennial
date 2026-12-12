@@ -178,6 +178,10 @@ def Lit.toLean : Lit → String
   | .w16 z => s!"#(W16 {zLit z})" | .w8 z => s!"#(W8 {zLit z})"
   | .int z => s!"#({z} : Int)"
   | .str bs => let s := bytesLit bs; if s.startsWith "(" then "#" ++ s else "#(" ++ s ++ ")"
+  | .rat n d => s!"#(mkRat ({n} : Int) {d})"
+  | .name s => "#" ++ goStrLit s
+  | .sliceNil => "#slice.nil"
+  | .interfaceNil => "#interface.nil"
 
 def Instr.toLean : Instr → String
   | .goOp o t => lapp "GoOp" [o.toLean, t.toLean tparams nm]
@@ -189,12 +193,40 @@ def Instr.toLean : Instr → String
   | .zeroVal t => lapp "GoZeroVal" [t.toLean tparams nm]
   | .funcResolve f ts =>
     lapp "FuncResolve" [(nm.func f).getD (goStrLit f), listLit (GoType.toLeanList tparams nm ts)]
+  | .methodResolve t m => lapp "MethodResolve" [t.toLean tparams nm, goStrLit m]
+  | .globalVarAddr x => lapp "GlobalVarAddr" [(nm.func x).getD (goStrLit x)]
+  | .structFieldRef t f => lapp "StructFieldRef" [t.toLean tparams nm, goStrLit f]
+  | .structFieldGet t f => lapp "StructFieldGet" [t.toLean tparams nm, goStrLit f]
+  | .index t => lapp "Index" [t.toLean tparams nm]
+  | .indexRef t => lapp "IndexRef" [t.toLean tparams nm]
+  | .slice t => lapp "Slice" [t.toLean tparams nm]
+  | .fullSlice t => lapp "FullSlice" [t.toLean tparams nm]
+  | .typeAssert t => lapp "TypeAssert" [t.toLean tparams nm]
+  | .typeAssert2 t => lapp "TypeAssert2" [t.toLean tparams nm]
+  | .compositeLiteral t => lapp "CompositeLiteral" [t.toLean tparams nm]
+  | .selectStmt => "SelectStmt"
 
 def Prim.toLean : Prim → String
   | .exceptionDo => "exceptionDo" | .exceptionSeq => "exceptionSeq" | .doExecute => "doExecute"
   | .doReturn => "doReturn" | .doFor => "doFor" | .doBreak => "doBreak"
   | .doContinue => "doContinue"
   | .shiftCount t => lapp "go.shiftCount" [t.toLean tparams nm]
+  | .wrapDefer => "wrapDefer" | .wrapDeferRecover => "wrapDeferRecover"
+  | .recoverPanic => "recoverPanic" | .catchBreak => "catchBreak" | .catchLabel => "catchLabel"
+  | .doBreakTo => "doBreakTo" | .doContinueTo => "doContinueTo"
+  | .sliceForRange t => lapp "slice.forRange" [t.toLean tparams nm]
+  | .arrayForRange n t => lapp "array.forRange" [toString n, t.toLean tparams nm]
+  | .arrayForRangePtr n t => lapp "array.forRangePtr" [toString n, t.toLean tparams nm]
+  | .arrayForRangeIndex n => lapp "array.forRangeIndex" [toString n]
+  | .stringForRange => "string.forRange"
+  | .chanForRange t => lapp "chan.forRange" [t.toLean tparams nm]
+  | .funcForRange n => lapp "func.forRange" [toString n]
+  | .mapForRange k v => lapp "map.forRange" [k.toLean tparams nm, v.toLean tparams nm]
+  | .chanReceive t => lapp "chan.receive" [t.toLean tparams nm]
+  | .chanSend t => lapp "chan.send" [t.toLean tparams nm]
+  | .mapLookup1 k v => lapp "map.lookup1" [k.toLean tparams nm, v.toLean tparams nm]
+  | .mapLookup2 k v => lapp "map.lookup2" [k.toLean tparams nm, v.toLean tparams nm]
+  | .mapInsert k => lapp "map.insert" [k.toLean tparams nm]
 
 mutual
 def Expr.toLean : Expr → String
@@ -210,6 +242,32 @@ def Expr.toLean : Expr → String
   | .fst e => lapp "Fst" [Expr.toLean e]
   | .snd e => lapp "Snd" [Expr.toLean e]
   | .fork e => lapp "Fork" [Expr.toLean e]
+  | .litValue l => lapp "LiteralValue" [listLit (KeyedElement.toLeanList l)]
+  | .selectClauses d cs => lapp "SelectStmtClauses"
+    [Expr.toLeanOpt d, listLit (CommClause.toLeanList cs)]
+def Expr.toLeanOpt : Option Expr → String
+  | none => "none"
+  | some e => lapp "some" [Expr.toLean e]
+def KeyedElement.toLeanList : List KeyedElement → List String
+  | [] => []
+  | .mk k v :: es => lapp "KeyedElement" [Key.toLeanOpt k, Element.toLean v] :: KeyedElement.toLeanList es
+def Key.toLeanOpt : Option Key → String
+  | none => "None"
+  | some (.field f) => lapp "some" [lapp "KeyField" [goStrLit f]]
+  | some (.integer i) => lapp "some" [lapp "KeyInteger" [zLit i]]
+  | some (.expression t e) => lapp "some" [lapp "KeyExpression" [t.toLean tparams nm, Expr.toLean e]]
+  | some (.litValue l) => lapp "some" [lapp "KeyLiteralValue" [listLit (KeyedElement.toLeanList l)]]
+def Element.toLean : Element → String
+  | .expression t e => lapp "ElementExpression" [t.toLean tparams nm, Expr.toLean e]
+  | .litValue l => lapp "ElementLiteralValue" [listLit (KeyedElement.toLeanList l)]
+def CommClause.toLeanList : List CommClause → List String
+  | [] => []
+  | .mk (.send t ch e) b :: cs =>
+    lapp "CommClause" [lapp "SendCase" [t.toLean tparams nm, Expr.toLean ch, Expr.toLean e], Expr.toLean b] ::
+      CommClause.toLeanList cs
+  | .mk (.recv t ch) b :: cs =>
+    lapp "CommClause" [lapp "RecvCase" [t.toLean tparams nm, Expr.toLean ch], Expr.toLean b] ::
+      CommClause.toLeanList cs
 def Val.toLean : Val → String
   | .lit l => l.toLean
   | .instr i => lapp "GoInstruction" [i.toLean tparams nm]

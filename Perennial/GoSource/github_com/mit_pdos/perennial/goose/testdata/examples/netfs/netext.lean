@@ -22,24 +22,28 @@ def decl1 : Decl :=
 def decl2 : Decl :=
   (.func {
   name := "Send"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "to", ty := (.basic .string) }, { name := "data", ty := (.slice (.basic .uint8)) }]
   variadic := false
   results := []
   body := (some [
-(.expr (.call (.ident "send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.basic .string)] false []), mode := .value }) [(.ident "to" (.localVar false) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "data" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.ident "send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.basic .string)] false []), mode := .value }) [(.ident "to" (.localVar false 0) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "data" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "netext.go:32:1" })
 
 def decl3 : Decl :=
   (.func {
   name := "Recv"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "from", ty := (.basic .string) }, { name := "data", ty := (.slice (.basic .uint8)) }]
   body := (some [
-(.define [(.ident "from" (.localVar false) { ty := (.basic .string), mode := .novalue }), (.ident "s" (.localVar true) { ty := (.basic .string), mode := .novalue })] [(.call (.ident "recv" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [] false [(.basic .string), (.basic .string)]), mode := .value }) [] false { ty := (.tuple [(.basic .string), (.basic .string)]), mode := .value })]),
-(.ret [(.ident "from" (.localVar false) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.ident "s" (.localVar false) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })])])
+(.define [(.ident "from" (.localVar false 2) { ty := (.basic .string), mode := .novalue }), (.ident "s" (.localVar true 3) { ty := (.basic .string), mode := .novalue })] [(.call (.ident "recv" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [] false [(.basic .string), (.basic .string)]), mode := .value }) [] false { ty := (.tuple [(.basic .string), (.basic .string)]), mode := .value })]),
+(.ret [(.ident "from" (.localVar false 2) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.ident "s" (.localVar false 3) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })])])
   pos := "netext.go:38:1" })
 
 def typeDecls : List TypeDecl := [

@@ -90,7 +90,7 @@ def Op.denote : Op → GoOperator
 def UnOp.denote : UnOp → GoUnaryOperator
   | .pos => .GoPos | .neg => .GoNeg | .not => .GoNot | .complement => .GoComplement
 
-section vals
+noncomputable section vals
 variable [GooseExts] [GoGlobalContext] (tys : List go.GoType)
 
 def Lit.denote : Lit → val
@@ -102,6 +102,10 @@ def Lit.denote : Lit → val
   | .w8 z => #(W8 z)
   | .int z => #z
   | .str bs => #(bytesStr bs)
+  | .rat n d => #(mkRat n d)
+  | .name s => #(goStr s)
+  | .sliceNil => #slice.nil
+  | .interfaceNil => #interface.nil
 
 def Instr.denote : Instr → GoInstruction
   | .goOp o t => .GoOp o.denote (t.denote tys)
@@ -112,6 +116,18 @@ def Instr.denote : Instr → GoInstruction
   | .alloc t => .GoAlloc (t.denote tys)
   | .zeroVal t => .GoZeroVal (t.denote tys)
   | .funcResolve f ts => .FuncResolve (goStr f) (GoType.denoteList tys ts)
+  | .methodResolve t m => .MethodResolve (t.denote tys) (goStr m)
+  | .globalVarAddr x => .GlobalVarAddr (goStr x)
+  | .structFieldRef t f => .StructFieldRef (t.denote tys) (goStr f)
+  | .structFieldGet t f => .StructFieldGet (t.denote tys) (goStr f)
+  | .index t => .Index (t.denote tys)
+  | .indexRef t => .IndexRef (t.denote tys)
+  | .slice t => .Slice (t.denote tys)
+  | .fullSlice t => .FullSlice (t.denote tys)
+  | .typeAssert t => .TypeAssert (t.denote tys)
+  | .typeAssert2 t => .TypeAssert2 (t.denote tys)
+  | .compositeLiteral t => .CompositeLiteral (t.denote tys)
+  | .selectStmt => .SelectStmt
 
 def Prim.denote : Prim → val
   | .exceptionDo => Perennial.exceptionDo
@@ -122,6 +138,26 @@ def Prim.denote : Prim → val
   | .doBreak => Perennial.doBreak
   | .doContinue => Perennial.doContinue
   | .shiftCount t => go.shiftCount (t.denote tys)
+  | .wrapDefer => Perennial.wrapDefer
+  | .wrapDeferRecover => Perennial.wrapDeferRecover
+  | .recoverPanic => Perennial.recoverPanic
+  | .catchBreak => Perennial.catchBreak
+  | .catchLabel => Perennial.catchLabel
+  | .doBreakTo => Perennial.doBreakTo
+  | .doContinueTo => Perennial.doContinueTo
+  | .sliceForRange t => slice.forRange (t.denote tys)
+  | .arrayForRange n t => array.forRange n (t.denote tys)
+  | .arrayForRangePtr n t => array.forRangePtr n (t.denote tys)
+  | .arrayForRangeIndex n => array.forRangeIndex n
+  | .stringForRange => string.forRange
+  | .chanForRange t => chan.forRange (t.denote tys)
+  | .funcForRange n => func.forRange n
+  | .mapForRange k v => map.forRange (k.denote tys) (v.denote tys)
+  | .chanReceive t => chan.receive (t.denote tys)
+  | .chanSend t => chan.send (t.denote tys)
+  | .mapLookup1 k v => map.lookup1 (k.denote tys) (v.denote tys)
+  | .mapLookup2 k v => map.lookup2 (k.denote tys) (v.denote tys)
+  | .mapInsert k => map.insert (k.denote tys)
 
 mutual
 def Expr.denote : Expr → Perennial.Expr
@@ -134,6 +170,30 @@ def Expr.denote : Expr → Perennial.Expr
   | .fst e => .Fst (Expr.denote e)
   | .snd e => .Snd (Expr.denote e)
   | .fork e => .Fork (Expr.denote e)
+  | .litValue l => .LiteralValue (KeyedElement.denoteList l)
+  | .selectClauses d cs => .SelectStmtClauses (Expr.denoteOpt d) (CommClause.denoteList cs)
+def Expr.denoteOpt : Option Expr → Option Perennial.Expr
+  | none => none
+  | some e => some (Expr.denote e)
+def KeyedElement.denoteList : List KeyedElement → List keyed_element
+  | [] => []
+  | .mk k v :: es => .KeyedElement (Key.denoteOpt k) (Element.denote v) :: KeyedElement.denoteList es
+def Key.denoteOpt : Option Key → Option key
+  | none => none
+  | some (.field f) => some (.KeyField (goStr f))
+  | some (.integer i) => some (.KeyInteger i)
+  | some (.expression t e) => some (.KeyExpression (t.denote tys) (Expr.denote e))
+  | some (.litValue l) => some (.KeyLiteralValue (KeyedElement.denoteList l))
+def Element.denote : Element → Perennial.Element
+  | .expression t e => .ElementExpression (t.denote tys) (Expr.denote e)
+  | .litValue l => .ElementLiteralValue (KeyedElement.denoteList l)
+def CommClause.denoteList : List CommClause → List comm_clause
+  | [] => []
+  | .mk (.send t ch e) b :: cs =>
+    .CommClause (.SendCase (t.denote tys) (Expr.denote ch) (Expr.denote e)) (Expr.denote b) ::
+      CommClause.denoteList cs
+  | .mk (.recv t ch) b :: cs =>
+    .CommClause (.RecvCase (t.denote tys) (Expr.denote ch)) (Expr.denote b) :: CommClause.denoteList cs
 def Val.denote : Val → val
   | .lit l => l.denote
   | .instr i => .GoInstruction (i.denote tys)
@@ -146,7 +206,7 @@ end vals
 
 /-- The denotation of the `impl` of the function `name` of `p` at the type arguments `tys`, if
 `p` translates a function of that name with that many type parameters. -/
-def Package.implOf [GooseExts] [GoGlobalContext] (p : Package) (name : String)
+noncomputable def Package.implOf [GooseExts] [GoGlobalContext] (p : Package) (name : String)
     (tys : List go.GoType) : Option val :=
   (p.func? name).bind fun f =>
     if tys.length == f.typeParams.length then some (f.impl.denote tys) else none
@@ -163,7 +223,7 @@ def Package.FuncsUnfold [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemant
 most once, run the initialization of each import (`importInits`, in the order of
 `p.imports`), the last one first, as goose does. (So far a package Lean goose translates has
 no package variables or `init` functions.) -/
-def initPackage [GooseExts] [GoGlobalContext] (pkgId : GoString) (importInits : List val) :
+noncomputable def initPackage [GooseExts] [GoGlobalContext] (pkgId : GoString) (importInits : List val) :
     val :=
   let doE (e : Perennial.Expr) : Perennial.Expr := .App (.Val Perennial.doExecute) e
   let seqE (e : Perennial.Expr) : Option Perennial.Expr → Perennial.Expr
@@ -174,7 +234,7 @@ def initPackage [GooseExts] [GoGlobalContext] (pkgId : GoString) (importInits : 
     (Lam BAnon (.App (.Val Perennial.exceptionDo) (body.getD (doE (.Val #()))))))
 
 /-- The denotation of a translated function's `impl` at the type arguments `tys`. -/
-def implOf [GooseExts] [GoGlobalContext] (f : Except String Func) (tys : List go.GoType) :
+noncomputable def implOf [GooseExts] [GoGlobalContext] (f : Except String Func) (tys : List go.GoType) :
     Except String val :=
   f.map (·.impl.denote tys)
 

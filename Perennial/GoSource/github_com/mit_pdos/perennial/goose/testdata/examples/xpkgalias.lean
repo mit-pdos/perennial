@@ -25,13 +25,15 @@ def decl2 : Decl :=
 def decl3 : Decl :=
   (.func {
   name := "useAliases"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "w", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias" "withAliases" []) }, { name := "l", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" [])) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
-(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.ident "w" (.localVar false) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias" "withAliases" []), mode := .variable })]),
-(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.ident "l" (.localVar false) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" [])), mode := .variable })]),
+(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.ident "w" (.localVar false 0) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias" "withAliases" []), mode := .variable })]),
+(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.ident "l" (.localVar false 1) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" [])), mode := .variable })]),
 (.ret [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) })])])
   pos := "xpkgalias.go:29:1" })
 

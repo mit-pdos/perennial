@@ -26,61 +26,155 @@ def decl3 : Decl :=
   (.unsupported "type declaration" "context.go:173:1")
 
 def decl4 : Decl :=
-  (.unsupported "method Error" "context.go:175:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "_", ty := (.named "context" "deadlineExceededError" []), typeName := "deadlineExceededError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ret [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 110, 116, 101, 120, 116, 32, 100, 101, 97, 100, 108, 105, 110, 101, 32, 101, 120, 99, 101, 101, 100, 101, 100]) })])])
+  pos := "context.go:175:1" })
 
 def decl5 : Decl :=
-  (.unsupported "method Timeout" "context.go:176:1")
+  (.func {
+  name := "Timeout"
+  recv := (some { name := "_", ty := (.named "context" "deadlineExceededError" []), typeName := "deadlineExceededError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
+  pos := "context.go:176:1" })
 
 def decl6 : Decl :=
-  (.unsupported "method Temporary" "context.go:177:1")
+  (.func {
+  name := "Temporary"
+  recv := (some { name := "_", ty := (.named "context" "deadlineExceededError" []), typeName := "deadlineExceededError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
+  pos := "context.go:177:1" })
 
 def decl7 : Decl :=
   (.unsupported "type declaration" "context.go:181:1")
 
 def decl8 : Decl :=
-  (.unsupported "method Deadline" "context.go:183:1")
+  (.func {
+  name := "Deadline"
+  recv := (some { name := "_", ty := (.named "context" "emptyCtx" []), typeName := "emptyCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "deadline", ty := (.named "time" "Time" []) }, { name := "ok", ty := (.basic .bool) }]
+  body := (some [
+(.ret [])])
+  pos := "context.go:183:1" })
 
 def decl9 : Decl :=
-  (.unsupported "method Done" "context.go:187:1")
+  (.func {
+  name := "Done"
+  recv := (some { name := "_", ty := (.named "context" "emptyCtx" []), typeName := "emptyCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.chan .recvOnly (.struct [])) }]
+  body := (some [
+(.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  pos := "context.go:187:1" })
 
 def decl10 : Decl :=
-  (.unsupported "method Err" "context.go:191:1")
+  (.func {
+  name := "Err"
+  recv := (some { name := "_", ty := (.named "context" "emptyCtx" []), typeName := "emptyCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := (some [
+(.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  pos := "context.go:191:1" })
 
 def decl11 : Decl :=
-  (.unsupported "method Value" "context.go:195:1")
+  (.func {
+  name := "Value"
+  recv := (some { name := "_", ty := (.named "context" "emptyCtx" []), typeName := "emptyCtx" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.interface [] []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.interface [] []) }]
+  body := (some [
+(.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  pos := "context.go:195:1" })
 
 def decl12 : Decl :=
   (.unsupported "type declaration" "context.go:199:1")
 
 def decl13 : Decl :=
-  (.unsupported "method String" "context.go:201:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "_", ty := (.named "context" "backgroundCtx" []), typeName := "backgroundCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ret [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 110, 116, 101, 120, 116, 46, 66, 97, 99, 107, 103, 114, 111, 117, 110, 100]) })])])
+  pos := "context.go:201:1" })
 
 def decl14 : Decl :=
   (.unsupported "type declaration" "context.go:205:1")
 
 def decl15 : Decl :=
-  (.unsupported "method String" "context.go:207:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "_", ty := (.named "context" "todoCtx" []), typeName := "todoCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ret [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 110, 116, 101, 120, 116, 46, 84, 79, 68, 79]) })])])
+  pos := "context.go:207:1" })
 
 def decl16 : Decl :=
   (.func {
   name := "Background"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.named "context" "Context" []) }]
   body := (some [
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "context" "backgroundCtx" []), mode := .value })])])
+(.ret [(.compositeLit true [] { ty := (.named "context" "backgroundCtx" []), mode := .value })])])
   pos := "context.go:215:1" })
 
 def decl17 : Decl :=
   (.func {
   name := "TODO"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.named "context" "Context" []) }]
   body := (some [
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "context" "todoCtx" []), mode := .value })])])
+(.ret [(.compositeLit true [] { ty := (.named "context" "todoCtx" []), mode := .value })])])
   pos := "context.go:223:1" })
 
 def decl18 : Decl :=
@@ -89,13 +183,16 @@ def decl18 : Decl :=
 def decl19 : Decl :=
   (.func {
   name := "WithCancel"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "parent", ty := (.named "context" "Context" []) }]
   variadic := false
   results := [{ name := "ctx", ty := (.named "context" "Context" []) }, { name := "cancel", ty := (.named "context" "CancelFunc" []) }]
   body := (some [
-(.define [(.ident "c" (.localVar true) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue })] [(.call (.ident "withCancel" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.pointer (.named "context" "cancelCtx" []))]), mode := .value }) [(.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .value })]),
-(.ret [(.ident "c" (.localVar false) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }), (.unsupported "expression *ast.FuncLit" { ty := (.func [] false []), mode := .value })])])
+(.define [(.ident "c" (.localVar true 0) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue })] [(.call (.ident "withCancel" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.pointer (.named "context" "cancelCtx" []))]), mode := .value }) [(.ident "parent" (.localVar false 1) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .value })]),
+(.ret [(.ident "c" (.localVar false 0) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }), (.funcLit [] [] [
+(.expr (.call (.fieldSel (.ident "c" (.localVar false 0) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "cancel" { kind := .methodVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [5], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "cancelCtx" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) }), (.ident "Canceled" (.pkgVar "context") { ty := (.named "" "error" []), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value })])])
   pos := "context.go:240:1" })
 
 def decl20 : Decl :=
@@ -104,61 +201,76 @@ def decl20 : Decl :=
 def decl21 : Decl :=
   (.func {
   name := "WithCancelCause"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "parent", ty := (.named "context" "Context" []) }]
   variadic := false
   results := [{ name := "ctx", ty := (.named "context" "Context" []) }, { name := "cancel", ty := (.named "context" "CancelCauseFunc" []) }]
   body := (some [
-(.define [(.ident "c" (.localVar true) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue })] [(.call (.ident "withCancel" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.pointer (.named "context" "cancelCtx" []))]), mode := .value }) [(.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .value })]),
-(.ret [(.ident "c" (.localVar false) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }), (.unsupported "expression *ast.FuncLit" { ty := (.func [(.named "" "error" [])] false []), mode := .value })])])
+(.define [(.ident "c" (.localVar true 2) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue })] [(.call (.ident "withCancel" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.pointer (.named "context" "cancelCtx" []))]), mode := .value }) [(.ident "parent" (.localVar false 3) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .value })]),
+(.ret [(.ident "c" (.localVar false 2) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }), (.funcLit [{ name := "cause", ty := (.named "" "error" []) }] [] [
+(.expr (.call (.fieldSel (.ident "c" (.localVar false 2) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "cancel" { kind := .methodVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [5], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "cancelCtx" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) }), (.ident "Canceled" (.pkgVar "context") { ty := (.named "" "error" []), mode := .variable }), (.ident "cause" (.localVar false 4) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [(.named "" "error" [])] false []), mode := .value })])])
   pos := "context.go:268:1" })
 
 def decl22 : Decl :=
   (.func {
   name := "withCancel"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "parent", ty := (.named "context" "Context" []) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "context" "cancelCtx" [])) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "parent" (.localVar false 5) { ty := (.named "context" "Context" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 99, 114, 101, 97, 116, 101, 32, 99, 111, 110, 116, 101, 120, 116, 32, 102, 114, 111, 109, 32, 110, 105, 108, 32, 112, 97, 114, 101, 110, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.define [(.ident "c" (.localVar true) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue })] [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "context" "cancelCtx" []), mode := .value }) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .value })]),
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.named "context" "Context" []), (.named "context" "canceler" [])] false []), mode := .value }) [(.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable }), (.ident "c" (.localVar false) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.ret [(.ident "c" (.localVar false) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable })])])
+(.define [(.ident "c" (.localVar true 6) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue })] [(.unary .addr (.compositeLit true [] { ty := (.named "context" "cancelCtx" []), mode := .value }) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .value })]),
+(.expr (.call (.fieldSel (.ident "c" (.localVar false 6) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "propagateCancel" { kind := .methodVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [3], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "cancelCtx" } { ty := (.func [(.named "context" "Context" []), (.named "context" "canceler" [])] false []), mode := .value }) [(.ident "parent" (.localVar false 5) { ty := (.named "context" "Context" []), mode := .variable }), (.ident "c" (.localVar false 6) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.ident "c" (.localVar false 6) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable })])])
   pos := "context.go:273:1" })
 
 def decl23 : Decl :=
   (.func {
   name := "Cause"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "c", ty := (.named "context" "Context" []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "" "error" []) }]
   body := (some [
-(.define [(.ident "err" (.localVar true) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.unsupported "a field or method selector" { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) [] false { ty := (.named "" "error" []), mode := .value })]),
-(.ifS none (.binary .eql (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "err" (.localVar true 7) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.fieldSel (.ident "c" (.localVar false 8) { ty := (.named "context" "Context" []), mode := .variable }) "Err" { kind := .methodVal, recv := (.named "context" "Context" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Context" } { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) [] false { ty := (.named "" "error" []), mode := .value })]),
+(.ifS none (.binary .eql (.ident "err" (.localVar false 7) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
-(.ifS (some (.define [(.ident "cc" (.localVar true) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue }), (.ident "ok" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.tuple [(.pointer (.named "context" "cancelCtx" [])), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false) { ty := (.basic .bool), mode := .variable }) [
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.define [(.ident "cause" (.localVar true) { ty := (.named "" "error" []), mode := .novalue })] [(.unsupported "a field or method selector" { ty := (.named "" "error" []), mode := .variable })]),
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.ifS none (.binary .neq (.ident "cause" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.ident "cause" (.localVar false) { ty := (.named "" "error" []), mode := .variable })])] none)] none),
-(.ret [(.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })])])
+(.ifS (some (.define [(.ident "cc" (.localVar true 9) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue }), (.ident "ok" (.localVar true 10) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.call (.fieldSel (.ident "c" (.localVar false 8) { ty := (.named "context" "Context" []), mode := .variable }) "Value" { kind := .methodVal, recv := (.named "context" "Context" []), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Context" } { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.unary .addr (.ident "cancelCtxKey" (.pkgVar "context") { ty := (.basic .int), mode := .variable }) { ty := (.pointer (.basic .int)), mode := .value })] false { ty := (.interface [] []), mode := .value }) (.pointer (.named "context" "cancelCtx" [])) { ty := (.tuple [(.pointer (.named "context" "cancelCtx" [])), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false 10) { ty := (.basic .bool), mode := .variable }) [
+(.expr (.call (.fieldSel (.fieldSel (.ident "cc" (.localVar false 9) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "cause" (.localVar true 11) { ty := (.named "" "error" []), mode := .novalue })] [(.fieldSel (.ident "cc" (.localVar false 9) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "cause" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [5], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "" "error" []), mode := .variable })]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "cc" (.localVar false 9) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.binary .neq (.ident "cause" (.localVar false 11) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "cause" (.localVar false 11) { ty := (.named "" "error" []), mode := .variable })])] none)] none),
+(.ret [(.ident "err" (.localVar false 7) { ty := (.named "" "error" []), mode := .variable })])])
   pos := "context.go:288:1" })
 
 def decl24 : Decl :=
   (.func {
   name := "AfterFunc"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "ctx", ty := (.named "context" "Context" []) }, { name := "f", ty := (.func [] false []) }]
   variadic := false
   results := [{ name := "stop", ty := (.func [] false [(.basic .bool)]) }]
   body := (some [
-(.define [(.ident "a" (.localVar true) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .novalue })] [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "context" "afterFuncCtx" []), mode := .value }) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .value })]),
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.named "context" "Context" []), (.named "context" "canceler" [])] false []), mode := .value }) [(.ident "ctx" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable }), (.ident "a" (.localVar false) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.ret [(.unsupported "expression *ast.FuncLit" { ty := (.func [] false [(.basic .bool)]), mode := .value })])])
+(.define [(.ident "a" (.localVar true 12) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .novalue })] [(.unary .addr (.compositeLit true [(.kv (.ident "f" .field { ty := (.func [] false []), mode := .novalue }) (.ident "f" (.localVar false 13) { ty := (.func [] false []), mode := .variable }))] { ty := (.named "context" "afterFuncCtx" []), mode := .value }) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .value })]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "a" (.localVar false 12) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .variable }) "cancelCtx" { kind := .fieldVal, recv := (.pointer (.named "context" "afterFuncCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "cancelCtx" []), mode := .variable }) "propagateCancel" { kind := .methodVal, recv := (.named "context" "cancelCtx" []), index := [3], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "cancelCtx" } { ty := (.func [(.named "context" "Context" []), (.named "context" "canceler" [])] false []), mode := .value }) [(.ident "ctx" (.localVar false 14) { ty := (.named "context" "Context" []), mode := .variable }), (.ident "a" (.localVar false 12) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.funcLit [] [{ name := "_", ty := (.basic .bool) }] [
+(.define [(.ident "stopped" (.localVar true 15) { ty := (.basic .bool), mode := .novalue })] [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "a" (.localVar false 12) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .variable }) "once" { kind := .fieldVal, recv := (.pointer (.named "context" "afterFuncCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Once" []), mode := .variable }) "Do" { kind := .methodVal, recv := (.named "sync" "Once" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.func [] false [])] false []), mode := .value }) [(.funcLit [] [] [
+(.assign [(.ident "stopped" (.localVar false 15) { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] { ty := (.func [] false []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.ident "stopped" (.localVar false 15) { ty := (.basic .bool), mode := .variable }) [
+(.expr (.call (.fieldSel (.ident "a" (.localVar false 12) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .variable }) "cancel" { kind := .methodVal, recv := (.pointer (.named "context" "afterFuncCtx" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "afterFuncCtx" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) }), (.ident "Canceled" (.pkgVar "context") { ty := (.named "" "error" []), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ret [(.ident "stopped" (.localVar false 15) { ty := (.basic .bool), mode := .variable })])] { ty := (.func [] false [(.basic .bool)]), mode := .value })])])
   pos := "context.go:325:1" })
 
 def decl25 : Decl :=
@@ -168,7 +280,21 @@ def decl26 : Decl :=
   (.unsupported "type declaration" "context.go:346:1")
 
 def decl27 : Decl :=
-  (.unsupported "method cancel" "context.go:352:1")
+  (.func {
+  name := "cancel"
+  recv := (some { name := "a", ty := (.pointer (.named "context" "afterFuncCtx" [])), typeName := "afterFuncCtx" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "removeFromParent", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }, { name := "cause", ty := (.named "" "error" []) }]
+  variadic := false
+  results := []
+  body := (some [
+(.expr (.call (.fieldSel (.fieldSel (.ident "a" (.localVar false 18) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .variable }) "cancelCtx" { kind := .fieldVal, recv := (.pointer (.named "context" "afterFuncCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "cancelCtx" []), mode := .variable }) "cancel" { kind := .methodVal, recv := (.named "context" "cancelCtx" []), index := [5], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "cancelCtx" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }), (.ident "err" (.localVar false 16) { ty := (.named "" "error" []), mode := .variable }), (.ident "cause" (.localVar false 17) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.ident "removeFromParent" (.localVar false 19) { ty := (.basic .bool), mode := .variable }) [
+(.expr (.call (.ident "removeChild" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.named "context" "canceler" [])] false []), mode := .value }) [(.fieldSel (.ident "a" (.localVar false 18) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .variable }) "Context" { kind := .fieldVal, recv := (.pointer (.named "context" "afterFuncCtx" [])), index := [0, 0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable }), (.ident "a" (.localVar false 18) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.expr (.call (.fieldSel (.fieldSel (.ident "a" (.localVar false 18) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .variable }) "once" { kind := .fieldVal, recv := (.pointer (.named "context" "afterFuncCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Once" []), mode := .variable }) "Do" { kind := .methodVal, recv := (.named "sync" "Once" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.func [] false [])] false []), mode := .value }) [(.funcLit [] [] [
+(.go (.call (.fieldSel (.ident "a" (.localVar false 18) { ty := (.pointer (.named "context" "afterFuncCtx" [])), mode := .variable }) "f" { kind := .fieldVal, recv := (.pointer (.named "context" "afterFuncCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .variable }) [] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "context.go:352:1" })
 
 def decl28 : Decl :=
   (.unsupported "type declaration" "context.go:365:1")
@@ -182,41 +308,45 @@ def decl30 : Decl :=
 def decl31 : Decl :=
   (.func {
   name := "parentCancelCtx"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "parent", ty := (.named "context" "Context" []) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "context" "cancelCtx" [])) }, { name := "_", ty := (.basic .bool) }]
   body := (some [
-(.define [(.ident "done" (.localVar true) { ty := (.chan .recvOnly (.struct [])), mode := .novalue })] [(.call (.unsupported "a field or method selector" { ty := (.func [] false [(.chan .recvOnly (.struct []))]), mode := .value }) [] false { ty := (.chan .recvOnly (.struct [])), mode := .value })]),
-(.ifS none (.binary .lor (.binary .eql (.ident "done" (.localVar false) { ty := (.chan .recvOnly (.struct [])), mode := .variable }) (.ident "closedchan" (.pkgVar "context") { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "done" (.localVar false) { ty := (.chan .recvOnly (.struct [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "done" (.localVar true 20) { ty := (.chan .recvOnly (.struct [])), mode := .novalue })] [(.call (.fieldSel (.ident "parent" (.localVar false 21) { ty := (.named "context" "Context" []), mode := .variable }) "Done" { kind := .methodVal, recv := (.named "context" "Context" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Context" } { ty := (.func [] false [(.chan .recvOnly (.struct []))]), mode := .value }) [] false { ty := (.chan .recvOnly (.struct [])), mode := .value })]),
+(.ifS none (.binary .lor (.binary .eql (.ident "done" (.localVar false 20) { ty := (.chan .recvOnly (.struct [])), mode := .variable }) (.ident "closedchan" (.pkgVar "context") { ty := (.chan .sendRecv (.struct [])), mode := .variable }) false true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "done" (.localVar false 20) { ty := (.chan .recvOnly (.struct [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }), (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
-(.define [(.ident "p" (.localVar true) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue }), (.ident "ok" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.tuple [(.pointer (.named "context" "cancelCtx" [])), (.basic .bool)]), mode := .commaok })]),
-(.ifS none (.unary .not (.ident "ok" (.localVar false) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.define [(.ident "p" (.localVar true 22) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue }), (.ident "ok" (.localVar true 23) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.call (.fieldSel (.ident "parent" (.localVar false 21) { ty := (.named "context" "Context" []), mode := .variable }) "Value" { kind := .methodVal, recv := (.named "context" "Context" []), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Context" } { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.unary .addr (.ident "cancelCtxKey" (.pkgVar "context") { ty := (.basic .int), mode := .variable }) { ty := (.pointer (.basic .int)), mode := .value })] false { ty := (.interface [] []), mode := .value }) (.pointer (.named "context" "cancelCtx" [])) { ty := (.tuple [(.pointer (.named "context" "cancelCtx" [])), (.basic .bool)]), mode := .commaok })]),
+(.ifS none (.unary .not (.ident "ok" (.localVar false 23) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }), (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
-(.define [(.ident "pdone" (.localVar true) { ty := (.chan .sendRecv (.struct [])), mode := .novalue }), (.ident "_" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.tuple [(.chan .sendRecv (.struct [])), (.basic .bool)]), mode := .commaok })]),
-(.ifS none (.binary .neq (.ident "pdone" (.localVar false) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.ident "done" (.localVar false) { ty := (.chan .recvOnly (.struct [])), mode := .variable }) { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "pdone" (.localVar true 24) { ty := (.chan .sendRecv (.struct [])), mode := .novalue }), (.ident "_" (.localVar true 25) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.call (.fieldSel (.fieldSel (.ident "p" (.localVar false 22) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "done" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Value" []), mode := .variable }) "Load" { kind := .methodVal, recv := (.named "sync/atomic" "Value" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value }) (.chan .sendRecv (.struct [])) { ty := (.tuple [(.chan .sendRecv (.struct [])), (.basic .bool)]), mode := .commaok })]),
+(.ifS none (.binary .neq (.ident "pdone" (.localVar false 24) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.ident "done" (.localVar false 20) { ty := (.chan .recvOnly (.struct [])), mode := .variable }) true false { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }), (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
-(.ret [(.ident "p" (.localVar false) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
+(.ret [(.ident "p" (.localVar false 22) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
   pos := "context.go:382:1" })
 
 def decl32 : Decl :=
   (.func {
   name := "removeChild"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "parent", ty := (.named "context" "Context" []) }, { name := "child", ty := (.named "context" "canceler" []) }]
   variadic := false
   results := []
   body := (some [
-(.ifS (some (.define [(.ident "s" (.localVar true) { ty := (.named "context" "stopCtx" []), mode := .novalue }), (.ident "ok" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.unsupported "expression *ast.TypeAssertExpr" { ty := (.tuple [(.named "context" "stopCtx" []), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false) { ty := (.basic .bool), mode := .variable }) [
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false [(.basic .bool)]), mode := .variable }) [] false { ty := (.basic .bool), mode := .value })),
+(.ifS (some (.define [(.ident "s" (.localVar true 26) { ty := (.named "context" "stopCtx" []), mode := .novalue }), (.ident "ok" (.localVar true 27) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "parent" (.localVar false 28) { ty := (.named "context" "Context" []), mode := .variable }) (.named "context" "stopCtx" []) { ty := (.tuple [(.named "context" "stopCtx" []), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false 27) { ty := (.basic .bool), mode := .variable }) [
+(.expr (.call (.fieldSel (.ident "s" (.localVar false 26) { ty := (.named "context" "stopCtx" []), mode := .variable }) "stop" { kind := .fieldVal, recv := (.named "context" "stopCtx" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.basic .bool)]), mode := .variable }) [] false { ty := (.basic .bool), mode := .value })),
 (.ret [])] none),
-(.define [(.ident "p" (.localVar true) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue }), (.ident "ok" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.call (.ident "parentCancelCtx" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.pointer (.named "context" "cancelCtx" [])), (.basic .bool)]), mode := .value }) [(.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.tuple [(.pointer (.named "context" "cancelCtx" [])), (.basic .bool)]), mode := .value })]),
-(.ifS none (.unary .not (.ident "ok" (.localVar false) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.define [(.ident "p" (.localVar true 29) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue }), (.ident "ok" (.localVar true 30) { ty := (.basic .bool), mode := .novalue })] [(.call (.ident "parentCancelCtx" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.pointer (.named "context" "cancelCtx" [])), (.basic .bool)]), mode := .value }) [(.ident "parent" (.localVar false 28) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.tuple [(.pointer (.named "context" "cancelCtx" [])), (.basic .bool)]), mode := .value })]),
+(.ifS none (.unary .not (.ident "ok" (.localVar false 30) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none),
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.ifS none (.binary .neq (.unsupported "a field or method selector" { ty := (.map (.named "context" "canceler" []) (.struct [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "delete" (.builtin "delete") { ty := (.func [(.map (.named "context" "canceler" []) (.struct [])), (.named "context" "canceler" [])] false []), mode := .builtin }) [(.unsupported "a field or method selector" { ty := (.map (.named "context" "canceler" []) (.struct [])), mode := .variable }), (.ident "child" (.localVar false) { ty := (.named "context" "canceler" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.fieldSel (.fieldSel (.ident "p" (.localVar false 29) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.binary .neq (.fieldSel (.ident "p" (.localVar false 29) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "children" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.map (.named "context" "canceler" []) (.struct [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "delete" (.builtin "delete") { ty := (.func [(.map (.named "context" "canceler" []) (.struct [])), (.named "context" "canceler" [])] false []), mode := .builtin }) [(.fieldSel (.ident "p" (.localVar false 29) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "children" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.map (.named "context" "canceler" []) (.struct [])), mode := .variable }), (.ident "child" (.localVar false 31) { ty := (.named "context" "canceler" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.expr (.call (.fieldSel (.fieldSel (.ident "p" (.localVar false 29) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "context.go:399:1" })
 
 def decl33 : Decl :=
@@ -226,22 +356,112 @@ def decl34 : Decl :=
   (.unsupported "var declaration" "context.go:423:1")
 
 def decl35 : Decl :=
-  (.unsupported "function init" "context.go:425:1")
+  (.func {
+  name := "init.0"
+  recv := none
+  isInit := true
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.struct []))] false []), mode := .builtin }) [(.ident "closedchan" (.pkgVar "context") { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "context.go:425:1" })
 
 def decl36 : Decl :=
   (.unsupported "type declaration" "context.go:431:1")
 
 def decl37 : Decl :=
-  (.unsupported "method Value" "context.go:441:1")
+  (.func {
+  name := "Value"
+  recv := (some { name := "c", ty := (.pointer (.named "context" "cancelCtx" [])), typeName := "cancelCtx" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.interface [] []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.interface [] []) }]
+  body := (some [
+(.ifS none (.binary .eql (.ident "key" (.localVar false 32) { ty := (.interface [] []), mode := .variable }) (.unary .addr (.ident "cancelCtxKey" (.pkgVar "context") { ty := (.basic .int), mode := .variable }) { ty := (.pointer (.basic .int)), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "c" (.localVar false 33) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable })])] none),
+(.ret [(.call (.ident "value" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.fieldSel (.ident "c" (.localVar false 33) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "Context" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable }), (.ident "key" (.localVar false 32) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])])
+  pos := "context.go:441:1" })
 
 def decl38 : Decl :=
-  (.unsupported "method Done" "context.go:448:1")
+  (.func {
+  name := "Done"
+  recv := (some { name := "c", ty := (.pointer (.named "context" "cancelCtx" [])), typeName := "cancelCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.chan .recvOnly (.struct [])) }]
+  body := (some [
+(.define [(.ident "d" (.localVar true 34) { ty := (.interface [] []), mode := .novalue })] [(.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 35) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "done" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Value" []), mode := .variable }) "Load" { kind := .methodVal, recv := (.named "sync/atomic" "Value" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })]),
+(.ifS none (.binary .neq (.ident "d" (.localVar false 34) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.typeAssert (.ident "d" (.localVar false 34) { ty := (.interface [] []), mode := .variable }) (.chan .sendRecv (.struct [])) { ty := (.chan .sendRecv (.struct [])), mode := .commaok })])] none),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 35) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.dfr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 35) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.assign [(.ident "d" (.localVar false 34) { ty := (.interface [] []), mode := .variable })] [(.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 35) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "done" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Value" []), mode := .variable }) "Load" { kind := .methodVal, recv := (.named "sync/atomic" "Value" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })]),
+(.ifS none (.binary .eql (.ident "d" (.localVar false 34) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "d" (.localVar false 34) { ty := (.interface [] []), mode := .variable })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct []))] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [])), mode := .value })]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 35) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "done" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Value" []), mode := .variable }) "Store" { kind := .methodVal, recv := (.named "sync/atomic" "Value" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.interface [] [])] false []), mode := .value }) [(.ident "d" (.localVar false 34) { ty := (.interface [] []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ret [(.typeAssert (.ident "d" (.localVar false 34) { ty := (.interface [] []), mode := .variable }) (.chan .sendRecv (.struct [])) { ty := (.chan .sendRecv (.struct [])), mode := .commaok })])])
+  pos := "context.go:448:1" })
 
 def decl39 : Decl :=
-  (.unsupported "method Err" "context.go:463:1")
+  (.func {
+  name := "Err"
+  recv := (some { name := "c", ty := (.pointer (.named "context" "cancelCtx" [])), typeName := "cancelCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := (some [
+(.ifS (some (.define [(.ident "err" (.localVar true 36) { ty := (.interface [] []), mode := .novalue })] [(.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 37) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "err" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [4], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Value" []), mode := .variable }) "Load" { kind := .methodVal, recv := (.named "sync/atomic" "Value" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })])) (.binary .neq (.ident "err" (.localVar false 36) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.unary .arrow (.call (.fieldSel (.ident "c" (.localVar false 37) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "Done" { kind := .methodVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "cancelCtx" } { ty := (.func [] false [(.chan .recvOnly (.struct []))]), mode := .value }) [] false { ty := (.chan .recvOnly (.struct [])), mode := .value }) { ty := (.struct []), mode := .commaok })),
+(.ret [(.typeAssert (.ident "err" (.localVar false 36) { ty := (.interface [] []), mode := .variable }) (.named "" "error" []) { ty := (.named "" "error" []), mode := .commaok })])] none),
+(.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  pos := "context.go:463:1" })
 
 def decl40 : Decl :=
-  (.unsupported "method propagateCancel" "context.go:475:1")
+  (.func {
+  name := "propagateCancel"
+  recv := (some { name := "c", ty := (.pointer (.named "context" "cancelCtx" [])), typeName := "cancelCtx" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.named "context" "Context" []) }, { name := "child", ty := (.named "context" "canceler" []) }]
+  variadic := false
+  results := []
+  body := (some [
+(.assign [(.fieldSel (.ident "c" (.localVar false 38) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "Context" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable })] [(.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable })]),
+(.define [(.ident "done" (.localVar true 40) { ty := (.chan .recvOnly (.struct [])), mode := .novalue })] [(.call (.fieldSel (.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable }) "Done" { kind := .methodVal, recv := (.named "context" "Context" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Context" } { ty := (.func [] false [(.chan .recvOnly (.struct []))]), mode := .value }) [] false { ty := (.chan .recvOnly (.struct [])), mode := .value })]),
+(.ifS none (.binary .eql (.ident "done" (.localVar false 40) { ty := (.chan .recvOnly (.struct [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [])] none),
+(.select [(.recv (.ident "done" (.localVar false 40) { ty := (.chan .recvOnly (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok } none [] [
+(.expr (.call (.fieldSel (.ident "child" (.localVar false 41) { ty := (.named "context" "canceler" []), mode := .variable }) "cancel" { kind := .methodVal, recv := (.named "context" "canceler" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "canceler" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }), (.call (.fieldSel (.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable }) "Err" { kind := .methodVal, recv := (.named "context" "Context" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Context" } { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) [] false { ty := (.named "" "error" []), mode := .value }), (.call (.ident "Cause" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.named "" "error" [])]), mode := .value }) [(.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.named "" "error" []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [])]), (.dflt [])]),
+(.ifS (some (.define [(.ident "p" (.localVar true 42) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .novalue }), (.ident "ok" (.localVar true 43) { ty := (.basic .bool), mode := .novalue })] [(.call (.ident "parentCancelCtx" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.pointer (.named "context" "cancelCtx" [])), (.basic .bool)]), mode := .value }) [(.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.tuple [(.pointer (.named "context" "cancelCtx" [])), (.basic .bool)]), mode := .value })])) (.ident "ok" (.localVar false 43) { ty := (.basic .bool), mode := .variable }) [
+(.expr (.call (.fieldSel (.fieldSel (.ident "p" (.localVar false 42) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ifS (some (.define [(.ident "err" (.localVar true 44) { ty := (.interface [] []), mode := .novalue })] [(.call (.fieldSel (.fieldSel (.ident "p" (.localVar false 42) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "err" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [4], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Value" []), mode := .variable }) "Load" { kind := .methodVal, recv := (.named "sync/atomic" "Value" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })])) (.binary .neq (.ident "err" (.localVar false 44) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.fieldSel (.ident "child" (.localVar false 41) { ty := (.named "context" "canceler" []), mode := .variable }) "cancel" { kind := .methodVal, recv := (.named "context" "canceler" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "canceler" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }), (.typeAssert (.ident "err" (.localVar false 44) { ty := (.interface [] []), mode := .variable }) (.named "" "error" []) { ty := (.named "" "error" []), mode := .commaok }), (.fieldSel (.ident "p" (.localVar false 42) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "cause" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [5], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] (some (.block [
+(.ifS none (.binary .eql (.fieldSel (.ident "p" (.localVar false 42) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "children" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.map (.named "context" "canceler" []) (.struct [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.fieldSel (.ident "p" (.localVar false 42) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "children" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.map (.named "context" "canceler" []) (.struct [])), mode := .variable })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.map (.named "context" "canceler" []) (.struct []))] false [(.map (.named "context" "canceler" []) (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.map (.named "context" "canceler" []) (.struct [])), mode := .typexpr })] false { ty := (.map (.named "context" "canceler" []) (.struct [])), mode := .value })])] none),
+(.assign [(.index (.fieldSel (.ident "p" (.localVar false 42) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "children" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.map (.named "context" "canceler" []) (.struct [])), mode := .variable }) (.ident "child" (.localVar false 41) { ty := (.named "context" "canceler" []), mode := .variable }) { ty := (.struct []), mode := .mapindex })] [(.compositeLit true [] { ty := (.struct []), mode := .value })])]))),
+(.expr (.call (.fieldSel (.fieldSel (.ident "p" (.localVar false 42) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ret [])] none),
+(.ifS (some (.define [(.ident "a" (.localVar true 45) { ty := (.named "context" "afterFuncer" []), mode := .novalue }), (.ident "ok" (.localVar true 46) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable }) (.named "context" "afterFuncer" []) { ty := (.tuple [(.named "context" "afterFuncer" []), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false 46) { ty := (.basic .bool), mode := .variable }) [
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 38) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "stop" (.localVar true 47) { ty := (.func [] false [(.basic .bool)]), mode := .novalue })] [(.call (.fieldSel (.ident "a" (.localVar false 45) { ty := (.named "context" "afterFuncer" []), mode := .variable }) "AfterFunc" { kind := .methodVal, recv := (.named "context" "afterFuncer" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "afterFuncer" } { ty := (.func [(.func [] false [])] false [(.func [] false [(.basic .bool)])]), mode := .value }) [(.funcLit [] [] [
+(.expr (.call (.fieldSel (.ident "child" (.localVar false 41) { ty := (.named "context" "canceler" []), mode := .variable }) "cancel" { kind := .methodVal, recv := (.named "context" "canceler" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "canceler" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }), (.call (.fieldSel (.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable }) "Err" { kind := .methodVal, recv := (.named "context" "Context" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Context" } { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) [] false { ty := (.named "" "error" []), mode := .value }), (.call (.ident "Cause" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.named "" "error" [])]), mode := .value }) [(.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.named "" "error" []), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value })] false { ty := (.func [] false [(.basic .bool)]), mode := .value })]),
+(.assign [(.fieldSel (.ident "c" (.localVar false 38) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "Context" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable })] [(.compositeLit true [(.kv (.ident "Context" .field { ty := (.named "context" "Context" []), mode := .novalue }) (.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable })), (.kv (.ident "stop" .field { ty := (.func [] false [(.basic .bool)]), mode := .novalue }) (.ident "stop" (.localVar false 47) { ty := (.func [] false [(.basic .bool)]), mode := .variable }))] { ty := (.named "context" "stopCtx" []), mode := .value })]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 38) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ret [])] none),
+(.expr (.call (.fieldSel (.ident "goroutines" (.pkgVar "context") { ty := (.named "sync/atomic" "Int32" []), mode := .variable }) "Add" { kind := .methodVal, recv := (.named "sync/atomic" "Int32" []), index := [4], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.basic .int32)] false [(.basic .int32)]), mode := .value }) [(.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .int32), mode := .value })),
+(.go (.call (.funcLit [] [] [
+(.select [(.recv (.call (.fieldSel (.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable }) "Done" { kind := .methodVal, recv := (.named "context" "Context" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Context" } { ty := (.func [] false [(.chan .recvOnly (.struct []))]), mode := .value }) [] false { ty := (.chan .recvOnly (.struct [])), mode := .value }) { ty := (.struct []), mode := .commaok } none [] [
+(.expr (.call (.fieldSel (.ident "child" (.localVar false 41) { ty := (.named "context" "canceler" []), mode := .variable }) "cancel" { kind := .methodVal, recv := (.named "context" "canceler" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "canceler" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }), (.call (.fieldSel (.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable }) "Err" { kind := .methodVal, recv := (.named "context" "Context" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Context" } { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) [] false { ty := (.named "" "error" []), mode := .value }), (.call (.ident "Cause" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.named "" "error" [])]), mode := .value }) [(.ident "parent" (.localVar false 39) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.named "" "error" []), mode := .value })] false { ty := (.tuple []), mode := .novalue }))]), (.recv (.call (.fieldSel (.ident "child" (.localVar false 41) { ty := (.named "context" "canceler" []), mode := .variable }) "Done" { kind := .methodVal, recv := (.named "context" "canceler" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "canceler" } { ty := (.func [] false [(.chan .recvOnly (.struct []))]), mode := .value }) [] false { ty := (.chan .recvOnly (.struct [])), mode := .value }) { ty := (.struct []), mode := .commaok } none [] [])])] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "context.go:475:1" })
 
 def decl41 : Decl :=
   (.unsupported "type declaration" "context.go:531:1")
@@ -250,127 +470,268 @@ def decl42 : Decl :=
   (.unsupported "not translated (goose config): contextName" "context.go:535:1")
 
 def decl43 : Decl :=
-  (.unsupported "method String" "context.go:542:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "c", ty := (.pointer (.named "context" "cancelCtx" [])), typeName := "cancelCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ret [(.binary .add (.call (.ident "contextName" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.basic .string)]), mode := .value }) [(.fieldSel (.ident "c" (.localVar false 48) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "Context" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [46, 87, 105, 116, 104, 67, 97, 110, 99, 101, 108]) }) true true { ty := (.basic .string), mode := .value })])])
+  pos := "context.go:542:1" })
 
 def decl44 : Decl :=
-  (.unsupported "method cancel" "context.go:549:1")
+  (.func {
+  name := "cancel"
+  recv := (some { name := "c", ty := (.pointer (.named "context" "cancelCtx" [])), typeName := "cancelCtx" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "removeFromParent", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }, { name := "cause", ty := (.named "" "error" []) }]
+  variadic := false
+  results := []
+  body := (some [
+(.ifS none (.binary .eql (.ident "err" (.localVar false 49) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 110, 116, 101, 120, 116, 58, 32, 105, 110, 116, 101, 114, 110, 97, 108, 32, 101, 114, 114, 111, 114, 58, 32, 109, 105, 115, 115, 105, 110, 103, 32, 99, 97, 110, 99, 101, 108, 32, 101, 114, 114, 111, 114]) })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ifS none (.binary .eql (.ident "cause" (.localVar false 50) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "cause" (.localVar false 50) { ty := (.named "" "error" []), mode := .variable })] [(.ident "err" (.localVar false 49) { ty := (.named "" "error" []), mode := .variable })])] none),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.binary .neq (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "err" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [4], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Value" []), mode := .variable }) "Load" { kind := .methodVal, recv := (.named "sync/atomic" "Value" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ret [])] none),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "err" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [4], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Value" []), mode := .variable }) "Store" { kind := .methodVal, recv := (.named "sync/atomic" "Value" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.interface [] [])] false []), mode := .value }) [(.ident "err" (.localVar false 49) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.assign [(.fieldSel (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "cause" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [5], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "" "error" []), mode := .variable })] [(.ident "cause" (.localVar false 50) { ty := (.named "" "error" []), mode := .variable })]),
+(.define [(.ident "d" (.localVar true 52) { ty := (.chan .sendRecv (.struct [])), mode := .novalue }), (.ident "_" (.localVar true 53) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "done" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Value" []), mode := .variable }) "Load" { kind := .methodVal, recv := (.named "sync/atomic" "Value" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value }) (.chan .sendRecv (.struct [])) { ty := (.tuple [(.chan .sendRecv (.struct [])), (.basic .bool)]), mode := .commaok })]),
+(.ifS none (.binary .eql (.ident "d" (.localVar false 52) { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "done" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Value" []), mode := .variable }) "Store" { kind := .methodVal, recv := (.named "sync/atomic" "Value" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.interface [] [])] false []), mode := .value }) [(.ident "closedchan" (.pkgVar "context") { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] (some (.block [
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.struct []))] false []), mode := .builtin }) [(.ident "d" (.localVar false 52) { ty := (.chan .sendRecv (.struct [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))]))),
+(.range (some (.ident "child" (.localVar true 54) { ty := (.named "context" "canceler" []), mode := .novalue })) none true (.fieldSel (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "children" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.map (.named "context" "canceler" []) (.struct [])), mode := .variable }) [
+(.expr (.call (.fieldSel (.ident "child" (.localVar false 54) { ty := (.named "context" "canceler" []), mode := .variable }) "cancel" { kind := .methodVal, recv := (.named "context" "canceler" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "canceler" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }), (.ident "err" (.localVar false 49) { ty := (.named "" "error" []), mode := .variable }), (.ident "cause" (.localVar false 50) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))]),
+(.assign [(.fieldSel (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "children" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.map (.named "context" "canceler" []) (.struct [])), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.ident "removeFromParent" (.localVar false 55) { ty := (.basic .bool), mode := .variable }) [
+(.expr (.call (.ident "removeChild" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.named "context" "canceler" [])] false []), mode := .value }) [(.fieldSel (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "Context" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable }), (.ident "c" (.localVar false 51) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)])
+  pos := "context.go:549:1" })
 
 def decl45 : Decl :=
   (.func {
   name := "WithoutCancel"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "parent", ty := (.named "context" "Context" []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "context" "Context" []) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "parent" (.localVar false 56) { ty := (.named "context" "Context" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 99, 114, 101, 97, 116, 101, 32, 99, 111, 110, 116, 101, 120, 116, 32, 102, 114, 111, 109, 32, 110, 105, 108, 32, 112, 97, 114, 101, 110, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ret [(.unsupported "expression *ast.CompositeLit" { ty := (.named "context" "withoutCancelCtx" []), mode := .value })])])
+(.ret [(.compositeLit true [(.val (.ident "parent" (.localVar false 56) { ty := (.named "context" "Context" []), mode := .variable }))] { ty := (.named "context" "withoutCancelCtx" []), mode := .value })])])
   pos := "context.go:585:1" })
 
 def decl46 : Decl :=
   (.unsupported "type declaration" "context.go:592:1")
 
 def decl47 : Decl :=
-  (.unsupported "method Deadline" "context.go:596:1")
+  (.func {
+  name := "Deadline"
+  recv := (some { name := "_", ty := (.named "context" "withoutCancelCtx" []), typeName := "withoutCancelCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "deadline", ty := (.named "time" "Time" []) }, { name := "ok", ty := (.basic .bool) }]
+  body := (some [
+(.ret [])])
+  pos := "context.go:596:1" })
 
 def decl48 : Decl :=
-  (.unsupported "method Done" "context.go:600:1")
+  (.func {
+  name := "Done"
+  recv := (some { name := "_", ty := (.named "context" "withoutCancelCtx" []), typeName := "withoutCancelCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.chan .recvOnly (.struct [])) }]
+  body := (some [
+(.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  pos := "context.go:600:1" })
 
 def decl49 : Decl :=
-  (.unsupported "method Err" "context.go:604:1")
+  (.func {
+  name := "Err"
+  recv := (some { name := "_", ty := (.named "context" "withoutCancelCtx" []), typeName := "withoutCancelCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := (some [
+(.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  pos := "context.go:604:1" })
 
 def decl50 : Decl :=
-  (.unsupported "method Value" "context.go:608:1")
+  (.func {
+  name := "Value"
+  recv := (some { name := "c", ty := (.named "context" "withoutCancelCtx" []), typeName := "withoutCancelCtx" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.interface [] []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.interface [] []) }]
+  body := (some [
+(.ret [(.call (.ident "value" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "c" (.localVar false 57) { ty := (.named "context" "withoutCancelCtx" []), mode := .variable }), (.ident "key" (.localVar false 58) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])])
+  pos := "context.go:608:1" })
 
 def decl51 : Decl :=
-  (.unsupported "method String" "context.go:612:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "c", ty := (.named "context" "withoutCancelCtx" []), typeName := "withoutCancelCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ret [(.binary .add (.call (.ident "contextName" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.basic .string)]), mode := .value }) [(.fieldSel (.ident "c" (.localVar false 59) { ty := (.named "context" "withoutCancelCtx" []), mode := .variable }) "c" { kind := .fieldVal, recv := (.named "context" "withoutCancelCtx" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [46, 87, 105, 116, 104, 111, 117, 116, 67, 97, 110, 99, 101, 108]) }) true true { ty := (.basic .string), mode := .value })])])
+  pos := "context.go:612:1" })
 
 def decl52 : Decl :=
   (.func {
   name := "WithDeadline"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "parent", ty := (.named "context" "Context" []) }, { name := "d", ty := (.named "time" "Time" []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "context" "Context" []) }, { name := "_", ty := (.named "context" "CancelFunc" []) }]
   body := (some [
-(.ret [(.call (.ident "WithDeadlineCause" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.named "time" "Time" []), (.named "" "error" [])] false [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value }) [(.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable }), (.ident "d" (.localVar false) { ty := (.named "time" "Time" []), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.tuple [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value })])])
+(.ret [(.call (.ident "WithDeadlineCause" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.named "time" "Time" []), (.named "" "error" [])] false [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value }) [(.ident "parent" (.localVar false 60) { ty := (.named "context" "Context" []), mode := .variable }), (.ident "d" (.localVar false 61) { ty := (.named "time" "Time" []), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.tuple [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value })])])
   pos := "context.go:625:1" })
 
 def decl53 : Decl :=
   (.func {
   name := "WithDeadlineCause"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "parent", ty := (.named "context" "Context" []) }, { name := "d", ty := (.named "time" "Time" []) }, { name := "cause", ty := (.named "" "error" []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "context" "Context" []) }, { name := "_", ty := (.named "context" "CancelFunc" []) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "parent" (.localVar false 62) { ty := (.named "context" "Context" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 99, 114, 101, 97, 116, 101, 32, 99, 111, 110, 116, 101, 120, 116, 32, 102, 114, 111, 109, 32, 110, 105, 108, 32, 112, 97, 114, 101, 110, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ifS (some (.define [(.ident "cur" (.localVar true) { ty := (.named "time" "Time" []), mode := .novalue }), (.ident "ok" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.call (.unsupported "a field or method selector" { ty := (.func [] false [(.named "time" "Time" []), (.basic .bool)]), mode := .value }) [] false { ty := (.tuple [(.named "time" "Time" []), (.basic .bool)]), mode := .value })])) (.binary .land (.ident "ok" (.localVar false) { ty := (.basic .bool), mode := .variable }) (.call (.unsupported "a field or method selector" { ty := (.func [(.named "time" "Time" [])] false [(.basic .bool)]), mode := .value }) [(.ident "d" (.localVar false) { ty := (.named "time" "Time" []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
-(.ret [(.call (.ident "WithCancel" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value }) [(.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.tuple [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value })])] none),
-(.define [(.ident "c" (.localVar true) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .novalue })] [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "context" "timerCtx" []), mode := .value }) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .value })]),
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.named "context" "Context" []), (.named "context" "canceler" [])] false []), mode := .value }) [(.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable }), (.ident "c" (.localVar false) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.define [(.ident "dur" (.localVar true) { ty := (.named "time" "Duration" []), mode := .novalue })] [(.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "Until" (.func "time" []) { ty := (.func [(.named "time" "Time" [])] false [(.named "time" "Duration" [])]), mode := .value }) [(.ident "d" (.localVar false) { ty := (.named "time" "Time" []), mode := .variable })] false { ty := (.named "time" "Duration" []), mode := .value })]),
-(.ifS none (.binary .leq (.ident "dur" (.localVar false) { ty := (.named "time" "Duration" []), mode := .variable }) (.basicLit { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) }), (.ident "DeadlineExceeded" (.pkgVar "context") { ty := (.named "" "error" []), mode := .variable }), (.ident "cause" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.ret [(.ident "c" (.localVar false) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }), (.unsupported "expression *ast.FuncLit" { ty := (.func [] false []), mode := .value })])] none),
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.unsupported "statement *ast.DeferStmt"),
-(.ifS none (.binary .eql (.call (.unsupported "a field or method selector" { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.unsupported "a field or method selector" { ty := (.pointer (.named "time" "Timer" [])), mode := .variable })] [(.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "AfterFunc" (.func "time" []) { ty := (.func [(.named "time" "Duration" []), (.func [] false [])] false [(.pointer (.named "time" "Timer" []))]), mode := .value }) [(.ident "dur" (.localVar false) { ty := (.named "time" "Duration" []), mode := .variable }), (.unsupported "expression *ast.FuncLit" { ty := (.func [] false []), mode := .value })] false { ty := (.pointer (.named "time" "Timer" [])), mode := .value })])] none),
-(.ret [(.ident "c" (.localVar false) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }), (.unsupported "expression *ast.FuncLit" { ty := (.func [] false []), mode := .value })])])
+(.ifS (some (.define [(.ident "cur" (.localVar true 63) { ty := (.named "time" "Time" []), mode := .novalue }), (.ident "ok" (.localVar true 64) { ty := (.basic .bool), mode := .novalue })] [(.call (.fieldSel (.ident "parent" (.localVar false 62) { ty := (.named "context" "Context" []), mode := .variable }) "Deadline" { kind := .methodVal, recv := (.named "context" "Context" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Context" } { ty := (.func [] false [(.named "time" "Time" []), (.basic .bool)]), mode := .value }) [] false { ty := (.tuple [(.named "time" "Time" []), (.basic .bool)]), mode := .value })])) (.binary .land (.ident "ok" (.localVar false 64) { ty := (.basic .bool), mode := .variable }) (.call (.fieldSel (.ident "cur" (.localVar false 63) { ty := (.named "time" "Time" []), mode := .variable }) "Before" { kind := .methodVal, recv := (.named "time" "Time" []), index := [17], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [(.named "time" "Time" [])] false [(.basic .bool)]), mode := .value }) [(.ident "d" (.localVar false 65) { ty := (.named "time" "Time" []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
+(.ret [(.call (.ident "WithCancel" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value }) [(.ident "parent" (.localVar false 62) { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.tuple [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value })])] none),
+(.define [(.ident "c" (.localVar true 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .novalue })] [(.unary .addr (.compositeLit true [(.kv (.ident "deadline" .field { ty := (.named "time" "Time" []), mode := .novalue }) (.ident "d" (.localVar false 65) { ty := (.named "time" "Time" []), mode := .variable }))] { ty := (.named "context" "timerCtx" []), mode := .value }) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .value })]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "cancelCtx" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "cancelCtx" []), mode := .variable }) "propagateCancel" { kind := .methodVal, recv := (.named "context" "cancelCtx" []), index := [3], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "cancelCtx" } { ty := (.func [(.named "context" "Context" []), (.named "context" "canceler" [])] false []), mode := .value }) [(.ident "parent" (.localVar false 62) { ty := (.named "context" "Context" []), mode := .variable }), (.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "dur" (.localVar true 67) { ty := (.named "time" "Duration" []), mode := .novalue })] [(.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "Until" (.func "time" []) { ty := (.func [(.named "time" "Time" [])] false [(.named "time" "Duration" [])]), mode := .value }) [(.ident "d" (.localVar false 65) { ty := (.named "time" "Time" []), mode := .variable })] false { ty := (.named "time" "Duration" []), mode := .value })]),
+(.ifS none (.binary .leq (.ident "dur" (.localVar false 67) { ty := (.named "time" "Duration" []), mode := .variable }) (.basicLit { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.fieldSel (.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "cancel" { kind := .methodVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [2], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "timerCtx" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) }), (.ident "DeadlineExceeded" (.pkgVar "context") { ty := (.named "" "error" []), mode := .variable }), (.ident "cause" (.localVar false 68) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }), (.funcLit [] [] [
+(.expr (.call (.fieldSel (.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "cancel" { kind := .methodVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [2], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "timerCtx" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }), (.ident "Canceled" (.pkgVar "context") { ty := (.named "" "error" []), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value })])] none),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [0, 1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.dfr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [0, 1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.binary .eql (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "err" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [0, 4], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Value" []), mode := .variable }) "Load" { kind := .methodVal, recv := (.named "sync/atomic" "Value" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.fieldSel (.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "timer" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "time" "Timer" [])), mode := .variable })] [(.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "AfterFunc" (.func "time" []) { ty := (.func [(.named "time" "Duration" []), (.func [] false [])] false [(.pointer (.named "time" "Timer" []))]), mode := .value }) [(.ident "dur" (.localVar false 67) { ty := (.named "time" "Duration" []), mode := .variable }), (.funcLit [] [] [
+(.expr (.call (.fieldSel (.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "cancel" { kind := .methodVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [2], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "timerCtx" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) }), (.ident "DeadlineExceeded" (.pkgVar "context") { ty := (.named "" "error" []), mode := .variable }), (.ident "cause" (.localVar false 68) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value })] false { ty := (.pointer (.named "time" "Timer" [])), mode := .value })])] none),
+(.ret [(.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }), (.funcLit [] [] [
+(.expr (.call (.fieldSel (.ident "c" (.localVar false 66) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "cancel" { kind := .methodVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [2], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "timerCtx" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) }), (.ident "Canceled" (.pkgVar "context") { ty := (.named "" "error" []), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value })])])
   pos := "context.go:632:1" })
 
 def decl54 : Decl :=
   (.unsupported "type declaration" "context.go:662:1")
 
 def decl55 : Decl :=
-  (.unsupported "method Deadline" "context.go:669:1")
+  (.func {
+  name := "Deadline"
+  recv := (some { name := "c", ty := (.pointer (.named "context" "timerCtx" [])), typeName := "timerCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "deadline", ty := (.named "time" "Time" []) }, { name := "ok", ty := (.basic .bool) }]
+  body := (some [
+(.ret [(.fieldSel (.ident "c" (.localVar false 69) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "deadline" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "time" "Time" []), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
+  pos := "context.go:669:1" })
 
 def decl56 : Decl :=
-  (.unsupported "method String" "context.go:673:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "c", ty := (.pointer (.named "context" "timerCtx" [])), typeName := "timerCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ret [(.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.call (.ident "contextName" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.basic .string)]), mode := .value }) [(.fieldSel (.fieldSel (.ident "c" (.localVar false 70) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "cancelCtx" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "cancelCtx" []), mode := .variable }) "Context" { kind := .fieldVal, recv := (.named "context" "cancelCtx" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [46, 87, 105, 116, 104, 68, 101, 97, 100, 108, 105, 110, 101, 40]) }) true true { ty := (.basic .string), mode := .value }) (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 70) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "deadline" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "time" "Time" []), mode := .variable }) "String" { kind := .methodVal, recv := (.named "time" "Time" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [32, 91]) }) true true { ty := (.basic .string), mode := .value }) (.call (.fieldSel (.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "Until" (.func "time" []) { ty := (.func [(.named "time" "Time" [])] false [(.named "time" "Duration" [])]), mode := .value }) [(.fieldSel (.ident "c" (.localVar false 70) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "deadline" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "time" "Time" []), mode := .variable })] false { ty := (.named "time" "Duration" []), mode := .value }) "String" { kind := .methodVal, recv := (.named "time" "Duration" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [93, 41]) }) true true { ty := (.basic .string), mode := .value })])])
+  pos := "context.go:673:1" })
 
 def decl57 : Decl :=
-  (.unsupported "method cancel" "context.go:679:1")
+  (.func {
+  name := "cancel"
+  recv := (some { name := "c", ty := (.pointer (.named "context" "timerCtx" [])), typeName := "timerCtx" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "removeFromParent", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }, { name := "cause", ty := (.named "" "error" []) }]
+  variadic := false
+  results := []
+  body := (some [
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 73) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "cancelCtx" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "cancelCtx" []), mode := .variable }) "cancel" { kind := .methodVal, recv := (.named "context" "cancelCtx" []), index := [5], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "cancelCtx" } { ty := (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []), mode := .value }) [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }), (.ident "err" (.localVar false 71) { ty := (.named "" "error" []), mode := .variable }), (.ident "cause" (.localVar false 72) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.ident "removeFromParent" (.localVar false 74) { ty := (.basic .bool), mode := .variable }) [
+(.expr (.call (.ident "removeChild" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.named "context" "canceler" [])] false []), mode := .value }) [(.fieldSel (.fieldSel (.ident "c" (.localVar false 73) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "cancelCtx" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "cancelCtx" []), mode := .variable }) "Context" { kind := .fieldVal, recv := (.named "context" "cancelCtx" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable }), (.ident "c" (.localVar false 73) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 73) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [0, 1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.binary .neq (.fieldSel (.ident "c" (.localVar false 73) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "timer" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "time" "Timer" [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 73) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "timer" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "time" "Timer" [])), mode := .variable }) "Stop" { kind := .methodVal, recv := (.pointer (.named "time" "Timer" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value })),
+(.assign [(.fieldSel (.ident "c" (.localVar false 73) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "timer" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "time" "Timer" [])), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 73) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [0, 1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "context.go:679:1" })
 
 def decl58 : Decl :=
   (.func {
   name := "WithTimeout"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "parent", ty := (.named "context" "Context" []) }, { name := "timeout", ty := (.named "time" "Duration" []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "context" "Context" []) }, { name := "_", ty := (.named "context" "CancelFunc" []) }]
   body := (some [
-(.ret [(.call (.ident "WithDeadline" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.named "time" "Time" [])] false [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value }) [(.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable }), (.call (.unsupported "a field or method selector" { ty := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), mode := .value }) [(.ident "timeout" (.localVar false) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.named "time" "Time" []), mode := .value })] false { ty := (.tuple [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value })])])
+(.ret [(.call (.ident "WithDeadline" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.named "time" "Time" [])] false [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value }) [(.ident "parent" (.localVar false 75) { ty := (.named "context" "Context" []), mode := .variable }), (.call (.fieldSel (.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "Now" (.func "time" []) { ty := (.func [] false [(.named "time" "Time" [])]), mode := .value }) [] false { ty := (.named "time" "Time" []), mode := .value }) "Add" { kind := .methodVal, recv := (.named "time" "Time" []), index := [34], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), mode := .value }) [(.ident "timeout" (.localVar false 76) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.named "time" "Time" []), mode := .value })] false { ty := (.tuple [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value })])])
   pos := "context.go:703:1" })
 
 def decl59 : Decl :=
   (.func {
   name := "WithTimeoutCause"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "parent", ty := (.named "context" "Context" []) }, { name := "timeout", ty := (.named "time" "Duration" []) }, { name := "cause", ty := (.named "" "error" []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "context" "Context" []) }, { name := "_", ty := (.named "context" "CancelFunc" []) }]
   body := (some [
-(.ret [(.call (.ident "WithDeadlineCause" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.named "time" "Time" []), (.named "" "error" [])] false [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value }) [(.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable }), (.call (.unsupported "a field or method selector" { ty := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), mode := .value }) [(.ident "timeout" (.localVar false) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.named "time" "Time" []), mode := .value }), (.ident "cause" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value })])])
+(.ret [(.call (.ident "WithDeadlineCause" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.named "time" "Time" []), (.named "" "error" [])] false [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value }) [(.ident "parent" (.localVar false 77) { ty := (.named "context" "Context" []), mode := .variable }), (.call (.fieldSel (.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "Now" (.func "time" []) { ty := (.func [] false [(.named "time" "Time" [])]), mode := .value }) [] false { ty := (.named "time" "Time" []), mode := .value }) "Add" { kind := .methodVal, recv := (.named "time" "Time" []), index := [34], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), mode := .value }) [(.ident "timeout" (.localVar false 78) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.named "time" "Time" []), mode := .value }), (.ident "cause" (.localVar false 79) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple [(.named "context" "Context" []), (.named "context" "CancelFunc" [])]), mode := .value })])])
   pos := "context.go:710:1" })
 
 def decl60 : Decl :=
   (.func {
   name := "WithValue"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "parent", ty := (.named "context" "Context" []) }, { name := "key", ty := (.interface [] []) }, { name := "val", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.named "context" "Context" []) }]
   body := (some [
-(.ifS none (.binary .eql (.ident "parent" (.localVar false) { ty := (.named "context" "Context" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "parent" (.localVar false 80) { ty := (.named "context" "Context" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 99, 114, 101, 97, 116, 101, 32, 99, 111, 110, 116, 101, 120, 116, 32, 102, 114, 111, 109, 32, 110, 105, 108, 32, 112, 97, 114, 101, 110, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ifS none (.binary .eql (.ident "key" (.localVar false) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "key" (.localVar false 81) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 105, 108, 32, 107, 101, 121]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ifS none (.unary .not (.call (.unsupported "a field or method selector" { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.unary .not (.call (.fieldSel (.call (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeOf" (.func "internal/reflectlite" []) { ty := (.func [(.interface [] [])] false [(.named "internal/reflectlite" "Type" [])]), mode := .value }) [(.ident "key" (.localVar false 81) { ty := (.interface [] []), mode := .variable })] false { ty := (.named "internal/reflectlite" "Type" []), mode := .value }) "Comparable" { kind := .methodVal, recv := (.named "internal/reflectlite" "Type" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [107, 101, 121, 32, 105, 115, 32, 110, 111, 116, 32, 99, 111, 109, 112, 97, 114, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ret [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "context" "valueCtx" []), mode := .value }) { ty := (.pointer (.named "context" "valueCtx" [])), mode := .value })])])
+(.ret [(.unary .addr (.compositeLit true [(.val (.ident "parent" (.localVar false 80) { ty := (.named "context" "Context" []), mode := .variable })), (.val (.ident "key" (.localVar false 81) { ty := (.interface [] []), mode := .variable })), (.val (.ident "val" (.localVar false 82) { ty := (.interface [] []), mode := .variable }))] { ty := (.named "context" "valueCtx" []), mode := .value }) { ty := (.pointer (.named "context" "valueCtx" [])), mode := .value })])])
   pos := "context.go:727:1" })
 
 def decl61 : Decl :=
@@ -380,51 +741,94 @@ def decl62 : Decl :=
   (.unsupported "not translated (goose config): stringify" "context.go:750:1")
 
 def decl63 : Decl :=
-  (.unsupported "method String" "context.go:762:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "c", ty := (.pointer (.named "context" "valueCtx" [])), typeName := "valueCtx" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := (some [
+(.ret [(.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.call (.ident "contextName" (.func "context" []) { ty := (.func [(.named "context" "Context" [])] false [(.basic .string)]), mode := .value }) [(.fieldSel (.ident "c" (.localVar false 83) { ty := (.pointer (.named "context" "valueCtx" [])), mode := .variable }) "Context" { kind := .fieldVal, recv := (.pointer (.named "context" "valueCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable })] false { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [46, 87, 105, 116, 104, 86, 97, 108, 117, 101, 40]) }) true true { ty := (.basic .string), mode := .value }) (.call (.ident "stringify" (.func "context" []) { ty := (.func [(.interface [] [])] false [(.basic .string)]), mode := .value }) [(.fieldSel (.ident "c" (.localVar false 83) { ty := (.pointer (.named "context" "valueCtx" [])), mode := .variable }) "key" { kind := .fieldVal, recv := (.pointer (.named "context" "valueCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [44, 32]) }) true true { ty := (.basic .string), mode := .value }) (.call (.ident "stringify" (.func "context" []) { ty := (.func [(.interface [] [])] false [(.basic .string)]), mode := .value }) [(.fieldSel (.ident "c" (.localVar false 83) { ty := (.pointer (.named "context" "valueCtx" [])), mode := .variable }) "val" { kind := .fieldVal, recv := (.pointer (.named "context" "valueCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [41]) }) true true { ty := (.basic .string), mode := .value })])])
+  pos := "context.go:762:1" })
 
 def decl64 : Decl :=
-  (.unsupported "method Value" "context.go:768:1")
+  (.func {
+  name := "Value"
+  recv := (some { name := "c", ty := (.pointer (.named "context" "valueCtx" [])), typeName := "valueCtx" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.interface [] []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.interface [] []) }]
+  body := (some [
+(.ifS none (.binary .eql (.fieldSel (.ident "c" (.localVar false 84) { ty := (.pointer (.named "context" "valueCtx" [])), mode := .variable }) "key" { kind := .fieldVal, recv := (.pointer (.named "context" "valueCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable }) (.ident "key" (.localVar false 85) { ty := (.interface [] []), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.fieldSel (.ident "c" (.localVar false 84) { ty := (.pointer (.named "context" "valueCtx" [])), mode := .variable }) "val" { kind := .fieldVal, recv := (.pointer (.named "context" "valueCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })])] none),
+(.ret [(.call (.ident "value" (.func "context" []) { ty := (.func [(.named "context" "Context" []), (.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.fieldSel (.ident "c" (.localVar false 84) { ty := (.pointer (.named "context" "valueCtx" [])), mode := .variable }) "Context" { kind := .fieldVal, recv := (.pointer (.named "context" "valueCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable }), (.ident "key" (.localVar false 85) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])])
+  pos := "context.go:768:1" })
 
 def decl65 : Decl :=
   (.func {
   name := "value"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "c", ty := (.named "context" "Context" []) }, { name := "key", ty := (.interface [] []) }]
   variadic := false
   results := [{ name := "_", ty := (.interface [] []) }]
   body := (some [
 (.forS none none none [
-(.unsupported "statement *ast.TypeSwitchStmt")])])
+(.typeSwitch none (some "ctx") (.ident "c" (.localVar false 86) { ty := (.named "context" "Context" []), mode := .variable }) [(.mk (some [(.typeExpr { ty := (.pointer (.named "context" "valueCtx" [])), mode := .typexpr })]) [] [
+(.ifS none (.binary .eql (.ident "key" (.localVar false 87) { ty := (.interface [] []), mode := .variable }) (.fieldSel (.ident "ctx" (.localVar false 88) { ty := (.pointer (.named "context" "valueCtx" [])), mode := .variable }) "key" { kind := .fieldVal, recv := (.pointer (.named "context" "valueCtx" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.fieldSel (.ident "ctx" (.localVar false 88) { ty := (.pointer (.named "context" "valueCtx" [])), mode := .variable }) "val" { kind := .fieldVal, recv := (.pointer (.named "context" "valueCtx" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })])] none),
+(.assign [(.ident "c" (.localVar false 86) { ty := (.named "context" "Context" []), mode := .variable })] [(.fieldSel (.ident "ctx" (.localVar false 88) { ty := (.pointer (.named "context" "valueCtx" [])), mode := .variable }) "Context" { kind := .fieldVal, recv := (.pointer (.named "context" "valueCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable })])]), (.mk (some [(.typeExpr { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .typexpr })]) [] [
+(.ifS none (.binary .eql (.ident "key" (.localVar false 87) { ty := (.interface [] []), mode := .variable }) (.unary .addr (.ident "cancelCtxKey" (.pkgVar "context") { ty := (.basic .int), mode := .variable }) { ty := (.pointer (.basic .int)), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "c" (.localVar false 86) { ty := (.named "context" "Context" []), mode := .variable })])] none),
+(.assign [(.ident "c" (.localVar false 86) { ty := (.named "context" "Context" []), mode := .variable })] [(.fieldSel (.ident "ctx" (.localVar false 89) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .variable }) "Context" { kind := .fieldVal, recv := (.pointer (.named "context" "cancelCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable })])]), (.mk (some [(.typeExpr { ty := (.named "context" "withoutCancelCtx" []), mode := .typexpr })]) [] [
+(.ifS none (.binary .eql (.ident "key" (.localVar false 87) { ty := (.interface [] []), mode := .variable }) (.unary .addr (.ident "cancelCtxKey" (.pkgVar "context") { ty := (.basic .int), mode := .variable }) { ty := (.pointer (.basic .int)), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
+(.assign [(.ident "c" (.localVar false 86) { ty := (.named "context" "Context" []), mode := .variable })] [(.fieldSel (.ident "ctx" (.localVar false 90) { ty := (.named "context" "withoutCancelCtx" []), mode := .variable }) "c" { kind := .fieldVal, recv := (.named "context" "withoutCancelCtx" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable })])]), (.mk (some [(.typeExpr { ty := (.pointer (.named "context" "timerCtx" [])), mode := .typexpr })]) [] [
+(.ifS none (.binary .eql (.ident "key" (.localVar false 87) { ty := (.interface [] []), mode := .variable }) (.unary .addr (.ident "cancelCtxKey" (.pkgVar "context") { ty := (.basic .int), mode := .variable }) { ty := (.pointer (.basic .int)), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.unary .addr (.fieldSel (.ident "ctx" (.localVar false 91) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "cancelCtx" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "cancelCtx" []), mode := .variable }) { ty := (.pointer (.named "context" "cancelCtx" [])), mode := .value })])] none),
+(.assign [(.ident "c" (.localVar false 86) { ty := (.named "context" "Context" []), mode := .variable })] [(.fieldSel (.ident "ctx" (.localVar false 91) { ty := (.pointer (.named "context" "timerCtx" [])), mode := .variable }) "Context" { kind := .fieldVal, recv := (.pointer (.named "context" "timerCtx" [])), index := [0, 0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "context" "Context" []), mode := .variable })])]), (.mk (some [(.typeExpr { ty := (.named "context" "backgroundCtx" []), mode := .typexpr }), (.typeExpr { ty := (.named "context" "todoCtx" []), mode := .typexpr })]) [] [
+(.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])]), (.mk none [] [
+(.ret [(.call (.fieldSel (.ident "c" (.localVar false 86) { ty := (.named "context" "Context" []), mode := .variable }) "Value" { kind := .methodVal, recv := (.named "context" "Context" []), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Context" } { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "key" (.localVar false 87) { ty := (.interface [] []), mode := .variable })] false { ty := (.interface [] []), mode := .value })])])])])])
   pos := "context.go:775:1" })
 
 def typeDecls : List TypeDecl := [
+  { pkg := "context", name := "deadlineExceededError", typeParams := [], underlying := (.struct []) },
+  { pkg := "context", name := "emptyCtx", typeParams := [], underlying := (.struct []) },
+  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")]) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
   { pkg := "context", name := "backgroundCtx", typeParams := [], underlying := (.struct [(.mk "emptyCtx" (.named "context" "emptyCtx" []) true "")]) },
-  { pkg := "context", name := "Context", typeParams := [], underlying := (.interface [(.mk "Deadline" "" (.func [] false [(.named "time" "Time" []), (.basic .bool)])), (.mk "Done" "" (.func [] false [(.chan .recvOnly (.struct []))])), (.mk "Err" "" (.func [] false [(.named "" "error" [])])), (.mk "Value" "" (.func [(.interface [] [])] false [(.interface [] [])]))] []) },
   { pkg := "context", name := "todoCtx", typeParams := [], underlying := (.struct [(.mk "emptyCtx" (.named "context" "emptyCtx" []) true "")]) },
+  { pkg := "context", name := "Context", typeParams := [], underlying := (.interface [(.mk "Deadline" "" (.func [] false [(.named "time" "Time" []), (.basic .bool)])), (.mk "Done" "" (.func [] false [(.chan .recvOnly (.struct []))])), (.mk "Err" "" (.func [] false [(.named "" "error" [])])), (.mk "Value" "" (.func [(.interface [] [])] false [(.interface [] [])]))] []) },
   { pkg := "context", name := "cancelCtx", typeParams := [], underlying := (.struct [(.mk "Context" (.named "context" "Context" []) true ""), (.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "done" (.named "sync/atomic" "Value" []) false ""), (.mk "children" (.map (.named "context" "canceler" []) (.struct [])) false ""), (.mk "err" (.named "sync/atomic" "Value" []) false ""), (.mk "cause" (.named "" "error" []) false "")]) },
   { pkg := "context", name := "CancelFunc", typeParams := [], underlying := (.func [] false []) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
   { pkg := "context", name := "CancelCauseFunc", typeParams := [], underlying := (.func [(.named "" "error" [])] false []) },
   { pkg := "context", name := "canceler", typeParams := [], underlying := (.interface [(.mk "Done" "" (.func [] false [(.chan .recvOnly (.struct []))])), (.mk "cancel" "context" (.func [(.basic .bool), (.named "" "error" []), (.named "" "error" [])] false []))] []) },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")]) },
   { pkg := "context", name := "afterFuncCtx", typeParams := [], underlying := (.struct [(.mk "cancelCtx" (.named "context" "cancelCtx" []) true ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "f" (.func [] false []) false "")]) },
+  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")]) },
+  { pkg := "sync/atomic", name := "Value", typeParams := [], underlying := (.struct [(.mk "v" (.interface [] []) false "")]) },
   { pkg := "context", name := "stopCtx", typeParams := [], underlying := (.struct [(.mk "Context" (.named "context" "Context" []) true ""), (.mk "stop" (.func [] false [(.basic .bool)]) false "")]) },
+  { pkg := "context", name := "afterFuncer", typeParams := [], underlying := (.interface [(.mk "AfterFunc" "" (.func [(.func [] false [])] false [(.func [] false [(.basic .bool)])]))] []) },
+  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")]) },
   { pkg := "context", name := "withoutCancelCtx", typeParams := [], underlying := (.struct [(.mk "c" (.named "context" "Context" []) false "")]) },
-  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")]) },
   { pkg := "context", name := "timerCtx", typeParams := [], underlying := (.struct [(.mk "cancelCtx" (.named "context" "cancelCtx" []) true ""), (.mk "timer" (.pointer (.named "time" "Timer" [])) false ""), (.mk "deadline" (.named "time" "Time" []) false "")]) },
   { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
   { pkg := "time", name := "Timer", typeParams := [], underlying := (.struct [(.mk "C" (.chan .recvOnly (.named "time" "Time" [])) false ""), (.mk "initTimer" (.basic .bool) false "")]) },
+  { pkg := "internal/reflectlite", name := "Type", typeParams := [], underlying := (.interface [(.mk "AssignableTo" "" (.func [(.named "internal/reflectlite" "Type" [])] false [(.basic .bool)])), (.mk "Comparable" "" (.func [] false [(.basic .bool)])), (.mk "Elem" "" (.func [] false [(.named "internal/reflectlite" "Type" [])])), (.mk "Implements" "" (.func [(.named "internal/reflectlite" "Type" [])] false [(.basic .bool)])), (.mk "Kind" "" (.func [] false [(.named "internal/abi" "Kind" [])])), (.mk "Name" "" (.func [] false [(.basic .string)])), (.mk "PkgPath" "" (.func [] false [(.basic .string)])), (.mk "Size" "" (.func [] false [(.basic .uintptr)])), (.mk "String" "" (.func [] false [(.basic .string)])), (.mk "tok" "internal/reflectlite" (.func [] false [(.interface [] [])]))] []) },
   { pkg := "context", name := "valueCtx", typeParams := [], underlying := (.struct [(.mk "Context" (.named "context" "Context" []) true ""), (.mk "key" (.interface [] []) false ""), (.mk "val" (.interface [] []) false "")]) },
-  { pkg := "context", name := "emptyCtx", typeParams := [], underlying := (.struct []) },
-  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")]) },
-  { pkg := "sync/atomic", name := "Value", typeParams := [], underlying := (.struct [(.mk "v" (.interface [] []) false "")]) },
-  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")]) },
   { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")]) },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) },
   { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")]) },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct []) },
+  { pkg := "internal/abi", name := "Kind", typeParams := [], underlying := (.basic .uint8) },
   { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")]) },
-  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")]) },
-  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct []) }]
+  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")]) }]
 
 def pkg : Package where
   path := "context"

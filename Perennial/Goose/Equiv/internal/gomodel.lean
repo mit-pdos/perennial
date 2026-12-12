@@ -20,12 +20,16 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.internal.gomodel.pkg
 
+theorem goose_ChooseString : Out.implOf (translateFunc src "ChooseString") [] = .ok ChooseString.impl := by
+  kernel_rfl
+
+theorem goose_ChooseStrings : Out.implOf (translateFunc src "ChooseStrings") [] = .ok ChooseStrings.impl := by
+  kernel_rfl
+
 theorem goose_Exit : Out.implOf (translateFunc src "Exit") [] = .ok Exit.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (2):
-* ChooseString: unsupported: a call of a variadic function
-* ChooseStrings: unsupported: a call of a variadic function
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.internal.gomodel

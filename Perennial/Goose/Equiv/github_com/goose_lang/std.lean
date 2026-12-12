@@ -32,17 +32,37 @@ theorem goose_SumAssumeNoOverflow : Out.implOf (translateFunc src "SumAssumeNoOv
 theorem goose_SignedSumAssumeNoOverflow : Out.implOf (translateFunc src "SignedSumAssumeNoOverflow") [] = .ok SignedSumAssumeNoOverflow.impl := by
   kernel_rfl
 
+theorem goose_BytesEqual : Out.implOf (translateFunc src "BytesEqual") [] = .ok BytesEqual.impl := by
+  kernel_rfl
+
+theorem goose_BytesClone : Out.implOf (translateFunc src "BytesClone") [] = .ok BytesClone.impl := by
+  kernel_rfl
+
+theorem goose_SliceSplit : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "SliceSplit") [«T0»] = .ok (SliceSplit.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_newJoinHandle : Out.implOf (translateFunc src "newJoinHandle") [] = .ok newJoinHandle.impl := by
+  kernel_rfl
+
+theorem goose_JoinHandle_finish : Out.implOf (translateFunc src "JoinHandle.finish") [] = .ok JoinHandle.finish.impl := by
+  kernel_rfl
+
+theorem goose_Spawn : Out.implOf (translateFunc src "Spawn") [] = .ok Spawn.impl := by
+  kernel_rfl
+
+theorem goose_JoinHandle_Join : Out.implOf (translateFunc src "JoinHandle.Join") [] = .ok JoinHandle.Join.impl := by
+  kernel_rfl
+
+theorem goose_Multipar : Out.implOf (translateFunc src "Multipar") [] = .ok Multipar.impl := by
+  kernel_rfl
+
 theorem goose_Skip : Out.implOf (translateFunc src "Skip") [] = .ok Skip.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (7):
-* BytesEqual: unsupported: expression *ast.IndexExpr
-* BytesClone: unsupported: expression *ast.CompositeLit
-* SliceSplit: unsupported: expression *ast.SliceExpr
-* newJoinHandle: unsupported: address of this kind of expression
-* Spawn: unsupported: statement *ast.GoStmt
-* Multipar: unsupported: a field or method selector
-* WaitTimeout: unsupported: statement *ast.SelectStmt
+theorem goose_WaitTimeout : Out.implOf (translateFunc src "WaitTimeout") [] = .ok WaitTimeout.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.github_com.goose_lang.std

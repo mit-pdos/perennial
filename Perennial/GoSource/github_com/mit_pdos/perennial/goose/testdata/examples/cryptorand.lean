@@ -16,30 +16,34 @@ open Perennial.Goose.Go
 def decl0 : Decl :=
   (.func {
   name := "Fill"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
   body := (some [
-(.define [(.ident "b" (.localVar true) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (16)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.ifS (some (.define [(.ident "_" (.localVar true) { ty := (.basic .int), mode := .novalue }), (.ident "err" (.localVar true) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "ReadFull" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.selector (.ident "rand" (.pkgName "crypto/rand") { ty := (.unsupported "invalid type"), mode := .novalue }) "Reader" (.pkgVar "crypto/rand") { ty := (.named "io" "Reader" []), mode := .variable }), (.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })])) (.binary .neq (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ret [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })])])
+(.define [(.ident "b" (.localVar true 0) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (16)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.ifS (some (.define [(.ident "_" (.localVar true 1) { ty := (.basic .int), mode := .novalue }), (.ident "err" (.localVar true 2) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "ReadFull" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.selector (.ident "rand" (.pkgName "crypto/rand") { ty := (.unsupported "invalid type"), mode := .novalue }) "Reader" (.pkgVar "crypto/rand") { ty := (.named "io" "Reader" []), mode := .variable }), (.ident "b" (.localVar false 0) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })])) (.binary .neq (.ident "err" (.localVar false 2) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.ident "err" (.localVar false 2) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ret [(.ident "b" (.localVar false 0) { ty := (.slice (.basic .uint8)), mode := .variable })])])
   pos := "cryptorand.go:13:1" })
 
 def decl1 : Decl :=
   (.func {
   name := "Read"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
   body := (some [
-(.define [(.ident "b" (.localVar true) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (16)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.define [(.ident "n" (.localVar true) { ty := (.basic .int), mode := .novalue }), (.ident "err" (.localVar true) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.selector (.ident "rand" (.pkgName "crypto/rand") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "crypto/rand" []) { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
-(.ifS none (.binary .lor (.binary .neq (.ident "err" (.localVar false) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) (.binary .neq (.ident "n" (.localVar false) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "b" (.localVar true 3) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (16)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.define [(.ident "n" (.localVar true 4) { ty := (.basic .int), mode := .novalue }), (.ident "err" (.localVar true 5) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.selector (.ident "rand" (.pkgName "crypto/rand") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "crypto/rand" []) { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "b" (.localVar false 3) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
+(.ifS none (.binary .lor (.binary .neq (.ident "err" (.localVar false 5) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) (.binary .neq (.ident "n" (.localVar false 4) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 3) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 104, 111, 114, 116, 32, 114, 101, 97, 100]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ret [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })])])
+(.ret [(.ident "b" (.localVar false 3) { ty := (.slice (.basic .uint8)), mode := .variable })])])
   pos := "cryptorand.go:22:1" })
 
 def typeDecls : List TypeDecl := [

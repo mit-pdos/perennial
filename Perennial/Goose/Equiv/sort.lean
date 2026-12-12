@@ -26,7 +26,40 @@ theorem goose_Search : Out.implOf (translateFunc src "Search") [] = .ok Search.i
 theorem goose_Find : Out.implOf (translateFunc src "Find") [] = .ok Find.impl := by
   kernel_rfl
 
+theorem goose_SearchInts : Out.implOf (translateFunc src "SearchInts") [] = .ok SearchInts.impl := by
+  kernel_rfl
+
+theorem goose_SearchStrings : Out.implOf (translateFunc src "SearchStrings") [] = .ok SearchStrings.impl := by
+  kernel_rfl
+
+theorem goose_Sort : Out.implOf (translateFunc src "Sort") [] = .ok «Sort».impl := by
+  kernel_rfl
+
+theorem goose_xorshift_Next : Out.implOf (translateFunc src "xorshift.Next") [] = .ok xorshift.Next.impl := by
+  kernel_rfl
+
 theorem goose_nextPowerOfTwo : Out.implOf (translateFunc src "nextPowerOfTwo") [] = .ok nextPowerOfTwo.impl := by
+  kernel_rfl
+
+theorem goose_reverse_Less : Out.implOf (translateFunc src "reverse.Less") [] = .ok reverse.Less.impl := by
+  kernel_rfl
+
+theorem goose_Reverse : Out.implOf (translateFunc src "Reverse") [] = .ok Reverse.impl := by
+  kernel_rfl
+
+theorem goose_IsSorted : Out.implOf (translateFunc src "IsSorted") [] = .ok IsSorted.impl := by
+  kernel_rfl
+
+theorem goose_StringSlice_Len : Out.implOf (translateFunc src "StringSlice.Len") [] = .ok StringSlice.Len.impl := by
+  kernel_rfl
+
+theorem goose_StringSlice_Less : Out.implOf (translateFunc src "StringSlice.Less") [] = .ok StringSlice.Less.impl := by
+  kernel_rfl
+
+theorem goose_StringSlice_Swap : Out.implOf (translateFunc src "StringSlice.Swap") [] = .ok StringSlice.Swap.impl := by
+  kernel_rfl
+
+theorem goose_StringSlice_Sort : Out.implOf (translateFunc src "StringSlice.Sort") [] = .ok StringSlice.«Sort».impl := by
   kernel_rfl
 
 theorem goose_Ints : Out.implOf (translateFunc src "Ints") [] = .ok Ints.impl := by
@@ -35,38 +68,61 @@ theorem goose_Ints : Out.implOf (translateFunc src "Ints") [] = .ok Ints.impl :=
 theorem goose_Strings : Out.implOf (translateFunc src "Strings") [] = .ok Strings.impl := by
   kernel_rfl
 
+theorem goose_Stable : Out.implOf (translateFunc src "Stable") [] = .ok Stable.impl := by
+  kernel_rfl
+
+theorem goose_insertionSort : Out.implOf (translateFunc src "insertionSort") [] = .ok insertionSort.impl := by
+  kernel_rfl
+
+theorem goose_siftDown : Out.implOf (translateFunc src "siftDown") [] = .ok siftDown.impl := by
+  kernel_rfl
+
+theorem goose_heapSort : Out.implOf (translateFunc src "heapSort") [] = .ok heapSort.impl := by
+  kernel_rfl
+
+theorem goose_pdqsort : Out.implOf (translateFunc src "pdqsort") [] = .ok pdqsort.impl := by
+  kernel_rfl
+
+theorem goose_partition : Out.implOf (translateFunc src "partition") [] = .ok partition.impl := by
+  kernel_rfl
+
+theorem goose_partitionEqual : Out.implOf (translateFunc src "partitionEqual") [] = .ok partitionEqual.impl := by
+  kernel_rfl
+
+theorem goose_partialInsertionSort : Out.implOf (translateFunc src "partialInsertionSort") [] = .ok partialInsertionSort.impl := by
+  kernel_rfl
+
+theorem goose_breakPatterns : Out.implOf (translateFunc src "breakPatterns") [] = .ok breakPatterns.impl := by
+  kernel_rfl
+
+theorem goose_choosePivot : Out.implOf (translateFunc src "choosePivot") [] = .ok choosePivot.impl := by
+  kernel_rfl
+
+theorem goose_order2 : Out.implOf (translateFunc src "order2") [] = .ok order2.impl := by
+  kernel_rfl
+
 theorem goose_median : Out.implOf (translateFunc src "median") [] = .ok median.impl := by
   kernel_rfl
 
 theorem goose_medianAdjacent : Out.implOf (translateFunc src "medianAdjacent") [] = .ok medianAdjacent.impl := by
   kernel_rfl
 
+theorem goose_reverseRange : Out.implOf (translateFunc src "reverseRange") [] = .ok reverseRange.impl := by
+  kernel_rfl
+
+theorem goose_swapRange : Out.implOf (translateFunc src "swapRange") [] = .ok swapRange.impl := by
+  kernel_rfl
+
 theorem goose_stable : Out.implOf (translateFunc src "stable") [] = .ok stable.impl := by
+  kernel_rfl
+
+theorem goose_symMerge : Out.implOf (translateFunc src "symMerge") [] = .ok symMerge.impl := by
   kernel_rfl
 
 theorem goose_rotate : Out.implOf (translateFunc src "rotate") [] = .ok rotate.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (19):
-* SearchInts: unsupported: expression *ast.FuncLit
-* SearchStrings: unsupported: expression *ast.FuncLit
-* Sort: unsupported: a field or method selector
-* Reverse: unsupported: address of this kind of expression
-* IsSorted: unsupported: a loop variable that may escape
-* Stable: unsupported: a field or method selector
-* insertionSort: unsupported: a loop variable that may escape
-* siftDown: unsupported: a field or method selector
-* heapSort: unsupported: a loop variable that may escape
-* pdqsort: unsupported: a field or method selector
-* partition: unsupported: a field or method selector
-* partitionEqual: unsupported: a field or method selector
-* partialInsertionSort: unsupported: a loop variable that may escape
-* breakPatterns: unsupported: a loop variable that may escape
-* choosePivot: unsupported: statement *ast.SwitchStmt
-* order2: unsupported: a field or method selector
-* reverseRange: unsupported: a field or method selector
-* swapRange: unsupported: a loop variable that may escape
-* symMerge: unsupported: a field or method selector
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.sort

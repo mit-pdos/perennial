@@ -16,7 +16,9 @@ open Perennial.Goose.Go
 def decl0 : Decl :=
   (.func {
   name := "AnyPointer"
-  typeParams := ["T"]
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "x", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := []

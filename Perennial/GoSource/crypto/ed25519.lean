@@ -20,31 +20,31 @@ def decl1 : Decl :=
   (.unsupported "type declaration" "ed25519.go:44:1")
 
 def decl2 : Decl :=
-  (.unsupported "method Equal" "ed25519.go:50:1")
+  (.unsupported "not translated (goose config): Equal" "ed25519.go:50:1")
 
 def decl3 : Decl :=
   (.unsupported "type declaration" "ed25519.go:59:1")
 
 def decl4 : Decl :=
-  (.unsupported "method Public" "ed25519.go:62:1")
+  (.unsupported "not translated (goose config): Public" "ed25519.go:62:1")
 
 def decl5 : Decl :=
-  (.unsupported "method Equal" "ed25519.go:69:1")
+  (.unsupported "not translated (goose config): Equal" "ed25519.go:69:1")
 
 def decl6 : Decl :=
-  (.unsupported "method Seed" "ed25519.go:80:1")
+  (.unsupported "not translated (goose config): Seed" "ed25519.go:80:1")
 
 def decl7 : Decl :=
   (.unsupported "var declaration" "ed25519.go:86:1")
 
 def decl8 : Decl :=
-  (.unsupported "method Sign" "ed25519.go:97:1")
+  (.unsupported "not translated (goose config): Sign" "ed25519.go:97:1")
 
 def decl9 : Decl :=
   (.unsupported "type declaration" "ed25519.go:128:1")
 
 def decl10 : Decl :=
-  (.unsupported "method HashFunc" "ed25519.go:138:1")
+  (.unsupported "not translated (goose config): HashFunc" "ed25519.go:138:1")
 
 def decl11 : Decl :=
   (.unsupported "var declaration" "ed25519.go:140:1")

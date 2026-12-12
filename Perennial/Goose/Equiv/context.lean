@@ -20,25 +20,136 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.context.pkg
 
+theorem goose_deadlineExceededError_Error : Out.implOf (translateFunc src "deadlineExceededError.Error") [] = .ok deadlineExceededError.Error.impl := by
+  kernel_rfl
+
+theorem goose_deadlineExceededError_Timeout : Out.implOf (translateFunc src "deadlineExceededError.Timeout") [] = .ok deadlineExceededError.Timeout.impl := by
+  kernel_rfl
+
+theorem goose_deadlineExceededError_Temporary : Out.implOf (translateFunc src "deadlineExceededError.Temporary") [] = .ok deadlineExceededError.Temporary.impl := by
+  kernel_rfl
+
+theorem goose_emptyCtx_Deadline : Out.implOf (translateFunc src "emptyCtx.Deadline") [] = .ok emptyCtx.Deadline.impl := by
+  kernel_rfl
+
+theorem goose_emptyCtx_Done : Out.implOf (translateFunc src "emptyCtx.Done") [] = .ok emptyCtx.Done.impl := by
+  kernel_rfl
+
+theorem goose_emptyCtx_Err : Out.implOf (translateFunc src "emptyCtx.Err") [] = .ok emptyCtx.Err.impl := by
+  kernel_rfl
+
+theorem goose_emptyCtx_Value : Out.implOf (translateFunc src "emptyCtx.Value") [] = .ok emptyCtx.Value.impl := by
+  kernel_rfl
+
+theorem goose_backgroundCtx_String : Out.implOf (translateFunc src "backgroundCtx.String") [] = .ok backgroundCtx.String.impl := by
+  kernel_rfl
+
+theorem goose_todoCtx_String : Out.implOf (translateFunc src "todoCtx.String") [] = .ok todoCtx.String.impl := by
+  kernel_rfl
+
+theorem goose_Background : Out.implOf (translateFunc src "Background") [] = .ok Background.impl := by
+  kernel_rfl
+
+theorem goose_TODO : Out.implOf (translateFunc src "TODO") [] = .ok TODO.impl := by
+  kernel_rfl
+
+theorem goose_WithCancel : Out.implOf (translateFunc src "WithCancel") [] = .ok WithCancel.impl := by
+  kernel_rfl
+
+theorem goose_WithCancelCause : Out.implOf (translateFunc src "WithCancelCause") [] = .ok WithCancelCause.impl := by
+  kernel_rfl
+
+theorem goose_withCancel : Out.implOf (translateFunc src "withCancel") [] = .ok withCancel.impl := by
+  kernel_rfl
+
+theorem goose_Cause : Out.implOf (translateFunc src "Cause") [] = .ok Cause.impl := by
+  kernel_rfl
+
+theorem goose_AfterFunc : Out.implOf (translateFunc src "AfterFunc") [] = .ok AfterFunc.impl := by
+  kernel_rfl
+
+theorem goose_afterFuncCtx_cancel : Out.implOf (translateFunc src "afterFuncCtx.cancel") [] = .ok afterFuncCtx.cancel.impl := by
+  kernel_rfl
+
+theorem goose_parentCancelCtx : Out.implOf (translateFunc src "parentCancelCtx") [] = .ok parentCancelCtx.impl := by
+  kernel_rfl
+
+theorem goose_removeChild : Out.implOf (translateFunc src "removeChild") [] = .ok removeChild.impl := by
+  kernel_rfl
+
+theorem goose_init_0 : Out.implOf (translateFunc src "init.0") [] = .ok init.«0».impl := by
+  kernel_rfl
+
+theorem goose_cancelCtx_Value : Out.implOf (translateFunc src "cancelCtx.Value") [] = .ok cancelCtx.Value.impl := by
+  kernel_rfl
+
+theorem goose_cancelCtx_Done : Out.implOf (translateFunc src "cancelCtx.Done") [] = .ok cancelCtx.Done.impl := by
+  kernel_rfl
+
+theorem goose_cancelCtx_Err : Out.implOf (translateFunc src "cancelCtx.Err") [] = .ok cancelCtx.Err.impl := by
+  kernel_rfl
+
+theorem goose_cancelCtx_propagateCancel : Out.implOf (translateFunc src "cancelCtx.propagateCancel") [] = .ok cancelCtx.propagateCancel.impl := by
+  kernel_rfl
+
+theorem goose_cancelCtx_String : Out.implOf (translateFunc src "cancelCtx.String") [] = .ok cancelCtx.String.impl := by
+  kernel_rfl
+
+theorem goose_cancelCtx_cancel : Out.implOf (translateFunc src "cancelCtx.cancel") [] = .ok cancelCtx.cancel.impl := by
+  kernel_rfl
+
+theorem goose_WithoutCancel : Out.implOf (translateFunc src "WithoutCancel") [] = .ok WithoutCancel.impl := by
+  kernel_rfl
+
+theorem goose_withoutCancelCtx_Deadline : Out.implOf (translateFunc src "withoutCancelCtx.Deadline") [] = .ok withoutCancelCtx.Deadline.impl := by
+  kernel_rfl
+
+theorem goose_withoutCancelCtx_Done : Out.implOf (translateFunc src "withoutCancelCtx.Done") [] = .ok withoutCancelCtx.Done.impl := by
+  kernel_rfl
+
+theorem goose_withoutCancelCtx_Err : Out.implOf (translateFunc src "withoutCancelCtx.Err") [] = .ok withoutCancelCtx.Err.impl := by
+  kernel_rfl
+
+theorem goose_withoutCancelCtx_Value : Out.implOf (translateFunc src "withoutCancelCtx.Value") [] = .ok withoutCancelCtx.Value.impl := by
+  kernel_rfl
+
+theorem goose_withoutCancelCtx_String : Out.implOf (translateFunc src "withoutCancelCtx.String") [] = .ok withoutCancelCtx.String.impl := by
+  kernel_rfl
+
 theorem goose_WithDeadline : Out.implOf (translateFunc src "WithDeadline") [] = .ok WithDeadline.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (15):
-* Background: unsupported: expression *ast.CompositeLit
-* TODO: unsupported: expression *ast.CompositeLit
-* WithCancel: unsupported: expression *ast.FuncLit
-* WithCancelCause: unsupported: expression *ast.FuncLit
-* withCancel: unsupported: a field or method selector
-* Cause: unsupported: assignability to or from an interface
-* AfterFunc: unsupported: expression *ast.FuncLit
-* parentCancelCtx: unsupported: assignability of a channel
-* removeChild: unsupported: a field or method selector
-* WithoutCancel: unsupported: expression *ast.CompositeLit
-* WithDeadlineCause: unsupported: expression *ast.FuncLit
-* WithTimeout: unsupported: a field or method selector
-* WithTimeoutCause: unsupported: a field or method selector
-* WithValue: unsupported: address of this kind of expression
-* value: unsupported: statement *ast.TypeSwitchStmt
+theorem goose_WithDeadlineCause : Out.implOf (translateFunc src "WithDeadlineCause") [] = .ok WithDeadlineCause.impl := by
+  kernel_rfl
+
+theorem goose_timerCtx_Deadline : Out.implOf (translateFunc src "timerCtx.Deadline") [] = .ok timerCtx.Deadline.impl := by
+  kernel_rfl
+
+theorem goose_timerCtx_String : Out.implOf (translateFunc src "timerCtx.String") [] = .ok timerCtx.String.impl := by
+  kernel_rfl
+
+theorem goose_timerCtx_cancel : Out.implOf (translateFunc src "timerCtx.cancel") [] = .ok timerCtx.cancel.impl := by
+  kernel_rfl
+
+theorem goose_WithTimeout : Out.implOf (translateFunc src "WithTimeout") [] = .ok WithTimeout.impl := by
+  kernel_rfl
+
+theorem goose_WithTimeoutCause : Out.implOf (translateFunc src "WithTimeoutCause") [] = .ok WithTimeoutCause.impl := by
+  kernel_rfl
+
+theorem goose_WithValue : Out.implOf (translateFunc src "WithValue") [] = .ok WithValue.impl := by
+  kernel_rfl
+
+theorem goose_valueCtx_String : Out.implOf (translateFunc src "valueCtx.String") [] = .ok valueCtx.String.impl := by
+  kernel_rfl
+
+theorem goose_valueCtx_Value : Out.implOf (translateFunc src "valueCtx.Value") [] = .ok valueCtx.Value.impl := by
+  kernel_rfl
+
+theorem goose_value : Out.implOf (translateFunc src "value") [] = .ok value.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.context

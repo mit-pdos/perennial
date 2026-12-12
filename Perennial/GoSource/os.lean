@@ -20,16 +20,16 @@ def decl1 : Decl :=
   (.unsupported "const declaration" "dir.go:17:1")
 
 def decl2 : Decl :=
-  (.unsupported "method Readdir" "dir.go:40:1")
+  (.unsupported "not translated (goose config): Readdir" "dir.go:40:1")
 
 def decl3 : Decl :=
-  (.unsupported "method Readdirnames" "dir.go:69:1")
+  (.unsupported "not translated (goose config): Readdirnames" "dir.go:69:1")
 
 def decl4 : Decl :=
   (.unsupported "type declaration" "dir.go:85:1")
 
 def decl5 : Decl :=
-  (.unsupported "method ReadDir" "dir.go:97:1")
+  (.unsupported "not translated (goose config): ReadDir" "dir.go:97:1")
 
 def decl6 : Decl :=
   (.unsupported "not translated (goose config): ReadDir" "dir.go:114:1")
@@ -47,10 +47,10 @@ def decl10 : Decl :=
   (.unsupported "var declaration" "dir_unix.go:32:1")
 
 def decl11 : Decl :=
-  (.unsupported "method close" "dir_unix.go:40:1")
+  (.unsupported "not translated (goose config): close" "dir_unix.go:40:1")
 
 def decl12 : Decl :=
-  (.unsupported "method readdir" "dir_unix.go:47:1")
+  (.unsupported "not translated (goose config): readdir" "dir_unix.go:47:1")
 
 def decl13 : Decl :=
   (.unsupported "not translated (goose config): readInt" "dir_unix.go:172:1")
@@ -94,14 +94,16 @@ def decl25 : Decl :=
 def decl26 : Decl :=
   (.func {
   name := "Getenv"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "key", ty := (.basic .string) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.expr (.call (.selector (.ident "testlog" (.pkgName "internal/testlog") { ty := (.unsupported "invalid type"), mode := .novalue }) "Getenv" (.func "internal/testlog" []) { ty := (.func [(.basic .string)] false []), mode := .value }) [(.ident "key" (.localVar false) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.define [(.ident "v" (.localVar true) { ty := (.basic .string), mode := .novalue }), (.ident "_" (.localVar true) { ty := (.basic .bool), mode := .novalue })] [(.call (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "Getenv" (.func "syscall" []) { ty := (.func [(.basic .string)] false [(.basic .string), (.basic .bool)]), mode := .value }) [(.ident "key" (.localVar false) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple [(.basic .string), (.basic .bool)]), mode := .value })]),
-(.ret [(.ident "v" (.localVar false) { ty := (.basic .string), mode := .variable })])])
+(.expr (.call (.selector (.ident "testlog" (.pkgName "internal/testlog") { ty := (.unsupported "invalid type"), mode := .novalue }) "Getenv" (.func "internal/testlog" []) { ty := (.func [(.basic .string)] false []), mode := .value }) [(.ident "key" (.localVar false 0) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "v" (.localVar true 1) { ty := (.basic .string), mode := .novalue }), (.ident "_" (.localVar true 2) { ty := (.basic .bool), mode := .novalue })] [(.call (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "Getenv" (.func "syscall" []) { ty := (.func [(.basic .string)] false [(.basic .string), (.basic .bool)]), mode := .value }) [(.ident "key" (.localVar false 0) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple [(.basic .string), (.basic .bool)]), mode := .value })]),
+(.ret [(.ident "v" (.localVar false 1) { ty := (.basic .string), mode := .variable })])])
   pos := "env.go:101:1" })
 
 def decl27 : Decl :=
@@ -125,6 +127,8 @@ def decl32 : Decl :=
 def decl33 : Decl :=
   (.func {
   name := "errNoDeadline"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -136,6 +140,8 @@ def decl33 : Decl :=
 def decl34 : Decl :=
   (.func {
   name := "errDeadlineExceeded"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
@@ -154,13 +160,13 @@ def decl37 : Decl :=
   (.unsupported "type declaration" "error.go:49:1")
 
 def decl38 : Decl :=
-  (.unsupported "method Error" "error.go:54:1")
+  (.unsupported "not translated (goose config): Error" "error.go:54:1")
 
 def decl39 : Decl :=
-  (.unsupported "method Unwrap" "error.go:56:1")
+  (.unsupported "not translated (goose config): Unwrap" "error.go:56:1")
 
 def decl40 : Decl :=
-  (.unsupported "method Timeout" "error.go:59:1")
+  (.unsupported "not translated (goose config): Timeout" "error.go:59:1")
 
 def decl41 : Decl :=
   (.unsupported "not translated (goose config): NewSyscallError" "error.go:67:1")
@@ -205,10 +211,10 @@ def decl54 : Decl :=
   (.unsupported "type declaration" "exec.go:72:1")
 
 def decl55 : Decl :=
-  (.unsupported "method acquire" "exec.go:89:1")
+  (.unsupported "not translated (goose config): acquire" "exec.go:89:1")
 
 def decl56 : Decl :=
-  (.unsupported "method release" "exec.go:105:1")
+  (.unsupported "not translated (goose config): release" "exec.go:105:1")
 
 def decl57 : Decl :=
   (.unsupported "not translated (goose config): newPIDProcess" "exec.go:121:1")
@@ -220,13 +226,13 @@ def decl59 : Decl :=
   (.unsupported "not translated (goose config): newDoneProcess" "exec.go:151:1")
 
 def decl60 : Decl :=
-  (.unsupported "method handleTransientAcquire" "exec.go:161:1")
+  (.unsupported "not translated (goose config): handleTransientAcquire" "exec.go:161:1")
 
 def decl61 : Decl :=
-  (.unsupported "method handleTransientRelease" "exec.go:187:1")
+  (.unsupported "not translated (goose config): handleTransientRelease" "exec.go:187:1")
 
 def decl62 : Decl :=
-  (.unsupported "method pidStatus" "exec.go:195:1")
+  (.unsupported "not translated (goose config): pidStatus" "exec.go:195:1")
 
 def decl63 : Decl :=
   (.unsupported "type declaration" "exec.go:205:1")
@@ -247,43 +253,43 @@ def decl68 : Decl :=
   (.unsupported "not translated (goose config): StartProcess" "exec.go:270:1")
 
 def decl69 : Decl :=
-  (.unsupported "method Release" "exec.go:278:1")
+  (.unsupported "not translated (goose config): Release" "exec.go:278:1")
 
 def decl70 : Decl :=
-  (.unsupported "method doRelease" "exec.go:303:1")
+  (.unsupported "not translated (goose config): doRelease" "exec.go:303:1")
 
 def decl71 : Decl :=
-  (.unsupported "method Kill" "exec.go:336:1")
+  (.unsupported "not translated (goose config): Kill" "exec.go:336:1")
 
 def decl72 : Decl :=
-  (.unsupported "method Wait" "exec.go:345:1")
+  (.unsupported "not translated (goose config): Wait" "exec.go:345:1")
 
 def decl73 : Decl :=
-  (.unsupported "method Signal" "exec.go:351:1")
+  (.unsupported "not translated (goose config): Signal" "exec.go:351:1")
 
 def decl74 : Decl :=
-  (.unsupported "method WithHandle" "exec.go:363:1")
+  (.unsupported "not translated (goose config): WithHandle" "exec.go:363:1")
 
 def decl75 : Decl :=
-  (.unsupported "method UserTime" "exec.go:368:1")
+  (.unsupported "not translated (goose config): UserTime" "exec.go:368:1")
 
 def decl76 : Decl :=
-  (.unsupported "method SystemTime" "exec.go:373:1")
+  (.unsupported "not translated (goose config): SystemTime" "exec.go:373:1")
 
 def decl77 : Decl :=
-  (.unsupported "method Exited" "exec.go:380:1")
+  (.unsupported "not translated (goose config): Exited" "exec.go:380:1")
 
 def decl78 : Decl :=
-  (.unsupported "method Success" "exec.go:386:1")
+  (.unsupported "not translated (goose config): Success" "exec.go:386:1")
 
 def decl79 : Decl :=
-  (.unsupported "method Sys" "exec.go:393:1")
+  (.unsupported "not translated (goose config): Sys" "exec.go:393:1")
 
 def decl80 : Decl :=
-  (.unsupported "method SysUsage" "exec.go:402:1")
+  (.unsupported "not translated (goose config): SysUsage" "exec.go:402:1")
 
 def decl81 : Decl :=
-  (.unsupported "method closeHandle" "exec_linux.go:11:1")
+  (.unsupported "not translated (goose config): closeHandle" "exec_linux.go:11:1")
 
 def decl82 : Decl :=
   (.unsupported "var declaration" "exec_posix.go:21:1")
@@ -292,49 +298,49 @@ def decl83 : Decl :=
   (.unsupported "not translated (goose config): startProcess" "exec_posix.go:26:1")
 
 def decl84 : Decl :=
-  (.unsupported "method kill" "exec_posix.go:76:1")
+  (.unsupported "not translated (goose config): kill" "exec_posix.go:76:1")
 
 def decl85 : Decl :=
-  (.unsupported "method withHandle" "exec_posix.go:80:1")
+  (.unsupported "not translated (goose config): withHandle" "exec_posix.go:80:1")
 
 def decl86 : Decl :=
   (.unsupported "type declaration" "exec_posix.go:98:1")
 
 def decl87 : Decl :=
-  (.unsupported "method Pid" "exec_posix.go:105:1")
+  (.unsupported "not translated (goose config): Pid" "exec_posix.go:105:1")
 
 def decl88 : Decl :=
-  (.unsupported "method exited" "exec_posix.go:109:1")
+  (.unsupported "not translated (goose config): exited" "exec_posix.go:109:1")
 
 def decl89 : Decl :=
-  (.unsupported "method success" "exec_posix.go:113:1")
+  (.unsupported "not translated (goose config): success" "exec_posix.go:113:1")
 
 def decl90 : Decl :=
-  (.unsupported "method sys" "exec_posix.go:117:1")
+  (.unsupported "not translated (goose config): sys" "exec_posix.go:117:1")
 
 def decl91 : Decl :=
-  (.unsupported "method sysUsage" "exec_posix.go:121:1")
+  (.unsupported "not translated (goose config): sysUsage" "exec_posix.go:121:1")
 
 def decl92 : Decl :=
-  (.unsupported "method String" "exec_posix.go:125:1")
+  (.unsupported "not translated (goose config): String" "exec_posix.go:125:1")
 
 def decl93 : Decl :=
-  (.unsupported "method ExitCode" "exec_posix.go:157:1")
+  (.unsupported "not translated (goose config): ExitCode" "exec_posix.go:157:1")
 
 def decl94 : Decl :=
   (.unsupported "const declaration" "exec_unix.go:15:1")
 
 def decl95 : Decl :=
-  (.unsupported "method wait" "exec_unix.go:21:1")
+  (.unsupported "not translated (goose config): wait" "exec_unix.go:21:1")
 
 def decl96 : Decl :=
-  (.unsupported "method pidWait" "exec_unix.go:32:1")
+  (.unsupported "not translated (goose config): pidWait" "exec_unix.go:32:1")
 
 def decl97 : Decl :=
-  (.unsupported "method signal" "exec_unix.go:77:1")
+  (.unsupported "not translated (goose config): signal" "exec_unix.go:77:1")
 
 def decl98 : Decl :=
-  (.unsupported "method pidSignal" "exec_unix.go:93:1")
+  (.unsupported "not translated (goose config): pidSignal" "exec_unix.go:93:1")
 
 def decl99 : Decl :=
   (.unsupported "not translated (goose config): convertESRCH" "exec_unix.go:114:1")
@@ -343,10 +349,10 @@ def decl100 : Decl :=
   (.unsupported "not translated (goose config): findProcess" "exec_unix.go:121:1")
 
 def decl101 : Decl :=
-  (.unsupported "method userTime" "exec_unix.go:137:1")
+  (.unsupported "not translated (goose config): userTime" "exec_unix.go:137:1")
 
 def decl102 : Decl :=
-  (.unsupported "method systemTime" "exec_unix.go:141:1")
+  (.unsupported "not translated (goose config): systemTime" "exec_unix.go:141:1")
 
 def decl103 : Decl :=
   (.unsupported "not translated (goose config): Executable" "executable.go:18:1")
@@ -355,7 +361,7 @@ def decl104 : Decl :=
   (.unsupported "not translated (goose config): executable" "executable_procfs.go:15:1")
 
 def decl105 : Decl :=
-  (.unsupported "method Name" "file.go:63:1")
+  (.unsupported "not translated (goose config): Name" "file.go:63:1")
 
 def decl106 : Decl :=
   (.unsupported "var declaration" "file.go:71:1")
@@ -370,28 +376,28 @@ def decl109 : Decl :=
   (.unsupported "type declaration" "file.go:103:1")
 
 def decl110 : Decl :=
-  (.unsupported "method Error" "file.go:110:1")
+  (.unsupported "not translated (goose config): Error" "file.go:110:1")
 
 def decl111 : Decl :=
-  (.unsupported "method Unwrap" "file.go:114:1")
+  (.unsupported "not translated (goose config): Unwrap" "file.go:114:1")
 
 def decl112 : Decl :=
   (.unsupported "not translated (goose config): NewFile" "file.go:133:1")
 
 def decl113 : Decl :=
-  (.unsupported "method Read" "file.go:140:1")
+  (.unsupported "not translated (goose config): Read" "file.go:140:1")
 
 def decl114 : Decl :=
-  (.unsupported "method ReadAt" "file.go:152:1")
+  (.unsupported "not translated (goose config): ReadAt" "file.go:152:1")
 
 def decl115 : Decl :=
-  (.unsupported "method ReadFrom" "file.go:175:1")
+  (.unsupported "not translated (goose config): ReadFrom" "file.go:175:1")
 
 def decl116 : Decl :=
   (.unsupported "type declaration" "file.go:188:1")
 
 def decl117 : Decl :=
-  (.unsupported "method ReadFrom" "file.go:192:1")
+  (.unsupported "not translated (goose config): ReadFrom" "file.go:192:1")
 
 def decl118 : Decl :=
   (.unsupported "type declaration" "file.go:199:1")
@@ -400,22 +406,22 @@ def decl119 : Decl :=
   (.unsupported "not translated (goose config): genericReadFrom" "file.go:204:1")
 
 def decl120 : Decl :=
-  (.unsupported "method Write" "file.go:211:1")
+  (.unsupported "not translated (goose config): Write" "file.go:211:1")
 
 def decl121 : Decl :=
   (.unsupported "var declaration" "file.go:232:1")
 
 def decl122 : Decl :=
-  (.unsupported "method WriteAt" "file.go:239:1")
+  (.unsupported "not translated (goose config): WriteAt" "file.go:239:1")
 
 def decl123 : Decl :=
-  (.unsupported "method WriteTo" "file.go:265:1")
+  (.unsupported "not translated (goose config): WriteTo" "file.go:265:1")
 
 def decl124 : Decl :=
   (.unsupported "type declaration" "file.go:278:1")
 
 def decl125 : Decl :=
-  (.unsupported "method WriteTo" "file.go:282:1")
+  (.unsupported "not translated (goose config): WriteTo" "file.go:282:1")
 
 def decl126 : Decl :=
   (.unsupported "type declaration" "file.go:289:1")
@@ -424,10 +430,10 @@ def decl127 : Decl :=
   (.unsupported "not translated (goose config): genericWriteTo" "file.go:294:1")
 
 def decl128 : Decl :=
-  (.unsupported "method Seek" "file.go:303:1")
+  (.unsupported "not translated (goose config): Seek" "file.go:303:1")
 
 def decl129 : Decl :=
-  (.unsupported "method WriteString" "file.go:319:1")
+  (.unsupported "not translated (goose config): WriteString" "file.go:319:1")
 
 def decl130 : Decl :=
   (.unsupported "not translated (goose config): Mkdir" "file.go:327:1")
@@ -466,7 +472,7 @@ def decl141 : Decl :=
   (.unsupported "var declaration" "file.go:461:1")
 
 def decl142 : Decl :=
-  (.unsupported "method wrapErr" "file.go:466:1")
+  (.unsupported "not translated (goose config): wrapErr" "file.go:466:1")
 
 def decl143 : Decl :=
   (.unsupported "not translated (goose config): TempDir" "file.go:487:1")
@@ -484,22 +490,22 @@ def decl147 : Decl :=
   (.unsupported "not translated (goose config): Chmod" "file.go:644:1")
 
 def decl148 : Decl :=
-  (.unsupported "method Chmod" "file.go:648:1")
+  (.unsupported "not translated (goose config): Chmod" "file.go:648:1")
 
 def decl149 : Decl :=
-  (.unsupported "method SetDeadline" "file.go:674:1")
+  (.unsupported "not translated (goose config): SetDeadline" "file.go:674:1")
 
 def decl150 : Decl :=
-  (.unsupported "method SetReadDeadline" "file.go:682:1")
+  (.unsupported "not translated (goose config): SetReadDeadline" "file.go:682:1")
 
 def decl151 : Decl :=
-  (.unsupported "method SetWriteDeadline" "file.go:692:1")
+  (.unsupported "not translated (goose config): SetWriteDeadline" "file.go:692:1")
 
 def decl152 : Decl :=
-  (.unsupported "method SyscallConn" "file.go:698:1")
+  (.unsupported "not translated (goose config): SyscallConn" "file.go:698:1")
 
 def decl153 : Decl :=
-  (.unsupported "method Fd" "file.go:722:1")
+  (.unsupported "not translated (goose config): Fd" "file.go:722:1")
 
 def decl154 : Decl :=
   (.unsupported "not translated (goose config): DirFS" "file.go:743:1")
@@ -520,25 +526,25 @@ def decl159 : Decl :=
   (.unsupported "type declaration" "file.go:752:1")
 
 def decl160 : Decl :=
-  (.unsupported "method Open" "file.go:754:1")
+  (.unsupported "not translated (goose config): Open" "file.go:754:1")
 
 def decl161 : Decl :=
-  (.unsupported "method ReadFile" "file.go:775:1")
+  (.unsupported "not translated (goose config): ReadFile" "file.go:775:1")
 
 def decl162 : Decl :=
-  (.unsupported "method ReadDir" "file.go:793:1")
+  (.unsupported "not translated (goose config): ReadDir" "file.go:793:1")
 
 def decl163 : Decl :=
-  (.unsupported "method Stat" "file.go:809:1")
+  (.unsupported "not translated (goose config): Stat" "file.go:809:1")
 
 def decl164 : Decl :=
-  (.unsupported "method Lstat" "file.go:823:1")
+  (.unsupported "not translated (goose config): Lstat" "file.go:823:1")
 
 def decl165 : Decl :=
-  (.unsupported "method ReadLink" "file.go:837:1")
+  (.unsupported "not translated (goose config): ReadLink" "file.go:837:1")
 
 def decl166 : Decl :=
-  (.unsupported "method join" "file.go:846:1")
+  (.unsupported "not translated (goose config): join" "file.go:846:1")
 
 def decl167 : Decl :=
   (.unsupported "not translated (goose config): ReadFile" "file.go:864:1")
@@ -556,19 +562,19 @@ def decl171 : Decl :=
   (.unsupported "not translated (goose config): open" "file_open_unix.go:14:1")
 
 def decl172 : Decl :=
-  (.unsupported "method Close" "file_posix.go:20:1")
+  (.unsupported "not translated (goose config): Close" "file_posix.go:20:1")
 
 def decl173 : Decl :=
-  (.unsupported "method read" "file_posix.go:29:1")
+  (.unsupported "not translated (goose config): read" "file_posix.go:29:1")
 
 def decl174 : Decl :=
-  (.unsupported "method pread" "file_posix.go:38:1")
+  (.unsupported "not translated (goose config): pread" "file_posix.go:38:1")
 
 def decl175 : Decl :=
-  (.unsupported "method write" "file_posix.go:46:1")
+  (.unsupported "not translated (goose config): write" "file_posix.go:46:1")
 
 def decl176 : Decl :=
-  (.unsupported "method pwrite" "file_posix.go:54:1")
+  (.unsupported "not translated (goose config): pwrite" "file_posix.go:54:1")
 
 def decl177 : Decl :=
   (.unsupported "not translated (goose config): syscallMode" "file_posix.go:61:1")
@@ -577,7 +583,7 @@ def decl178 : Decl :=
   (.unsupported "not translated (goose config): chmod" "file_posix.go:77:1")
 
 def decl179 : Decl :=
-  (.unsupported "method chmod" "file_posix.go:89:1")
+  (.unsupported "not translated (goose config): chmod" "file_posix.go:89:1")
 
 def decl180 : Decl :=
   (.unsupported "not translated (goose config): Chown" "file_posix.go:106:1")
@@ -586,13 +592,13 @@ def decl181 : Decl :=
   (.unsupported "not translated (goose config): Lchown" "file_posix.go:122:1")
 
 def decl182 : Decl :=
-  (.unsupported "method Chown" "file_posix.go:137:1")
+  (.unsupported "not translated (goose config): Chown" "file_posix.go:137:1")
 
 def decl183 : Decl :=
-  (.unsupported "method Truncate" "file_posix.go:150:1")
+  (.unsupported "not translated (goose config): Truncate" "file_posix.go:150:1")
 
 def decl184 : Decl :=
-  (.unsupported "method Sync" "file_posix.go:163:1")
+  (.unsupported "not translated (goose config): Sync" "file_posix.go:163:1")
 
 def decl185 : Decl :=
   (.unsupported "not translated (goose config): Chtimes" "file_posix.go:180:1")
@@ -601,19 +607,19 @@ def decl186 : Decl :=
   (.unsupported "not translated (goose config): chtimesUtimes" "file_posix.go:188:1")
 
 def decl187 : Decl :=
-  (.unsupported "method Chdir" "file_posix.go:205:1")
+  (.unsupported "not translated (goose config): Chdir" "file_posix.go:205:1")
 
 def decl188 : Decl :=
-  (.unsupported "method setDeadline" "file_posix.go:222:1")
+  (.unsupported "not translated (goose config): setDeadline" "file_posix.go:222:1")
 
 def decl189 : Decl :=
-  (.unsupported "method setReadDeadline" "file_posix.go:230:1")
+  (.unsupported "not translated (goose config): setReadDeadline" "file_posix.go:230:1")
 
 def decl190 : Decl :=
-  (.unsupported "method setWriteDeadline" "file_posix.go:238:1")
+  (.unsupported "not translated (goose config): setWriteDeadline" "file_posix.go:238:1")
 
 def decl191 : Decl :=
-  (.unsupported "method checkValid" "file_posix.go:247:1")
+  (.unsupported "not translated (goose config): checkValid" "file_posix.go:247:1")
 
 def decl192 : Decl :=
   (.unsupported "not translated (goose config): ignoringEINTR" "file_posix.go:261:1")
@@ -634,7 +640,7 @@ def decl197 : Decl :=
   (.unsupported "type declaration" "file_unix.go:59:1")
 
 def decl198 : Decl :=
-  (.unsupported "method fd" "file_unix.go:70:1")
+  (.unsupported "not translated (goose config): fd" "file_unix.go:70:1")
 
 def decl199 : Decl :=
   (.unsupported "not translated (goose config): newFileFromNewFile" "file_unix.go:88:1")
@@ -667,10 +673,10 @@ def decl208 : Decl :=
   (.unsupported "not translated (goose config): openDirNolog" "file_unix.go:284:1")
 
 def decl209 : Decl :=
-  (.unsupported "method close" "file_unix.go:307:1")
+  (.unsupported "not translated (goose config): close" "file_unix.go:307:1")
 
 def decl210 : Decl :=
-  (.unsupported "method seek" "file_unix.go:331:1")
+  (.unsupported "not translated (goose config): seek" "file_unix.go:331:1")
 
 def decl211 : Decl :=
   (.unsupported "not translated (goose config): Truncate" "file_unix.go:345:1")
@@ -694,19 +700,19 @@ def decl217 : Decl :=
   (.unsupported "type declaration" "file_unix.go:447:1")
 
 def decl218 : Decl :=
-  (.unsupported "method Name" "file_unix.go:454:1")
+  (.unsupported "not translated (goose config): Name" "file_unix.go:454:1")
 
 def decl219 : Decl :=
-  (.unsupported "method IsDir" "file_unix.go:455:1")
+  (.unsupported "not translated (goose config): IsDir" "file_unix.go:455:1")
 
 def decl220 : Decl :=
-  (.unsupported "method Type" "file_unix.go:456:1")
+  (.unsupported "not translated (goose config): Type" "file_unix.go:456:1")
 
 def decl221 : Decl :=
-  (.unsupported "method Info" "file_unix.go:458:1")
+  (.unsupported "not translated (goose config): Info" "file_unix.go:458:1")
 
 def decl222 : Decl :=
-  (.unsupported "method String" "file_unix.go:465:1")
+  (.unsupported "not translated (goose config): String" "file_unix.go:465:1")
 
 def decl223 : Decl :=
   (.unsupported "not translated (goose config): newUnixDirent" "file_unix.go:469:1")
@@ -745,10 +751,10 @@ def decl234 : Decl :=
   (.unsupported "not translated (goose config): pidfdFind" "pidfd_linux.go:69:1")
 
 def decl235 : Decl :=
-  (.unsupported "method pidfdWait" "pidfd_linux.go:83:1")
+  (.unsupported "not translated (goose config): pidfdWait" "pidfd_linux.go:83:1")
 
 def decl236 : Decl :=
-  (.unsupported "method pidfdSendSignal" "pidfd_linux.go:126:1")
+  (.unsupported "not translated (goose config): pidfdSendSignal" "pidfd_linux.go:126:1")
 
 def decl237 : Decl :=
   (.unsupported "not translated (goose config): pidfdWorks" "pidfd_linux.go:140:1")
@@ -775,7 +781,19 @@ def decl244 : Decl :=
   (.unsupported "var declaration" "proc.go:16:1")
 
 def decl245 : Decl :=
-  (.unsupported "function init" "proc.go:18:1")
+  (.func {
+  name := "init.0"
+  recv := none
+  isInit := true
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.ifS none (.binary .eql (.selector (.ident "runtime" (.pkgName "runtime") { ty := (.unsupported "invalid type"), mode := .novalue }) "GOOS" (.const "runtime" (.basic .string) (.string [108, 105, 110, 117, 120])) { ty := (.basic .string), mode := .constant, val := some (.string [108, 105, 110, 117, 120]) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [119, 105, 110, 100, 111, 119, 115]) }) true true { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
+(.ret [])] none),
+(.assign [(.ident "Args" (.pkgVar "os") { ty := (.slice (.basic .string)), mode := .variable })] [(.call (.ident "runtime_args" (.func "os" []) { ty := (.func [] false [(.slice (.basic .string))]), mode := .value }) [] false { ty := (.slice (.basic .string)), mode := .value })])])
+  pos := "proc.go:18:1" })
 
 def decl246 : Decl :=
   (.unsupported "not translated (goose config): runtime_args" "proc.go:26:1")
@@ -798,15 +816,17 @@ def decl251 : Decl :=
 def decl252 : Decl :=
   (.func {
   name := "Exit"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "code", ty := (.basic .int) }]
   variadic := false
   results := []
   body := (some [
-(.ifS none (.binary .land (.binary .eql (.ident "code" (.localVar false) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .bool), mode := .value }) (.call (.selector (.ident "testlog" (.pkgName "internal/testlog") { ty := (.unsupported "invalid type"), mode := .novalue }) "PanicOnExit0" (.func "internal/testlog" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.binary .land (.binary .eql (.ident "code" (.localVar false 3) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value }) (.call (.selector (.ident "testlog" (.pkgName "internal/testlog") { ty := (.unsupported "invalid type"), mode := .novalue }) "PanicOnExit0" (.func "internal/testlog" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 101, 120, 112, 101, 99, 116, 101, 100, 32, 99, 97, 108, 108, 32, 116, 111, 32, 111, 115, 46, 69, 120, 105, 116, 40, 48, 41, 32, 100, 117, 114, 105, 110, 103, 32, 116, 101, 115, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.expr (.call (.ident "runtime_beforeExit" (.func "os" []) { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "code" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "Exit" (.func "syscall" []) { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "code" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.ident "runtime_beforeExit" (.func "os" []) { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "code" (.localVar false 3) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "Exit" (.func "syscall" []) { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "code" (.localVar false 3) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "proc.go:62:1" })
 
 def decl253 : Decl :=
@@ -816,13 +836,13 @@ def decl254 : Decl :=
   (.unsupported "type declaration" "rawconn.go:14:1")
 
 def decl255 : Decl :=
-  (.unsupported "method Control" "rawconn.go:18:1")
+  (.unsupported "not translated (goose config): Control" "rawconn.go:18:1")
 
 def decl256 : Decl :=
-  (.unsupported "method Read" "rawconn.go:27:1")
+  (.unsupported "not translated (goose config): Read" "rawconn.go:27:1")
 
 def decl257 : Decl :=
-  (.unsupported "method Write" "rawconn.go:36:1")
+  (.unsupported "not translated (goose config): Write" "rawconn.go:36:1")
 
 def decl258 : Decl :=
   (.unsupported "not translated (goose config): newRawConn" "rawconn.go:45:1")
@@ -852,103 +872,103 @@ def decl266 : Decl :=
   (.unsupported "not translated (goose config): OpenRoot" "root.go:82:1")
 
 def decl267 : Decl :=
-  (.unsupported "method Name" "root.go:90:1")
+  (.unsupported "not translated (goose config): Name" "root.go:90:1")
 
 def decl268 : Decl :=
-  (.unsupported "method Close" "root.go:96:1")
+  (.unsupported "not translated (goose config): Close" "root.go:96:1")
 
 def decl269 : Decl :=
-  (.unsupported "method Open" "root.go:102:1")
+  (.unsupported "not translated (goose config): Open" "root.go:102:1")
 
 def decl270 : Decl :=
-  (.unsupported "method Create" "root.go:108:1")
+  (.unsupported "not translated (goose config): Create" "root.go:108:1")
 
 def decl271 : Decl :=
-  (.unsupported "method OpenFile" "root.go:117:1")
+  (.unsupported "not translated (goose config): OpenFile" "root.go:117:1")
 
 def decl272 : Decl :=
-  (.unsupported "method OpenRoot" "root.go:132:1")
+  (.unsupported "not translated (goose config): OpenRoot" "root.go:132:1")
 
 def decl273 : Decl :=
-  (.unsupported "method Chmod" "root.go:139:1")
+  (.unsupported "not translated (goose config): Chmod" "root.go:139:1")
 
 def decl274 : Decl :=
-  (.unsupported "method Mkdir" "root.go:149:1")
+  (.unsupported "not translated (goose config): Mkdir" "root.go:149:1")
 
 def decl275 : Decl :=
-  (.unsupported "method MkdirAll" "root.go:161:1")
+  (.unsupported "not translated (goose config): MkdirAll" "root.go:161:1")
 
 def decl276 : Decl :=
-  (.unsupported "method Chown" "root.go:170:1")
+  (.unsupported "not translated (goose config): Chown" "root.go:170:1")
 
 def decl277 : Decl :=
-  (.unsupported "method Lchown" "root.go:176:1")
+  (.unsupported "not translated (goose config): Lchown" "root.go:176:1")
 
 def decl278 : Decl :=
-  (.unsupported "method Chtimes" "root.go:182:1")
+  (.unsupported "not translated (goose config): Chtimes" "root.go:182:1")
 
 def decl279 : Decl :=
-  (.unsupported "method Remove" "root.go:188:1")
+  (.unsupported "not translated (goose config): Remove" "root.go:188:1")
 
 def decl280 : Decl :=
-  (.unsupported "method RemoveAll" "root.go:194:1")
+  (.unsupported "not translated (goose config): RemoveAll" "root.go:194:1")
 
 def decl281 : Decl :=
-  (.unsupported "method Stat" "root.go:200:1")
+  (.unsupported "not translated (goose config): Stat" "root.go:200:1")
 
 def decl282 : Decl :=
-  (.unsupported "method Lstat" "root.go:209:1")
+  (.unsupported "not translated (goose config): Lstat" "root.go:209:1")
 
 def decl283 : Decl :=
-  (.unsupported "method Readlink" "root.go:216:1")
+  (.unsupported "not translated (goose config): Readlink" "root.go:216:1")
 
 def decl284 : Decl :=
-  (.unsupported "method Rename" "root.go:223:1")
+  (.unsupported "not translated (goose config): Rename" "root.go:223:1")
 
 def decl285 : Decl :=
-  (.unsupported "method Link" "root.go:235:1")
+  (.unsupported "not translated (goose config): Link" "root.go:235:1")
 
 def decl286 : Decl :=
-  (.unsupported "method Symlink" "root.go:247:1")
+  (.unsupported "not translated (goose config): Symlink" "root.go:247:1")
 
 def decl287 : Decl :=
-  (.unsupported "method ReadFile" "root.go:253:1")
+  (.unsupported "not translated (goose config): ReadFile" "root.go:253:1")
 
 def decl288 : Decl :=
-  (.unsupported "method WriteFile" "root.go:264:1")
+  (.unsupported "not translated (goose config): WriteFile" "root.go:264:1")
 
 def decl289 : Decl :=
-  (.unsupported "method logOpen" "root.go:276:1")
+  (.unsupported "not translated (goose config): logOpen" "root.go:276:1")
 
 def decl290 : Decl :=
-  (.unsupported "method logStat" "root.go:284:1")
+  (.unsupported "not translated (goose config): logStat" "root.go:284:1")
 
 def decl291 : Decl :=
   (.unsupported "not translated (goose config): splitPathInRoot" "root.go:301:1")
 
 def decl292 : Decl :=
-  (.unsupported "method FS" "root.go:359:1")
+  (.unsupported "not translated (goose config): FS" "root.go:359:1")
 
 def decl293 : Decl :=
   (.unsupported "type declaration" "root.go:363:1")
 
 def decl294 : Decl :=
-  (.unsupported "method Open" "root.go:365:1")
+  (.unsupported "not translated (goose config): Open" "root.go:365:1")
 
 def decl295 : Decl :=
-  (.unsupported "method ReadDir" "root.go:377:1")
+  (.unsupported "not translated (goose config): ReadDir" "root.go:377:1")
 
 def decl296 : Decl :=
-  (.unsupported "method ReadFile" "root.go:401:1")
+  (.unsupported "not translated (goose config): ReadFile" "root.go:401:1")
 
 def decl297 : Decl :=
-  (.unsupported "method ReadLink" "root.go:414:1")
+  (.unsupported "not translated (goose config): ReadLink" "root.go:414:1")
 
 def decl298 : Decl :=
-  (.unsupported "method Stat" "root.go:422:1")
+  (.unsupported "not translated (goose config): Stat" "root.go:422:1")
 
 def decl299 : Decl :=
-  (.unsupported "method Lstat" "root.go:430:1")
+  (.unsupported "not translated (goose config): Lstat" "root.go:430:1")
 
 def decl300 : Decl :=
   (.unsupported "not translated (goose config): isValidRootFSPath" "root.go:439:1")
@@ -960,16 +980,16 @@ def decl302 : Decl :=
   (.unsupported "type declaration" "root_openat.go:20:1")
 
 def decl303 : Decl :=
-  (.unsupported "method Close" "root_openat.go:32:1")
+  (.unsupported "not translated (goose config): Close" "root_openat.go:32:1")
 
 def decl304 : Decl :=
-  (.unsupported "method incref" "root_openat.go:43:1")
+  (.unsupported "not translated (goose config): incref" "root_openat.go:43:1")
 
 def decl305 : Decl :=
-  (.unsupported "method decref" "root_openat.go:53:1")
+  (.unsupported "not translated (goose config): decref" "root_openat.go:53:1")
 
 def decl306 : Decl :=
-  (.unsupported "method Name" "root_openat.go:65:1")
+  (.unsupported "not translated (goose config): Name" "root_openat.go:65:1")
 
 def decl307 : Decl :=
   (.unsupported "not translated (goose config): rootChmod" "root_openat.go:69:1")
@@ -1017,7 +1037,7 @@ def decl321 : Decl :=
   (.unsupported "type declaration" "root_openat.go:512:1")
 
 def decl322 : Decl :=
-  (.unsupported "method Error" "root_openat.go:514:1")
+  (.unsupported "not translated (goose config): Error" "root_openat.go:514:1")
 
 def decl323 : Decl :=
   (.unsupported "type declaration" "root_unix.go:20:1")
@@ -1113,7 +1133,7 @@ def decl353 : Decl :=
   (.unsupported "not translated (goose config): atime" "stat_linux.go:46:1")
 
 def decl354 : Decl :=
-  (.unsupported "method Stat" "stat_unix.go:15:1")
+  (.unsupported "not translated (goose config): Stat" "stat_unix.go:15:1")
 
 def decl355 : Decl :=
   (.unsupported "not translated (goose config): statNolog" "stat_unix.go:29:1")
@@ -1122,10 +1142,10 @@ def decl356 : Decl :=
   (.unsupported "not translated (goose config): lstatNolog" "stat_unix.go:42:1")
 
 def decl357 : Decl :=
-  (.unsupported "method lstatat" "statat.go:13:1")
+  (.unsupported "not translated (goose config): lstatat" "statat.go:13:1")
 
 def decl358 : Decl :=
-  (.unsupported "method lstatatNolog" "statat_unix.go:13:1")
+  (.unsupported "not translated (goose config): lstatatNolog" "statat_unix.go:13:1")
 
 def decl359 : Decl :=
   (.unsupported "const declaration" "sticky_notbsd.go:9:1")
@@ -1176,10 +1196,10 @@ def decl374 : Decl :=
   (.unsupported "const declaration" "types.go:37:1")
 
 def decl375 : Decl :=
-  (.unsupported "method Name" "types.go:60:1")
+  (.unsupported "not translated (goose config): Name" "types.go:60:1")
 
 def decl376 : Decl :=
-  (.unsupported "method IsDir" "types.go:61:1")
+  (.unsupported "not translated (goose config): IsDir" "types.go:61:1")
 
 def decl377 : Decl :=
   (.unsupported "not translated (goose config): SameFile" "types.go:69:1")
@@ -1188,37 +1208,37 @@ def decl378 : Decl :=
   (.unsupported "type declaration" "types_unix.go:15:1")
 
 def decl379 : Decl :=
-  (.unsupported "method Size" "types_unix.go:23:1")
+  (.unsupported "not translated (goose config): Size" "types_unix.go:23:1")
 
 def decl380 : Decl :=
-  (.unsupported "method Mode" "types_unix.go:24:1")
+  (.unsupported "not translated (goose config): Mode" "types_unix.go:24:1")
 
 def decl381 : Decl :=
-  (.unsupported "method ModTime" "types_unix.go:25:1")
+  (.unsupported "not translated (goose config): ModTime" "types_unix.go:25:1")
 
 def decl382 : Decl :=
-  (.unsupported "method Sys" "types_unix.go:26:1")
+  (.unsupported "not translated (goose config): Sys" "types_unix.go:26:1")
 
 def decl383 : Decl :=
   (.unsupported "not translated (goose config): sameFile" "types_unix.go:28:1")
 
 def decl384 : Decl :=
-  (.unsupported "method blockUntilWaitable" "wait_waitid.go:21:1")
+  (.unsupported "not translated (goose config): blockUntilWaitable" "wait_waitid.go:21:1")
 
 def decl385 : Decl :=
   (.unsupported "var declaration" "zero_copy_linux.go:13:1")
 
 def decl386 : Decl :=
-  (.unsupported "method writeTo" "zero_copy_linux.go:18:1")
+  (.unsupported "not translated (goose config): writeTo" "zero_copy_linux.go:18:1")
 
 def decl387 : Decl :=
-  (.unsupported "method readFrom" "zero_copy_linux.go:42:1")
+  (.unsupported "not translated (goose config): readFrom" "zero_copy_linux.go:42:1")
 
 def decl388 : Decl :=
-  (.unsupported "method spliceToFile" "zero_copy_linux.go:59:1")
+  (.unsupported "not translated (goose config): spliceToFile" "zero_copy_linux.go:59:1")
 
 def decl389 : Decl :=
-  (.unsupported "method copyFileRange" "zero_copy_linux.go:89:1")
+  (.unsupported "not translated (goose config): copyFileRange" "zero_copy_linux.go:89:1")
 
 def decl390 : Decl :=
   (.unsupported "not translated (goose config): getPollFDAndNetwork" "zero_copy_linux.go:124:1")

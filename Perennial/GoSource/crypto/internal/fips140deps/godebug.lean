@@ -20,7 +20,7 @@ def decl1 : Decl :=
   (.unsupported "not translated (goose config): New" "godebug.go:13:1")
 
 def decl2 : Decl :=
-  (.unsupported "method Value" "godebug.go:17:1")
+  (.unsupported "not translated (goose config): Value" "godebug.go:17:1")
 
 def decl3 : Decl :=
   (.unsupported "not translated (goose config): Value" "godebug.go:21:1")

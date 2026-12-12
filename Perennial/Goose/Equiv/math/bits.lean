@@ -20,6 +20,9 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.math.bits.pkg
 
+theorem goose_LeadingZeros : Out.implOf (translateFunc src "LeadingZeros") [] = .ok LeadingZeros.impl := by
+  kernel_rfl
+
 theorem goose_LeadingZeros8 : Out.implOf (translateFunc src "LeadingZeros8") [] = .ok LeadingZeros8.impl := by
   kernel_rfl
 
@@ -32,7 +35,94 @@ theorem goose_LeadingZeros32 : Out.implOf (translateFunc src "LeadingZeros32") [
 theorem goose_LeadingZeros64 : Out.implOf (translateFunc src "LeadingZeros64") [] = .ok LeadingZeros64.impl := by
   kernel_rfl
 
+theorem goose_TrailingZeros : Out.implOf (translateFunc src "TrailingZeros") [] = .ok TrailingZeros.impl := by
+  kernel_rfl
+
+theorem goose_TrailingZeros8 : Out.implOf (translateFunc src "TrailingZeros8") [] = .ok TrailingZeros8.impl := by
+  kernel_rfl
+
+theorem goose_TrailingZeros16 : Out.implOf (translateFunc src "TrailingZeros16") [] = .ok TrailingZeros16.impl := by
+  kernel_rfl
+
+theorem goose_TrailingZeros32 : Out.implOf (translateFunc src "TrailingZeros32") [] = .ok TrailingZeros32.impl := by
+  kernel_rfl
+
+theorem goose_TrailingZeros64 : Out.implOf (translateFunc src "TrailingZeros64") [] = .ok TrailingZeros64.impl := by
+  kernel_rfl
+
+theorem goose_OnesCount : Out.implOf (translateFunc src "OnesCount") [] = .ok OnesCount.impl := by
+  kernel_rfl
+
+theorem goose_OnesCount8 : Out.implOf (translateFunc src "OnesCount8") [] = .ok OnesCount8.impl := by
+  kernel_rfl
+
+theorem goose_OnesCount16 : Out.implOf (translateFunc src "OnesCount16") [] = .ok OnesCount16.impl := by
+  kernel_rfl
+
+theorem goose_OnesCount32 : Out.implOf (translateFunc src "OnesCount32") [] = .ok OnesCount32.impl := by
+  kernel_rfl
+
+theorem goose_OnesCount64 : Out.implOf (translateFunc src "OnesCount64") [] = .ok OnesCount64.impl := by
+  kernel_rfl
+
+theorem goose_RotateLeft : Out.implOf (translateFunc src "RotateLeft") [] = .ok RotateLeft.impl := by
+  kernel_rfl
+
+theorem goose_RotateLeft8 : Out.implOf (translateFunc src "RotateLeft8") [] = .ok RotateLeft8.impl := by
+  kernel_rfl
+
+theorem goose_RotateLeft16 : Out.implOf (translateFunc src "RotateLeft16") [] = .ok RotateLeft16.impl := by
+  kernel_rfl
+
+theorem goose_RotateLeft32 : Out.implOf (translateFunc src "RotateLeft32") [] = .ok RotateLeft32.impl := by
+  kernel_rfl
+
+theorem goose_RotateLeft64 : Out.implOf (translateFunc src "RotateLeft64") [] = .ok RotateLeft64.impl := by
+  kernel_rfl
+
+theorem goose_Reverse : Out.implOf (translateFunc src "Reverse") [] = .ok Reverse.impl := by
+  kernel_rfl
+
+theorem goose_Reverse8 : Out.implOf (translateFunc src "Reverse8") [] = .ok Reverse8.impl := by
+  kernel_rfl
+
+theorem goose_Reverse16 : Out.implOf (translateFunc src "Reverse16") [] = .ok Reverse16.impl := by
+  kernel_rfl
+
+theorem goose_Reverse32 : Out.implOf (translateFunc src "Reverse32") [] = .ok Reverse32.impl := by
+  kernel_rfl
+
+theorem goose_Reverse64 : Out.implOf (translateFunc src "Reverse64") [] = .ok Reverse64.impl := by
+  kernel_rfl
+
+theorem goose_ReverseBytes : Out.implOf (translateFunc src "ReverseBytes") [] = .ok ReverseBytes.impl := by
+  kernel_rfl
+
 theorem goose_ReverseBytes16 : Out.implOf (translateFunc src "ReverseBytes16") [] = .ok ReverseBytes16.impl := by
+  kernel_rfl
+
+theorem goose_ReverseBytes32 : Out.implOf (translateFunc src "ReverseBytes32") [] = .ok ReverseBytes32.impl := by
+  kernel_rfl
+
+theorem goose_ReverseBytes64 : Out.implOf (translateFunc src "ReverseBytes64") [] = .ok ReverseBytes64.impl := by
+  kernel_rfl
+
+theorem goose_Len : Out.implOf (translateFunc src "Len") [] = .ok Len.impl := by
+  kernel_rfl
+
+theorem goose_Len8 : Out.implOf (translateFunc src "Len8") [] = .ok Len8.impl := by
+  kernel_rfl
+
+theorem goose_Len16 : Out.implOf (translateFunc src "Len16") [] = .ok Len16.impl := by
+  kernel_rfl
+
+theorem goose_Len32 : Out.implOf (translateFunc src "Len32") [] = .ok Len32.impl := by
+  kernel_rfl
+
+theorem goose_Len64 : Out.implOf (translateFunc src "Len64") [] = .ok Len64.impl := by
+  kernel_rfl
+
+theorem goose_Add : Out.implOf (translateFunc src "Add") [] = .ok Add.impl := by
   kernel_rfl
 
 theorem goose_Add32 : Out.implOf (translateFunc src "Add32") [] = .ok Add32.impl := by
@@ -41,13 +131,34 @@ theorem goose_Add32 : Out.implOf (translateFunc src "Add32") [] = .ok Add32.impl
 theorem goose_Add64 : Out.implOf (translateFunc src "Add64") [] = .ok Add64.impl := by
   kernel_rfl
 
+theorem goose_Sub : Out.implOf (translateFunc src "Sub") [] = .ok Sub.impl := by
+  kernel_rfl
+
 theorem goose_Sub32 : Out.implOf (translateFunc src "Sub32") [] = .ok Sub32.impl := by
   kernel_rfl
 
 theorem goose_Sub64 : Out.implOf (translateFunc src "Sub64") [] = .ok Sub64.impl := by
   kernel_rfl
 
+theorem goose_Mul : Out.implOf (translateFunc src "Mul") [] = .ok Mul.impl := by
+  kernel_rfl
+
 theorem goose_Mul32 : Out.implOf (translateFunc src "Mul32") [] = .ok Mul32.impl := by
+  kernel_rfl
+
+theorem goose_Mul64 : Out.implOf (translateFunc src "Mul64") [] = .ok Mul64.impl := by
+  kernel_rfl
+
+theorem goose_Div : Out.implOf (translateFunc src "Div") [] = .ok Div.impl := by
+  kernel_rfl
+
+theorem goose_Div32 : Out.implOf (translateFunc src "Div32") [] = .ok Div32.impl := by
+  kernel_rfl
+
+theorem goose_Div64 : Out.implOf (translateFunc src "Div64") [] = .ok Div64.impl := by
+  kernel_rfl
+
+theorem goose_Rem : Out.implOf (translateFunc src "Rem") [] = .ok Rem.impl := by
   kernel_rfl
 
 theorem goose_Rem32 : Out.implOf (translateFunc src "Rem32") [] = .ok Rem32.impl := by
@@ -56,44 +167,7 @@ theorem goose_Rem32 : Out.implOf (translateFunc src "Rem32") [] = .ok Rem32.impl
 theorem goose_Rem64 : Out.implOf (translateFunc src "Rem64") [] = .ok Rem64.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (37):
-* LeadingZeros: unsupported: a reference to a named constant
-* TrailingZeros: unsupported: a reference to a named constant
-* TrailingZeros8: unsupported: expression *ast.IndexExpr
-* TrailingZeros16: unsupported: expression *ast.IndexExpr
-* TrailingZeros32: unsupported: expression *ast.IndexExpr
-* TrailingZeros64: unsupported: expression *ast.IndexExpr
-* OnesCount: unsupported: a reference to a named constant
-* OnesCount8: unsupported: expression *ast.IndexExpr
-* OnesCount16: unsupported: expression *ast.IndexExpr
-* OnesCount32: unsupported: expression *ast.IndexExpr
-* OnesCount64: unsupported: a reference to a named constant
-* RotateLeft: unsupported: a reference to a named constant
-* RotateLeft8: unsupported: a reference to a named constant
-* RotateLeft16: unsupported: a reference to a named constant
-* RotateLeft32: unsupported: a reference to a named constant
-* RotateLeft64: unsupported: a reference to a named constant
-* Reverse: unsupported: a reference to a named constant
-* Reverse8: unsupported: expression *ast.IndexExpr
-* Reverse16: unsupported: expression *ast.IndexExpr
-* Reverse32: unsupported: a reference to a named constant
-* Reverse64: unsupported: a reference to a named constant
-* ReverseBytes: unsupported: a reference to a named constant
-* ReverseBytes32: unsupported: a reference to a named constant
-* ReverseBytes64: unsupported: a reference to a named constant
-* Len: unsupported: a reference to a named constant
-* Len8: unsupported: expression *ast.IndexExpr
-* Len16: unsupported: expression *ast.IndexExpr
-* Len32: unsupported: expression *ast.IndexExpr
-* Len64: unsupported: expression *ast.IndexExpr
-* Add: unsupported: a reference to a named constant
-* Sub: unsupported: a reference to a named constant
-* Mul: unsupported: a reference to a named constant
-* Mul64: unsupported: a reference to a named constant
-* Div: unsupported: a reference to a named constant
-* Div32: unsupported: a package-level variable
-* Div64: unsupported: a reference to a named constant
-* Rem: unsupported: a reference to a named constant
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.math.bits

@@ -23,7 +23,7 @@ def decl2 : Decl :=
   (.unsupported "var declaration" "accuracy_string.go:18:1")
 
 def decl3 : Decl :=
-  (.unsupported "method String" "accuracy_string.go:20:1")
+  (.unsupported "not translated (goose config): String" "accuracy_string.go:20:1")
 
 def decl4 : Decl :=
   (.unsupported "type declaration" "arith.go:19:1")
@@ -107,19 +107,19 @@ def decl30 : Decl :=
   (.unsupported "type declaration" "decimal.go:27:1")
 
 def decl31 : Decl :=
-  (.unsupported "method at" "decimal.go:33:1")
+  (.unsupported "not translated (goose config): at" "decimal.go:33:1")
 
 def decl32 : Decl :=
   (.unsupported "const declaration" "decimal.go:42:1")
 
 def decl33 : Decl :=
-  (.unsupported "method init" "decimal.go:55:1")
+  (.unsupported "not translated (goose config): init" "decimal.go:55:1")
 
 def decl34 : Decl :=
   (.unsupported "not translated (goose config): rsh" "decimal.go:104:1")
 
 def decl35 : Decl :=
-  (.unsupported "method String" "decimal.go:160:1")
+  (.unsupported "not translated (goose config): String" "decimal.go:160:1")
 
 def decl36 : Decl :=
   (.unsupported "not translated (goose config): appendZeros" "decimal.go:192:1")
@@ -128,13 +128,13 @@ def decl37 : Decl :=
   (.unsupported "not translated (goose config): shouldRoundUp" "decimal.go:202:1")
 
 def decl38 : Decl :=
-  (.unsupported "method round" "decimal.go:214:1")
+  (.unsupported "not translated (goose config): round" "decimal.go:214:1")
 
 def decl39 : Decl :=
-  (.unsupported "method roundUp" "decimal.go:226:1")
+  (.unsupported "not translated (goose config): roundUp" "decimal.go:226:1")
 
 def decl40 : Decl :=
-  (.unsupported "method roundDown" "decimal.go:251:1")
+  (.unsupported "not translated (goose config): roundDown" "decimal.go:251:1")
 
 def decl41 : Decl :=
   (.unsupported "not translated (goose config): trim" "decimal.go:261:1")
@@ -149,7 +149,7 @@ def decl44 : Decl :=
   (.unsupported "type declaration" "float.go:77:1")
 
 def decl45 : Decl :=
-  (.unsupported "method Error" "float.go:81:1")
+  (.unsupported "not translated (goose config): Error" "float.go:81:1")
 
 def decl46 : Decl :=
   (.unsupported "not translated (goose config): NewFloat" "float.go:88:1")
@@ -176,85 +176,85 @@ def decl53 : Decl :=
   (.unsupported "const declaration" "float.go:151:1")
 
 def decl54 : Decl :=
-  (.unsupported "method SetPrec" "float.go:164:1")
+  (.unsupported "not translated (goose config): SetPrec" "float.go:164:1")
 
 def decl55 : Decl :=
   (.unsupported "not translated (goose config): makeAcc" "float.go:190:1")
 
 def decl56 : Decl :=
-  (.unsupported "method SetMode" "float.go:200:1")
+  (.unsupported "not translated (goose config): SetMode" "float.go:200:1")
 
 def decl57 : Decl :=
-  (.unsupported "method Prec" "float.go:208:1")
+  (.unsupported "not translated (goose config): Prec" "float.go:208:1")
 
 def decl58 : Decl :=
-  (.unsupported "method MinPrec" "float.go:215:1")
+  (.unsupported "not translated (goose config): MinPrec" "float.go:215:1")
 
 def decl59 : Decl :=
-  (.unsupported "method Mode" "float.go:223:1")
+  (.unsupported "not translated (goose config): Mode" "float.go:223:1")
 
 def decl60 : Decl :=
-  (.unsupported "method Acc" "float.go:230:1")
+  (.unsupported "not translated (goose config): Acc" "float.go:230:1")
 
 def decl61 : Decl :=
-  (.unsupported "method Sign" "float.go:238:1")
+  (.unsupported "not translated (goose config): Sign" "float.go:238:1")
 
 def decl62 : Decl :=
-  (.unsupported "method MantExp" "float.go:266:1")
+  (.unsupported "not translated (goose config): MantExp" "float.go:266:1")
 
 def decl63 : Decl :=
-  (.unsupported "method setExpAndRound" "float.go:282:1")
+  (.unsupported "not translated (goose config): setExpAndRound" "float.go:282:1")
 
 def decl64 : Decl :=
-  (.unsupported "method SetMantExp" "float.go:319:1")
+  (.unsupported "not translated (goose config): SetMantExp" "float.go:319:1")
 
 def decl65 : Decl :=
-  (.unsupported "method Signbit" "float.go:334:1")
+  (.unsupported "not translated (goose config): Signbit" "float.go:334:1")
 
 def decl66 : Decl :=
-  (.unsupported "method IsInf" "float.go:339:1")
+  (.unsupported "not translated (goose config): IsInf" "float.go:339:1")
 
 def decl67 : Decl :=
-  (.unsupported "method IsInt" "float.go:345:1")
+  (.unsupported "not translated (goose config): IsInt" "float.go:345:1")
 
 def decl68 : Decl :=
-  (.unsupported "method validate" "float.go:362:1")
+  (.unsupported "not translated (goose config): validate" "float.go:362:1")
 
 def decl69 : Decl :=
-  (.unsupported "method validate0" "float.go:372:1")
+  (.unsupported "not translated (goose config): validate0" "float.go:372:1")
 
 def decl70 : Decl :=
-  (.unsupported "method round" "float.go:398:1")
+  (.unsupported "not translated (goose config): round" "float.go:398:1")
 
 def decl71 : Decl :=
-  (.unsupported "method setBits64" "float.go:507:1")
+  (.unsupported "not translated (goose config): setBits64" "float.go:507:1")
 
 def decl72 : Decl :=
-  (.unsupported "method SetUint64" "float.go:531:1")
+  (.unsupported "not translated (goose config): SetUint64" "float.go:531:1")
 
 def decl73 : Decl :=
-  (.unsupported "method SetInt64" "float.go:538:1")
+  (.unsupported "not translated (goose config): SetInt64" "float.go:538:1")
 
 def decl74 : Decl :=
-  (.unsupported "method SetFloat64" "float.go:551:1")
+  (.unsupported "not translated (goose config): SetFloat64" "float.go:551:1")
 
 def decl75 : Decl :=
   (.unsupported "not translated (goose config): fnorm" "float.go:582:1")
 
 def decl76 : Decl :=
-  (.unsupported "method SetInt" "float.go:599:1")
+  (.unsupported "not translated (goose config): SetInt" "float.go:599:1")
 
 def decl77 : Decl :=
-  (.unsupported "method SetRat" "float.go:623:1")
+  (.unsupported "not translated (goose config): SetRat" "float.go:623:1")
 
 def decl78 : Decl :=
-  (.unsupported "method SetInf" "float.go:640:1")
+  (.unsupported "not translated (goose config): SetInf" "float.go:640:1")
 
 def decl79 : Decl :=
-  (.unsupported "method Set" "float.go:653:1")
+  (.unsupported "not translated (goose config): Set" "float.go:653:1")
 
 def decl80 : Decl :=
-  (.unsupported "method Copy" "float.go:676:1")
+  (.unsupported "not translated (goose config): Copy" "float.go:676:1")
 
 def decl81 : Decl :=
   (.unsupported "not translated (goose config): msb32" "float.go:695:1")
@@ -263,82 +263,82 @@ def decl82 : Decl :=
   (.unsupported "not translated (goose config): msb64" "float.go:713:1")
 
 def decl83 : Decl :=
-  (.unsupported "method Uint64" "float.go:739:1")
+  (.unsupported "not translated (goose config): Uint64" "float.go:739:1")
 
 def decl84 : Decl :=
-  (.unsupported "method Int64" "float.go:784:1")
+  (.unsupported "not translated (goose config): Int64" "float.go:784:1")
 
 def decl85 : Decl :=
-  (.unsupported "method Float32" "float.go:839:1")
+  (.unsupported "not translated (goose config): Float32" "float.go:839:1")
 
 def decl86 : Decl :=
-  (.unsupported "method Float64" "float.go:959:1")
+  (.unsupported "not translated (goose config): Float64" "float.go:959:1")
 
 def decl87 : Decl :=
-  (.unsupported "method Int" "float.go:1080:1")
+  (.unsupported "not translated (goose config): Int" "float.go:1080:1")
 
 def decl88 : Decl :=
-  (.unsupported "method Rat" "float.go:1136:1")
+  (.unsupported "not translated (goose config): Rat" "float.go:1136:1")
 
 def decl89 : Decl :=
-  (.unsupported "method Abs" "float.go:1180:1")
+  (.unsupported "not translated (goose config): Abs" "float.go:1180:1")
 
 def decl90 : Decl :=
-  (.unsupported "method Neg" "float.go:1188:1")
+  (.unsupported "not translated (goose config): Neg" "float.go:1188:1")
 
 def decl91 : Decl :=
   (.unsupported "not translated (goose config): validateBinaryOperands" "float.go:1194:1")
 
 def decl92 : Decl :=
-  (.unsupported "method uadd" "float.go:1210:1")
+  (.unsupported "not translated (goose config): uadd" "float.go:1210:1")
 
 def decl93 : Decl :=
-  (.unsupported "method usub" "float.go:1264:1")
+  (.unsupported "not translated (goose config): usub" "float.go:1264:1")
 
 def decl94 : Decl :=
-  (.unsupported "method umul" "float.go:1317:1")
+  (.unsupported "not translated (goose config): umul" "float.go:1317:1")
 
 def decl95 : Decl :=
-  (.unsupported "method uquo" "float.go:1340:1")
+  (.unsupported "not translated (goose config): uquo" "float.go:1340:1")
 
 def decl96 : Decl :=
-  (.unsupported "method ucmp" "float.go:1387:1")
+  (.unsupported "not translated (goose config): ucmp" "float.go:1387:1")
 
 def decl97 : Decl :=
-  (.unsupported "method Add" "float.go:1449:1")
+  (.unsupported "not translated (goose config): Add" "float.go:1449:1")
 
 def decl98 : Decl :=
-  (.unsupported "method Sub" "float.go:1523:1")
+  (.unsupported "not translated (goose config): Sub" "float.go:1523:1")
 
 def decl99 : Decl :=
-  (.unsupported "method Mul" "float.go:1590:1")
+  (.unsupported "not translated (goose config): Mul" "float.go:1590:1")
 
 def decl100 : Decl :=
-  (.unsupported "method Quo" "float.go:1635:1")
+  (.unsupported "not translated (goose config): Quo" "float.go:1635:1")
 
 def decl101 : Decl :=
-  (.unsupported "method Cmp" "float.go:1680:1")
+  (.unsupported "not translated (goose config): Cmp" "float.go:1680:1")
 
 def decl102 : Decl :=
-  (.unsupported "method ord" "float.go:1714:1")
+  (.unsupported "not translated (goose config): ord" "float.go:1714:1")
 
 def decl103 : Decl :=
   (.unsupported "var declaration" "floatconv.go:15:1")
 
 def decl104 : Decl :=
-  (.unsupported "method SetString" "floatconv.go:22:1")
+  (.unsupported "not translated (goose config): SetString" "floatconv.go:22:1")
 
 def decl105 : Decl :=
-  (.unsupported "method scan" "floatconv.go:33:1")
+  (.unsupported "not translated (goose config): scan" "floatconv.go:33:1")
 
 def decl106 : Decl :=
   (.unsupported "var declaration" "floatconv.go:156:1")
 
 def decl107 : Decl :=
-  (.unsupported "method pow5" "floatconv.go:189:1")
+  (.unsupported "not translated (goose config): pow5" "floatconv.go:189:1")
 
 def decl108 : Decl :=
-  (.unsupported "method Parse" "floatconv.go:259:1")
+  (.unsupported "not translated (goose config): Parse" "floatconv.go:259:1")
 
 def decl109 : Decl :=
   (.unsupported "not translated (goose config): ParseFloat" "floatconv.go:287:1")
@@ -347,34 +347,34 @@ def decl110 : Decl :=
   (.unsupported "var declaration" "floatconv.go:291:1")
 
 def decl111 : Decl :=
-  (.unsupported "method Scan" "floatconv.go:298:1")
+  (.unsupported "not translated (goose config): Scan" "floatconv.go:298:1")
 
 def decl112 : Decl :=
   (.unsupported "const declaration" "floatmarsh.go:16:1")
 
 def decl113 : Decl :=
-  (.unsupported "method GobEncode" "floatmarsh.go:21:1")
+  (.unsupported "not translated (goose config): GobEncode" "floatmarsh.go:21:1")
 
 def decl114 : Decl :=
-  (.unsupported "method GobDecode" "floatmarsh.go:65:1")
+  (.unsupported "not translated (goose config): GobDecode" "floatmarsh.go:65:1")
 
 def decl115 : Decl :=
-  (.unsupported "method AppendText" "floatmarsh.go:112:1")
+  (.unsupported "not translated (goose config): AppendText" "floatmarsh.go:112:1")
 
 def decl116 : Decl :=
-  (.unsupported "method MarshalText" "floatmarsh.go:122:1")
+  (.unsupported "not translated (goose config): MarshalText" "floatmarsh.go:122:1")
 
 def decl117 : Decl :=
-  (.unsupported "method UnmarshalText" "floatmarsh.go:130:1")
+  (.unsupported "not translated (goose config): UnmarshalText" "floatmarsh.go:130:1")
 
 def decl118 : Decl :=
-  (.unsupported "method Text" "ftoa.go:47:1")
+  (.unsupported "not translated (goose config): Text" "ftoa.go:47:1")
 
 def decl119 : Decl :=
-  (.unsupported "method String" "ftoa.go:57:1")
+  (.unsupported "not translated (goose config): String" "ftoa.go:57:1")
 
 def decl120 : Decl :=
-  (.unsupported "method Append" "ftoa.go:63:1")
+  (.unsupported "not translated (goose config): Append" "ftoa.go:63:1")
 
 def decl121 : Decl :=
   (.unsupported "not translated (goose config): roundShortest" "ftoa.go:169:1")
@@ -386,19 +386,19 @@ def decl123 : Decl :=
   (.unsupported "not translated (goose config): fmtF" "ftoa.go:288:1")
 
 def decl124 : Decl :=
-  (.unsupported "method fmtB" "ftoa.go:318:1")
+  (.unsupported "not translated (goose config): fmtB" "ftoa.go:318:1")
 
 def decl125 : Decl :=
-  (.unsupported "method fmtX" "ftoa.go:352:1")
+  (.unsupported "not translated (goose config): fmtX" "ftoa.go:352:1")
 
 def decl126 : Decl :=
-  (.unsupported "method fmtP" "ftoa.go:419:1")
+  (.unsupported "not translated (goose config): fmtP" "ftoa.go:419:1")
 
 def decl127 : Decl :=
   (.unsupported "var declaration" "ftoa.go:447:1")
 
 def decl128 : Decl :=
-  (.unsupported "method Format" "ftoa.go:458:1")
+  (.unsupported "not translated (goose config): Format" "ftoa.go:458:1")
 
 def decl129 : Decl :=
   (.unsupported "type declaration" "int.go:33:1")
@@ -407,88 +407,90 @@ def decl130 : Decl :=
   (.unsupported "var declaration" "int.go:38:1")
 
 def decl131 : Decl :=
-  (.unsupported "method Sign" "int.go:44:1")
+  (.unsupported "not translated (goose config): Sign" "int.go:44:1")
 
 def decl132 : Decl :=
-  (.unsupported "method SetInt64" "int.go:58:1")
+  (.unsupported "not translated (goose config): SetInt64" "int.go:58:1")
 
 def decl133 : Decl :=
-  (.unsupported "method SetUint64" "int.go:70:1")
+  (.unsupported "not translated (goose config): SetUint64" "int.go:70:1")
 
 def decl134 : Decl :=
   (.func {
   name := "NewInt"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.basic .int64) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
   body := (some [
-(.define [(.ident "u" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "x" (.localVar false) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
-(.ifS none (.binary .lss (.ident "x" (.localVar false) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "u" (.localVar false) { ty := (.basic .uint64), mode := .variable })] [(.unary .neg (.ident "u" (.localVar false) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .value })])] none),
-(.varDecl [(.varSpec [(.ident "abs" (.localVar true) { ty := (.slice (.named "math/big" "Word" [])), mode := .novalue })] [])]),
-(.ifS none (.binary .eql (.ident "x" (.localVar false) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [] (some (.ifS none (.binary .land (.binary .eql (.ident "_W" (.const "math/big" (.basic .untypedInt) (.int (64))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) (.binary .neq (.binary .shr (.ident "u" (.localVar false) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "abs" (.localVar false) { ty := (.slice (.named "math/big" "Word" [])), mode := .variable })] [(.unsupported "expression *ast.CompositeLit" { ty := (.slice (.named "math/big" "Word" [])), mode := .value })])] (some (.block [
-(.assign [(.ident "abs" (.localVar false) { ty := (.slice (.named "math/big" "Word" [])), mode := .variable })] [(.unsupported "expression *ast.CompositeLit" { ty := (.slice (.named "math/big" "Word" [])), mode := .value })])]))))),
-(.ret [(.unary .addr (.unsupported "expression *ast.CompositeLit" { ty := (.named "math/big" "Int" []), mode := .value }) { ty := (.pointer (.named "math/big" "Int" [])), mode := .value })])])
+(.define [(.ident "u" (.localVar true 0) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "x" (.localVar false 1) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
+(.ifS none (.binary .lss (.ident "x" (.localVar false 1) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "u" (.localVar false 0) { ty := (.basic .uint64), mode := .variable })] [(.unary .neg (.ident "u" (.localVar false 0) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .value })])] none),
+(.varDecl [(.varSpec [(.ident "abs" (.localVar true 2) { ty := (.slice (.named "math/big" "Word" [])), mode := .novalue })] [])]),
+(.ifS none (.binary .eql (.ident "x" (.localVar false 1) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [] (some (.ifS none (.binary .land (.binary .eql (.ident "_W" (.const "math/big" (.basic .untypedInt) (.int (64))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) true true { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) (.binary .neq (.binary .shr (.ident "u" (.localVar false 0) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) false true { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "abs" (.localVar false 2) { ty := (.slice (.named "math/big" "Word" [])), mode := .variable })] [(.compositeLit true [(.val (.call (.typeExpr { ty := (.named "math/big" "Word" []), mode := .typexpr }) [(.ident "u" (.localVar false 0) { ty := (.basic .uint64), mode := .variable })] false { ty := (.named "math/big" "Word" []), mode := .value })), (.val (.call (.typeExpr { ty := (.named "math/big" "Word" []), mode := .typexpr }) [(.binary .shr (.ident "u" (.localVar false 0) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) false true { ty := (.basic .uint64), mode := .value })] false { ty := (.named "math/big" "Word" []), mode := .value }))] { ty := (.slice (.named "math/big" "Word" [])), mode := .value })])] (some (.block [
+(.assign [(.ident "abs" (.localVar false 2) { ty := (.slice (.named "math/big" "Word" [])), mode := .variable })] [(.compositeLit true [(.val (.call (.typeExpr { ty := (.named "math/big" "Word" []), mode := .typexpr }) [(.ident "u" (.localVar false 0) { ty := (.basic .uint64), mode := .variable })] false { ty := (.named "math/big" "Word" []), mode := .value }))] { ty := (.slice (.named "math/big" "Word" [])), mode := .value })])]))))),
+(.ret [(.unary .addr (.compositeLit true [(.kv (.ident "neg" .field { ty := (.basic .bool), mode := .novalue }) (.binary .lss (.ident "x" (.localVar false 1) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })), (.kv (.ident "abs" .field { ty := (.named "math/big" "nat" []), mode := .novalue }) (.ident "abs" (.localVar false 2) { ty := (.slice (.named "math/big" "Word" [])), mode := .variable }))] { ty := (.named "math/big" "Int" []), mode := .value }) { ty := (.pointer (.named "math/big" "Int" [])), mode := .value })])])
   pos := "int.go:77:1" })
 
 def decl135 : Decl :=
-  (.unsupported "method Set" "int.go:95:1")
+  (.unsupported "not translated (goose config): Set" "int.go:95:1")
 
 def decl136 : Decl :=
-  (.unsupported "method Bits" "int.go:108:1")
+  (.unsupported "not translated (goose config): Bits" "int.go:108:1")
 
 def decl137 : Decl :=
-  (.unsupported "method SetBits" "int.go:120:1")
+  (.unsupported "not translated (goose config): SetBits" "int.go:120:1")
 
 def decl138 : Decl :=
-  (.unsupported "method Abs" "int.go:127:1")
+  (.unsupported "not translated (goose config): Abs" "int.go:127:1")
 
 def decl139 : Decl :=
-  (.unsupported "method Neg" "int.go:134:1")
+  (.unsupported "not translated (goose config): Neg" "int.go:134:1")
 
 def decl140 : Decl :=
-  (.unsupported "method Add" "int.go:141:1")
+  (.unsupported "not translated (goose config): Add" "int.go:141:1")
 
 def decl141 : Decl :=
-  (.unsupported "method Sub" "int.go:162:1")
+  (.unsupported "not translated (goose config): Sub" "int.go:162:1")
 
 def decl142 : Decl :=
-  (.unsupported "method Mul" "int.go:183:1")
+  (.unsupported "not translated (goose config): Mul" "int.go:183:1")
 
 def decl143 : Decl :=
-  (.unsupported "method mul" "int.go:191:1")
+  (.unsupported "not translated (goose config): mul" "int.go:191:1")
 
 def decl144 : Decl :=
-  (.unsupported "method MulRange" "int.go:208:1")
+  (.unsupported "not translated (goose config): MulRange" "int.go:208:1")
 
 def decl145 : Decl :=
-  (.unsupported "method Binomial" "int.go:229:1")
+  (.unsupported "not translated (goose config): Binomial" "int.go:229:1")
 
 def decl146 : Decl :=
-  (.unsupported "method Quo" "int.go:273:1")
+  (.unsupported "not translated (goose config): Quo" "int.go:273:1")
 
 def decl147 : Decl :=
-  (.unsupported "method Rem" "int.go:282:1")
+  (.unsupported "not translated (goose config): Rem" "int.go:282:1")
 
 def decl148 : Decl :=
-  (.unsupported "method QuoRem" "int.go:299:1")
+  (.unsupported "not translated (goose config): QuoRem" "int.go:299:1")
 
 def decl149 : Decl :=
-  (.unsupported "method Div" "int.go:308:1")
+  (.unsupported "not translated (goose config): Div" "int.go:308:1")
 
 def decl150 : Decl :=
-  (.unsupported "method Mod" "int.go:325:1")
+  (.unsupported "not translated (goose config): Mod" "int.go:325:1")
 
 def decl151 : Decl :=
-  (.unsupported "method DivMod" "int.go:356:1")
+  (.unsupported "not translated (goose config): DivMod" "int.go:356:1")
 
 def decl152 : Decl :=
-  (.unsupported "method Cmp" "int.go:378:1")
+  (.unsupported "not translated (goose config): Cmp" "int.go:378:1")
 
 def decl153 : Decl :=
-  (.unsupported "method CmpAbs" "int.go:403:1")
+  (.unsupported "not translated (goose config): CmpAbs" "int.go:403:1")
 
 def decl154 : Decl :=
   (.unsupported "not translated (goose config): low32" "int.go:408:1")
@@ -496,66 +498,81 @@ def decl154 : Decl :=
 def decl155 : Decl :=
   (.func {
   name := "low64"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "x", ty := (.named "math/big" "nat" []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
-(.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.named "math/big" "nat" [])] false [(.basic .int)]), mode := .builtin }) [(.ident "x" (.localVar false) { ty := (.named "math/big" "nat" []), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.named "math/big" "nat" [])] false [(.basic .int)]), mode := .builtin }) [(.ident "x" (.localVar false 3) { ty := (.named "math/big" "nat" []), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) })])] none),
-(.define [(.ident "v" (.localVar true) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.unsupported "expression *ast.IndexExpr" { ty := (.named "math/big" "Word" []), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
-(.ifS none (.binary .land (.binary .eql (.ident "_W" (.const "math/big" (.basic .untypedInt) (.int (64))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) (.binary .gtr (.call (.ident "len" (.builtin "len") { ty := (.func [(.named "math/big" "nat" [])] false [(.basic .int)]), mode := .builtin }) [(.ident "x" (.localVar false) { ty := (.named "math/big" "nat" []), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) { ty := (.basic .untypedBool), mode := .value }) { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.binary .or (.binary .shl (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.unsupported "expression *ast.IndexExpr" { ty := (.named "math/big" "Word" []), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) { ty := (.basic .uint64), mode := .value }) (.ident "v" (.localVar false) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .value })])] none),
-(.ret [(.ident "v" (.localVar false) { ty := (.basic .uint64), mode := .variable })])])
+(.define [(.ident "v" (.localVar true 4) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.index (.ident "x" (.localVar false 3) { ty := (.named "math/big" "nat" []), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.named "math/big" "Word" []), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
+(.ifS none (.binary .land (.binary .eql (.ident "_W" (.const "math/big" (.basic .untypedInt) (.int (64))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) true true { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) (.binary .gtr (.call (.ident "len" (.builtin "len") { ty := (.func [(.named "math/big" "nat" [])] false [(.basic .int)]), mode := .builtin }) [(.ident "x" (.localVar false 3) { ty := (.named "math/big" "nat" []), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.binary .or (.binary .shl (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.index (.ident "x" (.localVar false 3) { ty := (.named "math/big" "nat" []), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) { ty := (.named "math/big" "Word" []), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) false true { ty := (.basic .uint64), mode := .value }) (.ident "v" (.localVar false 4) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value })])] none),
+(.ret [(.ident "v" (.localVar false 4) { ty := (.basic .uint64), mode := .variable })])])
   pos := "int.go:416:1" })
 
 def decl156 : Decl :=
-  (.unsupported "method Int64" "int.go:429:1")
+  (.func {
+  name := "Int64"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := (some [
+(.define [(.ident "v" (.localVar true 5) { ty := (.basic .int64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.call (.ident "low64" (.func "math/big" []) { ty := (.func [(.named "math/big" "nat" [])] false [(.basic .uint64)]), mode := .value }) [(.fieldSel (.ident "x" (.localVar false 6) { ty := (.pointer (.named "math/big" "Int" [])), mode := .variable }) "abs" { kind := .fieldVal, recv := (.pointer (.named "math/big" "Int" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "math/big" "nat" []), mode := .variable })] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int64), mode := .value })]),
+(.ifS none (.fieldSel (.ident "x" (.localVar false 6) { ty := (.pointer (.named "math/big" "Int" [])), mode := .variable }) "neg" { kind := .fieldVal, recv := (.pointer (.named "math/big" "Int" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) [
+(.assign [(.ident "v" (.localVar false 5) { ty := (.basic .int64), mode := .variable })] [(.unary .neg (.ident "v" (.localVar false 5) { ty := (.basic .int64), mode := .variable }) { ty := (.basic .int64), mode := .value })])] none),
+(.ret [(.ident "v" (.localVar false 5) { ty := (.basic .int64), mode := .variable })])])
+  pos := "int.go:429:1" })
 
 def decl157 : Decl :=
-  (.unsupported "method Uint64" "int.go:439:1")
+  (.unsupported "not translated (goose config): Uint64" "int.go:439:1")
 
 def decl158 : Decl :=
-  (.unsupported "method IsInt64" "int.go:444:1")
+  (.unsupported "not translated (goose config): IsInt64" "int.go:444:1")
 
 def decl159 : Decl :=
-  (.unsupported "method IsUint64" "int.go:453:1")
+  (.unsupported "not translated (goose config): IsUint64" "int.go:453:1")
 
 def decl160 : Decl :=
-  (.unsupported "method Float64" "int.go:459:1")
+  (.unsupported "not translated (goose config): Float64" "int.go:459:1")
 
 def decl161 : Decl :=
-  (.unsupported "method SetString" "int.go:499:1")
+  (.unsupported "not translated (goose config): SetString" "int.go:499:1")
 
 def decl162 : Decl :=
-  (.unsupported "method setFromScanner" "int.go:505:1")
+  (.unsupported "not translated (goose config): setFromScanner" "int.go:505:1")
 
 def decl163 : Decl :=
-  (.unsupported "method SetBytes" "int.go:518:1")
+  (.unsupported "not translated (goose config): SetBytes" "int.go:518:1")
 
 def decl164 : Decl :=
-  (.unsupported "method Bytes" "int.go:527:1")
+  (.unsupported "not translated (goose config): Bytes" "int.go:527:1")
 
 def decl165 : Decl :=
-  (.unsupported "method FillBytes" "int.go:539:1")
+  (.unsupported "not translated (goose config): FillBytes" "int.go:539:1")
 
 def decl166 : Decl :=
-  (.unsupported "method BitLen" "int.go:548:1")
+  (.unsupported "not translated (goose config): BitLen" "int.go:548:1")
 
 def decl167 : Decl :=
-  (.unsupported "method TrailingZeroBits" "int.go:557:1")
+  (.unsupported "not translated (goose config): TrailingZeroBits" "int.go:557:1")
 
 def decl168 : Decl :=
-  (.unsupported "method Exp" "int.go:567:1")
+  (.unsupported "not translated (goose config): Exp" "int.go:567:1")
 
 def decl169 : Decl :=
-  (.unsupported "method expSlow" "int.go:571:1")
+  (.unsupported "not translated (goose config): expSlow" "int.go:571:1")
 
 def decl170 : Decl :=
-  (.unsupported "method exp" "int.go:575:1")
+  (.unsupported "not translated (goose config): exp" "int.go:575:1")
 
 def decl171 : Decl :=
-  (.unsupported "method GCD" "int.go:621:1")
+  (.unsupported "not translated (goose config): GCD" "int.go:621:1")
 
 def decl172 : Decl :=
   (.unsupported "not translated (goose config): lehmerSimulate" "int.go:664:1")
@@ -570,70 +587,70 @@ def decl175 : Decl :=
   (.unsupported "not translated (goose config): euclidUpdate" "int.go:736:1")
 
 def decl176 : Decl :=
-  (.unsupported "method lehmerGCD" "int.go:759:1")
+  (.unsupported "not translated (goose config): lehmerGCD" "int.go:759:1")
 
 def decl177 : Decl :=
-  (.unsupported "method Rand" "int.go:874:1")
+  (.unsupported "not translated (goose config): Rand" "int.go:874:1")
 
 def decl178 : Decl :=
-  (.unsupported "method ModInverse" "int.go:890:1")
+  (.unsupported "not translated (goose config): ModInverse" "int.go:890:1")
 
 def decl179 : Decl :=
-  (.unsupported "method modInverse" "int.go:918:1")
+  (.unsupported "not translated (goose config): modInverse" "int.go:918:1")
 
 def decl180 : Decl :=
   (.unsupported "not translated (goose config): Jacobi" "int.go:925:1")
 
 def decl181 : Decl :=
-  (.unsupported "method modSqrt3Mod4Prime" "int.go:986:1")
+  (.unsupported "not translated (goose config): modSqrt3Mod4Prime" "int.go:986:1")
 
 def decl182 : Decl :=
-  (.unsupported "method modSqrt5Mod8Prime" "int.go:1001:1")
+  (.unsupported "not translated (goose config): modSqrt5Mod8Prime" "int.go:1001:1")
 
 def decl183 : Decl :=
-  (.unsupported "method modSqrtTonelliShanks" "int.go:1021:1")
+  (.unsupported "not translated (goose config): modSqrtTonelliShanks" "int.go:1021:1")
 
 def decl184 : Decl :=
-  (.unsupported "method ModSqrt" "int.go:1072:1")
+  (.unsupported "not translated (goose config): ModSqrt" "int.go:1072:1")
 
 def decl185 : Decl :=
-  (.unsupported "method Lsh" "int.go:1099:1")
+  (.unsupported "not translated (goose config): Lsh" "int.go:1099:1")
 
 def decl186 : Decl :=
-  (.unsupported "method Rsh" "int.go:1106:1")
+  (.unsupported "not translated (goose config): Rsh" "int.go:1106:1")
 
 def decl187 : Decl :=
-  (.unsupported "method Bit" "int.go:1123:1")
+  (.unsupported "not translated (goose config): Bit" "int.go:1123:1")
 
 def decl188 : Decl :=
-  (.unsupported "method SetBit" "int.go:1147:1")
+  (.unsupported "not translated (goose config): SetBit" "int.go:1147:1")
 
 def decl189 : Decl :=
-  (.unsupported "method And" "int.go:1164:1")
+  (.unsupported "not translated (goose config): And" "int.go:1164:1")
 
 def decl190 : Decl :=
-  (.unsupported "method AndNot" "int.go:1194:1")
+  (.unsupported "not translated (goose config): AndNot" "int.go:1194:1")
 
 def decl191 : Decl :=
-  (.unsupported "method Or" "int.go:1227:1")
+  (.unsupported "not translated (goose config): Or" "int.go:1227:1")
 
 def decl192 : Decl :=
-  (.unsupported "method Xor" "int.go:1257:1")
+  (.unsupported "not translated (goose config): Xor" "int.go:1257:1")
 
 def decl193 : Decl :=
-  (.unsupported "method Not" "int.go:1287:1")
+  (.unsupported "not translated (goose config): Not" "int.go:1287:1")
 
 def decl194 : Decl :=
-  (.unsupported "method Sqrt" "int.go:1303:1")
+  (.unsupported "not translated (goose config): Sqrt" "int.go:1303:1")
 
 def decl195 : Decl :=
-  (.unsupported "method Text" "intconv.go:21:1")
+  (.unsupported "not translated (goose config): Text" "intconv.go:21:1")
 
 def decl196 : Decl :=
-  (.unsupported "method Append" "intconv.go:30:1")
+  (.unsupported "not translated (goose config): Append" "intconv.go:30:1")
 
 def decl197 : Decl :=
-  (.unsupported "method String" "intconv.go:39:1")
+  (.unsupported "not translated (goose config): String" "intconv.go:39:1")
 
 def decl198 : Decl :=
   (.unsupported "not translated (goose config): writeMultiple" "intconv.go:44:1")
@@ -642,10 +659,10 @@ def decl199 : Decl :=
   (.unsupported "var declaration" "intconv.go:53:1")
 
 def decl200 : Decl :=
-  (.unsupported "method Format" "intconv.go:66:1")
+  (.unsupported "not translated (goose config): Format" "intconv.go:66:1")
 
 def decl201 : Decl :=
-  (.unsupported "method scan" "intconv.go:180:1")
+  (.unsupported "not translated (goose config): scan" "intconv.go:180:1")
 
 def decl202 : Decl :=
   (.unsupported "not translated (goose config): scanSign" "intconv.go:197:1")
@@ -654,40 +671,40 @@ def decl203 : Decl :=
   (.unsupported "type declaration" "intconv.go:215:1")
 
 def decl204 : Decl :=
-  (.unsupported "method ReadByte" "intconv.go:219:1")
+  (.unsupported "not translated (goose config): ReadByte" "intconv.go:219:1")
 
 def decl205 : Decl :=
-  (.unsupported "method UnreadByte" "intconv.go:227:1")
+  (.unsupported "not translated (goose config): UnreadByte" "intconv.go:227:1")
 
 def decl206 : Decl :=
   (.unsupported "var declaration" "intconv.go:231:1")
 
 def decl207 : Decl :=
-  (.unsupported "method Scan" "intconv.go:236:1")
+  (.unsupported "not translated (goose config): Scan" "intconv.go:236:1")
 
 def decl208 : Decl :=
   (.unsupported "const declaration" "intmarsh.go:15:1")
 
 def decl209 : Decl :=
-  (.unsupported "method GobEncode" "intmarsh.go:18:1")
+  (.unsupported "not translated (goose config): GobEncode" "intmarsh.go:18:1")
 
 def decl210 : Decl :=
-  (.unsupported "method GobDecode" "intmarsh.go:33:1")
+  (.unsupported "not translated (goose config): GobDecode" "intmarsh.go:33:1")
 
 def decl211 : Decl :=
-  (.unsupported "method AppendText" "intmarsh.go:49:1")
+  (.unsupported "not translated (goose config): AppendText" "intmarsh.go:49:1")
 
 def decl212 : Decl :=
-  (.unsupported "method MarshalText" "intmarsh.go:54:1")
+  (.unsupported "not translated (goose config): MarshalText" "intmarsh.go:54:1")
 
 def decl213 : Decl :=
-  (.unsupported "method UnmarshalText" "intmarsh.go:59:1")
+  (.unsupported "not translated (goose config): UnmarshalText" "intmarsh.go:59:1")
 
 def decl214 : Decl :=
-  (.unsupported "method MarshalJSON" "intmarsh.go:71:1")
+  (.unsupported "not translated (goose config): MarshalJSON" "intmarsh.go:71:1")
 
 def decl215 : Decl :=
-  (.unsupported "method UnmarshalJSON" "intmarsh.go:79:1")
+  (.unsupported "not translated (goose config): UnmarshalJSON" "intmarsh.go:79:1")
 
 def decl216 : Decl :=
   (.unsupported "type declaration" "nat.go:35:1")
@@ -696,34 +713,34 @@ def decl217 : Decl :=
   (.unsupported "var declaration" "nat.go:37:1")
 
 def decl218 : Decl :=
-  (.unsupported "method String" "nat.go:44:1")
+  (.unsupported "not translated (goose config): String" "nat.go:44:1")
 
 def decl219 : Decl :=
-  (.unsupported "method norm" "nat.go:48:1")
+  (.unsupported "not translated (goose config): norm" "nat.go:48:1")
 
 def decl220 : Decl :=
-  (.unsupported "method make" "nat.go:56:1")
+  (.unsupported "not translated (goose config): make" "nat.go:56:1")
 
 def decl221 : Decl :=
-  (.unsupported "method setWord" "nat.go:70:1")
+  (.unsupported "not translated (goose config): setWord" "nat.go:70:1")
 
 def decl222 : Decl :=
-  (.unsupported "method setUint64" "nat.go:79:1")
+  (.unsupported "not translated (goose config): setUint64" "nat.go:79:1")
 
 def decl223 : Decl :=
-  (.unsupported "method set" "nat.go:91:1")
+  (.unsupported "not translated (goose config): set" "nat.go:91:1")
 
 def decl224 : Decl :=
-  (.unsupported "method add" "nat.go:97:1")
+  (.unsupported "not translated (goose config): add" "nat.go:97:1")
 
 def decl225 : Decl :=
-  (.unsupported "method sub" "nat.go:123:1")
+  (.unsupported "not translated (goose config): sub" "nat.go:123:1")
 
 def decl226 : Decl :=
-  (.unsupported "method cmp" "nat.go:151:1")
+  (.unsupported "not translated (goose config): cmp" "nat.go:151:1")
 
 def decl227 : Decl :=
-  (.unsupported "method montgomery" "nat.go:187:1")
+  (.unsupported "not translated (goose config): montgomery" "nat.go:187:1")
 
 def decl228 : Decl :=
   (.unsupported "not translated (goose config): alias" "nat.go:226:1")
@@ -732,7 +749,7 @@ def decl229 : Decl :=
   (.unsupported "not translated (goose config): addTo" "nat.go:233:1")
 
 def decl230 : Decl :=
-  (.unsupported "method mulRange" "nat.go:246:1")
+  (.unsupported "not translated (goose config): mulRange" "nat.go:246:1")
 
 def decl231 : Decl :=
   (.unsupported "type declaration" "nat.go:277:1")
@@ -744,88 +761,88 @@ def decl233 : Decl :=
   (.unsupported "not translated (goose config): getStack" "nat.go:285:1")
 
 def decl234 : Decl :=
-  (.unsupported "method free" "nat.go:294:1")
+  (.unsupported "not translated (goose config): free" "nat.go:294:1")
 
 def decl235 : Decl :=
-  (.unsupported "method save" "nat.go:302:1")
+  (.unsupported "not translated (goose config): save" "nat.go:302:1")
 
 def decl236 : Decl :=
-  (.unsupported "method restore" "nat.go:313:1")
+  (.unsupported "not translated (goose config): restore" "nat.go:313:1")
 
 def decl237 : Decl :=
-  (.unsupported "method nat" "nat.go:318:1")
+  (.unsupported "not translated (goose config): nat" "nat.go:318:1")
 
 def decl238 : Decl :=
-  (.unsupported "method bitLen" "nat.go:332:1")
+  (.unsupported "not translated (goose config): bitLen" "nat.go:332:1")
 
 def decl239 : Decl :=
-  (.unsupported "method trailingZeroBits" "nat.go:354:1")
+  (.unsupported "not translated (goose config): trailingZeroBits" "nat.go:354:1")
 
 def decl240 : Decl :=
-  (.unsupported "method isPow2" "nat.go:367:1")
+  (.unsupported "not translated (goose config): isPow2" "nat.go:367:1")
 
 def decl241 : Decl :=
   (.unsupported "not translated (goose config): same" "nat.go:378:1")
 
 def decl242 : Decl :=
-  (.unsupported "method lsh" "nat.go:383:1")
+  (.unsupported "not translated (goose config): lsh" "nat.go:383:1")
 
 def decl243 : Decl :=
-  (.unsupported "method rsh" "nat.go:413:1")
+  (.unsupported "not translated (goose config): rsh" "nat.go:413:1")
 
 def decl244 : Decl :=
-  (.unsupported "method setBit" "nat.go:440:1")
+  (.unsupported "not translated (goose config): setBit" "nat.go:440:1")
 
 def decl245 : Decl :=
-  (.unsupported "method bit" "nat.go:470:1")
+  (.unsupported "not translated (goose config): bit" "nat.go:470:1")
 
 def decl246 : Decl :=
-  (.unsupported "method sticky" "nat.go:481:1")
+  (.unsupported "not translated (goose config): sticky" "nat.go:481:1")
 
 def decl247 : Decl :=
-  (.unsupported "method and" "nat.go:501:1")
+  (.unsupported "not translated (goose config): and" "nat.go:501:1")
 
 def decl248 : Decl :=
-  (.unsupported "method trunc" "nat.go:518:1")
+  (.unsupported "not translated (goose config): trunc" "nat.go:518:1")
 
 def decl249 : Decl :=
-  (.unsupported "method andNot" "nat.go:531:1")
+  (.unsupported "not translated (goose config): andNot" "nat.go:531:1")
 
 def decl250 : Decl :=
-  (.unsupported "method or" "nat.go:548:1")
+  (.unsupported "not translated (goose config): or" "nat.go:548:1")
 
 def decl251 : Decl :=
-  (.unsupported "method xor" "nat.go:567:1")
+  (.unsupported "not translated (goose config): xor" "nat.go:567:1")
 
 def decl252 : Decl :=
-  (.unsupported "method random" "nat.go:588:1")
+  (.unsupported "not translated (goose config): random" "nat.go:588:1")
 
 def decl253 : Decl :=
-  (.unsupported "method expNN" "nat.go:625:1")
+  (.unsupported "not translated (goose config): expNN" "nat.go:625:1")
 
 def decl254 : Decl :=
-  (.unsupported "method expNNMontgomeryEven" "nat.go:754:1")
+  (.unsupported "not translated (goose config): expNNMontgomeryEven" "nat.go:754:1")
 
 def decl255 : Decl :=
-  (.unsupported "method expNNWindowed" "nat.go:797:1")
+  (.unsupported "not translated (goose config): expNNWindowed" "nat.go:797:1")
 
 def decl256 : Decl :=
-  (.unsupported "method expNNMontgomery" "nat.go:890:1")
+  (.unsupported "not translated (goose config): expNNMontgomery" "nat.go:890:1")
 
 def decl257 : Decl :=
-  (.unsupported "method bytes" "nat.go:985:1")
+  (.unsupported "not translated (goose config): bytes" "nat.go:985:1")
 
 def decl258 : Decl :=
   (.unsupported "not translated (goose config): bigEndianWord" "nat.go:1013:1")
 
 def decl259 : Decl :=
-  (.unsupported "method setBytes" "nat.go:1022:1")
+  (.unsupported "not translated (goose config): setBytes" "nat.go:1022:1")
 
 def decl260 : Decl :=
-  (.unsupported "method sqrt" "nat.go:1044:1")
+  (.unsupported "not translated (goose config): sqrt" "nat.go:1044:1")
 
 def decl261 : Decl :=
-  (.unsupported "method subMod2N" "nat.go:1083:1")
+  (.unsupported "not translated (goose config): subMod2N" "nat.go:1083:1")
 
 def decl262 : Decl :=
   (.unsupported "const declaration" "natconv.go:19:1")
@@ -846,16 +863,16 @@ def decl267 : Decl :=
   (.unsupported "var declaration" "natconv.go:60:1")
 
 def decl268 : Decl :=
-  (.unsupported "method scan" "natconv.go:109:1")
+  (.unsupported "not translated (goose config): scan" "natconv.go:109:1")
 
 def decl269 : Decl :=
-  (.unsupported "method utoa" "natconv.go:292:1")
+  (.unsupported "not translated (goose config): utoa" "natconv.go:292:1")
 
 def decl270 : Decl :=
-  (.unsupported "method itoa" "natconv.go:297:1")
+  (.unsupported "not translated (goose config): itoa" "natconv.go:297:1")
 
 def decl271 : Decl :=
-  (.unsupported "method convertWords" "natconv.go:405:1")
+  (.unsupported "not translated (goose config): convertWords" "natconv.go:405:1")
 
 def decl272 : Decl :=
   (.unsupported "var declaration" "natconv.go:477:1")
@@ -867,31 +884,31 @@ def decl274 : Decl :=
   (.unsupported "var declaration" "natconv.go:485:1")
 
 def decl275 : Decl :=
-  (.unsupported "method expWW" "natconv.go:491:1")
+  (.unsupported "not translated (goose config): expWW" "natconv.go:491:1")
 
 def decl276 : Decl :=
   (.unsupported "not translated (goose config): divisors" "natconv.go:496:1")
 
 def decl277 : Decl :=
-  (.unsupported "method rem" "natdiv.go:505:1")
+  (.unsupported "not translated (goose config): rem" "natdiv.go:505:1")
 
 def decl278 : Decl :=
-  (.unsupported "method div" "natdiv.go:518:1")
+  (.unsupported "not translated (goose config): div" "natdiv.go:518:1")
 
 def decl279 : Decl :=
-  (.unsupported "method divW" "natdiv.go:550:1")
+  (.unsupported "not translated (goose config): divW" "natdiv.go:550:1")
 
 def decl280 : Decl :=
-  (.unsupported "method modW" "natdiv.go:570:1")
+  (.unsupported "not translated (goose config): modW" "natdiv.go:570:1")
 
 def decl281 : Decl :=
   (.unsupported "not translated (goose config): divWVW" "natdiv.go:579:1")
 
 def decl282 : Decl :=
-  (.unsupported "method divLarge" "natdiv.go:597:1")
+  (.unsupported "not translated (goose config): divLarge" "natdiv.go:597:1")
 
 def decl283 : Decl :=
-  (.unsupported "method divBasic" "natdiv.go:646:1")
+  (.unsupported "not translated (goose config): divBasic" "natdiv.go:646:1")
 
 def decl284 : Decl :=
   (.unsupported "not translated (goose config): greaterThan" "natdiv.go:727:1")
@@ -900,16 +917,16 @@ def decl285 : Decl :=
   (.unsupported "var declaration" "natdiv.go:733:1")
 
 def decl286 : Decl :=
-  (.unsupported "method divRecursive" "natdiv.go:740:1")
+  (.unsupported "not translated (goose config): divRecursive" "natdiv.go:740:1")
 
 def decl287 : Decl :=
-  (.unsupported "method divRecursiveStep" "natdiv.go:750:1")
+  (.unsupported "not translated (goose config): divRecursiveStep" "natdiv.go:750:1")
 
 def decl288 : Decl :=
   (.unsupported "var declaration" "natmul.go:12:1")
 
 def decl289 : Decl :=
-  (.unsupported "method mul" "natmul.go:16:1")
+  (.unsupported "not translated (goose config): mul" "natmul.go:16:1")
 
 def decl290 : Decl :=
   (.unsupported "var declaration" "natmul.go:68:1")
@@ -918,13 +935,13 @@ def decl291 : Decl :=
   (.unsupported "var declaration" "natmul.go:69:1")
 
 def decl292 : Decl :=
-  (.unsupported "method sqr" "natmul.go:73:1")
+  (.unsupported "not translated (goose config): sqr" "natmul.go:73:1")
 
 def decl293 : Decl :=
   (.unsupported "not translated (goose config): basicSqr" "natmul.go:113:1")
 
 def decl294 : Decl :=
-  (.unsupported "method mulAddWW" "natmul.go:136:1")
+  (.unsupported "not translated (goose config): mulAddWW" "natmul.go:136:1")
 
 def decl295 : Decl :=
   (.unsupported "not translated (goose config): basicMul" "natmul.go:151:1")
@@ -942,13 +959,13 @@ def decl299 : Decl :=
   (.unsupported "not translated (goose config): trace" "natmul.go:353:1")
 
 def decl300 : Decl :=
-  (.unsupported "method ProbablyPrime" "prime.go:26:1")
+  (.unsupported "not translated (goose config): ProbablyPrime" "prime.go:26:1")
 
 def decl301 : Decl :=
-  (.unsupported "method probablyPrimeMillerRabin" "prime.go:88:1")
+  (.unsupported "not translated (goose config): probablyPrimeMillerRabin" "prime.go:88:1")
 
 def decl302 : Decl :=
-  (.unsupported "method probablyPrimeLucas" "prime.go:152:1")
+  (.unsupported "not translated (goose config): probablyPrimeLucas" "prime.go:152:1")
 
 def decl303 : Decl :=
   (.unsupported "type declaration" "rat.go:23:1")
@@ -957,7 +974,7 @@ def decl304 : Decl :=
   (.unsupported "not translated (goose config): NewRat" "rat.go:33:1")
 
 def decl305 : Decl :=
-  (.unsupported "method SetFloat64" "rat.go:39:1")
+  (.unsupported "not translated (goose config): SetFloat64" "rat.go:39:1")
 
 def decl306 : Decl :=
   (.unsupported "not translated (goose config): quotToFloat32" "rat.go:77:1")
@@ -966,73 +983,73 @@ def decl307 : Decl :=
   (.unsupported "not translated (goose config): quotToFloat64" "rat.go:175:1")
 
 def decl308 : Decl :=
-  (.unsupported "method Float32" "rat.go:273:1")
+  (.unsupported "not translated (goose config): Float32" "rat.go:273:1")
 
 def decl309 : Decl :=
-  (.unsupported "method Float64" "rat.go:291:1")
+  (.unsupported "not translated (goose config): Float64" "rat.go:291:1")
 
 def decl310 : Decl :=
-  (.unsupported "method SetFrac" "rat.go:307:1")
+  (.unsupported "not translated (goose config): SetFrac" "rat.go:307:1")
 
 def decl311 : Decl :=
-  (.unsupported "method SetFrac64" "rat.go:323:1")
+  (.unsupported "not translated (goose config): SetFrac64" "rat.go:323:1")
 
 def decl312 : Decl :=
-  (.unsupported "method SetInt" "rat.go:337:1")
+  (.unsupported "not translated (goose config): SetInt" "rat.go:337:1")
 
 def decl313 : Decl :=
-  (.unsupported "method SetInt64" "rat.go:344:1")
+  (.unsupported "not translated (goose config): SetInt64" "rat.go:344:1")
 
 def decl314 : Decl :=
-  (.unsupported "method SetUint64" "rat.go:351:1")
+  (.unsupported "not translated (goose config): SetUint64" "rat.go:351:1")
 
 def decl315 : Decl :=
-  (.unsupported "method Set" "rat.go:358:1")
+  (.unsupported "not translated (goose config): Set" "rat.go:358:1")
 
 def decl316 : Decl :=
-  (.unsupported "method Abs" "rat.go:370:1")
+  (.unsupported "not translated (goose config): Abs" "rat.go:370:1")
 
 def decl317 : Decl :=
-  (.unsupported "method Neg" "rat.go:377:1")
+  (.unsupported "not translated (goose config): Neg" "rat.go:377:1")
 
 def decl318 : Decl :=
-  (.unsupported "method Inv" "rat.go:385:1")
+  (.unsupported "not translated (goose config): Inv" "rat.go:385:1")
 
 def decl319 : Decl :=
-  (.unsupported "method Sign" "rat.go:398:1")
+  (.unsupported "not translated (goose config): Sign" "rat.go:398:1")
 
 def decl320 : Decl :=
-  (.unsupported "method IsInt" "rat.go:403:1")
+  (.unsupported "not translated (goose config): IsInt" "rat.go:403:1")
 
 def decl321 : Decl :=
-  (.unsupported "method Num" "rat.go:411:1")
+  (.unsupported "not translated (goose config): Num" "rat.go:411:1")
 
 def decl322 : Decl :=
-  (.unsupported "method Denom" "rat.go:422:1")
+  (.unsupported "not translated (goose config): Denom" "rat.go:422:1")
 
 def decl323 : Decl :=
-  (.unsupported "method norm" "rat.go:433:1")
+  (.unsupported "not translated (goose config): norm" "rat.go:433:1")
 
 def decl324 : Decl :=
   (.unsupported "not translated (goose config): mulDenom" "rat.go:461:1")
 
 def decl325 : Decl :=
-  (.unsupported "method scaleDenom" "rat.go:475:1")
+  (.unsupported "not translated (goose config): scaleDenom" "rat.go:475:1")
 
 def decl326 : Decl :=
-  (.unsupported "method Cmp" "rat.go:488:1")
+  (.unsupported "not translated (goose config): Cmp" "rat.go:488:1")
 
 def decl327 : Decl :=
-  (.unsupported "method Add" "rat.go:498:1")
+  (.unsupported "not translated (goose config): Add" "rat.go:498:1")
 
 def decl328 : Decl :=
-  (.unsupported "method Sub" "rat.go:511:1")
+  (.unsupported "not translated (goose config): Sub" "rat.go:511:1")
 
 def decl329 : Decl :=
-  (.unsupported "method Mul" "rat.go:524:1")
+  (.unsupported "not translated (goose config): Mul" "rat.go:524:1")
 
 def decl330 : Decl :=
-  (.unsupported "method Quo" "rat.go:547:1")
+  (.unsupported "not translated (goose config): Quo" "rat.go:547:1")
 
 def decl331 : Decl :=
   (.unsupported "not translated (goose config): ratTok" "ratconv.go:17:1")
@@ -1044,46 +1061,46 @@ def decl333 : Decl :=
   (.unsupported "var declaration" "ratconv.go:22:1")
 
 def decl334 : Decl :=
-  (.unsupported "method Scan" "ratconv.go:26:1")
+  (.unsupported "not translated (goose config): Scan" "ratconv.go:26:1")
 
 def decl335 : Decl :=
-  (.unsupported "method SetString" "ratconv.go:58:1")
+  (.unsupported "not translated (goose config): SetString" "ratconv.go:58:1")
 
 def decl336 : Decl :=
   (.unsupported "not translated (goose config): scanExponent" "ratconv.go:226:1")
 
 def decl337 : Decl :=
-  (.unsupported "method String" "ratconv.go:304:1")
+  (.unsupported "not translated (goose config): String" "ratconv.go:304:1")
 
 def decl338 : Decl :=
-  (.unsupported "method marshal" "ratconv.go:311:1")
+  (.unsupported "not translated (goose config): marshal" "ratconv.go:311:1")
 
 def decl339 : Decl :=
-  (.unsupported "method RatString" "ratconv.go:324:1")
+  (.unsupported "not translated (goose config): RatString" "ratconv.go:324:1")
 
 def decl340 : Decl :=
-  (.unsupported "method FloatString" "ratconv.go:334:1")
+  (.unsupported "not translated (goose config): FloatString" "ratconv.go:334:1")
 
 def decl341 : Decl :=
-  (.unsupported "method FloatPrec" "ratconv.go:405:1")
+  (.unsupported "not translated (goose config): FloatPrec" "ratconv.go:405:1")
 
 def decl342 : Decl :=
   (.unsupported "const declaration" "ratmarsh.go:17:1")
 
 def decl343 : Decl :=
-  (.unsupported "method GobEncode" "ratmarsh.go:20:1")
+  (.unsupported "not translated (goose config): GobEncode" "ratmarsh.go:20:1")
 
 def decl344 : Decl :=
-  (.unsupported "method GobDecode" "ratmarsh.go:43:1")
+  (.unsupported "not translated (goose config): GobDecode" "ratmarsh.go:43:1")
 
 def decl345 : Decl :=
-  (.unsupported "method AppendText" "ratmarsh.go:72:1")
+  (.unsupported "not translated (goose config): AppendText" "ratmarsh.go:72:1")
 
 def decl346 : Decl :=
-  (.unsupported "method MarshalText" "ratmarsh.go:80:1")
+  (.unsupported "not translated (goose config): MarshalText" "ratmarsh.go:80:1")
 
 def decl347 : Decl :=
-  (.unsupported "method UnmarshalText" "ratmarsh.go:85:1")
+  (.unsupported "not translated (goose config): UnmarshalText" "ratmarsh.go:85:1")
 
 def decl348 : Decl :=
   (.unsupported "function _" "roundingmode_string.go:7:1")
@@ -1095,7 +1112,7 @@ def decl350 : Decl :=
   (.unsupported "var declaration" "roundingmode_string.go:21:1")
 
 def decl351 : Decl :=
-  (.unsupported "method String" "roundingmode_string.go:23:1")
+  (.unsupported "not translated (goose config): String" "roundingmode_string.go:23:1")
 
 def decl352 : Decl :=
   (.unsupported "var declaration" "sqrt.go:12:1")
@@ -1104,18 +1121,18 @@ def decl353 : Decl :=
   (.unsupported "not translated (goose config): three" "sqrt.go:17:1")
 
 def decl354 : Decl :=
-  (.unsupported "method Sqrt" "sqrt.go:33:1")
+  (.unsupported "not translated (goose config): Sqrt" "sqrt.go:33:1")
 
 def decl355 : Decl :=
-  (.unsupported "method sqrtInverse" "sqrt.go:89:1")
+  (.unsupported "not translated (goose config): sqrtInverse" "sqrt.go:89:1")
 
 def decl356 : Decl :=
   (.unsupported "not translated (goose config): newFloat" "sqrt.go:125:1")
 
 def typeDecls : List TypeDecl := [
   { pkg := "math/big", name := "Word", typeParams := [], underlying := (.basic .uint) },
-  { pkg := "math/big", name := "Int", typeParams := [], underlying := (.struct [(.mk "neg" (.basic .bool) false ""), (.mk "abs" (.named "math/big" "nat" []) false "")]) },
   { pkg := "math/big", name := "nat", typeParams := [], underlying := (.slice (.named "math/big" "Word" [])) },
+  { pkg := "math/big", name := "Int", typeParams := [], underlying := (.struct [(.mk "neg" (.basic .bool) false ""), (.mk "abs" (.named "math/big" "nat" []) false "")]) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
 
 def pkg : Package where

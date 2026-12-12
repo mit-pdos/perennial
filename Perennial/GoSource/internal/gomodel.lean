@@ -16,42 +16,48 @@ open Perennial.Goose.Go
 def decl0 : Decl :=
   (.func {
   name := "ChooseString"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.varDecl [(.varSpec [(.ident "b" (.localVar true) { ty := (.slice (.basic .uint8)), mode := .novalue })] [])]),
+(.varDecl [(.varSpec [(.ident "b" (.localVar true 0) { ty := (.slice (.basic .uint8)), mode := .novalue })] [])]),
 (.forS none (some (.call (.ident "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value })) none [
-(.assign [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable }), (.call (.typeExpr { ty := (.basic .uint8), mode := .typexpr }) [(.call (.ident "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uint8), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value })])]),
-(.ret [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "b" (.localVar false) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })])])
+(.assign [(.ident "b" (.localVar false 0) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.ident "b" (.localVar false 0) { ty := (.slice (.basic .uint8)), mode := .variable }), (.call (.typeExpr { ty := (.basic .uint8), mode := .typexpr }) [(.call (.ident "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uint8), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value })])]),
+(.ret [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "b" (.localVar false 0) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })])])
   pos := "choose.go:8:1" })
 
 def decl1 : Decl :=
   (.func {
   name := "ChooseStrings"
+  recv := none
+  isInit := false
   typeParams := []
   params := []
   variadic := false
   results := [{ name := "_", ty := (.slice (.basic .string)) }]
   body := (some [
-(.varDecl [(.varSpec [(.ident "a" (.localVar true) { ty := (.slice (.basic .string)), mode := .novalue })] [])]),
+(.varDecl [(.varSpec [(.ident "a" (.localVar true 1) { ty := (.slice (.basic .string)), mode := .novalue })] [])]),
 (.ifS none (.call (.ident "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) [
-(.assign [(.ident "a" (.localVar false) { ty := (.slice (.basic .string)), mode := .variable })] [(.unsupported "expression *ast.CompositeLit" { ty := (.slice (.basic .string)), mode := .value })])] none),
+(.assign [(.ident "a" (.localVar false 1) { ty := (.slice (.basic .string)), mode := .variable })] [(.compositeLit true [] { ty := (.slice (.basic .string)), mode := .value })])] none),
 (.forS none (some (.call (.ident "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value })) none [
-(.assign [(.ident "a" (.localVar false) { ty := (.slice (.basic .string)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .string)), (.slice (.basic .string))] true [(.slice (.basic .string))]), mode := .builtin }) [(.ident "a" (.localVar false) { ty := (.slice (.basic .string)), mode := .variable }), (.call (.ident "ChooseString" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value })] false { ty := (.slice (.basic .string)), mode := .value })])]),
-(.ret [(.ident "a" (.localVar false) { ty := (.slice (.basic .string)), mode := .variable })])])
+(.assign [(.ident "a" (.localVar false 1) { ty := (.slice (.basic .string)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .string)), (.slice (.basic .string))] true [(.slice (.basic .string))]), mode := .builtin }) [(.ident "a" (.localVar false 1) { ty := (.slice (.basic .string)), mode := .variable }), (.call (.ident "ChooseString" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value })] false { ty := (.slice (.basic .string)), mode := .value })])]),
+(.ret [(.ident "a" (.localVar false 1) { ty := (.slice (.basic .string)), mode := .variable })])])
   pos := "choose.go:21:1" })
 
 def decl2 : Decl :=
   (.func {
   name := "Exit"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "code", ty := (.basic .int) }]
   variadic := false
   results := []
   body := (some [
-(.expr (.call (.ident "syscallExit" (.func "internal/gomodel" []) { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "code" (.localVar false) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.ident "syscallExit" (.func "internal/gomodel" []) { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "code" (.localVar false 2) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
   pos := "exit.go:8:1" })
 
 def decl3 : Decl :=

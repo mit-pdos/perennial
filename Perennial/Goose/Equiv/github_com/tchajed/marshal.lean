@@ -23,33 +23,55 @@ local notation "src" => Perennial.GoSource.github_com.tchajed.marshal.pkg
 theorem goose_compute_new_cap : Out.implOf (translateFunc src "compute_new_cap") [] = .ok compute_new_cap.impl := by
   kernel_rfl
 
+theorem goose_reserve : Out.implOf (translateFunc src "reserve") [] = .ok reserve.impl := by
+  kernel_rfl
+
+theorem goose_ReadInt : Out.implOf (translateFunc src "ReadInt") [] = .ok ReadInt.impl := by
+  kernel_rfl
+
+theorem goose_ReadInt32 : Out.implOf (translateFunc src "ReadInt32") [] = .ok ReadInt32.impl := by
+  kernel_rfl
+
+theorem goose_ReadBytes : Out.implOf (translateFunc src "ReadBytes") [] = .ok ReadBytes.impl := by
+  kernel_rfl
+
+theorem goose_ReadBytesCopy : Out.implOf (translateFunc src "ReadBytesCopy") [] = .ok ReadBytesCopy.impl := by
+  kernel_rfl
+
+theorem goose_ReadBool : Out.implOf (translateFunc src "ReadBool") [] = .ok ReadBool.impl := by
+  kernel_rfl
+
 theorem goose_ReadLenPrefixedBytes : Out.implOf (translateFunc src "ReadLenPrefixedBytes") [] = .ok ReadLenPrefixedBytes.impl := by
+  kernel_rfl
+
+theorem goose_WriteInt : Out.implOf (translateFunc src "WriteInt") [] = .ok WriteInt.impl := by
+  kernel_rfl
+
+theorem goose_WriteInt32 : Out.implOf (translateFunc src "WriteInt32") [] = .ok WriteInt32.impl := by
   kernel_rfl
 
 theorem goose_WriteBytes : Out.implOf (translateFunc src "WriteBytes") [] = .ok WriteBytes.impl := by
   kernel_rfl
 
+theorem goose_WriteBool : Out.implOf (translateFunc src "WriteBool") [] = .ok WriteBool.impl := by
+  kernel_rfl
+
 theorem goose_WriteLenPrefixedBytes : Out.implOf (translateFunc src "WriteLenPrefixedBytes") [] = .ok WriteLenPrefixedBytes.impl := by
   kernel_rfl
 
+theorem goose_ReadSlice : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "ReadSlice") [«T0»] = .ok (ReadSlice.impl «T0») := by
+  intros; kernel_rfl
+
 theorem goose_ReadSliceLenPrefix : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "ReadSliceLenPrefix") [«T0»] = .ok (ReadSliceLenPrefix.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_WriteSlice : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "WriteSlice") [«T0»] = .ok (WriteSlice.impl «T0») := by
   intros; kernel_rfl
 
 theorem goose_WriteSliceLenPrefix : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "WriteSliceLenPrefix") [«T0»] = .ok (WriteSliceLenPrefix.impl «T0») := by
   intros; kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (11):
-* reserve: unsupported: make, new or recover
-* ReadInt: unsupported: expression *ast.SliceExpr
-* ReadInt32: unsupported: expression *ast.SliceExpr
-* ReadBytes: unsupported: expression *ast.SliceExpr
-* ReadBytesCopy: unsupported: expression *ast.SliceExpr
-* ReadBool: unsupported: expression *ast.SliceExpr
-* WriteInt: unsupported: a field or method selector
-* WriteInt32: unsupported: a field or method selector
-* WriteBool: unsupported: a call of a variadic function
-* ReadSlice: unsupported: a call of a variadic function
-* WriteSlice: unsupported: statement *ast.RangeStmt
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.github_com.tchajed.marshal

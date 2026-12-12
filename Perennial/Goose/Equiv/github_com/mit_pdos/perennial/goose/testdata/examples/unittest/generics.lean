@@ -20,13 +20,61 @@ variable [GooseExts] [GoGlobalContext]
 
 local notation "src" => Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.pkg
 
+theorem goose_BlankMixed_Count : ∀ («T0» «T1» «T2» «T3» : go.GoType), Out.implOf (translateFunc src "BlankMixed.Count") [«T0», «T1», «T2», «T3»] = .ok (BlankMixed.Count.impl «T0» «T1» «T2» «T3») := by
+  intros; kernel_rfl
+
+theorem goose_BlankMixed_GetX : ∀ («T0» «T1» «T2» «T3» : go.GoType), Out.implOf (translateFunc src "BlankMixed.GetX") [«T0», «T1», «T2», «T3»] = .ok (BlankMixed.GetX.impl «T0» «T1» «T2» «T3») := by
+  intros; kernel_rfl
+
+theorem goose_BlankMixed_SetX : ∀ («T0» «T1» «T2» «T3» : go.GoType), Out.implOf (translateFunc src "BlankMixed.SetX") [«T0», «T1», «T2», «T3»] = .ok (BlankMixed.SetX.impl «T0» «T1» «T2» «T3») := by
+  intros; kernel_rfl
+
+theorem goose_BlankTwo_WithFirst : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "BlankTwo.WithFirst") [«T0», «T1»] = .ok (BlankTwo.WithFirst.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_BlankOne_Get : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "BlankOne.Get") [«T0»] = .ok (BlankOne.Get.impl «T0») := by
+  intros; kernel_rfl
+
 theorem goose_blankFunc : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "blankFunc") [«T0», «T1»] = .ok (blankFunc.impl «T0» «T1») := by
   intros; kernel_rfl
 
 theorem goose_blankFuncMixed : ∀ («T0» «T1» «T2» : go.GoType), Out.implOf (translateFunc src "blankFuncMixed") [«T0», «T1», «T2»] = .ok (blankFuncMixed.impl «T0» «T1» «T2») := by
   intros; kernel_rfl
 
+theorem goose_useBlank : Out.implOf (translateFunc src "useBlank") [] = .ok useBlank.impl := by
+  kernel_rfl
+
+theorem goose_blankWrap : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "blankWrap") [«T0»] = .ok (blankWrap.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_BlankWrapper_Wrap : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "BlankWrapper.Wrap") [«T0»] = .ok (BlankWrapper.Wrap.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_useBlankWithBlankField : Out.implOf (translateFunc src "useBlankWithBlankField") [] = .ok useBlankWithBlankField.impl := by
+  kernel_rfl
+
+theorem goose_CaptureSelf_Get : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "CaptureSelf.Get") [«T0»] = .ok (CaptureSelf.Get.impl «T0») := by
+  intros; kernel_rfl
+
 theorem goose_captureSelfFunc : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "captureSelfFunc") [«T0»] = .ok (captureSelfFunc.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_CaptureField_SetA : ∀ («T0» «T1» «T2» : go.GoType), Out.implOf (translateFunc src "CaptureField.SetA") [«T0», «T1», «T2»] = .ok (CaptureField.SetA.impl «T0» «T1» «T2») := by
+  intros; kernel_rfl
+
+theorem goose_captureAnonField : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "captureAnonField") [«T0»] = .ok (captureAnonField.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_mkCaptureOther : Out.implOf (translateFunc src "mkCaptureOther") [] = .ok mkCaptureOther.impl := by
+  kernel_rfl
+
+theorem goose_captureMentioned : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "captureMentioned") [«T0»] = .ok (captureMentioned.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_CaptureSig_Other : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "CaptureSig.Other") [«T0»] = .ok (CaptureSig.Other.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_captureAnonShared : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "captureAnonShared") [«T0»] = .ok (captureAnonShared.impl «T0») := by
   intros; kernel_rfl
 
 theorem goose_captureInferG : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "captureInferG") [«T0», «T1»] = .ok (captureInferG.impl «T0» «T1») := by
@@ -35,38 +83,82 @@ theorem goose_captureInferG : ∀ («T0» «T1» : go.GoType), Out.implOf (trans
 theorem goose_captureInfer : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "captureInfer") [«T0»] = .ok (captureInfer.impl «T0») := by
   intros; kernel_rfl
 
+theorem goose_CaptureInner_M : Out.implOf (translateFunc src "CaptureInner.M") [] = .ok CaptureInner.M.impl := by
+  kernel_rfl
+
+theorem goose_useCaptured : Out.implOf (translateFunc src "useCaptured") [] = .ok useCaptured.impl := by
+  kernel_rfl
+
 theorem goose_UnderlyingSlice : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "UnderlyingSlice") [«T0»] = .ok (UnderlyingSlice.impl «T0») := by
   intros; kernel_rfl
+
+theorem goose_Clone : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "Clone") [«T0», «T1»] = .ok (Clone.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_MapEqualCopy : ∀ («T0» «T1» «T2» : go.GoType), Out.implOf (translateFunc src "MapEqualCopy") [«T0», «T1», «T2»] = .ok (MapEqualCopy.impl «T0» «T1» «T2») := by
+  intros; kernel_rfl
+
+theorem goose_RangeDerefArray : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "RangeDerefArray") [«T0»] = .ok (RangeDerefArray.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_EqualWithComparable : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "EqualWithComparable") [«T0»] = .ok (EqualWithComparable.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_BoxGet : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "BoxGet") [«T0»] = .ok (BoxGet.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_BoxGet2 : Out.implOf (translateFunc src "BoxGet2") [] = .ok BoxGet2.impl := by
+  kernel_rfl
+
+theorem goose_Box_Get : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "Box.Get") [«T0»] = .ok (Box.Get.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_makeGenericBox : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "makeGenericBox") [«T0»] = .ok (makeGenericBox.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_makeBox : Out.implOf (translateFunc src "makeBox") [] = .ok makeBox.impl := by
+  kernel_rfl
+
+theorem goose_useBoxGet : Out.implOf (translateFunc src "useBoxGet") [] = .ok useBoxGet.impl := by
+  kernel_rfl
+
+theorem goose_useContainer : Out.implOf (translateFunc src "useContainer") [] = .ok useContainer.impl := by
+  kernel_rfl
+
+theorem goose_useMultiParam : Out.implOf (translateFunc src "useMultiParam") [] = .ok useMultiParam.impl := by
+  kernel_rfl
+
+theorem goose_swapMultiParam : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "swapMultiParam") [«T0»] = .ok (swapMultiParam.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_multiParamFunc : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "multiParamFunc") [«T0», «T1»] = .ok (multiParamFunc.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_useMultiParamFunc : Out.implOf (translateFunc src "useMultiParamFunc") [] = .ok useMultiParamFunc.impl := by
+  kernel_rfl
 
 theorem goose_useAnyPointer : Out.implOf (translateFunc src "useAnyPointer") [] = .ok useAnyPointer.impl := by
   kernel_rfl
 
-/-! The Go translator's functions Lean goose does not translate yet (25):
-* useBlank: unsupported: a field or method selector
-* blankWrap: unsupported: expression *ast.CompositeLit
-* useBlankWithBlankField: unsupported: a field or method selector
-* captureAnonField: unsupported: expression *ast.CompositeLit
-* mkCaptureOther: unsupported: expression *ast.CompositeLit
-* captureMentioned: unsupported: a field or method selector
-* captureAnonShared: unsupported: a field or method selector
-* useCaptured: unsupported: a field or method selector
-* Clone: unsupported: expression *ast.CompositeLit
-* MapEqualCopy: unsupported: statement *ast.RangeStmt
-* RangeDerefArray: unsupported: statement *ast.RangeStmt
-* EqualWithComparable: unsupported: a field or method selector
-* BoxGet: unsupported: a field or method selector
-* BoxGet2: unsupported: a field or method selector
-* makeGenericBox: unsupported: expression *ast.CompositeLit
-* makeBox: unsupported: expression *ast.CompositeLit
-* useBoxGet: unsupported: a field or method selector
-* useContainer: unsupported: address of this kind of expression
-* useMultiParam: unsupported: address of this kind of expression
-* swapMultiParam: unsupported: address of this kind of expression
-* multiParamFunc: unsupported: expression *ast.CompositeLit
-* useMultiParamFunc: unsupported: expression *ast.IndexListExpr
-* renamedFunc: unsupported: expression *ast.CompositeLit
-* renamedAnon: unsupported: a field or method selector
-* useRenamed: unsupported: a field or method selector
+theorem goose_RenamedMixed_GetY : ∀ («T0» «T1» «T2» : go.GoType), Out.implOf (translateFunc src "RenamedMixed.GetY") [«T0», «T1», «T2»] = .ok (RenamedMixed.GetY.impl «T0» «T1» «T2») := by
+  intros; kernel_rfl
+
+theorem goose_RenamedMixed_GetX : ∀ («T0» «T1» «T2» : go.GoType), Out.implOf (translateFunc src "RenamedMixed.GetX") [«T0», «T1», «T2»] = .ok (RenamedMixed.GetX.impl «T0» «T1» «T2») := by
+  intros; kernel_rfl
+
+theorem goose_RenamedMixed_SetY : ∀ («T0» «T1» «T2» : go.GoType), Out.implOf (translateFunc src "RenamedMixed.SetY") [«T0», «T1», «T2»] = .ok (RenamedMixed.SetY.impl «T0» «T1» «T2») := by
+  intros; kernel_rfl
+
+theorem goose_renamedFunc : ∀ («T0» «T1» : go.GoType), Out.implOf (translateFunc src "renamedFunc") [«T0», «T1»] = .ok (renamedFunc.impl «T0» «T1») := by
+  intros; kernel_rfl
+
+theorem goose_renamedAnon : ∀ («T0» : go.GoType), Out.implOf (translateFunc src "renamedAnon") [«T0»] = .ok (renamedAnon.impl «T0») := by
+  intros; kernel_rfl
+
+theorem goose_useRenamed : Out.implOf (translateFunc src "useRenamed") [] = .ok useRenamed.impl := by
+  kernel_rfl
+
+/-! The Go translator's functions Lean goose does not translate yet (0):
 -/
 
 end Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics

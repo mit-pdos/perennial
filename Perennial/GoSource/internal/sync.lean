@@ -17,10 +17,10 @@ def decl0 : Decl :=
   (.unsupported "type declaration" "hashtriemap.go:21:1")
 
 def decl1 : Decl :=
-  (.unsupported "method init" "hashtriemap.go:30:1")
+  (.unsupported "not translated (goose config): init" "hashtriemap.go:30:1")
 
 def decl2 : Decl :=
-  (.unsupported "method initSlow" "hashtriemap.go:37:1")
+  (.unsupported "not translated (goose config): initSlow" "hashtriemap.go:37:1")
 
 def decl3 : Decl :=
   (.unsupported "type declaration" "hashtriemap.go:58:1")
@@ -29,46 +29,46 @@ def decl4 : Decl :=
   (.unsupported "type declaration" "hashtriemap.go:59:1")
 
 def decl5 : Decl :=
-  (.unsupported "method Load" "hashtriemap.go:64:1")
+  (.unsupported "not translated (goose config): Load" "hashtriemap.go:64:1")
 
 def decl6 : Decl :=
-  (.unsupported "method LoadOrStore" "hashtriemap.go:88:1")
+  (.unsupported "not translated (goose config): LoadOrStore" "hashtriemap.go:88:1")
 
 def decl7 : Decl :=
-  (.unsupported "method expand" "hashtriemap.go:167:1")
+  (.unsupported "not translated (goose config): expand" "hashtriemap.go:167:1")
 
 def decl8 : Decl :=
-  (.unsupported "method Store" "hashtriemap.go:199:1")
+  (.unsupported "not translated (goose config): Store" "hashtriemap.go:199:1")
 
 def decl9 : Decl :=
-  (.unsupported "method Swap" "hashtriemap.go:205:1")
+  (.unsupported "not translated (goose config): Swap" "hashtriemap.go:205:1")
 
 def decl10 : Decl :=
-  (.unsupported "method CompareAndSwap" "hashtriemap.go:280:1")
+  (.unsupported "not translated (goose config): CompareAndSwap" "hashtriemap.go:280:1")
 
 def decl11 : Decl :=
-  (.unsupported "method LoadAndDelete" "hashtriemap.go:309:1")
+  (.unsupported "not translated (goose config): LoadAndDelete" "hashtriemap.go:309:1")
 
 def decl12 : Decl :=
-  (.unsupported "method Delete" "hashtriemap.go:359:1")
+  (.unsupported "not translated (goose config): Delete" "hashtriemap.go:359:1")
 
 def decl13 : Decl :=
-  (.unsupported "method CompareAndDelete" "hashtriemap.go:368:1")
+  (.unsupported "not translated (goose config): CompareAndDelete" "hashtriemap.go:368:1")
 
 def decl14 : Decl :=
-  (.unsupported "method find" "hashtriemap.go:426:1")
+  (.unsupported "not translated (goose config): find" "hashtriemap.go:426:1")
 
 def decl15 : Decl :=
-  (.unsupported "method All" "hashtriemap.go:481:1")
+  (.unsupported "not translated (goose config): All" "hashtriemap.go:481:1")
 
 def decl16 : Decl :=
-  (.unsupported "method Range" "hashtriemap.go:493:1")
+  (.unsupported "not translated (goose config): Range" "hashtriemap.go:493:1")
 
 def decl17 : Decl :=
-  (.unsupported "method iter" "hashtriemap.go:498:1")
+  (.unsupported "not translated (goose config): iter" "hashtriemap.go:498:1")
 
 def decl18 : Decl :=
-  (.unsupported "method Clear" "hashtriemap.go:522:1")
+  (.unsupported "not translated (goose config): Clear" "hashtriemap.go:522:1")
 
 def decl19 : Decl :=
   (.unsupported "const declaration" "hashtriemap.go:530:1")
@@ -80,7 +80,7 @@ def decl21 : Decl :=
   (.unsupported "not translated (goose config): newIndirectNode" "hashtriemap.go:549:1")
 
 def decl22 : Decl :=
-  (.unsupported "method empty" "hashtriemap.go:553:1")
+  (.unsupported "not translated (goose config): empty" "hashtriemap.go:553:1")
 
 def decl23 : Decl :=
   (.unsupported "type declaration" "hashtriemap.go:564:1")
@@ -89,31 +89,31 @@ def decl24 : Decl :=
   (.unsupported "not translated (goose config): newEntryNode" "hashtriemap.go:571:1")
 
 def decl25 : Decl :=
-  (.unsupported "method lookup" "hashtriemap.go:579:1")
+  (.unsupported "not translated (goose config): lookup" "hashtriemap.go:579:1")
 
 def decl26 : Decl :=
-  (.unsupported "method lookupWithValue" "hashtriemap.go:589:1")
+  (.unsupported "not translated (goose config): lookupWithValue" "hashtriemap.go:589:1")
 
 def decl27 : Decl :=
-  (.unsupported "method swap" "hashtriemap.go:603:1")
+  (.unsupported "not translated (goose config): swap" "hashtriemap.go:603:1")
 
 def decl28 : Decl :=
-  (.unsupported "method compareAndSwap" "hashtriemap.go:632:1")
+  (.unsupported "not translated (goose config): compareAndSwap" "hashtriemap.go:632:1")
 
 def decl29 : Decl :=
-  (.unsupported "method loadAndDelete" "hashtriemap.go:660:1")
+  (.unsupported "not translated (goose config): loadAndDelete" "hashtriemap.go:660:1")
 
 def decl30 : Decl :=
-  (.unsupported "method compareAndDelete" "hashtriemap.go:682:1")
+  (.unsupported "not translated (goose config): compareAndDelete" "hashtriemap.go:682:1")
 
 def decl31 : Decl :=
   (.unsupported "type declaration" "hashtriemap.go:702:1")
 
 def decl32 : Decl :=
-  (.unsupported "method entry" "hashtriemap.go:706:1")
+  (.unsupported "not translated (goose config): entry" "hashtriemap.go:706:1")
 
 def decl33 : Decl :=
-  (.unsupported "method indirect" "hashtriemap.go:713:1")
+  (.unsupported "not translated (goose config): indirect" "hashtriemap.go:713:1")
 
 def decl34 : Decl :=
   (.unsupported "not translated (goose config): runtime_rand" "hashtriemap.go:724:1")
@@ -125,19 +125,52 @@ def decl36 : Decl :=
   (.unsupported "const declaration" "mutex.go:25:1")
 
 def decl37 : Decl :=
-  (.unsupported "method Lock" "mutex.go:30:1")
+  (.func {
+  name := "Lock"
+  recv := (some { name := "m", ty := (.pointer (.named "internal/sync" "Mutex" [])), typeName := "Mutex" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.forS none (some (.unary .not (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareAndSwapInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32), (.basic .int32)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "m" (.localVar false 0) { ty := (.pointer (.named "internal/sync" "Mutex" [])), mode := .variable }) "state" { kind := .fieldVal, recv := (.pointer (.named "internal/sync" "Mutex" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (0)) }), (.ident "mutexLocked" (.const "internal/sync" (.basic .untypedInt) (.int (1))) { ty := (.basic .int32), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value })) none [])])
+  pos := "mutex.go:30:1" })
 
 def decl38 : Decl :=
-  (.unsupported "method TryLock" "mutex.go:42:1")
+  (.func {
+  name := "TryLock"
+  recv := (some { name := "m", ty := (.pointer (.named "internal/sync" "Mutex" [])), typeName := "Mutex" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := (some [
+(.ifS none (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) [
+(.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
+(.ret [(.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareAndSwapInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32), (.basic .int32)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "m" (.localVar false 1) { ty := (.pointer (.named "internal/sync" "Mutex" [])), mode := .variable }) "state" { kind := .fieldVal, recv := (.pointer (.named "internal/sync" "Mutex" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (0)) }), (.ident "mutexLocked" (.const "internal/sync" (.basic .untypedInt) (.int (1))) { ty := (.basic .int32), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .bool), mode := .value })])])
+  pos := "mutex.go:42:1" })
 
 def decl39 : Decl :=
-  (.unsupported "method lockSlow" "mutex.go:95:1")
+  (.unsupported "not translated (goose config): lockSlow" "mutex.go:95:1")
 
 def decl40 : Decl :=
-  (.unsupported "method Unlock" "mutex.go:55:1")
+  (.func {
+  name := "Unlock"
+  recv := (some { name := "m", ty := (.pointer (.named "internal/sync" "Mutex" [])), typeName := "Mutex" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.ifS none (.unary .not (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareAndSwapInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32), (.basic .int32)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "m" (.localVar false 2) { ty := (.pointer (.named "internal/sync" "Mutex" [])), mode := .variable }) "state" { kind := .fieldVal, recv := (.pointer (.named "internal/sync" "Mutex" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.ident "mutexLocked" (.const "internal/sync" (.basic .untypedInt) (.int (1))) { ty := (.basic .int32), mode := .constant, val := some (.int (1)) }), (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.expr (.call (.ident "fatal" (.func "internal/sync" []) { ty := (.func [(.basic .string)] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 121, 110, 99, 58, 32, 117, 110, 108, 111, 99, 107, 32, 111, 102, 32, 117, 110, 108, 111, 99, 107, 101, 100, 32, 109, 117, 116, 101, 120]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
+  pos := "mutex.go:55:1" })
 
 def decl41 : Decl :=
-  (.unsupported "method unlockSlow" "mutex.go:202:1")
+  (.unsupported "not translated (goose config): unlockSlow" "mutex.go:202:1")
 
 def decl42 : Decl :=
   (.unsupported "not translated (goose config): runtime_SemacquireMutex" "runtime.go:21:1")
@@ -160,6 +193,8 @@ def decl47 : Decl :=
 def decl48 : Decl :=
   (.func {
   name := "fatal"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "_", ty := (.basic .string) }]
   variadic := false
@@ -169,6 +204,7 @@ def decl48 : Decl :=
   pos := "mutex.go:64:1" })
 
 def typeDecls : List TypeDecl := [
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
 
 def pkg : Package where

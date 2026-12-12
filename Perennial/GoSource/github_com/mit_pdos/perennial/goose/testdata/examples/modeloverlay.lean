@@ -17,33 +17,79 @@ def decl0 : Decl :=
   (.unsupported "var declaration" "modeloverlay.go:12:1")
 
 def decl1 : Decl :=
-  (.unsupported "function init" "model.go:21:1")
+  (.func {
+  name := "init.0"
+  recv := none
+  isInit := true
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.ifS none (.call (.ident "choose" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) [
+(.assign [(.ident "order" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay") { ty := (.slice (.basic .uint64)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint64)), (.slice (.basic .uint64))] true [(.slice (.basic .uint64))]), mode := .builtin }) [(.ident "order" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay") { ty := (.slice (.basic .uint64)), mode := .variable }), (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) })] false { ty := (.slice (.basic .uint64)), mode := .value })])] (some (.block [
+(.assign [(.ident "order" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay") { ty := (.slice (.basic .uint64)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint64)), (.slice (.basic .uint64))] true [(.slice (.basic .uint64))]), mode := .builtin }) [(.ident "order" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay") { ty := (.slice (.basic .uint64)), mode := .variable }), (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) })] false { ty := (.slice (.basic .uint64)), mode := .value })])])))])
+  pos := "model.go:21:1" })
 
 def decl2 : Decl :=
   (.unsupported "type declaration" "modeloverlay.go:18:1")
 
 def decl3 : Decl :=
-  (.unsupported "method Inc" "model.go:12:1")
+  (.func {
+  name := "Inc"
+  recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), typeName := "Counter" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 0) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/goose-lang/primitive" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "github.com/goose-lang/primitive" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.assign [(.fieldSel (.ident "c" (.localVar false 0) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), mode := .variable }) "n" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.binary .add (.fieldSel (.ident "c" (.localVar false 0) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), mode := .variable }) "n" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value })]),
+(.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 0) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/goose-lang/primitive" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "github.com/goose-lang/primitive" "Mutex" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+  pos := "model.go:12:1" })
 
 def decl4 : Decl :=
-  (.unsupported "method Get" "modeloverlay.go:29:1")
+  (.func {
+  name := "Get"
+  recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), typeName := "Counter" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := (some [
+(.ret [(.fieldSel (.ident "c" (.localVar false 1) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), mode := .variable }) "n" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })])])
+  pos := "modeloverlay.go:29:1" })
 
 def decl5 : Decl :=
   (.unsupported "var declaration" "modeloverlay.go:33:1")
 
 def decl6 : Decl :=
-  (.unsupported "function init" "modeloverlay.go:35:1")
+  (.func {
+  name := "init.1"
+  recv := none
+  isInit := true
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := (some [
+(.assign [(.ident "order" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay") { ty := (.slice (.basic .uint64)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint64)), (.slice (.basic .uint64))] true [(.slice (.basic .uint64))]), mode := .builtin }) [(.ident "order" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay") { ty := (.slice (.basic .uint64)), mode := .variable }), (.ident "total" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay") { ty := (.basic .uint64), mode := .variable })] false { ty := (.slice (.basic .uint64)), mode := .value })])])
+  pos := "modeloverlay.go:35:1" })
 
 def decl7 : Decl :=
   (.func {
   name := "bump"
+  recv := none
+  isInit := false
   typeParams := []
   params := [{ name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])) }]
   variadic := false
   results := []
   body := (some [
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.unsupported "a field or method selector" { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.fieldSel (.ident "c" (.localVar false 2) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), mode := .variable }) "Inc" { kind := .methodVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Counter" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "c" (.localVar false 2) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), mode := .variable }) "Inc" { kind := .methodVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay" "Counter" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Counter" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
   pos := "model.go:30:1" })
 
 def decl8 : Decl :=
@@ -54,8 +100,8 @@ def decl9 : Decl :=
 
 def typeDecls : List TypeDecl := [
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay", name := "Counter", typeParams := [], underlying := (.struct [(.mk "mu" (.named "github.com/goose-lang/primitive" "Mutex" []) false ""), (.mk "n" (.basic .uint64) false "")]) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
   { pkg := "github.com/goose-lang/primitive", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "m" (.named "sync" "Mutex" []) false "")]) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")]) },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) }]
