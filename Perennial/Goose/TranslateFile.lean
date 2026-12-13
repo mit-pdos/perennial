@@ -252,10 +252,9 @@ def toLeanType (primed : Bool) : Ty → M String
   | .map _ _ => pure "GoMap"
   | .chan _ _ => pure "GoChan"
   | .named p n args => do
-    let c ← read
+    -- a package's own types rooted too, so that no field projection shadows them (#640)
     let base := if p == "" then File.universeType n
-      else if p != c.pkg.path then quote (pkgRef p) ++ "." ++ leanIdent n
-      else leanIdent n
+      else quote (pkgRef p) ++ "." ++ leanIdent n
     if args.isEmpty then pure base
     else pure ("(" ++ base ++ " " ++ " ".intercalate (← toLeanTypes primed args) ++ ")")
   | .typeParam n i =>
