@@ -28,6 +28,7 @@ func main() {
 	flag.StringVar(&modDir, "dir", ".", "directory containing necessary go.mod")
 	flag.BoolVar(&all, "all", false, "export every function, not only those the package's goose config translates")
 	flag.StringVar(&configDir, "configdir", "Perennial/Code", "directory of the goose configs (for model overlays)")
+	flag.Var(glang.LeanRootFlag{}, "lean-root", glang.LeanRootUsage)
 	var load util.LoadFlags
 	load.Register(flag.CommandLine, "as for goose")
 	flag.Parse()
@@ -50,15 +51,17 @@ func main() {
 			os.Exit(1)
 		}
 		var filter declfilter.DeclFilter
+		var config *declfilter.FilterConfig
 		if !all {
-			config, err := util.ReadConfig(configDir, pkg.PkgPath)
+			c, err := util.ReadConfig(configDir, pkg.PkgPath)
 			if err != nil {
 				fmt.Fprintln(os.Stderr, err)
 				os.Exit(1)
 			}
-			filter = util.ExtendFilter(pkg, config, declfilter.New(config))
+			config = &c
+			filter = util.ExtendFilter(pkg, c, declfilter.New(c))
 		}
-		if err := util.WriteFileIfChanged(outFile, []byte(goast.Export(pkg, filter)), 0666); err != nil {
+		if err := util.WriteFileIfChanged(outFile, []byte(goast.Export(pkg, config, filter)), 0666); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
