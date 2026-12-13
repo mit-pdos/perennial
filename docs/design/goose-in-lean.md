@@ -190,6 +190,16 @@ checked-in files are stale (`std` and `marshal` predate the `«T#tp»` binders, 
 `syscall` docstring line). The goose config is an input: Lean goose interprets it
 (`Filter.lean`); the exporter copies it, with what `util.ExtendFilter` adds.
 
+On etcd-grove (its `etc/goose.py --export-ast`, branch `goose-lean-export/2026-12-13`,
+which runs goose-ast with each project's flags, overlays, model overlays, build tags,
+`-lean-root` mappings and configs), all 651 packages of its 86 projects, in all of its
+module roots, are byte-identical to the checked-in files (for rabia and quepaxa, after the
+post-processing `etc/goose.py` applies to any translator's output, `expand_comment_tabs`).
+
+`lake exe goose-lean [-out DIR] [-check] MODULE...` (`Perennial/Goose/Main.lean`) is
+Lean goose as a command: it translates each export (compiled code) and writes, or with
+`-check` compares, the files where goose writes them.
+
 The `Assumptions` classes come from the same data as the Go translator's: the
 package class's fields are each defined type's `T_instance : T.TypeAssumptions`,
 each unnamed struct type's, each function's `F_unfold : FuncUnfold F [..] F.impl`
