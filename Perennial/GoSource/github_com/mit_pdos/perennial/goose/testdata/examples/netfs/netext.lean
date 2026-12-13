@@ -83,8 +83,16 @@ def initOrder : List Initializer := []
 
 def allTypes : List TypeDef := []
 
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["Send", "Recv"], imports := ["*"], trusted := ["send", "recv"], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["Send", "Recv"], imports := ["*"], trusted := ["send", "recv"], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext"
@@ -95,6 +103,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.netfs.netext

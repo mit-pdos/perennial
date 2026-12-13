@@ -69,8 +69,16 @@ def initOrder : List Initializer := []
 
 def allTypes : List TypeDef := []
 
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["Enforced"], imports := ["!*", "crypto/fips140"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["Enforced"], imports := ["!*", "crypto/fips140"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "crypto/internal/fips140only"
@@ -81,6 +89,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.crypto.internal.fips140only

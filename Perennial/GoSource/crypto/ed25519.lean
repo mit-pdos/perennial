@@ -266,10 +266,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := [{ lhs := [{ name := "cryptocustomrand", ty := (.pointer (.named "internal/godebug" "Setting" [])), blankName := "_@ed25519.go:140" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "internal/godebug" "Setting" [])), mode := .value }) }]
 
-def allTypes : List TypeDef := [{ name := "PublicKey", named := true, defn := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "PrivateKey", named := true, defn := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "Options", named := true, defn := (.struct [(.mk "Hash" (.named "crypto" "Hash" []) false ""), (.mk "Context" (.basic .string) false "")] "struct{Hash crypto.Hash; Context string}") }]
+def allTypes : List TypeDef := [{ name := "PublicKey", named := true, defn := (.slice (.alias "" "byte" [] (.basic .uint8))), pkgLevel := true, pos := "ed25519.go:44:6" }, { name := "PrivateKey", named := true, defn := (.slice (.alias "" "byte" [] (.basic .uint8))), pkgLevel := true, pos := "ed25519.go:59:6" }, { name := "Options", named := true, defn := (.struct [(.mk "Hash" (.named "crypto" "Hash" []) false ""), (.mk "Context" (.basic .string) false "")] "struct{Hash crypto.Hash; Context string}"), pkgLevel := true, pos := "ed25519.go:128:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["PublicKey"], imports := ["!*"], trusted := [], skip := [("cryptocustomrand", "`godebug.New(\"cryptocustomrand\")` (ed25519.go): `internal/godebug`'s `New(name)` is\n`return &Setting{name: name}`, an allocation: cannot panic, no effect beyond the variable. Read\nonly by `GenerateKey`, which is not translated.")], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+  { translate := ["PublicKey"], imports := ["!*"], trusted := [], skip := [("cryptocustomrand", "`godebug.New(\"cryptocustomrand\")` (ed25519.go): `internal/godebug`'s `New(name)` is\n`return &Setting{name: name}`, an allocation: cannot panic, no effect beyond the variable. Read\nonly by `GenerateKey`, which is not translated.")], skipEntries := [(["cryptocustomrand"], "`godebug.New(\"cryptocustomrand\")` (ed25519.go): `internal/godebug`'s `New(name)` is\n`return &Setting{name: name}`, an allocation: cannot panic, no effect beyond the variable. Read\nonly by `GenerateKey`, which is not translated.")], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := [("crypto/internal/rand", [("cryptocustomrand", "godebug.New of a constant: return &Setting{name: name}, an allocation; cannot panic; no effect beyond the variable, whose one reader (CustomReader) is not translated")]), ("strconv", [("isGraphic", "The graphic-rune table (isprint.go): a slice literal of constants, so the initializer allocates\nand stores constants, cannot panic and has no effect beyond the variable. Read only by\n`isInGraphicList` (quote.go), which is not translated (the translated quoting functions call it\nonly with `graphicOnly` set, which `Quote` and `AppendQuote` never pass).")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "crypto/ed25519"
@@ -280,6 +288,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.crypto.ed25519

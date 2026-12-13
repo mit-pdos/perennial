@@ -130,10 +130,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := [{ lhs := [{ name := "Reader", ty := (.named "io" "Reader" []), blankName := "_@rand.go:36" }], rhs := (.compositeLit true [] { ty := (.named "crypto/internal/rand" "reader" []), mode := .value }) }, { lhs := [{ name := "cryptocustomrand", ty := (.pointer (.named "internal/godebug" "Setting" [])), blankName := "_@rand.go:50" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "internal/godebug" "Setting" [])), mode := .value }) }]
 
-def allTypes : List TypeDef := [{ name := "reader", named := true, defn := (.struct [(.mk "DefaultReader" (.named "crypto/internal/fips140/drbg" "DefaultReader" []) true "")] "struct{crypto/internal/fips140/drbg.DefaultReader}") }]
+def allTypes : List TypeDef := [{ name := "reader", named := true, defn := (.struct [(.mk "DefaultReader" (.named "crypto/internal/fips140/drbg" "DefaultReader" []) true "")] "struct{crypto/internal/fips140/drbg.DefaultReader}"), pkgLevel := true, pos := "rand.go:16:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["!*", "reader", "reader.Read", "Reader", "IsDefaultReader"], imports := ["!*", "crypto/internal/boring", "crypto/internal/fips140/drbg", "io"], trusted := [], skip := [("cryptocustomrand", "godebug.New of a constant: return &Setting{name: name}, an allocation; cannot panic; no effect beyond the variable, whose one reader (CustomReader) is not translated")], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["!*", "reader", "reader.Read", "Reader", "IsDefaultReader"], imports := ["!*", "crypto/internal/boring", "crypto/internal/fips140/drbg", "io"], trusted := [], skip := [("cryptocustomrand", "godebug.New of a constant: return &Setting{name: name}, an allocation; cannot panic; no effect beyond the variable, whose one reader (CustomReader) is not translated")], skipEntries := [(["cryptocustomrand"], "godebug.New of a constant: return &Setting{name: name}, an allocation; cannot panic; no effect beyond the variable, whose one reader (CustomReader) is not translated")], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "crypto/internal/rand"
@@ -144,6 +152,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.crypto.internal.rand

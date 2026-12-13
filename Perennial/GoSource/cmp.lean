@@ -101,10 +101,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "Ordered", named := true, defn := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+def allTypes : List TypeDef := [{ name := "Ordered", named := true, defn := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]), pkgLevel := true, pos := "cmp.go:18:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "cmp"
@@ -115,6 +123,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.cmp

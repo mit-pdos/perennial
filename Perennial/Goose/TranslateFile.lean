@@ -615,6 +615,120 @@ def extendedNames (pkg : Go.Package) : List String := Id.run do
     | none => break
   return names
 
+/-- `varAction`: a blank variable is skipped by its position, any other by its name. -/
+def varAction (cfg : Go.Config) (v : Go.VarName) : Action :=
+  if v.name == "_" && (cfg.skipReason v.blankName).isSome then .skip else cfg.action v.name
+
+/-! ## The checks goose makes of its input (`goose/skip.go`, `goose/layout.go`) -/
+
+/-- `blankNameRx`: `_@file.go:L`. -/
+def blankNameOk (n : String) : Bool :=
+  match (n.drop 2).toString.splitOn ":" with
+  | [f, l] => n.startsWith "_@" && f.endsWith ".go" && f.length > 3 &&
+      !(f.any fun c => c == '/' || c == ':' || c == '@') && !l.isEmpty && l.all Char.isDigit &&
+      !l.startsWith "0"
+  | _ => false
+
+/-- `checkSkipConfig`: the errors of the package's skip entries, those its config alone shows
+(`FilterConfig.CheckSkip`) and those that need the package. -/
+def checkSkipConfig (pkg : Go.Package) : List String := Id.run do
+  let cfg := pkg.config
+  let cerr (m : String) : String := s!"goose config of {pkg.path}: {m}"
+  let mut errs : List String := []
+  let mut seen : List String := []
+  let mut i := 0
+  for (names, reason) in cfg.skipEntries do
+    i := i + 1
+    if names.isEmpty then errs := errs ++ [cerr s!"skip entry {i} has no names"]
+    if reason.trimAscii.isEmpty then
+      errs := errs ++ [cerr s!"skip entry {i} ({", ".intercalate names}) has no reason: say why not running the initializers is unobservable"]
+    for n in names do
+      let e? : Option String :=
+        if n == "" then some s!"skip entry {i} has an empty name"
+        else if n == "_" then some "skip name \"_\": list each blank variable by its position, \"_@file.go:L\", with its own reason"
+        else if n.startsWith "_@" && !blankNameOk n then
+          some s!"skip name {goQuote n}: a blank variable is named \"_@file.go:L\" (the base name of its Go file and its line)"
+        else if n.any (fun c => c == '*' || c == '!') then some s!"skip name {goQuote n} is a pattern: skip names are exact identifiers"
+        else if seen.contains n then some s!"skip name {goQuote n} is listed twice"
+        else if cfg.translate.contains n then some s!"skip name {goQuote n} is also listed in translate"
+        else if cfg.trusted.contains n then some s!"skip name {goQuote n} is also listed in trusted"
+        else none
+      if let some e := e? then errs := errs ++ [cerr e]
+      seen := seen ++ [n]
+  if !errs.isEmpty then return errs
+  let specs := pkg.decls.flatMap fun | .vars ss => ss | _ => []
+  -- the blank package variables, by skip name, in source order, with their declarations
+  let mut blanks : List (String × String) := []
+  for s in specs do
+    for v in s.names do
+      if v.name == "_" && (blanks.lookup v.blankName).isNone then blanks := blanks ++ [(v.blankName, s.source)]
+  let vars := specs.flatMap fun s => (s.names.map (·.name)).filter (· != "_")
+  let mut skipsBlank := false
+  for (names, _) in cfg.skipEntries do
+    for n in names do
+      if n.startsWith "_@" then
+        skipsBlank := true
+        if (blanks.lookup n).isNone then
+          errs := errs ++ [cerr s!"skip name {goQuote n}: the package has no blank package variable there (moved or removed?): review the package's blank variables and list each by its current position"]
+      else if !vars.contains n then
+        errs := errs ++ [cerr s!"skip name {goQuote n} is not a package-level variable of the package"]
+  if skipsBlank then
+    for (b, src) in blanks do
+      if (cfg.skipReason b).isNone then
+        errs := errs ++ [cerr s!"the blank package variable {b} ({src}) is not listed in a skip entry: the package skips blank variables, so each one is listed by its position with its own reason; review it and add it (a new or moved blank variable needs review)"]
+  for init in pkg.initOrder do
+    let skipped := init.lhs.filter (varAction cfg · == .skip)
+    let kept := init.lhs.filter (varAction cfg · != .skip)
+    if !skipped.isEmpty && !kept.isEmpty then
+      errs := errs ++ [s!"unsupported: the initializer of {", ".intercalate (init.lhs.map (·.name))} is only partly skipped (skipped: {", ".intercalate (skipped.map (·.name))}; not skipped: {", ".intercalate (kept.map (·.name))}): skip all of its variables or none"]
+  errs
+
+/-- `Models.LayoutChanged`: a type whose layout a Go model changes that `t` contains by value
+(through named types' type arguments and underlying types, struct fields, array elements). -/
+def layoutChanged (ctx : Ctx) : Nat → Ty → Option String
+  | 0, _ => none
+  | fuel + 1, t => match t.unaliasTop with
+    | t@(.named p n args) =>
+      let name := p ++ "." ++ n
+      if p != "" && ctx.pkg.layoutModelled.contains name then some name
+      else (args.findSome? (layoutChanged ctx fuel)).orElse fun _ =>
+        match underlyingIn ctx t with
+        | .ok u => layoutChanged ctx fuel u
+        | .error _ => none
+    | .struct fs _ => fs.findSome? fun (.mk _ ft _ _) => layoutChanged ctx fuel ft
+    | .array _ e => layoutChanged ctx fuel e
+    | _ => none
+
+/-- `checkModelLayouts` and `checkModelDecls`: `unsafe.Sizeof`, `Alignof` and `Offsetof` of a
+type a Go model changes the layout of, and a type declared over one (`type M N`). -/
+def checkModelLayouts (pkg : Go.Package) : List String := Id.run do
+  let ctx : Ctx := { pkg }
+  let mut errs : List String := []
+  for q in pkg.layoutQueries do
+    if let some n := layoutChanged ctx 64 q.ty then
+      errs := errs ++ [s!"{q.pos}: unsupported: unsafe.{q.builtin} of a type containing {n}, whose layout its Go model changes (Go's value is gc's layout of the real type)"]
+  let rhs : List (String × String) := pkg.allTypes.filterMap fun td =>
+    if !td.named then none else match td.defn.unaliasTop with
+      | .named p n _ => some (pkg.path ++ "." ++ td.name, p ++ "." ++ n)
+      | _ => none
+  for td in pkg.allTypes do
+    let own := pkg.path ++ "." ++ td.name
+    let some r := (if td.named then rhs.lookup own else none) | continue
+    if pkg.layoutModelled.contains own then continue
+    if td.pkgLevel && pkg.config.action td.name == .skip then continue
+    let mut o := r
+    let mut seen : List String := []
+    for _ in List.range (rhs.length + 1) do
+      if seen.contains o then break
+      seen := seen ++ [o]
+      if pkg.layoutModelled.contains o then
+        errs := errs ++ [s!"{td.pos}: unsupported: type {td.name} declared over {o}, whose layout its Go model changes (Go's underlying type is the real type's)"]
+        break
+      match rhs.lookup o with
+      | some o' => o := o'
+      | none => break
+  errs
+
 /-- What the declaration level needs of each function of the package (`ctx.functions`). -/
 structure FileFunc where
   /-- `funcDeclName`: its name, `init.<i>` for an `init` function -/
@@ -624,10 +738,6 @@ structure FileFunc where
 
 /-- `funcDeclName`: the name of a function or method declaration. -/
 def Go.FuncDecl.declName (d : Go.FuncDecl) : String := d.goName
-
-/-- `varAction`: a blank variable is skipped by its position, any other by its name. -/
-def varAction (cfg : Go.Config) (v : Go.VarName) : Action :=
-  if v.name == "_" && (cfg.skipReason v.blankName).isSome then .skip else cfg.action v.name
 
 /-- `initAction`: an initializer is skipped, translated, or (each of its variables trusted or
 axiomatized) run as its variables' `X.init`s. -/
@@ -647,6 +757,8 @@ def initAction (cfg : Go.Config) (init : Go.Initializer) : Except String Action 
 /-- The step of `initialize'` that runs a translated initializer, then `k` (`finalExtraDecls`):
 evaluate the right-hand side, convert each value, store each into its variable. -/
 def initStep (init : Go.Initializer) (k : Option Out.Expr) : M Out.Expr := do
+  if let [v] := init.lhs then
+    if let some m ← ModelCheck.packageVar v.name init.rhs then unsupported m
   let path := (← read).pkg.path
   let n := init.lhs.length
   let mut e := k
@@ -700,6 +812,18 @@ declaration Lean goose could not translate, with why. -/
 def translateFile (pkg : Go.Package) : Result := Id.run do
   -- the names `translate_types` adds to the translated ones
   let pkg := { pkg with config := { pkg.config with extraTranslated := extendedNames pkg } }
+  -- a package whose skip entries are wrong is not translated
+  let skipErrs := checkSkipConfig pkg
+  if !skipErrs.isEmpty then
+    return { pkg := { path := pkg.path, funcs := [] }, failures := skipErrs.map ("", ·) }
+  -- the package-level names, which a function's local type may not reuse
+  let scopeNames : List String := pkg.decls.flatMap fun
+    | .func f => if f.recv.isNone && !f.isInit then [f.name] else []
+    | .consts ss => ss.flatMap fun s => s.names.map (·.name)
+    | .vars ss => ss.flatMap fun s => s.names.map (·.name)
+    | .types ss => ss.map (·.name)
+    | .unsupported _ _ => []
+  let mut localNames : List String := []
   let ctx : Ctx := { pkg }
   let cfg := pkg.config
   let path := pkg.path
@@ -740,6 +864,17 @@ def translateFile (pkg : Go.Package) : Result := Id.run do
           funcDecls := funcDecls ++ [.goString "" (name ++ "'deferred") (path ++ "." ++ name ++ "'deferred")]
         functions := functions ++ [{ name, typeParams := f.typeParams.map (·.name), recovering := rec_ }]
       if cfg.action name != .translate then continue
+      -- a function's local type must be unique in the package, and not in a generic function
+      let mut bad : Option String := none
+      for s in f.localTypes do
+        if bad.isSome then break
+        if !f.typeParams.isEmpty then bad := some s!"unsupported: local type {s.name} in a generic function"
+        else if localNames.contains s.name || scopeNames.contains s.name then
+          bad := some s!"unsupported: local type {s.name}: the name is not unique in the package"
+        localNames := localNames ++ [s.name]
+      if let some e := bad then
+        failures := failures ++ [(name, e)]
+        continue
       -- the types declared in the function, as package-level types
       for s in f.localTypes do
         match runM ctx st (typeDecl s) with
@@ -806,7 +941,11 @@ def translateFile (pkg : Go.Package) : Result := Id.run do
     | .error err => failures := failures ++ [(", ".intercalate (init.lhs.map (·.name)), err)]
     | .ok .skip => pure ()
     | .ok .translate =>
-      match runM ctx st (initStep init e) with
+      let names := ", ".intercalate (init.lhs.map (·.name))
+      let file := match init.lhs.head? with
+        | some v => (((v.blankName.drop 2).toString.splitOn ":").head!)
+        | none => ""
+      match runM { ctx with curDecl := "the initializer of " ++ names, file } st (initStep init e) with
       | .ok (k, st') =>
         e := some k
         st := st'
@@ -850,6 +989,8 @@ def translateFile (pkg : Go.Package) : Result := Id.run do
     (typeFields ++ funcFields ++ impFields)
   let finalDecls : List Decl := skippedDecl path skipped ++ [.verbatim info] ++ blankAxiom ++
     [initDecl] ++ typeDecls ++ [.pkgClass assumptions]
+  -- goose's checks of what the Go models change
+  failures := failures ++ (checkModelLayouts pkg).map ("", ·)
   -- `anonStructOf`: two unnamed struct types with one name
   for a in st.anonStructs do
     if let some b := st.anonStructs.find? (fun b => b.name == a.name && b.key != a.key) then

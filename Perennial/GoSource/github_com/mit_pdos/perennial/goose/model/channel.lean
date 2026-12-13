@@ -519,10 +519,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "offerState", named := true, defn := (.basic .uint64) }, { name := "Channel", named := true, defn := (.struct [(.mk "cap" (.basic .int) false ""), (.mk "mu" (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])) false ""), (.mk "state" (.named "github.com/mit-pdos/perennial/goose/model/channel" "offerState" []) false ""), (.mk "buffer" (.slice (.typeParam "T" 0)) false ""), (.mk "v" (.typeParam "T" 0) false "")] "struct{cap int; mu *github.com/goose-lang/primitive.Mutex; state github.com/mit-pdos/perennial/goose/model/channel.offerState; buffer []T; v T}") }, { name := "SelectDir", named := true, defn := (.basic .uint64) }]
+def allTypes : List TypeDef := [{ name := "offerState", named := true, defn := (.basic .uint64), pkgLevel := true, pos := "channel.go:17:6" }, { name := "Channel", named := true, defn := (.struct [(.mk "cap" (.basic .int) false ""), (.mk "mu" (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])) false ""), (.mk "state" (.named "github.com/mit-pdos/perennial/goose/model/channel" "offerState" []) false ""), (.mk "buffer" (.slice (.typeParam "T" 0)) false ""), (.mk "v" (.typeParam "T" 0) false "")] "struct{cap int; mu *github.com/goose-lang/primitive.Mutex; state github.com/mit-pdos/perennial/goose/model/channel.offerState; buffer []T; v T}"), pkgLevel := true, pos := "channel.go:29:6" }, { name := "SelectDir", named := true, defn := (.basic .uint64), pkgLevel := true, pos := "select.go:9:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := (some ["Perennial.Golang.Defn.Slice", "Perennial.Golang.Defn.Defer"]), translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := (some ["Perennial.Golang.Defn.Slice", "Perennial.Golang.Defn.Defer"]), translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := ["github.com/goose-lang/primitive.Mutex"]
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/model/channel"
@@ -533,6 +541,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.model.channel

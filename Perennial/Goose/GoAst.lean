@@ -210,6 +210,8 @@ structure Info where
   /-- A constant of a floating-point type: its value at `float64` and at `float32`, as bits
   (`constant.Float64Val`, `constant.Float32Val`). -/
   bits : Option (Nat × Nat) := none
+  /-- A reference to a package variable: its position, `file:line` (goose's messages). -/
+  pos : String := ""
 deriving Repr, Inhabited
 
 /-- The object an identifier denotes (`types.Info.Uses`/`Defs`). -/
@@ -508,6 +510,17 @@ structure TypeDef where
   name : String
   named : Bool
   defn : Ty
+  /-- declared at package level (not in a function) -/
+  pkgLevel : Bool := true
+  pos : String := ""
+deriving Repr, Inhabited
+
+/-- An `unsafe.Sizeof`, `Alignof` or `Offsetof` of the package's files, and the type whose layout
+it asks. -/
+structure LayoutQuery where
+  builtin : String
+  ty : Ty
+  pos : String
 deriving Repr, Inhabited
 
 /-- The initialization of package variables (`types.Initializer`): `lhs = rhs`. -/
@@ -542,6 +555,8 @@ structure Config where
   trusted : List String := []
   /-- The skipped package variables (`[[skip]]`), with their reasons. -/
   skip : List (String × String) := []
+  /-- The skip entries as written: each one's names and reason. -/
+  skipEntries : List (List String × String) := []
   /-- The type names `translate_types` adds to the translated ones (`util.ExtendFilter`):
   computed by Lean goose (`extendedNames`), not exported. -/
   extraTranslated : List String := []
@@ -566,6 +581,16 @@ structure Package where
   initOrder : List Initializer := []
   /-- Every type declaration of its files (`util.TypeDecls`), for `translate_types`. -/
   allTypes : List TypeDef := []
+  /-- Its `unsafe.Sizeof`, `Alignof` and `Offsetof`s. -/
+  layoutQueries : List LayoutQuery := []
+  /-- The named types (`path.Name`) of those it mentions whose layout a Go model changes
+  (`util.Models.LayoutModelled`, computed from gc's layouts). -/
+  layoutModelled : List String := []
+  /-- The skipped variables of the packages it imports (their goose configs), by package. -/
+  depSkips : List (String × List (String × String)) := []
+  /-- The files whose Go language version (`types.Info.FileVersions`) is before go1.22, where a
+  loop's iterations share its variables, with that version, by base name. -/
+  sharedLoopVars : List (String × String) := []
   /-- goose's `-lean-root PKG=ROOT` mappings (`glang.LeanRoots`). -/
   leanRoots : List (String × String) := []
 deriving Repr, Inhabited

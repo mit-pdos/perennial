@@ -1741,10 +1741,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "sortedHint", named := true, defn := (.basic .int) }, { name := "xorshift", named := true, defn := (.basic .uint64) }]
+def allTypes : List TypeDef := [{ name := "sortedHint", named := true, defn := (.basic .int), pkgLevel := true, pos := "sort.go:170:6" }, { name := "xorshift", named := true, defn := (.basic .uint64), pkgLevel := true, pos := "sort.go:179:6" }]
+
+def layoutQueries : List LayoutQuery := [{ builtin := "Sizeof", ty := (.typeParam "E" 0), pos := "slices.go:457:14" }]
 
 def config : Config :=
-  { translate := ["AppendSeq", "Collect", "Sorted", "Sort", "*Ordered", "SortFunc", "*CmpFunc", "xorshift", "xorshift.*", "*Hint", "nextPowerOfTwo", "Clone", "Concat", "Grow", "IndexFunc", "ContainsFunc", "Repeat"], imports := ["!*", "math/bits", "cmp", "iter"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["AppendSeq", "Collect", "Sorted", "Sort", "*Ordered", "SortFunc", "*CmpFunc", "xorshift", "xorshift.*", "*Hint", "nextPowerOfTwo", "Clone", "Concat", "Grow", "IndexFunc", "ContainsFunc", "Repeat"], imports := ["!*", "math/bits", "cmp", "iter"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "slices"
@@ -1755,6 +1763,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.slices

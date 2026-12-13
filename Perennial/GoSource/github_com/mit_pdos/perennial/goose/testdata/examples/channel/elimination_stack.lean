@@ -147,10 +147,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "LockedStack", named := true, defn := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "stack" (.slice (.basic .string)) false "")] "struct{mu sync.Mutex; stack []string}") }, { name := "EliminationStack", named := true, defn := (.struct [(.mk "base" (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])) false ""), (.mk "exchanger" (.chan .sendRecv (.basic .string)) false "")] "struct{base *github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack.LockedStack; exchanger chan string}") }]
+def allTypes : List TypeDef := [{ name := "LockedStack", named := true, defn := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "stack" (.slice (.basic .string)) false "")] "struct{mu sync.Mutex; stack []string}"), pkgLevel := true, pos := "elimination_stack.go:9:6" }, { name := "EliminationStack", named := true, defn := (.struct [(.mk "base" (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])) false ""), (.mk "exchanger" (.chan .sendRecv (.basic .string)) false "")] "struct{base *github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack.LockedStack; exchanger chan string}"), pkgLevel := true, pos := "elimination_stack.go:40:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := [("time", [("asynctimerchan", "`godebug.New(\"asynctimerchan\")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is\n`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond\nthe variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and\n`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the\nunallocated variable.\n")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack"
@@ -161,6 +169,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack

@@ -682,10 +682,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "BigInt", named := true, defn := (.slice (.basic .uint)) }, { name := "randReader", named := true, defn := (.basic .int) }, { name := "PublicKeyECDSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}") }, { name := "PrivateKeyECDSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}") }, { name := "PublicKeyRSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}") }, { name := "PrivateKeyRSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}") }, { name := "PublicKeyECDH", named := true, defn := (.struct [] "struct{}") }, { name := "PrivateKeyECDH", named := true, defn := (.struct [] "struct{}") }]
+def allTypes : List TypeDef := [{ name := "BigInt", named := true, defn := (.slice (.basic .uint)), pkgLevel := true, pos := "doc.go:19:6" }, { name := "randReader", named := true, defn := (.basic .int), pkgLevel := true, pos := "notboring.go:31:6" }, { name := "PublicKeyECDSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), pkgLevel := true, pos := "notboring.go:55:6" }, { name := "PrivateKeyECDSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), pkgLevel := true, pos := "notboring.go:56:6" }, { name := "PublicKeyRSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), pkgLevel := true, pos := "notboring.go:74:6" }, { name := "PrivateKeyRSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), pkgLevel := true, pos := "notboring.go:75:6" }, { name := "PublicKeyECDH", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "notboring.go:115:6" }, { name := "PrivateKeyECDH", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "notboring.go:116:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["Enabled", "available", "Unreachable", "NewSHA1", "SHA1"], imports := ["!*", "crypto/internal/boring/sig", "hash"], trusted := [], skip := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+  { translate := ["Enabled", "available", "Unreachable", "NewSHA1", "SHA1"], imports := ["!*", "crypto/internal/boring/sig", "hash"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "crypto/internal/boring"
@@ -696,6 +704,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.crypto.internal.boring

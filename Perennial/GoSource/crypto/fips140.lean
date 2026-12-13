@@ -41,7 +41,7 @@ def decl2 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ret [(.binary .land (.ident "enabled" (.pkgVar "crypto/fips140") { ty := (.basic .bool), mode := .variable }) (.unary .not (.call (.ident "isBypassed" (.func "crypto/fips140" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
+(.ret [(.binary .land (.ident "enabled" (.pkgVar "crypto/fips140") { ty := (.basic .bool), mode := .variable, pos := "enforcement.go:37" }) (.unary .not (.call (.ident "isBypassed" (.func "crypto/fips140" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
   localTypes := []
   hasBody := true
   doc := "Enforced indicates if strict FIPS 140-3 enforcement is enabled. Strict\nenforcement is enabled when a program is run with GODEBUG=fips140=only and\nenforcement has not been disabled by a call to [WithoutEnforcement]."
@@ -129,8 +129,16 @@ def initOrder : List Initializer := [{ lhs := [{ name := "enabled", ty := (.basi
 
 def allTypes : List TypeDef := []
 
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["Enforced"], imports := ["!*"], trusted := ["enabled", "isBypassed"], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["Enforced"], imports := ["!*"], trusted := ["enabled", "isBypassed"], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := [("crypto/internal/fips140", [("failfipscast", "godebug.Value of a constant undocumented name (\"#failfipscast\"): reads the GODEBUG setting; cannot panic (an undocumented name is not looked up in internal/godebugs); no effect beyond the variable and internal/godebug's own cache; its readers (CAST and PCT, past their Enabled check) are not translated")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "crypto/fips140"
@@ -141,6 +149,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.crypto.fips140

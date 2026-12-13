@@ -78,7 +78,7 @@ def decl3 : Decl :=
 (.ifS none (.binary .eql (.ident "substr" (.localVar false 7) { ty := (.basic .string), mode := .variable }) (.ident "s" (.localVar false 8) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])] none),
 (.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])]), (.mk (some [(.binary .gtr (.ident "n" (.localVar false 6) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 8) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
-(.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])]), (.mk (some [(.binary .leq (.ident "n" (.localVar false 6) { ty := (.basic .int), mode := .variable }) (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "MaxLen" (.pkgVar "internal/bytealg") { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])]), (.mk (some [(.binary .leq (.ident "n" (.localVar false 6) { ty := (.basic .int), mode := .variable }) (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "MaxLen" (.pkgVar "internal/bytealg") { ty := (.basic .int), mode := .variable, pos := "strings.go:42" }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
 (.ifS none (.binary .leq (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 8) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "MaxBruteForce" (.const "internal/bytealg" (.basic .untypedInt) (.int (64))) { ty := (.basic .int), mode := .constant, val := some (.int (64)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.call (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "IndexString" (.func "internal/bytealg" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 8) { ty := (.basic .string), mode := .variable }), (.ident "substr" (.localVar false 7) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value })])] none),
 (.define [(.ident "c0" (.localVar true 9) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .novalue })] [(.index (.ident "substr" (.localVar false 7) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })]),
@@ -239,8 +239,16 @@ def initOrder : List Initializer := []
 
 def allTypes : List TypeDef := []
 
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["!*", "Clone", "HasPrefix", "HasSuffix", "TrimPrefix", "TrimSuffix", "IndexByte", "Index", "Cut"], imports := ["!*", "internal/bytealg"], trusted := [], skip := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+  { translate := ["!*", "Clone", "HasPrefix", "HasSuffix", "TrimPrefix", "TrimSuffix", "IndexByte", "Index", "Cut"], imports := ["!*", "internal/bytealg"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "internal/stringslite"
@@ -251,6 +259,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.internal.stringslite

@@ -24,10 +24,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "Y", named := true, defn := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}") }, { name := "Box", named := true, defn := (.struct [(.mk "v" (.typeParam "T" 0) false "")] "struct{v T}") }]
+def allTypes : List TypeDef := [{ name := "Y", named := true, defn := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}"), pkgLevel := true, pos := "dep2.go:4:6" }, { name := "Box", named := true, defn := (.struct [(.mk "v" (.typeParam "T" 0) false "")] "struct{v T}"), pkgLevel := true, pos := "dep2.go:6:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2"
@@ -38,6 +46,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2

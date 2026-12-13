@@ -151,8 +151,16 @@ def initOrder : List Initializer := []
 
 def allTypes : List TypeDef := []
 
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["!*", "ChooseString", "ChooseStrings", "Exit"], imports := ["*"], trusted := ["Choose", "ChooseUint64", "Stuck", "syscallExit", "StartRead"], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["!*", "ChooseString", "ChooseStrings", "Exit"], imports := ["*"], trusted := ["Choose", "ChooseUint64", "Stuck", "syscallExit", "StartRead"], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "internal/gomodel"
@@ -163,6 +171,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.internal.gomodel

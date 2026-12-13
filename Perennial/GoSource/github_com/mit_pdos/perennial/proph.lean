@@ -82,10 +82,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "ProphId", named := true, defn := (.struct [] "struct{}") }]
+def allTypes : List TypeDef := [{ name := "ProphId", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "proph.go:13:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["!*"], imports := ["!*"], trusted := ["ProphId", "NewProph", "ProphId.ResolveBool", "ProphId.ResolveU64", "ProphId.Resolve"], skip := [], bootstrap := (some []), translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["!*"], imports := ["!*"], trusted := ["ProphId", "NewProph", "ProphId.ResolveBool", "ProphId.ResolveU64", "ProphId.Resolve"], skip := [], skipEntries := [], bootstrap := (some []), translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := ["github.com/mit-pdos/perennial/proph.ProphId"]
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := [("proph.go", "go1.18")]
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/proph"
@@ -96,6 +104,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.proph

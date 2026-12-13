@@ -83,10 +83,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "Setting", named := true, defn := (.named "internal/godebug" "Setting" []) }]
+def allTypes : List TypeDef := [{ name := "Setting", named := true, defn := (.named "internal/godebug" "Setting" []), pkgLevel := true, pos := "godebug.go:11:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["!*"], imports := ["!*"], trusted := ["Value"], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["!*"], imports := ["!*"], trusted := ["Value"], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "crypto/internal/fips140deps/godebug"
@@ -97,6 +105,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.crypto.internal.fips140deps.godebug

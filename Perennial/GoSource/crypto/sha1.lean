@@ -503,10 +503,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "digest", named := true, defn := (.struct [(.mk "h" (.array 5 (.basic .uint32)) false ""), (.mk "x" (.array 64 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "nx" (.basic .int) false ""), (.mk "len" (.basic .uint64) false "")] "struct{h [5]uint32; x [64]byte; nx int; len uint64}") }]
+def allTypes : List TypeDef := [{ name := "digest", named := true, defn := (.struct [(.mk "h" (.array 5 (.basic .uint32)) false ""), (.mk "x" (.array 64 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "nx" (.basic .int) false ""), (.mk "len" (.basic .uint64) false "")] "struct{h [5]uint32; x [64]byte; nx int; len uint64}"), pkgLevel := true, pos := "sha1.go:40:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["*", "!init.0"], imports := ["!*", "crypto/internal/boring", "crypto/internal/fips140only", "errors", "hash", "internal/byteorder", "math/bits"], trusted := ["init.0"], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["*", "!init.0"], imports := ["!*", "crypto/internal/boring", "crypto/internal/fips140only", "errors", "hash", "internal/byteorder", "math/bits"], trusted := ["init.0"], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "crypto/sha1"
@@ -517,6 +525,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.crypto.sha1

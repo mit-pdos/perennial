@@ -1012,10 +1012,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "Cond", named := true, defn := (.struct [(.mk "L" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []) false ""), (.mk "waiters" (.slice (.chan .sendRecv (.struct [] "struct{}"))) false "")] "struct{L github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock.Lock; waiters []chan struct{}}") }, { name := "Result", named := true, defn := (.struct [(.mk "value" (.basic .string) false ""), (.mk "primary_won" (.basic .bool) false "")] "struct{value string; primary_won bool}") }, { name := "request", named := true, defn := (.struct [(.mk "f" (.func [] false [(.basic .string)]) false ""), (.mk "result" (.chan .sendRecv (.basic .string)) false "")] "struct{f func() string; result chan string}") }, { name := "stream", named := true, defn := (.struct [(.mk "req" (.chan .sendRecv (.basic .string)) false ""), (.mk "res" (.chan .sendRecv (.basic .string)) false "")] "struct{req chan string; res chan string}") }, { name := "streamold", named := true, defn := (.struct [(.mk "req" (.chan .sendRecv (.basic .string)) false ""), (.mk "res" (.chan .sendRecv (.basic .string)) false ""), (.mk "f" (.func [(.basic .string)] false [(.basic .string)]) false "")] "struct{req chan string; res chan string; f func(string) string}") }]
+def allTypes : List TypeDef := [{ name := "Cond", named := true, defn := (.struct [(.mk "L" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []) false ""), (.mk "waiters" (.slice (.chan .sendRecv (.struct [] "struct{}"))) false "")] "struct{L github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock.Lock; waiters []chan struct{}}"), pkgLevel := true, pos := "cv_unverified.go:9:6" }, { name := "Result", named := true, defn := (.struct [(.mk "value" (.basic .string) false ""), (.mk "primary_won" (.basic .bool) false "")] "struct{value string; primary_won bool}"), pkgLevel := true, pos := "hedged.go:7:6" }, { name := "request", named := true, defn := (.struct [(.mk "f" (.func [] false [(.basic .string)]) false ""), (.mk "result" (.chan .sendRecv (.basic .string)) false "")] "struct{f func() string; result chan string}"), pkgLevel := true, pos := "higher_order.go:3:6" }, { name := "stream", named := true, defn := (.struct [(.mk "req" (.chan .sendRecv (.basic .string)) false ""), (.mk "res" (.chan .sendRecv (.basic .string)) false "")] "struct{req chan string; res chan string}"), pkgLevel := true, pos := "muxer.go:3:6" }, { name := "streamold", named := true, defn := (.struct [(.mk "req" (.chan .sendRecv (.basic .string)) false ""), (.mk "res" (.chan .sendRecv (.basic .string)) false ""), (.mk "f" (.func [(.basic .string)] false [(.basic .string)]) false "")] "struct{req chan string; res chan string; f func(string) string}"), pkgLevel := true, pos := "muxer.go:8:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := [("time", [("asynctimerchan", "`godebug.New(\"asynctimerchan\")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is\n`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond\nthe variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and\n`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the\nunallocated variable.\n")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel"
@@ -1026,6 +1034,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel

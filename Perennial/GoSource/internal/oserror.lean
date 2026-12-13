@@ -23,8 +23,16 @@ def initOrder : List Initializer := [{ lhs := [{ name := "ErrInvalid", ty := (.n
 
 def allTypes : List TypeDef := []
 
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["errors"], trusted := [], skip := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+  { translate := ["*"], imports := ["errors"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "internal/oserror"
@@ -35,6 +43,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.internal.oserror

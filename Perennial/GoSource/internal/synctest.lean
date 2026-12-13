@@ -254,10 +254,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "Association", named := true, defn := (.basic .int) }, { name := "Bubble", named := true, defn := (.struct [(.mk "b" (.alias "" "any" [] (.interface [] [] [] [])) false "")] "struct{b any}") }]
+def allTypes : List TypeDef := [{ name := "Association", named := true, defn := (.basic .int), pkgLevel := true, pos := "synctest.go:27:6" }, { name := "Bubble", named := true, defn := (.struct [(.mk "b" (.alias "" "any" [] (.interface [] [] [] [])) false "")] "struct{b any}"), pkgLevel := true, pos := "synctest.go:74:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["!*"], imports := ["!*"], trusted := ["Run", "IsInBubble"], skip := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+  { translate := ["!*"], imports := ["!*"], trusted := ["Run", "IsInBubble"], skip := [], skipEntries := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "internal/synctest"
@@ -268,6 +276,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.internal.synctest

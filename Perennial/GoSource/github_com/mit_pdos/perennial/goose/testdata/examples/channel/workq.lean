@@ -105,10 +105,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "Worker", named := true, defn := (.struct [(.mk "queue" (.chan .sendRecv (.basic .string)) false ""), (.mk "steal" (.chan .sendRecv (.chan .sendRecv (.pointer (.basic .string)))) false "")] "struct{queue chan string; steal chan chan *string}") }, { name := "shared", named := true, defn := (.struct [(.mk "remaining" (.pointer (.named "sync/atomic" "Int64" [])) false ""), (.mk "total" (.pointer (.named "sync/atomic" "Int64" [])) false ""), (.mk "done" (.chan .sendRecv (.struct [] "struct{}")) false "")] "struct{remaining *sync/atomic.Int64; total *sync/atomic.Int64; done chan struct{}}") }]
+def allTypes : List TypeDef := [{ name := "Worker", named := true, defn := (.struct [(.mk "queue" (.chan .sendRecv (.basic .string)) false ""), (.mk "steal" (.chan .sendRecv (.chan .sendRecv (.pointer (.basic .string)))) false "")] "struct{queue chan string; steal chan chan *string}"), pkgLevel := true, pos := "w.go:8:6" }, { name := "shared", named := true, defn := (.struct [(.mk "remaining" (.pointer (.named "sync/atomic" "Int64" [])) false ""), (.mk "total" (.pointer (.named "sync/atomic" "Int64" [])) false ""), (.mk "done" (.chan .sendRecv (.struct [] "struct{}")) false "")] "struct{remaining *sync/atomic.Int64; total *sync/atomic.Int64; done chan struct{}}"), pkgLevel := true, pos := "w.go:13:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/workq"
@@ -119,6 +127,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel.workq

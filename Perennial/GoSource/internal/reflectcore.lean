@@ -568,8 +568,16 @@ def initOrder : List Initializer := []
 
 def allTypes : List TypeDef := []
 
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["!*", "tokOf", "box", "load", "alloc", "ptrTok", "store", "assertOk", "makeSlice", "sliceLen", "sliceCap", "sliceIndex", "sliceSetLen", "sliceGrow"], imports := ["*"], trusted := ["TokOf", "Box", "Load", "Alloc", "PtrTok", "Store", "AssertOk", "MakeSliceAt", "SliceLen", "SliceCap", "SliceIndex", "SliceSetLen", "SliceGrow", "ConvertAt", "EqNilAt", "TypeKind", "TypeElem", "TypeLen", "TypeNumField", "TypeFieldType", "TypeUnderlying", "TypeIdentByName"], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["!*", "tokOf", "box", "load", "alloc", "ptrTok", "store", "assertOk", "makeSlice", "sliceLen", "sliceCap", "sliceIndex", "sliceSetLen", "sliceGrow"], imports := ["*"], trusted := ["TokOf", "Box", "Load", "Alloc", "PtrTok", "Store", "AssertOk", "MakeSliceAt", "SliceLen", "SliceCap", "SliceIndex", "SliceSetLen", "SliceGrow", "ConvertAt", "EqNilAt", "TypeKind", "TypeElem", "TypeLen", "TypeNumField", "TypeFieldType", "TypeUnderlying", "TypeIdentByName"], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "internal/reflectcore"
@@ -580,6 +588,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.internal.reflectcore

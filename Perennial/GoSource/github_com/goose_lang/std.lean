@@ -310,10 +310,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "JoinHandle", named := true, defn := (.struct [(.mk "mu" (.pointer (.named "sync" "Mutex" [])) false ""), (.mk "done" (.basic .bool) false ""), (.mk "cond" (.pointer (.named "sync" "Cond" [])) false "")] "struct{mu *sync.Mutex; done bool; cond *sync.Cond}") }]
+def allTypes : List TypeDef := [{ name := "JoinHandle", named := true, defn := (.struct [(.mk "mu" (.pointer (.named "sync" "Mutex" [])) false ""), (.mk "done" (.basic .bool) false ""), (.mk "cond" (.pointer (.named "sync" "Cond" [])) false "")] "struct{mu *sync.Mutex; done bool; cond *sync.Cond}"), pkgLevel := true, pos := "goose_std.go:78:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := ["sync.copyChecker"]
+
+def depSkips : List (String × List (String × String)) := [("time", [("asynctimerchan", "`godebug.New(\"asynctimerchan\")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is\n`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond\nthe variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and\n`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the\nunallocated variable.\n")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/goose-lang/std"
@@ -324,6 +332,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.goose_lang.std

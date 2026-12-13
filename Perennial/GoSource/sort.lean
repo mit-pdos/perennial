@@ -1384,10 +1384,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
-def allTypes : List TypeDef := [{ name := "Interface", named := true, defn := (.interface [(.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Less" "" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)])), (.mk "Swap" "" (.func [(.basic .int), (.basic .int)] false []))] [] [(.func [] false [(.basic .int)]), (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), (.func [(.basic .int), (.basic .int)] false [])] []) }, { name := "sortedHint", named := true, defn := (.basic .int) }, { name := "xorshift", named := true, defn := (.basic .uint64) }, { name := "lessSwap", named := true, defn := (.struct [(.mk "Less" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) false ""), (.mk "Swap" (.func [(.basic .int), (.basic .int)] false []) false "")] "struct{Less func(i int, j int) bool; Swap func(i int, j int)}") }, { name := "reverse", named := true, defn := (.struct [(.mk "Interface" (.named "sort" "Interface" []) true "")] "struct{sort.Interface}") }, { name := "IntSlice", named := true, defn := (.slice (.basic .int)) }, { name := "Float64Slice", named := true, defn := (.slice (.basic .float64)) }, { name := "StringSlice", named := true, defn := (.slice (.basic .string)) }]
+def allTypes : List TypeDef := [{ name := "Interface", named := true, defn := (.interface [(.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Less" "" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)])), (.mk "Swap" "" (.func [(.basic .int), (.basic .int)] false []))] [] [(.func [] false [(.basic .int)]), (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), (.func [(.basic .int), (.basic .int)] false [])] []), pkgLevel := true, pos := "sort.go:17:6" }, { name := "sortedHint", named := true, defn := (.basic .int), pkgLevel := true, pos := "sort.go:59:6" }, { name := "xorshift", named := true, defn := (.basic .uint64), pkgLevel := true, pos := "sort.go:68:6" }, { name := "lessSwap", named := true, defn := (.struct [(.mk "Less" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) false ""), (.mk "Swap" (.func [(.basic .int), (.basic .int)] false []) false "")] "struct{Less func(i int, j int) bool; Swap func(i int, j int)}"), pkgLevel := true, pos := "sort.go:85:6" }, { name := "reverse", named := true, defn := (.struct [(.mk "Interface" (.named "sort" "Interface" []) true "")] "struct{sort.Interface}"), pkgLevel := true, pos := "sort.go:90:6" }, { name := "IntSlice", named := true, defn := (.slice (.basic .int)), pkgLevel := true, pos := "sort.go:123:6" }, { name := "Float64Slice", named := true, defn := (.slice (.basic .float64)), pkgLevel := true, pos := "sort.go:134:6" }, { name := "StringSlice", named := true, defn := (.slice (.basic .string)), pkgLevel := true, pos := "sort.go:156:6" }]
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["Search", "SearchInts", "Find", "*Hint", "xorshift", "xorshift.*", "Sort", "Reverse", "reverse", "reverse.*", "IsSorted", "Stable", "nextPowerOfTwo", "insertionSort", "siftDown", "heapSort", "pdqsort", "partition", "partitionEqual", "partialInsertionSort", "breakPatterns", "choosePivot", "order2", "median", "medianAdjacent", "reverseRange", "swapRange", "stable", "symMerge", "rotate", "SearchStrings", "Strings", "Ints", "StringSlice.Len", "StringSlice.Less", "StringSlice.Swap", "StringSlice.Sort"], imports := ["!*", "math/bits", "slices"], trusted := [], skip := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+  { translate := ["Search", "SearchInts", "Find", "*Hint", "xorshift", "xorshift.*", "Sort", "Reverse", "reverse", "reverse.*", "IsSorted", "Stable", "nextPowerOfTwo", "insertionSort", "siftDown", "heapSort", "pdqsort", "partition", "partitionEqual", "partialInsertionSort", "breakPatterns", "choosePivot", "order2", "median", "medianAdjacent", "reverseRange", "swapRange", "stable", "symMerge", "rotate", "SearchStrings", "Strings", "Ints", "StringSlice.Len", "StringSlice.Less", "StringSlice.Swap", "StringSlice.Sort"], imports := ["!*", "math/bits", "slices"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "sort"
@@ -1398,6 +1406,10 @@ def pkg : Package where
   config := config
   initOrder := initOrder
   allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.sort
