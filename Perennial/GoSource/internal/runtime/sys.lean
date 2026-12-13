@@ -352,7 +352,7 @@ def config : Config :=
 def pkg : Package where
   path := "internal/runtime/sys"
   name := "sys"
-  imports := [{ path := "internal/goarch", name := "goarch" }, { path := "internal/goos", name := "goos" }]
+  imports := [{ path := "internal/goarch", name := "goarch", spec := "internal/goarch" }, { path := "internal/goos", name := "goos", spec := "internal/goos" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36]
   typeDecls := typeDecls
   config := config

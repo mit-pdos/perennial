@@ -1278,7 +1278,7 @@ def config : Config :=
 def pkg : Package where
   path := "internal/abi"
   name := "abi"
-  imports := [{ path := "internal/goarch", name := "goarch" }, { path := "unsafe", name := "unsafe" }]
+  imports := [{ path := "internal/goarch", name := "goarch", spec := "internal/goarch" }, { path := "unsafe", name := "unsafe", spec := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131]
   typeDecls := typeDecls
   config := config

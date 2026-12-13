@@ -289,7 +289,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/gokv/grove_ffi"
   name := "grove_ffi"
-  imports := [{ path := "fmt", name := "fmt" }, { path := "io/ioutil", name := "ioutil" }, { path := "log", name := "log" }, { path := "os", name := "os" }, { path := "path/filepath", name := "filepath" }, { path := "github.com/tchajed/marshal", name := "marshal" }, { path := "io", name := "io" }, { path := "net", name := "net" }, { path := "strconv", name := "strconv" }, { path := "strings", name := "strings" }, { path := "sync", name := "sync" }, { path := "time", name := "time" }]
+  imports := [{ path := "fmt", name := "fmt", spec := "fmt" }, { path := "io/ioutil", name := "ioutil", spec := "io/ioutil" }, { path := "log", name := "log", spec := "log" }, { path := "os", name := "os", spec := "os" }, { path := "path/filepath", name := "filepath", spec := "path/filepath" }, { path := "github.com/tchajed/marshal", name := "marshal", spec := "github.com/tchajed/marshal" }, { path := "io", name := "io", spec := "io" }, { path := "net", name := "net", spec := "net" }, { path := "strconv", name := "strconv", spec := "strconv" }, { path := "strings", name := "strings", spec := "strings" }, { path := "sync", name := "sync", spec := "sync" }, { path := "time", name := "time", spec := "time" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22]
   typeDecls := typeDecls
   config := config

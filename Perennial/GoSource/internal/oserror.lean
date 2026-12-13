@@ -27,7 +27,7 @@ def config : Config :=
 def pkg : Package where
   path := "internal/oserror"
   name := "oserror"
-  imports := [{ path := "errors", name := "errors" }]
+  imports := [{ path := "errors", name := "errors", spec := "errors" }]
   decls := [decl0]
   typeDecls := typeDecls
   config := config

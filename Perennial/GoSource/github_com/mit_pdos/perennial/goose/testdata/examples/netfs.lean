@@ -101,7 +101,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/netfs"
   name := "netfs"
-  imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext", name := "fsext" }, { path := "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext", name := "netext" }]
+  imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext", name := "fsext", spec := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" }, { path := "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext", name := "netext", spec := "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" }]
   decls := [decl0, decl1, decl2, decl3]
   typeDecls := typeDecls
   config := config

@@ -45,7 +45,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs"
   name := "crashfs"
-  imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext", name := "fsext" }]
+  imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext", name := "fsext", spec := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" }]
   decls := [decl0]
   typeDecls := typeDecls
   config := config

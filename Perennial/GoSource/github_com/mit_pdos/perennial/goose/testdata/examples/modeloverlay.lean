@@ -153,7 +153,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay"
   name := "modeloverlay"
-  imports := [{ path := "github.com/goose-lang/primitive", name := "primitive" }, { path := "sync/atomic", name := "atomic" }]
+  imports := [{ path := "github.com/goose-lang/primitive", name := "primitive", spec := "github.com/goose-lang/primitive" }, { path := "sync/atomic", name := "atomic", spec := "sync/atomic" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9]
   typeDecls := typeDecls
   config := config

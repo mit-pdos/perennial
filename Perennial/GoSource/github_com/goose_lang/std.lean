@@ -316,7 +316,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/goose-lang/std"
   name := "std"
-  imports := [{ path := "math", name := "math" }, { path := "sync", name := "sync" }, { path := "time", name := "time" }, { path := "github.com/goose-lang/primitive", name := "primitive" }, { path := "github.com/goose-lang/std/std_core", name := "std_core" }]
+  imports := [{ path := "math", name := "math", spec := "math" }, { path := "sync", name := "sync", spec := "sync" }, { path := "time", name := "time", spec := "time" }, { path := "github.com/goose-lang/primitive", name := "primitive", spec := "github.com/goose-lang/primitive" }, { path := "github.com/goose-lang/std/std_core", name := "std_core", spec := "github.com/goose-lang/std/std_core" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14]
   typeDecls := typeDecls
   config := config

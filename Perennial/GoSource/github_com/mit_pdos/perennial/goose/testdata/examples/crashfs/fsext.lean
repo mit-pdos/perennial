@@ -75,7 +75,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext"
   name := "fsext"
-  imports := [{ path := "os", name := "os" }, { path := "path/filepath", name := "filepath" }, { path := "sync", name := "sync" }]
+  imports := [{ path := "os", name := "os", spec := "os" }, { path := "path/filepath", name := "filepath", spec := "path/filepath" }, { path := "sync", name := "sync", spec := "sync" }]
   decls := [decl0, decl1, decl2, decl3]
   typeDecls := typeDecls
   config := config

@@ -310,7 +310,7 @@ def config : Config :=
 def pkg : Package where
   path := "errors"
   name := "errors"
-  imports := [{ path := "unsafe", name := "unsafe" }, { path := "internal/reflectlite", name := "reflectlite" }]
+  imports := [{ path := "unsafe", name := "unsafe", spec := "unsafe" }, { path := "internal/reflectlite", name := "reflectlite", spec := "internal/reflectlite" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15]
   typeDecls := typeDecls
   config := config

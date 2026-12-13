@@ -662,7 +662,7 @@ def config : Config :=
 def pkg : Package where
   path := "log"
   name := "log"
-  imports := [{ path := "fmt", name := "fmt" }, { path := "io", name := "io" }, { path := "log/internal", name := "internal" }, { path := "os", name := "os" }, { path := "runtime", name := "runtime" }, { path := "sync", name := "sync" }, { path := "sync/atomic", name := "atomic" }, { path := "time", name := "time" }]
+  imports := [{ path := "fmt", name := "fmt", spec := "fmt" }, { path := "io", name := "io", spec := "io" }, { path := "log/internal", name := "internal", spec := "log/internal" }, { path := "os", name := "os", spec := "os" }, { path := "runtime", name := "runtime", spec := "runtime" }, { path := "sync", name := "sync", spec := "sync" }, { path := "sync/atomic", name := "atomic", spec := "sync/atomic" }, { path := "time", name := "time", spec := "time" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43]
   typeDecls := typeDecls
   config := config

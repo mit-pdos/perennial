@@ -136,7 +136,7 @@ def config : Config :=
 def pkg : Package where
   path := "crypto/internal/rand"
   name := "rand"
-  imports := [{ path := "crypto/internal/boring", name := "boring" }, { path := "crypto/internal/fips140/drbg", name := "drbg" }, { path := "crypto/internal/randutil", name := "randutil" }, { path := "internal/godebug", name := "godebug" }, { path := "io", name := "io" }, { path := "unsafe", name := "unsafe" }]
+  imports := [{ path := "crypto/internal/boring", name := "boring", spec := "crypto/internal/boring" }, { path := "crypto/internal/fips140/drbg", name := "drbg", spec := "crypto/internal/fips140/drbg" }, { path := "crypto/internal/randutil", name := "randutil", spec := "crypto/internal/randutil" }, { path := "internal/godebug", name := "godebug", spec := "internal/godebug" }, { path := "io", name := "io", spec := "io" }, { path := "unsafe", name := "unsafe", spec := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7]
   typeDecls := typeDecls
   config := config

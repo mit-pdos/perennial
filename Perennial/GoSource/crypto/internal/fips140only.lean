@@ -72,7 +72,7 @@ def config : Config :=
 def pkg : Package where
   path := "crypto/internal/fips140only"
   name := "fips140only"
-  imports := [{ path := "crypto/fips140", name := "fips140" }, { path := "crypto/internal/fips140/drbg", name := "drbg" }, { path := "crypto/internal/fips140/sha256", name := "sha256" }, { path := "crypto/internal/fips140/sha3", name := "sha3" }, { path := "crypto/internal/fips140/sha512", name := "sha512" }, { path := "hash", name := "hash" }, { path := "io", name := "io" }]
+  imports := [{ path := "crypto/fips140", name := "fips140", spec := "crypto/fips140" }, { path := "crypto/internal/fips140/drbg", name := "drbg", spec := "crypto/internal/fips140/drbg" }, { path := "crypto/internal/fips140/sha256", name := "sha256", spec := "crypto/internal/fips140/sha256" }, { path := "crypto/internal/fips140/sha3", name := "sha3", spec := "crypto/internal/fips140/sha3" }, { path := "crypto/internal/fips140/sha512", name := "sha512", spec := "crypto/internal/fips140/sha512" }, { path := "hash", name := "hash", spec := "hash" }, { path := "io", name := "io", spec := "io" }]
   decls := [decl0, decl1, decl2]
   typeDecls := typeDecls
   config := config

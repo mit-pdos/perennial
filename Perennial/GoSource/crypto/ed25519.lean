@@ -272,7 +272,7 @@ def config : Config :=
 def pkg : Package where
   path := "crypto/ed25519"
   name := "ed25519"
-  imports := [{ path := "crypto", name := "crypto" }, { path := "crypto/internal/fips140/ed25519", name := "ed25519" }, { path := "crypto/internal/fips140cache", name := "fips140cache" }, { path := "crypto/internal/fips140only", name := "fips140only" }, { path := "crypto/internal/rand", name := "rand" }, { path := "crypto/rand", name := "rand" }, { path := "crypto/subtle", name := "subtle" }, { path := "errors", name := "errors" }, { path := "internal/godebug", name := "godebug" }, { path := "io", name := "io" }, { path := "strconv", name := "strconv" }]
+  imports := [{ path := "crypto", name := "crypto", spec := "crypto" }, { path := "crypto/internal/fips140/ed25519", name := "ed25519", spec := "crypto/internal/fips140/ed25519" }, { path := "crypto/internal/fips140cache", name := "fips140cache", spec := "crypto/internal/fips140cache" }, { path := "crypto/internal/fips140only", name := "fips140only", spec := "crypto/internal/fips140only" }, { path := "crypto/internal/rand", name := "rand", spec := "crypto/internal/rand" }, { path := "crypto/rand", name := "rand", spec := "crypto/rand" }, { path := "crypto/subtle", name := "subtle", spec := "crypto/subtle" }, { path := "errors", name := "errors", spec := "errors" }, { path := "internal/godebug", name := "godebug", spec := "internal/godebug" }, { path := "io", name := "io", spec := "io" }, { path := "strconv", name := "strconv", spec := "strconv" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18]
   typeDecls := typeDecls
   config := config

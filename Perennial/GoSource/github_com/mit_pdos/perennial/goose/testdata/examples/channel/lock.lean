@@ -117,7 +117,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock"
   name := "lock"
-  imports := [{ path := "time", name := "time" }]
+  imports := [{ path := "time", name := "time", spec := "time" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5]
   typeDecls := typeDecls
   config := config

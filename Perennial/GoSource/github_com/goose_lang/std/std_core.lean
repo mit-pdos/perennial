@@ -134,7 +134,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/goose-lang/std/std_core"
   name := "std_core"
-  imports := [{ path := "github.com/goose-lang/primitive", name := "primitive" }]
+  imports := [{ path := "github.com/goose-lang/primitive", name := "primitive", spec := "github.com/goose-lang/primitive" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5]
   typeDecls := typeDecls
   config := config

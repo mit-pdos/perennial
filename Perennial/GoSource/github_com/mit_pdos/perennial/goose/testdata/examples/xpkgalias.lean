@@ -58,7 +58,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias"
   name := "xpkgalias"
-  imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep", name := "dep" }]
+  imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep", name := "dep", spec := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" }]
   decls := [decl0, decl1, decl2, decl3]
   typeDecls := typeDecls
   config := config
