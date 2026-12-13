@@ -190,6 +190,22 @@ checked-in files are stale (`std` and `marshal` predate the `«T#tp»` binders, 
 `syscall` docstring line). The goose config is an input: Lean goose interprets it
 (`Filter.lean`); the exporter copies it, with what `util.ExtendFilter` adds.
 
+On etcd-grove (its `etc/goose.py --export-ast`, branch `goose-lean-export/2026-12-13`,
+which runs goose-ast with each project's flags, overlays, model overlays, build tags,
+`-lean-root` mappings and configs), all 651 packages of its 86 projects, in all of its
+module roots, are byte-identical to the checked-in files (for rabia and quepaxa, after the
+post-processing `etc/goose.py` applies to any translator's output, `expand_comment_tabs`).
+
+`goose-lean [-out DIR] [-check] [-j N] EXPORT.lean...` (`lake build goose-lean`;
+`Perennial/Goose/Main.lean`) is Lean goose as a command: it reads each export as data
+(`ReadSource.lean` parses the export's text; nothing is elaborated), translates the packages
+in parallel, and writes, or with `-check` compares, the files where goose writes them. The
+pipelines take it with `--translator lean` (Lean goose writes `Code`; proofgen and
+everything else as before) or `--translator both` (goose writes `Code`, Lean goose checks
+it is the same): `etc/update-goose-new.py` here, `etc/goose.py` in etcd-grove. The default
+is still the Go translator. Measured on 16 cores: Perennial's packages, `both` 17 s, `lean`
+14 s; etcd-grove's `etc/goose.py --check`, Go 90 s, `lean` 110 s, `both` 153 s.
+
 The `Assumptions` classes come from the same data as the Go translator's: the
 package class's fields are each defined type's `T_instance : T.TypeAssumptions`,
 each unnamed struct type's, each function's `F_unfold : FuncUnfold F [..] F.impl`

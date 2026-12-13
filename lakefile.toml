@@ -205,4 +205,4 @@ globs = [
 [[lean_exe]]
 name = "goose-lean"
 root = "Perennial.Goose.Main"
-supportInterpreter = true
+
