@@ -539,6 +539,10 @@ func (suite *GoTestSuite) TestLocalTypeNameShadow() {
 	suite.Equal(true, testLocalTypeNameShadow())
 }
 
+func (suite *GoTestSuite) TestLocalStructTypeNameShadow() {
+	suite.Equal(true, testLocalStructTypeNameShadow())
+}
+
 func (suite *GoTestSuite) TestsUseLocks() {
 	suite.Equal(true, testsUseLocks())
 }

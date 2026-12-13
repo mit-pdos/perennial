@@ -269,6 +269,11 @@ noncomputable def IntOrString.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] IntOrString.ty
 
+noncomputable def pairEntry.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.pairEntry" [])
+
+attribute [irreducible] pairEntry.ty
+
 noncomputable def mutexHolder.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mutexHolder" [])
 
@@ -1232,6 +1237,9 @@ noncomputable def testMiniPrintf [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def testLocalTypeNameShadow [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testLocalTypeNameShadow"
+
+noncomputable def testLocalStructTypeNameShadow [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testLocalStructTypeNameShadow"
 
 noncomputable def testsUseLocks [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testsUseLocks"
@@ -8559,6 +8567,43 @@ noncomputable def testLocalTypeNameShadow.impl [GooseExts] [GoGlobalContext] : v
   (App (Val (GoInstruction (GoStore Type'.ty))) (Pair (App (Val (GoInstruction (StructFieldRef IntOrString.ty go!"Type"))) (Var "x")) (Var "$r0"))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore IntOrString.ty))) (Pair (Var "x") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: local_type_names.go:22:6 -/
+noncomputable def testLocalStructTypeNameShadow.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral Pair'.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement (some (KeyField go!"y")) (ElementExpression go.uint64 (Var "$v1")))]))))
+  (App (Val (GoInstruction (CompositeLiteral pairEntry.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"Pair")) (ElementExpression Pair'.ty (Var "$v0")))])))
+  (Let "e" (App (Val (GoInstruction (GoAlloc pairEntry.ty))) (App (Val (GoInstruction (GoZeroVal pairEntry.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 3))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef Pair'.ty go!"y"))) (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Pair"))) (Var "e"))))
+  (App (Val (GoInstruction (CompositeLiteral Pair'.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement (some (KeyField go!"y")) (ElementExpression go.uint64 (Var "$v1")))]))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Pair"))) (Var "e"))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Pair'.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Pair'.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 4))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef Pair'.ty go!"x"))) (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Pair"))) (Var "e")))) (Val #(W64 3)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef Pair'.ty go!"y"))) (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Pair"))) (Var "e")))) (Val #(W64 4)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.string)))) (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Path"))) (Var "e")))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.string)]))) (Val #())) (Var "$a0"))) (Val #(W64 0)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef Pair'.ty go!"y"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pair'.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Pair'.ty)))) (Pair (Var "p") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Pair'.ty))) (Pair (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Pair"))) (Var "e")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore pairEntry.ty))) (Pair (Var "e") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- We can't interpret multithreaded code, so this just checks that
@@ -18164,6 +18209,47 @@ attribute [instance] IntOrString.TypeAssumptions.type_repr
   IntOrString.TypeAssumptions.method_set
   IntOrString.TypeAssumptions.ptr_method_set
 
+structure pairEntry [GooseExts] where
+  mk ::
+  Path' : GoSlice
+  Pair' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Pair'
+
+noncomputable instance pairEntry.zero_val [GooseExts] : ZeroVal pairEntry :=
+  ⟨pairEntry.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def pairEntry.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"Path" (go.GoType.SliceType go.string)),
+(go.field_decl.FieldDecl go!"Pair" Pair'.ty)]
+
+@[irreducible] noncomputable def pairEntry.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  pairEntry.fieldsUnsealed
+
+noncomputable instance equals_unfold_pairEntry [GooseExts] [GoGlobalContext] :
+    EqualsUnfold pairEntry.fields pairEntry.fieldsUnsealed :=
+  ⟨by unfold pairEntry.fields; rfl⟩
+
+@[reducible] noncomputable def pairEntry.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType pairEntry.fields)
+
+class pairEntry.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying pairEntry.underlying pairEntry
+  underlying : go.UnderlyingDirectedEq pairEntry.ty pairEntry.underlying
+  get_Path : ∀ (x : pairEntry), go.IsGoStepPureDetTagged under (StructFieldGet pairEntry.underlying go!"Path") #x (Val #(x.Path'))
+  set_Path : ∀ (x : pairEntry) (y : GoSlice), go.IsGoStepPureDetTagged under (StructFieldSet pairEntry.underlying go!"Path") (PairV #x #y) (Val #(({ x with Path' := y } : pairEntry)))
+  get_Pair : ∀ (x : pairEntry), go.IsGoStepPureDetTagged under (StructFieldGet pairEntry.underlying go!"Pair") #x (Val #(x.Pair'))
+  set_Pair : ∀ (x : pairEntry) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Pair'), go.IsGoStepPureDetTagged under (StructFieldSet pairEntry.underlying go!"Pair") (PairV #x #y) (Val #(({ x with Pair' := y } : pairEntry)))
+  method_set : go.MethodSetIs pairEntry.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType pairEntry.ty) []
+
+attribute [instance] pairEntry.TypeAssumptions.type_repr
+  pairEntry.TypeAssumptions.underlying
+  pairEntry.TypeAssumptions.get_Path
+  pairEntry.TypeAssumptions.set_Path
+  pairEntry.TypeAssumptions.get_Pair
+  pairEntry.TypeAssumptions.set_Pair
+  pairEntry.TypeAssumptions.method_set
+  pairEntry.TypeAssumptions.ptr_method_set
+
 structure mutexHolder [GooseExts] where
   mk ::
   mu' : _root_.Perennial.sync.Mutex
@@ -19679,6 +19765,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Daisy_instance : Daisy.TypeAssumptions
   Type_instance : «Type».TypeAssumptions
   IntOrString_instance : IntOrString.TypeAssumptions
+  pairEntry_instance : pairEntry.TypeAssumptions
   mutexHolder_instance : mutexHolder.TypeAssumptions
   LoopStruct_instance : LoopStruct.TypeAssumptions
   loopCounter_instance : loopCounter.TypeAssumptions
@@ -19921,6 +20008,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testCountPairs_unfold : FuncUnfold testCountPairs [] testCountPairs.impl
   testMiniPrintf_unfold : FuncUnfold testMiniPrintf [] testMiniPrintf.impl
   testLocalTypeNameShadow_unfold : FuncUnfold testLocalTypeNameShadow [] testLocalTypeNameShadow.impl
+  testLocalStructTypeNameShadow_unfold : FuncUnfold testLocalStructTypeNameShadow [] testLocalStructTypeNameShadow.impl
   testsUseLocks_unfold : FuncUnfold testsUseLocks [] testsUseLocks.impl
   testMutexLiteral_unfold : FuncUnfold testMutexLiteral [] testMutexLiteral.impl
   standardForLoop_unfold : FuncUnfold standardForLoop [] standardForLoop.impl
@@ -20208,6 +20296,7 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.Daisy_instance
   Assumptions.Type_instance
   Assumptions.IntOrString_instance
+  Assumptions.pairEntry_instance
   Assumptions.mutexHolder_instance
   Assumptions.LoopStruct_instance
   Assumptions.loopCounter_instance
@@ -20450,6 +20539,7 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testCountPairs_unfold
   Assumptions.testMiniPrintf_unfold
   Assumptions.testLocalTypeNameShadow_unfold
+  Assumptions.testLocalStructTypeNameShadow_unfold
   Assumptions.testsUseLocks_unfold
   Assumptions.testMutexLiteral_unfold
   Assumptions.standardForLoop_unfold

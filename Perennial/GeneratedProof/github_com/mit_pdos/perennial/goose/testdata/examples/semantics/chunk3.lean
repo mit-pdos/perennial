@@ -119,6 +119,63 @@ noncomputable instance IntOrString_access_store_Type (l : Loc) (v : github_com.m
 end def_
 end IntOrString
 
+namespace pairEntry
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+noncomputable instance pairEntry_typed_pointsto :
+    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry where
+  typedPointstoDef l v dq := iprop(
+    "Path" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry go!"Path" l) v.Path' dq ∗
+    "Pair" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry go!"Pair" l) v.Pair' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance pairEntry_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance pairEntry_access_load_Path (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry go!"Path" l) v.Path' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry go!"Path" l) v.Path' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance pairEntry_access_store_Path (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry) (Path' : GoSlice) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry go!"Path" l) v.Path' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry go!"Path" l) Path' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with Path' := Path' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance pairEntry_access_load_Pair (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry go!"Pair" l) v.Pair' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry go!"Pair" l) v.Pair' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance pairEntry_access_store_Pair (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry) (Pair' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Pair') :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry go!"Pair" l) v.Pair' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry go!"Pair" l) Pair' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with Pair' := Pair' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.pairEntry) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end pairEntry
+
 namespace msEmbedVal
 section def_
 
