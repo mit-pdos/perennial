@@ -535,24 +535,24 @@ noncomputable def WriteLenPrefixedBytes.impl [GooseExts] [GoGlobalContext] : val
   (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0"))))))
 
 /-- go: stateless_slice.go:3:6 -/
-noncomputable def ReadSlice.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def ReadSlice.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "b"
   (Lam "count"
   (Lam "readOne"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType T)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType T)))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «T#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType «T#tp»)))) (Val #())))
   (Let "$res1" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "readOne" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte)] false [T, (go.GoType.SliceType go.byte)]))))) (Var "readOne"))
+  (Let "readOne" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte)] false [«T#tp», (go.GoType.SliceType go.byte)]))))) (Var "readOne"))
   (Let "count" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "count"))
   (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
   (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
   (Let "b2" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType T)))) (LiteralValue []))
-  (Let "xs" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType T)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType T)))) (Val #())))
+  (Let "$r0" (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType «T#tp»)))) (LiteralValue []))
+  (Let "xs" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «T#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType «T#tp»)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "xs"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «T#tp»)))) (Var "xs"))
   (Let "$r1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b2"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -561,55 +561,55 @@ noncomputable def ReadSlice.impl [GooseExts] [GoGlobalContext] (T : go.GoType) :
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.SliceType T)))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType «T#tp»)))) (Pair (Var "$res0") (Var "$r0")))))))))
   (Let "$r0" (Val #(W64 0))
   (Let "i" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "count")))))) (Lam BAnon
   (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b2"))
-  (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte)] false [T, (go.GoType.SliceType go.byte)]))))) (Var "readOne")) (Var "$a0")))
+  (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte)] false [«T#tp», (go.GoType.SliceType go.byte)]))))) (Var "readOne")) (Var "$a0")))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
   (Let "$r1" (Var "$ret1")
   (Let "bNew" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
-  (Let "xNew" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "xNew" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "xs"))
-  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad T))) (Var "xNew"))
-  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType T)))) (LiteralValue [(KeyedElement none (ElementExpression T (Var "$sl0")))])))
-  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType T)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «T#tp»)))) (Var "xs"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "xNew"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType «T#tp»)))) (LiteralValue [(KeyedElement none (ElementExpression «T#tp» (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType «T#tp»)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "bNew"))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "b2") (Var "$r0")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.SliceType T)))) (Pair (Var "xs") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType «T#tp»)))) (Pair (Var "xs") (Var "$r0"))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "bNew") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "xNew") (Var "$r0"))))))))))))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "xNew") (Var "$r0"))))))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i")) (Val #(W64 1)))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "i") (Var "$r0"))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.SliceType T)))) (Pair (Var "xs") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType «T#tp»)))) (Pair (Var "xs") (Var "$r0")))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "b2") (Var "$r0")))))))))))
-  (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "$res0")) (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res1")))))))))
+  (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «T#tp»)))) (Var "$res0")) (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res1")))))))))
 
 /-- go: stateless_slice.go:14:6 -/
-noncomputable def ReadSliceLenPrefix.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def ReadSliceLenPrefix.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "b"
   (Lam "readOne"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType T)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType T)))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «T#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType «T#tp»)))) (Val #())))
   (Let "$res1" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "readOne" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte)] false [T, (go.GoType.SliceType go.byte)]))))) (Var "readOne"))
+  (Let "readOne" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte)] false [«T#tp», (go.GoType.SliceType go.byte)]))))) (Var "readOne"))
   (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
   (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
   (App (App (Val (GoInstruction (FuncResolve ReadInt []))) (Val #())) (Var "$a0")))
@@ -623,8 +623,8 @@ noncomputable def ReadSliceLenPrefix.impl [GooseExts] [GoGlobalContext] (T : go.
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b2"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "count"))
-  (Let "$a2" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte)] false [T, (go.GoType.SliceType go.byte)]))))) (Var "readOne"))
-  (App (App (App (App (Val (GoInstruction (FuncResolve ReadSlice [T]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte)] false [«T#tp», (go.GoType.SliceType go.byte)]))))) (Var "readOne"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve ReadSlice [«T#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
@@ -636,22 +636,22 @@ noncomputable def ReadSliceLenPrefix.impl [GooseExts] [GoGlobalContext] (T : go.
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.SliceType T)))) (Pair (Var "$res0") (Var "$r0"))))))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType «T#tp»)))) (Pair (Var "$res0") (Var "$r0"))))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "b2") (Var "$r1")))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "count") (Var "$r0")))))))))))))))
-  (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "$res0")) (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res1"))))))))
+  (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «T#tp»)))) (Var "$res0")) (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res1"))))))))
 
 /-- go: stateless_slice.go:19:6 -/
-noncomputable def WriteSlice.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def WriteSlice.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "b"
   (Lam "xs"
   (Lam "writeOne"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "writeOne" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte), T] false [(go.GoType.SliceType go.byte)]))))) (Var "writeOne"))
-  (Let "xs" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType T)))) (Var "xs"))
+  (Let "writeOne" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte), «T#tp»] false [(go.GoType.SliceType go.byte)]))))) (Var "writeOne"))
+  (Let "xs" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «T#tp»)))) (Var "xs"))
   (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
   (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
   (Let "b2" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
@@ -663,46 +663,46 @@ noncomputable def WriteSlice.impl [GooseExts] [GoGlobalContext] (T : go.GoType) 
   (Val #()))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "xs"))
-  (Let "x" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
-  (App (App (Val (slice.forRange T)) (Var "$range"))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «T#tp»)))) (Var "xs"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
+  (App (App (Val (slice.forRange «T#tp»)) (Var "$range"))
   (Lam "$key"
   (Lam "$value"
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b2"))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad T))) (Var "x"))
-  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte), T] false [(go.GoType.SliceType go.byte)]))))) (Var "writeOne")) (Var "$a0")) (Var "$a1"))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "x"))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte), «T#tp»] false [(go.GoType.SliceType go.byte)]))))) (Var "writeOne")) (Var "$a0")) (Var "$a1"))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "b2") (Var "$r0")))))))
   (App (Val doExecute)
   (Var "$key")))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "x") (Var "$value")))))))))))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "x") (Var "$value")))))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "b2") (Var "$r0")))))))))))
   (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0")))))))
 
 /-- go: stateless_slice.go:27:6 -/
-noncomputable def WriteSliceLenPrefix.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def WriteSliceLenPrefix.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "b"
   (Lam "xs"
   (Lam "writeOne"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "writeOne" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte), T] false [(go.GoType.SliceType go.byte)]))))) (Var "writeOne"))
-  (Let "xs" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType T)))) (Var "xs"))
+  (Let "writeOne" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte), «T#tp»] false [(go.GoType.SliceType go.byte)]))))) (Var "writeOne"))
+  (Let "xs" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «T#tp»)))) (Var "xs"))
   (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
   (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
-  (Let "$a1" (App (Val (GoInstruction (Convert go.int go.uint64))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "xs"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType T)]))) (Val #())) (Var "$a0"))))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.int go.uint64))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «T#tp»)))) (Var "xs"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType «T#tp»)]))) (Val #())) (Var "$a0"))))
   (App (App (App (Val (GoInstruction (FuncResolve WriteInt []))) (Val #())) (Var "$a0")) (Var "$a1"))))
   (Let "b2" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b2"))
-  (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "xs"))
-  (Let "$a2" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte), T] false [(go.GoType.SliceType go.byte)]))))) (Var "writeOne"))
-  (App (App (App (App (Val (GoInstruction (FuncResolve WriteSlice [T]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «T#tp»)))) (Var "xs"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte), «T#tp»] false [(go.GoType.SliceType go.byte)]))))) (Var "writeOne"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve WriteSlice [«T#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
   (Let "b3" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b3"))
@@ -830,10 +830,10 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   WriteBytes_unfold : FuncUnfold WriteBytes [] WriteBytes.impl
   WriteBool_unfold : FuncUnfold WriteBool [] WriteBool.impl
   WriteLenPrefixedBytes_unfold : FuncUnfold WriteLenPrefixedBytes [] WriteLenPrefixedBytes.impl
-  ReadSlice_unfold : ∀ (T : go.GoType), FuncUnfold ReadSlice [T] (ReadSlice.impl T)
-  ReadSliceLenPrefix_unfold : ∀ (T : go.GoType), FuncUnfold ReadSliceLenPrefix [T] (ReadSliceLenPrefix.impl T)
-  WriteSlice_unfold : ∀ (T : go.GoType), FuncUnfold WriteSlice [T] (WriteSlice.impl T)
-  WriteSliceLenPrefix_unfold : ∀ (T : go.GoType), FuncUnfold WriteSliceLenPrefix [T] (WriteSliceLenPrefix.impl T)
+  ReadSlice_unfold : ∀ («T#tp» : go.GoType), FuncUnfold ReadSlice [«T#tp»] (ReadSlice.impl «T#tp»)
+  ReadSliceLenPrefix_unfold : ∀ («T#tp» : go.GoType), FuncUnfold ReadSliceLenPrefix [«T#tp»] (ReadSliceLenPrefix.impl «T#tp»)
+  WriteSlice_unfold : ∀ («T#tp» : go.GoType), FuncUnfold WriteSlice [«T#tp»] (WriteSlice.impl «T#tp»)
+  WriteSliceLenPrefix_unfold : ∀ («T#tp» : go.GoType), FuncUnfold WriteSliceLenPrefix [«T#tp»] (WriteSliceLenPrefix.impl «T#tp»)
   import_binary_Assumption : _root_.Perennial.encoding.binary.Assumptions
   import_std_Assumption : _root_.Perennial.github_com.goose_lang.std.Assumptions
 

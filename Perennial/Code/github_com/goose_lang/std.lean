@@ -242,27 +242,27 @@ noncomputable def BytesClone.impl [GooseExts] [GoGlobalContext] : val :=
     no longer safe to append to the first slice.
 
     go: goose_std.go:69:6 -/
-noncomputable def SliceSplit.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def SliceSplit.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "xs"
   (Lam "n"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType T)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType T)))) (Val #())))
-  (Let "$res1" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType T)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType T)))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «T#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType «T#tp»)))) (Val #())))
+  (Let "$res1" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «T#tp»)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType «T#tp»)))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "n" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "n"))
-  (Let "xs" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType T)))) (Var "xs"))
-  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "xs"))
-  (App (Val (GoInstruction (Slice (go.GoType.SliceType T)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n"))))))
-  (Let "$r1" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "xs"))
-  (App (Val (GoInstruction (Slice (go.GoType.SliceType T)))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n")))) (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType T)]))) (Val #())) (Var "$s")))))
+  (Let "xs" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType «T#tp»)))) (Var "xs"))
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «T#tp»)))) (Var "xs"))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType «T#tp»)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n"))))))
+  (Let "$r1" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «T#tp»)))) (Var "xs"))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType «T#tp»)))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n")))) (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType «T#tp»)]))) (Val #())) (Var "$s")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.SliceType T)))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType «T#tp»)))) (Pair (Var "$res1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.SliceType T)))) (Pair (Var "$res0") (Var "$r0"))))))))))
-  (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "$res0")) (App (Val (GoInstruction (GoLoad (go.GoType.SliceType T)))) (Var "$res1"))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType «T#tp»)))) (Pair (Var "$res0") (Var "$r0"))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «T#tp»)))) (Var "$res0")) (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «T#tp»)))) (Var "$res1"))))))))
 
 /-- go: goose_std.go:84:6 -/
 noncomputable def newJoinHandle.impl [GooseExts] [GoGlobalContext] : val :=
@@ -607,7 +607,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   SignedSumAssumeNoOverflow_unfold : FuncUnfold SignedSumAssumeNoOverflow [] SignedSumAssumeNoOverflow.impl
   BytesEqual_unfold : FuncUnfold BytesEqual [] BytesEqual.impl
   BytesClone_unfold : FuncUnfold BytesClone [] BytesClone.impl
-  SliceSplit_unfold : ∀ (T : go.GoType), FuncUnfold SliceSplit [T] (SliceSplit.impl T)
+  SliceSplit_unfold : ∀ («T#tp» : go.GoType), FuncUnfold SliceSplit [«T#tp»] (SliceSplit.impl «T#tp»)
   newJoinHandle_unfold : FuncUnfold newJoinHandle [] newJoinHandle.impl
   Spawn_unfold : FuncUnfold Spawn [] Spawn.impl
   Multipar_unfold : FuncUnfold Multipar [] Multipar.impl
