@@ -301,7 +301,7 @@ noncomputable instance CaseRange_access_load_Delta (l : Loc) (v : unicode.CaseRa
  by
   solve_pointsto_access_struct
 
-noncomputable instance CaseRange_access_store_Delta (l : Loc) (v : unicode.CaseRange) (Delta' : unicode.d) :
+noncomputable instance CaseRange_access_store_Delta (l : Loc) (v : unicode.CaseRange) (Delta' : _root_.Perennial.unicode.d) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef unicode.CaseRange go!"Delta" l) v.Delta' (DFrac.own 1))
       (typedPointsto (structFieldRef unicode.CaseRange go!"Delta" l) Delta' (DFrac.own 1))

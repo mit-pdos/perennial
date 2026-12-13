@@ -303,13 +303,11 @@ func (tr *typesTranslator) toLeanType(t types.Type) string {
 	case *types.Named:
 		var base string
 		if pkg := t.Obj().Pkg(); pkg != nil {
-			base = glang.LeanNamespace(pkg.Path()) + "." + glang.LeanQuote(glang.ToIdent(t.Obj().Name()))
-			if pkg.Path() != tr.pkg.PkgPath {
-				// rooted, as goose's references to other packages (pkgRef): a relative
-				// `sync.Mutex` from inside namespace `internal.testlog` would resolve to
-				// `internal.sync.Mutex`
-				base = "_root_.Perennial." + base
-			}
+			// rooted, as goose's references (pkgRef): a relative `sync.Mutex` from
+			// inside namespace `internal.testlog` would resolve to
+			// `internal.sync.Mutex`, and a type of this package to a field
+			// projection of the same name
+			base = "_root_.Perennial." + glang.LeanNamespace(pkg.Path()) + "." + glang.LeanIdent(t.Obj().Name())
 		} else {
 			// universe types (error) are modeled by the framework
 			base = glang.LeanUniverseType(t.Obj().Name())

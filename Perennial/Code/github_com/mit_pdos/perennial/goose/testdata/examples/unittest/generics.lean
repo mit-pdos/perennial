@@ -2295,7 +2295,7 @@ attribute [instance] CaptureInner.TypeAssumptions.type_repr
 
 structure CapturePromoted [GooseExts] («CaptureFoo#tp» : Type) where
   mk ::
-  CaptureInner' : CaptureInner
+  CaptureInner' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.CaptureInner
   x' : «CaptureFoo#tp»
 
 noncomputable instance CapturePromoted.zero_val [GooseExts] {«CaptureFoo#tp» : Type} [ZeroVal «CaptureFoo#tp»] : ZeroVal (CapturePromoted «CaptureFoo#tp») :=
@@ -2319,7 +2319,7 @@ class CapturePromoted.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalCont
   type_repr : ∀ («CaptureFoo#tp» : go.GoType) («CaptureFoo#tp'» : Type) [ZeroVal «CaptureFoo#tp'»] [TypeRepr «CaptureFoo#tp» «CaptureFoo#tp'»], go.TypeReprUnderlying (CapturePromoted.underlying «CaptureFoo#tp») (CapturePromoted «CaptureFoo#tp'»)
   underlying : ∀ («CaptureFoo#tp» : go.GoType), go.UnderlyingDirectedEq (CapturePromoted.ty «CaptureFoo#tp») (CapturePromoted.underlying «CaptureFoo#tp»)
   get_CaptureInner : ∀ («CaptureFoo#tp» : go.GoType) («CaptureFoo#tp'» : Type) (x : (CapturePromoted «CaptureFoo#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (CapturePromoted.underlying «CaptureFoo#tp») go!"CaptureInner") #x (Val #(x.CaptureInner'))
-  set_CaptureInner : ∀ («CaptureFoo#tp» : go.GoType) («CaptureFoo#tp'» : Type) (x : (CapturePromoted «CaptureFoo#tp'»)) (y : CaptureInner), go.IsGoStepPureDetTagged under (StructFieldSet (CapturePromoted.underlying «CaptureFoo#tp») go!"CaptureInner") (PairV #x #y) (Val #(({ x with CaptureInner' := y } : (CapturePromoted «CaptureFoo#tp'»))))
+  set_CaptureInner : ∀ («CaptureFoo#tp» : go.GoType) («CaptureFoo#tp'» : Type) (x : (CapturePromoted «CaptureFoo#tp'»)) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.CaptureInner), go.IsGoStepPureDetTagged under (StructFieldSet (CapturePromoted.underlying «CaptureFoo#tp») go!"CaptureInner") (PairV #x #y) (Val #(({ x with CaptureInner' := y } : (CapturePromoted «CaptureFoo#tp'»))))
   get_x : ∀ («CaptureFoo#tp» : go.GoType) («CaptureFoo#tp'» : Type) (x : (CapturePromoted «CaptureFoo#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (CapturePromoted.underlying «CaptureFoo#tp») go!"x") #x (Val #(x.x'))
   set_x : ∀ («CaptureFoo#tp» : go.GoType) («CaptureFoo#tp'» : Type) (x : (CapturePromoted «CaptureFoo#tp'»)) (y : «CaptureFoo#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (CapturePromoted.underlying «CaptureFoo#tp») go!"x") (PairV #x #y) (Val #(({ x with x' := y } : (CapturePromoted «CaptureFoo#tp'»))))
   method_set : ∀ («CaptureFoo#tp» : go.GoType), go.MethodSetIs (CapturePromoted.ty «CaptureFoo#tp») [(go!"M", (some (go.signature.Signature [] false [CaptureFoo.ty])))]
@@ -2512,7 +2512,7 @@ attribute [instance] Container.TypeAssumptions.type_repr
 
 structure UseContainer [GooseExts] where
   mk ::
-  X' : (Container w64)
+  X' : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.Container w64)
 
 noncomputable instance UseContainer.zero_val [GooseExts] : ZeroVal UseContainer :=
   ⟨UseContainer.mk zeroValDef⟩
@@ -2534,7 +2534,7 @@ class UseContainer.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext
   type_repr : go.TypeReprUnderlying UseContainer.underlying UseContainer
   underlying : go.UnderlyingDirectedEq UseContainer.ty UseContainer.underlying
   get_X : ∀ (x : UseContainer), go.IsGoStepPureDetTagged under (StructFieldGet UseContainer.underlying go!"X") #x (Val #(x.X'))
-  set_X : ∀ (x : UseContainer) (y : (Container w64)), go.IsGoStepPureDetTagged under (StructFieldSet UseContainer.underlying go!"X") (PairV #x #y) (Val #(({ x with X' := y } : UseContainer)))
+  set_X : ∀ (x : UseContainer) (y : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.Container w64)), go.IsGoStepPureDetTagged under (StructFieldSet UseContainer.underlying go!"X") (PairV #x #y) (Val #(({ x with X' := y } : UseContainer)))
   method_set : go.MethodSetIs UseContainer.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType UseContainer.ty) []
 
@@ -2684,7 +2684,7 @@ attribute [instance] nonStructGeneric.TypeAssumptions.underlying
 
 structure useNonStructGeneric [GooseExts] («T#tp» : Type) where
   mk ::
-  x' : (nonStructGeneric «T#tp»)
+  x' : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.nonStructGeneric «T#tp»)
 
 noncomputable instance useNonStructGeneric.zero_val [GooseExts] {«T#tp» : Type} [ZeroVal «T#tp»] : ZeroVal (useNonStructGeneric «T#tp») :=
   ⟨useNonStructGeneric.mk zeroValDef⟩
@@ -2706,7 +2706,7 @@ class useNonStructGeneric.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocal
   type_repr : ∀ («T#tp» : go.GoType) («T#tp'» : Type) [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying (useNonStructGeneric.underlying «T#tp») (useNonStructGeneric «T#tp'»)
   underlying : ∀ («T#tp» : go.GoType), go.UnderlyingDirectedEq (useNonStructGeneric.ty «T#tp») (useNonStructGeneric.underlying «T#tp»)
   get_x : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (useNonStructGeneric «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (useNonStructGeneric.underlying «T#tp») go!"x") #x (Val #(x.x'))
-  set_x : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (useNonStructGeneric «T#tp'»)) (y : (nonStructGeneric «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldSet (useNonStructGeneric.underlying «T#tp») go!"x") (PairV #x #y) (Val #(({ x with x' := y } : (useNonStructGeneric «T#tp'»))))
+  set_x : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (useNonStructGeneric «T#tp'»)) (y : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.nonStructGeneric «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldSet (useNonStructGeneric.underlying «T#tp») go!"x") (PairV #x #y) (Val #(({ x with x' := y } : (useNonStructGeneric «T#tp'»))))
   method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (useNonStructGeneric.ty «T#tp») []
   ptr_method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (useNonStructGeneric.ty «T#tp»)) []
 
@@ -2931,7 +2931,7 @@ attribute [instance] RenamedMixed.TypeAssumptions.type_repr
 
 structure RenamedNested [GooseExts] («Val#tp» «Index#tp» : Type) where
   mk ::
-  Inner' : (RenamedMixed «Val#tp» «Index#tp» «Val#tp»)
+  Inner' : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedMixed «Val#tp» «Index#tp» «Val#tp»)
   Ptr' : Loc
   S' : GoSlice
   M' : GoMap
@@ -2959,7 +2959,7 @@ class RenamedNested.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContex
   type_repr : ∀ («Val#tp» «Index#tp» : go.GoType) («Val#tp'» «Index#tp'» : Type) [ZeroVal «Val#tp'»] [TypeRepr «Val#tp» «Val#tp'»] [ZeroVal «Index#tp'»] [TypeRepr «Index#tp» «Index#tp'»], go.TypeReprUnderlying (RenamedNested.underlying «Val#tp» «Index#tp») (RenamedNested «Val#tp'» «Index#tp'»)
   underlying : ∀ («Val#tp» «Index#tp» : go.GoType), go.UnderlyingDirectedEq (RenamedNested.ty «Val#tp» «Index#tp») (RenamedNested.underlying «Val#tp» «Index#tp»)
   get_Inner : ∀ («Val#tp» «Index#tp» : go.GoType) («Val#tp'» «Index#tp'» : Type) (x : (RenamedNested «Val#tp'» «Index#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (RenamedNested.underlying «Val#tp» «Index#tp») go!"Inner") #x (Val #(x.Inner'))
-  set_Inner : ∀ («Val#tp» «Index#tp» : go.GoType) («Val#tp'» «Index#tp'» : Type) (x : (RenamedNested «Val#tp'» «Index#tp'»)) (y : (RenamedMixed «Val#tp'» «Index#tp'» «Val#tp'»)), go.IsGoStepPureDetTagged under (StructFieldSet (RenamedNested.underlying «Val#tp» «Index#tp») go!"Inner") (PairV #x #y) (Val #(({ x with Inner' := y } : (RenamedNested «Val#tp'» «Index#tp'»))))
+  set_Inner : ∀ («Val#tp» «Index#tp» : go.GoType) («Val#tp'» «Index#tp'» : Type) (x : (RenamedNested «Val#tp'» «Index#tp'»)) (y : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedMixed «Val#tp'» «Index#tp'» «Val#tp'»)), go.IsGoStepPureDetTagged under (StructFieldSet (RenamedNested.underlying «Val#tp» «Index#tp») go!"Inner") (PairV #x #y) (Val #(({ x with Inner' := y } : (RenamedNested «Val#tp'» «Index#tp'»))))
   get_Ptr : ∀ («Val#tp» «Index#tp» : go.GoType) («Val#tp'» «Index#tp'» : Type) (x : (RenamedNested «Val#tp'» «Index#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (RenamedNested.underlying «Val#tp» «Index#tp») go!"Ptr") #x (Val #(x.Ptr'))
   set_Ptr : ∀ («Val#tp» «Index#tp» : go.GoType) («Val#tp'» «Index#tp'» : Type) (x : (RenamedNested «Val#tp'» «Index#tp'»)) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet (RenamedNested.underlying «Val#tp» «Index#tp») go!"Ptr") (PairV #x #y) (Val #(({ x with Ptr' := y } : (RenamedNested «Val#tp'» «Index#tp'»))))
   get_S : ∀ («Val#tp» «Index#tp» : go.GoType) («Val#tp'» «Index#tp'» : Type) (x : (RenamedNested «Val#tp'» «Index#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (RenamedNested.underlying «Val#tp» «Index#tp») go!"S") #x (Val #(x.S'))
@@ -2998,7 +2998,7 @@ attribute [instance] RenamedNonStruct.TypeAssumptions.underlying
 
 structure useRenamedNonStruct [GooseExts] («Val#tp» : Type) where
   mk ::
-  x' : (RenamedNonStruct «Val#tp»)
+  x' : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedNonStruct «Val#tp»)
 
 noncomputable instance useRenamedNonStruct.zero_val [GooseExts] {«Val#tp» : Type} [ZeroVal «Val#tp»] : ZeroVal (useRenamedNonStruct «Val#tp») :=
   ⟨useRenamedNonStruct.mk zeroValDef⟩
@@ -3020,7 +3020,7 @@ class useRenamedNonStruct.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocal
   type_repr : ∀ («Val#tp» : go.GoType) («Val#tp'» : Type) [ZeroVal «Val#tp'»] [TypeRepr «Val#tp» «Val#tp'»], go.TypeReprUnderlying (useRenamedNonStruct.underlying «Val#tp») (useRenamedNonStruct «Val#tp'»)
   underlying : ∀ («Val#tp» : go.GoType), go.UnderlyingDirectedEq (useRenamedNonStruct.ty «Val#tp») (useRenamedNonStruct.underlying «Val#tp»)
   get_x : ∀ («Val#tp» : go.GoType) («Val#tp'» : Type) (x : (useRenamedNonStruct «Val#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (useRenamedNonStruct.underlying «Val#tp») go!"x") #x (Val #(x.x'))
-  set_x : ∀ («Val#tp» : go.GoType) («Val#tp'» : Type) (x : (useRenamedNonStruct «Val#tp'»)) (y : (RenamedNonStruct «Val#tp'»)), go.IsGoStepPureDetTagged under (StructFieldSet (useRenamedNonStruct.underlying «Val#tp») go!"x") (PairV #x #y) (Val #(({ x with x' := y } : (useRenamedNonStruct «Val#tp'»))))
+  set_x : ∀ («Val#tp» : go.GoType) («Val#tp'» : Type) (x : (useRenamedNonStruct «Val#tp'»)) (y : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedNonStruct «Val#tp'»)), go.IsGoStepPureDetTagged under (StructFieldSet (useRenamedNonStruct.underlying «Val#tp») go!"x") (PairV #x #y) (Val #(({ x with x' := y } : (useRenamedNonStruct «Val#tp'»))))
   method_set : ∀ («Val#tp» : go.GoType), go.MethodSetIs (useRenamedNonStruct.ty «Val#tp») []
   ptr_method_set : ∀ («Val#tp» : go.GoType), go.MethodSetIs (go.GoType.PointerType (useRenamedNonStruct.ty «Val#tp»)) []
 
@@ -3141,7 +3141,7 @@ attribute [instance] «struct#1eb77940».TypeAssumptions.type_repr
 structure «struct#8f80b14d» [GooseExts] («_#tp0» : Type) where
   mk ::
   «_#0'» : w64
-  v' : (BlankWrapper «_#tp0»)
+  v' : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.BlankWrapper «_#tp0»)
 
 noncomputable instance «struct#8f80b14d».zero_val [GooseExts] {«_#tp0» : Type} [ZeroVal «_#tp0»] : ZeroVal («struct#8f80b14d» «_#tp0») :=
   ⟨«struct#8f80b14d».mk zeroValDef zeroValDef⟩
@@ -3151,7 +3151,7 @@ class «struct#8f80b14d».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocal
   «get__#0» : ∀ («_#tp0» : go.GoType) («_#tp0'» : Type) (x : («struct#8f80b14d» «_#tp0'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#8f80b14d».underlying «_#tp0») go!"_#0") #x (Val #(x.«_#0'»))
   «set__#0» : ∀ («_#tp0» : go.GoType) («_#tp0'» : Type) (x : («struct#8f80b14d» «_#tp0'»)) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet («struct#8f80b14d».underlying «_#tp0») go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : («struct#8f80b14d» «_#tp0'»))))
   get_v : ∀ («_#tp0» : go.GoType) («_#tp0'» : Type) (x : («struct#8f80b14d» «_#tp0'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#8f80b14d».underlying «_#tp0») go!"v") #x (Val #(x.v'))
-  set_v : ∀ («_#tp0» : go.GoType) («_#tp0'» : Type) (x : («struct#8f80b14d» «_#tp0'»)) (y : (BlankWrapper «_#tp0'»)), go.IsGoStepPureDetTagged under (StructFieldSet («struct#8f80b14d».underlying «_#tp0») go!"v") (PairV #x #y) (Val #(({ x with v' := y } : («struct#8f80b14d» «_#tp0'»))))
+  set_v : ∀ («_#tp0» : go.GoType) («_#tp0'» : Type) (x : («struct#8f80b14d» «_#tp0'»)) (y : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.BlankWrapper «_#tp0'»)), go.IsGoStepPureDetTagged under (StructFieldSet («struct#8f80b14d».underlying «_#tp0») go!"v") (PairV #x #y) (Val #(({ x with v' := y } : («struct#8f80b14d» «_#tp0'»))))
 
 attribute [instance] «struct#8f80b14d».TypeAssumptions.type_repr
   «struct#8f80b14d».TypeAssumptions.«get__#0»

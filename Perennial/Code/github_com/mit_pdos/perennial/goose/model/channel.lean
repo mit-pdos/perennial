@@ -2040,7 +2040,7 @@ structure Channel [GooseExts] («T#tp» : Type) where
   mk ::
   cap' : w64
   mu' : Loc
-  state' : offerState
+  state' : _root_.Perennial.github_com.mit_pdos.perennial.goose.model.channel.offerState
   buffer' : GoSlice
   v' : «T#tp»
 
@@ -2072,7 +2072,7 @@ class Channel.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [Go
   get_mu : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Channel «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (Channel.underlying «T#tp») go!"mu") #x (Val #(x.mu'))
   set_mu : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Channel «T#tp'»)) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet (Channel.underlying «T#tp») go!"mu") (PairV #x #y) (Val #(({ x with mu' := y } : (Channel «T#tp'»))))
   get_state : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Channel «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (Channel.underlying «T#tp») go!"state") #x (Val #(x.state'))
-  set_state : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Channel «T#tp'»)) (y : offerState), go.IsGoStepPureDetTagged under (StructFieldSet (Channel.underlying «T#tp») go!"state") (PairV #x #y) (Val #(({ x with state' := y } : (Channel «T#tp'»))))
+  set_state : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Channel «T#tp'»)) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.model.channel.offerState), go.IsGoStepPureDetTagged under (StructFieldSet (Channel.underlying «T#tp») go!"state") (PairV #x #y) (Val #(({ x with state' := y } : (Channel «T#tp'»))))
   get_buffer : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Channel «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (Channel.underlying «T#tp») go!"buffer") #x (Val #(x.buffer'))
   set_buffer : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Channel «T#tp'»)) (y : GoSlice), go.IsGoStepPureDetTagged under (StructFieldSet (Channel.underlying «T#tp») go!"buffer") (PairV #x #y) (Val #(({ x with buffer' := y } : (Channel «T#tp'»))))
   get_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (Channel «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (Channel.underlying «T#tp») go!"v") #x (Val #(x.v'))

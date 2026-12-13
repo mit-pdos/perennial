@@ -276,7 +276,7 @@ noncomputable instance Value_access_load_flag (l : Loc) (v : reflect.Value) (dq 
  by
   solve_pointsto_access_struct
 
-noncomputable instance Value_access_store_flag (l : Loc) (v : reflect.Value) (flag' : reflect.flag) :
+noncomputable instance Value_access_store_flag (l : Loc) (v : reflect.Value) (flag' : _root_.Perennial.reflect.flag) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef reflect.Value go!"flag" l) v.flag' (DFrac.own 1))
       (typedPointsto (structFieldRef reflect.Value go!"flag" l) flag' (DFrac.own 1))
@@ -333,7 +333,7 @@ noncomputable instance ValueError_access_load_Kind (l : Loc) (v : reflect.ValueE
  by
   solve_pointsto_access_struct
 
-noncomputable instance ValueError_access_store_Kind (l : Loc) (v : reflect.ValueError) (Kind' : reflect.Kind) :
+noncomputable instance ValueError_access_store_Kind (l : Loc) (v : reflect.ValueError) (Kind' : _root_.Perennial.reflect.Kind) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef reflect.ValueError go!"Kind" l) v.Kind' (DFrac.own 1))
       (typedPointsto (structFieldRef reflect.ValueError go!"Kind" l) Kind' (DFrac.own 1))

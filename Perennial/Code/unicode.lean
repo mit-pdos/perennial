@@ -5170,7 +5170,7 @@ structure CaseRange [GooseExts] where
   mk ::
   Lo' : w32
   Hi' : w32
-  Delta' : d
+  Delta' : _root_.Perennial.unicode.d
 
 noncomputable instance CaseRange.zero_val [GooseExts] : ZeroVal CaseRange :=
   ⟨CaseRange.mk zeroValDef zeroValDef zeroValDef⟩
@@ -5198,7 +5198,7 @@ class CaseRange.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [
   get_Hi : ∀ (x : CaseRange), go.IsGoStepPureDetTagged under (StructFieldGet CaseRange.underlying go!"Hi") #x (Val #(x.Hi'))
   set_Hi : ∀ (x : CaseRange) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet CaseRange.underlying go!"Hi") (PairV #x #y) (Val #(({ x with Hi' := y } : CaseRange)))
   get_Delta : ∀ (x : CaseRange), go.IsGoStepPureDetTagged under (StructFieldGet CaseRange.underlying go!"Delta") #x (Val #(x.Delta'))
-  set_Delta : ∀ (x : CaseRange) (y : d), go.IsGoStepPureDetTagged under (StructFieldSet CaseRange.underlying go!"Delta") (PairV #x #y) (Val #(({ x with Delta' := y } : CaseRange)))
+  set_Delta : ∀ (x : CaseRange) (y : _root_.Perennial.unicode.d), go.IsGoStepPureDetTagged under (StructFieldSet CaseRange.underlying go!"Delta") (PairV #x #y) (Val #(({ x with Delta' := y } : CaseRange)))
   method_set : go.MethodSetIs CaseRange.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType CaseRange.ty) []
 

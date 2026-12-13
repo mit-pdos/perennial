@@ -259,6 +259,21 @@ noncomputable def Daisy.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] Daisy.ty
 
+noncomputable def Type'.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.Type" [])
+
+attribute [irreducible] Type'.ty
+
+noncomputable def IntOrString.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.IntOrString" [])
+
+attribute [irreducible] IntOrString.ty
+
+noncomputable def pairEntry.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.pairEntry" [])
+
+attribute [irreducible] pairEntry.ty
+
 noncomputable def mutexHolder.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mutexHolder" [])
 
@@ -1219,6 +1234,12 @@ noncomputable def testCountPairs [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def testMiniPrintf [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMiniPrintf"
+
+noncomputable def testLocalTypeNameShadow [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testLocalTypeNameShadow"
+
+noncomputable def testLocalStructTypeNameShadow [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testLocalStructTypeNameShadow"
 
 noncomputable def testsUseLocks [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testsUseLocks"
@@ -8523,6 +8544,66 @@ noncomputable def testMiniPrintf.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "flags") (Var "$r1")))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r0")))))))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: local_type_names.go:9:6 -/
+noncomputable def testLocalTypeNameShadow.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(W64 7))
+  (App (Val (GoInstruction (CompositeLiteral IntOrString.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"Type")) (ElementExpression Type'.ty (Var "$v0")))])))
+  (Let "x" (App (Val (GoInstruction (GoAlloc IntOrString.ty))) (App (Val (GoInstruction (GoZeroVal IntOrString.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 9))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals Type'.ty))) (Pair (App (Val (GoInstruction (GoLoad Type'.ty))) (App (Val (GoInstruction (StructFieldRef IntOrString.ty go!"Type"))) (Var "x"))) (Val #(W64 9))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Type'.ty))) (Pair (App (Val (GoInstruction (StructFieldRef IntOrString.ty go!"Type"))) (Var "x")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore IntOrString.ty))) (Pair (Var "x") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: local_type_names.go:22:6 -/
+noncomputable def testLocalStructTypeNameShadow.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral Pair'.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement (some (KeyField go!"y")) (ElementExpression go.uint64 (Var "$v1")))]))))
+  (App (Val (GoInstruction (CompositeLiteral pairEntry.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"Pair")) (ElementExpression Pair'.ty (Var "$v0")))])))
+  (Let "e" (App (Val (GoInstruction (GoAlloc pairEntry.ty))) (App (Val (GoInstruction (GoZeroVal pairEntry.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 3))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef Pair'.ty go!"y"))) (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Pair"))) (Var "e"))))
+  (App (Val (GoInstruction (CompositeLiteral Pair'.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement (some (KeyField go!"y")) (ElementExpression go.uint64 (Var "$v1")))]))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Pair"))) (Var "e"))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Pair'.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Pair'.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 4))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef Pair'.ty go!"x"))) (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Pair"))) (Var "e")))) (Val #(W64 3)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef Pair'.ty go!"y"))) (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Pair"))) (Var "e")))) (Val #(W64 4)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.string)))) (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Path"))) (Var "e")))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.string)]))) (Val #())) (Var "$a0"))) (Val #(W64 0)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef Pair'.ty go!"y"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pair'.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Pair'.ty)))) (Pair (Var "p") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Pair'.ty))) (Pair (App (Val (GoInstruction (StructFieldRef pairEntry.ty go!"Pair"))) (Var "e")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore pairEntry.ty))) (Pair (Var "e") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- We can't interpret multithreaded code, so this just checks that
@@ -18079,6 +18160,96 @@ attribute [instance] Daisy.TypeAssumptions.type_repr
   Daisy.TypeAssumptions.ptr_Genus_unfold
   Daisy.TypeAssumptions.ptr_Petals_unfold
 
+abbrev Type' [GooseExts] : Type := w64
+
+@[reducible] noncomputable def Type'.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  go.int64
+
+class «Type».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq Type'.ty Type'.underlying
+  method_set : go.MethodSetIs Type'.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType Type'.ty) []
+
+attribute [instance] «Type».TypeAssumptions.underlying
+  «Type».TypeAssumptions.method_set
+  «Type».TypeAssumptions.ptr_method_set
+
+structure IntOrString [GooseExts] where
+  mk ::
+  Type' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Type'
+
+noncomputable instance IntOrString.zero_val [GooseExts] : ZeroVal IntOrString :=
+  ⟨IntOrString.mk zeroValDef⟩
+
+@[reducible] noncomputable def IntOrString.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"Type" Type'.ty)]
+
+@[irreducible] noncomputable def IntOrString.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  IntOrString.fieldsUnsealed
+
+noncomputable instance equals_unfold_IntOrString [GooseExts] [GoGlobalContext] :
+    EqualsUnfold IntOrString.fields IntOrString.fieldsUnsealed :=
+  ⟨by unfold IntOrString.fields; rfl⟩
+
+@[reducible] noncomputable def IntOrString.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType IntOrString.fields)
+
+class IntOrString.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying IntOrString.underlying IntOrString
+  underlying : go.UnderlyingDirectedEq IntOrString.ty IntOrString.underlying
+  get_Type : ∀ (x : IntOrString), go.IsGoStepPureDetTagged under (StructFieldGet IntOrString.underlying go!"Type") #x (Val #(x.Type'))
+  set_Type : ∀ (x : IntOrString) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Type'), go.IsGoStepPureDetTagged under (StructFieldSet IntOrString.underlying go!"Type") (PairV #x #y) (Val #(({ x with Type' := y } : IntOrString)))
+  method_set : go.MethodSetIs IntOrString.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType IntOrString.ty) []
+
+attribute [instance] IntOrString.TypeAssumptions.type_repr
+  IntOrString.TypeAssumptions.underlying
+  IntOrString.TypeAssumptions.get_Type
+  IntOrString.TypeAssumptions.set_Type
+  IntOrString.TypeAssumptions.method_set
+  IntOrString.TypeAssumptions.ptr_method_set
+
+structure pairEntry [GooseExts] where
+  mk ::
+  Path' : GoSlice
+  Pair' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Pair'
+
+noncomputable instance pairEntry.zero_val [GooseExts] : ZeroVal pairEntry :=
+  ⟨pairEntry.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def pairEntry.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"Path" (go.GoType.SliceType go.string)),
+(go.field_decl.FieldDecl go!"Pair" Pair'.ty)]
+
+@[irreducible] noncomputable def pairEntry.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  pairEntry.fieldsUnsealed
+
+noncomputable instance equals_unfold_pairEntry [GooseExts] [GoGlobalContext] :
+    EqualsUnfold pairEntry.fields pairEntry.fieldsUnsealed :=
+  ⟨by unfold pairEntry.fields; rfl⟩
+
+@[reducible] noncomputable def pairEntry.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType pairEntry.fields)
+
+class pairEntry.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying pairEntry.underlying pairEntry
+  underlying : go.UnderlyingDirectedEq pairEntry.ty pairEntry.underlying
+  get_Path : ∀ (x : pairEntry), go.IsGoStepPureDetTagged under (StructFieldGet pairEntry.underlying go!"Path") #x (Val #(x.Path'))
+  set_Path : ∀ (x : pairEntry) (y : GoSlice), go.IsGoStepPureDetTagged under (StructFieldSet pairEntry.underlying go!"Path") (PairV #x #y) (Val #(({ x with Path' := y } : pairEntry)))
+  get_Pair : ∀ (x : pairEntry), go.IsGoStepPureDetTagged under (StructFieldGet pairEntry.underlying go!"Pair") #x (Val #(x.Pair'))
+  set_Pair : ∀ (x : pairEntry) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Pair'), go.IsGoStepPureDetTagged under (StructFieldSet pairEntry.underlying go!"Pair") (PairV #x #y) (Val #(({ x with Pair' := y } : pairEntry)))
+  method_set : go.MethodSetIs pairEntry.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType pairEntry.ty) []
+
+attribute [instance] pairEntry.TypeAssumptions.type_repr
+  pairEntry.TypeAssumptions.underlying
+  pairEntry.TypeAssumptions.get_Path
+  pairEntry.TypeAssumptions.set_Path
+  pairEntry.TypeAssumptions.get_Pair
+  pairEntry.TypeAssumptions.set_Pair
+  pairEntry.TypeAssumptions.method_set
+  pairEntry.TypeAssumptions.ptr_method_set
+
 structure mutexHolder [GooseExts] where
   mk ::
   mu' : _root_.Perennial.sync.Mutex
@@ -18393,8 +18564,8 @@ attribute [instance] msInt.TypeAssumptions.underlying
 
 structure msEmbedVal [GooseExts] where
   mk ::
-  msValRecv' : msValRecv
-  msPtrRecv' : msPtrRecv
+  msValRecv' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msValRecv
+  msPtrRecv' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msPtrRecv
 
 noncomputable instance msEmbedVal.zero_val [GooseExts] : ZeroVal msEmbedVal :=
   ⟨msEmbedVal.mk zeroValDef zeroValDef⟩
@@ -18417,9 +18588,9 @@ class msEmbedVal.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] 
   type_repr : go.TypeReprUnderlying msEmbedVal.underlying msEmbedVal
   underlying : go.UnderlyingDirectedEq msEmbedVal.ty msEmbedVal.underlying
   get_msValRecv : ∀ (x : msEmbedVal), go.IsGoStepPureDetTagged under (StructFieldGet msEmbedVal.underlying go!"msValRecv") #x (Val #(x.msValRecv'))
-  set_msValRecv : ∀ (x : msEmbedVal) (y : msValRecv), go.IsGoStepPureDetTagged under (StructFieldSet msEmbedVal.underlying go!"msValRecv") (PairV #x #y) (Val #(({ x with msValRecv' := y } : msEmbedVal)))
+  set_msValRecv : ∀ (x : msEmbedVal) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msValRecv), go.IsGoStepPureDetTagged under (StructFieldSet msEmbedVal.underlying go!"msValRecv") (PairV #x #y) (Val #(({ x with msValRecv' := y } : msEmbedVal)))
   get_msPtrRecv : ∀ (x : msEmbedVal), go.IsGoStepPureDetTagged under (StructFieldGet msEmbedVal.underlying go!"msPtrRecv") #x (Val #(x.msPtrRecv'))
-  set_msPtrRecv : ∀ (x : msEmbedVal) (y : msPtrRecv), go.IsGoStepPureDetTagged under (StructFieldSet msEmbedVal.underlying go!"msPtrRecv") (PairV #x #y) (Val #(({ x with msPtrRecv' := y } : msEmbedVal)))
+  set_msPtrRecv : ∀ (x : msEmbedVal) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msPtrRecv), go.IsGoStepPureDetTagged under (StructFieldSet msEmbedVal.underlying go!"msPtrRecv") (PairV #x #y) (Val #(({ x with msPtrRecv' := y } : msEmbedVal)))
   method_set : go.MethodSetIs msEmbedVal.ty [(go!"Get", (some (go.signature.Signature [] false [go.uint64])))]
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType msEmbedVal.ty) [(go!"Get", (some (go.signature.Signature [] false [go.uint64]))), (go!"Set", (some (go.signature.Signature [go.uint64] false [])))]
   Get_unfold : MethodUnfold msEmbedVal.ty go!"Get" (LamV "$r"
@@ -18484,7 +18655,7 @@ attribute [instance] msEmbedPtr.TypeAssumptions.type_repr
 
 structure msEmbedIface [GooseExts] where
   mk ::
-  msGetter' : msGetter
+  msGetter' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msGetter
 
 noncomputable instance msEmbedIface.zero_val [GooseExts] : ZeroVal msEmbedIface :=
   ⟨msEmbedIface.mk zeroValDef⟩
@@ -18506,7 +18677,7 @@ class msEmbedIface.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext
   type_repr : go.TypeReprUnderlying msEmbedIface.underlying msEmbedIface
   underlying : go.UnderlyingDirectedEq msEmbedIface.ty msEmbedIface.underlying
   get_msGetter : ∀ (x : msEmbedIface), go.IsGoStepPureDetTagged under (StructFieldGet msEmbedIface.underlying go!"msGetter") #x (Val #(x.msGetter'))
-  set_msGetter : ∀ (x : msEmbedIface) (y : msGetter), go.IsGoStepPureDetTagged under (StructFieldSet msEmbedIface.underlying go!"msGetter") (PairV #x #y) (Val #(({ x with msGetter' := y } : msEmbedIface)))
+  set_msGetter : ∀ (x : msEmbedIface) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msGetter), go.IsGoStepPureDetTagged under (StructFieldSet msEmbedIface.underlying go!"msGetter") (PairV #x #y) (Val #(({ x with msGetter' := y } : msEmbedIface)))
   method_set : go.MethodSetIs msEmbedIface.ty [(go!"Get", (some (go.signature.Signature [] false [go.uint64])))]
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType msEmbedIface.ty) [(go!"Get", (some (go.signature.Signature [] false [go.uint64])))]
   Get_unfold : MethodUnfold msEmbedIface.ty go!"Get" (LamV "$r"
@@ -18618,8 +18789,8 @@ attribute [instance] msBox.TypeAssumptions.type_repr
 
 structure msEmbedGeneric [GooseExts] («T#tp» : Type) where
   mk ::
-  msPtrRecv' : msPtrRecv
-  msGetter' : msGetter
+  msPtrRecv' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msPtrRecv
+  msGetter' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msGetter
   v' : «T#tp»
 
 noncomputable instance msEmbedGeneric.zero_val [GooseExts] {«T#tp» : Type} [ZeroVal «T#tp»] : ZeroVal (msEmbedGeneric «T#tp») :=
@@ -18644,9 +18815,9 @@ class msEmbedGeneric.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalConte
   type_repr : ∀ («T#tp» : go.GoType) («T#tp'» : Type) [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying (msEmbedGeneric.underlying «T#tp») (msEmbedGeneric «T#tp'»)
   underlying : ∀ («T#tp» : go.GoType), go.UnderlyingDirectedEq (msEmbedGeneric.ty «T#tp») (msEmbedGeneric.underlying «T#tp»)
   get_msPtrRecv : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGeneric.underlying «T#tp») go!"msPtrRecv") #x (Val #(x.msPtrRecv'))
-  set_msPtrRecv : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)) (y : msPtrRecv), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGeneric.underlying «T#tp») go!"msPtrRecv") (PairV #x #y) (Val #(({ x with msPtrRecv' := y } : (msEmbedGeneric «T#tp'»))))
+  set_msPtrRecv : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msPtrRecv), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGeneric.underlying «T#tp») go!"msPtrRecv") (PairV #x #y) (Val #(({ x with msPtrRecv' := y } : (msEmbedGeneric «T#tp'»))))
   get_msGetter : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGeneric.underlying «T#tp») go!"msGetter") #x (Val #(x.msGetter'))
-  set_msGetter : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)) (y : msGetter), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGeneric.underlying «T#tp») go!"msGetter") (PairV #x #y) (Val #(({ x with msGetter' := y } : (msEmbedGeneric «T#tp'»))))
+  set_msGetter : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msGetter), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGeneric.underlying «T#tp») go!"msGetter") (PairV #x #y) (Val #(({ x with msGetter' := y } : (msEmbedGeneric «T#tp'»))))
   get_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet (msEmbedGeneric.underlying «T#tp») go!"v") #x (Val #(x.v'))
   set_v : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : (msEmbedGeneric «T#tp'»)) (y : «T#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet (msEmbedGeneric.underlying «T#tp») go!"v") (PairV #x #y) (Val #(({ x with v' := y } : (msEmbedGeneric «T#tp'»))))
   method_set : ∀ («T#tp» : go.GoType), go.MethodSetIs (msEmbedGeneric.ty «T#tp») [(go!"Get", (some (go.signature.Signature [] false [go.uint64])))]
@@ -19020,7 +19191,7 @@ attribute [instance] Bar.TypeAssumptions.type_repr
 
 structure Foo [GooseExts] where
   mk ::
-  bar' : Bar
+  bar' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Bar
 
 noncomputable instance Foo.zero_val [GooseExts] : ZeroVal Foo :=
   ⟨Foo.mk zeroValDef⟩
@@ -19042,7 +19213,7 @@ class Foo.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSema
   type_repr : go.TypeReprUnderlying Foo.underlying Foo
   underlying : go.UnderlyingDirectedEq Foo.ty Foo.underlying
   get_bar : ∀ (x : Foo), go.IsGoStepPureDetTagged under (StructFieldGet Foo.underlying go!"bar") #x (Val #(x.bar'))
-  set_bar : ∀ (x : Foo) (y : Bar), go.IsGoStepPureDetTagged under (StructFieldSet Foo.underlying go!"bar") (PairV #x #y) (Val #(({ x with bar' := y } : Foo)))
+  set_bar : ∀ (x : Foo) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Bar), go.IsGoStepPureDetTagged under (StructFieldSet Foo.underlying go!"bar") (PairV #x #y) (Val #(({ x with bar' := y } : Foo)))
   method_set : go.MethodSetIs Foo.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Foo.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mutateBar", (some (go.signature.Signature [] false [])))]
   ptr_mutateBar_unfold : MethodUnfold (go.GoType.PointerType Foo.ty) go!"mutateBar" Foo.mutateBar.impl
@@ -19099,7 +19270,7 @@ attribute [instance] TwoInts.TypeAssumptions.type_repr
 structure S [GooseExts] where
   mk ::
   a' : w64
-  b' : TwoInts
+  b' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.TwoInts
   c' : Bool
 
 noncomputable instance S.zero_val [GooseExts] : ZeroVal S :=
@@ -19126,7 +19297,7 @@ class S.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemant
   get_a : ∀ (x : S), go.IsGoStepPureDetTagged under (StructFieldGet S.underlying go!"a") #x (Val #(x.a'))
   set_a : ∀ (x : S) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet S.underlying go!"a") (PairV #x #y) (Val #(({ x with a' := y } : S)))
   get_b : ∀ (x : S), go.IsGoStepPureDetTagged under (StructFieldGet S.underlying go!"b") #x (Val #(x.b'))
-  set_b : ∀ (x : S) (y : TwoInts), go.IsGoStepPureDetTagged under (StructFieldSet S.underlying go!"b") (PairV #x #y) (Val #(({ x with b' := y } : S)))
+  set_b : ∀ (x : S) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.TwoInts), go.IsGoStepPureDetTagged under (StructFieldSet S.underlying go!"b") (PairV #x #y) (Val #(({ x with b' := y } : S)))
   get_c : ∀ (x : S), go.IsGoStepPureDetTagged under (StructFieldGet S.underlying go!"c") #x (Val #(x.c'))
   set_c : ∀ (x : S) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet S.underlying go!"c") (PairV #x #y) (Val #(({ x with c' := y } : S)))
   method_set : go.MethodSetIs S.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.readBVal", (some (go.signature.Signature [] false [TwoInts.ty])))]
@@ -19530,7 +19701,7 @@ attribute [instance] «struct#448f9a0d».TypeAssumptions.type_repr
 
 structure «struct#568e4f73» [GooseExts] where
   mk ::
-  msValRecv' : msValRecv
+  msValRecv' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msValRecv
 
 noncomputable instance «struct#568e4f73».zero_val [GooseExts] : ZeroVal «struct#568e4f73» :=
   ⟨«struct#568e4f73».mk zeroValDef⟩
@@ -19538,7 +19709,7 @@ noncomputable instance «struct#568e4f73».zero_val [GooseExts] : ZeroVal «stru
 class «struct#568e4f73».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying «struct#568e4f73».underlying «struct#568e4f73»
   get_msValRecv : ∀ (x : «struct#568e4f73»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#568e4f73».underlying go!"msValRecv") #x (Val #(x.msValRecv'))
-  set_msValRecv : ∀ (x : «struct#568e4f73») (y : msValRecv), go.IsGoStepPureDetTagged under (StructFieldSet «struct#568e4f73».underlying go!"msValRecv") (PairV #x #y) (Val #(({ x with msValRecv' := y } : «struct#568e4f73»)))
+  set_msValRecv : ∀ (x : «struct#568e4f73») (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.msValRecv), go.IsGoStepPureDetTagged under (StructFieldSet «struct#568e4f73».underlying go!"msValRecv") (PairV #x #y) (Val #(({ x with msValRecv' := y } : «struct#568e4f73»)))
 
 attribute [instance] «struct#568e4f73».TypeAssumptions.type_repr
   «struct#568e4f73».TypeAssumptions.get_msValRecv
@@ -19592,6 +19763,9 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Lily_instance : Lily.TypeAssumptions
   Rose_instance : Rose.TypeAssumptions
   Daisy_instance : Daisy.TypeAssumptions
+  Type_instance : «Type».TypeAssumptions
+  IntOrString_instance : IntOrString.TypeAssumptions
+  pairEntry_instance : pairEntry.TypeAssumptions
   mutexHolder_instance : mutexHolder.TypeAssumptions
   LoopStruct_instance : LoopStruct.TypeAssumptions
   loopCounter_instance : loopCounter.TypeAssumptions
@@ -19833,6 +20007,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testSameLabelNested_unfold : FuncUnfold testSameLabelNested [] testSameLabelNested.impl
   testCountPairs_unfold : FuncUnfold testCountPairs [] testCountPairs.impl
   testMiniPrintf_unfold : FuncUnfold testMiniPrintf [] testMiniPrintf.impl
+  testLocalTypeNameShadow_unfold : FuncUnfold testLocalTypeNameShadow [] testLocalTypeNameShadow.impl
+  testLocalStructTypeNameShadow_unfold : FuncUnfold testLocalStructTypeNameShadow [] testLocalStructTypeNameShadow.impl
   testsUseLocks_unfold : FuncUnfold testsUseLocks [] testsUseLocks.impl
   testMutexLiteral_unfold : FuncUnfold testMutexLiteral [] testMutexLiteral.impl
   standardForLoop_unfold : FuncUnfold standardForLoop [] standardForLoop.impl
@@ -20118,6 +20294,9 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.Lily_instance
   Assumptions.Rose_instance
   Assumptions.Daisy_instance
+  Assumptions.Type_instance
+  Assumptions.IntOrString_instance
+  Assumptions.pairEntry_instance
   Assumptions.mutexHolder_instance
   Assumptions.LoopStruct_instance
   Assumptions.loopCounter_instance
@@ -20359,6 +20538,8 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testSameLabelNested_unfold
   Assumptions.testCountPairs_unfold
   Assumptions.testMiniPrintf_unfold
+  Assumptions.testLocalTypeNameShadow_unfold
+  Assumptions.testLocalStructTypeNameShadow_unfold
   Assumptions.testsUseLocks_unfold
   Assumptions.testMutexLiteral_unfold
   Assumptions.standardForLoop_unfold

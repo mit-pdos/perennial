@@ -1626,7 +1626,7 @@ structure Value [GooseExts] where
   mk ::
   typ_' : GoInterface
   ptr' : GoInterface
-  flag' : flag
+  flag' : _root_.Perennial.internal.reflectlite.flag
 
 noncomputable instance Value.zero_val [GooseExts] : ZeroVal Value :=
   ⟨Value.mk zeroValDef zeroValDef zeroValDef⟩
@@ -1654,7 +1654,7 @@ class Value.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   get_ptr : ∀ (x : Value), go.IsGoStepPureDetTagged under (StructFieldGet Value.underlying go!"ptr") #x (Val #(x.ptr'))
   set_ptr : ∀ (x : Value) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet Value.underlying go!"ptr") (PairV #x #y) (Val #(({ x with ptr' := y } : Value)))
   get_flag : ∀ (x : Value), go.IsGoStepPureDetTagged under (StructFieldGet Value.underlying go!"flag") #x (Val #(x.flag'))
-  set_flag : ∀ (x : Value) (y : flag), go.IsGoStepPureDetTagged under (StructFieldSet Value.underlying go!"flag") (PairV #x #y) (Val #(({ x with flag' := y } : Value)))
+  set_flag : ∀ (x : Value) (y : _root_.Perennial.internal.reflectlite.flag), go.IsGoStepPureDetTagged under (StructFieldSet Value.underlying go!"flag") (PairV #x #y) (Val #(({ x with flag' := y } : Value)))
   method_set : go.MethodSetIs Value.ty [(go!"CanSet", (some (go.signature.Signature [] false [go.bool]))), (go!"Elem", (some (go.signature.Signature [] false [Value.ty]))), (go!"IsNil", (some (go.signature.Signature [] false [go.bool]))), (go!"IsValid", (some (go.signature.Signature [] false [go.bool]))), (go!"Kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"Len", (some (go.signature.Signature [] false [go.int]))), (go!"Set", (some (go.signature.Signature [Value.ty] false []))), (go!"Type", (some (go.signature.Signature [] false [Type'.ty]))), (go!"internal/reflectlite.assignTo", (some (go.signature.Signature [go.string, go.any, go.any] false [Value.ty]))), (go!"internal/reflectlite.kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"internal/reflectlite.mustBeAssignable", (some (go.signature.Signature [] false []))), (go!"internal/reflectlite.mustBeExported", (some (go.signature.Signature [] false []))), (go!"internal/reflectlite.ro", (some (go.signature.Signature [] false [flag.ty]))), (go!"internal/reflectlite.typ", (some (go.signature.Signature [] false [go.any])))]
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Value.ty) [(go!"CanSet", (some (go.signature.Signature [] false [go.bool]))), (go!"Elem", (some (go.signature.Signature [] false [Value.ty]))), (go!"IsNil", (some (go.signature.Signature [] false [go.bool]))), (go!"IsValid", (some (go.signature.Signature [] false [go.bool]))), (go!"Kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"Len", (some (go.signature.Signature [] false [go.int]))), (go!"Set", (some (go.signature.Signature [Value.ty] false []))), (go!"Type", (some (go.signature.Signature [] false [Type'.ty]))), (go!"internal/reflectlite.assignTo", (some (go.signature.Signature [go.string, go.any, go.any] false [Value.ty]))), (go!"internal/reflectlite.kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"internal/reflectlite.mustBeAssignable", (some (go.signature.Signature [] false []))), (go!"internal/reflectlite.mustBeExported", (some (go.signature.Signature [] false []))), (go!"internal/reflectlite.ro", (some (go.signature.Signature [] false [flag.ty]))), (go!"internal/reflectlite.typ", (some (go.signature.Signature [] false [go.any])))]
   CanSet_unfold : MethodUnfold Value.ty go!"CanSet" Value.CanSet.impl

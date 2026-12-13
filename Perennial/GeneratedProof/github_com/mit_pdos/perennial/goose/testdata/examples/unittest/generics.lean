@@ -1102,7 +1102,7 @@ noncomputable instance CapturePromoted_access_load_CaptureInner {«CaptureFoo#tp
  by
   solve_pointsto_access_struct
 
-noncomputable instance CapturePromoted_access_store_CaptureInner {«CaptureFoo#tp'» : Type} [TypedPointsto (GF := GF) «CaptureFoo#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.CapturePromoted «CaptureFoo#tp'»)) (CaptureInner' : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.CaptureInner) :
+noncomputable instance CapturePromoted_access_store_CaptureInner {«CaptureFoo#tp'» : Type} [TypedPointsto (GF := GF) «CaptureFoo#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.CapturePromoted «CaptureFoo#tp'»)) (CaptureInner' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.CaptureInner) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.CapturePromoted «CaptureFoo#tp'») go!"CaptureInner" l) v.CaptureInner' (DFrac.own 1))
       (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.CapturePromoted «CaptureFoo#tp'») go!"CaptureInner" l) CaptureInner' (DFrac.own 1))
@@ -1329,7 +1329,7 @@ noncomputable instance UseContainer_access_load_X (l : Loc) (v : github_com.mit_
  by
   solve_pointsto_access_struct
 
-noncomputable instance UseContainer_access_store_X (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.UseContainer) (X' : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.Container w64)) :
+noncomputable instance UseContainer_access_store_X (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.UseContainer) (X' : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.Container w64)) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.UseContainer go!"X" l) v.X' (DFrac.own 1))
       (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.UseContainer go!"X" l) X' (DFrac.own 1))
@@ -1540,7 +1540,7 @@ noncomputable instance useNonStructGeneric_access_load_x {«T#tp'» : Type} [Typ
  by
   solve_pointsto_access_struct
 
-noncomputable instance useNonStructGeneric_access_store_x {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.useNonStructGeneric «T#tp'»)) (x' : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.nonStructGeneric «T#tp'»)) :
+noncomputable instance useNonStructGeneric_access_store_x {«T#tp'» : Type} [TypedPointsto (GF := GF) «T#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.useNonStructGeneric «T#tp'»)) (x' : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.nonStructGeneric «T#tp'»)) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.useNonStructGeneric «T#tp'») go!"x" l) v.x' (DFrac.own 1))
       (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.useNonStructGeneric «T#tp'») go!"x" l) x' (DFrac.own 1))
@@ -1913,7 +1913,7 @@ noncomputable instance RenamedNested_access_load_Inner {«Val#tp'» : Type} [Typ
  by
   solve_pointsto_access_struct
 
-noncomputable instance RenamedNested_access_store_Inner {«Val#tp'» : Type} [TypedPointsto (GF := GF) «Val#tp'»] {«Index#tp'» : Type} [TypedPointsto (GF := GF) «Index#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedNested «Val#tp'» «Index#tp'»)) (Inner' : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedMixed «Val#tp'» «Index#tp'» «Val#tp'»)) :
+noncomputable instance RenamedNested_access_store_Inner {«Val#tp'» : Type} [TypedPointsto (GF := GF) «Val#tp'»] {«Index#tp'» : Type} [TypedPointsto (GF := GF) «Index#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedNested «Val#tp'» «Index#tp'»)) (Inner' : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedMixed «Val#tp'» «Index#tp'» «Val#tp'»)) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedNested «Val#tp'» «Index#tp'») go!"Inner" l) v.Inner' (DFrac.own 1))
       (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedNested «Val#tp'» «Index#tp'») go!"Inner" l) Inner' (DFrac.own 1))
@@ -2001,7 +2001,7 @@ noncomputable instance useRenamedNonStruct_access_load_x {«Val#tp'» : Type} [T
  by
   solve_pointsto_access_struct
 
-noncomputable instance useRenamedNonStruct_access_store_x {«Val#tp'» : Type} [TypedPointsto (GF := GF) «Val#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.useRenamedNonStruct «Val#tp'»)) (x' : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedNonStruct «Val#tp'»)) :
+noncomputable instance useRenamedNonStruct_access_store_x {«Val#tp'» : Type} [TypedPointsto (GF := GF) «Val#tp'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.useRenamedNonStruct «Val#tp'»)) (x' : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.RenamedNonStruct «Val#tp'»)) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.useRenamedNonStruct «Val#tp'») go!"x" l) v.x' (DFrac.own 1))
       (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.useRenamedNonStruct «Val#tp'») go!"x" l) x' (DFrac.own 1))
@@ -2252,7 +2252,7 @@ noncomputable instance «struct#8f80b14d_access_load_v» {«_#tp0'» : Type} [Ty
  by
   solve_pointsto_access_struct
 
-noncomputable instance «struct#8f80b14d_access_store_v» {«_#tp0'» : Type} [TypedPointsto (GF := GF) «_#tp0'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.«struct#8f80b14d» «_#tp0'»)) (v' : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.BlankWrapper «_#tp0'»)) :
+noncomputable instance «struct#8f80b14d_access_store_v» {«_#tp0'» : Type} [TypedPointsto (GF := GF) «_#tp0'»] (l : Loc) (v : (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.«struct#8f80b14d» «_#tp0'»)) (v' : (_root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.BlankWrapper «_#tp0'»)) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.«struct#8f80b14d» «_#tp0'») go!"v" l) v.v' (DFrac.own 1))
       (typedPointsto (structFieldRef (github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.«struct#8f80b14d» «_#tp0'») go!"v" l) v' (DFrac.own 1))

@@ -96,7 +96,7 @@ noncomputable instance backgroundCtx_access_load_emptyCtx (l : Loc) (v : context
  by
   solve_pointsto_access_struct
 
-noncomputable instance backgroundCtx_access_store_emptyCtx (l : Loc) (v : context.backgroundCtx) (emptyCtx' : context.emptyCtx) :
+noncomputable instance backgroundCtx_access_store_emptyCtx (l : Loc) (v : context.backgroundCtx) (emptyCtx' : _root_.Perennial.context.emptyCtx) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef context.backgroundCtx go!"emptyCtx" l) v.emptyCtx' (DFrac.own 1))
       (typedPointsto (structFieldRef context.backgroundCtx go!"emptyCtx" l) emptyCtx' (DFrac.own 1))
@@ -136,7 +136,7 @@ noncomputable instance todoCtx_access_load_emptyCtx (l : Loc) (v : context.todoC
  by
   solve_pointsto_access_struct
 
-noncomputable instance todoCtx_access_store_emptyCtx (l : Loc) (v : context.todoCtx) (emptyCtx' : context.emptyCtx) :
+noncomputable instance todoCtx_access_store_emptyCtx (l : Loc) (v : context.todoCtx) (emptyCtx' : _root_.Perennial.context.emptyCtx) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef context.todoCtx go!"emptyCtx" l) v.emptyCtx' (DFrac.own 1))
       (typedPointsto (structFieldRef context.todoCtx go!"emptyCtx" l) emptyCtx' (DFrac.own 1))
@@ -181,7 +181,7 @@ noncomputable instance cancelCtx_access_load_Context (l : Loc) (v : context.canc
  by
   solve_pointsto_access_struct
 
-noncomputable instance cancelCtx_access_store_Context (l : Loc) (v : context.cancelCtx) (Context' : context.Context) :
+noncomputable instance cancelCtx_access_store_Context (l : Loc) (v : context.cancelCtx) (Context' : _root_.Perennial.context.Context) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef context.cancelCtx go!"Context" l) v.Context' (DFrac.own 1))
       (typedPointsto (structFieldRef context.cancelCtx go!"Context" l) Context' (DFrac.own 1))
@@ -303,7 +303,7 @@ noncomputable instance afterFuncCtx_access_load_cancelCtx (l : Loc) (v : context
  by
   solve_pointsto_access_struct
 
-noncomputable instance afterFuncCtx_access_store_cancelCtx (l : Loc) (v : context.afterFuncCtx) (cancelCtx' : context.cancelCtx) :
+noncomputable instance afterFuncCtx_access_store_cancelCtx (l : Loc) (v : context.afterFuncCtx) (cancelCtx' : _root_.Perennial.context.cancelCtx) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef context.afterFuncCtx go!"cancelCtx" l) v.cancelCtx' (DFrac.own 1))
       (typedPointsto (structFieldRef context.afterFuncCtx go!"cancelCtx" l) cancelCtx' (DFrac.own 1))
@@ -376,7 +376,7 @@ noncomputable instance stopCtx_access_load_Context (l : Loc) (v : context.stopCt
  by
   solve_pointsto_access_struct
 
-noncomputable instance stopCtx_access_store_Context (l : Loc) (v : context.stopCtx) (Context' : context.Context) :
+noncomputable instance stopCtx_access_store_Context (l : Loc) (v : context.stopCtx) (Context' : _root_.Perennial.context.Context) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef context.stopCtx go!"Context" l) v.Context' (DFrac.own 1))
       (typedPointsto (structFieldRef context.stopCtx go!"Context" l) Context' (DFrac.own 1))
@@ -432,7 +432,7 @@ noncomputable instance withoutCancelCtx_access_load_c (l : Loc) (v : context.wit
  by
   solve_pointsto_access_struct
 
-noncomputable instance withoutCancelCtx_access_store_c (l : Loc) (v : context.withoutCancelCtx) (c' : context.Context) :
+noncomputable instance withoutCancelCtx_access_store_c (l : Loc) (v : context.withoutCancelCtx) (c' : _root_.Perennial.context.Context) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef context.withoutCancelCtx go!"c" l) v.c' (DFrac.own 1))
       (typedPointsto (structFieldRef context.withoutCancelCtx go!"c" l) c' (DFrac.own 1))
@@ -474,7 +474,7 @@ noncomputable instance timerCtx_access_load_cancelCtx (l : Loc) (v : context.tim
  by
   solve_pointsto_access_struct
 
-noncomputable instance timerCtx_access_store_cancelCtx (l : Loc) (v : context.timerCtx) (cancelCtx' : context.cancelCtx) :
+noncomputable instance timerCtx_access_store_cancelCtx (l : Loc) (v : context.timerCtx) (cancelCtx' : _root_.Perennial.context.cancelCtx) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef context.timerCtx go!"cancelCtx" l) v.cancelCtx' (DFrac.own 1))
       (typedPointsto (structFieldRef context.timerCtx go!"cancelCtx" l) cancelCtx' (DFrac.own 1))
@@ -548,7 +548,7 @@ noncomputable instance valueCtx_access_load_Context (l : Loc) (v : context.value
  by
   solve_pointsto_access_struct
 
-noncomputable instance valueCtx_access_store_Context (l : Loc) (v : context.valueCtx) (Context' : context.Context) :
+noncomputable instance valueCtx_access_store_Context (l : Loc) (v : context.valueCtx) (Context' : _root_.Perennial.context.Context) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef context.valueCtx go!"Context" l) v.Context' (DFrac.own 1))
       (typedPointsto (structFieldRef context.valueCtx go!"Context" l) Context' (DFrac.own 1))

@@ -58,7 +58,7 @@ noncomputable instance «struct#3a8454c5_access_load_index» (l : Loc) (v : runt
  by
   solve_pointsto_access_struct
 
-noncomputable instance «struct#3a8454c5_access_store_index» (l : Loc) (v : runtime.«struct#3a8454c5») (index' : runtime.scavengeIndex) :
+noncomputable instance «struct#3a8454c5_access_store_index» (l : Loc) (v : runtime.«struct#3a8454c5») (index' : _root_.Perennial.runtime.scavengeIndex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.«struct#3a8454c5» go!"index" l) v.index' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.«struct#3a8454c5» go!"index" l) index' (DFrac.own 1))
@@ -131,7 +131,7 @@ noncomputable instance spanSetBlockHeader2_access_load_spanSetBlockHeader (l : L
  by
   solve_pointsto_access_struct
 
-noncomputable instance spanSetBlockHeader2_access_store_spanSetBlockHeader (l : Loc) (v : runtime.spanSetBlockHeader2) (spanSetBlockHeader' : runtime.spanSetBlockHeader) :
+noncomputable instance spanSetBlockHeader2_access_store_spanSetBlockHeader (l : Loc) (v : runtime.spanSetBlockHeader2) (spanSetBlockHeader' : _root_.Perennial.runtime.spanSetBlockHeader) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.spanSetBlockHeader2 go!"spanSetBlockHeader" l) v.spanSetBlockHeader' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.spanSetBlockHeader2 go!"spanSetBlockHeader" l) spanSetBlockHeader' (DFrac.own 1))
@@ -189,7 +189,7 @@ noncomputable instance consistentHeapStats_access_load_stats (l : Loc) (v : runt
  by
   solve_pointsto_access_struct
 
-noncomputable instance consistentHeapStats_access_store_stats (l : Loc) (v : runtime.consistentHeapStats) (stats' : (GoArray runtime.heapStatsDelta 3)) :
+noncomputable instance consistentHeapStats_access_store_stats (l : Loc) (v : runtime.consistentHeapStats) (stats' : (GoArray _root_.Perennial.runtime.heapStatsDelta 3)) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.consistentHeapStats go!"stats" l) v.stats' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.consistentHeapStats go!"stats" l) stats' (DFrac.own 1))
@@ -221,7 +221,7 @@ noncomputable instance consistentHeapStats_access_load_noPLock (l : Loc) (v : ru
  by
   solve_pointsto_access_struct
 
-noncomputable instance consistentHeapStats_access_store_noPLock (l : Loc) (v : runtime.consistentHeapStats) (noPLock' : runtime.mutex) :
+noncomputable instance consistentHeapStats_access_store_noPLock (l : Loc) (v : runtime.consistentHeapStats) (noPLock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.consistentHeapStats go!"noPLock" l) v.noPLock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.consistentHeapStats go!"noPLock" l) noPLock' (DFrac.own 1))
@@ -275,7 +275,7 @@ noncomputable instance timer_access_load_mu (l : Loc) (v : runtime.timer) (dq : 
  by
   solve_pointsto_access_struct
 
-noncomputable instance timer_access_store_mu (l : Loc) (v : runtime.timer) (mu' : runtime.mutex) :
+noncomputable instance timer_access_store_mu (l : Loc) (v : runtime.timer) (mu' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.timer go!"mu" l) v.mu' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.timer go!"mu" l) mu' (DFrac.own 1))
@@ -483,7 +483,7 @@ noncomputable instance timer_access_load_sendLock (l : Loc) (v : runtime.timer) 
  by
   solve_pointsto_access_struct
 
-noncomputable instance timer_access_store_sendLock (l : Loc) (v : runtime.timer) (sendLock' : runtime.mutex) :
+noncomputable instance timer_access_store_sendLock (l : Loc) (v : runtime.timer) (sendLock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.timer go!"sendLock" l) v.sendLock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.timer go!"sendLock" l) sendLock' (DFrac.own 1))
@@ -540,7 +540,7 @@ noncomputable instance pollCache_access_load_lock (l : Loc) (v : runtime.pollCac
  by
   solve_pointsto_access_struct
 
-noncomputable instance pollCache_access_store_lock (l : Loc) (v : runtime.pollCache) (lock' : runtime.mutex) :
+noncomputable instance pollCache_access_store_lock (l : Loc) (v : runtime.pollCache) (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.pollCache go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.pollCache go!"lock" l) lock' (DFrac.own 1))
@@ -599,7 +599,7 @@ noncomputable instance updateMaxProcsGState_access_load_lock (l : Loc) (v : runt
  by
   solve_pointsto_access_struct
 
-noncomputable instance updateMaxProcsGState_access_store_lock (l : Loc) (v : runtime.updateMaxProcsGState) (lock' : runtime.mutex) :
+noncomputable instance updateMaxProcsGState_access_store_lock (l : Loc) (v : runtime.updateMaxProcsGState) (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.updateMaxProcsGState go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.updateMaxProcsGState go!"lock" l) lock' (DFrac.own 1))
@@ -690,7 +690,7 @@ noncomputable instance ticksType_access_load_lock (l : Loc) (v : runtime.ticksTy
  by
   solve_pointsto_access_struct
 
-noncomputable instance ticksType_access_store_lock (l : Loc) (v : runtime.ticksType) (lock' : runtime.mutex) :
+noncomputable instance ticksType_access_store_lock (l : Loc) (v : runtime.ticksType) (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.ticksType go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.ticksType go!"lock" l) lock' (DFrac.own 1))
@@ -839,7 +839,7 @@ noncomputable instance sudog_access_load_elem (l : Loc) (v : runtime.sudog) (dq 
  by
   solve_pointsto_access_struct
 
-noncomputable instance sudog_access_store_elem (l : Loc) (v : runtime.sudog) (elem' : runtime.maybeTraceablePtr) :
+noncomputable instance sudog_access_store_elem (l : Loc) (v : runtime.sudog) (elem' : _root_.Perennial.runtime.maybeTraceablePtr) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.sudog go!"elem" l) v.elem' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.sudog go!"elem" l) elem' (DFrac.own 1))
@@ -999,7 +999,7 @@ noncomputable instance sudog_access_load_c (l : Loc) (v : runtime.sudog) (dq : D
  by
   solve_pointsto_access_struct
 
-noncomputable instance sudog_access_store_c (l : Loc) (v : runtime.sudog) (c' : runtime.maybeTraceableChan) :
+noncomputable instance sudog_access_store_c (l : Loc) (v : runtime.sudog) (c' : _root_.Perennial.runtime.maybeTraceableChan) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.sudog go!"c" l) v.c' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.sudog go!"c" l) c' (DFrac.own 1))
@@ -1106,7 +1106,7 @@ noncomputable instance g_access_load_stack (l : Loc) (v : runtime.g) (dq : DFrac
  by
   solve_pointsto_access_struct
 
-noncomputable instance g_access_store_stack (l : Loc) (v : runtime.g) (stack' : runtime.stack) :
+noncomputable instance g_access_store_stack (l : Loc) (v : runtime.g) (stack' : _root_.Perennial.runtime.stack) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.g go!"stack" l) v.stack' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.g go!"stack" l) stack' (DFrac.own 1))
@@ -1202,7 +1202,7 @@ noncomputable instance g_access_load_sched (l : Loc) (v : runtime.g) (dq : DFrac
  by
   solve_pointsto_access_struct
 
-noncomputable instance g_access_store_sched (l : Loc) (v : runtime.g) (sched' : runtime.gobuf) :
+noncomputable instance g_access_store_sched (l : Loc) (v : runtime.g) (sched' : _root_.Perennial.runtime.gobuf) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.g go!"sched" l) v.sched' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.g go!"sched" l) sched' (DFrac.own 1))
@@ -1346,7 +1346,7 @@ noncomputable instance g_access_load_schedlink (l : Loc) (v : runtime.g) (dq : D
  by
   solve_pointsto_access_struct
 
-noncomputable instance g_access_store_schedlink (l : Loc) (v : runtime.g) (schedlink' : runtime.guintptr) :
+noncomputable instance g_access_store_schedlink (l : Loc) (v : runtime.g) (schedlink' : _root_.Perennial.runtime.guintptr) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.g go!"schedlink" l) v.schedlink' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.g go!"schedlink" l) schedlink' (DFrac.own 1))
@@ -1378,7 +1378,7 @@ noncomputable instance g_access_load_waitreason (l : Loc) (v : runtime.g) (dq : 
  by
   solve_pointsto_access_struct
 
-noncomputable instance g_access_store_waitreason (l : Loc) (v : runtime.g) (waitreason' : runtime.waitReason) :
+noncomputable instance g_access_store_waitreason (l : Loc) (v : runtime.g) (waitreason' : _root_.Perennial.runtime.waitReason) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.g go!"waitreason" l) v.waitreason' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.g go!"waitreason" l) waitreason' (DFrac.own 1))
@@ -1666,7 +1666,7 @@ noncomputable instance g_access_load_lockedm (l : Loc) (v : runtime.g) (dq : DFr
  by
   solve_pointsto_access_struct
 
-noncomputable instance g_access_store_lockedm (l : Loc) (v : runtime.g) (lockedm' : runtime.muintptr) :
+noncomputable instance g_access_store_lockedm (l : Loc) (v : runtime.g) (lockedm' : _root_.Perennial.runtime.muintptr) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.g go!"lockedm" l) v.lockedm' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.g go!"lockedm" l) lockedm' (DFrac.own 1))
@@ -2034,7 +2034,7 @@ noncomputable instance g_access_load_goroutineProfiled (l : Loc) (v : runtime.g)
  by
   solve_pointsto_access_struct
 
-noncomputable instance g_access_store_goroutineProfiled (l : Loc) (v : runtime.g) (goroutineProfiled' : runtime.goroutineProfileStateHolder) :
+noncomputable instance g_access_store_goroutineProfiled (l : Loc) (v : runtime.g) (goroutineProfiled' : _root_.Perennial.runtime.goroutineProfileStateHolder) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.g go!"goroutineProfiled" l) v.goroutineProfiled' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.g go!"goroutineProfiled" l) goroutineProfiled' (DFrac.own 1))
@@ -2082,7 +2082,7 @@ noncomputable instance g_access_load_xRegs (l : Loc) (v : runtime.g) (dq : DFrac
  by
   solve_pointsto_access_struct
 
-noncomputable instance g_access_store_xRegs (l : Loc) (v : runtime.g) (xRegs' : runtime.xRegPerG) :
+noncomputable instance g_access_store_xRegs (l : Loc) (v : runtime.g) (xRegs' : _root_.Perennial.runtime.xRegPerG) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.g go!"xRegs" l) v.xRegs' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.g go!"xRegs" l) xRegs' (DFrac.own 1))
@@ -2098,7 +2098,7 @@ noncomputable instance g_access_load_trace (l : Loc) (v : runtime.g) (dq : DFrac
  by
   solve_pointsto_access_struct
 
-noncomputable instance g_access_store_trace (l : Loc) (v : runtime.g) (trace' : runtime.gTraceState) :
+noncomputable instance g_access_store_trace (l : Loc) (v : runtime.g) (trace' : _root_.Perennial.runtime.gTraceState) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.g go!"trace" l) v.trace' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.g go!"trace" l) trace' (DFrac.own 1))
@@ -2176,7 +2176,7 @@ noncomputable instance timers_access_load_mu (l : Loc) (v : runtime.timers) (dq 
  by
   solve_pointsto_access_struct
 
-noncomputable instance timers_access_store_mu (l : Loc) (v : runtime.timers) (mu' : runtime.mutex) :
+noncomputable instance timers_access_store_mu (l : Loc) (v : runtime.timers) (mu' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.timers go!"mu" l) v.mu' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.timers go!"mu" l) mu' (DFrac.own 1))
@@ -2329,7 +2329,7 @@ noncomputable instance «struct#72a1e364_access_load_runnable» (l : Loc) (v : r
  by
   solve_pointsto_access_struct
 
-noncomputable instance «struct#72a1e364_access_store_runnable» (l : Loc) (v : runtime.«struct#72a1e364») (runnable' : runtime.gQueue) :
+noncomputable instance «struct#72a1e364_access_store_runnable» (l : Loc) (v : runtime.«struct#72a1e364») (runnable' : _root_.Perennial.runtime.gQueue) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.«struct#72a1e364» go!"runnable" l) v.runnable' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.«struct#72a1e364» go!"runnable" l) runnable' (DFrac.own 1))
@@ -2371,7 +2371,7 @@ noncomputable instance «struct#cf01e664_access_load_lock» (l : Loc) (v : runti
  by
   solve_pointsto_access_struct
 
-noncomputable instance «struct#cf01e664_access_store_lock» (l : Loc) (v : runtime.«struct#cf01e664») (lock' : runtime.mutex) :
+noncomputable instance «struct#cf01e664_access_store_lock» (l : Loc) (v : runtime.«struct#cf01e664») (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.«struct#cf01e664» go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.«struct#cf01e664» go!"lock" l) lock' (DFrac.own 1))
@@ -2387,7 +2387,7 @@ noncomputable instance «struct#cf01e664_access_load_stack» (l : Loc) (v : runt
  by
   solve_pointsto_access_struct
 
-noncomputable instance «struct#cf01e664_access_store_stack» (l : Loc) (v : runtime.«struct#cf01e664») (stack' : runtime.gList) :
+noncomputable instance «struct#cf01e664_access_store_stack» (l : Loc) (v : runtime.«struct#cf01e664») (stack' : _root_.Perennial.runtime.gList) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.«struct#cf01e664» go!"stack" l) v.stack' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.«struct#cf01e664» go!"stack" l) stack' (DFrac.own 1))
@@ -2403,7 +2403,7 @@ noncomputable instance «struct#cf01e664_access_load_noStack» (l : Loc) (v : ru
  by
   solve_pointsto_access_struct
 
-noncomputable instance «struct#cf01e664_access_store_noStack» (l : Loc) (v : runtime.«struct#cf01e664») (noStack' : runtime.gList) :
+noncomputable instance «struct#cf01e664_access_store_noStack» (l : Loc) (v : runtime.«struct#cf01e664») (noStack' : _root_.Perennial.runtime.gList) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.«struct#cf01e664» go!"noStack" l) v.noStack' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.«struct#cf01e664» go!"noStack" l) noStack' (DFrac.own 1))
@@ -2445,7 +2445,7 @@ noncomputable instance forcegcstate_access_load_lock (l : Loc) (v : runtime.forc
  by
   solve_pointsto_access_struct
 
-noncomputable instance forcegcstate_access_store_lock (l : Loc) (v : runtime.forcegcstate) (lock' : runtime.mutex) :
+noncomputable instance forcegcstate_access_store_lock (l : Loc) (v : runtime.forcegcstate) (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.forcegcstate go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.forcegcstate go!"lock" l) lock' (DFrac.own 1))
@@ -2524,7 +2524,7 @@ noncomputable instance rwmutex_access_load_rLock (l : Loc) (v : runtime.rwmutex)
  by
   solve_pointsto_access_struct
 
-noncomputable instance rwmutex_access_store_rLock (l : Loc) (v : runtime.rwmutex) (rLock' : runtime.mutex) :
+noncomputable instance rwmutex_access_store_rLock (l : Loc) (v : runtime.rwmutex) (rLock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.rwmutex go!"rLock" l) v.rLock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.rwmutex go!"rLock" l) rLock' (DFrac.own 1))
@@ -2540,7 +2540,7 @@ noncomputable instance rwmutex_access_load_readers (l : Loc) (v : runtime.rwmute
  by
   solve_pointsto_access_struct
 
-noncomputable instance rwmutex_access_store_readers (l : Loc) (v : runtime.rwmutex) (readers' : runtime.muintptr) :
+noncomputable instance rwmutex_access_store_readers (l : Loc) (v : runtime.rwmutex) (readers' : _root_.Perennial.runtime.muintptr) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.rwmutex go!"readers" l) v.readers' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.rwmutex go!"readers" l) readers' (DFrac.own 1))
@@ -2572,7 +2572,7 @@ noncomputable instance rwmutex_access_load_wLock (l : Loc) (v : runtime.rwmutex)
  by
   solve_pointsto_access_struct
 
-noncomputable instance rwmutex_access_store_wLock (l : Loc) (v : runtime.rwmutex) (wLock' : runtime.mutex) :
+noncomputable instance rwmutex_access_store_wLock (l : Loc) (v : runtime.rwmutex) (wLock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.rwmutex go!"wLock" l) v.wLock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.rwmutex go!"wLock" l) wLock' (DFrac.own 1))
@@ -2588,7 +2588,7 @@ noncomputable instance rwmutex_access_load_writer (l : Loc) (v : runtime.rwmutex
  by
   solve_pointsto_access_struct
 
-noncomputable instance rwmutex_access_store_writer (l : Loc) (v : runtime.rwmutex) (writer' : runtime.muintptr) :
+noncomputable instance rwmutex_access_store_writer (l : Loc) (v : runtime.rwmutex) (writer' : _root_.Perennial.runtime.muintptr) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.rwmutex go!"writer" l) v.writer' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.rwmutex go!"writer" l) writer' (DFrac.own 1))
@@ -2636,7 +2636,7 @@ noncomputable instance rwmutex_access_load_readRank (l : Loc) (v : runtime.rwmut
  by
   solve_pointsto_access_struct
 
-noncomputable instance rwmutex_access_store_readRank (l : Loc) (v : runtime.rwmutex) (readRank' : runtime.lockRank) :
+noncomputable instance rwmutex_access_store_readRank (l : Loc) (v : runtime.rwmutex) (readRank' : _root_.Perennial.runtime.lockRank) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.rwmutex go!"readRank" l) v.readRank' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.rwmutex go!"readRank" l) readRank' (DFrac.own 1))

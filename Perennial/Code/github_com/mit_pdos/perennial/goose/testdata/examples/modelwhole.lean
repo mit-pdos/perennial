@@ -133,7 +133,7 @@ attribute [instance] counter.TypeAssumptions.type_repr
 
 structure W [GooseExts] where
   mk ::
-  counter' : counter
+  counter' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.modelwhole.counter
 
 noncomputable instance W.zero_val [GooseExts] : ZeroVal W :=
   ⟨W.mk zeroValDef⟩
@@ -155,7 +155,7 @@ class W.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemant
   type_repr : go.TypeReprUnderlying W.underlying W
   underlying : go.UnderlyingDirectedEq W.ty W.underlying
   get_counter : ∀ (x : W), go.IsGoStepPureDetTagged under (StructFieldGet W.underlying go!"counter") #x (Val #(x.counter'))
-  set_counter : ∀ (x : W) (y : counter), go.IsGoStepPureDetTagged under (StructFieldSet W.underlying go!"counter") (PairV #x #y) (Val #(({ x with counter' := y } : W)))
+  set_counter : ∀ (x : W) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.modelwhole.counter), go.IsGoStepPureDetTagged under (StructFieldSet W.underlying go!"counter") (PairV #x #y) (Val #(({ x with counter' := y } : W)))
   method_set : go.MethodSetIs W.ty [(go!"Get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole.get", (some (go.signature.Signature [] false [go.uint64])))]
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType W.ty) [(go!"Get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole.inc", (some (go.signature.Signature [] false [])))]
   Get_unfold : MethodUnfold W.ty go!"Get" W.Get.impl

@@ -2198,7 +2198,7 @@ attribute [instance] replacer.TypeAssumptions.underlying
 structure Replacer [GooseExts] where
   mk ::
   once' : _root_.Perennial.sync.Once
-  r' : replacer
+  r' : _root_.Perennial.strings.replacer
   oldnew' : GoSlice
 
 noncomputable instance Replacer.zero_val [GooseExts] : ZeroVal Replacer :=
@@ -2225,7 +2225,7 @@ class Replacer.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [G
   get_once : ∀ (x : Replacer), go.IsGoStepPureDetTagged under (StructFieldGet Replacer.underlying go!"once") #x (Val #(x.once'))
   set_once : ∀ (x : Replacer) (y : _root_.Perennial.sync.Once), go.IsGoStepPureDetTagged under (StructFieldSet Replacer.underlying go!"once") (PairV #x #y) (Val #(({ x with once' := y } : Replacer)))
   get_r : ∀ (x : Replacer), go.IsGoStepPureDetTagged under (StructFieldGet Replacer.underlying go!"r") #x (Val #(x.r'))
-  set_r : ∀ (x : Replacer) (y : replacer), go.IsGoStepPureDetTagged under (StructFieldSet Replacer.underlying go!"r") (PairV #x #y) (Val #(({ x with r' := y } : Replacer)))
+  set_r : ∀ (x : Replacer) (y : _root_.Perennial.strings.replacer), go.IsGoStepPureDetTagged under (StructFieldSet Replacer.underlying go!"r") (PairV #x #y) (Val #(({ x with r' := y } : Replacer)))
   get_oldnew : ∀ (x : Replacer), go.IsGoStepPureDetTagged under (StructFieldGet Replacer.underlying go!"oldnew") #x (Val #(x.oldnew'))
   set_oldnew : ∀ (x : Replacer) (y : GoSlice), go.IsGoStepPureDetTagged under (StructFieldSet Replacer.underlying go!"oldnew") (PairV #x #y) (Val #(({ x with oldnew' := y } : Replacer)))
   method_set : go.MethodSetIs Replacer.ty []
@@ -2303,7 +2303,7 @@ attribute [instance] trieNode.TypeAssumptions.type_repr
 
 structure genericReplacer [GooseExts] where
   mk ::
-  root' : trieNode
+  root' : _root_.Perennial.strings.trieNode
   tableSize' : w64
   mapping' : (GoArray w8 256)
 
@@ -2329,7 +2329,7 @@ class genericReplacer.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalCont
   type_repr : go.TypeReprUnderlying genericReplacer.underlying genericReplacer
   underlying : go.UnderlyingDirectedEq genericReplacer.ty genericReplacer.underlying
   get_root : ∀ (x : genericReplacer), go.IsGoStepPureDetTagged under (StructFieldGet genericReplacer.underlying go!"root") #x (Val #(x.root'))
-  set_root : ∀ (x : genericReplacer) (y : trieNode), go.IsGoStepPureDetTagged under (StructFieldSet genericReplacer.underlying go!"root") (PairV #x #y) (Val #(({ x with root' := y } : genericReplacer)))
+  set_root : ∀ (x : genericReplacer) (y : _root_.Perennial.strings.trieNode), go.IsGoStepPureDetTagged under (StructFieldSet genericReplacer.underlying go!"root") (PairV #x #y) (Val #(({ x with root' := y } : genericReplacer)))
   get_tableSize : ∀ (x : genericReplacer), go.IsGoStepPureDetTagged under (StructFieldGet genericReplacer.underlying go!"tableSize") #x (Val #(x.tableSize'))
   set_tableSize : ∀ (x : genericReplacer) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet genericReplacer.underlying go!"tableSize") (PairV #x #y) (Val #(({ x with tableSize' := y } : genericReplacer)))
   get_mapping : ∀ (x : genericReplacer), go.IsGoStepPureDetTagged under (StructFieldGet genericReplacer.underlying go!"mapping") #x (Val #(x.mapping'))

@@ -186,7 +186,7 @@ attribute [instance] Connection.TypeAssumptions.underlying
 structure ConnectRet [GooseExts] where
   mk ::
   Err' : Bool
-  Connection' : Connection
+  Connection' : _root_.Perennial.github_com.mit_pdos.gokv.grove_ffi.Connection
 
 noncomputable instance ConnectRet.zero_val [GooseExts] : ZeroVal ConnectRet :=
   ⟨ConnectRet.mk zeroValDef zeroValDef⟩
@@ -211,7 +211,7 @@ class ConnectRet.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] 
   get_Err : ∀ (x : ConnectRet), go.IsGoStepPureDetTagged under (StructFieldGet ConnectRet.underlying go!"Err") #x (Val #(x.Err'))
   set_Err : ∀ (x : ConnectRet) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet ConnectRet.underlying go!"Err") (PairV #x #y) (Val #(({ x with Err' := y } : ConnectRet)))
   get_Connection : ∀ (x : ConnectRet), go.IsGoStepPureDetTagged under (StructFieldGet ConnectRet.underlying go!"Connection") #x (Val #(x.Connection'))
-  set_Connection : ∀ (x : ConnectRet) (y : Connection), go.IsGoStepPureDetTagged under (StructFieldSet ConnectRet.underlying go!"Connection") (PairV #x #y) (Val #(({ x with Connection' := y } : ConnectRet)))
+  set_Connection : ∀ (x : ConnectRet) (y : _root_.Perennial.github_com.mit_pdos.gokv.grove_ffi.Connection), go.IsGoStepPureDetTagged under (StructFieldSet ConnectRet.underlying go!"Connection") (PairV #x #y) (Val #(({ x with Connection' := y } : ConnectRet)))
   method_set : go.MethodSetIs ConnectRet.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType ConnectRet.ty) []
 

@@ -55,7 +55,7 @@ noncomputable instance semaRoot_access_load_lock (l : Loc) (v : runtime.semaRoot
  by
   solve_pointsto_access_struct
 
-noncomputable instance semaRoot_access_store_lock (l : Loc) (v : runtime.semaRoot) (lock' : runtime.mutex) :
+noncomputable instance semaRoot_access_store_lock (l : Loc) (v : runtime.semaRoot) (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.semaRoot go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.semaRoot go!"lock" l) lock' (DFrac.own 1))
@@ -163,7 +163,7 @@ noncomputable instance notifyList_access_load_lock (l : Loc) (v : runtime.notify
  by
   solve_pointsto_access_struct
 
-noncomputable instance notifyList_access_store_lock (l : Loc) (v : runtime.notifyList) (lock' : runtime.mutex) :
+noncomputable instance notifyList_access_store_lock (l : Loc) (v : runtime.notifyList) (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.notifyList go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.notifyList go!"lock" l) lock' (DFrac.own 1))
@@ -253,7 +253,7 @@ noncomputable instance stackpoolItem_access_load_mu (l : Loc) (v : runtime.stack
  by
   solve_pointsto_access_struct
 
-noncomputable instance stackpoolItem_access_store_mu (l : Loc) (v : runtime.stackpoolItem) (mu' : runtime.mutex) :
+noncomputable instance stackpoolItem_access_store_mu (l : Loc) (v : runtime.stackpoolItem) (mu' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.stackpoolItem go!"mu" l) v.mu' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.stackpoolItem go!"mu" l) mu' (DFrac.own 1))
@@ -269,7 +269,7 @@ noncomputable instance stackpoolItem_access_load_span (l : Loc) (v : runtime.sta
  by
   solve_pointsto_access_struct
 
-noncomputable instance stackpoolItem_access_store_span (l : Loc) (v : runtime.stackpoolItem) (span' : runtime.mSpanList) :
+noncomputable instance stackpoolItem_access_store_span (l : Loc) (v : runtime.stackpoolItem) (span' : _root_.Perennial.runtime.mSpanList) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.stackpoolItem go!"span" l) v.span' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.stackpoolItem go!"span" l) span' (DFrac.own 1))
@@ -360,7 +360,7 @@ noncomputable instance Frames_access_load_frameStore (l : Loc) (v : runtime.Fram
  by
   solve_pointsto_access_struct
 
-noncomputable instance Frames_access_store_frameStore (l : Loc) (v : runtime.Frames) (frameStore' : (GoArray runtime.Frame 2)) :
+noncomputable instance Frames_access_store_frameStore (l : Loc) (v : runtime.Frames) (frameStore' : (GoArray _root_.Perennial.runtime.Frame 2)) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.Frames go!"frameStore" l) v.frameStore' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.Frames go!"frameStore" l) frameStore' (DFrac.own 1))
@@ -418,7 +418,7 @@ noncomputable instance wakeableSleep_access_load_lock (l : Loc) (v : runtime.wak
  by
   solve_pointsto_access_struct
 
-noncomputable instance wakeableSleep_access_store_lock (l : Loc) (v : runtime.wakeableSleep) (lock' : runtime.mutex) :
+noncomputable instance wakeableSleep_access_store_lock (l : Loc) (v : runtime.wakeableSleep) (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.wakeableSleep go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.wakeableSleep go!"lock" l) lock' (DFrac.own 1))
@@ -492,7 +492,7 @@ noncomputable instance traceBuf_access_load_traceBufHeader (l : Loc) (v : runtim
  by
   solve_pointsto_access_struct
 
-noncomputable instance traceBuf_access_store_traceBufHeader (l : Loc) (v : runtime.traceBuf) (traceBufHeader' : runtime.traceBufHeader) :
+noncomputable instance traceBuf_access_store_traceBufHeader (l : Loc) (v : runtime.traceBuf) (traceBufHeader' : _root_.Perennial.runtime.traceBufHeader) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.traceBuf go!"traceBufHeader" l) v.traceBufHeader' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.traceBuf go!"traceBufHeader" l) traceBufHeader' (DFrac.own 1))
@@ -551,7 +551,7 @@ noncomputable instance traceRegionAlloc_access_load_lock (l : Loc) (v : runtime.
  by
   solve_pointsto_access_struct
 
-noncomputable instance traceRegionAlloc_access_store_lock (l : Loc) (v : runtime.traceRegionAlloc) (lock' : runtime.mutex) :
+noncomputable instance traceRegionAlloc_access_store_lock (l : Loc) (v : runtime.traceRegionAlloc) (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.traceRegionAlloc go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.traceRegionAlloc go!"lock" l) lock' (DFrac.own 1))
@@ -641,7 +641,7 @@ noncomputable instance traceStringTable_access_load_lock (l : Loc) (v : runtime.
  by
   solve_pointsto_access_struct
 
-noncomputable instance traceStringTable_access_store_lock (l : Loc) (v : runtime.traceStringTable) (lock' : runtime.mutex) :
+noncomputable instance traceStringTable_access_store_lock (l : Loc) (v : runtime.traceStringTable) (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.traceStringTable go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.traceStringTable go!"lock" l) lock' (DFrac.own 1))
@@ -673,7 +673,7 @@ noncomputable instance traceStringTable_access_load_tab (l : Loc) (v : runtime.t
  by
   solve_pointsto_access_struct
 
-noncomputable instance traceStringTable_access_store_tab (l : Loc) (v : runtime.traceStringTable) (tab' : runtime.traceMap) :
+noncomputable instance traceStringTable_access_store_tab (l : Loc) (v : runtime.traceStringTable) (tab' : _root_.Perennial.runtime.traceMap) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.traceStringTable go!"tab" l) v.tab' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.traceStringTable go!"tab" l) tab' (DFrac.own 1))

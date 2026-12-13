@@ -39,7 +39,7 @@ class stackScanState.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalConte
   type_repr : go.TypeReprUnderlying stackScanState.underlying stackScanState
   underlying : go.UnderlyingDirectedEq stackScanState.ty stackScanState.underlying
   get_stack : ∀ (x : stackScanState), go.IsGoStepPureDetTagged under (StructFieldGet stackScanState.underlying go!"stack") #x (Val #(x.stack'))
-  set_stack : ∀ (x : stackScanState) (y : stack), go.IsGoStepPureDetTagged under (StructFieldSet stackScanState.underlying go!"stack") (PairV #x #y) (Val #(({ x with stack' := y } : stackScanState)))
+  set_stack : ∀ (x : stackScanState) (y : _root_.Perennial.runtime.stack), go.IsGoStepPureDetTagged under (StructFieldSet stackScanState.underlying go!"stack") (PairV #x #y) (Val #(({ x with stack' := y } : stackScanState)))
   get_conservative : ∀ (x : stackScanState), go.IsGoStepPureDetTagged under (StructFieldGet stackScanState.underlying go!"conservative") #x (Val #(x.conservative'))
   set_conservative : ∀ (x : stackScanState) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet stackScanState.underlying go!"conservative") (PairV #x #y) (Val #(({ x with conservative' := y } : stackScanState)))
   get_buf : ∀ (x : stackScanState), go.IsGoStepPureDetTagged under (StructFieldGet stackScanState.underlying go!"buf") #x (Val #(x.buf'))
@@ -110,15 +110,15 @@ class sweepdata.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [
   type_repr : go.TypeReprUnderlying sweepdata.underlying sweepdata
   underlying : go.UnderlyingDirectedEq sweepdata.ty sweepdata.underlying
   get_lock : ∀ (x : sweepdata), go.IsGoStepPureDetTagged under (StructFieldGet sweepdata.underlying go!"lock") #x (Val #(x.lock'))
-  set_lock : ∀ (x : sweepdata) (y : mutex), go.IsGoStepPureDetTagged under (StructFieldSet sweepdata.underlying go!"lock") (PairV #x #y) (Val #(({ x with lock' := y } : sweepdata)))
+  set_lock : ∀ (x : sweepdata) (y : _root_.Perennial.runtime.mutex), go.IsGoStepPureDetTagged under (StructFieldSet sweepdata.underlying go!"lock") (PairV #x #y) (Val #(({ x with lock' := y } : sweepdata)))
   get_g : ∀ (x : sweepdata), go.IsGoStepPureDetTagged under (StructFieldGet sweepdata.underlying go!"g") #x (Val #(x.g'))
   set_g : ∀ (x : sweepdata) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet sweepdata.underlying go!"g") (PairV #x #y) (Val #(({ x with g' := y } : sweepdata)))
   get_parked : ∀ (x : sweepdata), go.IsGoStepPureDetTagged under (StructFieldGet sweepdata.underlying go!"parked") #x (Val #(x.parked'))
   set_parked : ∀ (x : sweepdata) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet sweepdata.underlying go!"parked") (PairV #x #y) (Val #(({ x with parked' := y } : sweepdata)))
   get_active : ∀ (x : sweepdata), go.IsGoStepPureDetTagged under (StructFieldGet sweepdata.underlying go!"active") #x (Val #(x.active'))
-  set_active : ∀ (x : sweepdata) (y : activeSweep), go.IsGoStepPureDetTagged under (StructFieldSet sweepdata.underlying go!"active") (PairV #x #y) (Val #(({ x with active' := y } : sweepdata)))
+  set_active : ∀ (x : sweepdata) (y : _root_.Perennial.runtime.activeSweep), go.IsGoStepPureDetTagged under (StructFieldSet sweepdata.underlying go!"active") (PairV #x #y) (Val #(({ x with active' := y } : sweepdata)))
   get_centralIndex : ∀ (x : sweepdata), go.IsGoStepPureDetTagged under (StructFieldGet sweepdata.underlying go!"centralIndex") #x (Val #(x.centralIndex'))
-  set_centralIndex : ∀ (x : sweepdata) (y : sweepClass), go.IsGoStepPureDetTagged under (StructFieldSet sweepdata.underlying go!"centralIndex") (PairV #x #y) (Val #(({ x with centralIndex' := y } : sweepdata)))
+  set_centralIndex : ∀ (x : sweepdata) (y : _root_.Perennial.runtime.sweepClass), go.IsGoStepPureDetTagged under (StructFieldSet sweepdata.underlying go!"centralIndex") (PairV #x #y) (Val #(({ x with centralIndex' := y } : sweepdata)))
   method_set : go.MethodSetIs sweepdata.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType sweepdata.ty) []
 
@@ -181,7 +181,7 @@ class gcWork.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoS
   get_wbuf2 : ∀ (x : gcWork), go.IsGoStepPureDetTagged under (StructFieldGet gcWork.underlying go!"wbuf2") #x (Val #(x.wbuf2'))
   set_wbuf2 : ∀ (x : gcWork) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet gcWork.underlying go!"wbuf2") (PairV #x #y) (Val #(({ x with wbuf2' := y } : gcWork)))
   get_spanq : ∀ (x : gcWork), go.IsGoStepPureDetTagged under (StructFieldGet gcWork.underlying go!"spanq") #x (Val #(x.spanq'))
-  set_spanq : ∀ (x : gcWork) (y : spanQueue), go.IsGoStepPureDetTagged under (StructFieldSet gcWork.underlying go!"spanq") (PairV #x #y) (Val #(({ x with spanq' := y } : gcWork)))
+  set_spanq : ∀ (x : gcWork) (y : _root_.Perennial.runtime.spanQueue), go.IsGoStepPureDetTagged under (StructFieldSet gcWork.underlying go!"spanq") (PairV #x #y) (Val #(({ x with spanq' := y } : gcWork)))
   get_ptrBuf : ∀ (x : gcWork), go.IsGoStepPureDetTagged under (StructFieldGet gcWork.underlying go!"ptrBuf") #x (Val #(x.ptrBuf'))
   set_ptrBuf : ∀ (x : gcWork) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet gcWork.underlying go!"ptrBuf") (PairV #x #y) (Val #(({ x with ptrBuf' := y } : gcWork)))
   get_bytesMarked : ∀ (x : gcWork), go.IsGoStepPureDetTagged under (StructFieldGet gcWork.underlying go!"bytesMarked") #x (Val #(x.bytesMarked'))
@@ -193,7 +193,7 @@ class gcWork.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoS
   get_mayNeedWorker : ∀ (x : gcWork), go.IsGoStepPureDetTagged under (StructFieldGet gcWork.underlying go!"mayNeedWorker") #x (Val #(x.mayNeedWorker'))
   set_mayNeedWorker : ∀ (x : gcWork) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet gcWork.underlying go!"mayNeedWorker") (PairV #x #y) (Val #(({ x with mayNeedWorker' := y } : gcWork)))
   get_stats : ∀ (x : gcWork), go.IsGoStepPureDetTagged under (StructFieldGet gcWork.underlying go!"stats") #x (Val #(x.stats'))
-  set_stats : ∀ (x : gcWork) (y : (GoArray sizeClassScanStats 68)), go.IsGoStepPureDetTagged under (StructFieldSet gcWork.underlying go!"stats") (PairV #x #y) (Val #(({ x with stats' := y } : gcWork)))
+  set_stats : ∀ (x : gcWork) (y : (GoArray _root_.Perennial.runtime.sizeClassScanStats 68)), go.IsGoStepPureDetTagged under (StructFieldSet gcWork.underlying go!"stats") (PairV #x #y) (Val #(({ x with stats' := y } : gcWork)))
   method_set : go.MethodSetIs gcWork.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType gcWork.ty) [(go!"runtime.balance", (some (go.signature.Signature [] false []))), (go!"runtime.dispose", (some (go.signature.Signature [] false []))), (go!"runtime.empty", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.flushScanStats", (some (go.signature.Signature [(go.GoType.PointerType (go.GoType.ArrayType 68 sizeClassScanStats.ty))] false []))), (go!"runtime.init", (some (go.signature.Signature [] false []))), (go!"runtime.putObj", (some (go.signature.Signature [go.uintptr] false []))), (go!"runtime.putObjBatch", (some (go.signature.Signature [(go.GoType.SliceType go.uintptr)] false []))), (go!"runtime.putObjFast", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.tryGetObj", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.tryGetObjFast", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.tryGetSpan", (some (go.signature.Signature [] false [objptr.ty]))), (go!"runtime.tryGetSpanFast", (some (go.signature.Signature [] false [objptr.ty]))), (go!"runtime.tryStealSpan", (some (go.signature.Signature [] false [objptr.ty])))]
 
@@ -228,7 +228,7 @@ class workbuf.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [Go
   «get__#0» : ∀ (x : workbuf), go.IsGoStepPureDetTagged under (StructFieldGet workbuf.underlying go!"_#0") #x (Val #(x.«_#0'»))
   «set__#0» : ∀ (x : workbuf) (y : _root_.Perennial.internal.runtime.sys.NotInHeap), go.IsGoStepPureDetTagged under (StructFieldSet workbuf.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : workbuf)))
   get_workbufhdr : ∀ (x : workbuf), go.IsGoStepPureDetTagged under (StructFieldGet workbuf.underlying go!"workbufhdr") #x (Val #(x.workbufhdr'))
-  set_workbufhdr : ∀ (x : workbuf) (y : workbufhdr), go.IsGoStepPureDetTagged under (StructFieldSet workbuf.underlying go!"workbufhdr") (PairV #x #y) (Val #(({ x with workbufhdr' := y } : workbuf)))
+  set_workbufhdr : ∀ (x : workbuf) (y : _root_.Perennial.runtime.workbufhdr), go.IsGoStepPureDetTagged under (StructFieldSet workbuf.underlying go!"workbufhdr") (PairV #x #y) (Val #(({ x with workbufhdr' := y } : workbuf)))
   get_obj : ∀ (x : workbuf), go.IsGoStepPureDetTagged under (StructFieldGet workbuf.underlying go!"obj") #x (Val #(x.obj'))
   set_obj : ∀ (x : workbuf) (y : (GoArray w64 253)), go.IsGoStepPureDetTagged under (StructFieldSet workbuf.underlying go!"obj") (PairV #x #y) (Val #(({ x with obj' := y } : workbuf)))
   method_set : go.MethodSetIs workbuf.ty []
@@ -356,9 +356,9 @@ class addrRange.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [
   type_repr : go.TypeReprUnderlying addrRange.underlying addrRange
   underlying : go.UnderlyingDirectedEq addrRange.ty addrRange.underlying
   get_base : ∀ (x : addrRange), go.IsGoStepPureDetTagged under (StructFieldGet addrRange.underlying go!"base") #x (Val #(x.base'))
-  set_base : ∀ (x : addrRange) (y : offAddr), go.IsGoStepPureDetTagged under (StructFieldSet addrRange.underlying go!"base") (PairV #x #y) (Val #(({ x with base' := y } : addrRange)))
+  set_base : ∀ (x : addrRange) (y : _root_.Perennial.runtime.offAddr), go.IsGoStepPureDetTagged under (StructFieldSet addrRange.underlying go!"base") (PairV #x #y) (Val #(({ x with base' := y } : addrRange)))
   get_limit : ∀ (x : addrRange), go.IsGoStepPureDetTagged under (StructFieldGet addrRange.underlying go!"limit") #x (Val #(x.limit'))
-  set_limit : ∀ (x : addrRange) (y : offAddr), go.IsGoStepPureDetTagged under (StructFieldSet addrRange.underlying go!"limit") (PairV #x #y) (Val #(({ x with limit' := y } : addrRange)))
+  set_limit : ∀ (x : addrRange) (y : _root_.Perennial.runtime.offAddr), go.IsGoStepPureDetTagged under (StructFieldSet addrRange.underlying go!"limit") (PairV #x #y) (Val #(({ x with limit' := y } : addrRange)))
   method_set : go.MethodSetIs addrRange.ty [(go!"runtime.contains", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.removeGreaterEqual", (some (go.signature.Signature [go.uintptr] false [addrRange.ty]))), (go!"runtime.size", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.subtract", (some (go.signature.Signature [addrRange.ty] false [addrRange.ty])))]
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType addrRange.ty) [(go!"runtime.contains", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.removeGreaterEqual", (some (go.signature.Signature [go.uintptr] false [addrRange.ty]))), (go!"runtime.size", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.subtract", (some (go.signature.Signature [addrRange.ty] false [addrRange.ty]))), (go!"runtime.takeFromBack", (some (go.signature.Signature [go.uintptr, go.uint8] false [go.uintptr, go.bool]))), (go!"runtime.takeFromFront", (some (go.signature.Signature [go.uintptr, go.uint8] false [go.uintptr, go.bool])))]
 
@@ -387,7 +387,7 @@ class mspan.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   get_npages : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"npages") #x (Val #(x.npages'))
   set_npages : ∀ (x : mspan) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"npages") (PairV #x #y) (Val #(({ x with npages' := y } : mspan)))
   get_manualFreeList : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"manualFreeList") #x (Val #(x.manualFreeList'))
-  set_manualFreeList : ∀ (x : mspan) (y : gclinkptr), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"manualFreeList") (PairV #x #y) (Val #(({ x with manualFreeList' := y } : mspan)))
+  set_manualFreeList : ∀ (x : mspan) (y : _root_.Perennial.runtime.gclinkptr), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"manualFreeList") (PairV #x #y) (Val #(({ x with manualFreeList' := y } : mspan)))
   get_freeindex : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"freeindex") #x (Val #(x.freeindex'))
   set_freeindex : ∀ (x : mspan) (y : w16), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"freeindex") (PairV #x #y) (Val #(({ x with freeindex' := y } : mspan)))
   get_nelems : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"nelems") #x (Val #(x.nelems'))
@@ -409,9 +409,9 @@ class mspan.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   get_allocCount : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"allocCount") #x (Val #(x.allocCount'))
   set_allocCount : ∀ (x : mspan) (y : w16), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"allocCount") (PairV #x #y) (Val #(({ x with allocCount' := y } : mspan)))
   get_spanclass : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"spanclass") #x (Val #(x.spanclass'))
-  set_spanclass : ∀ (x : mspan) (y : spanClass), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"spanclass") (PairV #x #y) (Val #(({ x with spanclass' := y } : mspan)))
+  set_spanclass : ∀ (x : mspan) (y : _root_.Perennial.runtime.spanClass), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"spanclass") (PairV #x #y) (Val #(({ x with spanclass' := y } : mspan)))
   get_state : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"state") #x (Val #(x.state'))
-  set_state : ∀ (x : mspan) (y : mSpanStateBox), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"state") (PairV #x #y) (Val #(({ x with state' := y } : mspan)))
+  set_state : ∀ (x : mspan) (y : _root_.Perennial.runtime.mSpanStateBox), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"state") (PairV #x #y) (Val #(({ x with state' := y } : mspan)))
   get_needzero : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"needzero") #x (Val #(x.needzero'))
   set_needzero : ∀ (x : mspan) (y : w8), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"needzero") (PairV #x #y) (Val #(({ x with needzero' := y } : mspan)))
   get_isUserArenaChunk : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"isUserArenaChunk") #x (Val #(x.isUserArenaChunk'))
@@ -423,11 +423,11 @@ class mspan.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   get_limit : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"limit") #x (Val #(x.limit'))
   set_limit : ∀ (x : mspan) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"limit") (PairV #x #y) (Val #(({ x with limit' := y } : mspan)))
   get_speciallock : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"speciallock") #x (Val #(x.speciallock'))
-  set_speciallock : ∀ (x : mspan) (y : mutex), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"speciallock") (PairV #x #y) (Val #(({ x with speciallock' := y } : mspan)))
+  set_speciallock : ∀ (x : mspan) (y : _root_.Perennial.runtime.mutex), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"speciallock") (PairV #x #y) (Val #(({ x with speciallock' := y } : mspan)))
   get_specials : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"specials") #x (Val #(x.specials'))
   set_specials : ∀ (x : mspan) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"specials") (PairV #x #y) (Val #(({ x with specials' := y } : mspan)))
   get_userArenaChunkFree : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"userArenaChunkFree") #x (Val #(x.userArenaChunkFree'))
-  set_userArenaChunkFree : ∀ (x : mspan) (y : addrRange), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"userArenaChunkFree") (PairV #x #y) (Val #(({ x with userArenaChunkFree' := y } : mspan)))
+  set_userArenaChunkFree : ∀ (x : mspan) (y : _root_.Perennial.runtime.addrRange), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"userArenaChunkFree") (PairV #x #y) (Val #(({ x with userArenaChunkFree' := y } : mspan)))
   get_largeType : ∀ (x : mspan), go.IsGoStepPureDetTagged under (StructFieldGet mspan.underlying go!"largeType") #x (Val #(x.largeType'))
   set_largeType : ∀ (x : mspan) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet mspan.underlying go!"largeType") (PairV #x #y) (Val #(({ x with largeType' := y } : mspan)))
   method_set : go.MethodSetIs mspan.ty []
@@ -568,7 +568,7 @@ class specialfinalizer.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalCon
   «get__#0» : ∀ (x : specialfinalizer), go.IsGoStepPureDetTagged under (StructFieldGet specialfinalizer.underlying go!"_#0") #x (Val #(x.«_#0'»))
   «set__#0» : ∀ (x : specialfinalizer) (y : _root_.Perennial.internal.runtime.sys.NotInHeap), go.IsGoStepPureDetTagged under (StructFieldSet specialfinalizer.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : specialfinalizer)))
   get_special : ∀ (x : specialfinalizer), go.IsGoStepPureDetTagged under (StructFieldGet specialfinalizer.underlying go!"special") #x (Val #(x.special'))
-  set_special : ∀ (x : specialfinalizer) (y : special), go.IsGoStepPureDetTagged under (StructFieldSet specialfinalizer.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialfinalizer)))
+  set_special : ∀ (x : specialfinalizer) (y : _root_.Perennial.runtime.special), go.IsGoStepPureDetTagged under (StructFieldSet specialfinalizer.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialfinalizer)))
   get_fn : ∀ (x : specialfinalizer), go.IsGoStepPureDetTagged under (StructFieldGet specialfinalizer.underlying go!"fn") #x (Val #(x.fn'))
   set_fn : ∀ (x : specialfinalizer) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet specialfinalizer.underlying go!"fn") (PairV #x #y) (Val #(({ x with fn' := y } : specialfinalizer)))
   get_nret : ∀ (x : specialfinalizer), go.IsGoStepPureDetTagged under (StructFieldGet specialfinalizer.underlying go!"nret") #x (Val #(x.nret'))
@@ -603,9 +603,9 @@ class specialCleanup.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalConte
   «get__#0» : ∀ (x : specialCleanup), go.IsGoStepPureDetTagged under (StructFieldGet specialCleanup.underlying go!"_#0") #x (Val #(x.«_#0'»))
   «set__#0» : ∀ (x : specialCleanup) (y : _root_.Perennial.internal.runtime.sys.NotInHeap), go.IsGoStepPureDetTagged under (StructFieldSet specialCleanup.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : specialCleanup)))
   get_special : ∀ (x : specialCleanup), go.IsGoStepPureDetTagged under (StructFieldGet specialCleanup.underlying go!"special") #x (Val #(x.special'))
-  set_special : ∀ (x : specialCleanup) (y : special), go.IsGoStepPureDetTagged under (StructFieldSet specialCleanup.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialCleanup)))
+  set_special : ∀ (x : specialCleanup) (y : _root_.Perennial.runtime.special), go.IsGoStepPureDetTagged under (StructFieldSet specialCleanup.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialCleanup)))
   get_cleanup : ∀ (x : specialCleanup), go.IsGoStepPureDetTagged under (StructFieldGet specialCleanup.underlying go!"cleanup") #x (Val #(x.cleanup'))
-  set_cleanup : ∀ (x : specialCleanup) (y : cleanupFn), go.IsGoStepPureDetTagged under (StructFieldSet specialCleanup.underlying go!"cleanup") (PairV #x #y) (Val #(({ x with cleanup' := y } : specialCleanup)))
+  set_cleanup : ∀ (x : specialCleanup) (y : _root_.Perennial.runtime.cleanupFn), go.IsGoStepPureDetTagged under (StructFieldSet specialCleanup.underlying go!"cleanup") (PairV #x #y) (Val #(({ x with cleanup' := y } : specialCleanup)))
   get_id : ∀ (x : specialCleanup), go.IsGoStepPureDetTagged under (StructFieldGet specialCleanup.underlying go!"id") #x (Val #(x.id'))
   set_id : ∀ (x : specialCleanup) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet specialCleanup.underlying go!"id") (PairV #x #y) (Val #(({ x with id' := y } : specialCleanup)))
   method_set : go.MethodSetIs specialCleanup.ty []
@@ -630,7 +630,7 @@ class specialCheckFinalizer.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLoc
   «get__#0» : ∀ (x : specialCheckFinalizer), go.IsGoStepPureDetTagged under (StructFieldGet specialCheckFinalizer.underlying go!"_#0") #x (Val #(x.«_#0'»))
   «set__#0» : ∀ (x : specialCheckFinalizer) (y : _root_.Perennial.internal.runtime.sys.NotInHeap), go.IsGoStepPureDetTagged under (StructFieldSet specialCheckFinalizer.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : specialCheckFinalizer)))
   get_special : ∀ (x : specialCheckFinalizer), go.IsGoStepPureDetTagged under (StructFieldGet specialCheckFinalizer.underlying go!"special") #x (Val #(x.special'))
-  set_special : ∀ (x : specialCheckFinalizer) (y : special), go.IsGoStepPureDetTagged under (StructFieldSet specialCheckFinalizer.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialCheckFinalizer)))
+  set_special : ∀ (x : specialCheckFinalizer) (y : _root_.Perennial.runtime.special), go.IsGoStepPureDetTagged under (StructFieldSet specialCheckFinalizer.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialCheckFinalizer)))
   get_cleanupID : ∀ (x : specialCheckFinalizer), go.IsGoStepPureDetTagged under (StructFieldGet specialCheckFinalizer.underlying go!"cleanupID") #x (Val #(x.cleanupID'))
   set_cleanupID : ∀ (x : specialCheckFinalizer) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet specialCheckFinalizer.underlying go!"cleanupID") (PairV #x #y) (Val #(({ x with cleanupID' := y } : specialCheckFinalizer)))
   get_createPC : ∀ (x : specialCheckFinalizer), go.IsGoStepPureDetTagged under (StructFieldGet specialCheckFinalizer.underlying go!"createPC") #x (Val #(x.createPC'))
@@ -665,7 +665,7 @@ class specialTinyBlock.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalCon
   «get__#0» : ∀ (x : specialTinyBlock), go.IsGoStepPureDetTagged under (StructFieldGet specialTinyBlock.underlying go!"_#0") #x (Val #(x.«_#0'»))
   «set__#0» : ∀ (x : specialTinyBlock) (y : _root_.Perennial.internal.runtime.sys.NotInHeap), go.IsGoStepPureDetTagged under (StructFieldSet specialTinyBlock.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : specialTinyBlock)))
   get_special : ∀ (x : specialTinyBlock), go.IsGoStepPureDetTagged under (StructFieldGet specialTinyBlock.underlying go!"special") #x (Val #(x.special'))
-  set_special : ∀ (x : specialTinyBlock) (y : special), go.IsGoStepPureDetTagged under (StructFieldSet specialTinyBlock.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialTinyBlock)))
+  set_special : ∀ (x : specialTinyBlock) (y : _root_.Perennial.runtime.special), go.IsGoStepPureDetTagged under (StructFieldSet specialTinyBlock.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialTinyBlock)))
   method_set : go.MethodSetIs specialTinyBlock.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType specialTinyBlock.ty) []
 
@@ -684,7 +684,7 @@ class specialWeakHandle.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalCo
   «get__#0» : ∀ (x : specialWeakHandle), go.IsGoStepPureDetTagged under (StructFieldGet specialWeakHandle.underlying go!"_#0") #x (Val #(x.«_#0'»))
   «set__#0» : ∀ (x : specialWeakHandle) (y : _root_.Perennial.internal.runtime.sys.NotInHeap), go.IsGoStepPureDetTagged under (StructFieldSet specialWeakHandle.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : specialWeakHandle)))
   get_special : ∀ (x : specialWeakHandle), go.IsGoStepPureDetTagged under (StructFieldGet specialWeakHandle.underlying go!"special") #x (Val #(x.special'))
-  set_special : ∀ (x : specialWeakHandle) (y : special), go.IsGoStepPureDetTagged under (StructFieldSet specialWeakHandle.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialWeakHandle)))
+  set_special : ∀ (x : specialWeakHandle) (y : _root_.Perennial.runtime.special), go.IsGoStepPureDetTagged under (StructFieldSet specialWeakHandle.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialWeakHandle)))
   get_handle : ∀ (x : specialWeakHandle), go.IsGoStepPureDetTagged under (StructFieldGet specialWeakHandle.underlying go!"handle") #x (Val #(x.handle'))
   set_handle : ∀ (x : specialWeakHandle) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet specialWeakHandle.underlying go!"handle") (PairV #x #y) (Val #(({ x with handle' := y } : specialWeakHandle)))
   method_set : go.MethodSetIs specialWeakHandle.ty []
@@ -745,7 +745,7 @@ class specialprofile.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalConte
   «get__#0» : ∀ (x : specialprofile), go.IsGoStepPureDetTagged under (StructFieldGet specialprofile.underlying go!"_#0") #x (Val #(x.«_#0'»))
   «set__#0» : ∀ (x : specialprofile) (y : _root_.Perennial.internal.runtime.sys.NotInHeap), go.IsGoStepPureDetTagged under (StructFieldSet specialprofile.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : specialprofile)))
   get_special : ∀ (x : specialprofile), go.IsGoStepPureDetTagged under (StructFieldGet specialprofile.underlying go!"special") #x (Val #(x.special'))
-  set_special : ∀ (x : specialprofile) (y : special), go.IsGoStepPureDetTagged under (StructFieldSet specialprofile.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialprofile)))
+  set_special : ∀ (x : specialprofile) (y : _root_.Perennial.runtime.special), go.IsGoStepPureDetTagged under (StructFieldSet specialprofile.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialprofile)))
   get_b : ∀ (x : specialprofile), go.IsGoStepPureDetTagged under (StructFieldGet specialprofile.underlying go!"b") #x (Val #(x.b'))
   set_b : ∀ (x : specialprofile) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet specialprofile.underlying go!"b") (PairV #x #y) (Val #(({ x with b' := y } : specialprofile)))
   method_set : go.MethodSetIs specialprofile.ty []
@@ -766,7 +766,7 @@ class specialReachable.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalCon
   type_repr : go.TypeReprUnderlying specialReachable.underlying specialReachable
   underlying : go.UnderlyingDirectedEq specialReachable.ty specialReachable.underlying
   get_special : ∀ (x : specialReachable), go.IsGoStepPureDetTagged under (StructFieldGet specialReachable.underlying go!"special") #x (Val #(x.special'))
-  set_special : ∀ (x : specialReachable) (y : special), go.IsGoStepPureDetTagged under (StructFieldSet specialReachable.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialReachable)))
+  set_special : ∀ (x : specialReachable) (y : _root_.Perennial.runtime.special), go.IsGoStepPureDetTagged under (StructFieldSet specialReachable.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialReachable)))
   get_done : ∀ (x : specialReachable), go.IsGoStepPureDetTagged under (StructFieldGet specialReachable.underlying go!"done") #x (Val #(x.done'))
   set_done : ∀ (x : specialReachable) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet specialReachable.underlying go!"done") (PairV #x #y) (Val #(({ x with done' := y } : specialReachable)))
   get_reachable : ∀ (x : specialReachable), go.IsGoStepPureDetTagged under (StructFieldGet specialReachable.underlying go!"reachable") #x (Val #(x.reachable'))
@@ -789,7 +789,7 @@ class specialPinCounter.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalCo
   type_repr : go.TypeReprUnderlying specialPinCounter.underlying specialPinCounter
   underlying : go.UnderlyingDirectedEq specialPinCounter.ty specialPinCounter.underlying
   get_special : ∀ (x : specialPinCounter), go.IsGoStepPureDetTagged under (StructFieldGet specialPinCounter.underlying go!"special") #x (Val #(x.special'))
-  set_special : ∀ (x : specialPinCounter) (y : special), go.IsGoStepPureDetTagged under (StructFieldSet specialPinCounter.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialPinCounter)))
+  set_special : ∀ (x : specialPinCounter) (y : _root_.Perennial.runtime.special), go.IsGoStepPureDetTagged under (StructFieldSet specialPinCounter.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialPinCounter)))
   get_counter : ∀ (x : specialPinCounter), go.IsGoStepPureDetTagged under (StructFieldGet specialPinCounter.underlying go!"counter") #x (Val #(x.counter'))
   set_counter : ∀ (x : specialPinCounter) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet specialPinCounter.underlying go!"counter") (PairV #x #y) (Val #(({ x with counter' := y } : specialPinCounter)))
   method_set : go.MethodSetIs specialPinCounter.ty []
@@ -810,7 +810,7 @@ class specialSecret.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContex
   «get__#0» : ∀ (x : specialSecret), go.IsGoStepPureDetTagged under (StructFieldGet specialSecret.underlying go!"_#0") #x (Val #(x.«_#0'»))
   «set__#0» : ∀ (x : specialSecret) (y : _root_.Perennial.internal.runtime.sys.NotInHeap), go.IsGoStepPureDetTagged under (StructFieldSet specialSecret.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : specialSecret)))
   get_special : ∀ (x : specialSecret), go.IsGoStepPureDetTagged under (StructFieldGet specialSecret.underlying go!"special") #x (Val #(x.special'))
-  set_special : ∀ (x : specialSecret) (y : special), go.IsGoStepPureDetTagged under (StructFieldSet specialSecret.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialSecret)))
+  set_special : ∀ (x : specialSecret) (y : _root_.Perennial.runtime.special), go.IsGoStepPureDetTagged under (StructFieldSet specialSecret.underlying go!"special") (PairV #x #y) (Val #(({ x with special' := y } : specialSecret)))
   get_size : ∀ (x : specialSecret), go.IsGoStepPureDetTagged under (StructFieldGet specialSecret.underlying go!"size") #x (Val #(x.size'))
   set_size : ∀ (x : specialSecret) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet specialSecret.underlying go!"size") (PairV #x #y) (Val #(({ x with size' := y } : specialSecret)))
   method_set : go.MethodSetIs specialSecret.ty []
@@ -894,7 +894,7 @@ class gcBitsArena.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext]
   get_next : ∀ (x : gcBitsArena), go.IsGoStepPureDetTagged under (StructFieldGet gcBitsArena.underlying go!"next") #x (Val #(x.next'))
   set_next : ∀ (x : gcBitsArena) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet gcBitsArena.underlying go!"next") (PairV #x #y) (Val #(({ x with next' := y } : gcBitsArena)))
   get_bits : ∀ (x : gcBitsArena), go.IsGoStepPureDetTagged under (StructFieldGet gcBitsArena.underlying go!"bits") #x (Val #(x.bits'))
-  set_bits : ∀ (x : gcBitsArena) (y : (GoArray gcBits 65520)), go.IsGoStepPureDetTagged under (StructFieldSet gcBitsArena.underlying go!"bits") (PairV #x #y) (Val #(({ x with bits' := y } : gcBitsArena)))
+  set_bits : ∀ (x : gcBitsArena) (y : (GoArray _root_.Perennial.runtime.gcBits 65520)), go.IsGoStepPureDetTagged under (StructFieldSet gcBitsArena.underlying go!"bits") (PairV #x #y) (Val #(({ x with bits' := y } : gcBitsArena)))
   method_set : go.MethodSetIs gcBitsArena.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType gcBitsArena.ty) [(go!"runtime.tryAlloc", (some (go.signature.Signature [go.uintptr] false [(go.GoType.PointerType gcBits.ty)])))]
 
@@ -955,7 +955,7 @@ attribute [instance] addrRanges.TypeAssumptions.type_repr
 class «struct#3a8454c5».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying «struct#3a8454c5».underlying «struct#3a8454c5»
   get_index : ∀ (x : «struct#3a8454c5»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#3a8454c5».underlying go!"index") #x (Val #(x.index'))
-  set_index : ∀ (x : «struct#3a8454c5») (y : scavengeIndex), go.IsGoStepPureDetTagged under (StructFieldSet «struct#3a8454c5».underlying go!"index") (PairV #x #y) (Val #(({ x with index' := y } : «struct#3a8454c5»)))
+  set_index : ∀ (x : «struct#3a8454c5») (y : _root_.Perennial.runtime.scavengeIndex), go.IsGoStepPureDetTagged under (StructFieldSet «struct#3a8454c5».underlying go!"index") (PairV #x #y) (Val #(({ x with index' := y } : «struct#3a8454c5»)))
   get_releasedBg : ∀ (x : «struct#3a8454c5»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#3a8454c5».underlying go!"releasedBg") #x (Val #(x.releasedBg'))
   set_releasedBg : ∀ (x : «struct#3a8454c5») (y : _root_.Perennial.internal.runtime.atomic.Uintptr), go.IsGoStepPureDetTagged under (StructFieldSet «struct#3a8454c5».underlying go!"releasedBg") (PairV #x #y) (Val #(({ x with releasedBg' := y } : «struct#3a8454c5»)))
   get_releasedEager : ∀ (x : «struct#3a8454c5»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#3a8454c5».underlying go!"releasedEager") #x (Val #(x.releasedEager'))
@@ -977,13 +977,13 @@ class pageAlloc.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [
   get_chunks : ∀ (x : pageAlloc), go.IsGoStepPureDetTagged under (StructFieldGet pageAlloc.underlying go!"chunks") #x (Val #(x.chunks'))
   set_chunks : ∀ (x : pageAlloc) (y : (GoArray Loc 8192)), go.IsGoStepPureDetTagged under (StructFieldSet pageAlloc.underlying go!"chunks") (PairV #x #y) (Val #(({ x with chunks' := y } : pageAlloc)))
   get_searchAddr : ∀ (x : pageAlloc), go.IsGoStepPureDetTagged under (StructFieldGet pageAlloc.underlying go!"searchAddr") #x (Val #(x.searchAddr'))
-  set_searchAddr : ∀ (x : pageAlloc) (y : offAddr), go.IsGoStepPureDetTagged under (StructFieldSet pageAlloc.underlying go!"searchAddr") (PairV #x #y) (Val #(({ x with searchAddr' := y } : pageAlloc)))
+  set_searchAddr : ∀ (x : pageAlloc) (y : _root_.Perennial.runtime.offAddr), go.IsGoStepPureDetTagged under (StructFieldSet pageAlloc.underlying go!"searchAddr") (PairV #x #y) (Val #(({ x with searchAddr' := y } : pageAlloc)))
   get_start : ∀ (x : pageAlloc), go.IsGoStepPureDetTagged under (StructFieldGet pageAlloc.underlying go!"start") #x (Val #(x.start'))
-  set_start : ∀ (x : pageAlloc) (y : chunkIdx), go.IsGoStepPureDetTagged under (StructFieldSet pageAlloc.underlying go!"start") (PairV #x #y) (Val #(({ x with start' := y } : pageAlloc)))
+  set_start : ∀ (x : pageAlloc) (y : _root_.Perennial.runtime.chunkIdx), go.IsGoStepPureDetTagged under (StructFieldSet pageAlloc.underlying go!"start") (PairV #x #y) (Val #(({ x with start' := y } : pageAlloc)))
   get_end : ∀ (x : pageAlloc), go.IsGoStepPureDetTagged under (StructFieldGet pageAlloc.underlying go!"end") #x (Val #(x.end'))
-  set_end : ∀ (x : pageAlloc) (y : chunkIdx), go.IsGoStepPureDetTagged under (StructFieldSet pageAlloc.underlying go!"end") (PairV #x #y) (Val #(({ x with end' := y } : pageAlloc)))
+  set_end : ∀ (x : pageAlloc) (y : _root_.Perennial.runtime.chunkIdx), go.IsGoStepPureDetTagged under (StructFieldSet pageAlloc.underlying go!"end") (PairV #x #y) (Val #(({ x with end' := y } : pageAlloc)))
   get_inUse : ∀ (x : pageAlloc), go.IsGoStepPureDetTagged under (StructFieldGet pageAlloc.underlying go!"inUse") #x (Val #(x.inUse'))
-  set_inUse : ∀ (x : pageAlloc) (y : addrRanges), go.IsGoStepPureDetTagged under (StructFieldSet pageAlloc.underlying go!"inUse") (PairV #x #y) (Val #(({ x with inUse' := y } : pageAlloc)))
+  set_inUse : ∀ (x : pageAlloc) (y : _root_.Perennial.runtime.addrRanges), go.IsGoStepPureDetTagged under (StructFieldSet pageAlloc.underlying go!"inUse") (PairV #x #y) (Val #(({ x with inUse' := y } : pageAlloc)))
   get_scav : ∀ (x : pageAlloc), go.IsGoStepPureDetTagged under (StructFieldGet pageAlloc.underlying go!"scav") #x (Val #(x.scav'))
   set_scav : ∀ (x : pageAlloc) (y : «struct#3a8454c5»), go.IsGoStepPureDetTagged under (StructFieldSet pageAlloc.underlying go!"scav") (PairV #x #y) (Val #(({ x with scav' := y } : pageAlloc)))
   get_mheapLock : ∀ (x : pageAlloc), go.IsGoStepPureDetTagged under (StructFieldGet pageAlloc.underlying go!"mheapLock") #x (Val #(x.mheapLock'))
@@ -1082,9 +1082,9 @@ class pallocData.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] 
   type_repr : go.TypeReprUnderlying pallocData.underlying pallocData
   underlying : go.UnderlyingDirectedEq pallocData.ty pallocData.underlying
   get_pallocBits : ∀ (x : pallocData), go.IsGoStepPureDetTagged under (StructFieldGet pallocData.underlying go!"pallocBits") #x (Val #(x.pallocBits'))
-  set_pallocBits : ∀ (x : pallocData) (y : pallocBits), go.IsGoStepPureDetTagged under (StructFieldSet pallocData.underlying go!"pallocBits") (PairV #x #y) (Val #(({ x with pallocBits' := y } : pallocData)))
+  set_pallocBits : ∀ (x : pallocData) (y : _root_.Perennial.runtime.pallocBits), go.IsGoStepPureDetTagged under (StructFieldSet pallocData.underlying go!"pallocBits") (PairV #x #y) (Val #(({ x with pallocBits' := y } : pallocData)))
   get_scavenged : ∀ (x : pallocData), go.IsGoStepPureDetTagged under (StructFieldGet pallocData.underlying go!"scavenged") #x (Val #(x.scavenged'))
-  set_scavenged : ∀ (x : pallocData) (y : pageBits), go.IsGoStepPureDetTagged under (StructFieldSet pallocData.underlying go!"scavenged") (PairV #x #y) (Val #(({ x with scavenged' := y } : pallocData)))
+  set_scavenged : ∀ (x : pallocData) (y : _root_.Perennial.runtime.pageBits), go.IsGoStepPureDetTagged under (StructFieldSet pallocData.underlying go!"scavenged") (PairV #x #y) (Val #(({ x with scavenged' := y } : pallocData)))
   method_set : go.MethodSetIs pallocData.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType pallocData.ty) [(go!"runtime.allocAll", (some (go.signature.Signature [] false []))), (go!"runtime.allocPages64", (some (go.signature.Signature [go.uint, go.uint64] false []))), (go!"runtime.allocRange", (some (go.signature.Signature [go.uint, go.uint] false []))), (go!"runtime.find", (some (go.signature.Signature [go.uintptr, go.uint] false [go.uint, go.uint]))), (go!"runtime.find1", (some (go.signature.Signature [go.uint] false [go.uint]))), (go!"runtime.findLargeN", (some (go.signature.Signature [go.uintptr, go.uint] false [go.uint, go.uint]))), (go!"runtime.findScavengeCandidate", (some (go.signature.Signature [go.uint, go.uintptr, go.uintptr] false [go.uint, go.uint]))), (go!"runtime.findSmallN", (some (go.signature.Signature [go.uintptr, go.uint] false [go.uint, go.uint]))), (go!"runtime.free", (some (go.signature.Signature [go.uint, go.uint] false []))), (go!"runtime.free1", (some (go.signature.Signature [go.uint] false []))), (go!"runtime.freeAll", (some (go.signature.Signature [] false []))), (go!"runtime.pages64", (some (go.signature.Signature [go.uint] false [go.uint64]))), (go!"runtime.summarize", (some (go.signature.Signature [] false [pallocSum.ty])))]
 
@@ -1116,7 +1116,7 @@ class bucket.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoS
   get_allnext : ∀ (x : bucket), go.IsGoStepPureDetTagged under (StructFieldGet bucket.underlying go!"allnext") #x (Val #(x.allnext'))
   set_allnext : ∀ (x : bucket) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet bucket.underlying go!"allnext") (PairV #x #y) (Val #(({ x with allnext' := y } : bucket)))
   get_typ : ∀ (x : bucket), go.IsGoStepPureDetTagged under (StructFieldGet bucket.underlying go!"typ") #x (Val #(x.typ'))
-  set_typ : ∀ (x : bucket) (y : bucketType), go.IsGoStepPureDetTagged under (StructFieldSet bucket.underlying go!"typ") (PairV #x #y) (Val #(({ x with typ' := y } : bucket)))
+  set_typ : ∀ (x : bucket) (y : _root_.Perennial.runtime.bucketType), go.IsGoStepPureDetTagged under (StructFieldSet bucket.underlying go!"typ") (PairV #x #y) (Val #(({ x with typ' := y } : bucket)))
   get_hash : ∀ (x : bucket), go.IsGoStepPureDetTagged under (StructFieldGet bucket.underlying go!"hash") #x (Val #(x.hash'))
   set_hash : ∀ (x : bucket) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet bucket.underlying go!"hash") (PairV #x #y) (Val #(({ x with hash' := y } : bucket)))
   get_size : ∀ (x : bucket), go.IsGoStepPureDetTagged under (StructFieldGet bucket.underlying go!"size") #x (Val #(x.size'))

@@ -1060,14 +1060,14 @@ structure Type' [GooseExts] where
   Size_' : w64
   PtrBytes' : w64
   Hash' : w32
-  TFlag' : TFlag
+  TFlag' : _root_.Perennial.internal.abi.TFlag
   Align_' : w8
   FieldAlign_' : w8
-  Kind_' : Kind
+  Kind_' : _root_.Perennial.internal.abi.Kind
   Equal' : GoFunc
   GCData' : Loc
-  Str' : NameOff
-  PtrToThis' : TypeOff
+  Str' : _root_.Perennial.internal.abi.NameOff
+  PtrToThis' : _root_.Perennial.internal.abi.TypeOff
 
 noncomputable instance Type'.zero_val [GooseExts] : ZeroVal Type' :=
   ⟨Type'.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -1105,21 +1105,21 @@ class «Type».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [G
   get_Hash : ∀ (x : Type'), go.IsGoStepPureDetTagged under (StructFieldGet Type'.underlying go!"Hash") #x (Val #(x.Hash'))
   set_Hash : ∀ (x : Type') (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"Hash") (PairV #x #y) (Val #(({ x with Hash' := y } : Type')))
   get_TFlag : ∀ (x : Type'), go.IsGoStepPureDetTagged under (StructFieldGet Type'.underlying go!"TFlag") #x (Val #(x.TFlag'))
-  set_TFlag : ∀ (x : Type') (y : TFlag), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"TFlag") (PairV #x #y) (Val #(({ x with TFlag' := y } : Type')))
+  set_TFlag : ∀ (x : Type') (y : _root_.Perennial.internal.abi.TFlag), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"TFlag") (PairV #x #y) (Val #(({ x with TFlag' := y } : Type')))
   get_Align_ : ∀ (x : Type'), go.IsGoStepPureDetTagged under (StructFieldGet Type'.underlying go!"Align_") #x (Val #(x.Align_'))
   set_Align_ : ∀ (x : Type') (y : w8), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"Align_") (PairV #x #y) (Val #(({ x with Align_' := y } : Type')))
   get_FieldAlign_ : ∀ (x : Type'), go.IsGoStepPureDetTagged under (StructFieldGet Type'.underlying go!"FieldAlign_") #x (Val #(x.FieldAlign_'))
   set_FieldAlign_ : ∀ (x : Type') (y : w8), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"FieldAlign_") (PairV #x #y) (Val #(({ x with FieldAlign_' := y } : Type')))
   get_Kind_ : ∀ (x : Type'), go.IsGoStepPureDetTagged under (StructFieldGet Type'.underlying go!"Kind_") #x (Val #(x.Kind_'))
-  set_Kind_ : ∀ (x : Type') (y : Kind), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"Kind_") (PairV #x #y) (Val #(({ x with Kind_' := y } : Type')))
+  set_Kind_ : ∀ (x : Type') (y : _root_.Perennial.internal.abi.Kind), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"Kind_") (PairV #x #y) (Val #(({ x with Kind_' := y } : Type')))
   get_Equal : ∀ (x : Type'), go.IsGoStepPureDetTagged under (StructFieldGet Type'.underlying go!"Equal") #x (Val #(x.Equal'))
   set_Equal : ∀ (x : Type') (y : GoFunc), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"Equal") (PairV #x #y) (Val #(({ x with Equal' := y } : Type')))
   get_GCData : ∀ (x : Type'), go.IsGoStepPureDetTagged under (StructFieldGet Type'.underlying go!"GCData") #x (Val #(x.GCData'))
   set_GCData : ∀ (x : Type') (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"GCData") (PairV #x #y) (Val #(({ x with GCData' := y } : Type')))
   get_Str : ∀ (x : Type'), go.IsGoStepPureDetTagged under (StructFieldGet Type'.underlying go!"Str") #x (Val #(x.Str'))
-  set_Str : ∀ (x : Type') (y : NameOff), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"Str") (PairV #x #y) (Val #(({ x with Str' := y } : Type')))
+  set_Str : ∀ (x : Type') (y : _root_.Perennial.internal.abi.NameOff), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"Str") (PairV #x #y) (Val #(({ x with Str' := y } : Type')))
   get_PtrToThis : ∀ (x : Type'), go.IsGoStepPureDetTagged under (StructFieldGet Type'.underlying go!"PtrToThis") #x (Val #(x.PtrToThis'))
-  set_PtrToThis : ∀ (x : Type') (y : TypeOff), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"PtrToThis") (PairV #x #y) (Val #(({ x with PtrToThis' := y } : Type')))
+  set_PtrToThis : ∀ (x : Type') (y : _root_.Perennial.internal.abi.TypeOff), go.IsGoStepPureDetTagged under (StructFieldSet Type'.underlying go!"PtrToThis") (PairV #x #y) (Val #(({ x with PtrToThis' := y } : Type')))
   method_set : go.MethodSetIs Type'.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Type'.ty) [(go!"Align", (some (go.signature.Signature [] false [go.int]))), (go!"ArrayType", (some (go.signature.Signature [] false [(go.GoType.PointerType ArrayType.ty)]))), (go!"ChanDir", (some (go.signature.Signature [] false [ChanDir.ty]))), (go!"Common", (some (go.signature.Signature [] false [(go.GoType.PointerType Type'.ty)]))), (go!"Elem", (some (go.signature.Signature [] false [(go.GoType.PointerType Type'.ty)]))), (go!"ExportedMethods", (some (go.signature.Signature [] false [(go.GoType.SliceType Method.ty)]))), (go!"FieldAlign", (some (go.signature.Signature [] false [go.int]))), (go!"FuncType", (some (go.signature.Signature [] false [(go.GoType.PointerType FuncType.ty)]))), (go!"GcSlice", (some (go.signature.Signature [go.uintptr, go.uintptr] false [(go.GoType.SliceType go.byte)]))), (go!"HasName", (some (go.signature.Signature [] false [go.bool]))), (go!"InterfaceType", (some (go.signature.Signature [] false [(go.GoType.PointerType InterfaceType.ty)]))), (go!"IsDirectIface", (some (go.signature.Signature [] false [go.bool]))), (go!"Key", (some (go.signature.Signature [] false [(go.GoType.PointerType Type'.ty)]))), (go!"Kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"Len", (some (go.signature.Signature [] false [go.int]))), (go!"MapType", (some (go.signature.Signature [] false [(go.GoType.PointerType MapType.ty)]))), (go!"NumMethod", (some (go.signature.Signature [] false [go.int]))), (go!"Pointers", (some (go.signature.Signature [] false [go.bool]))), (go!"Size", (some (go.signature.Signature [] false [go.uintptr]))), (go!"StructType", (some (go.signature.Signature [] false [(go.GoType.PointerType StructType.ty)]))), (go!"Uncommon", (some (go.signature.Signature [] false [(go.GoType.PointerType UncommonType.ty)])))]
 

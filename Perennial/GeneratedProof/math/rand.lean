@@ -51,7 +51,7 @@ noncomputable instance Rand_access_load_src (l : Loc) (v : math.rand.Rand) (dq :
  by
   solve_pointsto_access_struct
 
-noncomputable instance Rand_access_store_src (l : Loc) (v : math.rand.Rand) (src' : math.rand.Source) :
+noncomputable instance Rand_access_store_src (l : Loc) (v : math.rand.Rand) (src' : _root_.Perennial.math.rand.Source) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef math.rand.Rand go!"src" l) v.src' (DFrac.own 1))
       (typedPointsto (structFieldRef math.rand.Rand go!"src" l) src' (DFrac.own 1))
@@ -67,7 +67,7 @@ noncomputable instance Rand_access_load_s64 (l : Loc) (v : math.rand.Rand) (dq :
  by
   solve_pointsto_access_struct
 
-noncomputable instance Rand_access_store_s64 (l : Loc) (v : math.rand.Rand) (s64' : math.rand.Source64) :
+noncomputable instance Rand_access_store_s64 (l : Loc) (v : math.rand.Rand) (s64' : _root_.Perennial.math.rand.Source64) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef math.rand.Rand go!"s64" l) v.s64' (DFrac.own 1))
       (typedPointsto (structFieldRef math.rand.Rand go!"s64" l) s64' (DFrac.own 1))

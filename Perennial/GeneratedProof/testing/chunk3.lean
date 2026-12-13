@@ -542,7 +542,7 @@ noncomputable instance common_access_load_start (l : Loc) (v : testing.common) (
  by
   solve_pointsto_access_struct
 
-noncomputable instance common_access_store_start (l : Loc) (v : testing.common) (start' : testing.highPrecisionTime) :
+noncomputable instance common_access_store_start (l : Loc) (v : testing.common) (start' : _root_.Perennial.testing.highPrecisionTime) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef testing.common go!"start" l) v.start' (DFrac.own 1))
       (typedPointsto (structFieldRef testing.common go!"start" l) start' (DFrac.own 1))
@@ -823,7 +823,7 @@ noncomputable instance fuzzState_access_load_deps (l : Loc) (v : testing.fuzzSta
  by
   solve_pointsto_access_struct
 
-noncomputable instance fuzzState_access_store_deps (l : Loc) (v : testing.fuzzState) (deps' : testing.testDeps) :
+noncomputable instance fuzzState_access_store_deps (l : Loc) (v : testing.fuzzState) (deps' : _root_.Perennial.testing.testDeps) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef testing.fuzzState go!"deps" l) v.deps' (DFrac.own 1))
       (typedPointsto (structFieldRef testing.fuzzState go!"deps" l) deps' (DFrac.own 1))
@@ -839,7 +839,7 @@ noncomputable instance fuzzState_access_load_mode (l : Loc) (v : testing.fuzzSta
  by
   solve_pointsto_access_struct
 
-noncomputable instance fuzzState_access_store_mode (l : Loc) (v : testing.fuzzState) (mode' : testing.fuzzMode) :
+noncomputable instance fuzzState_access_store_mode (l : Loc) (v : testing.fuzzState) (mode' : _root_.Perennial.testing.fuzzMode) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef testing.fuzzState go!"mode" l) v.mode' (DFrac.own 1))
       (typedPointsto (structFieldRef testing.fuzzState go!"mode" l) mode' (DFrac.own 1))
@@ -883,7 +883,7 @@ noncomputable instance matcher_access_load_filter (l : Loc) (v : testing.matcher
  by
   solve_pointsto_access_struct
 
-noncomputable instance matcher_access_store_filter (l : Loc) (v : testing.matcher) (filter' : testing.filterMatch) :
+noncomputable instance matcher_access_store_filter (l : Loc) (v : testing.matcher) (filter' : _root_.Perennial.testing.filterMatch) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef testing.matcher go!"filter" l) v.filter' (DFrac.own 1))
       (typedPointsto (structFieldRef testing.matcher go!"filter" l) filter' (DFrac.own 1))
@@ -899,7 +899,7 @@ noncomputable instance matcher_access_load_skip (l : Loc) (v : testing.matcher) 
  by
   solve_pointsto_access_struct
 
-noncomputable instance matcher_access_store_skip (l : Loc) (v : testing.matcher) (skip' : testing.filterMatch) :
+noncomputable instance matcher_access_store_skip (l : Loc) (v : testing.matcher) (skip' : _root_.Perennial.testing.filterMatch) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef testing.matcher go!"skip" l) v.skip' (DFrac.own 1))
       (typedPointsto (structFieldRef testing.matcher go!"skip" l) skip' (DFrac.own 1))
@@ -995,7 +995,7 @@ noncomputable instance M_access_load_deps (l : Loc) (v : testing.M) (dq : DFrac)
  by
   solve_pointsto_access_struct
 
-noncomputable instance M_access_store_deps (l : Loc) (v : testing.M) (deps' : testing.testDeps) :
+noncomputable instance M_access_store_deps (l : Loc) (v : testing.M) (deps' : _root_.Perennial.testing.testDeps) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef testing.M go!"deps" l) v.deps' (DFrac.own 1))
       (typedPointsto (structFieldRef testing.M go!"deps" l) deps' (DFrac.own 1))
