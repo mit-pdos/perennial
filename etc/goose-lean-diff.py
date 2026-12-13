@@ -81,7 +81,7 @@ def code_files(code_root, pkg_path):
     return out
 
 
-def lean_outputs(mods, lake, env, batch):
+def lean_outputs(mods, lake, env, batch, prefix="Perennial.GoSource"):
     """Lean goose's file for each export: {pkg path: {"file": text, "fail": [(name, why)]}}."""
     out = {}
     for i in range(0, len(mods), batch):
@@ -92,14 +92,15 @@ def lean_outputs(mods, lake, env, batch):
         for m in part:
             lines += [
                 "#eval show IO Unit from do",
-                f"  let src := {m}.pkg",
+                f"  let src := Perennial.GoSource.{m[len(prefix) + 1:]}.pkg",
                 "  let r := translateFile src",
                 '  IO.println s!"@@PKG\\t{src.path}"',
                 '  for (n, e) in r.failures do IO.println s!"@@FAIL\\t{n}\\t{(e.replace "\\n" " ")}"',
-                '  IO.println "@@FILE"',
-                "  IO.print r.pkg.file",
-                '  IO.println ""',
-                '  IO.println "@@END"',
+                "  for (name, text) in r.pkg.files do",
+                '    IO.println s!"@@FILE\t{name}"',
+                "    IO.print text",
+                '    IO.println ""',
+                '    IO.println "@@END"',
             ]
         d = path.join(ROOT, ".goose-lean-diff")
         os.makedirs(d, exist_ok=True)
@@ -118,16 +119,17 @@ def lean_outputs(mods, lake, env, batch):
         for line in r.stdout.split("\n"):
             if buf is not None:
                 if line == "@@END":
-                    cur["file"] = "\n".join(buf)
+                    cur["files"][fname] = "\n".join(buf)
                     buf = None
                 else:
                     buf.append(line)
             elif line.startswith("@@PKG\t"):
-                cur = out[line.split("\t", 1)[1]] = {"fail": [], "file": None}
+                cur = out[line.split("\t", 1)[1]] = {"fail": [], "files": {}}
             elif line.startswith("@@FAIL\t"):
                 _, n, e = (line.split("\t", 2) + [""])[:3]
                 cur["fail"].append((n, e))
-            elif line == "@@FILE":
+            elif line.startswith("@@FILE"):
+                fname = line[len("@@FILE\t"):] if "\t" in line else ""
                 buf = []
         if r.returncode != 0:
             print(f"warning: lean exited {r.returncode} on {script}:\n{r.stderr[-2000:]}", file=sys.stderr)
@@ -208,7 +210,7 @@ def main():
                            cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
     if r.returncode != 0:
         sys.exit("lake build failed: see .goose-lean-diff.build.log")
-    pkgs = lean_outputs(mods, lake, env, args.batch)
+    pkgs = lean_outputs(mods, lake, env, args.batch, args.module_prefix)
 
     totals = collections.Counter()
     reasons = collections.Counter()
@@ -217,19 +219,19 @@ def main():
         go_files = code_files(args.code_root, p)
         if not go_files:
             continue  # not a package the Go translator translates
-        lean = pkgs[p]["file"] or ""
-        dump = path.join(ROOT, ".goose-lean-diff", "out", go_ident_path(p) + ".lean")
-        os.makedirs(path.dirname(dump), exist_ok=True)
-        with open(dump, "w") as f:
-            f.write(lean)
-        go = go_files.get("", "")
+        lean_files = pkgs[p]["files"]
+        for name, text in lean_files.items():
+            dump = path.join(ROOT, ".goose-lean-diff", "out", go_ident_path(p) + (("/" + name) if name else "") + ".lean")
+            os.makedirs(path.dirname(dump), exist_ok=True)
+            with open(dump, "w") as f:
+                f.write(text)
         chunked = len(go_files) > 1
         st = collections.Counter()
-        if lean == go and not chunked:
+        if lean_files == go_files:
             st["identical"] = 1
         else:
             gd = decls_of("\n".join(go_files[k] for k in sorted(go_files)))
-            ld = decls_of(lean)
+            ld = decls_of("\n".join(lean_files[k] for k in sorted(lean_files)))
             for k, text in gd.items():
                 kind = kind_of(k[0], k[1], text)
                 if k in ld and ld[k] == text:
