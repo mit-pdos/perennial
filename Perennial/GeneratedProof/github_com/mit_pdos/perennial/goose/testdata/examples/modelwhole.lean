@@ -85,7 +85,7 @@ noncomputable instance W_access_load_counter (l : Loc) (v : github_com.mit_pdos.
  by
   solve_pointsto_access_struct
 
-noncomputable instance W_access_store_counter (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.modelwhole.W) (counter' : github_com.mit_pdos.perennial.goose.testdata.examples.modelwhole.counter) :
+noncomputable instance W_access_store_counter (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.modelwhole.W) (counter' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.modelwhole.counter) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.modelwhole.W go!"counter" l) v.counter' (DFrac.own 1))
       (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.modelwhole.W go!"counter" l) counter' (DFrac.own 1))

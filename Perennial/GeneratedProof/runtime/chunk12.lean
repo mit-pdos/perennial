@@ -55,7 +55,7 @@ noncomputable instance semaRoot_access_load_lock (l : Loc) (v : runtime.semaRoot
  by
   solve_pointsto_access_struct
 
-noncomputable instance semaRoot_access_store_lock (l : Loc) (v : runtime.semaRoot) (lock' : runtime.mutex) :
+noncomputable instance semaRoot_access_store_lock (l : Loc) (v : runtime.semaRoot) (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.semaRoot go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.semaRoot go!"lock" l) lock' (DFrac.own 1))
@@ -163,7 +163,7 @@ noncomputable instance notifyList_access_load_lock (l : Loc) (v : runtime.notify
  by
   solve_pointsto_access_struct
 
-noncomputable instance notifyList_access_store_lock (l : Loc) (v : runtime.notifyList) (lock' : runtime.mutex) :
+noncomputable instance notifyList_access_store_lock (l : Loc) (v : runtime.notifyList) (lock' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.notifyList go!"lock" l) v.lock' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.notifyList go!"lock" l) lock' (DFrac.own 1))
@@ -253,7 +253,7 @@ noncomputable instance stackpoolItem_access_load_mu (l : Loc) (v : runtime.stack
  by
   solve_pointsto_access_struct
 
-noncomputable instance stackpoolItem_access_store_mu (l : Loc) (v : runtime.stackpoolItem) (mu' : runtime.mutex) :
+noncomputable instance stackpoolItem_access_store_mu (l : Loc) (v : runtime.stackpoolItem) (mu' : _root_.Perennial.runtime.mutex) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.stackpoolItem go!"mu" l) v.mu' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.stackpoolItem go!"mu" l) mu' (DFrac.own 1))
@@ -269,7 +269,7 @@ noncomputable instance stackpoolItem_access_load_span (l : Loc) (v : runtime.sta
  by
   solve_pointsto_access_struct
 
-noncomputable instance stackpoolItem_access_store_span (l : Loc) (v : runtime.stackpoolItem) (span' : runtime.mSpanList) :
+noncomputable instance stackpoolItem_access_store_span (l : Loc) (v : runtime.stackpoolItem) (span' : _root_.Perennial.runtime.mSpanList) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.stackpoolItem go!"span" l) v.span' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.stackpoolItem go!"span" l) span' (DFrac.own 1))

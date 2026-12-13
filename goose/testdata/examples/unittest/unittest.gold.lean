@@ -7602,7 +7602,7 @@ attribute [instance] assignWide.TypeAssumptions.underlying
 structure assignS [GooseExts] where
   mk ::
   a' : GoInterface
-  b' : assignNarrow
+  b' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.assignNarrow
 
 noncomputable instance assignS.zero_val [GooseExts] : ZeroVal assignS :=
   ⟨assignS.mk zeroValDef zeroValDef⟩
@@ -7627,7 +7627,7 @@ class assignS.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [Go
   get_a : ∀ (x : assignS), go.IsGoStepPureDetTagged under (StructFieldGet assignS.underlying go!"a") #x (Val #(x.a'))
   set_a : ∀ (x : assignS) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet assignS.underlying go!"a") (PairV #x #y) (Val #(({ x with a' := y } : assignS)))
   get_b : ∀ (x : assignS), go.IsGoStepPureDetTagged under (StructFieldGet assignS.underlying go!"b") #x (Val #(x.b'))
-  set_b : ∀ (x : assignS) (y : assignNarrow), go.IsGoStepPureDetTagged under (StructFieldSet assignS.underlying go!"b") (PairV #x #y) (Val #(({ x with b' := y } : assignS)))
+  set_b : ∀ (x : assignS) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.assignNarrow), go.IsGoStepPureDetTagged under (StructFieldSet assignS.underlying go!"b") (PairV #x #y) (Val #(({ x with b' := y } : assignS)))
   method_set : go.MethodSetIs assignS.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType assignS.ty) []
 

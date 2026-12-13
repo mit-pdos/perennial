@@ -8851,10 +8851,10 @@ attribute [instance] buffer.TypeAssumptions.underlying
 
 structure pp [GooseExts] where
   mk ::
-  buf' : buffer
+  buf' : _root_.Perennial.fmt.buffer
   arg' : GoInterface
   value' : _root_.Perennial.reflect.Value
-  fmt' : fmt
+  fmt' : _root_.Perennial.fmt.fmt
   reordered' : Bool
   goodArgNum' : Bool
   panicking' : Bool
@@ -8891,13 +8891,13 @@ class pp.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSeman
   type_repr : go.TypeReprUnderlying pp.underlying pp
   underlying : go.UnderlyingDirectedEq pp.ty pp.underlying
   get_buf : ∀ (x : pp), go.IsGoStepPureDetTagged under (StructFieldGet pp.underlying go!"buf") #x (Val #(x.buf'))
-  set_buf : ∀ (x : pp) (y : buffer), go.IsGoStepPureDetTagged under (StructFieldSet pp.underlying go!"buf") (PairV #x #y) (Val #(({ x with buf' := y } : pp)))
+  set_buf : ∀ (x : pp) (y : _root_.Perennial.fmt.buffer), go.IsGoStepPureDetTagged under (StructFieldSet pp.underlying go!"buf") (PairV #x #y) (Val #(({ x with buf' := y } : pp)))
   get_arg : ∀ (x : pp), go.IsGoStepPureDetTagged under (StructFieldGet pp.underlying go!"arg") #x (Val #(x.arg'))
   set_arg : ∀ (x : pp) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet pp.underlying go!"arg") (PairV #x #y) (Val #(({ x with arg' := y } : pp)))
   get_value : ∀ (x : pp), go.IsGoStepPureDetTagged under (StructFieldGet pp.underlying go!"value") #x (Val #(x.value'))
   set_value : ∀ (x : pp) (y : _root_.Perennial.reflect.Value), go.IsGoStepPureDetTagged under (StructFieldSet pp.underlying go!"value") (PairV #x #y) (Val #(({ x with value' := y } : pp)))
   get_fmt : ∀ (x : pp), go.IsGoStepPureDetTagged under (StructFieldGet pp.underlying go!"fmt") #x (Val #(x.fmt'))
-  set_fmt : ∀ (x : pp) (y : fmt), go.IsGoStepPureDetTagged under (StructFieldSet pp.underlying go!"fmt") (PairV #x #y) (Val #(({ x with fmt' := y } : pp)))
+  set_fmt : ∀ (x : pp) (y : _root_.Perennial.fmt.fmt), go.IsGoStepPureDetTagged under (StructFieldSet pp.underlying go!"fmt") (PairV #x #y) (Val #(({ x with fmt' := y } : pp)))
   get_reordered : ∀ (x : pp), go.IsGoStepPureDetTagged under (StructFieldGet pp.underlying go!"reordered") #x (Val #(x.reordered'))
   set_reordered : ∀ (x : pp) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet pp.underlying go!"reordered") (PairV #x #y) (Val #(({ x with reordered' := y } : pp)))
   get_goodArgNum : ∀ (x : pp), go.IsGoStepPureDetTagged under (StructFieldGet pp.underlying go!"goodArgNum") #x (Val #(x.goodArgNum'))

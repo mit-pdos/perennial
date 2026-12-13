@@ -109,7 +109,7 @@ noncomputable instance assignS_access_load_b (l : Loc) (v : github_com.mit_pdos.
  by
   solve_pointsto_access_struct
 
-noncomputable instance assignS_access_store_b (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.assignS) (b' : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.assignNarrow) :
+noncomputable instance assignS_access_store_b (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.assignS) (b' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.assignNarrow) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.assignS go!"b" l) v.b' (DFrac.own 1))
       (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.assignS go!"b" l) b' (DFrac.own 1))

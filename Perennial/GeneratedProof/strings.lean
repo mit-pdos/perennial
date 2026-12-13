@@ -201,7 +201,7 @@ noncomputable instance Replacer_access_load_r (l : Loc) (v : strings.Replacer) (
  by
   solve_pointsto_access_struct
 
-noncomputable instance Replacer_access_store_r (l : Loc) (v : strings.Replacer) (r' : strings.replacer) :
+noncomputable instance Replacer_access_store_r (l : Loc) (v : strings.Replacer) (r' : _root_.Perennial.strings.replacer) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef strings.Replacer go!"r" l) v.r' (DFrac.own 1))
       (typedPointsto (structFieldRef strings.Replacer go!"r" l) r' (DFrac.own 1))

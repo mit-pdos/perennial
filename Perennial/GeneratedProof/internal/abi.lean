@@ -445,7 +445,7 @@ noncomputable instance Type'_access_load_TFlag (l : Loc) (v : internal.abi.Type'
  by
   solve_pointsto_access_struct
 
-noncomputable instance Type'_access_store_TFlag (l : Loc) (v : internal.abi.Type') (TFlag' : internal.abi.TFlag) :
+noncomputable instance Type'_access_store_TFlag (l : Loc) (v : internal.abi.Type') (TFlag' : _root_.Perennial.internal.abi.TFlag) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef internal.abi.Type' go!"TFlag" l) v.TFlag' (DFrac.own 1))
       (typedPointsto (structFieldRef internal.abi.Type' go!"TFlag" l) TFlag' (DFrac.own 1))
@@ -493,7 +493,7 @@ noncomputable instance Type'_access_load_Kind_ (l : Loc) (v : internal.abi.Type'
  by
   solve_pointsto_access_struct
 
-noncomputable instance Type'_access_store_Kind_ (l : Loc) (v : internal.abi.Type') (Kind_' : internal.abi.Kind) :
+noncomputable instance Type'_access_store_Kind_ (l : Loc) (v : internal.abi.Type') (Kind_' : _root_.Perennial.internal.abi.Kind) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef internal.abi.Type' go!"Kind_" l) v.Kind_' (DFrac.own 1))
       (typedPointsto (structFieldRef internal.abi.Type' go!"Kind_" l) Kind_' (DFrac.own 1))
@@ -541,7 +541,7 @@ noncomputable instance Type'_access_load_Str (l : Loc) (v : internal.abi.Type') 
  by
   solve_pointsto_access_struct
 
-noncomputable instance Type'_access_store_Str (l : Loc) (v : internal.abi.Type') (Str' : internal.abi.NameOff) :
+noncomputable instance Type'_access_store_Str (l : Loc) (v : internal.abi.Type') (Str' : _root_.Perennial.internal.abi.NameOff) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef internal.abi.Type' go!"Str" l) v.Str' (DFrac.own 1))
       (typedPointsto (structFieldRef internal.abi.Type' go!"Str" l) Str' (DFrac.own 1))
@@ -557,7 +557,7 @@ noncomputable instance Type'_access_load_PtrToThis (l : Loc) (v : internal.abi.T
  by
   solve_pointsto_access_struct
 
-noncomputable instance Type'_access_store_PtrToThis (l : Loc) (v : internal.abi.Type') (PtrToThis' : internal.abi.TypeOff) :
+noncomputable instance Type'_access_store_PtrToThis (l : Loc) (v : internal.abi.Type') (PtrToThis' : _root_.Perennial.internal.abi.TypeOff) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef internal.abi.Type' go!"PtrToThis" l) v.PtrToThis' (DFrac.own 1))
       (typedPointsto (structFieldRef internal.abi.Type' go!"PtrToThis" l) PtrToThis' (DFrac.own 1))

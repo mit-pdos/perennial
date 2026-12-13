@@ -101,7 +101,7 @@ noncomputable instance ConnectRet_access_load_Connection (l : Loc) (v : github_c
  by
   solve_pointsto_access_struct
 
-noncomputable instance ConnectRet_access_store_Connection (l : Loc) (v : github_com.mit_pdos.gokv.grove_ffi.ConnectRet) (Connection' : github_com.mit_pdos.gokv.grove_ffi.Connection) :
+noncomputable instance ConnectRet_access_store_Connection (l : Loc) (v : github_com.mit_pdos.gokv.grove_ffi.ConnectRet) (Connection' : _root_.Perennial.github_com.mit_pdos.gokv.grove_ffi.Connection) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef github_com.mit_pdos.gokv.grove_ffi.ConnectRet go!"Connection" l) v.Connection' (DFrac.own 1))
       (typedPointsto (structFieldRef github_com.mit_pdos.gokv.grove_ffi.ConnectRet go!"Connection" l) Connection' (DFrac.own 1))

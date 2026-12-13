@@ -122,7 +122,7 @@ noncomputable instance Value_access_load_flag (l : Loc) (v : internal.reflectlit
  by
   solve_pointsto_access_struct
 
-noncomputable instance Value_access_store_flag (l : Loc) (v : internal.reflectlite.Value) (flag' : internal.reflectlite.flag) :
+noncomputable instance Value_access_store_flag (l : Loc) (v : internal.reflectlite.Value) (flag' : _root_.Perennial.internal.reflectlite.flag) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef internal.reflectlite.Value go!"flag" l) v.flag' (DFrac.own 1))
       (typedPointsto (structFieldRef internal.reflectlite.Value go!"flag" l) flag' (DFrac.own 1))

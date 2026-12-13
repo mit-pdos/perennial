@@ -461,7 +461,7 @@ noncomputable instance pp_access_load_buf (l : Loc) (v : fmt.pp) (dq : DFrac) :
  by
   solve_pointsto_access_struct
 
-noncomputable instance pp_access_store_buf (l : Loc) (v : fmt.pp) (buf' : fmt.buffer) :
+noncomputable instance pp_access_store_buf (l : Loc) (v : fmt.pp) (buf' : _root_.Perennial.fmt.buffer) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef fmt.pp go!"buf" l) v.buf' (DFrac.own 1))
       (typedPointsto (structFieldRef fmt.pp go!"buf" l) buf' (DFrac.own 1))
@@ -509,7 +509,7 @@ noncomputable instance pp_access_load_fmt (l : Loc) (v : fmt.pp) (dq : DFrac) :
  by
   solve_pointsto_access_struct
 
-noncomputable instance pp_access_store_fmt (l : Loc) (v : fmt.pp) (fmt' : fmt.fmt) :
+noncomputable instance pp_access_store_fmt (l : Loc) (v : fmt.pp) (fmt' : _root_.Perennial.fmt.fmt) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef fmt.pp go!"fmt" l) v.fmt' (DFrac.own 1))
       (typedPointsto (structFieldRef fmt.pp go!"fmt" l) fmt' (DFrac.own 1))
