@@ -46,6 +46,12 @@ inductive GoType where
   /-- `t`, which goose writes as the name `name`, an abbreviation of it (`go.untypedBool`
   for `go.bool`): it denotes `t`, and keeps goose's spelling for printing. -/
   | alias (name : String) (t : GoType)
+  /-- The alias `"<pkg path>.<Name>"` applied to `args`, of `t`: it denotes `t`, and goose
+  writes it by name (its descriptor `A.ty`, which the generated code defines to be `t`). -/
+  | aliasNamed (name : String) (args : List GoType) (t : GoType)
+  /-- The unnamed struct type `t` (with fields), which goose writes as its structure's
+  `<name>.underlying` applied to the type parameters it mentions: it denotes `t`. -/
+  | anonStruct (name : String) (params : List GoType) (t : GoType)
 
 inductive FieldDecl where
   | field (name : String) (type : GoType) (tag : String)
@@ -147,6 +153,10 @@ inductive Prim where
   | mapLookup1 (k v : GoType)
   | mapLookup2 (k v : GoType)
   | mapInsert (k : GoType)
+  /-- `go.GlobalAlloc x t`: `x` is the variable's full name, `"<pkg path>.<name>"`. -/
+  | globalAlloc (x : String) (t : GoType)
+  /-- `package.init pkg_id.<path>` -/
+  | packageInit (path : String)
 
 mutual
 /-- GooseLang `Expr` (`recE` is `Rec`). -/
@@ -164,6 +174,12 @@ inductive Expr where
   | litValue (l : List KeyedElement)
   /-- `SelectStmtClauses default clauses`, the operand of `SelectStmt` -/
   | selectClauses (dflt : Option Expr) (clauses : List CommClause)
+  /-- `Let x e1 e2` (`LetExpr`; `Seq e1 e2` if `x` is anonymous), which is `App (Lam x e2) e1`:
+  goose writes a `let` so, and the application of a function literal as `App`. -/
+  | let_ (x : Binder) (e1 e2 : Expr)
+  /-- `(let x := v; e)`, a Lean `let` of a function's constant `x` (`TermLetExpr`), whose uses
+  in `e` goose writes as its value: it denotes `e`. -/
+  | termLet (x : String) (v : Val) (e : Expr)
 
 /-- `keyed_element` -/
 inductive KeyedElement where
@@ -197,6 +213,12 @@ inductive Val where
   | prim (p : Prim)
   | recV (f x : Binder) (e : Expr)
   | untypedNil
+  /-- A declaration of the generated code other than a function's name, by goose's name for
+  it (`X'init`, `_root_.Perennial.<pkg>.initialize'`): only in a package's `initialize'`. -/
+  | global (name : String)
+  /-- The constant `name` of the package or the function (`termIdent`), whose value is `v`: it
+  denotes `v`, and goose writes it by name. -/
+  | constRef (name : String) (v : Val)
 end
 
 instance : Inhabited Expr := ⟨.val (.lit .unit)⟩
@@ -206,7 +228,6 @@ instance : Inhabited GoType := ⟨.basic "bool"⟩
 /-! The derived forms of `Perennial/GooseLang/Lang.lean`, which denote the same terms. -/
 
 abbrev Expr.lam (x : Binder) (e : Expr) : Expr := .recE .anon x e
-abbrev Expr.let_ (x : Binder) (e1 e2 : Expr) : Expr := .app (.lam x e2) e1
 abbrev Expr.seq (e1 e2 : Expr) : Expr := .let_ .anon e1 e2
 abbrev Val.lamV (x : Binder) (e : Expr) : Val := .recV .anon x e
 
@@ -230,14 +251,36 @@ structure Import where
   path : String
   name : String
 
-/-- The translation of a Go package. So far: its imports and its translated functions; its
-initialization is that of its imports (`initPackage`, `Perennial/Goose/Denote.lean`). -/
+/-- A declaration of the generated file (goose's `glang.Decl`), as it prints it
+(`Perennial/Goose/File.lean`). -/
+inductive Decl where
+  /-- `ConstDecl` of a `GoString`: the name of a function or package variable. -/
+  | goString (comment name value : String)
+  /-- `ConstDecl` of a `val`: a package constant. -/
+  | constVal (comment name : String) (v : Val)
+  /-- `FuncDecl`: `<name>` (`F.impl`, `T.M.impl`, `initialize'`), its type parameters' names
+  (`T#tp`), and its value. -/
+  | func (comment name : String) (typeParams : List String) (impl : Val)
+  /-- `AxiomDecl`: `opaque <name> ... : <ty>` -/
+  | axiom_ (name ty : String)
+  /-- A declaration goose writes as text (`VerbatimDecl`). -/
+  | verbatim (s : String)
+
+/-- The translation of a Go package. `funcs` are its translated functions; `decls` the
+declarations of its generated file, in order. -/
 structure Package where
   path : String
   name : String := ""
   /-- The imported packages, in the order goose initializes them (last first). -/
   imports : List Import := []
   funcs : List Func
+  decls : List Decl := []
+  /-- `[bootstrap]`'s prelude modules, if the package is bootstrapped. -/
+  bootstrap : Option (List String) := none
+  /-- The goose config trusts some declarations: the file imports the package's `TrustedCode`. -/
+  trusted : Bool := false
+  /-- goose's `-lean-root` mappings. -/
+  leanRoots : List (String × String) := []
 
 def Package.func? (p : Package) (name : String) : Option Func :=
   p.funcs.find? (·.name == name)

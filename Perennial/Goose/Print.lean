@@ -13,6 +13,7 @@ function, which makes the two translators' outputs comparable as text
 module
 
 public import Perennial.Goose.Out
+public import Perennial.Goose.Naming
 
 @[expose] public section
 
@@ -21,17 +22,12 @@ set_option autoImplicit false
 namespace Perennial.Goose.Out
 
 /-- `LeanRawString` -/
-def quote (s : String) : String := Id.run do
-  let mut b := "\""
-  for c in s.toList do
-    b := b ++ match c with
-      | '\\' => "\\\\" | '"' => "\\\"" | '\n' => "\\n" | '\t' => "\\t" | '\r' => "\\r"
-      | c => c.toString
-  b ++ "\""
+def quote (s : String) : String := Naming.rawString s
 
 /-- `isAtomic` -/
 def isAtomic (s : String) : Bool :=
   !s.any (fun c => c == ' ' || c == '\n' || c == '\t') ||
+  (s.startsWith "go!\"" && (s.toList.filter (· == '"')).length == 2 && s.endsWith "\"") ||
   (s.startsWith "(" && s.endsWith ")" && balanced s) ||
   (s.startsWith "[" && s.endsWith "]" && balanced s) ||
   (s.startsWith "#(" && isAtomic' (s.drop 1).toString)
@@ -63,6 +59,10 @@ def lparen (s : String) : String := if isAtomic s then s else "(" ++ s ++ ")"
 def lapp (f : String) (args : List String) : String :=
   "(" ++ " ".intercalate (lparen f :: args.map lparen) ++ ")"
 
+/-- `eLetLike head args body`: `head` applied to `args`, and `body` on a new line. -/
+def letLike (head : String) (args : List String) (body : String) : String :=
+  "(" ++ " ".intercalate (head :: args.map lparen) ++ "\n" ++ lparen body ++ ")"
+
 /-- `glang.TypeParamName`: the Lean binder of the `i`th type parameter `p`. -/
 def typeParamName (p : String) (i : Nat) : String :=
   if p == "_" then s!"_#tp{i}" else p ++ "#tp"
@@ -78,6 +78,8 @@ def ChanDir.toLean : ChanDir → String
 /-- The name goose writes for a predeclared type. -/
 def basicName (n : String) : Option String :=
   match n with
+  | "deferType" => some "deferType"
+  | "unsafe.Pointer" => some "«unsafe».Pointer"
   | "untyped int" => some "go.untypedInt"
   | "untyped float" => some "go.untypedFloat"
   | "untyped nil" => some "go.untypedNil"
@@ -86,7 +88,7 @@ def basicName (n : String) : Option String :=
   | "untyped rune" => some "go.untypedRune"
   | "bool" | "int" | "int8" | "int16" | "int32" | "int64" | "uint" | "uint8" | "uint16"
   | "uint32" | "uint64" | "uintptr" | "float32" | "float64" | "complex64" | "complex128"
-  | "string" => some ("go." ++ n)
+  | "string" | "byte" | "rune" | "any" | "error" | "comparable" => some ("go." ++ n)
   | _ => none
 
 /-- How printed code refers to declarations: by Lean name where goose declares one (a
@@ -112,7 +114,7 @@ def GoType.toLean : GoType → String
     | none => lapp "go.GoType.Named" [goStrLit n, listLit (GoType.toLeanList args)]
   | .tparam i => "«" ++ typeParamName (tparams.getD i "_") i ++ "»"
   | .array n e => lapp "go.GoType.ArrayType" [toString n, GoType.toLean e]
-  | .struct fs => lapp "go.GoType.StructType" [listLit (FieldDecl.toLeanList fs)]
+  | .struct fs => lapp "go.GoType.StructType" ["[" ++ ",\n".intercalate (FieldDecl.toLeanList fs) ++ "]"]
   | .pointer e => lapp "go.GoType.PointerType" [GoType.toLean e]
   | .func s => lapp "go.GoType.FunctionType" [Signature.toLean s]
   | .interface es => lapp "go.GoType.InterfaceType" [listLit (InterfaceElem.toLeanList es)]
@@ -120,6 +122,14 @@ def GoType.toLean : GoType → String
   | .map k e => lapp "go.GoType.MapType" [GoType.toLean k, GoType.toLean e]
   | .chan d e => lapp "go.GoType.ChannelType" [d.toLean, GoType.toLean e]
   | .alias n t => (basicName n).getD (GoType.toLean t)
+  | .anonStruct n [] _ => Naming.leanIdent (n ++ "'underlying")
+  | .anonStruct n ps _ => lapp (Naming.leanIdent (n ++ "'underlying")) (GoType.toLeanList ps)
+  | .aliasNamed n [] t => match nm.type n with
+    | some d => d
+    | none => GoType.toLean t
+  | .aliasNamed n args t => match nm.type n with
+    | some d => lapp d (GoType.toLeanList args)
+    | none => GoType.toLean t
 def GoType.toLeanList : List GoType → List String
   | [] => []
   | t :: ts => GoType.toLean t :: GoType.toLeanList ts
@@ -179,9 +189,9 @@ def Lit.toLean : Lit → String
   | .int z => s!"#({z} : Int)"
   | .str bs => let s := bytesLit bs; if s.startsWith "(" then "#" ++ s else "#(" ++ s ++ ")"
   | .rat n d => s!"#(mkRat ({n} : Int) {d})"
-  | .name s => "#" ++ goStrLit s
+  | .name s => "#(" ++ goStrLit s ++ ")"
   | .sliceNil => "#slice.nil"
-  | .interfaceNil => "#interface.nil"
+  | .interfaceNil => "#GoInterface.nil"
 
 def Instr.toLean : Instr → String
   | .goOp o t => lapp "GoOp" [o.toLean, t.toLean tparams nm]
@@ -211,6 +221,8 @@ def Prim.toLean : Prim → String
   | .doReturn => "doReturn" | .doFor => "doFor" | .doBreak => "doBreak"
   | .doContinue => "doContinue"
   | .shiftCount t => lapp "go.shiftCount" [t.toLean tparams nm]
+  | .globalAlloc x t => lapp "go.GlobalAlloc" [(nm.func x).getD (goStrLit x), t.toLean tparams nm]
+  | .packageInit p => lapp "package.init" [Naming.pkgId p]
   | .wrapDefer => "wrapDefer" | .wrapDeferRecover => "wrapDeferRecover"
   | .recoverPanic => "recoverPanic" | .catchBreak => "catchBreak" | .catchLabel => "catchLabel"
   | .doBreakTo => "doBreakTo" | .doContinueTo => "doContinueTo"
@@ -228,23 +240,51 @@ def Prim.toLean : Prim → String
   | .mapLookup2 k v => lapp "map.lookup2" [k.toLean tparams nm, v.toLean tparams nm]
   | .mapInsert k => lapp "map.insert" [k.toLean tparams nm]
 
+/-- Whether goose's printer writes the application of `f` with its argument on a new line
+(`eLetLike "App"`): the statement forms `exceptionDo e`, `doExecute e`, `doReturn e`,
+`wrapDefer e`, `recoverPanic e`, `exceptionSeq k e`, `doFor c b p` and the `forRange`s. -/
+def breaksApp : Expr → Bool
+  | .val (.prim p) => match p with
+    | .exceptionDo | .recoverPanic | .wrapDefer | .wrapDeferRecover | .doReturn | .doExecute
+    | .arrayForRangeIndex _ => true
+    | _ => false
+  | .app (.val (.prim p)) _ => match p with
+    | .exceptionSeq | .sliceForRange _ | .arrayForRange _ _ | .arrayForRangePtr _ _
+    | .stringForRange | .chanForRange _ | .funcForRange _ | .mapForRange _ _ => true
+    | _ => false
+  | .app (.app (.val (.prim .doFor)) _) _ => true
+  | _ => false
+
+/-- `e` is `Val #b` -/
+def isBoolVal (b : Bool) : Expr → Bool
+  | .val (.lit (.bool c)) => b == c
+  | _ => false
+
 mutual
 def Expr.toLean : Expr → String
   | .val v => lapp "Val" [Val.toLean v]
   | .var x => lapp "Var" [quote x]
-  | .app (.recE .anon .anon e2) e1 => lapp "Seq" [Expr.toLean e1, Expr.toLean e2]
-  | .app (.recE .anon x e2) e1 => lapp "Let" [x.toLean, Expr.toLean e1, Expr.toLean e2]
-  | .recE .anon x e => lapp "Lam" [x.toLean, Expr.toLean e]
+  | .let_ .anon e1 e2 => letLike "Seq" [Expr.toLean e1] (Expr.toLean e2)
+  | .let_ x e1 e2 => letLike "Let" [x.toLean, Expr.toLean e1] (Expr.toLean e2)
+  | .recE .anon x e => letLike "Lam" [x.toLean] (Expr.toLean e)
   | .recE f x e => lapp "Rec" [f.toLean, x.toLean, Expr.toLean e]
-  | .app e1 e2 => lapp "App" [Expr.toLean e1, Expr.toLean e2]
-  | .ite c e1 e2 => lapp "If" [Expr.toLean c, Expr.toLean e1, Expr.toLean e2]
+  | .app e1 e2 =>
+    if breaksApp e1 then letLike "App" [Expr.toLean e1] (Expr.toLean e2)
+    else lapp "App" [Expr.toLean e1, Expr.toLean e2]
+  | .ite c e1 e2 =>
+    -- `&&` and `||` (`BinaryExpr`) are on one line, an `if` statement (`IfExpr`) on three
+    if isBoolVal false e2 || isBoolVal true e1 then
+      lapp "If" [Expr.toLean c, Expr.toLean e1, Expr.toLean e2]
+    else "(If " ++ lparen (Expr.toLean c) ++ "\n" ++ lparen (Expr.toLean e1) ++ "\n" ++
+      lparen (Expr.toLean e2) ++ ")"
   | .pair e1 e2 => lapp "Pair" [Expr.toLean e1, Expr.toLean e2]
   | .fst e => lapp "Fst" [Expr.toLean e]
   | .snd e => lapp "Snd" [Expr.toLean e]
-  | .fork e => lapp "Fork" [Expr.toLean e]
+  | .fork e => letLike "Fork" [] (Expr.toLean e)
   | .litValue l => lapp "LiteralValue" [listLit (KeyedElement.toLeanList l)]
   | .selectClauses d cs => lapp "SelectStmtClauses"
-    [Expr.toLeanOpt d, listLit (CommClause.toLeanList cs)]
+    [Expr.toLeanOpt d, "[" ++ ",\n".intercalate (CommClause.toLeanList cs) ++ "]"]
+  | .termLet x v e => "(let " ++ Naming.leanIdent x ++ " := " ++ Val.toLean v ++ ";\n" ++ Expr.toLean e ++ ")"
 def Expr.toLeanOpt : Option Expr → String
   | none => "none"
   | some e => lapp "some" [Expr.toLean e]
@@ -252,7 +292,7 @@ def KeyedElement.toLeanList : List KeyedElement → List String
   | [] => []
   | .mk k v :: es => lapp "KeyedElement" [Key.toLeanOpt k, Element.toLean v] :: KeyedElement.toLeanList es
 def Key.toLeanOpt : Option Key → String
-  | none => "None"
+  | none => "none"
   | some (.field f) => lapp "some" [lapp "KeyField" [goStrLit f]]
   | some (.integer i) => lapp "some" [lapp "KeyInteger" [zLit i]]
   | some (.expression t e) => lapp "some" [lapp "KeyExpression" [t.toLean tparams nm, Expr.toLean e]]
@@ -272,9 +312,11 @@ def Val.toLean : Val → String
   | .lit l => l.toLean
   | .instr i => lapp "GoInstruction" [i.toLean tparams nm]
   | .prim p => p.toLean tparams nm
-  | .recV .anon x e => lapp "LamV" [x.toLean, Expr.toLean e]
+  | .recV .anon x e => letLike "LamV" [x.toLean] (Expr.toLean e)
   | .recV f x e => lapp "RecV" [f.toLean, x.toLean, Expr.toLean e]
   | .untypedNil => "UntypedNil"
+  | .global n => Naming.leanIdent n
+  | .constRef n _ => Naming.leanIdent n
 end
 
 end

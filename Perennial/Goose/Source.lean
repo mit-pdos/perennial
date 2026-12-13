@@ -42,6 +42,8 @@ def GoType.source : GoType → Format
   | .map k e => ctor "map" [GoType.source k, GoType.source e]
   | .chan d e => ctor "chan" [d.source, GoType.source e]
   | .alias n t => ctor "alias" [fStr n, GoType.source t]
+  | .aliasNamed n as t => ctor "aliasNamed" [fStr n, fList (GoType.sourceList as), GoType.source t]
+  | .anonStruct n ps t => ctor "anonStruct" [fStr n, fList (GoType.sourceList ps), GoType.source t]
 def GoType.sourceList : List GoType → List Format
   | [] => []
   | t :: ts => GoType.source t :: GoType.sourceList ts
@@ -130,6 +132,8 @@ def Prim.source : Prim → Format
   | .mapLookup1 k v => ctor "mapLookup1" [k.source, v.source]
   | .mapLookup2 k v => ctor "mapLookup2" [k.source, v.source]
   | .mapInsert k => ctor "mapInsert" [k.source]
+  | .globalAlloc x t => ctor "globalAlloc" [fStr x, t.source]
+  | .packageInit p => ctor "packageInit" [fStr p]
 
 mutual
 def Expr.source : Expr → Format
@@ -144,6 +148,8 @@ def Expr.source : Expr → Format
   | .fork e => ctor "fork" [Expr.source e]
   | .litValue l => ctor "litValue" [fList (KeyedElement.sourceList l)]
   | .selectClauses d cs => ctor "selectClauses" [Expr.sourceOpt d, fList (CommClause.sourceList cs)]
+  | .let_ x a b => ctor "let_" [x.source, Expr.source a, Expr.source b]
+  | .termLet x v e => ctor "termLet" [fStr x, Val.source v, Expr.source e]
 def Expr.sourceOpt : Option Expr → Format
   | none => "none"
   | some e => .paren ("some" ++ .nest 1 (.line ++ Expr.source e))
@@ -171,6 +177,8 @@ def Val.source : Val → Format
   | .prim p => ctor "prim" [p.source]
   | .recV f x e => ctor "recV" [f.source, x.source, Expr.source e]
   | .untypedNil => ".untypedNil"
+  | .global n => ctor "global" [fStr n]
+  | .constRef n v => ctor "constRef" [fStr n, Val.source v]
 end
 
 def Func.source (f : Func) : Format :=

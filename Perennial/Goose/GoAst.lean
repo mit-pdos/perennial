@@ -15,8 +15,9 @@ translation decisions: it copies the parser's syntax and the type checker's
 facts. Nodes it does not export yet are `unsupported`, which Lean goose rejects.
 
 Conventions:
-* Types are `types.Unalias`ed, so an alias is the type it denotes; `byte` and
-  `rune` are `uint8` and `int32`, as in `go/types` (`Types.Identical`).
+* An alias is `alias pkg name args target`, as the source writes it (goose writes the alias
+  by name); type identity (`Ty.unalias`, `Types.Identical`) looks through it. `byte` and
+  `rune` are aliases of `uint8` and `int32`.
 * A named type is `named pkg name args`; its underlying type is in the
   package's `typeDecls`, which cover every named type the package mentions, of
   its own package or another (the underlying type of a generic one is written
@@ -59,7 +60,9 @@ inductive Ty where
   | array (len : Nat) (elem : Ty)
   | map (key elem : Ty)
   | chan (dir : ChanDir) (elem : Ty)
-  | struct (fields : List Field)
+  /-- A struct type, and how Go prints it (`types.TypeString`, packages by path): the key of
+  its structure's name (`util.AnonStructName`). -/
+  | struct (fields : List Field) (key : String)
   /-- A signature (without its receiver). -/
   | func (params : List Ty) (variadic : Bool) (results : List Ty)
   /-- An interface type: all its methods (those of embedded interfaces too), ordered by their
@@ -72,6 +75,10 @@ inductive Ty where
   | tuple (ts : List Ty)
   /-- A type the exporter does not export yet (described). -/
   | unsupported (what : String)
+  /-- An alias `pkg.name[args]` (`types.Alias`), as written, of `target` (`types.Unalias`);
+  `byte` and `rune`, which `go/types` writes as named basic types, are aliases of package `""`.
+  Type identity looks through it (`Ty.unalias`); goose writes it by name. -/
+  | alias (pkg name : String) (args : List Ty) (target : Ty)
 
 inductive Field where
   | mk (name : String) (ty : Ty) (embedded : Bool) (tag : String)
@@ -103,7 +110,7 @@ def Ty.beq : Ty → Ty → Bool
   | .array n a, .array m b => n == m && Ty.beq a b
   | .map k a, .map l b => Ty.beq k l && Ty.beq a b
   | .chan d a, .chan e b => d == e && Ty.beq a b
-  | .struct fs, .struct gs => Field.beqs fs gs
+  | .struct fs _, .struct gs _ => Field.beqs fs gs
   | .func ps v rs, .func qs w ss => Ty.beqs ps qs && v == w && Ty.beqs rs ss
   | .interface ms es, .interface ns fs => Method.beqs ms ns && Ty.beqs es fs
   | .union ts, .union us => Term.beqs ts us
@@ -133,7 +140,48 @@ def Term.beqs : List Term → List Term → Bool
 termination_by structural a => a
 end
 
-instance : BEq Ty := ⟨Ty.beq⟩
+mutual
+/-- `t` with every alias replaced by the type it denotes (`types.Unalias`, deeply). -/
+def Ty.unalias : Ty → Ty
+  | .alias _ _ _ t => Ty.unalias t
+  | .named p n as => .named p n (Ty.unaliasList as)
+  | .pointer e => .pointer (Ty.unalias e)
+  | .slice e => .slice (Ty.unalias e)
+  | .array n e => .array n (Ty.unalias e)
+  | .map k e => .map (Ty.unalias k) (Ty.unalias e)
+  | .chan d e => .chan d (Ty.unalias e)
+  | .struct fs k => .struct (Field.unaliasList fs) k
+  | .func ps v rs => .func (Ty.unaliasList ps) v (Ty.unaliasList rs)
+  | .interface ms es => .interface (Method.unaliasList ms) (Ty.unaliasList es)
+  | .union ts => .union (Term.unaliasList ts)
+  | .tuple ts => .tuple (Ty.unaliasList ts)
+  | t@(.basic _) | t@(.typeParam _ _) | t@(.unsupported _) => t
+termination_by structural t => t
+def Ty.unaliasList : List Ty → List Ty
+  | [] => []
+  | t :: ts => Ty.unalias t :: Ty.unaliasList ts
+termination_by structural t => t
+def Field.unaliasList : List Field → List Field
+  | [] => []
+  | .mk n t e g :: fs => .mk n (Ty.unalias t) e g :: Field.unaliasList fs
+termination_by structural t => t
+def Method.unaliasList : List Method → List Method
+  | [] => []
+  | .mk n p t :: ms => .mk n p (Ty.unalias t) :: Method.unaliasList ms
+termination_by structural t => t
+def Term.unaliasList : List Term → List Term
+  | [] => []
+  | .mk b t :: ts => .mk b (Ty.unalias t) :: Term.unaliasList ts
+termination_by structural t => t
+end
+
+/-- `t` without the aliases at its top (`types.Unalias`). -/
+def Ty.unaliasTop : Ty → Ty
+  | .alias _ _ _ t => Ty.unaliasTop t
+  | t => t
+
+/-- Type identity (`types.Identical`): syntactic equality up to aliases. -/
+instance : BEq Ty := ⟨fun a b => Ty.beq a.unalias b.unalias⟩
 
 /-- A constant value (`constant.Value`). -/
 inductive ConstVal where
@@ -337,6 +385,42 @@ structure TypeParam where
   constraint : Ty
 deriving Repr, Inhabited
 
+/-- A method of a method set (`types.Selection` of a `types.MethodSet`). -/
+structure MethodSel where
+  name : String
+  /-- `types.Func.Id`: the name, qualified by the package path if unexported -/
+  id : String
+  /-- the path of field indices to the method (embedded fields first), then its index -/
+  index : List Nat
+  /-- its signature, without the receiver -/
+  sig : Ty
+  /-- its declaration's receiver is a pointer -/
+  recvPtr : Bool
+  /-- the name of its declaration's receiver base type -/
+  recvName : String
+  /-- the name (`T.M`) of the method it instantiates, if it is declared in this package -/
+  origin : String
+deriving Repr, Inhabited
+
+/-- A type spec (`ast.TypeSpec`): a defined type or an alias. -/
+structure TypeSpec where
+  name : String
+  isAlias : Bool
+  /-- its type parameters' names -/
+  typeParams : List String
+  /-- its definition as written (`types.Info.TypeOf(spec.Type)`) -/
+  defn : Ty
+  /-- an alias: the type it denotes -/
+  target : Ty
+  /-- the defined type is an interface type -/
+  isInterface : Bool
+  /-- the method sets of the defined type `T` (applied to its type parameters) and of `*T`
+  (`types.NewMethodSet`), by id -/
+  methodSet : List MethodSel
+  ptrMethodSet : List MethodSel
+  pos : String
+deriving Repr, Inhabited
+
 /-- A method's receiver. -/
 structure Recv where
   /-- `""` if unnamed, `_` if blank -/
@@ -359,15 +443,66 @@ structure FuncDecl where
   params : List Param
   variadic : Bool
   results : List Param
-  /-- `none` for a function without a body (implemented in assembly). -/
+  /-- `none` for a function without a body (implemented in assembly), and for a function
+  the goose config does not translate (whose body Lean goose does not read). -/
   body : Option (List Stmt)
+  /-- The type declarations in its body (goose translates them as package-level types). -/
+  localTypes : List TypeSpec := []
+  /-- Whether the declaration has a body (in the source). -/
+  hasBody : Bool := true
+  /-- The text of its doc comment (`ast.CommentGroup.Text`, without the last newline). -/
+  doc : String := ""
   /-- `file:line:col` of the declaration's name. -/
   pos : String
 deriving Repr, Inhabited
 
+/-- A constant of a package-level `const` spec: its name, type and value. -/
+structure ConstName where
+  name : String
+  info : Info
+deriving Repr, Inhabited
+
+/-- A package-level `const` spec (`ast.ValueSpec`). -/
+structure ConstSpec where
+  names : List ConstName
+  /-- The text of its line comment (`ast.ValueSpec.Comment`), `""` if none. -/
+  comment : String := ""
+deriving Repr, Inhabited
+
+/-- A package variable: its name, type, and its name as a blank variable in a skip entry,
+`_@file.go:L` (`declfilter.BlankName` of its position). -/
+structure VarName where
+  name : String
+  ty : Ty
+  blankName : String
+deriving Repr, Inhabited
+
+/-- A package-level `var` spec (`ast.ValueSpec`). -/
+structure VarSpec where
+  names : List VarName
+  /-- It has initializers (`var X = e`, not `var X T`). -/
+  hasValues : Bool
+  /-- The spec as Go prints it, on one line, after `var ` (goose's `declSource`). -/
+  source : String
+  /-- Its initializers declare types (in function literals). -/
+  declaresTypes : Bool := false
+deriving Repr, Inhabited
+
 inductive Decl where
   | func (d : FuncDecl)
+  /-- `const (...)` -/
+  | consts (specs : List ConstSpec)
+  /-- `var (...)` -/
+  | vars (specs : List VarSpec)
+  /-- `type (...)` -/
+  | types (specs : List TypeSpec)
   | unsupported (what : String) (pos : String)
+deriving Repr, Inhabited
+
+/-- The initialization of package variables (`types.Initializer`): `lhs = rhs`. -/
+structure Initializer where
+  lhs : List VarName
+  rhs : Expr
 deriving Repr, Inhabited
 
 /-- The declaration of a named type: its type parameters and underlying type. -/
@@ -384,6 +519,22 @@ structure Import where
   name : String
 deriving Repr, Inhabited
 
+/-- The package's goose config (`declfilter.FilterConfig`, the `<pkg>.toml` of the config
+directory), which says how each declaration is translated (`Perennial/Goose/Filter.lean`). -/
+structure Config where
+  /-- `translate`, its patterns (`"*"` if empty) -/
+  translate : List String := ["*"]
+  /-- `imports` (`"*"` if empty) -/
+  imports : List String := ["*"]
+  trusted : List String := []
+  /-- The skipped package variables (`[[skip]]`), with their reasons. -/
+  skip : List (String × String) := []
+  /-- The type names `translate_types` adds to the translated ones (`util.ExtendFilter`). -/
+  extraTranslated : List String := []
+  /-- `[bootstrap]`: its prelude modules, if enabled. -/
+  bootstrap : Option (List String) := none
+deriving Repr, Inhabited
+
 /-- A type-checked Go package. -/
 structure Package where
   path : String
@@ -392,6 +543,11 @@ structure Package where
   imports : List Import
   decls : List Decl
   typeDecls : List TypeDecl
+  config : Config := {}
+  /-- The package variables' initializers, in initialization order (`types.Info.InitOrder`). -/
+  initOrder : List Initializer := []
+  /-- goose's `-lean-root PKG=ROOT` mappings (`glang.LeanRoots`). -/
+  leanRoots : List (String × String) := []
 deriving Repr, Inhabited
 
 end Perennial.Goose.Go

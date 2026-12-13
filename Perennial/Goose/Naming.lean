@@ -122,4 +122,128 @@ where it is printed, as part of a longer name). -/
 def pkgRef (path : String) : String :=
   "_root_.Perennial." ++ (goPathToIdentPath path).replace "/" "."
 
+
+/-! ### The rest of `LeanIdent`, string literals and module names (`goose/glang/lean.go`) -/
+
+/-- The lowercase hexadecimal digits of `n` (at most `fuel` of them), before `acc`. -/
+def hexDigits : Nat → Nat → List Char → List Char
+  | 0, _, acc => acc
+  | fuel + 1, n, acc =>
+    let d := n % 16
+    let acc := Char.ofNat (if d < 10 then 48 + d else 87 + d) :: acc
+    if n < 16 then acc else hexDigits fuel (n / 16) acc
+
+/-- `fmt.Sprintf("%x", n)` -/
+def hexStr (n : Nat) : String := String.ofList (hexDigits (n + 1) n [])
+
+/-- `fmt.Sprintf("%02x", n)`, for `n < 256` -/
+def hex2 (n : Nat) : String := if n < 16 then "0" ++ hexStr n else hexStr n
+
+/-- `LeanRawString`: a Lean string literal of `s`, with goose's escapes. -/
+def rawString (s : String) : String :=
+  "\"" ++ String.join (s.toList.map fun c =>
+    let r := c.toNat
+    if c == '\\' then "\\\\"
+    else if c == '"' then "\\\""
+    else if c == '\n' then "\\n"
+    else if c == '\t' then "\\t"
+    else if c == '\r' then "\\r"
+    else if r < 0x20 || r == 0x7f then "\\x" ++ hex2 r
+    else if r ≥ 0x80 && (r < 0xa0 || r == 0x2028 || r == 0x2029 || r == 0xfeff) then
+      "\\u{" ++ hexStr r ++ "}"
+    else c.toString) ++ "\""
+
+/-- `LeanStringLit` of a Lean (UTF-8) string: `go!"..."`. -/
+def goStringLit (s : String) : String := "go!" ++ rawString s
+
+/-- `strings.TrimSuffix`, and whether the suffix was there. -/
+def cutSuffix (s suffix : String) : Option String :=
+  if s.endsWith suffix then some (s.dropEnd suffix.length).toString else none
+
+/-- `leanEncoded`: the Lean form of the suffix encodings of generated names (`X'underlying` is
+`X.underlying`, `X'fds` `X.fields`, `X'fds_unsealed` `X.fieldsUnsealed`, `X'init` `X.init`,
+`X_Assumptions` `X.TypeAssumptions`). -/
+def encoded? (s : String) : Option String :=
+  let parts := s.splitOn "."
+  let last := parts.getLast!
+  let pre := ".".intercalate parts.dropLast
+  let enc (suffix repl : String) : Option String :=
+    if last != suffix then (cutSuffix last suffix).map fun b => quoteComponent b ++ "." ++ repl
+    else none
+  let r := (enc "'underlying" "underlying").orElse fun _ =>
+    (enc "'fds_unsealed" "fieldsUnsealed").orElse fun _ =>
+    (enc "'fds" "fields").orElse fun _ =>
+    (enc "'init" "init").orElse fun _ =>
+    (enc "_Assumptions" "TypeAssumptions")
+  r.map fun r => if parts.length > 1 then quote pre ++ "." ++ r else r
+
+/-- `leanConstructors`, then `leanRenames`. -/
+def renamed? (s : String) : Option String :=
+  match s with
+  | "go.Named" => "go.GoType.Named" | "go.ArrayType" => "go.GoType.ArrayType"
+  | "go.StructType" => "go.GoType.StructType" | "go.PointerType" => "go.GoType.PointerType"
+  | "go.FunctionType" => "go.GoType.FunctionType"
+  | "go.InterfaceType" => "go.GoType.InterfaceType" | "go.SliceType" => "go.GoType.SliceType"
+  | "go.MapType" => "go.GoType.MapType" | "go.ChannelType" => "go.GoType.ChannelType"
+  | "go.UntypedType" => "go.GoType.UntypedType" | "go.sendrecv" => "go.ChanDir.sendrecv"
+  | "go.sendonly" => "go.ChanDir.sendonly" | "go.recvonly" => "go.ChanDir.recvonly"
+  | "go.FieldDecl" => "go.field_decl.FieldDecl"
+  | "go.EmbeddedField" => "go.field_decl.EmbeddedField"
+  | "go.Signature" => "go.signature.Signature" | "go.MethodElem" => "go.InterfaceElem.MethodElem"
+  | "go.TypeElem" => "go.InterfaceElem.TypeElem" | "go.TypeTerm" => "go.type_term.TypeTerm"
+  | "go.TypeTermUnderlying" => "go.type_term.TypeTermUnderlying"
+  | "go_string" => "GoString" | "loc" => "Loc" | "go.type" => "go.GoType"
+  | "exception_do" => "exceptionDo" | "zero_val_def" => "zeroValDef"
+  | "struct_field_ref" => "structFieldRef" | "go.untyped_bool" => "go.untypedBool"
+  | "go.untyped_int" => "go.untypedInt" | "go.untyped_float" => "go.untypedFloat"
+  | "go.untyped_rune" => "go.untypedRune" | "go.untyped_string" => "go.untypedString"
+  | "go.untyped_nil" => "go.untypedNil"
+  | _ => none
+
+/-- `LeanIdent`: a (possibly qualified, possibly encoded) name of a term. -/
+def leanIdent (s : String) : String :=
+  match encoded? s with
+  | some r => r
+  | none => match renamed? s with
+    | some r => r
+    | none => quote (toIdent s)
+
+/-- `LeanEncodedName` -/
+def encodedName (s : String) : String := (encoded? s).getD (quote s)
+
+/-- `LeanTypeDesc`: the descriptor `T.ty` of the named type `name`. -/
+def typeDesc (name : String) : String := leanIdent name ++ ".ty"
+
+/-- `LeanRootOf`: the Lean module root of the translation of package `path`, given goose's
+`-lean-root` mappings: that of the longest prefix, else `Perennial`. -/
+def rootOf (roots : List (String × String)) (path : String) : String :=
+  (roots.foldl (fun (acc : String × Nat × Bool) (pr : String × String) =>
+    let (pre, r) := pr
+    if (path == pre || path.startsWith (pre ++ "/")) && (!acc.2.2 || pre.length > acc.2.1) then
+      (r, pre.length, true)
+    else acc) ("Perennial", 0, false)).1
+
+/-- `LeanRootPrefix` -/
+def rootPrefix (roots : List (String × String)) (path : String) : String :=
+  let r := rootOf roots path
+  if r == "" then "" else r ++ "."
+
+/-- `LeanModule` -/
+def module_ (root path : String) : String := root ++ "." ++ namespace_ path
+
+/-- `LeanPkgId` -/
+def pkgId (path : String) : String := "pkg_id." ++ namespace_ path
+
+/-- `indent`: every line but the first and the empty ones indented by `n` spaces. -/
+def indent (n : Nat) (s : String) : String :=
+  let sp := String.ofList (List.replicate n ' ')
+  match s.splitOn "\n" with
+  | [] => s
+  | l :: ls => "\n".intercalate (l :: ls.map fun l => if l == "" then l else sp ++ l)
+
+/-- `leanComment`: a doc comment of `c` (nothing if empty). -/
+def comment (c : String) : String :=
+  if c == "" then "" else
+    "/-- " ++ indent 4 ((c.replace "-/" "- /").replace "/-" "/ -") ++ " -/\n"
+
 end Perennial.Goose.Naming

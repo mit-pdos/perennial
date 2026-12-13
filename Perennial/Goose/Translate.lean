@@ -25,6 +25,7 @@ module
 
 public import Perennial.Goose.GoAst
 public import Perennial.Goose.Out
+public import Perennial.Goose.Sha256
 
 @[expose] public section
 
@@ -129,11 +130,12 @@ def Ty.subst (args : List Ty) : Ty → Ty
   | .array n e => .array n (Ty.subst args e)
   | .map k e => .map (Ty.subst args k) (Ty.subst args e)
   | .chan d e => .chan d (Ty.subst args e)
-  | .struct fs => .struct (Field.substList args fs)
+  | .struct fs k => .struct (Field.substList args fs) k
   | .func ps v rs => .func (Ty.substList args ps) v (Ty.substList args rs)
   | .tuple ts => .tuple (Ty.substList args ts)
   | .interface ms es => .interface (Method.substList args ms) (Ty.substList args es)
   | .union ts => .union (Term.substList args ts)
+  | .alias p n as t => .alias p n (Ty.substList args as) (Ty.subst args t)
   | t@(.basic _) | t@(.unsupported _) => t
 def Ty.substList (args : List Ty) : List Ty → List Ty
   | [] => []
@@ -158,12 +160,13 @@ end Go
 
 /-- `t.Underlying()`: a type parameter's is its constraint. -/
 def underlyingIn (c : Ctx) : Ty → Except String Ty
+  | .alias _ _ _ t => underlyingIn c t
   | .named p n args =>
     match c.pkg.typeDecls.find? (fun d => d.pkg == p && d.name == n) with
-    | some d => .ok (d.underlying.subst args)
+    | some d => .ok (d.underlying.subst args).unaliasTop
     | none => .error s!"goose bug or invalid input: no declaration of the type {p}.{n}"
   | .typeParam n i => match c.typeParams[i]? with
-    | some tp => .ok tp.constraint
+    | some tp => .ok tp.constraint.unaliasTop
     | none => .error s!"goose bug or invalid input: type parameter {n} out of range"
   | t => .ok t
 
@@ -179,9 +182,10 @@ def underlyingTypeIn (c : Ctx) (t : Ty) : Except String Ty := do
 def underlyingType (t : Ty) : M Ty := fun c => underlyingTypeIn c t
 
 /-- `types.Identical` -/
-def identical (a b : Ty) : Bool := a.beq b
+def identical (a b : Ty) : Bool := a == b
 
-def isTypeParam : Ty → Bool
+def isTypeParam (t : Ty) : Bool :=
+  match t.unaliasTop with
   | .typeParam _ _ => true
   | _ => false
 
@@ -196,17 +200,62 @@ def fieldName (i : Nat) (s : String) : String := if s == "_" then "_#" ++ natStr
 /-- `types.Id` -/
 def methodId (name pkg : String) : String := if pkg == "" then name else pkg ++ "." ++ name
 
+/-- `util.AnonStructName`: `struct#` and the first 4 bytes of the hash of the struct type's
+Go spelling. -/
+def anonStructName (key : String) : String := "struct#" ++ Sha256.hexPrefix key 4
+
+mutual
+/-- The type parameters `t` mentions, by index, each once (`util.AnonStructParams`'s walk), after
+those in `acc`. -/
+def tparamsOf (acc : List Nat) : Ty → List Nat
+  | .typeParam _ i => if acc.contains i then acc else acc ++ [i]
+  | .alias _ _ as t => tparamsOf (tparamsOfList acc as) t
+  | .named _ _ as => tparamsOfList acc as
+  | .pointer e | .slice e | .array _ e | .chan _ e => tparamsOf acc e
+  | .map k e => tparamsOf (tparamsOf acc k) e
+  | .func ps _ rs => tparamsOfList (tparamsOfList acc ps) rs
+  | .struct fs _ => tparamsOfFields acc fs
+  | .interface ms es => tparamsOfList (tparamsOfMethods acc ms) es
+  | .union ts => tparamsOfTerms acc ts
+  | .tuple ts => tparamsOfList acc ts
+  | .basic _ | .unsupported _ => acc
+termination_by structural t => t
+def tparamsOfList (acc : List Nat) : List Ty → List Nat
+  | [] => acc
+  | t :: ts => tparamsOfList (tparamsOf acc t) ts
+termination_by structural t => t
+def tparamsOfFields (acc : List Nat) : List Go.Field → List Nat
+  | [] => acc
+  | .mk _ t _ _ :: fs => tparamsOfFields (tparamsOf acc t) fs
+termination_by structural t => t
+def tparamsOfMethods (acc : List Nat) : List Go.Method → List Nat
+  | [] => acc
+  | .mk _ _ t :: ms => tparamsOfMethods (tparamsOf acc t) ms
+termination_by structural t => t
+def tparamsOfTerms (acc : List Nat) : List Go.Term → List Nat
+  | [] => acc
+  | .mk _ t :: ts => tparamsOfTerms (tparamsOf acc t) ts
+termination_by structural t => t
+end
+
+/-- `util.AnonStructParams` -/
+def anonStructParams (t : Ty) : List Nat := tparamsOf [] t
+
 mutual
 /-- `ctx.glangType` -/
 def glangType : Ty → M Out.GoType
   | .basic k => match k.leanName, k.aliasName with
     | some n, some a => pure (.alias a (.basic n))
     | some n, none => pure (.basic n)
-    | none, _ => if k == .unsafePointer then pure (.named "unsafe.Pointer" [])
+    | none, _ => if k == .unsafePointer then pure (.alias "unsafe.Pointer" (.named "unsafe.Pointer" []))
       else unsupported "an untyped complex type"
   | .named "" "error" [] =>
-    pure (.interface [.method "Error" (.mk [] false [.basic "string"])])
-  | .named "" "comparable" [] => pure (.named "comparable" [])
+    pure (.alias "error" (.interface [.method "Error" (.mk [] false [.basic "string"])]))
+  | .named "" "comparable" [] => pure (.alias "comparable" (.named "comparable" []))
+  -- `byte`, `rune` (named basic types), `any`
+  | .alias "" n [] t => do pure (.alias n (← glangType t))
+  -- an alias by name: its descriptor `A.ty`, which is the type it denotes
+  | .alias p n args t => do pure (.aliasNamed (p ++ "." ++ n) (← glangTypes args) (← glangType t))
   | .named "" n _ => unsupported s!"the predeclared type {n}"
   | .named p n args => do pure (.named (p ++ "." ++ n) (← glangTypes args))
   | .typeParam _ i => pure (.tparam i)
@@ -219,7 +268,11 @@ def glangType : Ty → M Out.GoType
       | .sendRecv => .sendrecv | .sendOnly => .sendonly | .recvOnly => .recvonly
     pure (.chan d (← glangType e))
   | .func ps v rs => do pure (.func (.mk (← glangTypes ps) v (← glangTypes rs)))
-  | .struct fs => do pure (.struct (← glangFields 0 fs))
+  | .struct [] _ => pure (.struct [])
+  -- an unnamed struct type with fields: its structure's `X.underlying` (`anonStructOf`)
+  | .struct fs key => do
+    pure (.anonStruct (anonStructName key) ((anonStructParams (.struct fs key)).map .tparam)
+      (.struct (← glangFields 0 fs)))
   | .interface ms es => do pure (.interface ((← glangMethods ms) ++ (← glangEmbeddeds es)))
   | .union _ => nope "a union as a type"
   | .tuple _ => nope "a tuple type as a value's type"
@@ -463,8 +516,12 @@ def identExpr (name : String) (obj : Obj) (i : Info) (mb : Bool) : M Out.Expr :=
   | .nil => pure (.val .untypedNil)
   | .builtin n => builtinIdent n i
   | .const _ t v => do
-    -- the constant's declaration, `constantLiteral` of its value at its type
-    implicitConversion t (some i.ty) (← constantLiteral t v none)
+    -- the constant by name (`termIdent`), which denotes `constantLiteral` of its value at its
+    -- type, converted to the type of this use
+    let bits := if identical t i.ty then i.bits else none
+    match ← constantLiteral t v bits with
+    | .val c => implicitConversion t (some i.ty) (.val (.constRef name c))
+    | _ => nope "a constant that is not a value"
   | .func pkg targs => function name pkg targs
   | .localVar _ _ | .pkgVar _ => nope "variable references should get translated via exprAddr"
   | _ => unsupported "unrecognized kind of identifier; not local variable or global function"
@@ -583,14 +640,14 @@ def one : BasicKind → Option Out.Lit
 /-- `getStructInfo`: for a (pointer to a) struct type `t`, whether it is through a pointer,
 the struct type's fields, and its type (the defined type, or the unnamed struct type). -/
 def structInfo (t : Ty) : M (Bool × List Go.Field × Ty) := do
-  let (ptr, t) := match t with
-    | .pointer e => (true, e)
+  let (ptr, t) := match t.unaliasTop with
+    | .pointer e => (true, e.unaliasTop)
     | t => (false, t)
   match t with
   | .named _ _ _ => match ← underlying t with
-    | .struct fs => pure (ptr, fs, t)
+    | .struct fs _ => pure (ptr, fs, t)
     | _ => nope s!"expected (pointer to) struct type for base of selector"
-  | .struct fs@(_ :: _) => pure (ptr, fs, t)
+  | .struct fs@(_ :: _) _ => pure (ptr, fs, t)
   | _ => nope s!"expected (pointer to) struct type for base of selector"
 
 /-- `structInfoToGlangType` -/
@@ -602,7 +659,7 @@ def fieldSelection : List Nat → Ty → Out.Expr → M (List Nat × Ty × Out.E
   | [], t, e => pure ([], t, e)
   | i :: is, t, e => do
     let (ptr, fs, st) ← structInfo t
-    if ptr then return (i :: is, (match t with | .pointer x => x | x => x), e)
+    if ptr then return (i :: is, (match t.unaliasTop with | .pointer x => x | x => x), e)
     let some (.mk n ft _ _) := fs[i]? | nope "field index out of range"
     fieldSelection is ft (instrApp (.structFieldGet (← structGlangType st) n) e)
 
@@ -1135,7 +1192,7 @@ def firstParamTy (fn : Go.Expr) (ell : Bool) : Bool :=
     | .ident "copy" _ _ => true
     | _ => false
 
-def deferType : Out.GoType := .func (.mk [] false [])
+def deferType : Out.GoType := .alias "deferType" (.func (.mk [] false []))
 
 /-- `deferStmt`, after the translation of the deferred function (`funE`) and of the call's
 arguments: `$f` runs before the deferred functions already registered. -/
@@ -1615,9 +1672,16 @@ def stmt (label : Option String) : Go.Stmt → Option Out.Expr → M Out.Expr
     let (vals, destr) ← rhsTrans (values.length != names.length) values
     assignCore names pieces (values.map (·.ty)) vals destr true cont
   | .varDecl specs, cont => varSpecs specs cont
-  | .constDecl _, cont => match cont with
-    -- a constant is translated as its value where it is used
-    | some k => pure k
+  | .constDecl names, cont => match cont with
+    -- `functionConstSpec`: a Lean `let` of each constant (whose uses goose writes by name,
+    -- `Out.Val.constRef`), the last one innermost
+    | some k => names.reverse.foldlM (fun k n => match n with
+        | .ident "_" _ _ => pure k
+        | .ident x _ i => do
+          match ← constantLiteral i.ty (i.val.getD (.unsupported "no value")) i.bits with
+          | .val v => pure (Out.Expr.termLet x v k)
+          | _ => nope "a constant that is not a value"
+        | _ => nope "a constant declaration of a name that is not an identifier") k
     | none => nope "a constant declaration ending a block"
   | .typeDecl, cont => pure (cont.getD (doE .unit))
   | .assignOp op lhs rhs xy yx, cont => do
@@ -1854,6 +1918,7 @@ def translate (pkg : Go.Package) : Result := Id.run do
       | .ok o => funcs := funcs ++ [o]
       | .error e => failures := failures ++ [(f.goName, e)]
     | .unsupported w _ => failures := failures ++ [("", w)]
+    | _ => pure ()
   pure { pkg := { path := pkg.path, funcs }, failures }
 
 /-- Lean goose's translation of the function or method `name` (`T.M`) of `pkg` alone. -/

@@ -55,6 +55,8 @@ def GoType.denote : GoType → go.GoType
   | .map k e => .MapType (GoType.denote k) (GoType.denote e)
   | .chan d e => .ChannelType d.denote (GoType.denote e)
   | .alias _ t => GoType.denote t
+  | .aliasNamed _ _ t => GoType.denote t
+  | .anonStruct _ _ t => GoType.denote t
 def GoType.denoteList : List GoType → List go.GoType
   | [] => []
   | t :: ts => GoType.denote t :: GoType.denoteList ts
@@ -89,6 +91,11 @@ def Op.denote : Op → GoOperator
 
 def UnOp.denote : UnOp → GoUnaryOperator
   | .pos => .GoPos | .neg => .GoNeg | .not => .GoNot | .complement => .GoComplement
+
+/-- A declaration of the generated code that Lean goose's output names (`Out.Val.global`):
+only in a package's `initialize'`, never in a function's `impl`, so the theorems about
+`impl`s do not mention it. -/
+opaque globalRef [GooseExts] [GoGlobalContext] (name : String) : val
 
 noncomputable section vals
 variable [GooseExts] [GoGlobalContext] (tys : List go.GoType)
@@ -158,6 +165,8 @@ def Prim.denote : Prim → val
   | .mapLookup1 k v => map.lookup1 (k.denote tys) (v.denote tys)
   | .mapLookup2 k v => map.lookup2 (k.denote tys) (v.denote tys)
   | .mapInsert k => map.insert (k.denote tys)
+  | .globalAlloc x t => go.GlobalAlloc (goStr x) (t.denote tys)
+  | .packageInit p => package.init (goStr p)
 
 mutual
 def Expr.denote : Expr → Perennial.Expr
@@ -172,6 +181,8 @@ def Expr.denote : Expr → Perennial.Expr
   | .fork e => .Fork (Expr.denote e)
   | .litValue l => .LiteralValue (KeyedElement.denoteList l)
   | .selectClauses d cs => .SelectStmtClauses (Expr.denoteOpt d) (CommClause.denoteList cs)
+  | .termLet _ _ e => Expr.denote e
+  | .let_ x e1 e2 => .App (.Rec .BAnon x.denote (Expr.denote e2)) (Expr.denote e1)
 def Expr.denoteOpt : Option Expr → Option Perennial.Expr
   | none => none
   | some e => some (Expr.denote e)
@@ -200,6 +211,8 @@ def Val.denote : Val → val
   | .prim p => p.denote tys
   | .recV f x e => .RecV f.denote x.denote (Expr.denote e)
   | .untypedNil => .UntypedNil
+  | .global n => globalRef n
+  | .constRef _ v => Val.denote v
 end
 
 end vals
