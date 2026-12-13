@@ -227,19 +227,19 @@ def decl18 : Decl :=
   pos := "ed25519.go:236:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "crypto", name := "PublicKey", typeParams := [], underlying := (.interface [] []) },
+  { pkg := "crypto", name := "PublicKey", typeParams := [], underlying := (.interface [] [] [] []) },
   { pkg := "crypto/ed25519", name := "PublicKey", typeParams := [], underlying := (.slice (.alias "" "byte" [] (.basic .uint8))) },
-  { pkg := "crypto", name := "PrivateKey", typeParams := [], underlying := (.interface [] []) },
-  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
-  { pkg := "crypto", name := "SignerOpts", typeParams := [], underlying := (.interface [(.mk "HashFunc" "" (.func [] false [(.named "crypto" "Hash" [])]))] []) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "crypto", name := "PrivateKey", typeParams := [], underlying := (.interface [] [] [] []) },
+  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] [] [(.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])] []) },
+  { pkg := "crypto", name := "SignerOpts", typeParams := [], underlying := (.interface [(.mk "HashFunc" "" (.func [] false [(.named "crypto" "Hash" [])]))] [] [(.func [] false [(.named "crypto" "Hash" [])])] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "crypto/ed25519", name := "PrivateKey", typeParams := [], underlying := (.slice (.alias "" "byte" [] (.basic .uint8))) },
   { pkg := "crypto/internal/fips140cache", name := "Cache", typeParams := ["K", "V"], underlying := (.struct [(.mk "m" (.named "sync" "Map" []) false "")] "struct{m sync.Map}") },
   { pkg := "crypto/internal/fips140/ed25519", name := "PrivateKey", typeParams := [], underlying := (.struct [(.mk "seed" (.array 32 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "pub" (.array 32 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "s" (.named "crypto/internal/fips140/edwards25519" "Scalar" []) false ""), (.mk "prefix" (.array 32 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{seed [32]byte; pub [32]byte; s crypto/internal/fips140/edwards25519.Scalar; prefix [32]byte}") },
   { pkg := "crypto", name := "Hash", typeParams := [], underlying := (.basic .uint) },
   { pkg := "crypto/ed25519", name := "Options", typeParams := [], underlying := (.struct [(.mk "Hash" (.named "crypto" "Hash" []) false ""), (.mk "Context" (.basic .string) false "")] "struct{Hash crypto.Hash; Context string}") },
   { pkg := "internal/godebug", name := "Setting", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "setting" (.pointer (.named "internal/godebug" "setting" [])) true "")] "struct{name string; once sync.Once; *internal/godebug.setting}") },
-  { pkg := "sync", name := "Map", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "m" (.named "internal/sync" "HashTrieMap" [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))]) false "")] "struct{_ sync.noCopy; m internal/sync.HashTrieMap[any, any]}") },
+  { pkg := "sync", name := "Map", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "m" (.named "internal/sync" "HashTrieMap" [(.alias "" "any" [] (.interface [] [] [] [])), (.alias "" "any" [] (.interface [] [] [] []))]) false "")] "struct{_ sync.noCopy; m internal/sync.HashTrieMap[any, any]}") },
   { pkg := "crypto/internal/fips140/edwards25519", name := "Scalar", typeParams := [], underlying := (.struct [(.mk "s" (.named "crypto/internal/fips140/edwards25519" "fiatScalarMontgomeryDomainFieldElement" []) false "")] "struct{s crypto/internal/fips140/edwards25519.fiatScalarMontgomeryDomainFieldElement}") },
   { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}") },
   { pkg := "internal/godebug", name := "setting", typeParams := [], underlying := (.struct [(.mk "value" (.named "sync/atomic" "Pointer" [(.named "internal/godebug" "value" [])]) false ""), (.mk "nonDefaultOnce" (.named "sync" "Once" []) false ""), (.mk "nonDefault" (.named "sync/atomic" "Uint64" []) false ""), (.mk "info" (.pointer (.named "internal/godebugs" "Info" [])) false "")] "struct{value sync/atomic.Pointer[internal/godebug.value]; nonDefaultOnce sync.Once; nonDefault sync/atomic.Uint64; info *internal/godebugs.Info}") },
@@ -266,8 +266,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := [{ lhs := [{ name := "cryptocustomrand", ty := (.pointer (.named "internal/godebug" "Setting" [])), blankName := "_@ed25519.go:140" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "internal/godebug" "Setting" [])), mode := .value }) }]
 
+def allTypes : List TypeDef := [{ name := "PublicKey", named := true, defn := (.slice (.alias "" "byte" [] (.basic .uint8))), pkgLevel := true, pos := "ed25519.go:44:6" }, { name := "PrivateKey", named := true, defn := (.slice (.alias "" "byte" [] (.basic .uint8))), pkgLevel := true, pos := "ed25519.go:59:6" }, { name := "Options", named := true, defn := (.struct [(.mk "Hash" (.named "crypto" "Hash" []) false ""), (.mk "Context" (.basic .string) false "")] "struct{Hash crypto.Hash; Context string}"), pkgLevel := true, pos := "ed25519.go:128:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["PublicKey"], imports := ["!*"], trusted := [], skip := [("cryptocustomrand", "`godebug.New(\"cryptocustomrand\")` (ed25519.go): `internal/godebug`'s `New(name)` is\n`return &Setting{name: name}`, an allocation: cannot panic, no effect beyond the variable. Read\nonly by `GenerateKey`, which is not translated.")], extraTranslated := ["PrivateKey"], bootstrap := none }
+  { translate := ["PublicKey"], imports := ["!*"], trusted := [], skip := [("cryptocustomrand", "`godebug.New(\"cryptocustomrand\")` (ed25519.go): `internal/godebug`'s `New(name)` is\n`return &Setting{name: name}`, an allocation: cannot panic, no effect beyond the variable. Read\nonly by `GenerateKey`, which is not translated.")], skipEntries := [(["cryptocustomrand"], "`godebug.New(\"cryptocustomrand\")` (ed25519.go): `internal/godebug`'s `New(name)` is\n`return &Setting{name: name}`, an allocation: cannot panic, no effect beyond the variable. Read\nonly by `GenerateKey`, which is not translated.")], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := [("crypto/internal/rand", [("cryptocustomrand", "godebug.New of a constant: return &Setting{name: name}, an allocation; cannot panic; no effect beyond the variable, whose one reader (CustomReader) is not translated")]), ("strconv", [("isGraphic", "The graphic-rune table (isprint.go): a slice literal of constants, so the initializer allocates\nand stores constants, cannot panic and has no effect beyond the variable. Read only by\n`isInGraphicList` (quote.go), which is not translated (the translated quoting functions call it\nonly with `graphicOnly` set, which `Quote` and `AppendQuote` never pass).")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "crypto/ed25519"
@@ -277,6 +287,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.crypto.ed25519

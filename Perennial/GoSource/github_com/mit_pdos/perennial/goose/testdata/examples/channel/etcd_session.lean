@@ -64,16 +64,16 @@ def decl4 : Decl :=
   body := (some [
 (.forS none none none [
 (.expr (.call (.ident "waitForSessionExpiration" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.select [(.recv (.ident "sessionc" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable }) { ty := (.struct [] "struct{}"), mode := .commaok } none [] [
-(.assign [(.ident "sessionc" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [] "struct{}"))] false [(.chan .sendRecv (.struct [] "struct{}"))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .value })])]), (.dflt [])]),
-(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable, pos := "e.go:30" }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.select [(.recv (.ident "sessionc" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable, pos := "e.go:32" }) { ty := (.struct [] "struct{}"), mode := .commaok } none [] [
+(.assign [(.ident "sessionc" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable, pos := "e.go:33" })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [] "struct{}"))] false [(.chan .sendRecv (.struct [] "struct{}"))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .value })])]), (.dflt [])]),
+(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable, pos := "e.go:36" }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.define [(.ident "err" (.localVar true 0) { ty := (.named "" "error" []), mode := .novalue })] [(.call (.ident "newSession" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session" []) { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) [] false { ty := (.named "" "error" []), mode := .value })]),
 (.ifS none (.binary .neq (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 .cont] none),
-(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.struct [] "struct{}"))] false []), mode := .builtin }) [(.ident "sessionc" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])])
+(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable, pos := "e.go:43" }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.ident "close" (.builtin "close") { ty := (.func [(.chan .sendRecv (.struct [] "struct{}"))] false []), mode := .builtin }) [(.ident "sessionc" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable, pos := "e.go:44" })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable, pos := "e.go:45" }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])])
   localTypes := []
   hasBody := true
   doc := ""
@@ -84,14 +84,14 @@ def decl5 : Decl :=
   name := "waitSession"
   recv := none
   isInit := false
-  typeParams := [{ name := "A", constraint := (.interface [] []) }]
+  typeParams := [{ name := "A", constraint := (.interface [] [] [] []) }]
   params := [{ name := "cancel", ty := (.chan .recvOnly (.typeParam "A" 0)) }]
   variadic := false
   results := [{ name := "_", ty := (.named "" "error" []) }]
   body := (some [
-(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.define [(.ident "s" (.localVar true 1) { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .novalue })] [(.ident "sessionc" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable })]),
-(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable, pos := "e.go:50" }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.define [(.ident "s" (.localVar true 1) { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .novalue })] [(.ident "sessionc" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable, pos := "e.go:51" })]),
+(.expr (.call (.fieldSel (.ident "mu" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session") { ty := (.named "sync" "Mutex" []), mode := .variable, pos := "e.go:52" }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.select [(.recv (.ident "s" (.localVar false 1) { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable }) { ty := (.struct [] "struct{}"), mode := .commaok } none [] [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])]), (.recv (.ident "cancel" (.localVar false 2) { ty := (.chan .recvOnly (.typeParam "A" 0)), mode := .variable }) { ty := (.typeParam "A" 0), mode := .commaok } none [] [
 (.ret [(.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 99, 101, 108, 108, 101, 100]) })] false { ty := (.named "" "error" []), mode := .value })])])])])
@@ -119,7 +119,7 @@ def decl6 : Decl :=
 
 def typeDecls : List TypeDecl := [
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
   { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
@@ -130,8 +130,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := [{ lhs := [{ name := "sessionc", ty := (.chan .sendRecv (.struct [] "struct{}")), blankName := "_@e.go:11" }], rhs := (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [] "struct{}"))] false [(.chan .sendRecv (.struct [] "struct{}"))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .value }) }]
 
+def allTypes : List TypeDef := []
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := [("time", [("asynctimerchan", "`godebug.New(\"asynctimerchan\")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is\n`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond\nthe variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and\n`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the\nunallocated variable.\n")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session"
@@ -141,6 +151,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_session

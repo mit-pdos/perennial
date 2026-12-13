@@ -64,7 +64,7 @@ def decl3 : Decl :=
 def typeDecls : List TypeDecl := [
   { pkg := "internal/godebug", name := "Setting", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "setting" (.pointer (.named "internal/godebug" "setting" [])) true "")] "struct{name string; once sync.Once; *internal/godebug.setting}") },
   { pkg := "crypto/internal/fips140deps/godebug", name := "Setting", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "setting" (.pointer (.named "internal/godebug" "setting" [])) true "")] "struct{name string; once sync.Once; *internal/godebug.setting}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}") },
   { pkg := "internal/godebug", name := "setting", typeParams := [], underlying := (.struct [(.mk "value" (.named "sync/atomic" "Pointer" [(.named "internal/godebug" "value" [])]) false ""), (.mk "nonDefaultOnce" (.named "sync" "Once" []) false ""), (.mk "nonDefault" (.named "sync/atomic" "Uint64" []) false ""), (.mk "info" (.pointer (.named "internal/godebugs" "Info" [])) false "")] "struct{value sync/atomic.Pointer[internal/godebug.value]; nonDefaultOnce sync.Once; nonDefault sync/atomic.Uint64; info *internal/godebugs.Info}") },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
@@ -83,8 +83,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Setting", named := true, defn := (.named "internal/godebug" "Setting" []), pkgLevel := true, pos := "godebug.go:11:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["!*"], imports := ["!*"], trusted := ["Value"], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["!*"], imports := ["!*"], trusted := ["Value"], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "crypto/internal/fips140deps/godebug"
@@ -94,6 +104,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.crypto.internal.fips140deps.godebug

@@ -84,7 +84,7 @@ def decl8 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.named "hash" "Hash" []) }]
   body := (some [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 111, 114, 105, 110, 103, 99, 114, 121, 112, 116, 111, 58, 32, 110, 111, 116, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 111, 114, 105, 110, 103, 99, 114, 121, 112, 116, 111, 58, 32, 110, 111, 116, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))])
   localTypes := []
   hasBody := true
   doc := ""
@@ -160,7 +160,7 @@ def decl13 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.array 20 (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 111, 114, 105, 110, 103, 99, 114, 121, 112, 116, 111, 58, 32, 110, 111, 116, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))])
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 111, 114, 105, 110, 103, 99, 114, 121, 112, 116, 111, 58, 32, 110, 111, 116, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))])
   localTypes := []
   hasBody := true
   doc := ""
@@ -665,11 +665,11 @@ def decl51 : Decl :=
   pos := "notboring.go:123:24" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "crypto/internal/boring", name := "randReader", typeParams := [], underlying := (.basic .int) },
-  { pkg := "hash", name := "Hash", typeParams := [], underlying := (.interface [(.mk "BlockSize" "" (.func [] false [(.basic .int)])), (.mk "Reset" "" (.func [] false [])), (.mk "Size" "" (.func [] false [(.basic .int)])), (.mk "Sum" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))])), (.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
-  { pkg := "crypto/cipher", name := "Block", typeParams := [], underlying := (.interface [(.mk "BlockSize" "" (.func [] false [(.basic .int)])), (.mk "Decrypt" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [])), (.mk "Encrypt" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false []))] []) },
-  { pkg := "crypto/cipher", name := "AEAD", typeParams := [], underlying := (.interface [(.mk "NonceSize" "" (.func [] false [(.basic .int)])), (.mk "Open" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])])), (.mk "Overhead" "" (.func [] false [(.basic .int)])), (.mk "Seal" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]))] []) },
+  { pkg := "hash", name := "Hash", typeParams := [], underlying := (.interface [(.mk "BlockSize" "" (.func [] false [(.basic .int)])), (.mk "Reset" "" (.func [] false [])), (.mk "Size" "" (.func [] false [(.basic .int)])), (.mk "Sum" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))])), (.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] [] [(.func [] false [(.basic .int)]), (.func [] false []), (.func [] false [(.basic .int)]), (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))])] [(.named "io" "Writer" [])]) },
+  { pkg := "crypto/cipher", name := "Block", typeParams := [], underlying := (.interface [(.mk "BlockSize" "" (.func [] false [(.basic .int)])), (.mk "Decrypt" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [])), (.mk "Encrypt" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false []))] [] [(.func [] false [(.basic .int)]), (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false []), (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [])] []) },
+  { pkg := "crypto/cipher", name := "AEAD", typeParams := [], underlying := (.interface [(.mk "NonceSize" "" (.func [] false [(.basic .int)])), (.mk "Open" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])])), (.mk "Overhead" "" (.func [] false [(.basic .int)])), (.mk "Seal" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]))] [] [(.func [] false [(.basic .int)]), (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), (.func [] false [(.basic .int)]), (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))])] []) },
   { pkg := "crypto/internal/boring", name := "BigInt", typeParams := [], underlying := (.slice (.basic .uint)) },
   { pkg := "crypto/internal/boring", name := "PrivateKeyECDSA", typeParams := [], underlying := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}") },
   { pkg := "crypto/internal/boring", name := "PublicKeyECDSA", typeParams := [], underlying := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}") },
@@ -677,12 +677,23 @@ def typeDecls : List TypeDecl := [
   { pkg := "crypto/internal/boring", name := "PublicKeyRSA", typeParams := [], underlying := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}") },
   { pkg := "crypto", name := "Hash", typeParams := [], underlying := (.basic .uint) },
   { pkg := "crypto/internal/boring", name := "PublicKeyECDH", typeParams := [], underlying := (.struct [] "struct{}") },
-  { pkg := "crypto/internal/boring", name := "PrivateKeyECDH", typeParams := [], underlying := (.struct [] "struct{}") }]
+  { pkg := "crypto/internal/boring", name := "PrivateKeyECDH", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] [] [(.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "BigInt", named := true, defn := (.slice (.basic .uint)), pkgLevel := true, pos := "doc.go:19:6" }, { name := "randReader", named := true, defn := (.basic .int), pkgLevel := true, pos := "notboring.go:31:6" }, { name := "PublicKeyECDSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), pkgLevel := true, pos := "notboring.go:55:6" }, { name := "PrivateKeyECDSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), pkgLevel := true, pos := "notboring.go:56:6" }, { name := "PublicKeyRSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), pkgLevel := true, pos := "notboring.go:74:6" }, { name := "PrivateKeyRSA", named := true, defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), pkgLevel := true, pos := "notboring.go:75:6" }, { name := "PublicKeyECDH", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "notboring.go:115:6" }, { name := "PrivateKeyECDH", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "notboring.go:116:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["Enabled", "available", "Unreachable", "NewSHA1", "SHA1"], imports := ["!*", "crypto/internal/boring/sig", "hash"], trusted := [], skip := [], extraTranslated := ["BigInt", "randReader", "PublicKeyECDSA", "PrivateKeyECDSA", "PublicKeyRSA", "PrivateKeyRSA", "PublicKeyECDH", "PrivateKeyECDH"], bootstrap := none }
+  { translate := ["Enabled", "available", "Unreachable", "NewSHA1", "SHA1"], imports := ["!*", "crypto/internal/boring/sig", "hash"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "crypto/internal/boring"
@@ -692,6 +703,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.crypto.internal.boring

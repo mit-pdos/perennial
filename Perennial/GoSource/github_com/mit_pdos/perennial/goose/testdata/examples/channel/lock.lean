@@ -104,15 +104,25 @@ def typeDecls : List TypeDecl := [
   { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock", name := "Lock", typeParams := [], underlying := (.struct [(.mk "ch" (.chan .sendRecv (.struct [] "struct{}")) false "")] "struct{ch chan struct{}}") },
   { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")] "struct{name string; zone []time.zone; tx []time.zoneTrans; extend string; cacheStart int64; cacheEnd int64; cacheZone *time.zone}") },
   { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")] "struct{name string; offset int; isDST bool}") },
   { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")] "struct{when int64; index uint8; isstd bool; isutc bool}") }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Lock", named := true, defn := (.struct [(.mk "ch" (.chan .sendRecv (.struct [] "struct{}")) false "")] "struct{ch chan struct{}}"), pkgLevel := true, pos := "lock.go:10:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := [("time", [("asynctimerchan", "`godebug.New(\"asynctimerchan\")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is\n`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond\nthe variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and\n`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the\nunallocated variable.\n")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock"
@@ -122,6 +132,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock

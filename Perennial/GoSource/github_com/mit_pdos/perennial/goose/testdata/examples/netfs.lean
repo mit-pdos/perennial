@@ -45,7 +45,7 @@ def decl1 : Decl :=
 (.define [(.ident "s" (.localVar true 3) { ty := (.basic .string), mode := .novalue })] [(.call (.selector (.ident "fsext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110]) })] false { ty := (.basic .string), mode := .value })]),
 (.expr (.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.slice (.alias "" "byte" [] (.basic .uint8)))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98]) }), (.call (.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }) [(.ident "s" (.localVar false 3) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.ifS none (.binary .neq (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.call (.ident "recvFrom" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs" []) { ty := (.func [(.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98]) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.basic .string), mode := .value }) (.ident "s" (.localVar false 3) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 111, 117, 110, 100, 32, 116, 114, 105, 112, 32, 109, 105, 115, 109, 97, 116, 99, 104]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 111, 117, 110, 100, 32, 116, 114, 105, 112, 32, 109, 105, 115, 109, 97, 116, 99, 104]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
   localTypes := []
   hasBody := true
   doc := ""
@@ -91,12 +91,22 @@ def decl3 : Decl :=
   pos := "netfs.go:55:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/netfs"
@@ -106,6 +116,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.netfs

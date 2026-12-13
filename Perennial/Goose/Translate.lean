@@ -66,6 +66,11 @@ structure Ctx where
   /-- `beforeAliases`: `glangType` writes the package's aliases as the types they denote (a type
   declared before the package's aliases may be). -/
   beforeAliases : Bool := false
+  /-- `curDecl`: the declaration being translated, for messages (`F`, `T.M`, `the initializer
+  of X`). -/
+  curDecl : String := ""
+  /-- The base name of the file of the declaration being translated. -/
+  file : String := ""
 
 /-- An unnamed struct type with fields that the translation mentions (`anonStruct`): goose
 declares a structure for it. -/
@@ -161,7 +166,7 @@ def Ty.subst (args : List Ty) : Ty → Ty
   | .struct fs k => .struct (Field.substList args fs) k
   | .func ps v rs => .func (Ty.substList args ps) v (Ty.substList args rs)
   | .tuple ts => .tuple (Ty.substList args ts)
-  | .interface ms es => .interface (Method.substList args ms) (Ty.substList args es)
+  | .interface ms es xs as => .interface (Method.substList args ms) (Ty.substList args es) (Ty.substList args xs) (Ty.substList args as)
   | .union ts => .union (Term.substList args ts)
   | .alias p n as t => .alias p n (Ty.substList args as) (Ty.subst args t)
   | t@(.basic _) | t@(.unsupported _) => t
@@ -186,6 +191,48 @@ def Expr.unparen : Expr → Expr
 
 end Go
 
+/-- The name `go/types` prints for a basic kind. -/
+def Go.BasicKind.goName : Go.BasicKind → String
+  | .bool => "bool" | .int => "int" | .int8 => "int8" | .int16 => "int16" | .int32 => "int32"
+  | .int64 => "int64" | .uint => "uint" | .uint8 => "uint8" | .uint16 => "uint16"
+  | .uint32 => "uint32" | .uint64 => "uint64" | .uintptr => "uintptr" | .float32 => "float32"
+  | .float64 => "float64" | .complex64 => "complex64" | .complex128 => "complex128"
+  | .string => "string" | .unsafePointer => "unsafe.Pointer" | .untypedBool => "untyped bool"
+  | .untypedInt => "untyped int" | .untypedRune => "untyped rune" | .untypedFloat => "untyped float"
+  | .untypedComplex => "untyped complex" | .untypedString => "untyped string" | .untypedNil => "untyped nil"
+
+mutual
+/-- `t` as goose's messages print a type (`%v`, `types.TypeString` with package paths), for
+error messages. -/
+partial def Go.Ty.goString : Ty → String
+  | .basic k => k.goName
+  | .named p n as => (if p == "" then n else p ++ "." ++ n) ++ Go.Ty.goArgs as
+  | .alias p n as _ => (if p == "" then n else p ++ "." ++ n) ++ Go.Ty.goArgs as
+  | .typeParam n _ => n
+  | .pointer e => "*" ++ Go.Ty.goString e
+  | .slice e => "[]" ++ Go.Ty.goString e
+  | .array n e => "[" ++ natStr n ++ "]" ++ Go.Ty.goString e
+  | .map k e => "map[" ++ Go.Ty.goString k ++ "]" ++ Go.Ty.goString e
+  | .chan d e => (match d with | .sendRecv => "chan " | .sendOnly => "chan<- " | .recvOnly => "<-chan ") ++ Go.Ty.goString e
+  | .struct _ key => key
+  | .func ps _ rs => "func(" ++ ", ".intercalate (Go.Ty.goList ps) ++ ")" ++
+      (match rs with
+       | [] => ""
+       | [r] => " " ++ Go.Ty.goString r
+       | _ => " (" ++ ", ".intercalate (Go.Ty.goList rs) ++ ")")
+  | .interface [] [] _ _ => "interface{}"
+  | .interface _ _ _ _ => "interface{...}"
+  | .union _ => "union"
+  | .tuple ts => "(" ++ ", ".intercalate (Go.Ty.goList ts) ++ ")"
+  | .unsupported w => w
+partial def Go.Ty.goList : List Ty → List String
+  | [] => []
+  | t :: ts => Go.Ty.goString t :: Go.Ty.goList ts
+partial def Go.Ty.goArgs : List Ty → String
+  | [] => ""
+  | t :: ts => "[" ++ ", ".intercalate (Go.Ty.goString t :: Go.Ty.goList ts) ++ "]"
+end
+
 /-- `t.Underlying()`: a type parameter's is its constraint. -/
 def underlyingIn (c : Ctx) : Ty → Except String Ty
   | .alias _ _ _ t => underlyingIn c t
@@ -204,7 +251,7 @@ def underlying (t : Ty) : M Ty := fun c => StateT.lift (underlyingIn c t)
 single term (`T ~[]int`). -/
 def underlyingTypeIn (c : Ctx) (t : Ty) : Except String Ty := do
   match ← underlyingIn c t with
-  | .interface _ [.union [.mk _ u]] => underlyingIn c u
+  | .interface _ [.union [.mk _ u]] _ _ => underlyingIn c u
   | u => pure u
 
 def underlyingType (t : Ty) : M Ty := fun c => StateT.lift (underlyingTypeIn c t)
@@ -248,7 +295,7 @@ def typeNameable (c : Ctx) : Ty → Bool
   | .map k e => typeNameable c k && typeNameable c e
   | .func ps _ rs => typeNameableList c ps && typeNameableList c rs
   | .struct fs _ => typeNameableFields c fs
-  | .interface ms es => typeNameableMethods c ms && typeNameableList c es
+  | .interface ms _ _ as => typeNameableMethods c ms && typeNameableList c as
   | .union ts => typeNameableTerms c ts
   | .tuple _ | .unsupported _ => false
 termination_by structural t => t
@@ -287,7 +334,7 @@ def valueTranslatable (c : Ctx) (byValue : Bool) : Ty → Bool
   | .array _ e => valueTranslatable c byValue e
   | .map k e => valueTranslatable c false k && valueTranslatable c false e
   | .func ps _ rs => valueTranslatableList c false ps && valueTranslatableList c false rs
-  | .interface ms es => valueTranslatableMethods c ms && valueTranslatableList c false es
+  | .interface _ _ xs as => valueTranslatableList c false xs && valueTranslatableList c false as
   | .union ts => valueTranslatableTerms c ts
   | .struct fs _ => valueTranslatableFields c fs
   | .tuple _ | .unsupported _ => false
@@ -299,10 +346,6 @@ termination_by structural t => t
 def valueTranslatableFields (c : Ctx) : List Go.Field → Bool
   | [] => true
   | .mk _ t _ _ :: fs => valueTranslatable c true t && valueTranslatableFields c fs
-termination_by structural t => t
-def valueTranslatableMethods (c : Ctx) : List Go.Method → Bool
-  | [] => true
-  | .mk _ _ t :: ms => valueTranslatable c false t && valueTranslatableMethods c ms
 termination_by structural t => t
 def valueTranslatableTerms (c : Ctx) : List Go.Term → Bool
   | [] => true
@@ -325,7 +368,7 @@ def tparamsOf (acc : List (String × Nat)) : Ty → List (String × Nat)
   | .map k e => tparamsOf (tparamsOf acc k) e
   | .func ps _ rs => tparamsOfList (tparamsOfList acc ps) rs
   | .struct fs _ => tparamsOfFields acc fs
-  | .interface ms es => tparamsOfList (tparamsOfMethods acc ms) es
+  | .interface _ _ xs as => tparamsOfList (tparamsOfList acc xs) as
   | .union ts => tparamsOfTerms acc ts
   | .tuple ts => tparamsOfList acc ts
   | .basic _ | .unsupported _ => acc
@@ -337,10 +380,6 @@ termination_by structural t => t
 def tparamsOfFields (acc : List (String × Nat)) : List Go.Field → List (String × Nat)
   | [] => acc
   | .mk _ t _ _ :: fs => tparamsOfFields (tparamsOf acc t) fs
-termination_by structural t => t
-def tparamsOfMethods (acc : List (String × Nat)) : List Go.Method → List (String × Nat)
-  | [] => acc
-  | .mk _ _ t :: ms => tparamsOfMethods (tparamsOf acc t) ms
 termination_by structural t => t
 def tparamsOfTerms (acc : List (String × Nat)) : List Go.Term → List (String × Nat)
   | [] => acc
@@ -406,7 +445,7 @@ def glangType : Ty → M Out.GoType
       modify fun st => { st with anonStructs := st.anonStructs ++
         [{ name, key, ty := .struct fs key, params, fields, axiomatized := ax }] }
     pure (.anonStruct name (params.map fun (_, i) => .tparam i) (.struct (← glangFields 0 fs)))
-  | .interface ms es => do pure (.interface ((← glangMethods ms) ++ (← glangEmbeddeds es)))
+  | .interface ms es _ _ => do pure (.interface ((← glangMethods ms) ++ (← glangEmbeddeds es)))
   | .union _ => nope "a union as a type"
   | .tuple _ => nope "a tuple type as a value's type"
   | .unsupported w => unsupported w
@@ -613,10 +652,36 @@ def floatConstant? (i : Info) : M (Option Out.Expr) := do
     | _ => pure none
   | none => pure none
 
+/-- Go's `%q` of a string, for messages. -/
+def goQuote (s : String) : String :=
+  "\"" ++ String.join (s.toList.map fun c =>
+    if c == '"' then "\\\"" else if c == '\\' then "\\\\" else if c == '\n' then "\\n"
+    else if c == '\t' then "\\t" else c.toString) ++ "\""
+
+/-- `checkNotSkipped`: translated code may not use a skipped package variable (of this package
+or of one it imports), referenced at `pos`. -/
+def checkNotSkipped (pkg name pos : String) : M Unit := do
+  let c ← read
+  let reason := if pkg == c.pkg.path then c.pkg.config.skipReason name
+    else (c.pkg.depSkips.lookup pkg).bind (·.lookup name)
+  if let some r := reason then
+    let shown := if pkg == c.pkg.path then name else pkg ++ "." ++ name
+    let decl := if c.curDecl == "" then "code" else c.curDecl
+    unsupported s!"skipped variable {shown} (skip: {goQuote r}) is referenced by translated {decl} at {pos}; translate {name} or do not translate {decl}"
+
+/-- `perIterationLoopVar`: a loop variable that escapes, in a file whose language version
+shares it among the iterations, is refused (goose gives each iteration its own). -/
+def perIterationLoopVar (x : String) : M Unit := do
+  let c ← read
+  if let some v := c.pkg.sharedLoopVars.lookup c.file then
+      unsupported s!"loop variable {x} is captured or its address taken, and this file's language version {v} (before go1.22) shares it among the iterations"
+
 /-- `exprAddr` of an identifier. -/
-def identAddr (name : String) : Obj → M Out.Expr
+def identAddr (name : String) (i : Info) : Obj → M Out.Expr
   | .localVar _ _ => pure (.var name)
-  | .pkgVar pkg => pure (.app (.instr (.globalVarAddr (pkg ++ "." ++ name))) .unit)
+  | .pkgVar pkg => do
+    checkNotSkipped pkg name i.pos
+    pure (.app (.instr (.globalVarAddr (pkg ++ "." ++ name))) .unit)
   | _ => unsupported "exprAddr of ident that is not a var"
 
 /-- `functionNamed` -/
@@ -684,7 +749,7 @@ def shiftCount (yT : Ty) (ey : Out.Expr) : M Out.Expr := do
     if k.isInteger && !k.isUnsigned && !k.isUntyped then
       pure (.app (.prim (.shiftCount (← glangType yT))) ey)
     else implicitConversion yT (some (.basic .uint64)) ey
-  | _ => unsupported "shift count of a non-basic type"
+  | _ => unsupported s!"shift count of type {yT.goString} (not a basic integer type)"
 
 /-- `binExpr`, given the translations of the operands `ex` and `ey` of types `xT` and `yT`
 (`xy`, `yx`: whether either is assignable to the other); `i` is the binary expression's
@@ -946,6 +1011,303 @@ def defersRecovering (pkg : Go.Package) (body : List Go.Stmt) : Bool :=
     | .dfr (.call (.funcLit _ _ b _) _ _ _) => if callsRecoverDirectly b then .found else .descend
     | .dfr (.call f _ _ _) => if (recoveringCallee pkg f).isSome then .found else .descend
     | _ => .descend) body
+
+
+/-! ## `modelcheck` (`goose/modelcheck`): copies the semantics models by value, but gc may not
+
+A port of goose's checks `Assign`, `Range` and `PackageVar` (R4 of
+docs/design/unsafe-memory.md). The recursions are bounded by fuel (64), so that they reduce in
+the kernel when a function's translation does. -/
+
+namespace ModelCheck
+
+def fuel : Nat := 64
+
+/-- `under`: the underlying type, `none` for a type parameter. -/
+def under (t : Ty) : M (Option Ty) := do
+  match t.unaliasTop with
+  | .typeParam _ _ => pure none
+  | t => some <$> underlying t
+
+/-- `List.allM` (core's is not exposed to modules, so the kernel could not unfold it in them). -/
+def allM {α : Type} (p : α → M Bool) : List α → M Bool
+  | [] => pure true
+  | a :: as => do if ← p a then allM p as else pure false
+
+/-- `List.anyM` -/
+def anyM {α : Type} (p : α → M Bool) : List α → M Bool
+  | [] => pure false
+  | a :: as => do if ← p a then pure true else anyM p as
+
+/-- `pointerFree` -/
+def pointerFree : Nat → Ty → M Bool
+  | 0, _ => pure false
+  | n + 1, t => do
+    match ← under t with
+    | none => pure true
+    | some (.basic k) => pure (k.isInteger || k.isFloat || k.isBoolean ||
+        k == .complex64 || k == .complex128 || k == .untypedComplex)
+    | some (.array _ e) => pointerFree n e
+    | some (.struct fs _) => allM (fun (.mk _ ft _ _) => pointerFree n ft) fs
+    | _ => pure false
+
+/-- `mayBeMoved` -/
+def mayBeMoved (t : Ty) : M Bool := do
+  match ← under t with
+  | none | some (.array _ _) => pure true
+  | some (.struct _ _) => pointerFree fuel t
+  | _ => pure false
+
+/-- `containsMovable` -/
+def containsMovable : Nat → Ty → M Bool
+  | 0, _ => pure false
+  | n + 1, t => do
+    if ← mayBeMoved t then return true
+    match ← under t with
+    | some (.struct fs _) => anyM (fun (.mk _ ft _ _) => containsMovable n ft) fs
+    | some (.tuple ts) => anyM (containsMovable n) ts
+    | _ => pure false
+
+/-- `rangesOverMemory` -/
+def rangesOverMemory (t : Ty) : M Bool := do
+  match ← under t with
+  | none | some (.array _ _) | some (.slice _) => pure true
+  | some (.pointer e) => do
+    match ← under e with
+    | none | some (.array _ _) => pure true
+    | _ => pure false
+  | _ => pure false
+
+/-- `types.IdenticalIgnoreTags` -/
+def identicalIgnoreTags (a b : Ty) : Bool :=
+  let strip : Ty → Ty := fun t => match t.unalias with
+    | .struct fs k => .struct (fs.map fun (.mk n ft e _) => .mk n ft e "") k
+    | t => t
+  Ty.beq (strip a) (strip b)
+
+/-- `conversion`: `e` is a conversion `T(x)`; its operand. -/
+def conversion : Go.Expr → Option Go.Expr
+  | .paren x _ => conversion x
+  | .call f [a] _ _ => if f.info.mode == .typexpr then some a else none
+  | _ => none
+
+/-- A conversion between types identical but for tags (`types.IdenticalIgnoreTags` of their
+underlying types; either a type parameter). -/
+def plainConversion (conv arg : Go.Expr) : M Bool := do
+  match ← under arg.ty, ← under conv.ty with
+  | some f, some t => pure (identicalIgnoreTags f t)
+  | _, _ => pure true
+
+/-- The builtin an identifier (in parentheses) names. -/
+def builtinOf : Go.Expr → Option String
+  | .paren x _ => builtinOf x
+  | .ident _ (.builtin b) _ => some b
+  | _ => none
+
+/-- `callFree`: no call (but conversions, `len`, `cap`), receive, function or composite
+literal. -/
+def callFree (e : Go.Expr) : Bool :=
+  !(e.any (fun x => match x with
+      | .funcLit _ _ _ _ | .compositeLit _ _ _ => .found
+      | .unary .arrow _ _ => .found
+      | .call f _ _ _ =>
+        if (conversion x).isSome then .descend
+        else match builtinOf f with
+          | some "len" | some "cap" => .descend
+          | _ => .found
+      | _ => .descend) (fun _ => .descend))
+
+/-- `x` is a variable, a whole one: an identifier of one, or `pkg.V`. -/
+def wholeVar : Go.Expr → Bool
+  | .paren x _ => wholeVar x
+  | .ident _ (.localVar _ _) _ | .ident _ (.pkgVar _) _ => true
+  | .selector _ _ (.pkgVar _) _ => true
+  | _ => false
+
+/-- `isPlace` (and `addressable`, of a part): `e` names a part of memory. -/
+def isPlace : Nat → Go.Expr → M Bool
+  | 0, _ => pure false
+  | n + 1, e => do
+    match e with
+    | .paren x _ => isPlace n x
+    | .star _ _ => pure true
+    | .fieldSel x _ s _ =>
+      if s.kind != .fieldVal then pure false
+      else if s.indirect then pure true
+      else pure (wholeVar x || (← isPlace n x))
+    | .index x _ _ =>
+      if x.info.mode == .typexpr || x.info.mode == .novalue || x.info.mode == .builtin then return false
+      match ← under x.ty with
+      | none | some (.slice _) | some (.pointer _) => pure true
+      | some (.array _ _) => pure (wholeVar x || (← isPlace n x))
+      | _ => pure false
+    | .call _ _ _ _ => match conversion e with
+      | some a => if ← plainConversion e a then isPlace n a else pure false
+      | none => pure false
+    | _ => pure false
+
+/-- `isSource` -/
+def isSource (rhs : Go.Expr) : M Bool := do
+  if let some a := conversion rhs then
+    let fromSlice := match ← under a.ty with | none | some (.slice _) => true | _ => false
+    let toArray := match ← under rhs.ty with | none | some (.array _ _) => true | _ => false
+    if fromSlice && toArray then return true
+  isPlace fuel rhs
+
+/-- `base`: the expression whose memory `e` is part of, and whether it is call-free. -/
+def base : Nat → Go.Expr → M (Option Go.Expr × Bool)
+  | 0, e => pure (some e, callFree e)
+  | n + 1, e => do
+    match e with
+    | .paren x _ => base n x
+    | .star x _ => pure (some x, callFree x)
+    | .fieldSel x _ s _ =>
+      if s.kind != .fieldVal then return (some e, callFree e)
+      if !s.indirect then return ← base n x
+      match ← under x.ty with
+      | some (.pointer _) => if s.index.length == 1 then pure (some x, callFree x) else pure (none, false)
+      | _ => pure (none, false)
+    | .index x i _ =>
+      if !callFree i then return (none, false)
+      match ← under x.ty with
+      | some (.array _ _) => base n x
+      | some (.slice _) | some (.pointer _) => pure (some x, callFree x)
+      | _ => pure (none, false)
+    | .call _ _ _ _ => match conversion e with
+      | some a => if ← plainConversion e a then base n a else pure (some e, callFree e)
+      | none => pure (some e, callFree e)
+    | _ => pure (some e, callFree e)
+
+/-- `freshBase`: `e` is part of a fresh object (a composite literal, `new`, `make`). -/
+def freshBase (e : Go.Expr) : M Bool := do
+  let (some b, _) ← base fuel e | return false
+  let b := b.unparen
+  let b := match b with
+    | .unary .addr x _ => x.unparen
+    | b => b
+  match b with
+  | .compositeLit _ _ _ => pure true
+  | .call f _ _ _ => pure (match builtinOf f with | some "new" | some "make" => true | _ => false)
+  | _ => pure false
+
+mutual
+/-- `types.ExprString`, of the expressions these checks compare and report. -/
+def exprStr : Go.Expr → String
+  | .ident n _ _ => n
+  | .basicLit i => match i.val with
+    | some (.int z) => toString z
+    | some (.bool b) => toString b
+    | _ => "_"
+  | .paren x _ => "(" ++ exprStr x ++ ")"
+  | .unary op x _ => (match op with
+      | .neg => "-" | .pos => "+" | .not => "!" | .xor => "^" | .arrow => "<-" | .addr => "&") ++ exprStr x
+  | .binary _ x y _ _ _ => exprStr x ++ " op " ++ exprStr y
+  | .call f args _ _ => exprStr f ++ "(" ++ ", ".intercalate (exprStrList args) ++ ")"
+  | .typeExpr i => i.ty.goString
+  | .star x _ => "*" ++ exprStr x
+  | .selector x s _ _ | .fieldSel x s _ _ => exprStr x ++ "." ++ s
+  | .compositeLit _ _ i => i.ty.goString ++ "{…}"
+  | .index x i _ => exprStr x ++ "[" ++ exprStr i ++ "]"
+  | .indexList x _ => exprStr x ++ "[…]"
+  | .slice x _ _ _ _ => exprStr x ++ "[:]"
+  | .typeAssert x t _ => exprStr x ++ ".(" ++ t.goString ++ ")"
+  | .funcLit _ _ _ _ => "func literal"
+  | .unsupported w _ => w
+termination_by structural e => e
+def exprStrList : List Go.Expr → List String
+  | [] => []
+  | e :: es => exprStr e :: exprStrList es
+termination_by structural e => e
+end
+
+mutual
+/-- `types.ExprString l == types.ExprString r`: the same syntax (structurally, so that it
+reduces in the kernel). -/
+def exprEq : Go.Expr → Go.Expr → Bool
+  | .ident n _ _, .ident m _ _ => n == m
+  | .basicLit i, .basicLit j => i.val == j.val
+  | .paren x _, .paren y _ => exprEq x y
+  | .unary o x _, .unary p y _ => o == p && exprEq x y
+  | .binary o x1 x2 _ _ _, .binary p y1 y2 _ _ _ => o == p && exprEq x1 y1 && exprEq x2 y2
+  | .call f as _ _, .call g bs _ _ => exprEq f g && exprEqList as bs
+  | .typeExpr i, .typeExpr j => Ty.beq i.ty j.ty
+  | .star x _, .star y _ => exprEq x y
+  | .selector x s _ _, .selector y t _ _ => s == t && exprEq x y
+  | .fieldSel x s _ _, .fieldSel y t _ _ => s == t && exprEq x y
+  | .index x i _, .index y j _ => exprEq x y && exprEq i j
+  | _, _ => false
+termination_by structural e => e
+def exprEqList : List Go.Expr → List Go.Expr → Bool
+  | [], [] => true
+  | a :: as, b :: bs => exprEq a b && exprEqList as bs
+  | _, _ => false
+termination_by structural e => e
+end
+
+/-- `report` -/
+def report (what : String) : String :=
+  "modelcheck: " ++ what ++ "; the semantics copies by value, but gc does not when the two " ++
+  "sides partially overlap (docs/design/unsafe-memory.md, R4); copy through a local variable instead"
+
+/-- `Assign`: `lhs = rhs` copies, between two memory places that may overlap, a value whose
+copy gc may move. -/
+def assign (lhs rhs : List Go.Expr) : M (Option String) := do
+  if lhs.length != rhs.length then return none
+  for (l, r) in lhs.zip rhs do
+    if !(← mayBeMoved l.ty) then continue
+    if !(← isPlace fuel l) || !(← isSource r) then continue
+    let (bl, okL) ← base fuel l
+    let (br, okR) ← base fuel r
+    let same := okL && okR && match bl, br with
+      | some a, some b => exprEq a b
+      | _, _ => false
+    if same || (← freshBase l) || (← freshBase r) then continue
+    return some (report s!"copy of {l.ty.goString} between two memory places ({exprStr l} = {exprStr r})")
+  return none
+
+/-- `Range`: `for k, v = range x` assigns into a memory place, from memory. -/
+def range (value : Option Go.Expr) (define : Bool) (x : Go.Expr) : M (Option String) := do
+  if define then return none
+  let some v := value | return none
+  if !(← mayBeMoved v.ty) || !(← isPlace fuel v) || (← freshBase v) || !(← rangesOverMemory x.ty) then
+    return none
+  return some (report s!"range assignment of {v.ty.goString} into a memory place ({exprStr v})")
+
+/-- `inlinableCall` -/
+def inlinableCall (e : Go.Expr) : M Bool := do
+  match e.unparen with
+  | c@(.call f _ _ i) =>
+    if (conversion c).isSome || (builtinOf f).isSome then return false
+    containsMovable fuel i.ty
+  | _ => pure false
+
+/-- `PackageVar`'s walk: the first part of the initializer `e` that gc may build in place by a
+copy from memory. -/
+def findInPlace : Nat → Go.Expr → M (Option Go.Expr)
+  | 0, _ => pure none
+  | n + 1, e => do
+    let e := e.unparen
+    if let some a := conversion e then return ← findInPlace n a
+    if ← inlinableCall e then return some e
+    let .compositeLit _ elts i := e | return none
+    if let some (.map _ _) ← under i.ty then return none
+    for el in elts do
+      let v := (match el with | .kv _ v => v | .val v => v).unparen
+      if let .compositeLit _ _ _ := v then
+        if let some f ← findInPlace n v then return some f
+        continue
+      if (← mayBeMoved v.ty) && (← isSource v) && !(← freshBase v) then return some v
+      if let some f ← findInPlace n v then return some f
+    return none
+
+/-- `PackageVar`: the initializer of a package variable whose part gc may build in place. -/
+def packageVar (name : String) (rhs : Go.Expr) : M (Option String) := do
+  let some f ← findInPlace fuel rhs | return none
+  if ← inlinableCall f then
+    return some (report s!"call {exprStr f} in the initializer of package variable {name}: gc may inline it and build its result, of type {f.ty.goString}, in place, copying parts of it from memory")
+  return some (report s!"copy of {f.ty.goString} into part of package variable {name} ({exprStr f}), which gc builds in place")
+
+end ModelCheck
 
 /-- `breaksOut`'s visitor: an unlabeled `break` not inside a nested loop, switch or select. -/
 def breakVisit : Go.Stmt → Visit
@@ -1357,7 +1719,7 @@ def swBody (seq : Option Out.Expr) (ft : Bool) (next : Option Out.Expr) : M Out.
 mutual
 /-- `expr` (`k = .val`), `exprAddr` (`.addr`) and `exprSpecial` (`.special mb`). -/
 def tr (k : Kind) : Go.Expr → M Out.Expr
-  | .ident n o i => dispatch k i (identAddr n o) fun mb => identExpr n o i mb
+  | .ident n o i => dispatch k i (identAddr n i o) fun mb => identExpr n o i mb
   | .basicLit i => dispatch k i (unsupported "address of a literal") fun _ => do
     match i.val with
     | some v => constantLiteral i.ty v i.bits
@@ -1458,7 +1820,9 @@ def tr (k : Kind) : Go.Expr → M Out.Expr
   | .typeExpr _ => nope "a type used as a value"
   | .selector _ sel o i => dispatch k i
     (match o with
-      | .pkgVar p => pure (.app (.instr (.globalVarAddr (p ++ "." ++ sel))) .unit)
+      | .pkgVar p => do
+        checkNotSkipped p sel i.pos
+        pure (.app (.instr (.globalVarAddr (p ++ "." ++ sel))) .unit)
       | _ => unsupported "address of external package selection that is not a variable")
     fun _ => do
       match o with
@@ -1594,7 +1958,7 @@ termination_by structural x => x
 targets, `multi`, `assignStmtWith`'s forms). -/
 def lhsPiece (multi : Bool) : Go.Expr → M LhsPiece
   | .ident "_" _ _ => pure .blank
-  | .ident n o i => do pure (.store (← glangType i.ty) (← identAddr n o))
+  | .ident n o i => do pure (.store (← glangType i.ty) (← identAddr n i o))
   | .index x idx i => do
     match ← underlyingType x.ty with
     | .map kt _ => do
@@ -1623,6 +1987,7 @@ def lhsPiece (multi : Bool) : Go.Expr → M LhsPiece
     let t ← glangType i.ty
     pure (if multi then .multiAddr t a else .store t a)
   | .selector _ sel (.pkgVar p) i => do
+    checkNotSkipped p sel i.pos
     let a : Out.Expr := .app (.instr (.globalVarAddr (p ++ "." ++ sel))) .unit
     let t ← glangType i.ty
     pure (if multi then .multiAddr t a else .store t a)
@@ -1712,6 +2077,7 @@ def rangeVar (define : Bool) (v : String) (t : Option Ty) (rangeBody : List Go.S
     match kx with
     | .ident n (.localVar true id) i =>
       if define && n != "_" && loopVarEscapes c id none none rangeBody then
+        perIterationLoopVar n
         return (let1 n (instrApp (.alloc (← glangType i.ty)) (.var v)) body, none)
     | _ => pure ()
     let shared : Option (String × Ty) := match kx with
@@ -1757,6 +2123,7 @@ def stmt (label : Option String) : Go.Stmt → Option Out.Expr → M Out.Expr
           if n != "_" && loopVarEscapes c id cond post body then some (n, i.ty) else none
         | _ => none
       | _ => []
+    for (x, _) in cells do perIterationLoopVar x
     for (x, t) in cells.reverse do
       let tg ← glangType t
       let ptrT ← glangType (.pointer t)
@@ -1773,6 +2140,7 @@ def stmt (label : Option String) : Go.Stmt → Option Out.Expr → M Out.Expr
       | some s => stmt none s (some e)
     pure (seqE e' cont)
   | .range key value define x body, cont => do
+    if let some m ← ModelCheck.range value define x then unsupported m
     let c ← read
     -- recover() in the body of a range over a function returns nil in Go
     let isFunc := match underlyingIn c x.ty with
@@ -1801,6 +2169,7 @@ def stmt (label : Option String) : Go.Stmt → Option Out.Expr → M Out.Expr
     | _ => unsupported "label on a statement other than for, range, switch or select"
   | .block ss, cont => stmts none ss cont
   | .assign lhs rhs, cont => do
+    if let some m ← ModelCheck.assign lhs rhs then unsupported m
     let pieces ← lhsPieces (lhs.length > 1) lhs
     let (vals, destr) ← rhsTrans (rhs.length != lhs.length) rhs
     assignCore lhs pieces (rhs.map (·.ty)) vals destr false cont
@@ -2023,7 +2392,8 @@ def funcDecl (d : Go.FuncDecl) : M Out.Func := do
   let cell := if rec_ then "$recover" else ""
   withReader (fun c => { c with
       results := d.results, typeParams := d.typeParams, recoverCell := cell
-      funcLitDeferred := false }) do
+      funcLitDeferred := false, curDecl := if d.isInit then "init" else d.goName
+      file := (d.pos.splitOn ":").head! }) do
     let mut body ← stmts none bodyStmts none
     for p in d.params do
       if p.name != "_" && p.name != "" then

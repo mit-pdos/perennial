@@ -228,7 +228,7 @@ def decl14 : Decl :=
 
 def typeDecls : List TypeDecl := [
   { pkg := "internal/abi", name := "Type", typeParams := [], underlying := (.struct [(.mk "Size_" (.basic .uintptr) false ""), (.mk "PtrBytes" (.basic .uintptr) false ""), (.mk "Hash" (.basic .uint32) false ""), (.mk "TFlag" (.named "internal/abi" "TFlag" []) false ""), (.mk "Align_" (.basic .uint8) false ""), (.mk "FieldAlign_" (.basic .uint8) false ""), (.mk "Kind_" (.named "internal/abi" "Kind" []) false ""), (.mk "Equal" (.func [(.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]) false ""), (.mk "GCData" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Str" (.named "internal/abi" "NameOff" []) false ""), (.mk "PtrToThis" (.named "internal/abi" "TypeOff" []) false "")] "struct{Size_ uintptr; PtrBytes uintptr; Hash uint32; TFlag internal/abi.TFlag; Align_ uint8; FieldAlign_ uint8; Kind_ internal/abi.Kind; Equal func(unsafe.Pointer, unsafe.Pointer) bool; GCData *byte; Str internal/abi.NameOff; PtrToThis internal/abi.TypeOff}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "internal/abi", name := "TFlag", typeParams := [], underlying := (.basic .uint8) },
   { pkg := "internal/abi", name := "Kind", typeParams := [], underlying := (.basic .uint8) },
   { pkg := "internal/abi", name := "NameOff", typeParams := [], underlying := (.basic .int32) },
@@ -236,8 +236,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["Enabled"], imports := ["!*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["Enabled"], imports := ["!*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "internal/race"
@@ -247,6 +257,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.internal.race

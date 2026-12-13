@@ -70,12 +70,22 @@ def decl4 : Decl :=
 def typeDecls : List TypeDecl := [
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole", name := "counter", typeParams := [], underlying := (.struct [(.mk "n" (.basic .uint64) false "")] "struct{n uint64}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole", name := "W", typeParams := [], underlying := (.struct [(.mk "counter" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "counter" []) true "")] "struct{github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole.counter}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "counter", named := true, defn := (.struct [(.mk "n" (.basic .uint64) false "")] "struct{n uint64}"), pkgLevel := true, pos := "model.go:4:6" }, { name := "W", named := true, defn := (.struct [(.mk "counter" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole" "counter" []) true "")] "struct{github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole.counter}"), pkgLevel := true, pos := "model.go:15:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["!*", "counter", "counter.*", "W", "W.Get"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["!*", "counter", "counter.*", "W", "W.Get"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/modelwhole"
@@ -85,6 +95,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.modelwhole

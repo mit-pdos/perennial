@@ -26,21 +26,31 @@ def decl0 : Decl :=
 (.define [(.ident "s" (.localVar true 0) { ty := (.basic .string), mode := .novalue })] [(.call (.selector (.ident "fsext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102]) })] false { ty := (.basic .string), mode := .value })]),
 (.ifS none (.binary .eql (.ident "s" (.localVar false 0) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.selector (.ident "fsext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Write" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" []) { ty := (.func [(.basic .string), (.basic .string)] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102]) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 111, 110, 101]) })] false { ty := (.tuple []), mode := .novalue }))] (some (.ifS none (.binary .neq (.ident "s" (.localVar false 0) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 111, 110, 101]) }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 101, 120, 112, 101, 99, 116, 101, 100, 32, 99, 111, 110, 116, 101, 110, 116, 115]) })] false { ty := (.tuple []), mode := .novalue }))] none))),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 101, 120, 112, 101, 99, 116, 101, 100, 32, 99, 111, 110, 116, 101, 110, 116, 115]) })] false { ty := (.tuple []), mode := .novalue }))] none))),
 (.ifS none (.binary .neq (.call (.selector (.ident "fsext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102]) })] false { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 111, 110, 101]) }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [119, 114, 105, 116, 101, 32, 108, 111, 115, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [119, 114, 105, 116, 101, 32, 108, 111, 115, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
   localTypes := []
   hasBody := true
   doc := ""
   pos := "crashfs.go:11:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs"
@@ -50,6 +60,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.crashfs

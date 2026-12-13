@@ -694,7 +694,7 @@ def decl47 : Decl :=
   name := "Load"
   recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Pointer" [(.typeParam "T" 0)])), typeName := "Pointer" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.pointer (.typeParam "T" 0)) }]
@@ -709,7 +709,7 @@ def decl48 : Decl :=
   name := "Store"
   recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Pointer" [(.typeParam "T" 0)])), typeName := "Pointer" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "val", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := []
@@ -725,7 +725,7 @@ def decl49 : Decl :=
   name := "Swap"
   recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Pointer" [(.typeParam "T" 0)])), typeName := "Pointer" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "new", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := [{ name := "old", ty := (.pointer (.typeParam "T" 0)) }]
@@ -740,7 +740,7 @@ def decl50 : Decl :=
   name := "CompareAndSwap"
   recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Pointer" [(.typeParam "T" 0)])), typeName := "Pointer" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "old", ty := (.pointer (.typeParam "T" 0)) }, { name := "new", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := [{ name := "swapped", ty := (.basic .bool) }]
@@ -1356,7 +1356,7 @@ def decl94 : Decl :=
   (.types [{ name := "align64", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "type.go:254:6" }])
 
 def decl95 : Decl :=
-  (.types [{ name := "Value", isAlias := false, typeParams := [], defn := (.struct [(.mk "v" (.alias "" "any" [] (.interface [] [])) false "")] "struct{v any}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "CompareAndSwap", id := "CompareAndSwap", index := [3], sig := (.func [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]), recvPtr := true, recvName := "Value", origin := "Value.CompareAndSwap" }, { name := "Load", id := "Load", index := [0], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "Value", origin := "Value.Load" }, { name := "Store", id := "Store", index := [1], sig := (.func [(.alias "" "any" [] (.interface [] []))] false []), recvPtr := true, recvName := "Value", origin := "Value.Store" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.alias "" "any" [] (.interface [] []))] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "Value", origin := "Value.Swap" }], pos := "value.go:16:6" }])
+  (.types [{ name := "Value", isAlias := false, typeParams := [], defn := (.struct [(.mk "v" (.alias "" "any" [] (.interface [] [] [] [])) false "")] "struct{v any}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "CompareAndSwap", id := "CompareAndSwap", index := [3], sig := (.func [(.alias "" "any" [] (.interface [] [] [] [])), (.alias "" "any" [] (.interface [] [] [] []))] false [(.basic .bool)]), recvPtr := true, recvName := "Value", origin := "Value.CompareAndSwap" }, { name := "Load", id := "Load", index := [0], sig := (.func [] false [(.alias "" "any" [] (.interface [] [] [] []))]), recvPtr := true, recvName := "Value", origin := "Value.Load" }, { name := "Store", id := "Store", index := [1], sig := (.func [(.alias "" "any" [] (.interface [] [] [] []))] false []), recvPtr := true, recvName := "Value", origin := "Value.Store" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.alias "" "any" [] (.interface [] [] [] []))] false [(.alias "" "any" [] (.interface [] [] [] []))]), recvPtr := true, recvName := "Value", origin := "Value.Swap" }], pos := "value.go:16:6" }])
 
 def decl96 : Decl :=
   (.types [{ name := "efaceWords", isAlias := false, typeParams := [], defn := (.struct [(.mk "typ" (.basic .unsafePointer) false ""), (.mk "data" (.basic .unsafePointer) false "")] "struct{typ unsafe.Pointer; data unsafe.Pointer}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "value.go:21:6" }])
@@ -1369,7 +1369,7 @@ def decl97 : Decl :=
   typeParams := []
   params := []
   variadic := false
-  results := [{ name := "val", ty := (.alias "" "any" [] (.interface [] [])) }]
+  results := [{ name := "val", ty := (.alias "" "any" [] (.interface [] [] [] [])) }]
   body := none
   localTypes := []
   hasBody := true
@@ -1385,7 +1385,7 @@ def decl99 : Decl :=
   recv := (some { name := "v", ty := (.pointer (.named "sync/atomic" "Value" [])), typeName := "Value" })
   isInit := false
   typeParams := []
-  params := [{ name := "val", ty := (.alias "" "any" [] (.interface [] [])) }]
+  params := [{ name := "val", ty := (.alias "" "any" [] (.interface [] [] [] [])) }]
   variadic := false
   results := []
   body := none
@@ -1400,9 +1400,9 @@ def decl100 : Decl :=
   recv := (some { name := "v", ty := (.pointer (.named "sync/atomic" "Value" [])), typeName := "Value" })
   isInit := false
   typeParams := []
-  params := [{ name := "new", ty := (.alias "" "any" [] (.interface [] [])) }]
+  params := [{ name := "new", ty := (.alias "" "any" [] (.interface [] [] [] [])) }]
   variadic := false
-  results := [{ name := "old", ty := (.alias "" "any" [] (.interface [] [])) }]
+  results := [{ name := "old", ty := (.alias "" "any" [] (.interface [] [] [] [])) }]
   body := none
   localTypes := []
   hasBody := true
@@ -1415,7 +1415,7 @@ def decl101 : Decl :=
   recv := (some { name := "v", ty := (.pointer (.named "sync/atomic" "Value" [])), typeName := "Value" })
   isInit := false
   typeParams := []
-  params := [{ name := "old", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "new", ty := (.alias "" "any" [] (.interface [] [])) }]
+  params := [{ name := "old", ty := (.alias "" "any" [] (.interface [] [] [] [])) }, { name := "new", ty := (.alias "" "any" [] (.interface [] [] [] [])) }]
   variadic := false
   results := [{ name := "swapped", ty := (.basic .bool) }]
   body := none
@@ -1464,13 +1464,23 @@ def typeDecls : List TypeDecl := [
   { pkg := "sync/atomic", name := "Uint32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
   { pkg := "sync/atomic", name := "Uint64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v uint64}") },
   { pkg := "sync/atomic", name := "Uintptr", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uintptr) false "")] "struct{_ sync/atomic.noCopy; v uintptr}") },
-  { pkg := "sync/atomic", name := "Value", typeParams := [], underlying := (.struct [(.mk "v" (.alias "" "any" [] (.interface [] [])) false "")] "struct{v any}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "sync/atomic", name := "Value", typeParams := [], underlying := (.struct [(.mk "v" (.alias "" "any" [] (.interface [] [] [] [])) false "")] "struct{v any}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := [{ lhs := [{ name := "_", ty := (.pointer (.named "sync/atomic" "Pointer" [(.basic .int)])), blankName := "_@type.go:42" }], rhs := (.unary .addr (.compositeLit true [] { ty := (.named "sync/atomic" "Pointer" [(.basic .int)]), mode := .value }) { ty := (.pointer (.named "sync/atomic" "Pointer" [(.basic .int)])), mode := .value }) }]
 
+def allTypes : List TypeDef := [{ name := "Bool", named := true, defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}"), pkgLevel := true, pos := "type.go:13:6" }, { name := "Pointer", named := true, defn := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}"), pkgLevel := true, pos := "type.go:47:6" }, { name := "Int32", named := true, defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")] "struct{_ sync/atomic.noCopy; v int32}"), pkgLevel := true, pos := "type.go:74:6" }, { name := "Int64", named := true, defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .int64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v int64}"), pkgLevel := true, pos := "type.go:107:6" }, { name := "Uint32", named := true, defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}"), pkgLevel := true, pos := "type.go:141:6" }, { name := "Uint64", named := true, defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v uint64}"), pkgLevel := true, pos := "type.go:174:6" }, { name := "Uintptr", named := true, defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uintptr) false "")] "struct{_ sync/atomic.noCopy; v uintptr}"), pkgLevel := true, pos := "type.go:208:6" }, { name := "noCopy", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "type.go:245:6" }, { name := "align64", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "type.go:254:6" }, { name := "Value", named := true, defn := (.struct [(.mk "v" (.alias "" "any" [] (.interface [] [] [] [])) false "")] "struct{v any}"), pkgLevel := true, pos := "value.go:16:6" }, { name := "efaceWords", named := true, defn := (.struct [(.mk "typ" (.basic .unsafePointer) false ""), (.mk "data" (.basic .unsafePointer) false "")] "struct{typ unsafe.Pointer; data unsafe.Pointer}"), pkgLevel := true, pos := "value.go:21:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["Int64*", "Uint64*", "Int32*", "Uint32*", "Bool*", "b32", "align64", "efaceWords", "noCopy", "Pointer", "Pointer*", "!Pointer.Load", "!Pointer.Swap", "_", "Value"], imports := ["!*"], trusted := ["LoadUint64", "StoreUint64", "SwapUint64", "AddUint64", "CompareAndSwapUint64", "LoadInt64", "StoreInt64", "SwapInt64", "AddInt64", "CompareAndSwapInt64", "LoadUint32", "StoreUint32", "SwapUint32", "AddUint32", "CompareAndSwapUint32", "LoadInt32", "StoreInt32", "SwapInt32", "AddInt32", "CompareAndSwapInt32", "LoadPointer", "StorePointer", "SwapPointer", "CompareAndSwapPointer", "Value.*", "Pointer.Load", "Pointer.Swap"], skip := [], extraTranslated := ["Uintptr"], bootstrap := none }
+  { translate := ["Int64*", "Uint64*", "Int32*", "Uint32*", "Bool*", "b32", "align64", "efaceWords", "noCopy", "Pointer", "Pointer*", "!Pointer.Load", "!Pointer.Swap", "_", "Value"], imports := ["!*"], trusted := ["LoadUint64", "StoreUint64", "SwapUint64", "AddUint64", "CompareAndSwapUint64", "LoadInt64", "StoreInt64", "SwapInt64", "AddInt64", "CompareAndSwapInt64", "LoadUint32", "StoreUint32", "SwapUint32", "AddUint32", "CompareAndSwapUint32", "LoadInt32", "StoreInt32", "SwapInt32", "AddInt32", "CompareAndSwapInt32", "LoadPointer", "StorePointer", "SwapPointer", "CompareAndSwapPointer", "Value.*", "Pointer.Load", "Pointer.Swap"], skip := [], skipEntries := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "sync/atomic"
@@ -1480,6 +1490,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.sync.atomic

@@ -138,7 +138,7 @@ def typeDecls : List TypeDecl := [
   { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack", name := "EliminationStack", typeParams := [], underlying := (.struct [(.mk "base" (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])) false ""), (.mk "exchanger" (.chan .sendRecv (.basic .string)) false "")] "struct{base *github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack.LockedStack; exchanger chan string}") },
   { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
   { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")] "struct{name string; zone []time.zone; tx []time.zoneTrans; extend string; cacheStart int64; cacheEnd int64; cacheZone *time.zone}") },
@@ -147,8 +147,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "LockedStack", named := true, defn := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "stack" (.slice (.basic .string)) false "")] "struct{mu sync.Mutex; stack []string}"), pkgLevel := true, pos := "elimination_stack.go:9:6" }, { name := "EliminationStack", named := true, defn := (.struct [(.mk "base" (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])) false ""), (.mk "exchanger" (.chan .sendRecv (.basic .string)) false "")] "struct{base *github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack.LockedStack; exchanger chan string}"), pkgLevel := true, pos := "elimination_stack.go:40:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := [("time", [("asynctimerchan", "`godebug.New(\"asynctimerchan\")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is\n`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond\nthe variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and\n`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the\nunallocated variable.\n")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack"
@@ -158,6 +168,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack

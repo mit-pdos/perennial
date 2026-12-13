@@ -198,7 +198,7 @@ def decl14 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.define [(.ident "p" (.localVar true 14) { ty := (.pointer (.array 0 (.basic .uint64))), mode := .novalue }), (.ident "q" (.localVar true 15) { ty := (.pointer (.array 0 (.basic .uint64))), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.array 0 (.basic .uint64))] false [(.pointer (.array 0 (.basic .uint64)))]), mode := .builtin }) [(.typeExpr { ty := (.array 0 (.basic .uint64)), mode := .typexpr })] false { ty := (.pointer (.array 0 (.basic .uint64))), mode := .value }), (.call (.ident "new" (.builtin "new") { ty := (.func [(.array 0 (.basic .uint64))] false [(.pointer (.array 0 (.basic .uint64)))]), mode := .builtin }) [(.typeExpr { ty := (.array 0 (.basic .uint64)), mode := .typexpr })] false { ty := (.pointer (.array 0 (.basic .uint64))), mode := .value })]),
-(.assign [(.ident "sinkP" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck") { ty := (.pointer (.array 0 (.basic .uint64))), mode := .variable }), (.ident "sinkQ" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck") { ty := (.pointer (.array 0 (.basic .uint64))), mode := .variable })] [(.ident "p" (.localVar false 14) { ty := (.pointer (.array 0 (.basic .uint64))), mode := .variable }), (.ident "q" (.localVar false 15) { ty := (.pointer (.array 0 (.basic .uint64))), mode := .variable })]),
+(.assign [(.ident "sinkP" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck") { ty := (.pointer (.array 0 (.basic .uint64))), mode := .variable, pos := "stuck.go:106" }), (.ident "sinkQ" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck") { ty := (.pointer (.array 0 (.basic .uint64))), mode := .variable, pos := "stuck.go:106" })] [(.ident "p" (.localVar false 14) { ty := (.pointer (.array 0 (.basic .uint64))), mode := .variable }), (.ident "q" (.localVar false 15) { ty := (.pointer (.array 0 (.basic .uint64))), mode := .variable })]),
 (.ret [(.binary .neq (.ident "p" (.localVar false 14) { ty := (.pointer (.array 0 (.basic .uint64))), mode := .variable }) (.ident "q" (.localVar false 15) { ty := (.pointer (.array 0 (.basic .uint64))), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])])
   localTypes := []
   hasBody := true
@@ -222,7 +222,7 @@ def decl17 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.define [(.ident "s" (.localVar true 16) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "twoPointers" [])), mode := .novalue })] [(.unary .addr (.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "twoPointers" []), mode := .value }) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "twoPointers" [])), mode := .value })]),
-(.assign [(.ident "sinkTwoPointers" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck") { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "twoPointers" [])), mode := .variable })] [(.ident "s" (.localVar false 16) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "twoPointers" [])), mode := .variable })]),
+(.assign [(.ident "sinkTwoPointers" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck") { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "twoPointers" [])), mode := .variable, pos := "stuck.go:120" })] [(.ident "s" (.localVar false 16) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "twoPointers" [])), mode := .variable })]),
 (.assign [(.star (.call (.typeExpr { ty := (.pointer (.basic .string)), mode := .typexpr }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.fieldSel (.ident "s" (.localVar false 16) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "twoPointers" [])), mode := .variable }) "p" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "twoPointers" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.basic .int)), mode := .variable }) { ty := (.pointer (.pointer (.basic .int))), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.pointer (.basic .string)), mode := .value }) { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [104, 101, 108, 108, 111]) })]),
 (.ret [(.binary .eql (.fieldSel (.ident "s" (.localVar false 16) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "twoPointers" [])), mode := .variable }) "q" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck" "twoPointers" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.basic .int)), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .bool), mode := .value })])])
   localTypes := []
@@ -393,7 +393,7 @@ def decl28 : Decl :=
   results := [{ name := "ok", ty := (.basic .bool) }]
   body := (some [
 (.dfr (.call (.funcLit [] [] [
-(.ifS none (.binary .neq (.call (.ident "recover" (.builtin "recover") { ty := (.func [] false [(.interface [] [])]), mode := .builtin }) [] false { ty := (.interface [] []), mode := .value }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .neq (.call (.ident "recover" (.builtin "recover") { ty := (.func [] false [(.interface [] [] [] [])]), mode := .builtin }) [] false { ty := (.interface [] [] [] []), mode := .value }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.ident "ok" (.localVar false 35) { ty := (.basic .bool), mode := .variable })] [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none)] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.define [(.ident "b" (.localVar true 36) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
 (.define [(.ident "s" (.localVar true 37) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.selector (.ident "unsafe" (.pkgName "unsafe") { ty := (.unsupported "invalid type"), mode := .novalue }) "Slice" (.builtin "Slice") { ty := (.func [(.pointer (.alias "" "byte" [] (.basic .uint8))), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.unary .addr (.index (.ident "b" (.localVar false 36) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) { ty := (.pointer (.alias "" "byte" [] (.basic .uint8))), mode := .value }), (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (50)) }) true true { ty := (.basic .int), mode := .constant, val := some (.int (1125899906842624)) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
@@ -426,16 +426,26 @@ def typeDecls : List TypeDecl := [
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck", name := "padded", typeParams := [], underlying := (.struct [(.mk "a" (.basic .uint8) false ""), (.mk "b" (.basic .uint64) false "")] "struct{a uint8; b uint64}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck", name := "mixed", typeParams := [], underlying := (.struct [(.mk "x" (.basic .uint64) false ""), (.mk "z" (.basic .uint32) false ""), (.mk "y" (.basic .uint32) false ""), (.mk "p" (.pointer (.basic .int)) false "")] "struct{x uint64; z uint32; y uint32; p *int}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck", name := "twoPointers", typeParams := [], underlying := (.struct [(.mk "p" (.pointer (.basic .int)) false ""), (.mk "q" (.pointer (.basic .int)) false "")] "struct{p *int; q *int}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck", name := "readerWriter", typeParams := [], underlying := (.struct [] "struct{}") },
-  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
-  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] [] [(.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])] []) },
+  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] [] [(.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])] []) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck", name := "withBlank", typeParams := [], underlying := (.struct [(.mk "a" (.basic .uint32) false ""), (.mk "_" (.basic .uint32) false "")] "struct{a uint32; _ uint32}") }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Pgid", named := true, defn := (.basic .uint64), pkgLevel := true, pos := "stuck.go:15:6" }, { name := "leafPageElement", named := true, defn := (.struct [(.mk "flags" (.basic .uint32) false ""), (.mk "pos" (.basic .uint32) false ""), (.mk "ksize" (.basic .uint32) false ""), (.mk "vsize" (.basic .uint32) false "")] "struct{flags uint32; pos uint32; ksize uint32; vsize uint32}"), pkgLevel := true, pos := "stuck.go:17:6" }, { name := "padded", named := true, defn := (.struct [(.mk "a" (.basic .uint8) false ""), (.mk "b" (.basic .uint64) false "")] "struct{a uint8; b uint64}"), pkgLevel := true, pos := "stuck.go:68:6" }, { name := "mixed", named := true, defn := (.struct [(.mk "x" (.basic .uint64) false ""), (.mk "z" (.basic .uint32) false ""), (.mk "y" (.basic .uint32) false ""), (.mk "p" (.pointer (.basic .int)) false "")] "struct{x uint64; z uint32; y uint32; p *int}"), pkgLevel := true, pos := "stuck.go:87:6" }, { name := "twoPointers", named := true, defn := (.struct [(.mk "p" (.pointer (.basic .int)) false ""), (.mk "q" (.pointer (.basic .int)) false "")] "struct{p *int; q *int}"), pkgLevel := true, pos := "stuck.go:114:6" }, { name := "readerWriter", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "stuck.go:135:6" }, { name := "withBlank", named := true, defn := (.struct [(.mk "a" (.basic .uint32) false ""), (.mk "_" (.basic .uint32) false "")] "struct{a uint32; _ uint32}"), pkgLevel := true, pos := "stuck.go:164:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/unsafememory/stuck"
@@ -445,6 +455,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.unsafememory.stuck

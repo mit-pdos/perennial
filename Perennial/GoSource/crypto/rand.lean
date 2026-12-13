@@ -41,16 +41,16 @@ def decl2 : Decl :=
   variadic := false
   results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
   body := (some [
-(.ifS none (.call (.selector (.ident "rand" (.pkgName "crypto/internal/rand") { ty := (.unsupported "invalid type"), mode := .novalue }) "IsDefaultReader" (.func "crypto/internal/rand" []) { ty := (.func [(.named "io" "Reader" [])] false [(.basic .bool)]), mode := .value }) [(.ident "Reader" (.pkgVar "crypto/rand") { ty := (.named "io" "Reader" []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.call (.selector (.ident "rand" (.pkgName "crypto/internal/rand") { ty := (.unsupported "invalid type"), mode := .novalue }) "IsDefaultReader" (.func "crypto/internal/rand" []) { ty := (.func [(.named "io" "Reader" [])] false [(.basic .bool)]), mode := .value }) [(.ident "Reader" (.pkgVar "crypto/rand") { ty := (.named "io" "Reader" []), mode := .variable, pos := "rand.go:52" })] false { ty := (.basic .bool), mode := .value }) [
 (.ifS none (.selector (.ident "boring" (.pkgName "crypto/internal/boring") { ty := (.unsupported "invalid type"), mode := .novalue }) "Enabled" (.const "crypto/internal/boring" (.basic .untypedBool) (.bool false)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
 (.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue }), (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable })] [(.call (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "ReadFull" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.selector (.ident "boring" (.pkgName "crypto/internal/boring") { ty := (.unsupported "invalid type"), mode := .novalue }) "RandReader" (.const "crypto/internal/boring" (.named "crypto/internal/boring" "randReader" []) (.int (0))) { ty := (.named "crypto/internal/boring" "randReader" []), mode := .constant, val := some (.int (0)) }), (.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })])] (some (.block [
 (.expr (.call (.selector (.ident "drbg" (.pkgName "crypto/internal/fips140/drbg") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "crypto/internal/fips140/drbg" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false []), mode := .value }) [(.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])))] (some (.block [
 (.define [(.ident "bb" (.localVar true 2) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }), (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
-(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue }), (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable })] [(.call (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "ReadFull" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "Reader" (.pkgVar "crypto/rand") { ty := (.named "io" "Reader" []), mode := .variable }), (.ident "bb" (.localVar false 2) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
+(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue }), (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable })] [(.call (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "ReadFull" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "Reader" (.pkgVar "crypto/rand") { ty := (.named "io" "Reader" []), mode := .variable, pos := "rand.go:60" }), (.ident "bb" (.localVar false 2) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
 (.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "bb" (.localVar false 2) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }))]))),
 (.ifS none (.binary .neq (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "fatal" (.func "crypto/rand" []) { ty := (.func [(.basic .string)] false []), mode := .value }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 114, 121, 112, 116, 111, 47, 114, 97, 110, 100, 58, 32, 102, 97, 105, 108, 101, 100, 32, 116, 111, 32, 114, 101, 97, 100, 32, 114, 97, 110, 100, 111, 109, 32, 100, 97, 116, 97, 32, 40, 115, 101, 101, 32, 104, 116, 116, 112, 115, 58, 47, 47, 103, 111, 46, 100, 101, 118, 47, 105, 115, 115, 117, 101, 47, 54, 54, 56, 50, 49, 41, 58, 32]) }) (.call (.fieldSel (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable }) "Error" { kind := .methodVal, recv := (.named "" "error" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 114, 101, 97, 99, 104, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 114, 101, 97, 99, 104, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
   localTypes := []
   hasBody := true
@@ -106,17 +106,27 @@ def decl6 : Decl :=
   pos := "util.go:71:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] [] [(.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "crypto/internal/boring", name := "randReader", typeParams := [], underlying := (.basic .int) },
   { pkg := "math/big", name := "Int", typeParams := [], underlying := (.struct [(.mk "neg" (.basic .bool) false ""), (.mk "abs" (.named "math/big" "nat" []) false "")] "struct{neg bool; abs math/big.nat}") },
   { pkg := "math/big", name := "nat", typeParams := [], underlying := (.slice (.named "math/big" "Word" [])) },
   { pkg := "math/big", name := "Word", typeParams := [], underlying := (.basic .uint) }]
 
-def initOrder : List Initializer := [{ lhs := [{ name := "Reader", ty := (.named "io" "Reader" []), blankName := "_@rand.go:34" }], rhs := (.selector (.ident "rand" (.pkgName "crypto/internal/rand") { ty := (.unsupported "invalid type"), mode := .novalue }) "Reader" (.pkgVar "crypto/internal/rand") { ty := (.named "io" "Reader" []), mode := .variable }) }]
+def initOrder : List Initializer := [{ lhs := [{ name := "Reader", ty := (.named "io" "Reader" []), blankName := "_@rand.go:34" }], rhs := (.selector (.ident "rand" (.pkgName "crypto/internal/rand") { ty := (.unsupported "invalid type"), mode := .novalue }) "Reader" (.pkgVar "crypto/internal/rand") { ty := (.named "io" "Reader" []), mode := .variable, pos := "rand.go:34" }) }]
+
+def allTypes : List TypeDef := []
+
+def layoutQueries : List LayoutQuery := []
 
 def config : Config :=
-  { translate := ["!*", "Read", "Reader"], imports := ["!*", "math/big", "io", "crypto/internal/boring", "crypto/internal/fips140/drbg", "crypto/internal/rand"], trusted := ["Int"], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["!*", "Read", "Reader"], imports := ["!*", "math/big", "io", "crypto/internal/boring", "crypto/internal/fips140/drbg", "crypto/internal/rand"], trusted := ["Int"], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := [("crypto/internal/rand", [("cryptocustomrand", "godebug.New of a constant: return &Setting{name: name}, an allocation; cannot panic; no effect beyond the variable, whose one reader (CustomReader) is not translated")]), ("math/big", [("hasADX", "`cpu.X86.HasADX && cpu.X86.HasBMI2` (arith_amd64.go): reads two booleans of `internal/cpu`,\nwhich the runtime sets before any package is initialized; cannot panic, no effect beyond the\nvariable. Read only by the assembly of `addMulVVWW` (arith_amd64.s), which is not translated.")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "crypto/rand"
@@ -126,6 +136,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.crypto.rand

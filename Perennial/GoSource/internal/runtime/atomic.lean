@@ -1488,7 +1488,7 @@ def decl106 : Decl :=
   name := "Load"
   recv := (some { name := "p", ty := (.pointer (.named "internal/runtime/atomic" "Pointer" [(.typeParam "T" 0)])), typeName := "Pointer" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.pointer (.typeParam "T" 0)) }]
@@ -1503,7 +1503,7 @@ def decl107 : Decl :=
   name := "StoreNoWB"
   recv := (some { name := "p", ty := (.pointer (.named "internal/runtime/atomic" "Pointer" [(.typeParam "T" 0)])), typeName := "Pointer" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "value", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := []
@@ -1518,7 +1518,7 @@ def decl108 : Decl :=
   name := "Store"
   recv := (some { name := "p", ty := (.pointer (.named "internal/runtime/atomic" "Pointer" [(.typeParam "T" 0)])), typeName := "Pointer" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "value", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := []
@@ -1533,7 +1533,7 @@ def decl109 : Decl :=
   name := "CompareAndSwapNoWB"
   recv := (some { name := "p", ty := (.pointer (.named "internal/runtime/atomic" "Pointer" [(.typeParam "T" 0)])), typeName := "Pointer" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "old", ty := (.pointer (.typeParam "T" 0)) }, { name := "new", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -1548,7 +1548,7 @@ def decl110 : Decl :=
   name := "CompareAndSwap"
   recv := (some { name := "p", ty := (.pointer (.named "internal/runtime/atomic" "Pointer" [(.typeParam "T" 0)])), typeName := "Pointer" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "old", ty := (.pointer (.typeParam "T" 0)) }, { name := "new", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -1667,12 +1667,22 @@ def typeDecls : List TypeDecl := [
   { pkg := "internal/runtime/atomic", name := "Float64", typeParams := [], underlying := (.struct [(.mk "u" (.named "internal/runtime/atomic" "Uint64" []) false "")] "struct{u internal/runtime/atomic.Uint64}") },
   { pkg := "internal/runtime/atomic", name := "UnsafePointer", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "internal/runtime/atomic" "noCopy" []) false ""), (.mk "value" (.basic .unsafePointer) false "")] "struct{noCopy internal/runtime/atomic.noCopy; value unsafe.Pointer}") },
   { pkg := "internal/runtime/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "u" (.named "internal/runtime/atomic" "UnsafePointer" []) false "")] "struct{u internal/runtime/atomic.UnsafePointer}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Int32", named := true, defn := (.struct [(.mk "noCopy" (.named "internal/runtime/atomic" "noCopy" []) false ""), (.mk "value" (.basic .int32) false "")] "struct{noCopy internal/runtime/atomic.noCopy; value int32}"), pkgLevel := true, pos := "types.go:12:6" }, { name := "Int64", named := true, defn := (.struct [(.mk "noCopy" (.named "internal/runtime/atomic" "noCopy" []) false ""), (.mk "_" (.named "internal/runtime/atomic" "align64" []) false ""), (.mk "value" (.basic .int64) false "")] "struct{noCopy internal/runtime/atomic.noCopy; _ internal/runtime/atomic.align64; value int64}"), pkgLevel := true, pos := "types.go:64:6" }, { name := "Uint8", named := true, defn := (.struct [(.mk "noCopy" (.named "internal/runtime/atomic" "noCopy" []) false ""), (.mk "value" (.basic .uint8) false "")] "struct{noCopy internal/runtime/atomic.noCopy; value uint8}"), pkgLevel := true, pos := "types.go:115:6" }, { name := "Bool", named := true, defn := (.struct [(.mk "u" (.named "internal/runtime/atomic" "Uint8" []) false "")] "struct{u internal/runtime/atomic.Uint8}"), pkgLevel := true, pos := "types.go:159:6" }, { name := "Uint32", named := true, defn := (.struct [(.mk "noCopy" (.named "internal/runtime/atomic" "noCopy" []) false ""), (.mk "value" (.basic .uint32) false "")] "struct{noCopy internal/runtime/atomic.noCopy; value uint32}"), pkgLevel := true, pos := "types.go:185:6" }, { name := "Uint64", named := true, defn := (.struct [(.mk "noCopy" (.named "internal/runtime/atomic" "noCopy" []) false ""), (.mk "_" (.named "internal/runtime/atomic" "align64" []) false ""), (.mk "value" (.basic .uint64) false "")] "struct{noCopy internal/runtime/atomic.noCopy; _ internal/runtime/atomic.align64; value uint64}"), pkgLevel := true, pos := "types.go:299:6" }, { name := "Uintptr", named := true, defn := (.struct [(.mk "noCopy" (.named "internal/runtime/atomic" "noCopy" []) false ""), (.mk "value" (.basic .uintptr) false "")] "struct{noCopy internal/runtime/atomic.noCopy; value uintptr}"), pkgLevel := true, pos := "types.go:350:6" }, { name := "Float64", named := true, defn := (.struct [(.mk "u" (.named "internal/runtime/atomic" "Uint64" []) false "")] "struct{u internal/runtime/atomic.Uint64}"), pkgLevel := true, pos := "types.go:428:6" }, { name := "UnsafePointer", named := true, defn := (.struct [(.mk "noCopy" (.named "internal/runtime/atomic" "noCopy" []) false ""), (.mk "value" (.basic .unsafePointer) false "")] "struct{noCopy internal/runtime/atomic.noCopy; value unsafe.Pointer}"), pkgLevel := true, pos := "types.go:457:6" }, { name := "Pointer", named := true, defn := (.struct [(.mk "u" (.named "internal/runtime/atomic" "UnsafePointer" []) false "")] "struct{u internal/runtime/atomic.UnsafePointer}"), pkgLevel := true, pos := "types.go:518:6" }, { name := "noCopy", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "types.go:578:6" }, { name := "align64", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "types.go:587:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["!*"], imports := ["!*"], trusted := [], skip := [], extraTranslated := ["Int32", "Int64", "Uint8", "Bool", "Uint32", "Uint64", "Uintptr", "Float64", "UnsafePointer", "Pointer", "noCopy", "align64"], bootstrap := none }
+  { translate := ["!*"], imports := ["!*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "internal/runtime/atomic"
@@ -1682,6 +1692,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.internal.runtime.atomic

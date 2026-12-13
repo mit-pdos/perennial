@@ -43,7 +43,7 @@ def decl4 : Decl :=
   name := "NewChannel"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "cap", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])) }]
@@ -64,7 +64,7 @@ def decl5 : Decl :=
   name := "TrySend"
   recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), typeName := "Channel" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "val", ty := (.typeParam "T" 0) }, { name := "blocking", ty := (.basic .bool) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -98,7 +98,7 @@ def decl5 : Decl :=
 (.assign [(.fieldSel (.ident "c" (.localVar false 2) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), mode := .variable }) "state" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "offerState" []), mode := .variable })] [(.ident "idle" (.const "github.com/mit-pdos/perennial/goose/model/channel" (.named "github.com/mit-pdos/perennial/goose/model/channel" "offerState" []) (.int (1))) { ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "offerState" []), mode := .constant, val := some (.int (1)) })]),
 (.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 2) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), index := [1], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])]), (.mk none [] [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [73, 110, 118, 97, 108, 105, 100, 32, 115, 116, 97, 116, 101, 32, 116, 114, 97, 110, 115, 105, 116, 105, 111, 110, 32, 119, 105, 116, 104, 32, 111, 112, 101, 110, 32, 114, 101, 99, 101, 105, 118, 101, 32, 111, 102, 102, 101, 114]) })] false { ty := (.tuple []), mode := .novalue }))])])] none),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [73, 110, 118, 97, 108, 105, 100, 32, 115, 116, 97, 116, 101, 32, 116, 114, 97, 110, 115, 105, 116, 105, 111, 110, 32, 119, 105, 116, 104, 32, 111, 112, 101, 110, 32, 114, 101, 99, 101, 105, 118, 101, 32, 111, 102, 102, 101, 114]) })] false { ty := (.tuple []), mode := .novalue }))])])] none),
 (.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 2) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), index := [1], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])]), (.mk none [] [
 (.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 2) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), index := [1], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
@@ -113,7 +113,7 @@ def decl6 : Decl :=
   name := "Send"
   recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), typeName := "Channel" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "v", ty := (.typeParam "T" 0) }]
   variadic := false
   results := []
@@ -131,7 +131,7 @@ def decl7 : Decl :=
   name := "TryReceive"
   recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), typeName := "Channel" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "blocking", ty := (.basic .bool) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }, { name := "_", ty := (.typeParam "T" 0) }, { name := "_", ty := (.basic .bool) }]
@@ -172,7 +172,7 @@ def decl7 : Decl :=
 (.assign [(.ident "local_val" (.localVar false 7) { ty := (.typeParam "T" 0), mode := .variable })] [(.fieldSel (.ident "c" (.localVar false 8) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), index := [4], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T" 0), mode := .variable })]),
 (.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 8) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), index := [1], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) }), (.ident "local_val" (.localVar false 7) { ty := (.typeParam "T" 0), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.mk none [] [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 116, 32, 115, 117, 112, 112, 111, 115, 101, 100, 32, 116, 111, 32, 98, 101, 32, 104, 101, 114, 101, 33]) })] false { ty := (.tuple []), mode := .novalue }))])])] none),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 116, 32, 115, 117, 112, 112, 111, 115, 101, 100, 32, 116, 111, 32, 98, 101, 32, 104, 101, 114, 101, 33]) })] false { ty := (.tuple []), mode := .novalue }))])])] none),
 (.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 8) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), index := [1], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }), (.ident "local_val" (.localVar false 7) { ty := (.typeParam "T" 0), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.mk none [] [
 (.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 8) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), index := [1], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
@@ -187,7 +187,7 @@ def decl8 : Decl :=
   name := "Receive"
   recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), typeName := "Channel" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.typeParam "T" 0) }, { name := "_", ty := (.basic .bool) }]
@@ -208,7 +208,7 @@ def decl9 : Decl :=
   name := "tryClose"
   recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), typeName := "Channel" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -233,7 +233,7 @@ def decl10 : Decl :=
   name := "Close"
   recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), typeName := "Channel" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := []
@@ -251,7 +251,7 @@ def decl11 : Decl :=
   name := "ReceiveDiscardOk"
   recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), typeName := "Channel" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.typeParam "T" 0) }]
@@ -268,7 +268,7 @@ def decl12 : Decl :=
   name := "Len"
   recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), typeName := "Channel" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -289,7 +289,7 @@ def decl13 : Decl :=
   name := "Cap"
   recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), typeName := "Channel" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -307,7 +307,7 @@ def decl14 : Decl :=
   name := "Iter"
   recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])), typeName := "Channel" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.func [(.func [(.typeParam "T" 0)] false [(.basic .bool)])] false []) }]
@@ -337,7 +337,7 @@ def decl17 : Decl :=
   name := "NonBlockingSelect1"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "ch", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T" 0)])) }, { name := "dir", ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "SelectDir" []) }, { name := "value", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }, { name := "_", ty := (.typeParam "T" 0) }, { name := "_", ty := (.basic .bool) }]
@@ -358,7 +358,7 @@ def decl18 : Decl :=
   name := "BlockingSelect2"
   recv := none
   isInit := false
-  typeParams := [{ name := "T1", constraint := (.interface [] []) }, { name := "T2", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T1", constraint := (.interface [] [] [] []) }, { name := "T2", constraint := (.interface [] [] [] []) }]
   params := [{ name := "ch1", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T1" 0)])) }, { name := "dir1", ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "SelectDir" []) }, { name := "val1", ty := (.typeParam "T1" 0) }, { name := "ch2", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T2" 1)])) }, { name := "dir2", ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "SelectDir" []) }, { name := "val2", ty := (.typeParam "T2" 1) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.typeParam "T1" 0) }, { name := "_", ty := (.typeParam "T2" 1) }, { name := "_", ty := (.basic .bool) }]
@@ -389,7 +389,7 @@ def decl19 : Decl :=
   name := "NonBlockingSelect2"
   recv := none
   isInit := false
-  typeParams := [{ name := "T1", constraint := (.interface [] []) }, { name := "T2", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T1", constraint := (.interface [] [] [] []) }, { name := "T2", constraint := (.interface [] [] [] []) }]
   params := [{ name := "ch1", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T1" 0)])) }, { name := "dir1", ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "SelectDir" []) }, { name := "val1", ty := (.typeParam "T1" 0) }, { name := "ch2", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T2" 1)])) }, { name := "dir2", ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "SelectDir" []) }, { name := "val2", ty := (.typeParam "T2" 1) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.typeParam "T1" 0) }, { name := "_", ty := (.typeParam "T2" 1) }, { name := "_", ty := (.basic .bool) }]
@@ -432,7 +432,7 @@ def decl20 : Decl :=
   name := "BlockingSelect3"
   recv := none
   isInit := false
-  typeParams := [{ name := "T1", constraint := (.interface [] []) }, { name := "T2", constraint := (.interface [] []) }, { name := "T3", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T1", constraint := (.interface [] [] [] []) }, { name := "T2", constraint := (.interface [] [] [] []) }, { name := "T3", constraint := (.interface [] [] [] []) }]
   params := [{ name := "ch1", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T1" 0)])) }, { name := "dir1", ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "SelectDir" []) }, { name := "val1", ty := (.typeParam "T1" 0) }, { name := "ch2", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T2" 1)])) }, { name := "dir2", ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "SelectDir" []) }, { name := "val2", ty := (.typeParam "T2" 1) }, { name := "ch3", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T3" 2)])) }, { name := "dir3", ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "SelectDir" []) }, { name := "val3", ty := (.typeParam "T3" 2) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.typeParam "T1" 0) }, { name := "_", ty := (.typeParam "T2" 1) }, { name := "_", ty := (.typeParam "T3" 2) }, { name := "_", ty := (.basic .bool) }]
@@ -471,7 +471,7 @@ def decl21 : Decl :=
   name := "NonBlockingSelect3"
   recv := none
   isInit := false
-  typeParams := [{ name := "T1", constraint := (.interface [] []) }, { name := "T2", constraint := (.interface [] []) }, { name := "T3", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T1", constraint := (.interface [] [] [] []) }, { name := "T2", constraint := (.interface [] [] [] []) }, { name := "T3", constraint := (.interface [] [] [] []) }]
   params := [{ name := "ch1", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T1" 0)])) }, { name := "dir1", ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "SelectDir" []) }, { name := "val1", ty := (.typeParam "T1" 0) }, { name := "ch2", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T2" 1)])) }, { name := "dir2", ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "SelectDir" []) }, { name := "val2", ty := (.typeParam "T2" 1) }, { name := "ch3", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/model/channel" "Channel" [(.typeParam "T3" 2)])) }, { name := "dir3", ty := (.named "github.com/mit-pdos/perennial/goose/model/channel" "SelectDir" []) }, { name := "val3", ty := (.typeParam "T3" 2) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.typeParam "T1" 0) }, { name := "_", ty := (.typeParam "T2" 1) }, { name := "_", ty := (.typeParam "T3" 2) }, { name := "_", ty := (.basic .bool) }]
@@ -512,15 +512,25 @@ def typeDecls : List TypeDecl := [
   { pkg := "github.com/goose-lang/primitive", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "m" (.named "sync" "Mutex" []) false "")] "struct{m sync.Mutex}") },
   { pkg := "github.com/mit-pdos/perennial/goose/model/channel", name := "Channel", typeParams := ["T"], underlying := (.struct [(.mk "cap" (.basic .int) false ""), (.mk "mu" (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])) false ""), (.mk "state" (.named "github.com/mit-pdos/perennial/goose/model/channel" "offerState" []) false ""), (.mk "buffer" (.slice (.typeParam "T" 0)) false ""), (.mk "v" (.typeParam "T" 0) false "")] "struct{cap int; mu *github.com/goose-lang/primitive.Mutex; state github.com/mit-pdos/perennial/goose/model/channel.offerState; buffer []T; v T}") },
   { pkg := "github.com/mit-pdos/perennial/goose/model/channel", name := "SelectDir", typeParams := [], underlying := (.basic .uint64) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "offerState", named := true, defn := (.basic .uint64), pkgLevel := true, pos := "channel.go:17:6" }, { name := "Channel", named := true, defn := (.struct [(.mk "cap" (.basic .int) false ""), (.mk "mu" (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])) false ""), (.mk "state" (.named "github.com/mit-pdos/perennial/goose/model/channel" "offerState" []) false ""), (.mk "buffer" (.slice (.typeParam "T" 0)) false ""), (.mk "v" (.typeParam "T" 0) false "")] "struct{cap int; mu *github.com/goose-lang/primitive.Mutex; state github.com/mit-pdos/perennial/goose/model/channel.offerState; buffer []T; v T}"), pkgLevel := true, pos := "channel.go:29:6" }, { name := "SelectDir", named := true, defn := (.basic .uint64), pkgLevel := true, pos := "select.go:9:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := (some ["Perennial.Golang.Defn.Slice", "Perennial.Golang.Defn.Defer"]) }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := (some ["Perennial.Golang.Defn.Slice", "Perennial.Golang.Defn.Defer"]), translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := ["github.com/goose-lang/primitive.Mutex"]
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/model/channel"
@@ -530,6 +540,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.model.channel

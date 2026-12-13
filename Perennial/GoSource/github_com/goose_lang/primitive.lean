@@ -218,14 +218,24 @@ def typeDecls : List TypeDecl := [
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
   { pkg := "github.com/goose-lang/primitive", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "m" (.named "sync" "Mutex" []) false "")] "struct{m sync.Mutex}") },
   { pkg := "github.com/goose-lang/primitive", name := "ProphId", typeParams := [], underlying := (.struct [] "struct{}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Mutex", named := true, defn := (.struct [(.mk "m" (.named "sync" "Mutex" []) false "")] "struct{m sync.Mutex}"), pkgLevel := true, pos := "prims.go:80:6" }, { name := "ProphId", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "proph.go:3:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["!*"], imports := ["!*"], trusted := ["Assume", "RandomUint64", "Mutex*", "ProphId", "NewProph", "ProphId.ResolveBool", "ProphId.ResolveU64"], skip := [], extraTranslated := [], bootstrap := (some []) }
+  { translate := ["!*"], imports := ["!*"], trusted := ["Assume", "RandomUint64", "Mutex*", "ProphId", "NewProph", "ProphId.ResolveBool", "ProphId.ResolveU64"], skip := [], skipEntries := [], bootstrap := (some []), translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := ["github.com/goose-lang/primitive.Mutex", "github.com/goose-lang/primitive.ProphId"]
+
+def depSkips : List (String × List (String × String)) := [("math/rand", [("randautoseed", "`godebug.New(\"randautoseed\")` (rand.go): `internal/godebug`'s `New(name)` is\n`return &Setting{name: name}`, an allocation: cannot panic, no effect beyond the variable. Read\nonly by `globalRand`, whose trusted model does not read it (TrustedCode/math/rand.lean)."), ("randseednop", "`godebug.New(\"randseednop\")` (rand.go): `internal/godebug`'s `New(name)` is\n`return &Setting{name: name}`, an allocation: cannot panic, no effect beyond the variable. Read\nonly by `Seed`, which is not translated."), ("ke", "The exponential distribution's tables (exp.go): array literals of constants, so the initializers\nstore constants, cannot panic and have no effect beyond the variables. Read only by `ExpFloat64`,\nwhich is not translated."), ("we", "The exponential distribution's tables (exp.go): array literals of constants, so the initializers\nstore constants, cannot panic and have no effect beyond the variables. Read only by `ExpFloat64`,\nwhich is not translated."), ("fe", "The exponential distribution's tables (exp.go): array literals of constants, so the initializers\nstore constants, cannot panic and have no effect beyond the variables. Read only by `ExpFloat64`,\nwhich is not translated."), ("kn", "The normal distribution's tables (normal.go): array literals of constants, so the initializers\nstore constants, cannot panic and have no effect beyond the variables. Read only by\n`NormFloat64`, which is not translated."), ("wn", "The normal distribution's tables (normal.go): array literals of constants, so the initializers\nstore constants, cannot panic and have no effect beyond the variables. Read only by\n`NormFloat64`, which is not translated."), ("fn", "The normal distribution's tables (normal.go): array literals of constants, so the initializers\nstore constants, cannot panic and have no effect beyond the variables. Read only by\n`NormFloat64`, which is not translated.")]), ("os", [("Stdin", "`NewFile(uintptr(syscall.Stdin), \"/dev/stdin\")` (file.go): `newFileFromNewFile` reads the\ndescriptor's flags (`unix.Fcntl(fd, syscall.F_GETFL, 0)`, a system call whose error it ignores)\nand wraps the descriptor in a new `*File` (`newFile`: `pfd.Init`, the runtime poller's\n`runtime_pollOpen` if the descriptor is non-blocking) with a finalizer: cannot panic, no effect\nbeyond the new `File` and the variable (the descriptor is the process's, open before `main`). Not translated by the user's decision (fix-semantics Case 33). Not read by\ntranslated code.")]), ("time", [("asynctimerchan", "`godebug.New(\"asynctimerchan\")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is\n`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond\nthe variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and\n`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the\nunallocated variable.\n")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/goose-lang/primitive"
@@ -235,6 +245,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.goose_lang.primitive

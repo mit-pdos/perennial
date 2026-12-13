@@ -362,7 +362,7 @@ partial def decTy (n : Node) : D Ty := do
         let (_, b) ← ctorOf m
         pure (Method.mk (← arg b 0) (← arg b 1) (← decTy b[2]!))
       | _ => err "methods"
-    pure (.interface ms (← decTys a[1]!))
+    pure (.interface ms (← decTys a[1]!) (← decTys a[2]!) (← decTys a[3]!))
   | "union" => do
     let ts ← match ← resolve a[0]! with
       | .list xs => xs.toList.mapM fun t => do
@@ -395,7 +395,7 @@ instance : FromNode ConstVal := ⟨fun n => do
 instance : FromNode Info := ⟨fun n => do
   let fs ← fieldsOf n
   pure { ty := ← fld fs "ty", mode := ← fld fs "mode", val := ← fld fs "val" (some none),
-         bits := ← fld fs "bits" (some none) }⟩
+         bits := ← fld fs "bits" (some none), pos := ← fld fs "pos" (some "") }⟩
 
 instance : FromNode Obj := ⟨fun n => do
   let (c, a) ← ctorOf n
@@ -596,12 +596,25 @@ instance : FromNode Config := ⟨fun n => do
   let fs ← fieldsOf n
   pure { translate := ← fld fs "translate" (some ["*"]), imports := ← fld fs "imports" (some ["*"]),
          trusted := ← fld fs "trusted" (some []), skip := ← fld fs "skip" (some []),
-         extraTranslated := ← fld fs "extraTranslated" (some []), bootstrap := ← fld fs "bootstrap" (some none) }⟩
+         skipEntries := ← fld fs "skipEntries" (some []),
+         extraTranslated := ← fld fs "extraTranslated" (some []), bootstrap := ← fld fs "bootstrap" (some none),
+         translateTypes := ← fld fs "translateTypes" (some false),
+         translateTypesExceptStructs := ← fld fs "translateTypesExceptStructs" (some false) }⟩
+instance : FromNode TypeDef := ⟨fun n => do
+  let fs ← fieldsOf n
+  pure { name := ← fld fs "name", named := ← fld fs "named", defn := ← fld fs "defn",
+         pkgLevel := ← fld fs "pkgLevel" (some true), pos := ← fld fs "pos" (some "") }⟩
+instance : FromNode LayoutQuery := ⟨fun n => do
+  let fs ← fieldsOf n
+  pure { builtin := ← fld fs "builtin", ty := ← fld fs "ty", pos := ← fld fs "pos" }⟩
 instance : FromNode Package := ⟨fun n => do
   let fs ← fieldsOf n
   pure { path := ← fld fs "path", name := ← fld fs "name", imports := ← fld fs "imports",
          decls := ← fld fs "decls", typeDecls := ← fld fs "typeDecls", config := ← fld fs "config" (some {}),
-         initOrder := ← fld fs "initOrder" (some []), leanRoots := ← fld fs "leanRoots" (some []) }⟩
+         initOrder := ← fld fs "initOrder" (some []), allTypes := ← fld fs "allTypes" (some []),
+         layoutQueries := ← fld fs "layoutQueries" (some []), layoutModelled := ← fld fs "layoutModelled" (some []),
+         depSkips := ← fld fs "depSkips" (some []), sharedLoopVars := ← fld fs "sharedLoopVars" (some []),
+         leanRoots := ← fld fs "leanRoots" (some []) }⟩
 
 /-- The package of an export's text: its definition `pkg`. -/
 def readPackage (text : String) : Except String Package := do

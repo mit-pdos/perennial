@@ -263,17 +263,17 @@ def decl22 : Decl :=
   pos := "tsc.go:3:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "net", name := "Listener", typeParams := [], underlying := (.interface [(.mk "Accept" "" (.func [] false [(.named "net" "Conn" []), (.named "" "error" [])])), (.mk "Addr" "" (.func [] false [(.named "net" "Addr" [])])), (.mk "Close" "" (.func [] false [(.named "" "error" [])]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
+  { pkg := "net", name := "Listener", typeParams := [], underlying := (.interface [(.mk "Accept" "" (.func [] false [(.named "net" "Conn" []), (.named "" "error" [])])), (.mk "Addr" "" (.func [] false [(.named "net" "Addr" [])])), (.mk "Close" "" (.func [] false [(.named "" "error" [])]))] [] [(.func [] false [(.named "net" "Conn" []), (.named "" "error" [])]), (.func [] false [(.named "net" "Addr" [])]), (.func [] false [(.named "" "error" [])])] []) },
   { pkg := "github.com/mit-pdos/gokv/grove_ffi", name := "listener", typeParams := [], underlying := (.struct [(.mk "l" (.named "net" "Listener" []) false "")] "struct{l net.Listener}") },
   { pkg := "github.com/mit-pdos/gokv/grove_ffi", name := "Listener", typeParams := [], underlying := (.pointer (.named "github.com/mit-pdos/gokv/grove_ffi" "listener" [])) },
   { pkg := "github.com/mit-pdos/gokv/grove_ffi", name := "Connection", typeParams := [], underlying := (.pointer (.named "github.com/mit-pdos/gokv/grove_ffi" "connection" [])) },
-  { pkg := "net", name := "Conn", typeParams := [], underlying := (.interface [(.mk "Close" "" (.func [] false [(.named "" "error" [])])), (.mk "LocalAddr" "" (.func [] false [(.named "net" "Addr" [])])), (.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])), (.mk "RemoteAddr" "" (.func [] false [(.named "net" "Addr" [])])), (.mk "SetDeadline" "" (.func [(.named "time" "Time" [])] false [(.named "" "error" [])])), (.mk "SetReadDeadline" "" (.func [(.named "time" "Time" [])] false [(.named "" "error" [])])), (.mk "SetWriteDeadline" "" (.func [(.named "time" "Time" [])] false [(.named "" "error" [])])), (.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "net", name := "Conn", typeParams := [], underlying := (.interface [(.mk "Close" "" (.func [] false [(.named "" "error" [])])), (.mk "LocalAddr" "" (.func [] false [(.named "net" "Addr" [])])), (.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])), (.mk "RemoteAddr" "" (.func [] false [(.named "net" "Addr" [])])), (.mk "SetDeadline" "" (.func [(.named "time" "Time" [])] false [(.named "" "error" [])])), (.mk "SetReadDeadline" "" (.func [(.named "time" "Time" [])] false [(.named "" "error" [])])), (.mk "SetWriteDeadline" "" (.func [(.named "time" "Time" [])] false [(.named "" "error" [])])), (.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] [] [(.func [] false [(.named "" "error" [])]), (.func [] false [(.named "net" "Addr" [])]), (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), (.func [] false [(.named "net" "Addr" [])]), (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])] []) },
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
   { pkg := "github.com/mit-pdos/gokv/grove_ffi", name := "connection", typeParams := [], underlying := (.struct [(.mk "conn" (.named "net" "Conn" []) false ""), (.mk "send_mu" (.pointer (.named "sync" "Mutex" [])) false ""), (.mk "recv_mu" (.pointer (.named "sync" "Mutex" [])) false "")] "struct{conn net.Conn; send_mu *sync.Mutex; recv_mu *sync.Mutex}") },
   { pkg := "github.com/mit-pdos/gokv/grove_ffi", name := "ConnectRet", typeParams := [], underlying := (.struct [(.mk "Err" (.basic .bool) false ""), (.mk "Connection" (.named "github.com/mit-pdos/gokv/grove_ffi" "Connection" []) false "")] "struct{Err bool; Connection github.com/mit-pdos/gokv/grove_ffi.Connection}") },
   { pkg := "github.com/mit-pdos/gokv/grove_ffi", name := "ReceiveRet", typeParams := [], underlying := (.struct [(.mk "Err" (.basic .bool) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Err bool; Data []byte}") },
-  { pkg := "net", name := "Addr", typeParams := [], underlying := (.interface [(.mk "Network" "" (.func [] false [(.basic .string)])), (.mk "String" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "net", name := "Addr", typeParams := [], underlying := (.interface [(.mk "Network" "" (.func [] false [(.basic .string)])), (.mk "String" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)]), (.func [] false [(.basic .string)])] []) },
   { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
@@ -283,8 +283,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Address", named := false, defn := (.basic .uint64), pkgLevel := true, pos := "network.go:13:6" }, { name := "listener", named := true, defn := (.struct [(.mk "l" (.named "net" "Listener" []) false "")] "struct{l net.Listener}"), pkgLevel := true, pos := "network.go:56:6" }, { name := "Listener", named := true, defn := (.pointer (.named "github.com/mit-pdos/gokv/grove_ffi" "listener" [])), pkgLevel := true, pos := "network.go:60:6" }, { name := "connection", named := true, defn := (.struct [(.mk "conn" (.named "net" "Conn" []) false ""), (.mk "send_mu" (.pointer (.named "sync" "Mutex" [])) false ""), (.mk "recv_mu" (.pointer (.named "sync" "Mutex" [])) false "")] "struct{conn net.Conn; send_mu *sync.Mutex; recv_mu *sync.Mutex}"), pkgLevel := true, pos := "network.go:82:6" }, { name := "Connection", named := true, defn := (.pointer (.named "github.com/mit-pdos/gokv/grove_ffi" "connection" [])), pkgLevel := true, pos := "network.go:92:6" }, { name := "ConnectRet", named := true, defn := (.struct [(.mk "Err" (.basic .bool) false ""), (.mk "Connection" (.named "github.com/mit-pdos/gokv/grove_ffi" "Connection" []) false "")] "struct{Err bool; Connection github.com/mit-pdos/gokv/grove_ffi.Connection}"), pkgLevel := true, pos := "network.go:94:6" }, { name := "ReceiveRet", named := true, defn := (.struct [(.mk "Err" (.basic .bool) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Err bool; Data []byte}"), pkgLevel := true, pos := "network.go:128:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["Listener", "Connection", "Address", "ConnectRet", "ReceiveRet"], imports := ["!*"], trusted := ["Listen", "Connect", "Accept", "Send", "Receive", "FileRead", "FileWrite", "FileAppend", "GetTSC", "GetTimeRange"], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["Listener", "Connection", "Address", "ConnectRet", "ReceiveRet"], imports := ["!*"], trusted := ["Listen", "Connect", "Accept", "Send", "Receive", "FileRead", "FileWrite", "FileAppend", "GetTSC", "GetTimeRange"], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := [("os", [("Stdin", "`NewFile(uintptr(syscall.Stdin), \"/dev/stdin\")` (file.go): `newFileFromNewFile` reads the\ndescriptor's flags (`unix.Fcntl(fd, syscall.F_GETFL, 0)`, a system call whose error it ignores)\nand wraps the descriptor in a new `*File` (`newFile`: `pfd.Init`, the runtime poller's\n`runtime_pollOpen` if the descriptor is non-blocking) with a finalizer: cannot panic, no effect\nbeyond the new `File` and the variable (the descriptor is the process's, open before `main`). Not translated by the user's decision (fix-semantics Case 33). Not read by\ntranslated code.")]), ("strconv", [("isGraphic", "The graphic-rune table (isprint.go): a slice literal of constants, so the initializer allocates\nand stores constants, cannot panic and has no effect beyond the variable. Read only by\n`isInGraphicList` (quote.go), which is not translated (the translated quoting functions call it\nonly with `graphicOnly` set, which `Quote` and `AppendQuote` never pass).")]), ("time", [("asynctimerchan", "`godebug.New(\"asynctimerchan\")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is\n`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond\nthe variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and\n`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the\nunallocated variable.\n")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/gokv/grove_ffi"
@@ -294,6 +304,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.gokv.grove_ffi

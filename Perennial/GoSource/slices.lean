@@ -18,7 +18,7 @@ def decl0 : Decl :=
   name := "All"
   recv := none
   isInit := false
-  typeParams := [{ name := "Slice", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Slice", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "Slice" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.named "iter" "Seq2" [(.basic .int), (.typeParam "E" 1)]) }]
@@ -33,7 +33,7 @@ def decl1 : Decl :=
   name := "Backward"
   recv := none
   isInit := false
-  typeParams := [{ name := "Slice", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Slice", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "Slice" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.named "iter" "Seq2" [(.basic .int), (.typeParam "E" 1)]) }]
@@ -48,7 +48,7 @@ def decl2 : Decl :=
   name := "Values"
   recv := none
   isInit := false
-  typeParams := [{ name := "Slice", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Slice", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "Slice" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.named "iter" "Seq" [(.typeParam "E" 1)]) }]
@@ -63,7 +63,7 @@ def decl3 : Decl :=
   name := "AppendSeq"
   recv := none
   isInit := false
-  typeParams := [{ name := "Slice", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Slice", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "Slice" 0) }, { name := "seq", ty := (.named "iter" "Seq" [(.typeParam "E" 1)]) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "Slice" 0) }]
@@ -81,7 +81,7 @@ def decl4 : Decl :=
   name := "Collect"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "seq", ty := (.named "iter" "Seq" [(.typeParam "E" 0)]) }]
   variadic := false
   results := [{ name := "_", ty := (.slice (.typeParam "E" 0)) }]
@@ -97,7 +97,7 @@ def decl5 : Decl :=
   name := "Sorted"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "seq", ty := (.named "iter" "Seq" [(.typeParam "E" 0)]) }]
   variadic := false
   results := [{ name := "_", ty := (.slice (.typeParam "E" 0)) }]
@@ -115,7 +115,7 @@ def decl6 : Decl :=
   name := "SortedFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "seq", ty := (.named "iter" "Seq" [(.typeParam "E" 0)]) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "_", ty := (.slice (.typeParam "E" 0)) }]
@@ -130,7 +130,7 @@ def decl7 : Decl :=
   name := "SortedStableFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "seq", ty := (.named "iter" "Seq" [(.typeParam "E" 0)]) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "_", ty := (.slice (.typeParam "E" 0)) }]
@@ -145,7 +145,7 @@ def decl8 : Decl :=
   name := "Chunk"
   recv := none
   isInit := false
-  typeParams := [{ name := "Slice", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Slice", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "Slice" 0) }, { name := "n", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.named "iter" "Seq" [(.typeParam "Slice" 0)]) }]
@@ -160,7 +160,7 @@ def decl9 : Decl :=
   name := "Equal"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s1", ty := (.typeParam "S" 0) }, { name := "s2", ty := (.typeParam "S" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -175,7 +175,7 @@ def decl10 : Decl :=
   name := "EqualFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S1", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E1" 2)))])]) }, { name := "S2", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E2" 3)))])]) }, { name := "E1", constraint := (.interface [] []) }, { name := "E2", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S1", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E1" 2)))])] [] [(.union [(.mk true (.slice (.typeParam "E1" 2)))])]) }, { name := "S2", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E2" 3)))])] [] [(.union [(.mk true (.slice (.typeParam "E2" 3)))])]) }, { name := "E1", constraint := (.interface [] [] [] []) }, { name := "E2", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s1", ty := (.typeParam "S1" 0) }, { name := "s2", ty := (.typeParam "S2" 1) }, { name := "eq", ty := (.func [(.typeParam "E1" 2), (.typeParam "E2" 3)] false [(.basic .bool)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -190,7 +190,7 @@ def decl11 : Decl :=
   name := "Compare"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "s1", ty := (.typeParam "S" 0) }, { name := "s2", ty := (.typeParam "S" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -205,7 +205,7 @@ def decl12 : Decl :=
   name := "CompareFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S1", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E1" 2)))])]) }, { name := "S2", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E2" 3)))])]) }, { name := "E1", constraint := (.interface [] []) }, { name := "E2", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S1", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E1" 2)))])] [] [(.union [(.mk true (.slice (.typeParam "E1" 2)))])]) }, { name := "S2", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E2" 3)))])] [] [(.union [(.mk true (.slice (.typeParam "E2" 3)))])]) }, { name := "E1", constraint := (.interface [] [] [] []) }, { name := "E2", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s1", ty := (.typeParam "S1" 0) }, { name := "s2", ty := (.typeParam "S2" 1) }, { name := "cmp", ty := (.func [(.typeParam "E1" 2), (.typeParam "E2" 3)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -220,7 +220,7 @@ def decl13 : Decl :=
   name := "Index"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }, { name := "v", ty := (.typeParam "E" 1) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -235,7 +235,7 @@ def decl14 : Decl :=
   name := "IndexFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }, { name := "f", ty := (.func [(.typeParam "E" 1)] false [(.basic .bool)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -254,7 +254,7 @@ def decl15 : Decl :=
   name := "Contains"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }, { name := "v", ty := (.typeParam "E" 1) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -269,7 +269,7 @@ def decl16 : Decl :=
   name := "ContainsFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }, { name := "f", ty := (.func [(.typeParam "E" 1)] false [(.basic .bool)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -285,7 +285,7 @@ def decl17 : Decl :=
   name := "Insert"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }, { name := "i", ty := (.basic .int) }, { name := "v", ty := (.slice (.typeParam "E" 1)) }]
   variadic := true
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
@@ -300,7 +300,7 @@ def decl18 : Decl :=
   name := "Delete"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }, { name := "i", ty := (.basic .int) }, { name := "j", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
@@ -315,7 +315,7 @@ def decl19 : Decl :=
   name := "DeleteFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }, { name := "del", ty := (.func [(.typeParam "E" 1)] false [(.basic .bool)]) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
@@ -330,7 +330,7 @@ def decl20 : Decl :=
   name := "Replace"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }, { name := "i", ty := (.basic .int) }, { name := "j", ty := (.basic .int) }, { name := "v", ty := (.slice (.typeParam "E" 1)) }]
   variadic := true
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
@@ -345,7 +345,7 @@ def decl21 : Decl :=
   name := "Clone"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
@@ -363,7 +363,7 @@ def decl22 : Decl :=
   name := "Compact"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
@@ -378,7 +378,7 @@ def decl23 : Decl :=
   name := "CompactFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }, { name := "eq", ty := (.func [(.typeParam "E" 1), (.typeParam "E" 1)] false [(.basic .bool)]) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
@@ -393,13 +393,13 @@ def decl24 : Decl :=
   name := "Grow"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }, { name := "n", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
   body := (some [
 (.ifS none (.binary .lss (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 98, 101, 32, 110, 101, 103, 97, 116, 105, 118, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 98, 101, 32, 110, 101, 103, 97, 116, 105, 118, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ifS (some (.assignOp .sub (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) (.binary .sub (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.typeParam "S" 0)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 13) { ty := (.typeParam "S" 0), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.typeParam "S" 0)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 13) { ty := (.typeParam "S" 0), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value }) true true)) (.binary .gtr (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.ident "s" (.localVar false 13) { ty := (.typeParam "S" 0), mode := .variable })] [(.slice (.call (.ident "append" (.builtin "append") { ty := (.func [(.typeParam "S" 0), (.slice (.typeParam "E" 1))] true [(.typeParam "S" 0)]), mode := .builtin }) [(.slice (.ident "s" (.localVar false 13) { ty := (.typeParam "S" 0), mode := .variable }) none (some (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.typeParam "S" 0)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 13) { ty := (.typeParam "S" 0), mode := .variable })] false { ty := (.basic .int), mode := .value })) none { ty := (.typeParam "S" 0), mode := .value }), (.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.typeParam "E" 1)), (.basic .int)] false [(.slice (.typeParam "E" 1))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.typeParam "E" 1)), mode := .typexpr }), (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable })] false { ty := (.slice (.typeParam "E" 1)), mode := .value })] true { ty := (.typeParam "S" 0), mode := .value }) none (some (.call (.ident "len" (.builtin "len") { ty := (.func [(.typeParam "S" 0)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 13) { ty := (.typeParam "S" 0), mode := .variable })] false { ty := (.basic .int), mode := .value })) none { ty := (.typeParam "S" 0), mode := .value })])] none),
 (.ret [(.ident "s" (.localVar false 13) { ty := (.typeParam "S" 0), mode := .variable })])])
@@ -413,7 +413,7 @@ def decl25 : Decl :=
   name := "Clip"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
@@ -428,7 +428,7 @@ def decl26 : Decl :=
   name := "rotateLeft"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.slice (.typeParam "E" 0)) }, { name := "r", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -443,7 +443,7 @@ def decl27 : Decl :=
   name := "rotateRight"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.slice (.typeParam "E" 0)) }, { name := "r", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -458,7 +458,7 @@ def decl28 : Decl :=
   name := "overlaps"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "a", ty := (.slice (.typeParam "E" 0)) }, { name := "b", ty := (.slice (.typeParam "E" 0)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -473,7 +473,7 @@ def decl29 : Decl :=
   name := "startIdx"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "haystack", ty := (.slice (.typeParam "E" 0)) }, { name := "needle", ty := (.slice (.typeParam "E" 0)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -488,7 +488,7 @@ def decl30 : Decl :=
   name := "Reverse"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }]
   variadic := false
   results := []
@@ -503,7 +503,7 @@ def decl31 : Decl :=
   name := "Concat"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "slices", ty := (.slice (.typeParam "S" 0)) }]
   variadic := true
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
@@ -512,7 +512,7 @@ def decl31 : Decl :=
 (.range (some (.ident "_" (.localVar true 15) { ty := (.basic .int), mode := .novalue })) (some (.ident "s" (.localVar true 16) { ty := (.typeParam "S" 0), mode := .novalue })) true (.ident "slices" (.localVar false 17) { ty := (.slice (.typeParam "S" 0)), mode := .variable }) [
 (.assignOp .add (.ident "size" (.localVar false 14) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.typeParam "S" 0)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 16) { ty := (.typeParam "S" 0), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true),
 (.ifS none (.binary .lss (.ident "size" (.localVar false 14) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108, 101, 110, 32, 111, 117, 116, 32, 111, 102, 32, 114, 97, 110, 103, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none)]),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108, 101, 110, 32, 111, 117, 116, 32, 111, 102, 32, 114, 97, 110, 103, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none)]),
 (.define [(.ident "newslice" (.localVar true 18) { ty := (.typeParam "S" 0), mode := .novalue })] [(.call (.index (.ident "Grow" (.func "slices" [(.typeParam "S" 0), (.typeParam "E" 1)]) { ty := (.func [(.typeParam "S" 0), (.basic .int)] false [(.typeParam "S" 0)]), mode := .value }) (.typeExpr { ty := (.typeParam "S" 0), mode := .typexpr }) { ty := (.func [(.typeParam "S" 0), (.basic .int)] false [(.typeParam "S" 0)]), mode := .value }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }), (.ident "size" (.localVar false 14) { ty := (.basic .int), mode := .variable })] false { ty := (.typeParam "S" 0), mode := .value })]),
 (.range (some (.ident "_" (.localVar true 19) { ty := (.basic .int), mode := .novalue })) (some (.ident "s" (.localVar true 20) { ty := (.typeParam "S" 0), mode := .novalue })) true (.ident "slices" (.localVar false 17) { ty := (.slice (.typeParam "S" 0)), mode := .variable }) [
 (.assign [(.ident "newslice" (.localVar false 18) { ty := (.typeParam "S" 0), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.typeParam "S" 0), (.slice (.typeParam "E" 1))] true [(.typeParam "S" 0)]), mode := .builtin }) [(.ident "newslice" (.localVar false 18) { ty := (.typeParam "S" 0), mode := .variable }), (.ident "s" (.localVar false 20) { ty := (.typeParam "S" 0), mode := .variable })] true { ty := (.typeParam "S" 0), mode := .value })])]),
@@ -527,17 +527,17 @@ def decl32 : Decl :=
   name := "Repeat"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }, { name := "count", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
   body := (some [
 (.ifS none (.binary .lss (.ident "count" (.localVar false 21) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 98, 101, 32, 110, 101, 103, 97, 116, 105, 118, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 98, 101, 32, 110, 101, 103, 97, 116, 105, 118, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.constDecl [(.ident "maxInt" (.const "slices" (.basic .uint) (.int (9223372036854775807))) { ty := (.basic .uint), mode := .constant, val := some (.int (9223372036854775807)) })]),
 (.define [(.ident "hi" (.localVar true 22) { ty := (.basic .uint), mode := .novalue }), (.ident "lo" (.localVar true 23) { ty := (.basic .uint), mode := .novalue })] [(.call (.selector (.ident "bits" (.pkgName "math/bits") { ty := (.unsupported "invalid type"), mode := .novalue }) "Mul" (.func "math/bits" []) { ty := (.func [(.basic .uint), (.basic .uint)] false [(.basic .uint), (.basic .uint)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.typeParam "S" 0)] false [(.basic .int)]), mode := .builtin }) [(.ident "x" (.localVar false 24) { ty := (.typeParam "S" 0), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint), mode := .value }), (.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.ident "count" (.localVar false 21) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .uint), mode := .value })] false { ty := (.tuple [(.basic .uint), (.basic .uint)]), mode := .value })]),
 (.ifS none (.binary .lor (.binary .gtr (.ident "hi" (.localVar false 22) { ty := (.basic .uint), mode := .variable }) (.basicLit { ty := (.basic .uint), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .gtr (.ident "lo" (.localVar false 23) { ty := (.basic .uint), mode := .variable }) (.ident "maxInt" (.const "slices" (.basic .uint) (.int (9223372036854775807))) { ty := (.basic .uint), mode := .constant, val := some (.int (9223372036854775807)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 104, 101, 32, 114, 101, 115, 117, 108, 116, 32, 111, 102, 32, 40, 108, 101, 110, 40, 120, 41, 32, 42, 32, 99, 111, 117, 110, 116, 41, 32, 111, 118, 101, 114, 102, 108, 111, 119, 115]) })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 104, 101, 32, 114, 101, 115, 117, 108, 116, 32, 111, 102, 32, 40, 108, 101, 110, 40, 120, 41, 32, 42, 32, 99, 111, 117, 110, 116, 41, 32, 111, 118, 101, 114, 102, 108, 111, 119, 115]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.define [(.ident "newslice" (.localVar true 25) { ty := (.typeParam "S" 0), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.typeParam "S" 0), (.basic .int)] false [(.typeParam "S" 0)]), mode := .builtin }) [(.typeExpr { ty := (.typeParam "S" 0), mode := .typexpr }), (.call (.typeExpr { ty := (.basic .int), mode := .typexpr }) [(.ident "lo" (.localVar false 23) { ty := (.basic .uint), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.typeParam "S" 0), mode := .value })]),
 (.define [(.ident "n" (.localVar true 26) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "copy" (.builtin "copy") { ty := (.func [(.typeParam "S" 0), (.typeParam "S" 0)] false [(.basic .int)]), mode := .builtin }) [(.ident "newslice" (.localVar false 25) { ty := (.typeParam "S" 0), mode := .variable }), (.ident "x" (.localVar false 24) { ty := (.typeParam "S" 0), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
 (.forS none (some (.binary .lss (.ident "n" (.localVar false 26) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.typeParam "S" 0)] false [(.basic .int)]), mode := .builtin }) [(.ident "newslice" (.localVar false 25) { ty := (.typeParam "S" 0), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value })) none [
@@ -553,7 +553,7 @@ def decl33 : Decl :=
   name := "Sort"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }]
   variadic := false
   results := []
@@ -570,7 +570,7 @@ def decl34 : Decl :=
   name := "SortFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }, { name := "cmp", ty := (.func [(.typeParam "E" 1), (.typeParam "E" 1)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -587,7 +587,7 @@ def decl35 : Decl :=
   name := "SortStableFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }, { name := "cmp", ty := (.func [(.typeParam "E" 1), (.typeParam "E" 1)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -602,7 +602,7 @@ def decl36 : Decl :=
   name := "IsSorted"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -617,7 +617,7 @@ def decl37 : Decl :=
   name := "IsSortedFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }, { name := "cmp", ty := (.func [(.typeParam "E" 1), (.typeParam "E" 1)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -632,7 +632,7 @@ def decl38 : Decl :=
   name := "Min"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "E" 1) }]
@@ -647,7 +647,7 @@ def decl39 : Decl :=
   name := "MinFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }, { name := "cmp", ty := (.func [(.typeParam "E" 1), (.typeParam "E" 1)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "E" 1) }]
@@ -662,7 +662,7 @@ def decl40 : Decl :=
   name := "Max"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "E" 1) }]
@@ -677,7 +677,7 @@ def decl41 : Decl :=
   name := "MaxFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }, { name := "cmp", ty := (.func [(.typeParam "E" 1), (.typeParam "E" 1)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "E" 1) }]
@@ -692,7 +692,7 @@ def decl42 : Decl :=
   name := "BinarySearch"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }, { name := "target", ty := (.typeParam "E" 1) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .bool) }]
@@ -707,7 +707,7 @@ def decl43 : Decl :=
   name := "BinarySearchFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }, { name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }, { name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "S" 0) }, { name := "target", ty := (.typeParam "T" 2) }, { name := "cmp", ty := (.func [(.typeParam "E" 1), (.typeParam "T" 2)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .bool) }]
@@ -766,7 +766,7 @@ def decl49 : Decl :=
   name := "isNaN"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "x", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -781,7 +781,7 @@ def decl50 : Decl :=
   name := "insertionSortCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -799,7 +799,7 @@ def decl51 : Decl :=
   name := "siftDownCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "lo", ty := (.basic .int) }, { name := "hi", ty := (.basic .int) }, { name := "first", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -825,7 +825,7 @@ def decl52 : Decl :=
   name := "heapSortCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -848,7 +848,7 @@ def decl53 : Decl :=
   name := "pdqsortCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "limit", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -899,7 +899,7 @@ def decl54 : Decl :=
   name := "partitionCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "pivot", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "newpivot", ty := (.basic .int) }, { name := "alreadyPartitioned", ty := (.basic .bool) }]
@@ -938,7 +938,7 @@ def decl55 : Decl :=
   name := "partitionEqualCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "pivot", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "newpivot", ty := (.basic .int) }]
@@ -966,7 +966,7 @@ def decl56 : Decl :=
   name := "partialInsertionSortCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -1002,7 +1002,7 @@ def decl57 : Decl :=
   name := "breakPatternsCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -1026,7 +1026,7 @@ def decl58 : Decl :=
   name := "choosePivotCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "pivot", ty := (.basic .int) }, { name := "hint", ty := (.named "slices" "sortedHint" []) }]
@@ -1054,7 +1054,7 @@ def decl59 : Decl :=
   name := "order2CmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "swaps", ty := (.pointer (.basic .int)) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }]
@@ -1073,7 +1073,7 @@ def decl60 : Decl :=
   name := "medianCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "c", ty := (.basic .int) }, { name := "swaps", ty := (.pointer (.basic .int)) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -1092,7 +1092,7 @@ def decl61 : Decl :=
   name := "medianAdjacentCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "swaps", ty := (.pointer (.basic .int)) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -1108,7 +1108,7 @@ def decl62 : Decl :=
   name := "reverseRangeCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -1129,7 +1129,7 @@ def decl63 : Decl :=
   name := "swapRangeCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "n", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -1146,7 +1146,7 @@ def decl64 : Decl :=
   name := "stableCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "n", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -1177,7 +1177,7 @@ def decl65 : Decl :=
   name := "symMergeCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "m", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -1235,7 +1235,7 @@ def decl66 : Decl :=
   name := "rotateCmpFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "m", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "cmp", ty := (.func [(.typeParam "E" 0), (.typeParam "E" 0)] false [(.basic .int)]) }]
   variadic := false
   results := []
@@ -1259,7 +1259,7 @@ def decl67 : Decl :=
   name := "insertionSortOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -1277,7 +1277,7 @@ def decl68 : Decl :=
   name := "siftDownOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "lo", ty := (.basic .int) }, { name := "hi", ty := (.basic .int) }, { name := "first", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -1303,7 +1303,7 @@ def decl69 : Decl :=
   name := "heapSortOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -1326,7 +1326,7 @@ def decl70 : Decl :=
   name := "pdqsortOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "limit", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -1377,7 +1377,7 @@ def decl71 : Decl :=
   name := "partitionOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "pivot", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "newpivot", ty := (.basic .int) }, { name := "alreadyPartitioned", ty := (.basic .bool) }]
@@ -1416,7 +1416,7 @@ def decl72 : Decl :=
   name := "partitionEqualOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "pivot", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "newpivot", ty := (.basic .int) }]
@@ -1444,7 +1444,7 @@ def decl73 : Decl :=
   name := "partialInsertionSortOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -1480,7 +1480,7 @@ def decl74 : Decl :=
   name := "breakPatternsOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -1504,7 +1504,7 @@ def decl75 : Decl :=
   name := "choosePivotOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "pivot", ty := (.basic .int) }, { name := "hint", ty := (.named "slices" "sortedHint" []) }]
@@ -1532,7 +1532,7 @@ def decl76 : Decl :=
   name := "order2Ordered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "swaps", ty := (.pointer (.basic .int)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }]
@@ -1551,7 +1551,7 @@ def decl77 : Decl :=
   name := "medianOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "c", ty := (.basic .int) }, { name := "swaps", ty := (.pointer (.basic .int)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -1570,7 +1570,7 @@ def decl78 : Decl :=
   name := "medianAdjacentOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "swaps", ty := (.pointer (.basic .int)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -1586,7 +1586,7 @@ def decl79 : Decl :=
   name := "reverseRangeOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -1607,7 +1607,7 @@ def decl80 : Decl :=
   name := "swapRangeOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "n", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -1624,7 +1624,7 @@ def decl81 : Decl :=
   name := "stableOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "n", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -1655,7 +1655,7 @@ def decl82 : Decl :=
   name := "symMergeOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "m", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -1713,7 +1713,7 @@ def decl83 : Decl :=
   name := "rotateOrdered"
   recv := none
   isInit := false
-  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "E", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "data", ty := (.slice (.typeParam "E" 0)) }, { name := "a", ty := (.basic .int) }, { name := "m", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
   variadic := false
   results := []
@@ -1737,12 +1737,22 @@ def typeDecls : List TypeDecl := [
   { pkg := "iter", name := "Seq", typeParams := ["V"], underlying := (.func [(.func [(.typeParam "V" 0)] false [(.basic .bool)])] false []) },
   { pkg := "slices", name := "sortedHint", typeParams := [], underlying := (.basic .int) },
   { pkg := "slices", name := "xorshift", typeParams := [], underlying := (.basic .uint64) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "sortedHint", named := true, defn := (.basic .int), pkgLevel := true, pos := "sort.go:170:6" }, { name := "xorshift", named := true, defn := (.basic .uint64), pkgLevel := true, pos := "sort.go:179:6" }]
+
+def layoutQueries : List LayoutQuery := [{ builtin := "Sizeof", ty := (.typeParam "E" 0), pos := "slices.go:457:14" }]
+
 def config : Config :=
-  { translate := ["AppendSeq", "Collect", "Sorted", "Sort", "*Ordered", "SortFunc", "*CmpFunc", "xorshift", "xorshift.*", "*Hint", "nextPowerOfTwo", "Clone", "Concat", "Grow", "IndexFunc", "ContainsFunc", "Repeat"], imports := ["!*", "math/bits", "cmp", "iter"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["AppendSeq", "Collect", "Sorted", "Sort", "*Ordered", "SortFunc", "*CmpFunc", "xorshift", "xorshift.*", "*Hint", "nextPowerOfTwo", "Clone", "Concat", "Grow", "IndexFunc", "ContainsFunc", "Repeat"], imports := ["!*", "math/bits", "cmp", "iter"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "slices"
@@ -1752,6 +1762,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.slices

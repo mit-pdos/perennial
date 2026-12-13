@@ -27,7 +27,7 @@ def decl3 : Decl :=
   name := "Count"
   recv := (some { name := "m", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "_" 0), (.typeParam "_" 1), (.typeParam "_" 2), (.typeParam "_" 3)]), typeName := "BlankMixed" })
   isInit := false
-  typeParams := [{ name := "_", constraint := (.interface [] []) }, { name := "_", constraint := (.interface [] []) }, { name := "_", constraint := (.interface [] []) }, { name := "_", constraint := (.interface [] []) }]
+  typeParams := [{ name := "_", constraint := (.interface [] [] [] []) }, { name := "_", constraint := (.interface [] [] [] []) }, { name := "_", constraint := (.interface [] [] [] []) }, { name := "_", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
@@ -43,7 +43,7 @@ def decl4 : Decl :=
   name := "GetX"
   recv := (some { name := "m", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "I" 0), (.typeParam "_" 1), (.typeParam "T" 2), (.typeParam "_" 3)])), typeName := "BlankMixed" })
   isInit := false
-  typeParams := [{ name := "I", constraint := (.interface [] []) }, { name := "_", constraint := (.interface [] []) }, { name := "T", constraint := (.interface [] []) }, { name := "_", constraint := (.interface [] []) }]
+  typeParams := [{ name := "I", constraint := (.interface [] [] [] []) }, { name := "_", constraint := (.interface [] [] [] []) }, { name := "T", constraint := (.interface [] [] [] []) }, { name := "_", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.typeParam "T" 2) }]
@@ -59,7 +59,7 @@ def decl5 : Decl :=
   name := "SetX"
   recv := (some { name := "m", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "_" 0), (.typeParam "U" 1), (.typeParam "_" 2), (.typeParam "V" 3)])), typeName := "BlankMixed" })
   isInit := false
-  typeParams := [{ name := "_", constraint := (.interface [] []) }, { name := "U", constraint := (.interface [] []) }, { name := "_", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "_", constraint := (.interface [] [] [] []) }, { name := "U", constraint := (.interface [] [] [] []) }, { name := "_", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.basic .uint64) }]
   variadic := false
   results := []
@@ -76,7 +76,7 @@ def decl6 : Decl :=
   name := "WithFirst"
   recv := (some { name := "b", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.typeParam "A" 0), (.typeParam "_" 1)]), typeName := "BlankTwo" })
   isInit := false
-  typeParams := [{ name := "A", constraint := (.interface [] []) }, { name := "_", constraint := (.interface [] []) }]
+  typeParams := [{ name := "A", constraint := (.interface [] [] [] []) }, { name := "_", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.typeParam "A" 0), (.basic .uint64)]) }]
@@ -92,7 +92,7 @@ def decl7 : Decl :=
   name := "Get"
   recv := (some { name := "b", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankOne" [(.typeParam "T" 0)])), typeName := "BlankOne" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
@@ -107,7 +107,7 @@ def decl8 : Decl :=
   (.types [{ name := "BlankNonStruct", isAlias := false, typeParams := ["_", "_"], defn := (.slice (.basic .uint64)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "blank_params.go:51:6" }])
 
 def decl9 : Decl :=
-  (.types [{ name := "BlankIface", isAlias := false, typeParams := ["_", "_"], defn := (.interface [(.mk "Count" "" (.func [] false [(.basic .uint64)]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Count", id := "Count", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "BlankIface", origin := "BlankIface.Count" }], ptrMethodSet := [], pos := "blank_params.go:54:6" }])
+  (.types [{ name := "BlankIface", isAlias := false, typeParams := ["_", "_"], defn := (.interface [(.mk "Count" "" (.func [] false [(.basic .uint64)]))] [] [(.func [] false [(.basic .uint64)])] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Count", id := "Count", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "BlankIface", origin := "BlankIface.Count" }], ptrMethodSet := [], pos := "blank_params.go:54:6" }])
 
 def decl10 : Decl :=
   (.types [{ name := "BlankAnon", isAlias := false, typeParams := ["_", "T"], defn := (.struct [(.mk "A" (.struct [(.mk "Y" (.typeParam "T" 1) false ""), (.mk "Z" (.basic .uint64) false "")] "struct{Y T; Z uint64}") false "")] "struct{A struct{Y T; Z uint64}}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "blank_params.go:59:6" }])
@@ -120,7 +120,7 @@ def decl12 : Decl :=
   name := "blankFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "_", constraint := (.interface [] []) }, { name := "_", constraint := (.interface [] []) }]
+  typeParams := [{ name := "_", constraint := (.interface [] [] [] []) }, { name := "_", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
@@ -136,7 +136,7 @@ def decl13 : Decl :=
   name := "blankFuncMixed"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }, { name := "_", constraint := (.interface [] []) }, { name := "Val", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }, { name := "_", constraint := (.interface [] [] [] []) }, { name := "Val", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "T" 0) }, { name := "v", ty := (.typeParam "Val" 2) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "T" 0) }]
@@ -186,7 +186,7 @@ def decl17 : Decl :=
   name := "blankWrap"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "v" (.typeParam "T" 0) false "")] "struct{_ uint64; v T}") }]
@@ -198,17 +198,17 @@ def decl17 : Decl :=
   pos := "blank_params.go:108:6" })
 
 def decl18 : Decl :=
-  (.types [{ name := "BlankWrapper", isAlias := false, typeParams := ["A"], defn := (.struct [(.mk "a" (.typeParam "A" 0) false "")] "struct{a A}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Wrap", id := "Wrap", index := [0], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := false, recvName := "BlankWrapper", origin := "BlankWrapper.Wrap" }], ptrMethodSet := [{ name := "Wrap", id := "Wrap", index := [0], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := false, recvName := "BlankWrapper", origin := "BlankWrapper.Wrap" }], pos := "blank_params.go:118:6" }])
+  (.types [{ name := "BlankWrapper", isAlias := false, typeParams := ["A"], defn := (.struct [(.mk "a" (.typeParam "A" 0) false "")] "struct{a A}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Wrap", id := "Wrap", index := [0], sig := (.func [] false [(.alias "" "any" [] (.interface [] [] [] []))]), recvPtr := false, recvName := "BlankWrapper", origin := "BlankWrapper.Wrap" }], ptrMethodSet := [{ name := "Wrap", id := "Wrap", index := [0], sig := (.func [] false [(.alias "" "any" [] (.interface [] [] [] []))]), recvPtr := false, recvName := "BlankWrapper", origin := "BlankWrapper.Wrap" }], pos := "blank_params.go:118:6" }])
 
 def decl19 : Decl :=
   (.func {
   name := "Wrap"
   recv := (some { name := "q", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)]), typeName := "BlankWrapper" })
   isInit := false
-  typeParams := [{ name := "_", constraint := (.interface [] []) }]
+  typeParams := [{ name := "_", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
-  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [] [] [])) }]
   body := (some [
 (.ret [(.call (.ident "blankWrap" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)])]) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)])] false [(.struct [(.mk "_" (.basic .uint64) false ""), (.mk "v" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)]) false "")] "struct{_ uint64; v github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.BlankWrapper[_]}")]), mode := .value }) [(.ident "q" (.localVar false 17) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)]), mode := .variable })] false { ty := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "v" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)]) false "")] "struct{_ uint64; v github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.BlankWrapper[_]}"), mode := .value })])])
   localTypes := []
@@ -229,7 +229,7 @@ def decl20 : Decl :=
 (.define [(.ident "t" (.localVar true 18) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankField" [(.basic .bool)]), mode := .novalue })] [(.compositeLit true [(.kv (.ident "X" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (2)) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankField" [(.basic .bool)]), mode := .value })]),
 (.varDecl [(.varSpec [(.ident "u" (.localVar true 19) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankFields" [(.basic .uint64), (.basic .bool)]), mode := .novalue })] [])]),
 (.assign [(.fieldSel (.ident "u" (.localVar false 19) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankFields" [(.basic .uint64), (.basic .bool)]), mode := .variable }) "a" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankFields" [(.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (3)) })]),
-(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.call (.fieldSel (.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.basic .bool)]), mode := .value }) "Wrap" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "BlankWrapper" } { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .value }) [] false { ty := (.alias "" "any" [] (.interface [] [])), mode := .value })]),
+(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.call (.fieldSel (.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.basic .bool)]), mode := .value }) "Wrap" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "BlankWrapper" } { ty := (.func [] false [(.alias "" "any" [] (.interface [] [] [] []))]), mode := .value }) [] false { ty := (.alias "" "any" [] (.interface [] [] [] [])), mode := .value })]),
 (.ret [(.binary .add (.fieldSel (.ident "t" (.localVar false 18) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankField" [(.basic .bool)]), mode := .variable }) "X" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankField" [(.basic .bool)]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.fieldSel (.ident "u" (.localVar false 19) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankFields" [(.basic .uint64), (.basic .bool)]), mode := .variable }) "a" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankFields" [(.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value })])])
   localTypes := []
   hasBody := true
@@ -244,7 +244,7 @@ def decl22 : Decl :=
   name := "Get"
   recv := (some { name := "c", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSelf" [(.typeParam "T" 0)]), typeName := "CaptureSelf" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.typeParam "T" 0) }]
@@ -260,7 +260,7 @@ def decl23 : Decl :=
   name := "captureSelfFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "captureSelfFunc", constraint := (.interface [] []) }]
+  typeParams := [{ name := "captureSelfFunc", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "captureSelfFunc" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "captureSelfFunc" 0) }]
@@ -279,7 +279,7 @@ def decl25 : Decl :=
   name := "SetA"
   recv := (some { name := "c", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureField" [(.typeParam "A" 0), (.typeParam "Index" 1), (.typeParam "B" 2)])), typeName := "CaptureField" })
   isInit := false
-  typeParams := [{ name := "A", constraint := (.interface [] []) }, { name := "Index", constraint := (.interface [] []) }, { name := "B", constraint := (.interface [] []) }]
+  typeParams := [{ name := "A", constraint := (.interface [] [] [] []) }, { name := "Index", constraint := (.interface [] [] [] []) }, { name := "B", constraint := (.interface [] [] [] []) }]
   params := [{ name := "a", ty := (.typeParam "A" 0) }]
   variadic := false
   results := []
@@ -295,7 +295,7 @@ def decl26 : Decl :=
   name := "captureAnonField"
   recv := none
   isInit := false
-  typeParams := [{ name := "A", constraint := (.interface [] []) }]
+  typeParams := [{ name := "A", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "A" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.struct [(.mk "A" (.typeParam "A" 0) false "")] "struct{A A}") }]
@@ -330,7 +330,7 @@ def decl29 : Decl :=
   name := "captureMentioned"
   recv := none
   isInit := false
-  typeParams := [{ name := "CaptureOther", constraint := (.interface [] []) }]
+  typeParams := [{ name := "CaptureOther", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "CaptureOther" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
@@ -351,7 +351,7 @@ def decl31 : Decl :=
   name := "Other"
   recv := (some { name := "c", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSig" [(.typeParam "T" 0)]), typeName := "CaptureSig" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []) }]
@@ -373,7 +373,7 @@ def decl34 : Decl :=
   name := "captureAnonShared"
   recv := none
   isInit := false
-  typeParams := [{ name := "A", constraint := (.interface [] []) }]
+  typeParams := [{ name := "A", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.struct [(.mk "v" (.typeParam "A" 0) false "")] "struct{v A}") }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "A" 0) }]
@@ -398,7 +398,7 @@ def decl38 : Decl :=
   name := "captureInferG"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }, { name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "T" 0)))])]) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }, { name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "T" 0)))])] [] [(.union [(.mk true (.slice (.typeParam "T" 0)))])]) }]
   params := [{ name := "s", ty := (.typeParam "S" 1) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
@@ -414,7 +414,7 @@ def decl39 : Decl :=
   name := "captureInfer"
   recv := none
   isInit := false
-  typeParams := [{ name := "CaptureElem", constraint := (.interface [] []) }]
+  typeParams := [{ name := "CaptureElem", constraint := (.interface [] [] [] []) }]
   params := [{ name := "xs", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "captureElems" []) }, { name := "e", ty := (.typeParam "CaptureElem" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
@@ -487,7 +487,7 @@ def decl46 : Decl :=
   name := "UnderlyingSlice"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk true (.slice (.basic .int)))])]) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk true (.slice (.basic .int)))])] [] [(.union [(.mk true (.slice (.basic .int)))])]) }]
   params := [{ name := "s", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -503,7 +503,7 @@ def decl47 : Decl :=
   name := "Clone"
   recv := none
   isInit := false
-  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] []) }]
+  typeParams := [{ name := "S", constraint := (.interface [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])] [] [(.union [(.mk true (.slice (.typeParam "E" 1)))])]) }, { name := "E", constraint := (.interface [] [] [] []) }]
   params := [{ name := "s", ty := (.typeParam "S" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
@@ -519,7 +519,7 @@ def decl48 : Decl :=
   name := "MapEqualCopy"
   recv := none
   isInit := false
-  typeParams := [{ name := "M", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "M", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])] [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "m1", ty := (.typeParam "M" 0) }, { name := "m2", ty := (.typeParam "M" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -540,7 +540,7 @@ def decl49 : Decl :=
   name := "RangeDerefArray"
   recv := none
   isInit := false
-  typeParams := [{ name := "A", constraint := (.interface [] [(.union [(.mk true (.array 3 (.basic .int)))])]) }]
+  typeParams := [{ name := "A", constraint := (.interface [] [(.union [(.mk true (.array 3 (.basic .int)))])] [] [(.union [(.mk true (.array 3 (.basic .int)))])]) }]
   params := [{ name := "q", ty := (.pointer (.typeParam "A" 0)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -555,13 +555,13 @@ def decl49 : Decl :=
   pos := "constraints.go:29:6" })
 
 def decl50 : Decl :=
-  (.types [{ name := "ComparableOnly", isAlias := false, typeParams := [], defn := (.interface [] [(.named "" "comparable" [])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [], ptrMethodSet := [], pos := "constraints.go:37:6" }])
+  (.types [{ name := "ComparableOnly", isAlias := false, typeParams := [], defn := (.interface [] [(.named "" "comparable" [])] [] [(.named "" "comparable" [])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [], ptrMethodSet := [], pos := "constraints.go:37:6" }])
 
 def decl51 : Decl :=
-  (.types [{ name := "ComparableObject", isAlias := false, typeParams := [], defn := (.interface [(.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "" "comparable" [])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Name", id := "Name", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "ComparableObject", origin := "ComparableObject.Name" }], ptrMethodSet := [], pos := "constraints.go:41:6" }])
+  (.types [{ name := "ComparableObject", isAlias := false, typeParams := [], defn := (.interface [(.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "" "comparable" [])] [(.func [] false [(.basic .string)])] [(.named "" "comparable" [])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Name", id := "Name", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "ComparableObject", origin := "ComparableObject.Name" }], ptrMethodSet := [], pos := "constraints.go:41:6" }])
 
 def decl52 : Decl :=
-  (.types [{ name := "ComparableSubObject", isAlias := false, typeParams := [], defn := (.interface [(.mk "ID" "" (.func [] false [(.basic .uint64)])), (.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "ComparableObject" [])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "ID", id := "ID", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "ComparableSubObject", origin := "ComparableSubObject.ID" }, { name := "Name", id := "Name", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "ComparableObject", origin := "ComparableObject.Name" }], ptrMethodSet := [], pos := "constraints.go:46:6" }])
+  (.types [{ name := "ComparableSubObject", isAlias := false, typeParams := [], defn := (.interface [(.mk "ID" "" (.func [] false [(.basic .uint64)])), (.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "ComparableObject" [])] [(.func [] false [(.basic .uint64)])] [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "ComparableObject" [])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "ID", id := "ID", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "ComparableSubObject", origin := "ComparableSubObject.ID" }, { name := "Name", id := "Name", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "ComparableObject", origin := "ComparableObject.Name" }], ptrMethodSet := [], pos := "constraints.go:46:6" }])
 
 def decl53 : Decl :=
   (.types [{ name := "ComparableAlias", isAlias := true, typeParams := [], defn := (.named "" "comparable" []), target := (.named "" "comparable" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "constraints.go:51:6" }])
@@ -571,7 +571,7 @@ def decl54 : Decl :=
   name := "EqualWithComparable"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [(.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "" "comparable" [])]) }]
+  typeParams := [{ name := "T", constraint := (.interface [(.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "" "comparable" [])] [(.func [] false [(.basic .string)])] [(.named "" "comparable" [])]) }]
   params := [{ name := "a", ty := (.typeParam "T" 0) }, { name := "b", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -590,7 +590,7 @@ def decl56 : Decl :=
   name := "BoxGet"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "b", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.typeParam "T" 0)]) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "T" 0) }]
@@ -622,7 +622,7 @@ def decl58 : Decl :=
   name := "Get"
   recv := (some { name := "b", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.typeParam "T" 0)]), typeName := "Box" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.typeParam "T" 0) }]
@@ -638,7 +638,7 @@ def decl59 : Decl :=
   name := "makeGenericBox"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "value", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.typeParam "T" 0)]) }]
@@ -739,7 +739,7 @@ def decl69 : Decl :=
   name := "swapMultiParam"
   recv := none
   isInit := false
-  typeParams := [{ name := "A", constraint := (.interface [] []) }]
+  typeParams := [{ name := "A", constraint := (.interface [] [] [] []) }]
   params := [{ name := "p", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.typeParam "A" 0), (.typeParam "A" 0)])) }]
   variadic := false
   results := []
@@ -757,7 +757,7 @@ def decl70 : Decl :=
   name := "multiParamFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "A", constraint := (.interface [] []) }, { name := "B", constraint := (.interface [] []) }]
+  typeParams := [{ name := "A", constraint := (.interface [] [] [] []) }, { name := "B", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.typeParam "A" 0) }, { name := "b", ty := (.typeParam "B" 1) }]
   variadic := false
   results := [{ name := "_", ty := (.slice (.typeParam "B" 1)) }]
@@ -833,14 +833,14 @@ def decl82 : Decl :=
   (.types [{ name := "RenamedAnonField", isAlias := false, typeParams := ["Val"], defn := (.struct [(.mk "inner" (.struct [(.mk "v" (.typeParam "Val" 0) false "")] "struct{v Val}") false "")] "struct{inner struct{v Val}}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "renamed_params.go:55:6" }])
 
 def decl83 : Decl :=
-  (.types [{ name := "RenamedIface", isAlias := false, typeParams := ["Val"], defn := (.interface [(.mk "GetX" "" (.func [] false [(.typeParam "Val" 0)]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "GetX", id := "GetX", index := [0], sig := (.func [] false [(.typeParam "Val" 0)]), recvPtr := false, recvName := "RenamedIface", origin := "RenamedIface.GetX" }], ptrMethodSet := [], pos := "renamed_params.go:60:6" }])
+  (.types [{ name := "RenamedIface", isAlias := false, typeParams := ["Val"], defn := (.interface [(.mk "GetX" "" (.func [] false [(.typeParam "Val" 0)]))] [] [(.func [] false [(.typeParam "Val" 0)])] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "GetX", id := "GetX", index := [0], sig := (.func [] false [(.typeParam "Val" 0)]), recvPtr := false, recvName := "RenamedIface", origin := "RenamedIface.GetX" }], ptrMethodSet := [], pos := "renamed_params.go:60:6" }])
 
 def decl84 : Decl :=
   (.func {
   name := "GetY"
   recv := (some { name := "r", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "T" 0), (.typeParam "Index" 1), (.typeParam "U" 2)]), typeName := "RenamedMixed" })
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }, { name := "Index", constraint := (.interface [] []) }, { name := "U", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }, { name := "Index", constraint := (.interface [] [] [] []) }, { name := "U", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.typeParam "Index" 1) }]
@@ -856,7 +856,7 @@ def decl85 : Decl :=
   name := "GetX"
   recv := (some { name := "r", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "Val" 0), (.typeParam "Int" 1), (.typeParam "List" 2)]), typeName := "RenamedMixed" })
   isInit := false
-  typeParams := [{ name := "Val", constraint := (.interface [] []) }, { name := "Int", constraint := (.interface [] []) }, { name := "List", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Val", constraint := (.interface [] [] [] []) }, { name := "Int", constraint := (.interface [] [] [] []) }, { name := "List", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.typeParam "Val" 0) }]
@@ -872,7 +872,7 @@ def decl86 : Decl :=
   name := "SetY"
   recv := (some { name := "r", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "A" 0), (.typeParam "B" 1), (.typeParam "C" 2)])), typeName := "RenamedMixed" })
   isInit := false
-  typeParams := [{ name := "A", constraint := (.interface [] []) }, { name := "B", constraint := (.interface [] []) }, { name := "C", constraint := (.interface [] []) }]
+  typeParams := [{ name := "A", constraint := (.interface [] [] [] []) }, { name := "B", constraint := (.interface [] [] [] []) }, { name := "C", constraint := (.interface [] [] [] []) }]
   params := [{ name := "b", ty := (.typeParam "B" 1) }]
   variadic := false
   results := []
@@ -888,7 +888,7 @@ def decl87 : Decl :=
   name := "renamedFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "Val", constraint := (.interface [] []) }, { name := "Index", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Val", constraint := (.interface [] [] [] []) }, { name := "Index", constraint := (.interface [] [] [] []) }]
   params := [{ name := "v", ty := (.typeParam "Val" 0) }, { name := "i", ty := (.typeParam "Index" 1) }]
   variadic := false
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "Val" 0), (.typeParam "Index" 1), (.typeParam "Val" 0)]) }]
@@ -904,7 +904,7 @@ def decl88 : Decl :=
   name := "renamedAnon"
   recv := none
   isInit := false
-  typeParams := [{ name := "Index", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Index", constraint := (.interface [] [] [] []) }]
   params := [{ name := "i", ty := (.typeParam "Index" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "Index" 0) }]
@@ -948,7 +948,7 @@ def typeDecls : List TypeDecl := [
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankMixed", typeParams := ["Index", "_", "T", "_"], underlying := (.struct [(.mk "I" (.typeParam "Index" 0) false ""), (.mk "X" (.typeParam "T" 2) false ""), (.mk "P" (.pointer (.typeParam "T" 2)) false ""), (.mk "S" (.slice (.typeParam "Index" 0)) false ""), (.mk "M" (.map (.basic .uint64) (.typeParam "T" 2)) false "")] "struct{I Index; X T; P *T; S []Index; M map[uint64]T}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankOne", typeParams := ["_"], underlying := (.struct [(.mk "X" (.basic .uint64) false "")] "struct{X uint64}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankNonStruct", typeParams := ["_", "_"], underlying := (.slice (.basic .uint64)) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankIface", typeParams := ["_", "_"], underlying := (.interface [(.mk "Count" "" (.func [] false [(.basic .uint64)]))] []) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankIface", typeParams := ["_", "_"], underlying := (.interface [(.mk "Count" "" (.func [] false [(.basic .uint64)]))] [] [(.func [] false [(.basic .uint64)])] []) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankAnon", typeParams := ["_", "T"], underlying := (.struct [(.mk "A" (.struct [(.mk "Y" (.typeParam "T" 1) false ""), (.mk "Z" (.basic .uint64) false "")] "struct{Y T; Z uint64}") false "")] "struct{A struct{Y T; Z uint64}}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankWrapper", typeParams := ["A"], underlying := (.struct [(.mk "a" (.typeParam "A" 0) false "")] "struct{a A}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankWithBlankField", typeParams := ["_"], underlying := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "X" (.basic .uint64) false "")] "struct{_ uint64; X uint64}") },
@@ -966,8 +966,8 @@ def typeDecls : List TypeDecl := [
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureAnonShared", typeParams := ["A"], underlying := (.struct [(.mk "w" (.struct [(.mk "v" (.typeParam "A" 0) false "")] "struct{v A}") false ""), (.mk "u" (.struct [(.mk "A" (.basic .uint64) false "")] "struct{A uint64}") false "")] "struct{w struct{v A}; u struct{A uint64}}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CapturePromoted", typeParams := ["CaptureFoo"], underlying := (.struct [(.mk "CaptureInner" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureInner" []) true ""), (.mk "x" (.typeParam "CaptureFoo" 0) false "")] "struct{github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.CaptureInner; x CaptureFoo}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureHead", typeParams := ["github_com"], underlying := (.struct [(.mk "x" (.typeParam "github_com" 0) false "")] "struct{x github_com}") },
-  { pkg := "", name := "comparable", typeParams := [], underlying := (.interface [] []) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "ComparableObject", typeParams := [], underlying := (.interface [(.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "" "comparable" [])]) },
+  { pkg := "", name := "comparable", typeParams := [], underlying := (.interface [] [] [] []) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "ComparableObject", typeParams := [], underlying := (.interface [(.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "" "comparable" [])] [(.func [] false [(.basic .string)])] [(.named "" "comparable" [])]) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "Box", typeParams := ["T"], underlying := (.struct [(.mk "Value" (.typeParam "T" 0) false "")] "struct{Value T}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "Container", typeParams := ["T"], underlying := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "Y" (.map (.basic .int) (.typeParam "T" 0)) false ""), (.mk "Z" (.pointer (.typeParam "T" 0)) false ""), (.mk "W" (.basic .uint64) false "")] "struct{X T; Y map[int]T; Z *T; W uint64}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "MultiParam", typeParams := ["A", "B"], underlying := (.struct [(.mk "Y" (.typeParam "B" 1) false ""), (.mk "X" (.typeParam "A" 0) false "")] "struct{Y B; X A}") },
@@ -980,13 +980,23 @@ def typeDecls : List TypeDecl := [
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedNested", typeParams := ["Val", "Index"], underlying := (.struct [(.mk "Inner" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "Val" 0), (.typeParam "Index" 1), (.typeParam "Val" 0)]) false ""), (.mk "Ptr" (.pointer (.typeParam "Index" 1)) false ""), (.mk "S" (.slice (.typeParam "Val" 0)) false ""), (.mk "M" (.map (.basic .uint64) (.typeParam "Index" 1)) false "")] "struct{Inner github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.RenamedMixed[Val, Index, Val]; Ptr *Index; S []Val; M map[uint64]Index}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "useRenamedNonStruct", typeParams := ["Val"], underlying := (.struct [(.mk "x" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNonStruct" [(.typeParam "Val" 0)]) false "")] "struct{x github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.RenamedNonStruct[Val]}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedAnonField", typeParams := ["Val"], underlying := (.struct [(.mk "inner" (.struct [(.mk "v" (.typeParam "Val" 0) false "")] "struct{v Val}") false "")] "struct{inner struct{v Val}}") },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedIface", typeParams := ["Val"], underlying := (.interface [(.mk "GetX" "" (.func [] false [(.typeParam "Val" 0)]))] []) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedIface", typeParams := ["Val"], underlying := (.interface [(.mk "GetX" "" (.func [] false [(.typeParam "Val" 0)]))] [] [(.func [] false [(.typeParam "Val" 0)])] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "BlankTwo", named := true, defn := (.struct [(.mk "X" (.basic .uint64) false "")] "struct{X uint64}"), pkgLevel := true, pos := "blank_params.go:8:6" }, { name := "BlankOne", named := true, defn := (.struct [(.mk "X" (.basic .uint64) false "")] "struct{X uint64}"), pkgLevel := true, pos := "blank_params.go:13:6" }, { name := "BlankMixed", named := true, defn := (.struct [(.mk "I" (.typeParam "Index" 0) false ""), (.mk "X" (.typeParam "T" 2) false ""), (.mk "P" (.pointer (.typeParam "T" 2)) false ""), (.mk "S" (.slice (.typeParam "Index" 0)) false ""), (.mk "M" (.map (.basic .uint64) (.typeParam "T" 2)) false "")] "struct{I Index; X T; P *T; S []Index; M map[uint64]T}"), pkgLevel := true, pos := "blank_params.go:19:6" }, { name := "BlankNonStruct", named := true, defn := (.slice (.basic .uint64)), pkgLevel := true, pos := "blank_params.go:51:6" }, { name := "BlankIface", named := true, defn := (.interface [(.mk "Count" "" (.func [] false [(.basic .uint64)]))] [] [(.func [] false [(.basic .uint64)])] []), pkgLevel := true, pos := "blank_params.go:54:6" }, { name := "BlankAnon", named := true, defn := (.struct [(.mk "A" (.struct [(.mk "Y" (.typeParam "T" 1) false ""), (.mk "Z" (.basic .uint64) false "")] "struct{Y T; Z uint64}") false "")] "struct{A struct{Y T; Z uint64}}"), pkgLevel := true, pos := "blank_params.go:59:6" }, { name := "BlankAlias", named := false, defn := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "T" 1), (.typeParam "T" 1), (.typeParam "T" 1), (.typeParam "T" 1)]), pkgLevel := true, pos := "blank_params.go:67:6" }, { name := "BlankWithBlankField", named := true, defn := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "X" (.basic .uint64) false "")] "struct{_ uint64; X uint64}"), pkgLevel := true, pos := "blank_params.go:97:6" }, { name := "BlankWithBlankFields", named := true, defn := (.struct [(.mk "a" (.typeParam "A" 0) false ""), (.mk "_" (.basic .uint64) false ""), (.mk "_" (.basic .bool) false "")] "struct{a A; _ uint64; _ bool}"), pkgLevel := true, pos := "blank_params.go:102:6" }, { name := "BlankWrapper", named := true, defn := (.struct [(.mk "a" (.typeParam "A" 0) false "")] "struct{a A}"), pkgLevel := true, pos := "blank_params.go:118:6" }, { name := "CaptureSelf", named := true, defn := (.struct [(.mk "X" (.typeParam "CaptureSelf" 0) false "")] "struct{X CaptureSelf}"), pkgLevel := true, pos := "captured_params.go:8:6" }, { name := "CaptureField", named := true, defn := (.struct [(.mk "A" (.typeParam "A" 0) false ""), (.mk "Index" (.typeParam "Index" 1) false ""), (.mk "b" (.typeParam "B" 2) false ""), (.mk "_" (.basic .uint64) false "")] "struct{A A; Index Index; b B; _ uint64}"), pkgLevel := true, pos := "captured_params.go:23:6" }, { name := "CaptureOther", named := true, defn := (.struct [(.mk "Y" (.basic .uint64) false "")] "struct{Y uint64}"), pkgLevel := true, pos := "captured_params.go:42:6" }, { name := "CaptureSig", named := true, defn := (.struct [(.mk "X" (.typeParam "CaptureOther" 0) false "")] "struct{X CaptureOther}"), pkgLevel := true, pos := "captured_params.go:59:6" }, { name := "CaptureFramework", named := true, defn := (.struct [(.mk "A" (.typeParam "loc" 0) false ""), (.mk "B" (.pointer (.typeParam "loc" 0)) false ""), (.mk "C" (.typeParam "GoSlice" 1) false ""), (.mk "D" (.slice (.typeParam "GoSlice" 1)) false "")] "struct{A loc; B *loc; C GoSlice; D []GoSlice}"), pkgLevel := true, pos := "captured_params.go:69:6" }, { name := "CaptureFree", named := true, defn := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "M" (.map (.typeParam "K" 1) (.typeParam "T" 0)) false "")] "struct{X T; M map[K]T}"), pkgLevel := true, pos := "captured_params.go:77:6" }, { name := "CaptureAnonShared", named := true, defn := (.struct [(.mk "w" (.struct [(.mk "v" (.typeParam "A" 0) false "")] "struct{v A}") false ""), (.mk "u" (.struct [(.mk "A" (.basic .uint64) false "")] "struct{A uint64}") false "")] "struct{w struct{v A}; u struct{A uint64}}"), pkgLevel := true, pos := "captured_params.go:88:6" }, { name := "CaptureElem", named := true, defn := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}"), pkgLevel := true, pos := "captured_params.go:95:6" }, { name := "captureElems", named := true, defn := (.slice (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureElem" [])), pkgLevel := true, pos := "captured_params.go:97:6" }, { name := "CaptureFoo", named := true, defn := (.struct [(.mk "a" (.basic .uint64) false "")] "struct{a uint64}"), pkgLevel := true, pos := "captured_params.go:110:6" }, { name := "CaptureInner", named := true, defn := (.struct [] "struct{}"), pkgLevel := true, pos := "captured_params.go:112:6" }, { name := "CapturePromoted", named := true, defn := (.struct [(.mk "CaptureInner" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureInner" []) true ""), (.mk "x" (.typeParam "CaptureFoo" 0) false "")] "struct{github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.CaptureInner; x CaptureFoo}"), pkgLevel := true, pos := "captured_params.go:118:6" }, { name := "CaptureHead", named := true, defn := (.struct [(.mk "x" (.typeParam "github_com" 0) false "")] "struct{x github_com}"), pkgLevel := true, pos := "captured_params.go:125:6" }, { name := "ComparableOnly", named := true, defn := (.interface [] [(.named "" "comparable" [])] [] [(.named "" "comparable" [])]), pkgLevel := true, pos := "constraints.go:37:6" }, { name := "ComparableObject", named := true, defn := (.interface [(.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "" "comparable" [])] [(.func [] false [(.basic .string)])] [(.named "" "comparable" [])]), pkgLevel := true, pos := "constraints.go:41:6" }, { name := "ComparableSubObject", named := true, defn := (.interface [(.mk "ID" "" (.func [] false [(.basic .uint64)])), (.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "ComparableObject" [])] [(.func [] false [(.basic .uint64)])] [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "ComparableObject" [])]), pkgLevel := true, pos := "constraints.go:46:6" }, { name := "ComparableAlias", named := false, defn := (.named "" "comparable" []), pkgLevel := true, pos := "constraints.go:51:6" }, { name := "Box", named := true, defn := (.struct [(.mk "Value" (.typeParam "T" 0) false "")] "struct{Value T}"), pkgLevel := true, pos := "generics.go:8:6" }, { name := "Container", named := true, defn := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "Y" (.map (.basic .int) (.typeParam "T" 0)) false ""), (.mk "Z" (.pointer (.typeParam "T" 0)) false ""), (.mk "W" (.basic .uint64) false "")] "struct{X T; Y map[int]T; Z *T; W uint64}"), pkgLevel := true, pos := "generics.go:39:6" }, { name := "UseContainer", named := true, defn := (.struct [(.mk "X" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Container" [(.basic .uint64)]) false "")] "struct{X github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.Container[uint64]}"), pkgLevel := true, pos := "generics.go:56:6" }, { name := "OnlyIndirect", named := true, defn := (.struct [(.mk "X" (.slice (.typeParam "T" 0)) false ""), (.mk "Y" (.pointer (.typeParam "T" 0)) false "")] "struct{X []T; Y *T}"), pkgLevel := true, pos := "generics.go:62:6" }, { name := "MultiParam", named := true, defn := (.struct [(.mk "Y" (.typeParam "B" 1) false ""), (.mk "X" (.typeParam "A" 0) false "")] "struct{Y B; X A}"), pkgLevel := true, pos := "generics.go:70:6" }, { name := "TypeParamCollision", named := true, defn := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "Y" (.typeParam "C" 1) false "")] "struct{X T; Y C}"), pkgLevel := true, pos := "generics.go:75:6" }, { name := "nonStructGeneric", named := true, defn := (.slice (.typeParam "T" 0)), pkgLevel := true, pos := "generics.go:106:6" }, { name := "useNonStructGeneric", named := true, defn := (.struct [(.mk "x" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "nonStructGeneric" [(.typeParam "T" 0)]) false "")] "struct{x github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.nonStructGeneric[T]}"), pkgLevel := true, pos := "generics.go:108:6" }, { name := "RenamedPrimed", named := true, defn := (.struct [(.mk "A" (.typeParam "Index" 0) false ""), (.mk "B" (.typeParam "Slice" 1) false ""), (.mk "C" (.typeParam "W64" 2) false ""), (.mk "D" (.typeParam "Set" 3) false "")] "struct{A Index; B Slice; C W64; D Set}"), pkgLevel := true, pos := "renamed_params.go:8:6" }, { name := "RenamedShadow", named := true, defn := (.struct [(.mk "A" (.typeParam "Val" 0) false ""), (.mk "B" (.typeParam "Int" 1) false ""), (.mk "C" (.typeParam "Bool" 2) false ""), (.mk "D" (.typeParam "List" 3) false "")] "struct{A Val; B Int; C Bool; D List}"), pkgLevel := true, pos := "renamed_params.go:16:6" }, { name := "RenamedKeyword", named := true, defn := (.struct [(.mk "A" (.typeParam "at" 0) false ""), (.mk "B" (.typeParam "from" 1) false ""), (.mk "C" (.typeParam "Ä" 2) false "")] "struct{A at; B from; C Ä}"), pkgLevel := true, pos := "renamed_params.go:24:6" }, { name := "RenamedMixed", named := true, defn := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "Y" (.typeParam "Index" 1) false ""), (.mk "Z" (.typeParam "U" 2) false "")] "struct{X T; Y Index; Z U}"), pkgLevel := true, pos := "renamed_params.go:31:6" }, { name := "RenamedNested", named := true, defn := (.struct [(.mk "Inner" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "Val" 0), (.typeParam "Index" 1), (.typeParam "Val" 0)]) false ""), (.mk "Ptr" (.pointer (.typeParam "Index" 1)) false ""), (.mk "S" (.slice (.typeParam "Val" 0)) false ""), (.mk "M" (.map (.basic .uint64) (.typeParam "Index" 1)) false "")] "struct{Inner github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.RenamedMixed[Val, Index, Val]; Ptr *Index; S []Val; M map[uint64]Index}"), pkgLevel := true, pos := "renamed_params.go:39:6" }, { name := "RenamedNonStruct", named := true, defn := (.slice (.typeParam "Index" 0)), pkgLevel := true, pos := "renamed_params.go:47:6" }, { name := "useRenamedNonStruct", named := true, defn := (.struct [(.mk "x" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNonStruct" [(.typeParam "Val" 0)]) false "")] "struct{x github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.RenamedNonStruct[Val]}"), pkgLevel := true, pos := "renamed_params.go:49:6" }, { name := "RenamedAnonField", named := true, defn := (.struct [(.mk "inner" (.struct [(.mk "v" (.typeParam "Val" 0) false "")] "struct{v Val}") false "")] "struct{inner struct{v Val}}"), pkgLevel := true, pos := "renamed_params.go:55:6" }, { name := "RenamedIface", named := true, defn := (.interface [(.mk "GetX" "" (.func [] false [(.typeParam "Val" 0)]))] [] [(.func [] false [(.typeParam "Val" 0)])] []), pkgLevel := true, pos := "renamed_params.go:60:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics"
@@ -996,6 +1006,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics

@@ -99,14 +99,24 @@ def typeDecls : List TypeDecl := [
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/workq", name := "shared", typeParams := [], underlying := (.struct [(.mk "remaining" (.pointer (.named "sync/atomic" "Int64" [])) false ""), (.mk "total" (.pointer (.named "sync/atomic" "Int64" [])) false ""), (.mk "done" (.chan .sendRecv (.struct [] "struct{}")) false "")] "struct{remaining *sync/atomic.Int64; total *sync/atomic.Int64; done chan struct{}}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/workq", name := "Worker", typeParams := [], underlying := (.struct [(.mk "queue" (.chan .sendRecv (.basic .string)) false ""), (.mk "steal" (.chan .sendRecv (.chan .sendRecv (.pointer (.basic .string)))) false "")] "struct{queue chan string; steal chan chan *string}") },
   { pkg := "sync/atomic", name := "Int64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .int64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v int64}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "sync/atomic", name := "align64", typeParams := [], underlying := (.struct [] "struct{}") }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Worker", named := true, defn := (.struct [(.mk "queue" (.chan .sendRecv (.basic .string)) false ""), (.mk "steal" (.chan .sendRecv (.chan .sendRecv (.pointer (.basic .string)))) false "")] "struct{queue chan string; steal chan chan *string}"), pkgLevel := true, pos := "w.go:8:6" }, { name := "shared", named := true, defn := (.struct [(.mk "remaining" (.pointer (.named "sync/atomic" "Int64" [])) false ""), (.mk "total" (.pointer (.named "sync/atomic" "Int64" [])) false ""), (.mk "done" (.chan .sendRecv (.struct [] "struct{}")) false "")] "struct{remaining *sync/atomic.Int64; total *sync/atomic.Int64; done chan struct{}}"), pkgLevel := true, pos := "w.go:13:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/workq"
@@ -116,6 +126,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel.workq

@@ -69,7 +69,7 @@ def decl5 : Decl :=
   name := "Associate"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "p", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := [{ name := "_", ty := (.named "internal/synctest" "Association" []) }]
@@ -99,7 +99,7 @@ def decl7 : Decl :=
   name := "Disassociate"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "p", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := []
@@ -129,7 +129,7 @@ def decl9 : Decl :=
   name := "IsAssociated"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "p", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -162,7 +162,7 @@ def decl11 : Decl :=
   typeParams := []
   params := []
   variadic := false
-  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [] [] [])) }]
   body := none
   localTypes := []
   hasBody := false
@@ -175,7 +175,7 @@ def decl12 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  params := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [] [] [])) }]
   variadic := false
   results := []
   body := none
@@ -190,7 +190,7 @@ def decl13 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "_", ty := (.func [] false []) }]
+  params := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [] [] [])) }, { name := "_", ty := (.func [] false []) }]
   variadic := false
   results := []
   body := none
@@ -200,7 +200,7 @@ def decl13 : Decl :=
   pos := "synctest.go:69:6" })
 
 def decl14 : Decl :=
-  (.types [{ name := "Bubble", isAlias := false, typeParams := [], defn := (.struct [(.mk "b" (.alias "" "any" [] (.interface [] [])) false "")] "struct{b any}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Release", id := "Release", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "Bubble", origin := "Bubble.Release" }, { name := "Run", id := "Run", index := [1], sig := (.func [(.func [] false [])] false []), recvPtr := true, recvName := "Bubble", origin := "Bubble.Run" }], pos := "synctest.go:74:6" }])
+  (.types [{ name := "Bubble", isAlias := false, typeParams := [], defn := (.struct [(.mk "b" (.alias "" "any" [] (.interface [] [] [] [])) false "")] "struct{b any}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Release", id := "Release", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "Bubble", origin := "Bubble.Release" }, { name := "Run", id := "Run", index := [1], sig := (.func [(.func [] false [])] false []), recvPtr := true, recvName := "Bubble", origin := "Bubble.Run" }], pos := "synctest.go:74:6" }])
 
 def decl15 : Decl :=
   (.func {
@@ -249,13 +249,23 @@ def decl17 : Decl :=
 
 def typeDecls : List TypeDecl := [
   { pkg := "internal/synctest", name := "Association", typeParams := [], underlying := (.basic .int) },
-  { pkg := "internal/synctest", name := "Bubble", typeParams := [], underlying := (.struct [(.mk "b" (.alias "" "any" [] (.interface [] [])) false "")] "struct{b any}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "internal/synctest", name := "Bubble", typeParams := [], underlying := (.struct [(.mk "b" (.alias "" "any" [] (.interface [] [] [] [])) false "")] "struct{b any}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Association", named := true, defn := (.basic .int), pkgLevel := true, pos := "synctest.go:27:6" }, { name := "Bubble", named := true, defn := (.struct [(.mk "b" (.alias "" "any" [] (.interface [] [] [] [])) false "")] "struct{b any}"), pkgLevel := true, pos := "synctest.go:74:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["!*"], imports := ["!*"], trusted := ["Run", "IsInBubble"], skip := [], extraTranslated := ["Association", "Bubble"], bootstrap := none }
+  { translate := ["!*"], imports := ["!*"], trusted := ["Run", "IsInBubble"], skip := [], skipEntries := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "internal/synctest"
@@ -265,6 +275,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.internal.synctest

@@ -18,7 +18,7 @@ def decl0 : Decl :=
   name := "All"
   recv := none
   isInit := false
-  typeParams := [{ name := "Map", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Map", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])] [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "m", ty := (.typeParam "Map" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.named "iter" "Seq2" [(.typeParam "K" 1), (.typeParam "V" 2)]) }]
@@ -37,7 +37,7 @@ def decl1 : Decl :=
   name := "Keys"
   recv := none
   isInit := false
-  typeParams := [{ name := "Map", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Map", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])] [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "m", ty := (.typeParam "Map" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.named "iter" "Seq" [(.typeParam "K" 1)]) }]
@@ -56,7 +56,7 @@ def decl2 : Decl :=
   name := "Values"
   recv := none
   isInit := false
-  typeParams := [{ name := "Map", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Map", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])] [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "m", ty := (.typeParam "Map" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.named "iter" "Seq" [(.typeParam "V" 2)]) }]
@@ -75,7 +75,7 @@ def decl3 : Decl :=
   name := "Insert"
   recv := none
   isInit := false
-  typeParams := [{ name := "Map", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "Map", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])] [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "m", ty := (.typeParam "Map" 0) }, { name := "seq", ty := (.named "iter" "Seq2" [(.typeParam "K" 1), (.typeParam "V" 2)]) }]
   variadic := false
   results := []
@@ -92,7 +92,7 @@ def decl4 : Decl :=
   name := "Collect"
   recv := none
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "seq", ty := (.named "iter" "Seq2" [(.typeParam "K" 0), (.typeParam "V" 1)]) }]
   variadic := false
   results := [{ name := "_", ty := (.map (.typeParam "K" 0) (.typeParam "V" 1)) }]
@@ -110,7 +110,7 @@ def decl5 : Decl :=
   name := "Equal"
   recv := none
   isInit := false
-  typeParams := [{ name := "M1", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])]) }, { name := "M2", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])]) }, { name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "M1", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])] [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])]) }, { name := "M2", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])] [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])]) }, { name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "m1", ty := (.typeParam "M1" 0) }, { name := "m2", ty := (.typeParam "M2" 1) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -131,7 +131,7 @@ def decl6 : Decl :=
   name := "EqualFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "M1", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V1" 3)))])]) }, { name := "M2", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V2" 4)))])]) }, { name := "K", constraint := (.interface [] []) }, { name := "V1", constraint := (.interface [] []) }, { name := "V2", constraint := (.interface [] []) }]
+  typeParams := [{ name := "M1", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V1" 3)))])] [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V1" 3)))])]) }, { name := "M2", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V2" 4)))])] [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V2" 4)))])]) }, { name := "K", constraint := (.interface [] [] [] []) }, { name := "V1", constraint := (.interface [] [] [] []) }, { name := "V2", constraint := (.interface [] [] [] []) }]
   params := [{ name := "m1", ty := (.typeParam "M1" 0) }, { name := "m2", ty := (.typeParam "M2" 1) }, { name := "eq", ty := (.func [(.typeParam "V1" 3), (.typeParam "V2" 4)] false [(.basic .bool)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -153,9 +153,9 @@ def decl7 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "m", ty := (.alias "" "any" [] (.interface [] [])) }]
+  params := [{ name := "m", ty := (.alias "" "any" [] (.interface [] [] [] [])) }]
   variadic := false
-  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [] [] [])) }]
   body := none
   localTypes := []
   hasBody := false
@@ -167,14 +167,14 @@ def decl8 : Decl :=
   name := "Clone"
   recv := none
   isInit := false
-  typeParams := [{ name := "M", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "M", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])] [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "m", ty := (.typeParam "M" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "M" 0) }]
   body := (some [
 (.ifS none (.binary .eql (.ident "m" (.localVar false 30) { ty := (.typeParam "M" 0), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
-(.ret [(.typeAssert (.call (.ident "clone" (.func "maps" []) { ty := (.func [(.alias "" "any" [] (.interface [] []))] false [(.alias "" "any" [] (.interface [] []))]), mode := .value }) [(.ident "m" (.localVar false 30) { ty := (.typeParam "M" 0), mode := .variable })] false { ty := (.alias "" "any" [] (.interface [] [])), mode := .value }) (.typeParam "M" 0) { ty := (.typeParam "M" 0), mode := .commaok })])])
+(.ret [(.typeAssert (.call (.ident "clone" (.func "maps" []) { ty := (.func [(.alias "" "any" [] (.interface [] [] [] []))] false [(.alias "" "any" [] (.interface [] [] [] []))]), mode := .value }) [(.ident "m" (.localVar false 30) { ty := (.typeParam "M" 0), mode := .variable })] false { ty := (.alias "" "any" [] (.interface [] [] [] [])), mode := .value }) (.typeParam "M" 0) { ty := (.typeParam "M" 0), mode := .commaok })])])
   localTypes := []
   hasBody := true
   doc := "Clone returns a copy of m.  This is a shallow clone:\nthe new keys and values are set using ordinary assignment."
@@ -185,7 +185,7 @@ def decl9 : Decl :=
   name := "Copy"
   recv := none
   isInit := false
-  typeParams := [{ name := "M1", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])]) }, { name := "M2", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])]) }, { name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "M1", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])] [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])]) }, { name := "M2", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])] [] [(.union [(.mk true (.map (.typeParam "K" 2) (.typeParam "V" 3)))])]) }, { name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "dst", ty := (.typeParam "M1" 0) }, { name := "src", ty := (.typeParam "M2" 1) }]
   variadic := false
   results := []
@@ -202,7 +202,7 @@ def decl10 : Decl :=
   name := "DeleteFunc"
   recv := none
   isInit := false
-  typeParams := [{ name := "M", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "M", constraint := (.interface [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])] [] [(.union [(.mk true (.map (.typeParam "K" 1) (.typeParam "V" 2)))])]) }, { name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "m", ty := (.typeParam "M" 0) }, { name := "del", ty := (.func [(.typeParam "K" 1), (.typeParam "V" 2)] false [(.basic .bool)]) }]
   variadic := false
   results := []
@@ -218,12 +218,22 @@ def decl10 : Decl :=
 def typeDecls : List TypeDecl := [
   { pkg := "iter", name := "Seq2", typeParams := ["K", "V"], underlying := (.func [(.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)])] false []) },
   { pkg := "iter", name := "Seq", typeParams := ["V"], underlying := (.func [(.func [(.typeParam "V" 0)] false [(.basic .bool)])] false []) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*", "!clone"], imports := ["!*", "iter"], trusted := ["clone"], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*", "!clone"], imports := ["!*", "iter"], trusted := ["clone"], skip := [], skipEntries := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "maps"
@@ -233,6 +243,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.maps

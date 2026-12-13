@@ -33,7 +33,7 @@ func main() {
 	load.Register(flag.CommandLine, "as for goose")
 	flag.Parse()
 
-	pkgs, _, err := util.LoadPackages(modDir, configDir, false, load.Options(), flag.Args()...)
+	pkgs, models, err := util.LoadPackages(modDir, configDir, false, load.Options(), flag.Args()...)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
@@ -61,7 +61,7 @@ func main() {
 			config = &c
 			filter = util.ExtendFilter(pkg, c, declfilter.New(c))
 		}
-		if err := util.WriteFileIfChanged(outFile, []byte(goast.Export(pkg, config, filter)), 0666); err != nil {
+		if err := util.WriteFileIfChanged(outFile, []byte(goast.Export(pkg, config, filter, models, configDir)), 0666); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}

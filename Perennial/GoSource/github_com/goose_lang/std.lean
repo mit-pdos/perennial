@@ -24,7 +24,7 @@ def decl0 : Decl :=
   results := []
   body := (some [
 (.ifS none (.unary .not (.ident "b" (.localVar false 0) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 115, 115, 101, 114, 116, 105, 111, 110, 32, 102, 97, 105, 108, 117, 114, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 115, 115, 101, 114, 116, 105, 111, 110, 32, 102, 97, 105, 108, 117, 114, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
   localTypes := []
   hasBody := true
   doc := "Assert(b) panics if b doesn't hold"
@@ -129,7 +129,7 @@ def decl6 : Decl :=
   name := "SliceSplit"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "xs", ty := (.slice (.typeParam "T" 0)) }, { name := "n", ty := (.basic .uint64) }]
   variadic := false
   results := [{ name := "_", ty := (.slice (.typeParam "T" 0)) }, { name := "_", ty := (.slice (.typeParam "T" 0)) }]
@@ -295,11 +295,11 @@ def decl14 : Decl :=
 def typeDecls : List TypeDecl := [
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
   { pkg := "sync", name := "Cond", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "L" (.named "sync" "Locker" []) false ""), (.mk "notify" (.named "sync" "notifyList" []) false ""), (.mk "checker" (.named "sync" "copyChecker" []) false "")] "struct{noCopy sync.noCopy; L sync.Locker; notify sync.notifyList; checker sync.copyChecker}") },
-  { pkg := "sync", name := "Locker", typeParams := [], underlying := (.interface [(.mk "Lock" "" (.func [] false [])), (.mk "Unlock" "" (.func [] false []))] []) },
+  { pkg := "sync", name := "Locker", typeParams := [], underlying := (.interface [(.mk "Lock" "" (.func [] false [])), (.mk "Unlock" "" (.func [] false []))] [] [(.func [] false []), (.func [] false [])] []) },
   { pkg := "github.com/goose-lang/std", name := "JoinHandle", typeParams := [], underlying := (.struct [(.mk "mu" (.pointer (.named "sync" "Mutex" [])) false ""), (.mk "done" (.basic .bool) false ""), (.mk "cond" (.pointer (.named "sync" "Cond" [])) false "")] "struct{mu *sync.Mutex; done bool; cond *sync.Cond}") },
   { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
   { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
   { pkg := "sync", name := "notifyList", typeParams := [], underlying := (.struct [(.mk "wait" (.basic .uint32) false ""), (.mk "notify" (.basic .uint32) false ""), (.mk "lock" (.basic .uintptr) false ""), (.mk "head" (.basic .unsafePointer) false ""), (.mk "tail" (.basic .unsafePointer) false "")] "struct{wait uint32; notify uint32; lock uintptr; head unsafe.Pointer; tail unsafe.Pointer}") },
@@ -310,8 +310,18 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "JoinHandle", named := true, defn := (.struct [(.mk "mu" (.pointer (.named "sync" "Mutex" [])) false ""), (.mk "done" (.basic .bool) false ""), (.mk "cond" (.pointer (.named "sync" "Cond" [])) false "")] "struct{mu *sync.Mutex; done bool; cond *sync.Cond}"), pkgLevel := true, pos := "goose_std.go:78:6" }]
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := ["sync.copyChecker"]
+
+def depSkips : List (String × List (String × String)) := [("time", [("asynctimerchan", "`godebug.New(\"asynctimerchan\")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is\n`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond\nthe variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and\n`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the\nunallocated variable.\n")])]
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/goose-lang/std"
@@ -321,6 +331,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.goose_lang.std

@@ -23,19 +23,29 @@ def decl0 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.assign [(.selector (.ident "unittest" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/unittest") { ty := (.unsupported "invalid type"), mode := .novalue }) "GlobalX" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/unittest") { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (11)) })])])
+(.assign [(.selector (.ident "unittest" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/unittest") { ty := (.unsupported "invalid type"), mode := .novalue }) "GlobalX" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/unittest") { ty := (.basic .uint64), mode := .variable, pos := "g.go:8" })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (11)) })])])
   localTypes := []
   hasBody := true
   doc := ""
   pos := "g.go:7:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/externalglobals"
@@ -45,6 +55,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.externalglobals

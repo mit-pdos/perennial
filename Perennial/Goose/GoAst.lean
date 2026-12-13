@@ -69,6 +69,9 @@ inductive Ty where
   ids (`types.Interface.Method`), and its embedded elements that are not interfaces made of
   methods only (unions, other types, constraint interfaces). -/
   | interface (methods : List Method) (embeddeds : List Ty)
+    /- As declared: its explicit methods' signatures, and every type it embeds (interfaces of
+    methods only too). Type identity ignores them. -/
+    (explicit : List Ty) (embedAll : List Ty)
   /-- A union `t₁ | ~t₂ | ...`, an element of a constraint interface. -/
   | union (terms : List Term)
   /-- The type of a call with several results. -/
@@ -112,7 +115,7 @@ def Ty.beq : Ty → Ty → Bool
   | .chan d a, .chan e b => d == e && Ty.beq a b
   | .struct fs _, .struct gs _ => Field.beqs fs gs
   | .func ps v rs, .func qs w ss => Ty.beqs ps qs && v == w && Ty.beqs rs ss
-  | .interface ms es, .interface ns fs => Method.beqs ms ns && Ty.beqs es fs
+  | .interface ms es _ _, .interface ns fs _ _ => Method.beqs ms ns && Ty.beqs es fs
   | .union ts, .union us => Term.beqs ts us
   | .tuple as, .tuple bs => Ty.beqs as bs
   | _, _ => false
@@ -152,7 +155,7 @@ def Ty.unalias : Ty → Ty
   | .chan d e => .chan d (Ty.unalias e)
   | .struct fs k => .struct (Field.unaliasList fs) k
   | .func ps v rs => .func (Ty.unaliasList ps) v (Ty.unaliasList rs)
-  | .interface ms es => .interface (Method.unaliasList ms) (Ty.unaliasList es)
+  | .interface ms es xs as => .interface (Method.unaliasList ms) (Ty.unaliasList es) (Ty.unaliasList xs) (Ty.unaliasList as)
   | .union ts => .union (Term.unaliasList ts)
   | .tuple ts => .tuple (Ty.unaliasList ts)
   | t@(.basic _) | t@(.typeParam _ _) | t@(.unsupported _) => t
@@ -207,6 +210,8 @@ structure Info where
   /-- A constant of a floating-point type: its value at `float64` and at `float32`, as bits
   (`constant.Float64Val`, `constant.Float32Val`). -/
   bits : Option (Nat × Nat) := none
+  /-- A reference to a package variable: its position, `file:line` (goose's messages). -/
+  pos : String := ""
 deriving Repr, Inhabited
 
 /-- The object an identifier denotes (`types.Info.Uses`/`Defs`). -/
@@ -499,6 +504,25 @@ inductive Decl where
   | unsupported (what : String) (pos : String)
 deriving Repr, Inhabited
 
+/-- A type declaration of a file of the package, anywhere in it (`util.TypeDecls`): its name,
+whether it declares a defined type (not an alias), and its definition as written. -/
+structure TypeDef where
+  name : String
+  named : Bool
+  defn : Ty
+  /-- declared at package level (not in a function) -/
+  pkgLevel : Bool := true
+  pos : String := ""
+deriving Repr, Inhabited
+
+/-- An `unsafe.Sizeof`, `Alignof` or `Offsetof` of the package's files, and the type whose layout
+it asks. -/
+structure LayoutQuery where
+  builtin : String
+  ty : Ty
+  pos : String
+deriving Repr, Inhabited
+
 /-- The initialization of package variables (`types.Initializer`): `lhs = rhs`. -/
 structure Initializer where
   lhs : List VarName
@@ -531,10 +555,17 @@ structure Config where
   trusted : List String := []
   /-- The skipped package variables (`[[skip]]`), with their reasons. -/
   skip : List (String × String) := []
-  /-- The type names `translate_types` adds to the translated ones (`util.ExtendFilter`). -/
+  /-- The skip entries as written: each one's names and reason. -/
+  skipEntries : List (List String × String) := []
+  /-- The type names `translate_types` adds to the translated ones (`util.ExtendFilter`):
+  computed by Lean goose (`extendedNames`), not exported. -/
   extraTranslated : List String := []
   /-- `[bootstrap]`: its prelude modules, if enabled. -/
   bootstrap : Option (List String) := none
+  /-- `translate_types`: translate the axiomatized defined types goose can translate -/
+  translateTypes : Bool := false
+  /-- `translate_types_except_structs` -/
+  translateTypesExceptStructs : Bool := false
 deriving Repr, Inhabited
 
 /-- A type-checked Go package. -/
@@ -548,6 +579,18 @@ structure Package where
   config : Config := {}
   /-- The package variables' initializers, in initialization order (`types.Info.InitOrder`). -/
   initOrder : List Initializer := []
+  /-- Every type declaration of its files (`util.TypeDecls`), for `translate_types`. -/
+  allTypes : List TypeDef := []
+  /-- Its `unsafe.Sizeof`, `Alignof` and `Offsetof`s. -/
+  layoutQueries : List LayoutQuery := []
+  /-- The named types (`path.Name`) of those it mentions whose layout a Go model changes
+  (`util.Models.LayoutModelled`, computed from gc's layouts). -/
+  layoutModelled : List String := []
+  /-- The skipped variables of the packages it imports (their goose configs), by package. -/
+  depSkips : List (String × List (String × String)) := []
+  /-- The files whose Go language version (`types.Info.FileVersions`) is before go1.22, where a
+  loop's iterations share its variables, with that version, by base name. -/
+  sharedLoopVars : List (String × String) := []
   /-- goose's `-lean-root PKG=ROOT` mappings (`glang.LeanRoots`). -/
   leanRoots : List (String × String) := []
 deriving Repr, Inhabited

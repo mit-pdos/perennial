@@ -134,7 +134,7 @@ def decl7 : Decl :=
   name := "StartRead"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "p", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := []
@@ -145,12 +145,22 @@ def decl7 : Decl :=
   pos := "gomodel.go:57:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
+def layoutQueries : List LayoutQuery := []
+
 def config : Config :=
-  { translate := ["!*", "ChooseString", "ChooseStrings", "Exit"], imports := ["*"], trusted := ["Choose", "ChooseUint64", "Stuck", "syscallExit", "StartRead"], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["!*", "ChooseString", "ChooseStrings", "Exit"], imports := ["*"], trusted := ["Choose", "ChooseUint64", "Stuck", "syscallExit", "StartRead"], skip := [], skipEntries := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
+
+def layoutModelled : List String := []
+
+def depSkips : List (String × List (String × String)) := []
+
+def sharedLoopVars : List (String × String) := []
 
 def pkg : Package where
   path := "internal/gomodel"
@@ -160,6 +170,11 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
+  layoutQueries := layoutQueries
+  layoutModelled := layoutModelled
+  depSkips := depSkips
+  sharedLoopVars := sharedLoopVars
   leanRoots := []
 
 end Perennial.GoSource.internal.gomodel
