@@ -175,13 +175,30 @@ files, and reports each differing declaration; the switch happens when it report
 none. Where Lean goose must copy a known Go translator bug to be identical
 (#739), the fix lands in both, through `/fix-semantics`.
 
-**Where things stand:** Lean goose translates every `.impl` in `Perennial/Code`
-(functions, methods, `init` functions, `'deferred` variants), each proved equal
-to the Go translator's as a denotation. The Code files also hold, besides
-`.impl`s, type descriptors, structures, type-assumption classes, `opaque`
-declarations (trusted, axiomatized and skipped code), `skipped'` lists, globals
-and `initialize'`s, none of which Lean goose emits yet; textual identity of the
-`.impl`s (rather than equal denotations) is not measured yet either.
+**Where things stand (2026-12-13, branch `verigoose-etcdgrove/2026-12-13`):** Lean
+goose writes whole files. `translateFile` (`Perennial/Goose/TranslateFile.lean`)
+produces every declaration of the Go translator's file, in its order: type
+descriptors, field lists and underlying types, structures and the other Lean
+types of values, each type's `TypeAssumptions` class (method sets and
+`MethodUnfold`s included), unnamed struct types, constants, package variables,
+`opaque` declarations of trusted and axiomatized code, `skipped'`, function names
+and `.impl`s, `info'`, `initialize'` and the `Assumptions` class; `Package.files`
+(`Perennial/Goose/File.lean`) prints them as `File.Write` does, with the chunks of
+`leanChunks`. `etc/goose-lean-diff.py` compares the files byte for byte: 90 of
+Perennial's 94 packages are identical, and the other four differ only where their
+checked-in files are stale (`std` and `marshal` predate the `«T#tp»` binders, one
+`syscall` docstring line). The goose config is an input: Lean goose interprets it
+(`Filter.lean`); the exporter copies it, with what `util.ExtendFilter` adds.
+
+The `Assumptions` classes come from the same data as the Go translator's: the
+package class's fields are each defined type's `T_instance : T.TypeAssumptions`,
+each unnamed struct type's, each function's `F_unfold : FuncUnfold F [..] F.impl`
+(not the axiomatized ones), and each import's `Assumptions`; a type's class is
+written from its definition and from the method sets of `T` and `*T`, which
+go/types computes and the exporter copies (`Go.TypeSpec.methodSet`). Like the Go
+translator, Lean goose writes these classes as text (`TypeAssumptions` fields are
+Lean propositions, not GooseLang); what they claim about the runtime's functions
+is `Out.Package.FuncsUnfold`.
 
 **The work, by component:**
 
