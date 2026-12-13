@@ -733,6 +733,8 @@ def translateFile (pkg : Go.Package) : Result := Id.run do
           | .trust => if !s.hasValues then trustedNoInit := trustedNoInit ++ [v.name]
           | .axiomatize => if s.hasValues then varDecls := varDecls ++ [.axiom_ (v.name ++ "'init") "val"]
           | .skip => pure ()
+    -- a function named `_` is not translated (`funcDecl`)
+    | .unsupported "function _" _ => pure ()
     | .unsupported w _ => failures := failures ++ [("", w)]
   -- finalExtraDecls
   let info := "noncomputable instance info' : PkgInfo " ++ pkgId path ++ " where\n  pkgImportedPkgs := [" ++
