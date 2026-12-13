@@ -50,7 +50,7 @@ def decl2 : Decl :=
 (.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "bb" (.localVar false 2) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }))]))),
 (.ifS none (.binary .neq (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "fatal" (.func "crypto/rand" []) { ty := (.func [(.basic .string)] false []), mode := .value }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 114, 121, 112, 116, 111, 47, 114, 97, 110, 100, 58, 32, 102, 97, 105, 108, 101, 100, 32, 116, 111, 32, 114, 101, 97, 100, 32, 114, 97, 110, 100, 111, 109, 32, 100, 97, 116, 97, 32, 40, 115, 101, 101, 32, 104, 116, 116, 112, 115, 58, 47, 47, 103, 111, 46, 100, 101, 118, 47, 105, 115, 115, 117, 101, 47, 54, 54, 56, 50, 49, 41, 58, 32]) }) (.call (.fieldSel (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable }) "Error" { kind := .methodVal, recv := (.named "" "error" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 114, 101, 97, 99, 104, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 114, 101, 97, 99, 104, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
   localTypes := []
   hasBody := true
@@ -106,8 +106,8 @@ def decl6 : Decl :=
   pos := "util.go:71:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] [] [(.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "crypto/internal/boring", name := "randReader", typeParams := [], underlying := (.basic .int) },
   { pkg := "math/big", name := "Int", typeParams := [], underlying := (.struct [(.mk "neg" (.basic .bool) false ""), (.mk "abs" (.named "math/big" "nat" []) false "")] "struct{neg bool; abs math/big.nat}") },
   { pkg := "math/big", name := "nat", typeParams := [], underlying := (.slice (.named "math/big" "Word" [])) },
@@ -115,8 +115,10 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := [{ lhs := [{ name := "Reader", ty := (.named "io" "Reader" []), blankName := "_@rand.go:34" }], rhs := (.selector (.ident "rand" (.pkgName "crypto/internal/rand") { ty := (.unsupported "invalid type"), mode := .novalue }) "Reader" (.pkgVar "crypto/internal/rand") { ty := (.named "io" "Reader" []), mode := .variable }) }]
 
+def allTypes : List TypeDef := []
+
 def config : Config :=
-  { translate := ["!*", "Read", "Reader"], imports := ["!*", "math/big", "io", "crypto/internal/boring", "crypto/internal/fips140/drbg", "crypto/internal/rand"], trusted := ["Int"], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["!*", "Read", "Reader"], imports := ["!*", "math/big", "io", "crypto/internal/boring", "crypto/internal/fips140/drbg", "crypto/internal/rand"], trusted := ["Int"], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "crypto/rand"
@@ -126,6 +128,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.crypto.rand

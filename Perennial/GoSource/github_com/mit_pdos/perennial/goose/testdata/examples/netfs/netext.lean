@@ -77,12 +77,14 @@ def decl3 : Decl :=
   pos := "netext.go:38:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
 def config : Config :=
-  { translate := ["Send", "Recv"], imports := ["*"], trusted := ["send", "recv"], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["Send", "Recv"], imports := ["*"], trusted := ["send", "recv"], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext"
@@ -92,6 +94,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.netfs.netext

@@ -21,7 +21,7 @@ def decl1 : Decl :=
   name := "init"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := []
@@ -36,7 +36,7 @@ def decl2 : Decl :=
   name := "initSlow"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := []
@@ -57,7 +57,7 @@ def decl5 : Decl :=
   name := "Load"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }]
   variadic := false
   results := [{ name := "value", ty := (.typeParam "V" 1) }, { name := "ok", ty := (.basic .bool) }]
@@ -72,7 +72,7 @@ def decl6 : Decl :=
   name := "LoadOrStore"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "value", ty := (.typeParam "V" 1) }]
   variadic := false
   results := [{ name := "result", ty := (.typeParam "V" 1) }, { name := "loaded", ty := (.basic .bool) }]
@@ -87,7 +87,7 @@ def decl7 : Decl :=
   name := "expand"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "oldEntry", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "newEntry", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "newHash", ty := (.basic .uintptr) }, { name := "hashShift", ty := (.basic .uint) }, { name := "parent", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
@@ -102,7 +102,7 @@ def decl8 : Decl :=
   name := "Store"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "new", ty := (.typeParam "V" 1) }]
   variadic := false
   results := []
@@ -117,7 +117,7 @@ def decl9 : Decl :=
   name := "Swap"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "new", ty := (.typeParam "V" 1) }]
   variadic := false
   results := [{ name := "previous", ty := (.typeParam "V" 1) }, { name := "loaded", ty := (.basic .bool) }]
@@ -132,7 +132,7 @@ def decl10 : Decl :=
   name := "CompareAndSwap"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "old", ty := (.typeParam "V" 1) }, { name := "new", ty := (.typeParam "V" 1) }]
   variadic := false
   results := [{ name := "swapped", ty := (.basic .bool) }]
@@ -147,7 +147,7 @@ def decl11 : Decl :=
   name := "LoadAndDelete"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }]
   variadic := false
   results := [{ name := "value", ty := (.typeParam "V" 1) }, { name := "loaded", ty := (.basic .bool) }]
@@ -162,7 +162,7 @@ def decl12 : Decl :=
   name := "Delete"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }]
   variadic := false
   results := []
@@ -177,7 +177,7 @@ def decl13 : Decl :=
   name := "CompareAndDelete"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "old", ty := (.typeParam "V" 1) }]
   variadic := false
   results := [{ name := "deleted", ty := (.basic .bool) }]
@@ -192,7 +192,7 @@ def decl14 : Decl :=
   name := "find"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "hash", ty := (.basic .uintptr) }, { name := "valEqual", ty := (.named "internal/sync" "equalFunc" []) }, { name := "value", ty := (.typeParam "V" 1) }]
   variadic := false
   results := [{ name := "i", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "hashShift", ty := (.basic .uint) }, { name := "slot", ty := (.pointer (.named "sync/atomic" "Pointer" [(.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])])) }, { name := "n", ty := (.pointer (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
@@ -207,7 +207,7 @@ def decl15 : Decl :=
   name := "All"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.func [(.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)])] false []) }]
@@ -222,7 +222,7 @@ def decl16 : Decl :=
   name := "Range"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "yield", ty := (.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)]) }]
   variadic := false
   results := []
@@ -237,7 +237,7 @@ def decl17 : Decl :=
   name := "iter"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "i", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "yield", ty := (.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -252,7 +252,7 @@ def decl18 : Decl :=
   name := "Clear"
   recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := []
@@ -273,7 +273,7 @@ def decl21 : Decl :=
   name := "newIndirectNode"
   recv := none
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "parent", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
@@ -288,7 +288,7 @@ def decl22 : Decl :=
   name := "empty"
   recv := (some { name := "i", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "indirect" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -306,7 +306,7 @@ def decl24 : Decl :=
   name := "newEntryNode"
   recv := none
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "value", ty := (.typeParam "V" 1) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
@@ -321,7 +321,7 @@ def decl25 : Decl :=
   name := "lookup"
   recv := (some { name := "e", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "V" 1) }, { name := "_", ty := (.basic .bool) }]
@@ -336,7 +336,7 @@ def decl26 : Decl :=
   name := "lookupWithValue"
   recv := (some { name := "e", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "value", ty := (.typeParam "V" 1) }, { name := "valEqual", ty := (.named "internal/sync" "equalFunc" []) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "V" 1) }, { name := "_", ty := (.basic .bool) }]
@@ -351,7 +351,7 @@ def decl27 : Decl :=
   name := "swap"
   recv := (some { name := "head", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "new", ty := (.typeParam "V" 1) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "_", ty := (.typeParam "V" 1) }, { name := "_", ty := (.basic .bool) }]
@@ -366,7 +366,7 @@ def decl28 : Decl :=
   name := "compareAndSwap"
   recv := (some { name := "head", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "old", ty := (.typeParam "V" 1) }, { name := "new", ty := (.typeParam "V" 1) }, { name := "valEqual", ty := (.named "internal/sync" "equalFunc" []) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "_", ty := (.basic .bool) }]
@@ -381,7 +381,7 @@ def decl29 : Decl :=
   name := "loadAndDelete"
   recv := (some { name := "head", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "V" 1) }, { name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "_", ty := (.basic .bool) }]
@@ -396,7 +396,7 @@ def decl30 : Decl :=
   name := "compareAndDelete"
   recv := (some { name := "head", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "value", ty := (.typeParam "V" 1) }, { name := "valEqual", ty := (.named "internal/sync" "equalFunc" []) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "_", ty := (.basic .bool) }]
@@ -414,7 +414,7 @@ def decl32 : Decl :=
   name := "entry"
   recv := (some { name := "n", ty := (.pointer (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "node" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
@@ -429,7 +429,7 @@ def decl33 : Decl :=
   name := "indirect"
   recv := (some { name := "n", ty := (.pointer (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "node" })
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := []
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
@@ -658,13 +658,15 @@ def typeDecls : List TypeDecl := [
   { pkg := "internal/sync", name := "hashFunc", typeParams := [], underlying := (.func [(.basic .unsafePointer), (.basic .uintptr)] false [(.basic .uintptr)]) },
   { pkg := "internal/sync", name := "HashTrieMap", typeParams := ["K", "V"], underlying := (.struct [(.mk "inited" (.named "sync/atomic" "Uint32" []) false ""), (.mk "initMu" (.named "internal/sync" "Mutex" []) false ""), (.mk "root" (.named "sync/atomic" "Pointer" [(.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])]) false ""), (.mk "keyHash" (.named "internal/sync" "hashFunc" []) false ""), (.mk "valEqual" (.named "internal/sync" "equalFunc" []) false ""), (.mk "seed" (.basic .uintptr) false "")] "struct{inited sync/atomic.Uint32; initMu internal/sync.Mutex; root sync/atomic.Pointer[internal/sync.indirect[K, V]]; keyHash internal/sync.hashFunc; valEqual internal/sync.equalFunc; seed uintptr}") },
   { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "HashTrieMap", named := true, defn := (.struct [(.mk "inited" (.named "sync/atomic" "Uint32" []) false ""), (.mk "initMu" (.named "internal/sync" "Mutex" []) false ""), (.mk "root" (.named "sync/atomic" "Pointer" [(.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])]) false ""), (.mk "keyHash" (.named "internal/sync" "hashFunc" []) false ""), (.mk "valEqual" (.named "internal/sync" "equalFunc" []) false ""), (.mk "seed" (.basic .uintptr) false "")] "struct{inited sync/atomic.Uint32; initMu internal/sync.Mutex; root sync/atomic.Pointer[internal/sync.indirect[K, V]]; keyHash internal/sync.hashFunc; valEqual internal/sync.equalFunc; seed uintptr}") }, { name := "hashFunc", named := true, defn := (.func [(.basic .unsafePointer), (.basic .uintptr)] false [(.basic .uintptr)]) }, { name := "equalFunc", named := true, defn := (.func [(.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]) }, { name := "indirect", named := true, defn := (.struct [(.mk "node" (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)]) true ""), (.mk "dead" (.named "sync/atomic" "Bool" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false ""), (.mk "parent" (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) false ""), (.mk "children" (.array 16 (.named "sync/atomic" "Pointer" [(.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])])) false "")] "struct{internal/sync.node[K, V]; dead sync/atomic.Bool; mu internal/sync.Mutex; parent *internal/sync.indirect[K, V]; children [16]sync/atomic.Pointer[internal/sync.node[K, V]]}") }, { name := "entry", named := true, defn := (.struct [(.mk "node" (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)]) true ""), (.mk "overflow" (.named "sync/atomic" "Pointer" [(.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])]) false ""), (.mk "key" (.typeParam "K" 0) false ""), (.mk "value" (.typeParam "V" 1) false "")] "struct{internal/sync.node[K, V]; overflow sync/atomic.Pointer[internal/sync.entry[K, V]]; key K; value V}") }, { name := "node", named := true, defn := (.struct [(.mk "isEntry" (.basic .bool) false "")] "struct{isEntry bool}") }, { name := "Mutex", named := true, defn := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") }]
+
 def config : Config :=
-  { translate := ["!*", "Mutex", "mutexLocked", "Mutex.Lock", "Mutex.TryLock", "Mutex.Unlock", "fatal"], imports := ["!*", "sync/atomic", "internal/gomodel"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["!*", "Mutex", "mutexLocked", "Mutex.Lock", "Mutex.TryLock", "Mutex.Unlock", "fatal"], imports := ["!*", "sync/atomic", "internal/gomodel"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "internal/sync"
@@ -674,6 +676,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.internal.sync

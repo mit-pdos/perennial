@@ -218,14 +218,16 @@ def typeDecls : List TypeDecl := [
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
   { pkg := "github.com/goose-lang/primitive", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "m" (.named "sync" "Mutex" []) false "")] "struct{m sync.Mutex}") },
   { pkg := "github.com/goose-lang/primitive", name := "ProphId", typeParams := [], underlying := (.struct [] "struct{}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Mutex", named := true, defn := (.struct [(.mk "m" (.named "sync" "Mutex" []) false "")] "struct{m sync.Mutex}") }, { name := "ProphId", named := true, defn := (.struct [] "struct{}") }]
+
 def config : Config :=
-  { translate := ["!*"], imports := ["!*"], trusted := ["Assume", "RandomUint64", "Mutex*", "ProphId", "NewProph", "ProphId.ResolveBool", "ProphId.ResolveU64"], skip := [], extraTranslated := [], bootstrap := (some []) }
+  { translate := ["!*"], imports := ["!*"], trusted := ["Assume", "RandomUint64", "Mutex*", "ProphId", "NewProph", "ProphId.ResolveBool", "ProphId.ResolveU64"], skip := [], bootstrap := (some []), translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "github.com/goose-lang/primitive"
@@ -235,6 +237,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.github_com.goose_lang.primitive

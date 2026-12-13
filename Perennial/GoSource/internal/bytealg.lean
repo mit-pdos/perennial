@@ -27,7 +27,7 @@ def decl3 : Decl :=
   name := "HashStr"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])]) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])] [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])]) }]
   params := [{ name := "sep", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint32) }, { name := "_", ty := (.basic .uint32) }]
@@ -51,7 +51,7 @@ def decl4 : Decl :=
   name := "HashStrRev"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])]) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])] [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])]) }]
   params := [{ name := "sep", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint32) }, { name := "_", ty := (.basic .uint32) }]
@@ -75,7 +75,7 @@ def decl5 : Decl :=
   name := "IndexRabinKarp"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])]) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])] [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])]) }]
   params := [{ name := "s", ty := (.typeParam "T" 0) }, { name := "sep", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -105,7 +105,7 @@ def decl6 : Decl :=
   name := "LastIndexRabinKarp"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])]) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])] [] [(.union [(.mk false (.basic .string)), (.mk false (.slice (.alias "" "byte" [] (.basic .uint8))))])]) }]
   params := [{ name := "s", ty := (.typeParam "T" 0) }, { name := "sep", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -455,12 +455,14 @@ def decl26 : Decl :=
   pos := "lastindexbyte_generic.go:16:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
 def config : Config :=
-  { translate := ["MaxLen", "LastIndexByteString", "PrimeRK", "HashStr", "HashStrRev", "IndexRabinKarp", "MaxBruteForce", "Cutover", "IndexByteString", "IndexString", "IndexByte", "Index", "CompareString", "CountString", "MakeNoZero", "init.0", "Count"], imports := ["!*", "internal/gomodel"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["MaxLen", "LastIndexByteString", "PrimeRK", "HashStr", "HashStrRev", "IndexRabinKarp", "MaxBruteForce", "Cutover", "IndexByteString", "IndexString", "IndexByte", "Index", "CompareString", "CountString", "MakeNoZero", "init.0", "Count"], imports := ["!*", "internal/gomodel"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "internal/bytealg"
@@ -470,6 +472,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.internal.bytealg

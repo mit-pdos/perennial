@@ -157,7 +157,7 @@ def decl8 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "less", ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) }]
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [] [] [])) }, { name := "less", ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) }]
   variadic := false
   results := []
   body := none
@@ -172,7 +172,7 @@ def decl9 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "less", ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) }]
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [] [] [])) }, { name := "less", ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) }]
   variadic := false
   results := []
   body := none
@@ -187,7 +187,7 @@ def decl10 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "less", ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) }]
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [] [] [])) }, { name := "less", ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := none
@@ -197,7 +197,7 @@ def decl10 : Decl :=
   pos := "slice.go:52:6" })
 
 def decl11 : Decl :=
-  (.types [{ name := "Interface", isAlias := false, typeParams := [], defn := (.interface [(.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Less" "" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)])), (.mk "Swap" "" (.func [(.basic .int), (.basic .int)] false []))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Len", id := "Len", index := [0], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Interface", origin := "Interface.Len" }, { name := "Less", id := "Less", index := [1], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), recvPtr := false, recvName := "Interface", origin := "Interface.Less" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.basic .int), (.basic .int)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Swap" }], ptrMethodSet := [], pos := "sort.go:17:6" }])
+  (.types [{ name := "Interface", isAlias := false, typeParams := [], defn := (.interface [(.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Less" "" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)])), (.mk "Swap" "" (.func [(.basic .int), (.basic .int)] false []))] [] [(.func [] false [(.basic .int)]), (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), (.func [(.basic .int), (.basic .int)] false [])] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Len", id := "Len", index := [0], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Interface", origin := "Interface.Len" }, { name := "Less", id := "Less", index := [1], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), recvPtr := false, recvName := "Interface", origin := "Interface.Less" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.basic .int), (.basic .int)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Swap" }], ptrMethodSet := [], pos := "sort.go:17:6" }])
 
 def decl12 : Decl :=
   (.func {
@@ -1375,17 +1375,19 @@ def typeDecls : List TypeDecl := [
   { pkg := "sort", name := "IntSlice", typeParams := [], underlying := (.slice (.basic .int)) },
   { pkg := "sort", name := "Float64Slice", typeParams := [], underlying := (.slice (.basic .float64)) },
   { pkg := "sort", name := "StringSlice", typeParams := [], underlying := (.slice (.basic .string)) },
-  { pkg := "sort", name := "Interface", typeParams := [], underlying := (.interface [(.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Less" "" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)])), (.mk "Swap" "" (.func [(.basic .int), (.basic .int)] false []))] []) },
+  { pkg := "sort", name := "Interface", typeParams := [], underlying := (.interface [(.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Less" "" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)])), (.mk "Swap" "" (.func [(.basic .int), (.basic .int)] false []))] [] [(.func [] false [(.basic .int)]), (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), (.func [(.basic .int), (.basic .int)] false [])] []) },
   { pkg := "sort", name := "sortedHint", typeParams := [], underlying := (.basic .int) },
   { pkg := "sort", name := "xorshift", typeParams := [], underlying := (.basic .uint64) },
   { pkg := "sort", name := "reverse", typeParams := [], underlying := (.struct [(.mk "Interface" (.named "sort" "Interface" []) true "")] "struct{sort.Interface}") },
   { pkg := "sort", name := "lessSwap", typeParams := [], underlying := (.struct [(.mk "Less" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) false ""), (.mk "Swap" (.func [(.basic .int), (.basic .int)] false []) false "")] "struct{Less func(i int, j int) bool; Swap func(i int, j int)}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Interface", named := true, defn := (.interface [(.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Less" "" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)])), (.mk "Swap" "" (.func [(.basic .int), (.basic .int)] false []))] [] [(.func [] false [(.basic .int)]), (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), (.func [(.basic .int), (.basic .int)] false [])] []) }, { name := "sortedHint", named := true, defn := (.basic .int) }, { name := "xorshift", named := true, defn := (.basic .uint64) }, { name := "lessSwap", named := true, defn := (.struct [(.mk "Less" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) false ""), (.mk "Swap" (.func [(.basic .int), (.basic .int)] false []) false "")] "struct{Less func(i int, j int) bool; Swap func(i int, j int)}") }, { name := "reverse", named := true, defn := (.struct [(.mk "Interface" (.named "sort" "Interface" []) true "")] "struct{sort.Interface}") }, { name := "IntSlice", named := true, defn := (.slice (.basic .int)) }, { name := "Float64Slice", named := true, defn := (.slice (.basic .float64)) }, { name := "StringSlice", named := true, defn := (.slice (.basic .string)) }]
+
 def config : Config :=
-  { translate := ["Search", "SearchInts", "Find", "*Hint", "xorshift", "xorshift.*", "Sort", "Reverse", "reverse", "reverse.*", "IsSorted", "Stable", "nextPowerOfTwo", "insertionSort", "siftDown", "heapSort", "pdqsort", "partition", "partitionEqual", "partialInsertionSort", "breakPatterns", "choosePivot", "order2", "median", "medianAdjacent", "reverseRange", "swapRange", "stable", "symMerge", "rotate", "SearchStrings", "Strings", "Ints", "StringSlice.Len", "StringSlice.Less", "StringSlice.Swap", "StringSlice.Sort"], imports := ["!*", "math/bits", "slices"], trusted := [], skip := [], extraTranslated := ["Interface", "lessSwap", "IntSlice", "Float64Slice", "StringSlice"], bootstrap := none }
+  { translate := ["Search", "SearchInts", "Find", "*Hint", "xorshift", "xorshift.*", "Sort", "Reverse", "reverse", "reverse.*", "IsSorted", "Stable", "nextPowerOfTwo", "insertionSort", "siftDown", "heapSort", "pdqsort", "partition", "partitionEqual", "partialInsertionSort", "breakPatterns", "choosePivot", "order2", "median", "medianAdjacent", "reverseRange", "swapRange", "stable", "symMerge", "rotate", "SearchStrings", "Strings", "Ints", "StringSlice.Len", "StringSlice.Less", "StringSlice.Swap", "StringSlice.Sort"], imports := ["!*", "math/bits", "slices"], trusted := [], skip := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "sort"
@@ -1395,6 +1397,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.sort

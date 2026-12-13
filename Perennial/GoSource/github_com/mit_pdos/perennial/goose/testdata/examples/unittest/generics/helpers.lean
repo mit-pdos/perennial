@@ -18,7 +18,7 @@ def decl0 : Decl :=
   name := "AnyPointer"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "x", ty := (.pointer (.typeParam "T" 0)) }]
   variadic := false
   results := []
@@ -29,12 +29,14 @@ def decl0 : Decl :=
   pos := "helpers.go:3:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics/helpers"
@@ -44,6 +46,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.helpers

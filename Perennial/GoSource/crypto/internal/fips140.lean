@@ -42,7 +42,7 @@ def decl2 : Decl :=
   results := []
   body := (some [
 (.ifS none (.call (.selector (.ident "strings" (.pkgName "strings") { ty := (.unsupported "invalid type"), mode := .novalue }) "ContainsAny" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool)]), mode := .value }) [(.ident "name" (.localVar false 0) { ty := (.basic .string), mode := .variable }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [44, 35, 61, 58]) })] false { ty := (.basic .bool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 112, 115, 58, 32, 105, 110, 118, 97, 108, 105, 100, 32, 115, 101, 108, 102, 45, 116, 101, 115, 116, 32, 110, 97, 109, 101, 58, 32]) }) (.ident "name" (.localVar false 0) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 112, 115, 58, 32, 105, 110, 118, 97, 108, 105, 100, 32, 115, 101, 108, 102, 45, 116, 101, 115, 116, 32, 110, 97, 109, 101, 58, 32]) }) (.ident "name" (.localVar false 0) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ifS none (.unary .not (.ident "Enabled" (.pkgVar "crypto/internal/fips140") { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none),
 (.expr (.call (.ident "stuck" (.func "crypto/internal/fips140" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
@@ -87,7 +87,7 @@ def decl6 : Decl :=
 (.assign [(.ident "Enabled" (.pkgVar "crypto/internal/fips140") { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.mk (some [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 101, 98, 117, 103]) })]) [(true, true)] [
 (.assign [(.ident "Enabled" (.pkgVar "crypto/internal/fips140") { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })]),
 (.assign [(.ident "debug" (.pkgVar "crypto/internal/fips140") { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.mk (some [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 102, 102]) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) })]) [(true, true), (true, true)] []), (.mk none [] [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 112, 115, 49, 52, 48, 58, 32, 117, 110, 107, 110, 111, 119, 110, 32, 71, 79, 68, 69, 66, 85, 71, 32, 115, 101, 116, 116, 105, 110, 103, 32, 102, 105, 112, 115, 49, 52, 48, 61]) }) (.ident "v" (.localVar false 1) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])])])
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 112, 115, 49, 52, 48, 58, 32, 117, 110, 107, 110, 111, 119, 110, 32, 71, 79, 68, 69, 66, 85, 71, 32, 115, 101, 116, 116, 105, 110, 103, 32, 102, 105, 112, 115, 49, 52, 48, 61]) }) (.ident "v" (.localVar false 1) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])])])
   localTypes := []
   hasBody := true
   doc := ""
@@ -256,12 +256,14 @@ def decl20 : Decl :=
   pos := "cast.go:26:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := [{ lhs := [{ name := "failfipscast", ty := (.basic .string), blankName := "_@cast.go:22" }], rhs := (.unsupported "not translated (goose config)" { ty := (.basic .string), mode := .value }) }]
 
+def allTypes : List TypeDef := []
+
 def config : Config :=
-  { translate := ["!*", "Enabled", "debug", "init.0", "CAST"], imports := ["!*", "crypto/internal/fips140deps/godebug", "strings"], trusted := ["stuck"], skip := [("failfipscast", "godebug.Value of a constant undocumented name (\"#failfipscast\"): reads the GODEBUG setting; cannot panic (an undocumented name is not looked up in internal/godebugs); no effect beyond the variable and internal/godebug's own cache; its readers (CAST and PCT, past their Enabled check) are not translated")], extraTranslated := [], bootstrap := none }
+  { translate := ["!*", "Enabled", "debug", "init.0", "CAST"], imports := ["!*", "crypto/internal/fips140deps/godebug", "strings"], trusted := ["stuck"], skip := [("failfipscast", "godebug.Value of a constant undocumented name (\"#failfipscast\"): reads the GODEBUG setting; cannot panic (an undocumented name is not looked up in internal/godebugs); no effect beyond the variable and internal/godebug's own cache; its readers (CAST and PCT, past their Enabled check) are not translated")], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "crypto/internal/fips140"
@@ -271,6 +273,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.crypto.internal.fips140

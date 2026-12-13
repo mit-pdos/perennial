@@ -124,12 +124,14 @@ def decl5 : Decl :=
   pos := "std_core.go:54:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := (some ["Perennial.Golang.Defn.Slice"]) }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := (some ["Perennial.Golang.Defn.Slice"]), translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "github.com/goose-lang/std/std_core"
@@ -139,6 +141,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.github_com.goose_lang.std.std_core

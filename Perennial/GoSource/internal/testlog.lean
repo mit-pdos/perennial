@@ -50,7 +50,7 @@ def decl2 : Decl :=
   pos := "exit.go:41:6" })
 
 def decl3 : Decl :=
-  (.types [{ name := "Interface", isAlias := false, typeParams := [], defn := (.interface [(.mk "Chdir" "" (.func [(.basic .string)] false [])), (.mk "Getenv" "" (.func [(.basic .string)] false [])), (.mk "Open" "" (.func [(.basic .string)] false [])), (.mk "Stat" "" (.func [(.basic .string)] false []))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Chdir", id := "Chdir", index := [0], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Chdir" }, { name := "Getenv", id := "Getenv", index := [1], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Getenv" }, { name := "Open", id := "Open", index := [2], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Open" }, { name := "Stat", id := "Stat", index := [3], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Stat" }], ptrMethodSet := [], pos := "log.go:16:6" }])
+  (.types [{ name := "Interface", isAlias := false, typeParams := [], defn := (.interface [(.mk "Chdir" "" (.func [(.basic .string)] false [])), (.mk "Getenv" "" (.func [(.basic .string)] false [])), (.mk "Open" "" (.func [(.basic .string)] false [])), (.mk "Stat" "" (.func [(.basic .string)] false []))] [] [(.func [(.basic .string)] false []), (.func [(.basic .string)] false []), (.func [(.basic .string)] false []), (.func [(.basic .string)] false [])] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Chdir", id := "Chdir", index := [0], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Chdir" }, { name := "Getenv", id := "Getenv", index := [1], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Getenv" }, { name := "Open", id := "Open", index := [2], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Open" }, { name := "Stat", id := "Stat", index := [3], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Stat" }], ptrMethodSet := [], pos := "log.go:16:6" }])
 
 def decl4 : Decl :=
   (.vars [{ names := [{ name := "logger", ty := (.named "sync/atomic" "Pointer" [(.named "internal/testlog" "Interface" [])]), blankName := "_@log.go:29" }], hasValues := false, source := "var logger atomic.Pointer[Interface]", declaresTypes := false }])
@@ -139,16 +139,18 @@ def decl9 : Decl :=
 def typeDecls : List TypeDecl := [
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
   { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
-  { pkg := "internal/testlog", name := "Interface", typeParams := [], underlying := (.interface [(.mk "Chdir" "" (.func [(.basic .string)] false [])), (.mk "Getenv" "" (.func [(.basic .string)] false [])), (.mk "Open" "" (.func [(.basic .string)] false [])), (.mk "Stat" "" (.func [(.basic .string)] false []))] []) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "internal/testlog", name := "Interface", typeParams := [], underlying := (.interface [(.mk "Chdir" "" (.func [(.basic .string)] false [])), (.mk "Getenv" "" (.func [(.basic .string)] false [])), (.mk "Open" "" (.func [(.basic .string)] false [])), (.mk "Stat" "" (.func [(.basic .string)] false []))] [] [(.func [(.basic .string)] false []), (.func [(.basic .string)] false []), (.func [(.basic .string)] false []), (.func [(.basic .string)] false [])] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
   { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Interface", named := true, defn := (.interface [(.mk "Chdir" "" (.func [(.basic .string)] false [])), (.mk "Getenv" "" (.func [(.basic .string)] false [])), (.mk "Open" "" (.func [(.basic .string)] false [])), (.mk "Stat" "" (.func [(.basic .string)] false []))] [] [(.func [(.basic .string)] false []), (.func [(.basic .string)] false []), (.func [(.basic .string)] false []), (.func [(.basic .string)] false [])] []) }]
+
 def config : Config :=
-  { translate := ["!*", "PanicOnExit0", "panicOnExit0", "Getenv", "Logger", "logger", "Interface"], imports := ["!*", "sync", "sync/atomic"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["!*", "PanicOnExit0", "panicOnExit0", "Getenv", "Logger", "logger", "Interface"], imports := ["!*", "sync", "sync/atomic"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "internal/testlog"
@@ -158,6 +160,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.internal.testlog

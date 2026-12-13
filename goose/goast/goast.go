@@ -160,7 +160,16 @@ func (x *exporter) typ(t types.Type) string {
 			}
 			es = append(es, x.typ(e))
 		}
-		return "(.interface " + list(ms) + " " + list(es) + ")"
+		// as declared: the explicit methods' signatures and every embedded type (what goose's
+		// typeNameable, util.AnonStructParams and translate_types look at)
+		var xs, all []string
+		for i := range t.NumExplicitMethods() {
+			xs = append(xs, x.typ(t.ExplicitMethod(i).Type()))
+		}
+		for i := range t.NumEmbeddeds() {
+			all = append(all, x.typ(t.EmbeddedType(i)))
+		}
+		return "(.interface " + list(ms) + " " + list(es) + " " + list(xs) + " " + list(all) + ")"
 	case *types.Union:
 		var ts []string
 		for i := range t.Len() {
@@ -820,8 +829,9 @@ func Export(pkg *packages.Package, config *declfilter.FilterConfig, filter declf
 	x.note(types.Universe.Lookup("error").Type().(*types.Named))
 	fmt.Fprintf(&b, "def typeDecls : List TypeDecl := [\n  %s]\n\n", strings.Join(x.typeDecls(), ",\n  "))
 	fmt.Fprintf(&b, "def initOrder : List Initializer := %s\n\n", x.initOrder())
+	fmt.Fprintf(&b, "def allTypes : List TypeDef := %s\n\n", x.allTypes())
 	fmt.Fprintf(&b, "def config : Config :=\n  %s\n\n", x.configTerm())
-	fmt.Fprintf(&b, "def pkg : Package where\n  path := %s\n  name := %s\n  imports := %s\n  decls := %s\n  typeDecls := typeDecls\n  config := config\n  initOrder := initOrder\n  leanRoots := %s\n\n",
+	fmt.Fprintf(&b, "def pkg : Package where\n  path := %s\n  name := %s\n  imports := %s\n  decls := %s\n  typeDecls := typeDecls\n  config := config\n  initOrder := initOrder\n  allTypes := allTypes\n  leanRoots := %s\n\n",
 		q(pkg.PkgPath), q(pkg.Name), list(imports), list(declNames), leanRoots())
 	fmt.Fprintf(&b, "end Perennial.GoSource.%s\n", LeanNamespace(pkg.PkgPath))
 	return b.String()
@@ -837,8 +847,8 @@ func strList(xs []string) string {
 
 // configTerm is the package's goose config (declfilter.FilterConfig), as Lean goose
 // reads it (Perennial/Goose/Filter.lean): the patterns of translate (with its default),
-// imports and trusted, the skip entries, the bootstrap header, and the names util.ExtendFilter
-// adds to the translated ones (translate_types).
+// imports and trusted, the skip entries, the bootstrap header, and the translate_types flags
+// (Lean goose computes the names they add: extendedNames).
 func (x *exporter) configTerm() string {
 	c := x.config
 	if c == nil {
@@ -859,28 +869,13 @@ func (x *exporter) configTerm() string {
 			skips = append(skips, fmt.Sprintf("(%s, %s)", q(n), q(e.Reason)))
 		}
 	}
-	// the type names translate_types adds (util.ExtendFilter)
-	base := declfilter.New(*c)
-	var extra []string
-	seen := map[string]bool{}
-	for _, f := range x.pkg.Syntax {
-		for _, d := range util.TypeDecls(f) {
-			for _, spec := range d.Specs {
-				n := spec.(*ast.TypeSpec).Name.Name
-				if !seen[n] && x.filter.GetAction(n) == declfilter.Translate &&
-					base.GetAction(n) != declfilter.Translate {
-					seen[n] = true
-					extra = append(extra, n)
-				}
-			}
-		}
-	}
 	boot := "none"
 	if c.Bootstrap.Enabled {
 		boot = "(some " + strList(c.Bootstrap.Prelude) + ")"
 	}
-	return fmt.Sprintf("{ translate := %s, imports := %s, trusted := %s, skip := %s, extraTranslated := %s, bootstrap := %s }",
-		strList(translate), strList(imports), strList(c.Trusted), list(skips), strList(extra), boot)
+	return fmt.Sprintf("{ translate := %s, imports := %s, trusted := %s, skip := %s, bootstrap := %s, translateTypes := %v, translateTypesExceptStructs := %v }",
+		strList(translate), strList(imports), strList(c.Trusted), list(skips), boot,
+		c.TranslateTypes, c.TranslateTypesExceptStructs)
 }
 
 // leanRoots are goose's -lean-root mappings (glang.LeanRoots), sorted.
@@ -1055,4 +1050,22 @@ func (x *exporter) methodSet(ms *types.MethodSet) []string {
 			q(f.Name()), q(f.Id()), list(index), x.typ(sel.Type()), recvPtr, q(recvName), q(origin)))
 	}
 	return out
+}
+
+// allTypes exports every type declaration of the package's files, those in function bodies and
+// initializers too (util.TypeDecls of each file): its name, whether it declares a defined type
+// (not an alias), and its definition as written (what translate_types reads).
+func (x *exporter) allTypes() string {
+	var out []string
+	for _, f := range x.pkg.Syntax {
+		for _, d := range util.TypeDecls(f) {
+			for _, sp := range d.Specs {
+				sp := sp.(*ast.TypeSpec)
+				_, named := x.info.Defs[sp.Name].Type().(*types.Named)
+				out = append(out, fmt.Sprintf("{ name := %s, named := %v, defn := %s }", q(sp.Name.Name), named,
+					x.typ(x.info.TypeOf(sp.Type))))
+			}
+		}
+	}
+	return list(out)
 }

@@ -362,7 +362,7 @@ partial def decTy (n : Node) : D Ty := do
         let (_, b) ← ctorOf m
         pure (Method.mk (← arg b 0) (← arg b 1) (← decTy b[2]!))
       | _ => err "methods"
-    pure (.interface ms (← decTys a[1]!))
+    pure (.interface ms (← decTys a[1]!) (← decTys a[2]!) (← decTys a[3]!))
   | "union" => do
     let ts ← match ← resolve a[0]! with
       | .list xs => xs.toList.mapM fun t => do
@@ -596,12 +596,18 @@ instance : FromNode Config := ⟨fun n => do
   let fs ← fieldsOf n
   pure { translate := ← fld fs "translate" (some ["*"]), imports := ← fld fs "imports" (some ["*"]),
          trusted := ← fld fs "trusted" (some []), skip := ← fld fs "skip" (some []),
-         extraTranslated := ← fld fs "extraTranslated" (some []), bootstrap := ← fld fs "bootstrap" (some none) }⟩
+         extraTranslated := ← fld fs "extraTranslated" (some []), bootstrap := ← fld fs "bootstrap" (some none),
+         translateTypes := ← fld fs "translateTypes" (some false),
+         translateTypesExceptStructs := ← fld fs "translateTypesExceptStructs" (some false) }⟩
+instance : FromNode TypeDef := ⟨fun n => do
+  let fs ← fieldsOf n
+  pure { name := ← fld fs "name", named := ← fld fs "named", defn := ← fld fs "defn" }⟩
 instance : FromNode Package := ⟨fun n => do
   let fs ← fieldsOf n
   pure { path := ← fld fs "path", name := ← fld fs "name", imports := ← fld fs "imports",
          decls := ← fld fs "decls", typeDecls := ← fld fs "typeDecls", config := ← fld fs "config" (some {}),
-         initOrder := ← fld fs "initOrder" (some []), leanRoots := ← fld fs "leanRoots" (some []) }⟩
+         initOrder := ← fld fs "initOrder" (some []), allTypes := ← fld fs "allTypes" (some []),
+         leanRoots := ← fld fs "leanRoots" (some []) }⟩
 
 /-- The package of an export's text: its definition `pkg`. -/
 def readPackage (text : String) : Except String Package := do

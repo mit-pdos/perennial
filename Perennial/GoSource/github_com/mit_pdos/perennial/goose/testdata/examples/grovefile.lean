@@ -27,26 +27,28 @@ def decl0 : Decl :=
 (.expr (.call (.selector (.ident "grove_ffi" (.pkgName "github.com/mit-pdos/gokv/grove_ffi") { ty := (.unsupported "invalid type"), mode := .novalue }) "FileWrite" (.func "github.com/mit-pdos/gokv/grove_ffi" []) { ty := (.func [(.basic .string), (.slice (.alias "" "byte" [] (.basic .uint8)))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102]) }), (.ident "data" (.localVar false 0) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.define [(.ident "got" (.localVar true 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.selector (.ident "grove_ffi" (.pkgName "github.com/mit-pdos/gokv/grove_ffi") { ty := (.unsupported "invalid type"), mode := .novalue }) "FileRead" (.func "github.com/mit-pdos/gokv/grove_ffi" []) { ty := (.func [(.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102]) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
 (.ifS none (.binary .neq (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "got" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "data" (.localVar false 0) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108, 101, 110, 103, 116, 104]) })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108, 101, 110, 103, 116, 104]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.range (some (.ident "i" (.localVar true 2) { ty := (.basic .int), mode := .novalue })) none true (.ident "data" (.localVar false 0) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) [
 (.ifS none (.binary .neq (.index (.ident "got" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (.ident "i" (.localVar false 2) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.index (.ident "data" (.localVar false 0) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (.ident "i" (.localVar false 2) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 110, 116, 101, 110, 116, 115]) })] false { ty := (.tuple []), mode := .novalue }))] none)]),
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 110, 116, 101, 110, 116, 115]) })] false { ty := (.tuple []), mode := .novalue }))] none)]),
 (.define [(.ident "t1" (.localVar true 3) { ty := (.basic .uint64), mode := .novalue })] [(.call (.selector (.ident "grove_ffi" (.pkgName "github.com/mit-pdos/gokv/grove_ffi") { ty := (.unsupported "invalid type"), mode := .novalue }) "GetTSC" (.func "github.com/mit-pdos/gokv/grove_ffi" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })]),
 (.define [(.ident "t2" (.localVar true 4) { ty := (.basic .uint64), mode := .novalue })] [(.call (.selector (.ident "grove_ffi" (.pkgName "github.com/mit-pdos/gokv/grove_ffi") { ty := (.unsupported "invalid type"), mode := .novalue }) "GetTSC" (.func "github.com/mit-pdos/gokv/grove_ffi" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })]),
 (.ifS none (.binary .lss (.ident "t2" (.localVar false 4) { ty := (.basic .uint64), mode := .variable }) (.ident "t1" (.localVar false 3) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 115, 99]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [] [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 115, 99]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
   localTypes := []
   hasBody := true
   doc := "Run writes a file, reads it back and checks the contents; then reads the\nTSC twice and checks that it did not decrease. It panics if a check fails."
   pos := "grovefile.go:12:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/grovefile"
@@ -56,6 +58,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.grovefile

@@ -123,12 +123,14 @@ def decl7 : Decl :=
   pos := "fips140.go:44:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := [{ lhs := [{ name := "enabled", ty := (.basic .bool), blankName := "_@enforcement.go:31" }], rhs := (.unsupported "not translated (goose config)" { ty := (.basic .bool), mode := .value }) }]
 
+def allTypes : List TypeDef := []
+
 def config : Config :=
-  { translate := ["Enforced"], imports := ["!*"], trusted := ["enabled", "isBypassed"], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["Enforced"], imports := ["!*"], trusted := ["enabled", "isBypassed"], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "crypto/fips140"
@@ -138,6 +140,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.crypto.fips140

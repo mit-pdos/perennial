@@ -248,7 +248,7 @@ def toLeanType (primed : Bool) : Ty → M String
   | .array n e => do pure ("(GoArray " ++ (← toLeanType primed e) ++ " " ++ natStr n ++ ")")
   | .pointer _ => pure "Loc"
   | .func _ _ _ => pure "GoFunc"
-  | .interface _ _ => pure "GoInterface"
+  | .interface _ _ _ _ => pure "GoInterface"
   | .map _ _ => pure "GoMap"
   | .chan _ _ => pure "GoChan"
   | .named p n args => do
@@ -417,7 +417,7 @@ def typeAssumptions (nm : Out.Naming) (spec : Go.TypeSpec) : M (String × Nat) :
             fieldExpr := .app (.instr (.load (← glangType ft))) fieldExpr
             fieldTy := ft
           let elem := match fieldTy with | .pointer e => e | t => t
-          if let .interface _ _ ← underlying elem then
+          if let .interface _ _ _ _ ← underlying elem then
             fieldTy := elem
             fieldExpr := .app (.instr (.load (← glangType elem))) fieldExpr
           let v : Out.Val := .recV .anon (.named "$r") (.app (.instr (.methodResolve (← glangType fieldTy) name)) fieldExpr)
@@ -568,6 +568,53 @@ def typeSemantics (nm : Out.Naming) (specs : List Go.TypeSpec) : M (List Decl ×
     ((← get).anonStructs.map fun a => (a.name ++ "_instance", encodedName (a.name ++ "_Assumptions")))
   pure (decls, fields)
 
+/-- `util.ExtendFilter` (`translate_types`): the axiomatized defined types of the package whose
+values goose can give Lean types (`typeTranslatability`; not structs with
+`translate_types_except_structs`), but for those on a cycle of translated types through type
+arguments, removed one at a time (the first met, by name), as goose does. -/
+def extendedNames (pkg : Go.Package) : List String := Id.run do
+  let cfg := { pkg.config with extraTranslated := [] }
+  if !cfg.translateTypes then return []
+  let ctx : Ctx := { pkg }
+  let mut names : List String := []
+  for td in pkg.allTypes do
+    if cfg.action td.name != .axiomatize || !td.named then continue
+    let isStruct := match td.defn with | .struct _ _ => true | _ => false
+    if valueTranslatable ctx true td.defn && !(isStruct && cfg.translateTypesExceptStructs) then
+      if !names.contains td.name then names := names ++ [td.name]
+  let specOf (n : String) : Option Go.TypeDef := (pkg.allTypes.filter (·.name == n)).getLast?
+  -- remove the types on a cycle through type arguments, one at a time
+  for _ in List.range (names.length + 1) do
+    let isTr (n : String) : Bool := names.contains n || cfg.action n == .translate
+    let sorted := names.toArray.qsort (· < ·) |>.toList
+    -- depth first, as `visit`; `state`: the names done, and on the stack
+    let rec visit : Nat → String → List String → List String → Option String × List String
+      | 0, _, _, done => (none, done)
+      | fuel + 1, n, stack, done =>
+        if !isTr n || done.contains n then (none, done)
+        else if stack.contains n then (some n, done)
+        else
+          let deps := match specOf n with
+            | some s => File.typeDeps pkg.path s.defn
+            | none => []
+          let r := deps.foldl (fun (acc : Option String × List String) m =>
+            match acc.1 with
+            | some _ => acc
+            | none => visit fuel m (stack ++ [n]) acc.2) (none, done)
+          match r.1 with
+          | some c => (some c, r.2)
+          | none => (none, r.2 ++ [n])
+    let mut onCycle : Option String := none
+    let mut done : List String := []
+    for n in sorted do
+      let (c, d) := visit (pkg.allTypes.length + 2) n [] done
+      done := d
+      if c.isSome then onCycle := c; break
+    match onCycle with
+    | some c => if names.contains c then names := names.erase c else break
+    | none => break
+  return names
+
 /-- What the declaration level needs of each function of the package (`ctx.functions`). -/
 structure FileFunc where
   /-- `funcDeclName`: its name, `init.<i>` for an `init` function -/
@@ -585,14 +632,17 @@ def varAction (cfg : Go.Config) (v : Go.VarName) : Action :=
 /-- `initAction`: an initializer is skipped, translated, or (each of its variables trusted or
 axiomatized) run as its variables' `X.init`s. -/
 def initAction (cfg : Go.Config) (init : Go.Initializer) : Except String Action :=
-  let acts := (init.lhs.map fun v => match varAction cfg v with
+  let act (v : Go.VarName) : Action := match varAction cfg v with
     | .trust => Action.axiomatize
-    | a => a).eraseDups
+    | a => a
+  let acts := (init.lhs.map act).eraseDups
   match acts with
   | [a] => pure a
   | as => if as.contains .skip then pure .skip else
+    let names (a : Action) := ", ".intercalate ((init.lhs.filter (act · == a)).map (·.name))
     throw ("unsupported: the initializer of " ++ ", ".intercalate (init.lhs.map (·.name)) ++
-      " is only partly translated: translate all of its variables or none")
+      " is only partly translated (translated: " ++ names .translate ++ "; trusted or axiomatized: " ++
+      names .axiomatize ++ "): translate all of its variables or none")
 
 /-- The step of `initialize'` that runs a translated initializer, then `k` (`finalExtraDecls`):
 evaluate the right-hand side, convert each value, store each into its variable. -/
@@ -648,6 +698,8 @@ def runM {α : Type} (ctx : Ctx) (st : St) (m : M α) : Except String (α × St)
 /-- The translation of a whole package: its generated file (`Out.Package.decls`), and each
 declaration Lean goose could not translate, with why. -/
 def translateFile (pkg : Go.Package) : Result := Id.run do
+  -- the names `translate_types` adds to the translated ones
+  let pkg := { pkg with config := { pkg.config with extraTranslated := extendedNames pkg } }
   let ctx : Ctx := { pkg }
   let cfg := pkg.config
   let path := pkg.path

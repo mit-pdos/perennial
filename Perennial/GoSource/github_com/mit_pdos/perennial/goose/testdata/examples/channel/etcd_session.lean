@@ -84,7 +84,7 @@ def decl5 : Decl :=
   name := "waitSession"
   recv := none
   isInit := false
-  typeParams := [{ name := "A", constraint := (.interface [] []) }]
+  typeParams := [{ name := "A", constraint := (.interface [] [] [] []) }]
   params := [{ name := "cancel", ty := (.chan .recvOnly (.typeParam "A" 0)) }]
   variadic := false
   results := [{ name := "_", ty := (.named "" "error" []) }]
@@ -119,7 +119,7 @@ def decl6 : Decl :=
 
 def typeDecls : List TypeDecl := [
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
   { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
@@ -130,8 +130,10 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := [{ lhs := [{ name := "sessionc", ty := (.chan .sendRecv (.struct [] "struct{}")), blankName := "_@e.go:11" }], rhs := (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [] "struct{}"))] false [(.chan .sendRecv (.struct [] "struct{}"))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .typexpr })] false { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .value }) }]
 
+def allTypes : List TypeDef := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session"
@@ -141,6 +143,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_session

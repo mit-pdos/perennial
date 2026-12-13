@@ -57,7 +57,7 @@ def decl5 : Decl :=
   name := "Pull"
   recv := none
   isInit := false
-  typeParams := [{ name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "seq", ty := (.named "iter" "Seq" [(.typeParam "V" 0)]) }]
   variadic := false
   results := [{ name := "next", ty := (.func [] false [(.typeParam "V" 0), (.basic .bool)]) }, { name := "stop", ty := (.func [] false []) }]
@@ -72,7 +72,7 @@ def decl6 : Decl :=
   name := "Pull2"
   recv := none
   isInit := false
-  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  typeParams := [{ name := "K", constraint := (.interface [] [] [] []) }, { name := "V", constraint := (.interface [] [] [] []) }]
   params := [{ name := "seq", ty := (.named "iter" "Seq2" [(.typeParam "K" 0), (.typeParam "V" 1)]) }]
   variadic := false
   results := [{ name := "next", ty := (.func [] false [(.typeParam "K" 0), (.typeParam "V" 1), (.basic .bool)]) }, { name := "stop", ty := (.func [] false []) }]
@@ -83,18 +83,20 @@ def decl6 : Decl :=
   pos := "iter.go:376:6" })
 
 def decl7 : Decl :=
-  (.vars [{ names := [{ name := "goexitPanicValue", ty := (.alias "" "any" [] (.interface [] [])), blankName := "_@iter.go:473" }], hasValues := true, source := "var goexitPanicValue any = new(int)", declaresTypes := false }])
+  (.vars [{ names := [{ name := "goexitPanicValue", ty := (.alias "" "any" [] (.interface [] [] [] [])), blankName := "_@iter.go:473" }], hasValues := true, source := "var goexitPanicValue any = new(int)", declaresTypes := false }])
 
 def typeDecls : List TypeDecl := [
   { pkg := "iter", name := "coro", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "iter", name := "Seq", typeParams := ["V"], underlying := (.func [(.func [(.typeParam "V" 0)] false [(.basic .bool)])] false []) },
   { pkg := "iter", name := "Seq2", typeParams := ["K", "V"], underlying := (.func [(.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)])] false []) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
-def initOrder : List Initializer := [{ lhs := [{ name := "goexitPanicValue", ty := (.alias "" "any" [] (.interface [] [])), blankName := "_@iter.go:473" }], rhs := (.call (.ident "new" (.builtin "new") { ty := (.func [(.basic .int)] false [(.pointer (.basic .int))]), mode := .builtin }) [(.typeExpr { ty := (.basic .int), mode := .typexpr })] false { ty := (.pointer (.basic .int)), mode := .value }) }]
+def initOrder : List Initializer := [{ lhs := [{ name := "goexitPanicValue", ty := (.alias "" "any" [] (.interface [] [] [] [])), blankName := "_@iter.go:473" }], rhs := (.call (.ident "new" (.builtin "new") { ty := (.func [(.basic .int)] false [(.pointer (.basic .int))]), mode := .builtin }) [(.typeExpr { ty := (.basic .int), mode := .typexpr })] false { ty := (.pointer (.basic .int)), mode := .value }) }]
+
+def allTypes : List TypeDef := [{ name := "Seq", named := true, defn := (.func [(.func [(.typeParam "V" 0)] false [(.basic .bool)])] false []) }, { name := "Seq2", named := true, defn := (.func [(.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)])] false []) }, { name := "coro", named := true, defn := (.struct [] "struct{}") }]
 
 def config : Config :=
-  { translate := ["goexitPanicValue"], imports := ["!*"], trusted := [], skip := [], extraTranslated := ["Seq", "Seq2", "coro"], bootstrap := none }
+  { translate := ["goexitPanicValue"], imports := ["!*"], trusted := [], skip := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "iter"
@@ -104,6 +106,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.iter

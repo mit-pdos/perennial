@@ -140,15 +140,17 @@ def decl9 : Decl :=
 def typeDecls : List TypeDecl := [
   { pkg := "github.com/goose-lang/primitive", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "m" (.named "sync" "Mutex" []) false "")] "struct{m sync.Mutex}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay", name := "Counter", typeParams := [], underlying := (.struct [(.mk "mu" (.named "github.com/goose-lang/primitive" "Mutex" []) false ""), (.mk "n" (.basic .uint64) false "")] "struct{mu github.com/goose-lang/primitive.Mutex; n uint64}") },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") }]
 
 def initOrder : List Initializer := [{ lhs := [{ name := "total", ty := (.basic .uint64), blankName := "_@modeloverlay.go:33" }], rhs := (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (2)) }) }]
 
+def allTypes : List TypeDef := [{ name := "Counter", named := true, defn := (.struct [(.mk "mu" (.named "github.com/goose-lang/primitive" "Mutex" []) false ""), (.mk "n" (.basic .uint64) false "")] "struct{mu github.com/goose-lang/primitive.Mutex; n uint64}") }]
+
 def config : Config :=
-  { translate := ["*", "!choose", "!unmodelled"], imports := ["*"], trusted := ["choose"], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*", "!choose", "!unmodelled"], imports := ["*"], trusted := ["choose"], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay"
@@ -158,6 +160,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.modeloverlay

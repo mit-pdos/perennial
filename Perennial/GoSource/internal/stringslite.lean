@@ -233,12 +233,14 @@ def decl9 : Decl :=
   pos := "strings.go:10:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := []
+
 def config : Config :=
-  { translate := ["!*", "Clone", "HasPrefix", "HasSuffix", "TrimPrefix", "TrimSuffix", "IndexByte", "Index", "Cut"], imports := ["!*", "internal/bytealg"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["!*", "Clone", "HasPrefix", "HasSuffix", "TrimPrefix", "TrimSuffix", "IndexByte", "Index", "Cut"], imports := ["!*", "internal/bytealg"], trusted := [], skip := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "internal/stringslite"
@@ -248,6 +250,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.internal.stringslite

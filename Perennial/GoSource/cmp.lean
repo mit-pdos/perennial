@@ -14,14 +14,14 @@ namespace Perennial.GoSource.cmp
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.types [{ name := "Ordered", isAlias := false, typeParams := [], defn := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [], ptrMethodSet := [], pos := "cmp.go:18:6" }])
+  (.types [{ name := "Ordered", isAlias := false, typeParams := [], defn := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [], ptrMethodSet := [], pos := "cmp.go:18:6" }])
 
 def decl1 : Decl :=
   (.func {
   name := "Less"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "x", ty := (.typeParam "T" 0) }, { name := "y", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -37,7 +37,7 @@ def decl2 : Decl :=
   name := "Compare"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "x", ty := (.typeParam "T" 0) }, { name := "y", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
@@ -65,7 +65,7 @@ def decl3 : Decl :=
   name := "isNaN"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
   params := [{ name := "x", ty := (.typeParam "T" 0) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
@@ -81,7 +81,7 @@ def decl4 : Decl :=
   name := "Or"
   recv := none
   isInit := false
-  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  typeParams := [{ name := "T", constraint := (.interface [] [] [] []) }]
   params := [{ name := "vals", ty := (.slice (.typeParam "T" 0)) }]
   variadic := true
   results := [{ name := "_", ty := (.typeParam "T" 0) }]
@@ -97,12 +97,14 @@ def decl4 : Decl :=
   pos := "cmp.go:69:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := []
 
+def allTypes : List TypeDef := [{ name := "Ordered", named := true, defn := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])] [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]) }]
+
 def config : Config :=
-  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], bootstrap := none, translateTypes := false, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "cmp"
@@ -112,6 +114,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.cmp

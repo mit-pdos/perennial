@@ -161,7 +161,7 @@ def Ty.subst (args : List Ty) : Ty → Ty
   | .struct fs k => .struct (Field.substList args fs) k
   | .func ps v rs => .func (Ty.substList args ps) v (Ty.substList args rs)
   | .tuple ts => .tuple (Ty.substList args ts)
-  | .interface ms es => .interface (Method.substList args ms) (Ty.substList args es)
+  | .interface ms es xs as => .interface (Method.substList args ms) (Ty.substList args es) (Ty.substList args xs) (Ty.substList args as)
   | .union ts => .union (Term.substList args ts)
   | .alias p n as t => .alias p n (Ty.substList args as) (Ty.subst args t)
   | t@(.basic _) | t@(.unsupported _) => t
@@ -186,6 +186,48 @@ def Expr.unparen : Expr → Expr
 
 end Go
 
+/-- The name `go/types` prints for a basic kind. -/
+def Go.BasicKind.goName : Go.BasicKind → String
+  | .bool => "bool" | .int => "int" | .int8 => "int8" | .int16 => "int16" | .int32 => "int32"
+  | .int64 => "int64" | .uint => "uint" | .uint8 => "uint8" | .uint16 => "uint16"
+  | .uint32 => "uint32" | .uint64 => "uint64" | .uintptr => "uintptr" | .float32 => "float32"
+  | .float64 => "float64" | .complex64 => "complex64" | .complex128 => "complex128"
+  | .string => "string" | .unsafePointer => "unsafe.Pointer" | .untypedBool => "untyped bool"
+  | .untypedInt => "untyped int" | .untypedRune => "untyped rune" | .untypedFloat => "untyped float"
+  | .untypedComplex => "untyped complex" | .untypedString => "untyped string" | .untypedNil => "untyped nil"
+
+mutual
+/-- `t` as goose's messages print a type (`%v`, `types.TypeString` with package paths), for
+error messages. -/
+partial def Go.Ty.goString : Ty → String
+  | .basic k => k.goName
+  | .named p n as => (if p == "" then n else p ++ "." ++ n) ++ Go.Ty.goArgs as
+  | .alias p n as _ => (if p == "" then n else p ++ "." ++ n) ++ Go.Ty.goArgs as
+  | .typeParam n _ => n
+  | .pointer e => "*" ++ Go.Ty.goString e
+  | .slice e => "[]" ++ Go.Ty.goString e
+  | .array n e => "[" ++ natStr n ++ "]" ++ Go.Ty.goString e
+  | .map k e => "map[" ++ Go.Ty.goString k ++ "]" ++ Go.Ty.goString e
+  | .chan d e => (match d with | .sendRecv => "chan " | .sendOnly => "chan<- " | .recvOnly => "<-chan ") ++ Go.Ty.goString e
+  | .struct _ key => key
+  | .func ps _ rs => "func(" ++ ", ".intercalate (Go.Ty.goList ps) ++ ")" ++
+      (match rs with
+       | [] => ""
+       | [r] => " " ++ Go.Ty.goString r
+       | _ => " (" ++ ", ".intercalate (Go.Ty.goList rs) ++ ")")
+  | .interface [] [] _ _ => "interface{}"
+  | .interface _ _ _ _ => "interface{...}"
+  | .union _ => "union"
+  | .tuple ts => "(" ++ ", ".intercalate (Go.Ty.goList ts) ++ ")"
+  | .unsupported w => w
+partial def Go.Ty.goList : List Ty → List String
+  | [] => []
+  | t :: ts => Go.Ty.goString t :: Go.Ty.goList ts
+partial def Go.Ty.goArgs : List Ty → String
+  | [] => ""
+  | t :: ts => "[" ++ ", ".intercalate (Go.Ty.goString t :: Go.Ty.goList ts) ++ "]"
+end
+
 /-- `t.Underlying()`: a type parameter's is its constraint. -/
 def underlyingIn (c : Ctx) : Ty → Except String Ty
   | .alias _ _ _ t => underlyingIn c t
@@ -204,7 +246,7 @@ def underlying (t : Ty) : M Ty := fun c => StateT.lift (underlyingIn c t)
 single term (`T ~[]int`). -/
 def underlyingTypeIn (c : Ctx) (t : Ty) : Except String Ty := do
   match ← underlyingIn c t with
-  | .interface _ [.union [.mk _ u]] => underlyingIn c u
+  | .interface _ [.union [.mk _ u]] _ _ => underlyingIn c u
   | u => pure u
 
 def underlyingType (t : Ty) : M Ty := fun c => StateT.lift (underlyingTypeIn c t)
@@ -248,7 +290,7 @@ def typeNameable (c : Ctx) : Ty → Bool
   | .map k e => typeNameable c k && typeNameable c e
   | .func ps _ rs => typeNameableList c ps && typeNameableList c rs
   | .struct fs _ => typeNameableFields c fs
-  | .interface ms es => typeNameableMethods c ms && typeNameableList c es
+  | .interface ms _ _ as => typeNameableMethods c ms && typeNameableList c as
   | .union ts => typeNameableTerms c ts
   | .tuple _ | .unsupported _ => false
 termination_by structural t => t
@@ -287,7 +329,7 @@ def valueTranslatable (c : Ctx) (byValue : Bool) : Ty → Bool
   | .array _ e => valueTranslatable c byValue e
   | .map k e => valueTranslatable c false k && valueTranslatable c false e
   | .func ps _ rs => valueTranslatableList c false ps && valueTranslatableList c false rs
-  | .interface ms es => valueTranslatableMethods c ms && valueTranslatableList c false es
+  | .interface _ _ xs as => valueTranslatableList c false xs && valueTranslatableList c false as
   | .union ts => valueTranslatableTerms c ts
   | .struct fs _ => valueTranslatableFields c fs
   | .tuple _ | .unsupported _ => false
@@ -299,10 +341,6 @@ termination_by structural t => t
 def valueTranslatableFields (c : Ctx) : List Go.Field → Bool
   | [] => true
   | .mk _ t _ _ :: fs => valueTranslatable c true t && valueTranslatableFields c fs
-termination_by structural t => t
-def valueTranslatableMethods (c : Ctx) : List Go.Method → Bool
-  | [] => true
-  | .mk _ _ t :: ms => valueTranslatable c false t && valueTranslatableMethods c ms
 termination_by structural t => t
 def valueTranslatableTerms (c : Ctx) : List Go.Term → Bool
   | [] => true
@@ -325,7 +363,7 @@ def tparamsOf (acc : List (String × Nat)) : Ty → List (String × Nat)
   | .map k e => tparamsOf (tparamsOf acc k) e
   | .func ps _ rs => tparamsOfList (tparamsOfList acc ps) rs
   | .struct fs _ => tparamsOfFields acc fs
-  | .interface ms es => tparamsOfList (tparamsOfMethods acc ms) es
+  | .interface _ _ xs as => tparamsOfList (tparamsOfList acc xs) as
   | .union ts => tparamsOfTerms acc ts
   | .tuple ts => tparamsOfList acc ts
   | .basic _ | .unsupported _ => acc
@@ -337,10 +375,6 @@ termination_by structural t => t
 def tparamsOfFields (acc : List (String × Nat)) : List Go.Field → List (String × Nat)
   | [] => acc
   | .mk _ t _ _ :: fs => tparamsOfFields (tparamsOf acc t) fs
-termination_by structural t => t
-def tparamsOfMethods (acc : List (String × Nat)) : List Go.Method → List (String × Nat)
-  | [] => acc
-  | .mk _ _ t :: ms => tparamsOfMethods (tparamsOf acc t) ms
 termination_by structural t => t
 def tparamsOfTerms (acc : List (String × Nat)) : List Go.Term → List (String × Nat)
   | [] => acc
@@ -406,7 +440,7 @@ def glangType : Ty → M Out.GoType
       modify fun st => { st with anonStructs := st.anonStructs ++
         [{ name, key, ty := .struct fs key, params, fields, axiomatized := ax }] }
     pure (.anonStruct name (params.map fun (_, i) => .tparam i) (.struct (← glangFields 0 fs)))
-  | .interface ms es => do pure (.interface ((← glangMethods ms) ++ (← glangEmbeddeds es)))
+  | .interface ms es _ _ => do pure (.interface ((← glangMethods ms) ++ (← glangEmbeddeds es)))
   | .union _ => nope "a union as a type"
   | .tuple _ => nope "a tuple type as a value's type"
   | .unsupported w => unsupported w
@@ -684,7 +718,7 @@ def shiftCount (yT : Ty) (ey : Out.Expr) : M Out.Expr := do
     if k.isInteger && !k.isUnsigned && !k.isUntyped then
       pure (.app (.prim (.shiftCount (← glangType yT))) ey)
     else implicitConversion yT (some (.basic .uint64)) ey
-  | _ => unsupported "shift count of a non-basic type"
+  | _ => unsupported s!"shift count of type {yT.goString} (not a basic integer type)"
 
 /-- `binExpr`, given the translations of the operands `ex` and `ey` of types `xT` and `yT`
 (`xy`, `yx`: whether either is assignable to the other); `i` is the binary expression's

@@ -575,7 +575,7 @@ def decl50 : Decl :=
   pos := "waitid_linux.go:17:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
   { pkg := "syscall", name := "Stat_t", typeParams := [], underlying := (.struct [(.mk "Dev" (.basic .uint64) false ""), (.mk "Ino" (.basic .uint64) false ""), (.mk "Nlink" (.basic .uint64) false ""), (.mk "Mode" (.basic .uint32) false ""), (.mk "Uid" (.basic .uint32) false ""), (.mk "Gid" (.basic .uint32) false ""), (.mk "X__pad0" (.basic .int32) false ""), (.mk "Rdev" (.basic .uint64) false ""), (.mk "Size" (.basic .int64) false ""), (.mk "Blksize" (.basic .int64) false ""), (.mk "Blocks" (.basic .int64) false ""), (.mk "Atim" (.named "syscall" "Timespec" []) false ""), (.mk "Mtim" (.named "syscall" "Timespec" []) false ""), (.mk "Ctim" (.named "syscall" "Timespec" []) false ""), (.mk "X__unused" (.array 3 (.basic .int64)) false "")] "struct{Dev uint64; Ino uint64; Nlink uint64; Mode uint32; Uid uint32; Gid uint32; X__pad0 int32; Rdev uint64; Size int64; Blksize int64; Blocks int64; Atim syscall.Timespec; Mtim syscall.Timespec; Ctim syscall.Timespec; X__unused [3]int64}") },
   { pkg := "syscall", name := "Errno", typeParams := [], underlying := (.basic .uintptr) },
   { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
@@ -595,8 +595,10 @@ def typeDecls : List TypeDecl := [
 
 def initOrder : List Initializer := [{ lhs := [{ name := "faccessat", ty := (.func [(.basic .int), (.basic .string), (.basic .uint32), (.basic .int)] false [(.named "" "error" [])]), blankName := "_@faccessat_syscall.go:11" }], rhs := (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "Faccessat" (.func "syscall" []) { ty := (.func [(.basic .int), (.basic .string), (.basic .uint32), (.basic .int)] false [(.named "" "error" [])]), mode := .value }) }]
 
+def allTypes : List TypeDef := [{ name := "GetRandomFlag", named := true, defn := (.basic .uintptr) }, { name := "SiginfoChild", named := true, defn := (.struct [(.mk "Signo" (.basic .int32) false ""), (.mk "siErrnoCode" (.named "internal/syscall/unix" "siErrnoCode" []) true ""), (.mk "_" (.array 1 (.basic .int32)) false ""), (.mk "Pid" (.basic .int32) false ""), (.mk "Uid" (.basic .uint32) false ""), (.mk "Status" (.basic .int32) false ""), (.mk "_" (.array 100 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Signo int32; internal/syscall/unix.siErrnoCode; _ [1]int32; Pid int32; Uid uint32; Status int32; _ [100]byte}") }, { name := "siErrnoCode", named := true, defn := (.struct [(.mk "Errno" (.basic .int32) false ""), (.mk "Code" (.basic .int32) false "")] "struct{Errno int32; Code int32}") }]
+
 def config : Config :=
-  { translate := ["!*", "faccessat", "_"], imports := ["!*", "syscall"], trusted := [], skip := [], extraTranslated := ["GetRandomFlag", "SiginfoChild", "siErrnoCode"], bootstrap := none }
+  { translate := ["!*", "faccessat", "_"], imports := ["!*", "syscall"], trusted := [], skip := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "internal/syscall/unix"
@@ -606,6 +608,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.internal.syscall.unix

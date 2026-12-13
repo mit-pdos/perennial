@@ -17,12 +17,14 @@ def decl0 : Decl :=
   (.vars [{ names := [{ name := "ErrInvalid", ty := (.named "" "error" []), blankName := "_@errors.go:13" }], hasValues := true, source := "var ErrInvalid = errors.New(\"invalid argument\")", declaresTypes := false }, { names := [{ name := "ErrPermission", ty := (.named "" "error" []), blankName := "_@errors.go:14" }], hasValues := true, source := "var ErrPermission = errors.New(\"permission denied\")", declaresTypes := false }, { names := [{ name := "ErrExist", ty := (.named "" "error" []), blankName := "_@errors.go:15" }], hasValues := true, source := "var ErrExist = errors.New(\"file already exists\")", declaresTypes := false }, { names := [{ name := "ErrNotExist", ty := (.named "" "error" []), blankName := "_@errors.go:16" }], hasValues := true, source := "var ErrNotExist = errors.New(\"file does not exist\")", declaresTypes := false }, { names := [{ name := "ErrClosed", ty := (.named "" "error" []), blankName := "_@errors.go:17" }], hasValues := true, source := "var ErrClosed = errors.New(\"file already closed\")", declaresTypes := false }])
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) }]
 
 def initOrder : List Initializer := [{ lhs := [{ name := "ErrInvalid", ty := (.named "" "error" []), blankName := "_@errors.go:13" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 118, 97, 108, 105, 100, 32, 97, 114, 103, 117, 109, 101, 110, 116]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "ErrPermission", ty := (.named "" "error" []), blankName := "_@errors.go:14" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 101, 114, 109, 105, 115, 115, 105, 111, 110, 32, 100, 101, 110, 105, 101, 100]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "ErrExist", ty := (.named "" "error" []), blankName := "_@errors.go:15" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 108, 101, 32, 97, 108, 114, 101, 97, 100, 121, 32, 101, 120, 105, 115, 116, 115]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "ErrNotExist", ty := (.named "" "error" []), blankName := "_@errors.go:16" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 108, 101, 32, 100, 111, 101, 115, 32, 110, 111, 116, 32, 101, 120, 105, 115, 116]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "ErrClosed", ty := (.named "" "error" []), blankName := "_@errors.go:17" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 108, 101, 32, 97, 108, 114, 101, 97, 100, 121, 32, 99, 108, 111, 115, 101, 100]) })] false { ty := (.named "" "error" []), mode := .value }) }]
 
+def allTypes : List TypeDef := []
+
 def config : Config :=
-  { translate := ["*"], imports := ["errors"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
+  { translate := ["*"], imports := ["errors"], trusted := [], skip := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "internal/oserror"
@@ -32,6 +34,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.internal.oserror

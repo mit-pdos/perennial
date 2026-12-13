@@ -17,7 +17,7 @@ def decl0 : Decl :=
   (.consts [{ names := [{ name := "Ldate", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "the date in the local time zone: 2009/01/23" }, { names := [{ name := "Ltime", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "the time in the local time zone: 01:23:23" }, { names := [{ name := "Lmicroseconds", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "microsecond resolution: 01:23:23.123123.  assumes Ltime." }, { names := [{ name := "Llongfile", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "full file name and line number: /a/b/c/d.go:23" }, { names := [{ name := "Lshortfile", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "final file name element and line number: d.go:23. overrides Llongfile" }, { names := [{ name := "LUTC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "if Ldate or Ltime is set, use UTC rather than the local time zone" }, { names := [{ name := "Lmsgprefix", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "move the \"prefix\" from the beginning of the line to before the message" }, { names := [{ name := "LstdFlags", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "initial values for the standard logger" }])
 
 def decl1 : Decl :=
-  (.types [{ name := "Logger", isAlias := false, typeParams := [], defn := (.struct [(.mk "outMu" (.named "sync" "Mutex" []) false ""), (.mk "out" (.named "io" "Writer" []) false ""), (.mk "prefix" (.named "sync/atomic" "Pointer" [(.basic .string)]) false ""), (.mk "flag" (.named "sync/atomic" "Int32" []) false ""), (.mk "isDiscard" (.named "sync/atomic" "Bool" []) false "")] "struct{outMu sync.Mutex; out io.Writer; prefix sync/atomic.Pointer[string]; flag sync/atomic.Int32; isDiscard sync/atomic.Bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Fatal", id := "Fatal", index := [6], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Fatal" }, { name := "Fatalf", id := "Fatalf", index := [7], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Fatalf" }, { name := "Fatalln", id := "Fatalln", index := [8], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Fatalln" }, { name := "Flags", id := "Flags", index := [12], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Logger", origin := "Logger.Flags" }, { name := "Output", id := "Output", index := [1], sig := (.func [(.basic .int), (.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "Logger", origin := "Logger.Output" }, { name := "Panic", id := "Panic", index := [9], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Panic" }, { name := "Panicf", id := "Panicf", index := [10], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Panicf" }, { name := "Panicln", id := "Panicln", index := [11], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Panicln" }, { name := "Prefix", id := "Prefix", index := [14], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Logger", origin := "Logger.Prefix" }, { name := "Print", id := "Print", index := [3], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Print" }, { name := "Printf", id := "Printf", index := [4], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Printf" }, { name := "Println", id := "Println", index := [5], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Println" }, { name := "SetFlags", id := "SetFlags", index := [13], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "Logger", origin := "Logger.SetFlags" }, { name := "SetOutput", id := "SetOutput", index := [0], sig := (.func [(.named "io" "Writer" [])] false []), recvPtr := true, recvName := "Logger", origin := "Logger.SetOutput" }, { name := "SetPrefix", id := "SetPrefix", index := [15], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "Logger", origin := "Logger.SetPrefix" }, { name := "Writer", id := "Writer", index := [16], sig := (.func [] false [(.named "io" "Writer" [])]), recvPtr := true, recvName := "Logger", origin := "Logger.Writer" }, { name := "output", id := "log.output", index := [2], sig := (.func [(.basic .uintptr), (.basic .int), (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))])] false [(.named "" "error" [])]), recvPtr := true, recvName := "Logger", origin := "Logger.output" }], pos := "log.go:57:6" }])
+  (.types [{ name := "Logger", isAlias := false, typeParams := [], defn := (.struct [(.mk "outMu" (.named "sync" "Mutex" []) false ""), (.mk "out" (.named "io" "Writer" []) false ""), (.mk "prefix" (.named "sync/atomic" "Pointer" [(.basic .string)]) false ""), (.mk "flag" (.named "sync/atomic" "Int32" []) false ""), (.mk "isDiscard" (.named "sync/atomic" "Bool" []) false "")] "struct{outMu sync.Mutex; out io.Writer; prefix sync/atomic.Pointer[string]; flag sync/atomic.Int32; isDiscard sync/atomic.Bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Fatal", id := "Fatal", index := [6], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [] [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Fatal" }, { name := "Fatalf", id := "Fatalf", index := [7], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [] [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Fatalf" }, { name := "Fatalln", id := "Fatalln", index := [8], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [] [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Fatalln" }, { name := "Flags", id := "Flags", index := [12], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Logger", origin := "Logger.Flags" }, { name := "Output", id := "Output", index := [1], sig := (.func [(.basic .int), (.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "Logger", origin := "Logger.Output" }, { name := "Panic", id := "Panic", index := [9], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [] [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Panic" }, { name := "Panicf", id := "Panicf", index := [10], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [] [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Panicf" }, { name := "Panicln", id := "Panicln", index := [11], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [] [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Panicln" }, { name := "Prefix", id := "Prefix", index := [14], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Logger", origin := "Logger.Prefix" }, { name := "Print", id := "Print", index := [3], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [] [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Print" }, { name := "Printf", id := "Printf", index := [4], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [] [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Printf" }, { name := "Println", id := "Println", index := [5], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [] [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Println" }, { name := "SetFlags", id := "SetFlags", index := [13], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "Logger", origin := "Logger.SetFlags" }, { name := "SetOutput", id := "SetOutput", index := [0], sig := (.func [(.named "io" "Writer" [])] false []), recvPtr := true, recvName := "Logger", origin := "Logger.SetOutput" }, { name := "SetPrefix", id := "SetPrefix", index := [15], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "Logger", origin := "Logger.SetPrefix" }, { name := "Writer", id := "Writer", index := [16], sig := (.func [] false [(.named "io" "Writer" [])]), recvPtr := true, recvName := "Logger", origin := "Logger.Writer" }, { name := "output", id := "log.output", index := [2], sig := (.func [(.basic .uintptr), (.basic .int), (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))])] false [(.named "" "error" [])]), recvPtr := true, recvName := "Logger", origin := "Logger.output" }], pos := "log.go:57:6" }])
 
 def decl2 : Decl :=
   (.func {
@@ -190,7 +190,7 @@ def decl14 : Decl :=
   recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -205,7 +205,7 @@ def decl15 : Decl :=
   recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
   isInit := false
   typeParams := []
-  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -220,7 +220,7 @@ def decl16 : Decl :=
   recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -235,7 +235,7 @@ def decl17 : Decl :=
   recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -250,7 +250,7 @@ def decl18 : Decl :=
   recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
   isInit := false
   typeParams := []
-  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -265,7 +265,7 @@ def decl19 : Decl :=
   recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -280,7 +280,7 @@ def decl20 : Decl :=
   recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -295,7 +295,7 @@ def decl21 : Decl :=
   recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
   isInit := false
   typeParams := []
-  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -310,7 +310,7 @@ def decl22 : Decl :=
   recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -492,7 +492,7 @@ def decl34 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -507,7 +507,7 @@ def decl35 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -522,7 +522,7 @@ def decl36 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -537,7 +537,7 @@ def decl37 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -552,7 +552,7 @@ def decl38 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -567,7 +567,7 @@ def decl39 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -582,7 +582,7 @@ def decl40 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -597,7 +597,7 @@ def decl41 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -612,7 +612,7 @@ def decl42 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] [] [] []))) }]
   variadic := true
   results := []
   body := none
@@ -637,15 +637,15 @@ def decl43 : Decl :=
   pos := "log.go:479:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] [] [(.func [] false [(.basic .string)])] []) },
+  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] [] [(.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])] []) },
   { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
   { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
   { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")] "struct{_ sync/atomic.noCopy; v int32}") },
   { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
   { pkg := "log", name := "Logger", typeParams := [], underlying := (.struct [(.mk "outMu" (.named "sync" "Mutex" []) false ""), (.mk "out" (.named "io" "Writer" []) false ""), (.mk "prefix" (.named "sync/atomic" "Pointer" [(.basic .string)]) false ""), (.mk "flag" (.named "sync/atomic" "Int32" []) false ""), (.mk "isDiscard" (.named "sync/atomic" "Bool" []) false "")] "struct{outMu sync.Mutex; out io.Writer; prefix sync/atomic.Pointer[string]; flag sync/atomic.Int32; isDiscard sync/atomic.Bool}") },
   { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
-  { pkg := "sync", name := "Pool", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "local" (.basic .unsafePointer) false ""), (.mk "localSize" (.basic .uintptr) false ""), (.mk "victim" (.basic .unsafePointer) false ""), (.mk "victimSize" (.basic .uintptr) false ""), (.mk "New" (.func [] false [(.alias "" "any" [] (.interface [] []))]) false "")] "struct{noCopy sync.noCopy; local unsafe.Pointer; localSize uintptr; victim unsafe.Pointer; victimSize uintptr; New func() any}") },
+  { pkg := "sync", name := "Pool", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "local" (.basic .unsafePointer) false ""), (.mk "localSize" (.basic .uintptr) false ""), (.mk "victim" (.basic .unsafePointer) false ""), (.mk "victimSize" (.basic .uintptr) false ""), (.mk "New" (.func [] false [(.alias "" "any" [] (.interface [] [] [] []))]) false "")] "struct{noCopy sync.noCopy; local unsafe.Pointer; localSize uintptr; victim unsafe.Pointer; victimSize uintptr; New func() any}") },
   { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
   { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
@@ -653,11 +653,13 @@ def typeDecls : List TypeDecl := [
   { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")] "struct{name string; offset int; isDST bool}") },
   { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")] "struct{when int64; index uint8; isstd bool; isutc bool}") }]
 
-def initOrder : List Initializer := [{ lhs := [{ name := "std", ty := (.pointer (.named "log" "Logger" [])), blankName := "_@log.go:87" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "log" "Logger" [])), mode := .value }) }, { lhs := [{ name := "bufferPool", ty := (.named "sync" "Pool" []), blankName := "_@log.go:166" }], rhs := (.compositeLit true [(.kv (.ident "New" .field { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .novalue }) (.funcLit [] [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }] [
-(.ret [(.call (.ident "new" (.builtin "new") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.pointer (.slice (.alias "" "byte" [] (.basic .uint8))))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr })] false { ty := (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))), mode := .value })])] { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .value }))] { ty := (.named "sync" "Pool" []), mode := .value }) }]
+def initOrder : List Initializer := [{ lhs := [{ name := "std", ty := (.pointer (.named "log" "Logger" [])), blankName := "_@log.go:87" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "log" "Logger" [])), mode := .value }) }, { lhs := [{ name := "bufferPool", ty := (.named "sync" "Pool" []), blankName := "_@log.go:166" }], rhs := (.compositeLit true [(.kv (.ident "New" .field { ty := (.func [] false [(.alias "" "any" [] (.interface [] [] [] []))]), mode := .novalue }) (.funcLit [] [{ name := "_", ty := (.alias "" "any" [] (.interface [] [] [] [])) }] [
+(.ret [(.call (.ident "new" (.builtin "new") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.pointer (.slice (.alias "" "byte" [] (.basic .uint8))))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr })] false { ty := (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))), mode := .value })])] { ty := (.func [] false [(.alias "" "any" [] (.interface [] [] [] []))]), mode := .value }))] { ty := (.named "sync" "Pool" []), mode := .value }) }]
+
+def allTypes : List TypeDef := [{ name := "Logger", named := true, defn := (.struct [(.mk "outMu" (.named "sync" "Mutex" []) false ""), (.mk "out" (.named "io" "Writer" []) false ""), (.mk "prefix" (.named "sync/atomic" "Pointer" [(.basic .string)]) false ""), (.mk "flag" (.named "sync/atomic" "Int32" []) false ""), (.mk "isDiscard" (.named "sync/atomic" "Bool" []) false "")] "struct{outMu sync.Mutex; out io.Writer; prefix sync/atomic.Pointer[string]; flag sync/atomic.Int32; isDiscard sync/atomic.Bool}") }]
 
 def config : Config :=
-  { translate := ["Ldate", "Ltime", "LstdFlags", "bufferPool", "New", "Logger.SetOutput", "Logger.SetPrefix", "Logger.SetFlags"], imports := ["!*", "sync", "sync/atomic", "io"], trusted := ["Printf", "Println", "std", "init.0"], skip := [], extraTranslated := ["Logger"], bootstrap := none }
+  { translate := ["Ldate", "Ltime", "LstdFlags", "bufferPool", "New", "Logger.SetOutput", "Logger.SetPrefix", "Logger.SetFlags"], imports := ["!*", "sync", "sync/atomic", "io"], trusted := ["Printf", "Println", "std", "init.0"], skip := [], bootstrap := none, translateTypes := true, translateTypesExceptStructs := false }
 
 def pkg : Package where
   path := "log"
@@ -667,6 +669,7 @@ def pkg : Package where
   typeDecls := typeDecls
   config := config
   initOrder := initOrder
+  allTypes := allTypes
   leanRoots := []
 
 end Perennial.GoSource.log
