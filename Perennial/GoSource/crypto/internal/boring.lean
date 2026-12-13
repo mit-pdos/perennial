@@ -14,13 +14,13 @@ namespace Perennial.GoSource.crypto.internal.boring
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "const declaration" "doc.go:14:1")
+  (.consts [{ names := [{ name := "Enabled", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl1 : Decl :=
-  (.unsupported "type declaration" "doc.go:19:1")
+  (.types [{ name := "BigInt", isAlias := false, typeParams := [], defn := (.slice (.basic .uint)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "doc.go:19:6" }])
 
 def decl2 : Decl :=
-  (.unsupported "const declaration" "notboring.go:16:1")
+  (.consts [{ names := [{ name := "available", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl3 : Decl :=
   (.func {
@@ -33,19 +33,46 @@ def decl3 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.selector (.ident "sig" (.pkgName "crypto/internal/boring/sig") { ty := (.unsupported "invalid type"), mode := .novalue }) "StandardCrypto" (.func "crypto/internal/boring/sig" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "notboring.go:20:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Unreachable marks code that should be unreachable\nwhen BoringCrypto is in use. It is a no-op without BoringCrypto."
+  pos := "notboring.go:20:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): UnreachableExceptTests" "notboring.go:29:1")
+  (.func {
+  name := "UnreachableExceptTests"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnreachableExceptTests marks code that should be unreachable\nwhen BoringCrypto is in use. It is a no-op without BoringCrypto."
+  pos := "notboring.go:29:6" })
 
 def decl5 : Decl :=
-  (.unsupported "type declaration" "notboring.go:31:1")
+  (.types [{ name := "randReader", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Read", id := "Read", index := [0], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "randReader", origin := "randReader.Read" }], ptrMethodSet := [{ name := "Read", id := "Read", index := [0], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "randReader", origin := "randReader.Read" }], pos := "notboring.go:31:6" }])
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): Read" "notboring.go:33:1")
+  (.func {
+  name := "Read"
+  recv := (some { name := "_", ty := (.named "crypto/internal/boring" "randReader" []), typeName := "randReader" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:33:19" })
 
 def decl7 : Decl :=
-  (.unsupported "const declaration" "notboring.go:35:1")
+  (.consts [{ names := [{ name := "RandReader", info := { ty := (.named "crypto/internal/boring" "randReader" []), mode := .constant, val := some (.int (0)) } }], comment := "" }])
 
 def decl8 : Decl :=
   (.func {
@@ -58,19 +85,70 @@ def decl8 : Decl :=
   results := [{ name := "_", ty := (.named "hash" "Hash" []) }]
   body := (some [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 111, 114, 105, 110, 103, 99, 114, 121, 112, 116, 111, 58, 32, 110, 111, 116, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "notboring.go:37:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:37:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): NewSHA224" "notboring.go:38:1")
+  (.func {
+  name := "NewSHA224"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "hash" "Hash" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:38:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): NewSHA256" "notboring.go:39:1")
+  (.func {
+  name := "NewSHA256"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "hash" "Hash" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:39:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): NewSHA384" "notboring.go:40:1")
+  (.func {
+  name := "NewSHA384"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "hash" "Hash" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:40:6" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): NewSHA512" "notboring.go:41:1")
+  (.func {
+  name := "NewSHA512"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "hash" "Hash" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:41:6" })
 
 def decl13 : Decl :=
   (.func {
@@ -78,130 +156,533 @@ def decl13 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  params := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   variadic := false
-  results := [{ name := "_", ty := (.array 20 (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.array 20 (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 111, 114, 105, 110, 103, 99, 114, 121, 112, 116, 111, 58, 32, 110, 111, 116, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "notboring.go:43:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:43:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): SHA224" "notboring.go:44:1")
+  (.func {
+  name := "SHA224"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.array 28 (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:44:6" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): SHA256" "notboring.go:45:1")
+  (.func {
+  name := "SHA256"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.array 32 (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:45:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): SHA384" "notboring.go:46:1")
+  (.func {
+  name := "SHA384"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.array 48 (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:46:6" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): SHA512" "notboring.go:47:1")
+  (.func {
+  name := "SHA512"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.array 64 (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:47:6" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): NewHMAC" "notboring.go:49:1")
+  (.func {
+  name := "NewHMAC"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "h", ty := (.func [] false [(.named "hash" "Hash" [])]) }, { name := "key", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "hash" "Hash" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:49:6" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): NewAESCipher" "notboring.go:51:1")
+  (.func {
+  name := "NewAESCipher"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "crypto/cipher" "Block" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:51:6" })
 
 def decl20 : Decl :=
-  (.unsupported "not translated (goose config): NewGCMTLS" "notboring.go:52:1")
+  (.func {
+  name := "NewGCMTLS"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.named "crypto/cipher" "Block" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "crypto/cipher" "AEAD" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:52:6" })
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): NewGCMTLS13" "notboring.go:53:1")
+  (.func {
+  name := "NewGCMTLS13"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.named "crypto/cipher" "Block" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "crypto/cipher" "AEAD" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:53:6" })
 
 def decl22 : Decl :=
-  (.unsupported "type declaration" "notboring.go:55:1")
+  (.types [{ name := "PublicKeyECDSA", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "notboring.go:55:6" }])
 
 def decl23 : Decl :=
-  (.unsupported "type declaration" "notboring.go:56:1")
+  (.types [{ name := "PrivateKeyECDSA", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "notboring.go:56:6" }])
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): GenerateKeyECDSA" "notboring.go:58:1")
+  (.func {
+  name := "GenerateKeyECDSA"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "curve", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "X", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "Y", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "D", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:58:6" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): NewPrivateKeyECDSA" "notboring.go:61:1")
+  (.func {
+  name := "NewPrivateKeyECDSA"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "curve", ty := (.basic .string) }, { name := "X", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "Y", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "D", ty := (.named "crypto/internal/boring" "BigInt" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyECDSA" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:61:6" })
 
 def decl26 : Decl :=
-  (.unsupported "not translated (goose config): NewPublicKeyECDSA" "notboring.go:64:1")
+  (.func {
+  name := "NewPublicKeyECDSA"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "curve", ty := (.basic .string) }, { name := "X", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "Y", ty := (.named "crypto/internal/boring" "BigInt" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyECDSA" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:64:6" })
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): SignMarshalECDSA" "notboring.go:67:1")
+  (.func {
+  name := "SignMarshalECDSA"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "priv", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyECDSA" [])) }, { name := "hash", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:67:6" })
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): VerifyECDSA" "notboring.go:70:1")
+  (.func {
+  name := "VerifyECDSA"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pub", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyECDSA" [])) }, { name := "hash", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "sig", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:70:6" })
 
 def decl29 : Decl :=
-  (.unsupported "type declaration" "notboring.go:74:1")
+  (.types [{ name := "PublicKeyRSA", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "notboring.go:74:6" }])
 
 def decl30 : Decl :=
-  (.unsupported "type declaration" "notboring.go:75:1")
+  (.types [{ name := "PrivateKeyRSA", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "notboring.go:75:6" }])
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): DecryptRSAOAEP" "notboring.go:77:1")
+  (.func {
+  name := "DecryptRSAOAEP"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "h", ty := (.named "hash" "Hash" []) }, { name := "mgfHash", ty := (.named "hash" "Hash" []) }, { name := "priv", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyRSA" [])) }, { name := "ciphertext", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "label", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:77:6" })
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): DecryptRSAPKCS1" "notboring.go:80:1")
+  (.func {
+  name := "DecryptRSAPKCS1"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "priv", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyRSA" [])) }, { name := "ciphertext", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:80:6" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): DecryptRSANoPadding" "notboring.go:83:1")
+  (.func {
+  name := "DecryptRSANoPadding"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "priv", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyRSA" [])) }, { name := "ciphertext", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:83:6" })
 
 def decl34 : Decl :=
-  (.unsupported "not translated (goose config): EncryptRSAOAEP" "notboring.go:86:1")
+  (.func {
+  name := "EncryptRSAOAEP"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "h", ty := (.named "hash" "Hash" []) }, { name := "mgfHash", ty := (.named "hash" "Hash" []) }, { name := "pub", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyRSA" [])) }, { name := "msg", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "label", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:86:6" })
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): EncryptRSAPKCS1" "notboring.go:89:1")
+  (.func {
+  name := "EncryptRSAPKCS1"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pub", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyRSA" [])) }, { name := "msg", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:89:6" })
 
 def decl36 : Decl :=
-  (.unsupported "not translated (goose config): EncryptRSANoPadding" "notboring.go:92:1")
+  (.func {
+  name := "EncryptRSANoPadding"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pub", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyRSA" [])) }, { name := "msg", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:92:6" })
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): GenerateKeyRSA" "notboring.go:95:1")
+  (.func {
+  name := "GenerateKeyRSA"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "bits", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "N", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "E", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "D", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "P", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "Q", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "Dp", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "Dq", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "Qinv", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:95:6" })
 
 def decl38 : Decl :=
-  (.unsupported "not translated (goose config): NewPrivateKeyRSA" "notboring.go:98:1")
+  (.func {
+  name := "NewPrivateKeyRSA"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "N", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "E", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "D", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "P", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "Q", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "Dp", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "Dq", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "Qinv", ty := (.named "crypto/internal/boring" "BigInt" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyRSA" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:98:6" })
 
 def decl39 : Decl :=
-  (.unsupported "not translated (goose config): NewPublicKeyRSA" "notboring.go:101:1")
+  (.func {
+  name := "NewPublicKeyRSA"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "N", ty := (.named "crypto/internal/boring" "BigInt" []) }, { name := "E", ty := (.named "crypto/internal/boring" "BigInt" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyRSA" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:101:6" })
 
 def decl40 : Decl :=
-  (.unsupported "not translated (goose config): SignRSAPKCS1v15" "notboring.go:102:1")
+  (.func {
+  name := "SignRSAPKCS1v15"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "priv", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyRSA" [])) }, { name := "h", ty := (.named "crypto" "Hash" []) }, { name := "hashed", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:102:6" })
 
 def decl41 : Decl :=
-  (.unsupported "not translated (goose config): SignRSAPSS" "notboring.go:105:1")
+  (.func {
+  name := "SignRSAPSS"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "priv", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyRSA" [])) }, { name := "h", ty := (.named "crypto" "Hash" []) }, { name := "hashed", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "saltLen", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:105:6" })
 
 def decl42 : Decl :=
-  (.unsupported "not translated (goose config): VerifyRSAPKCS1v15" "notboring.go:108:1")
+  (.func {
+  name := "VerifyRSAPKCS1v15"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pub", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyRSA" [])) }, { name := "h", ty := (.named "crypto" "Hash" []) }, { name := "hashed", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "sig", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:108:6" })
 
 def decl43 : Decl :=
-  (.unsupported "not translated (goose config): VerifyRSAPSS" "notboring.go:111:1")
+  (.func {
+  name := "VerifyRSAPSS"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pub", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyRSA" [])) }, { name := "h", ty := (.named "crypto" "Hash" []) }, { name := "hashed", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "sig", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "saltLen", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:111:6" })
 
 def decl44 : Decl :=
-  (.unsupported "type declaration" "notboring.go:115:1")
+  (.types [{ name := "PublicKeyECDH", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Bytes", id := "Bytes", index := [0], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "PublicKeyECDH", origin := "PublicKeyECDH.Bytes" }], pos := "notboring.go:115:6" }])
 
 def decl45 : Decl :=
-  (.unsupported "type declaration" "notboring.go:116:1")
+  (.types [{ name := "PrivateKeyECDH", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "PublicKey", id := "PublicKey", index := [0], sig := (.func [] false [(.pointer (.named "crypto/internal/boring" "PublicKeyECDH" [])), (.named "" "error" [])]), recvPtr := true, recvName := "PrivateKeyECDH", origin := "PrivateKeyECDH.PublicKey" }], pos := "notboring.go:116:6" }])
 
 def decl46 : Decl :=
-  (.unsupported "not translated (goose config): ECDH" "notboring.go:118:1")
+  (.func {
+  name := "ECDH"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyECDH" [])) }, { name := "_", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyECDH" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:118:6" })
 
 def decl47 : Decl :=
-  (.unsupported "not translated (goose config): GenerateKeyECDH" "notboring.go:119:1")
+  (.func {
+  name := "GenerateKeyECDH"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyECDH" [])) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:119:6" })
 
 def decl48 : Decl :=
-  (.unsupported "not translated (goose config): NewPrivateKeyECDH" "notboring.go:120:1")
+  (.func {
+  name := "NewPrivateKeyECDH"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyECDH" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:120:6" })
 
 def decl49 : Decl :=
-  (.unsupported "not translated (goose config): NewPublicKeyECDH" "notboring.go:121:1")
+  (.func {
+  name := "NewPublicKeyECDH"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyECDH" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:121:6" })
 
 def decl50 : Decl :=
-  (.unsupported "not translated (goose config): Bytes" "notboring.go:122:1")
+  (.func {
+  name := "Bytes"
+  recv := (some { name := "_", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyECDH" [])), typeName := "PublicKeyECDH" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:122:23" })
 
 def decl51 : Decl :=
-  (.unsupported "not translated (goose config): PublicKey" "notboring.go:123:1")
+  (.func {
+  name := "PublicKey"
+  recv := (some { name := "_", ty := (.pointer (.named "crypto/internal/boring" "PrivateKeyECDH" [])), typeName := "PrivateKeyECDH" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "crypto/internal/boring" "PublicKeyECDH" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "notboring.go:123:24" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "hash", name := "Hash", typeParams := [], underlying := (.interface [(.mk "BlockSize" "" (.func [] false [(.basic .int)])), (.mk "Reset" "" (.func [] false [])), (.mk "Size" "" (.func [] false [(.basic .int)])), (.mk "Sum" "" (.func [(.slice (.basic .uint8))] false [(.slice (.basic .uint8))])), (.mk "Write" "" (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]))] []) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "crypto/internal/boring", name := "randReader", typeParams := [], underlying := (.basic .int) },
+  { pkg := "hash", name := "Hash", typeParams := [], underlying := (.interface [(.mk "BlockSize" "" (.func [] false [(.basic .int)])), (.mk "Reset" "" (.func [] false [])), (.mk "Size" "" (.func [] false [(.basic .int)])), (.mk "Sum" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))])), (.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "crypto/cipher", name := "Block", typeParams := [], underlying := (.interface [(.mk "BlockSize" "" (.func [] false [(.basic .int)])), (.mk "Decrypt" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [])), (.mk "Encrypt" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false []))] []) },
+  { pkg := "crypto/cipher", name := "AEAD", typeParams := [], underlying := (.interface [(.mk "NonceSize" "" (.func [] false [(.basic .int)])), (.mk "Open" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])])), (.mk "Overhead" "" (.func [] false [(.basic .int)])), (.mk "Seal" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]))] []) },
+  { pkg := "crypto/internal/boring", name := "BigInt", typeParams := [], underlying := (.slice (.basic .uint)) },
+  { pkg := "crypto/internal/boring", name := "PrivateKeyECDSA", typeParams := [], underlying := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}") },
+  { pkg := "crypto/internal/boring", name := "PublicKeyECDSA", typeParams := [], underlying := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}") },
+  { pkg := "crypto/internal/boring", name := "PrivateKeyRSA", typeParams := [], underlying := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}") },
+  { pkg := "crypto/internal/boring", name := "PublicKeyRSA", typeParams := [], underlying := (.struct [(.mk "_" (.basic .int) false "")] "struct{_ int}") },
+  { pkg := "crypto", name := "Hash", typeParams := [], underlying := (.basic .uint) },
+  { pkg := "crypto/internal/boring", name := "PublicKeyECDH", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "crypto/internal/boring", name := "PrivateKeyECDH", typeParams := [], underlying := (.struct [] "struct{}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["Enabled", "available", "Unreachable", "NewSHA1", "SHA1"], imports := ["!*", "crypto/internal/boring/sig", "hash"], trusted := [], skip := [], extraTranslated := ["BigInt", "randReader", "PublicKeyECDSA", "PrivateKeyECDSA", "PublicKeyRSA", "PrivateKeyRSA", "PublicKeyECDH", "PrivateKeyECDH"], bootstrap := none }
 
 def pkg : Package where
   path := "crypto/internal/boring"
@@ -209,5 +690,8 @@ def pkg : Package where
   imports := [{ path := "crypto", name := "crypto" }, { path := "crypto/cipher", name := "cipher" }, { path := "crypto/internal/boring/sig", name := "sig" }, { path := "hash", name := "hash" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.crypto.internal.boring

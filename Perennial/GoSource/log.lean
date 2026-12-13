@@ -14,10 +14,10 @@ namespace Perennial.GoSource.log
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "const declaration" "log.go:42:1")
+  (.consts [{ names := [{ name := "Ldate", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "the date in the local time zone: 2009/01/23" }, { names := [{ name := "Ltime", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "the time in the local time zone: 01:23:23" }, { names := [{ name := "Lmicroseconds", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "microsecond resolution: 01:23:23.123123.  assumes Ltime." }, { names := [{ name := "Llongfile", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "full file name and line number: /a/b/c/d.go:23" }, { names := [{ name := "Lshortfile", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "final file name element and line number: d.go:23. overrides Llongfile" }, { names := [{ name := "LUTC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "if Ldate or Ltime is set, use UTC rather than the local time zone" }, { names := [{ name := "Lmsgprefix", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "move the \"prefix\" from the beginning of the line to before the message" }, { names := [{ name := "LstdFlags", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "initial values for the standard logger" }])
 
 def decl1 : Decl :=
-  (.unsupported "type declaration" "log.go:57:1")
+  (.types [{ name := "Logger", isAlias := false, typeParams := [], defn := (.struct [(.mk "outMu" (.named "sync" "Mutex" []) false ""), (.mk "out" (.named "io" "Writer" []) false ""), (.mk "prefix" (.named "sync/atomic" "Pointer" [(.basic .string)]) false ""), (.mk "flag" (.named "sync/atomic" "Int32" []) false ""), (.mk "isDiscard" (.named "sync/atomic" "Bool" []) false "")] "struct{outMu sync.Mutex; out io.Writer; prefix sync/atomic.Pointer[string]; flag sync/atomic.Int32; isDiscard sync/atomic.Bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Fatal", id := "Fatal", index := [6], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Fatal" }, { name := "Fatalf", id := "Fatalf", index := [7], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Fatalf" }, { name := "Fatalln", id := "Fatalln", index := [8], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Fatalln" }, { name := "Flags", id := "Flags", index := [12], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Logger", origin := "Logger.Flags" }, { name := "Output", id := "Output", index := [1], sig := (.func [(.basic .int), (.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "Logger", origin := "Logger.Output" }, { name := "Panic", id := "Panic", index := [9], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Panic" }, { name := "Panicf", id := "Panicf", index := [10], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Panicf" }, { name := "Panicln", id := "Panicln", index := [11], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Panicln" }, { name := "Prefix", id := "Prefix", index := [14], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Logger", origin := "Logger.Prefix" }, { name := "Print", id := "Print", index := [3], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Print" }, { name := "Printf", id := "Printf", index := [4], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Printf" }, { name := "Println", id := "Println", index := [5], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "Logger", origin := "Logger.Println" }, { name := "SetFlags", id := "SetFlags", index := [13], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "Logger", origin := "Logger.SetFlags" }, { name := "SetOutput", id := "SetOutput", index := [0], sig := (.func [(.named "io" "Writer" [])] false []), recvPtr := true, recvName := "Logger", origin := "Logger.SetOutput" }, { name := "SetPrefix", id := "SetPrefix", index := [15], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "Logger", origin := "Logger.SetPrefix" }, { name := "Writer", id := "Writer", index := [16], sig := (.func [] false [(.named "io" "Writer" [])]), recvPtr := true, recvName := "Logger", origin := "Logger.Writer" }, { name := "output", id := "log.output", index := [2], sig := (.func [(.basic .uintptr), (.basic .int), (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))])] false [(.named "" "error" [])]), recvPtr := true, recvName := "Logger", origin := "Logger.output" }], pos := "log.go:57:6" }])
 
 def decl2 : Decl :=
   (.func {
@@ -34,7 +34,10 @@ def decl2 : Decl :=
 (.expr (.call (.fieldSel (.ident "l" (.localVar false 0) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "SetPrefix" { kind := .methodVal, recv := (.pointer (.named "log" "Logger" [])), index := [15], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Logger" } { ty := (.func [(.basic .string)] false []), mode := .value }) [(.ident "prefix" (.localVar false 2) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.fieldSel (.ident "l" (.localVar false 0) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "SetFlags" { kind := .methodVal, recv := (.pointer (.named "log" "Logger" [])), index := [13], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Logger" } { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "flag" (.localVar false 3) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "l" (.localVar false 0) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable })])])
-  pos := "log.go:71:1" })
+  localTypes := []
+  hasBody := true
+  doc := "New creates a new [Logger]. The out variable sets the\ndestination to which log data will be written.\nThe prefix appears at the beginning of each generated log line, or\nafter the log header if the [Lmsgprefix] flag is provided.\nThe flag argument defines the logging properties."
+  pos := "log.go:71:6" })
 
 def decl3 : Decl :=
   (.func {
@@ -50,67 +53,286 @@ def decl3 : Decl :=
 (.dfr (.call (.fieldSel (.fieldSel (.ident "l" (.localVar false 4) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "outMu" { kind := .fieldVal, recv := (.pointer (.named "log" "Logger" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.assign [(.fieldSel (.ident "l" (.localVar false 4) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "out" { kind := .fieldVal, recv := (.pointer (.named "log" "Logger" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "io" "Writer" []), mode := .variable })] [(.ident "w" (.localVar false 5) { ty := (.named "io" "Writer" []), mode := .variable })]),
 (.expr (.call (.fieldSel (.fieldSel (.ident "l" (.localVar false 4) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "isDiscard" { kind := .fieldVal, recv := (.pointer (.named "log" "Logger" [])), index := [4], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Bool" []), mode := .variable }) "Store" { kind := .methodVal, recv := (.named "sync/atomic" "Bool" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.basic .bool)] false []), mode := .value }) [(.binary .eql (.ident "w" (.localVar false 5) { ty := (.named "io" "Writer" []), mode := .variable }) (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "Discard" (.pkgVar "io") { ty := (.named "io" "Writer" []), mode := .variable }) true true { ty := (.basic .bool), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "log.go:80:1" })
+  localTypes := []
+  hasBody := true
+  doc := "SetOutput sets the output destination for the logger."
+  pos := "log.go:80:18" })
 
 def decl4 : Decl :=
-  (.unsupported "var declaration" "log.go:87:1")
+  (.vars [{ names := [{ name := "std", ty := (.pointer (.named "log" "Logger" [])), blankName := "_@log.go:87" }], hasValues := true, source := "var std = New(os.Stderr, \"\", LstdFlags)", declaresTypes := false }])
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Default" "log.go:90:1")
+  (.func {
+  name := "Default"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "log" "Logger" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Default returns the standard logger used by the package-level output functions."
+  pos := "log.go:90:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): itoa" "log.go:93:1")
+  (.func {
+  name := "itoa"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))) }, { name := "i", ty := (.basic .int) }, { name := "wid", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Cheap integer to fixed-width decimal ASCII. Give a negative width to avoid zero-padding."
+  pos := "log.go:93:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): formatHeader" "log.go:114:1")
+  (.func {
+  name := "formatHeader"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))) }, { name := "t", ty := (.named "time" "Time" []) }, { name := "prefix", ty := (.basic .string) }, { name := "flag", ty := (.basic .int) }, { name := "file", ty := (.basic .string) }, { name := "line", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "formatHeader writes log header to buf in following order:\n  - l.prefix (if it's not blank and Lmsgprefix is unset),\n  - date and/or time (if corresponding flags are provided),\n  - file and line number (if corresponding flags are provided),\n  - l.prefix (if it's not blank and Lmsgprefix is set)."
+  pos := "log.go:114:6" })
 
 def decl8 : Decl :=
-  (.unsupported "var declaration" "log.go:166:1")
+  (.vars [{ names := [{ name := "bufferPool", ty := (.named "sync" "Pool" []), blankName := "_@log.go:166" }], hasValues := true, source := "var bufferPool = sync.Pool{New: func() any { return new([]byte) }}", declaresTypes := false }])
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): getBuffer" "log.go:168:1")
+  (.func {
+  name := "getBuffer"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "log.go:168:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): putBuffer" "log.go:174:1")
+  (.func {
+  name := "putBuffer"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "log.go:174:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): Output" "log.go:193:1")
+  (.func {
+  name := "Output"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "calldepth", ty := (.basic .int) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Output writes the output for a logging event. The string s contains\nthe text to print after the prefix specified by the flags of the\nLogger. A newline is appended if the last character of s is not\nalready a newline. Calldepth is used to recover the PC and is\nprovided for generality, although at the moment on all pre-defined\npaths it will be 2."
+  pos := "log.go:193:18" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): output" "log.go:201:1")
+  (.func {
+  name := "output"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "pc", ty := (.basic .uintptr) }, { name := "calldepth", ty := (.basic .int) }, { name := "appendOutput", ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "output can take either a calldepth or a pc to get source line information.\nIt uses the pc if it is non-zero."
+  pos := "log.go:201:18" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): init" "log.go:248:1")
+  (.func {
+  name := "init.0"
+  recv := none
+  isInit := true
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "log.go:248:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): Print" "log.go:258:1")
+  (.func {
+  name := "Print"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Print calls l.Output to print to the logger.\nArguments are handled in the manner of [fmt.Print]."
+  pos := "log.go:258:18" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): Printf" "log.go:266:1")
+  (.func {
+  name := "Printf"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Printf calls l.Output to print to the logger.\nArguments are handled in the manner of [fmt.Printf]."
+  pos := "log.go:266:18" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): Println" "log.go:274:1")
+  (.func {
+  name := "Println"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Println calls l.Output to print to the logger.\nArguments are handled in the manner of [fmt.Println]."
+  pos := "log.go:274:18" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): Fatal" "log.go:281:1")
+  (.func {
+  name := "Fatal"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fatal is equivalent to l.Print() followed by a call to [os.Exit](1)."
+  pos := "log.go:281:18" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): Fatalf" "log.go:289:1")
+  (.func {
+  name := "Fatalf"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fatalf is equivalent to l.Printf() followed by a call to [os.Exit](1)."
+  pos := "log.go:289:18" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): Fatalln" "log.go:297:1")
+  (.func {
+  name := "Fatalln"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fatalln is equivalent to l.Println() followed by a call to [os.Exit](1)."
+  pos := "log.go:297:18" })
 
 def decl20 : Decl :=
-  (.unsupported "not translated (goose config): Panic" "log.go:305:1")
+  (.func {
+  name := "Panic"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Panic is equivalent to l.Print() followed by a call to panic()."
+  pos := "log.go:305:18" })
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): Panicf" "log.go:314:1")
+  (.func {
+  name := "Panicf"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Panicf is equivalent to l.Printf() followed by a call to panic()."
+  pos := "log.go:314:18" })
 
 def decl22 : Decl :=
-  (.unsupported "not translated (goose config): Panicln" "log.go:323:1")
+  (.func {
+  name := "Panicln"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Panicln is equivalent to l.Println() followed by a call to panic()."
+  pos := "log.go:323:18" })
 
 def decl23 : Decl :=
-  (.unsupported "not translated (goose config): Flags" "log.go:333:1")
+  (.func {
+  name := "Flags"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Flags returns the output flags for the logger.\nThe flag bits are [Ldate], [Ltime], and so on."
+  pos := "log.go:333:18" })
 
 def decl24 : Decl :=
   (.func {
@@ -123,10 +345,25 @@ def decl24 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.fieldSel (.fieldSel (.ident "l" (.localVar false 7) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "flag" { kind := .fieldVal, recv := (.pointer (.named "log" "Logger" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Int32" []), mode := .variable }) "Store" { kind := .methodVal, recv := (.named "sync/atomic" "Int32" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.basic .int32)] false []), mode := .value }) [(.call (.typeExpr { ty := (.basic .int32), mode := .typexpr }) [(.ident "flag" (.localVar false 6) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .int32), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "log.go:339:1" })
+  localTypes := []
+  hasBody := true
+  doc := "SetFlags sets the output flags for the logger.\nThe flag bits are [Ldate], [Ltime], and so on."
+  pos := "log.go:339:18" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): Prefix" "log.go:344:1")
+  (.func {
+  name := "Prefix"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Prefix returns the output prefix for the logger."
+  pos := "log.go:344:18" })
 
 def decl26 : Decl :=
   (.func {
@@ -139,70 +376,288 @@ def decl26 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.fieldSel (.fieldSel (.ident "l" (.localVar false 9) { ty := (.pointer (.named "log" "Logger" [])), mode := .variable }) "prefix" { kind := .fieldVal, recv := (.pointer (.named "log" "Logger" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Pointer" [(.basic .string)]), mode := .variable }) "Store" { kind := .methodVal, recv := (.named "sync/atomic" "Pointer" [(.basic .string)]), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.pointer (.basic .string))] false []), mode := .value }) [(.unary .addr (.ident "prefix" (.localVar false 8) { ty := (.basic .string), mode := .variable }) { ty := (.pointer (.basic .string)), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "log.go:352:1" })
+  localTypes := []
+  hasBody := true
+  doc := "SetPrefix sets the output prefix for the logger."
+  pos := "log.go:352:18" })
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): Writer" "log.go:357:1")
+  (.func {
+  name := "Writer"
+  recv := (some { name := "l", ty := (.pointer (.named "log" "Logger" [])), typeName := "Logger" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "io" "Writer" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Writer returns the output destination for the logger."
+  pos := "log.go:357:18" })
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): SetOutput" "log.go:364:1")
+  (.func {
+  name := "SetOutput"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetOutput sets the output destination for the standard logger."
+  pos := "log.go:364:6" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): Flags" "log.go:370:1")
+  (.func {
+  name := "Flags"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Flags returns the output flags for the standard logger.\nThe flag bits are [Ldate], [Ltime], and so on."
+  pos := "log.go:370:6" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): SetFlags" "log.go:376:1")
+  (.func {
+  name := "SetFlags"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "flag", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetFlags sets the output flags for the standard logger.\nThe flag bits are [Ldate], [Ltime], and so on."
+  pos := "log.go:376:6" })
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): Prefix" "log.go:381:1")
+  (.func {
+  name := "Prefix"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Prefix returns the output prefix for the standard logger."
+  pos := "log.go:381:6" })
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): SetPrefix" "log.go:386:1")
+  (.func {
+  name := "SetPrefix"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "prefix", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetPrefix sets the output prefix for the standard logger."
+  pos := "log.go:386:6" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): Writer" "log.go:391:1")
+  (.func {
+  name := "Writer"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "io" "Writer" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Writer returns the output destination for the standard logger."
+  pos := "log.go:391:6" })
 
 def decl34 : Decl :=
-  (.unsupported "not translated (goose config): Print" "log.go:399:1")
+  (.func {
+  name := "Print"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Print calls Output to print to the standard logger.\nArguments are handled in the manner of [fmt.Print]."
+  pos := "log.go:399:6" })
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): Printf" "log.go:407:1")
+  (.func {
+  name := "Printf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Printf calls Output to print to the standard logger.\nArguments are handled in the manner of [fmt.Printf]."
+  pos := "log.go:407:6" })
 
 def decl36 : Decl :=
-  (.unsupported "not translated (goose config): Println" "log.go:415:1")
+  (.func {
+  name := "Println"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Println calls Output to print to the standard logger.\nArguments are handled in the manner of [fmt.Println]."
+  pos := "log.go:415:6" })
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): Fatal" "log.go:422:1")
+  (.func {
+  name := "Fatal"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fatal is equivalent to [Print] followed by a call to [os.Exit](1)."
+  pos := "log.go:422:6" })
 
 def decl38 : Decl :=
-  (.unsupported "not translated (goose config): Fatalf" "log.go:430:1")
+  (.func {
+  name := "Fatalf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fatalf is equivalent to [Printf] followed by a call to [os.Exit](1)."
+  pos := "log.go:430:6" })
 
 def decl39 : Decl :=
-  (.unsupported "not translated (goose config): Fatalln" "log.go:438:1")
+  (.func {
+  name := "Fatalln"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fatalln is equivalent to [Println] followed by a call to [os.Exit](1)."
+  pos := "log.go:438:6" })
 
 def decl40 : Decl :=
-  (.unsupported "not translated (goose config): Panic" "log.go:446:1")
+  (.func {
+  name := "Panic"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Panic is equivalent to [Print] followed by a call to panic()."
+  pos := "log.go:446:6" })
 
 def decl41 : Decl :=
-  (.unsupported "not translated (goose config): Panicf" "log.go:455:1")
+  (.func {
+  name := "Panicf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "format", ty := (.basic .string) }, { name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Panicf is equivalent to [Printf] followed by a call to panic()."
+  pos := "log.go:455:6" })
 
 def decl42 : Decl :=
-  (.unsupported "not translated (goose config): Panicln" "log.go:464:1")
+  (.func {
+  name := "Panicln"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Panicln is equivalent to [Println] followed by a call to panic()."
+  pos := "log.go:464:6" })
 
 def decl43 : Decl :=
-  (.unsupported "not translated (goose config): Output" "log.go:479:1")
+  (.func {
+  name := "Output"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "calldepth", ty := (.basic .int) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Output writes the output for a logging event. The string s contains\nthe text to print after the prefix specified by the flags of the\nLogger. A newline is appended if the last character of s is not\nalready a newline. Calldepth is the count of the number of\nframes to skip when computing the file name and line number\nif [Llongfile] or [Lshortfile] is set; a value of 1 will print the details\nfor the caller of Output."
+  pos := "log.go:479:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "log", name := "Logger", typeParams := [], underlying := (.struct [(.mk "outMu" (.named "sync" "Mutex" []) false ""), (.mk "out" (.named "io" "Writer" []) false ""), (.mk "prefix" (.named "sync/atomic" "Pointer" [(.basic .string)]) false ""), (.mk "flag" (.named "sync/atomic" "Int32" []) false ""), (.mk "isDiscard" (.named "sync/atomic" "Bool" []) false "")]) },
-  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]))] []) },
-  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")]) },
-  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")]) },
-  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")]) },
-  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")]) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) },
-  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) },
-  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct []) }]
+  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
+  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")] "struct{_ sync/atomic.noCopy; v int32}") },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "log", name := "Logger", typeParams := [], underlying := (.struct [(.mk "outMu" (.named "sync" "Mutex" []) false ""), (.mk "out" (.named "io" "Writer" []) false ""), (.mk "prefix" (.named "sync/atomic" "Pointer" [(.basic .string)]) false ""), (.mk "flag" (.named "sync/atomic" "Int32" []) false ""), (.mk "isDiscard" (.named "sync/atomic" "Bool" []) false "")] "struct{outMu sync.Mutex; out io.Writer; prefix sync/atomic.Pointer[string]; flag sync/atomic.Int32; isDiscard sync/atomic.Bool}") },
+  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
+  { pkg := "sync", name := "Pool", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "local" (.basic .unsafePointer) false ""), (.mk "localSize" (.basic .uintptr) false ""), (.mk "victim" (.basic .unsafePointer) false ""), (.mk "victimSize" (.basic .uintptr) false ""), (.mk "New" (.func [] false [(.alias "" "any" [] (.interface [] []))]) false "")] "struct{noCopy sync.noCopy; local unsafe.Pointer; localSize uintptr; victim unsafe.Pointer; victimSize uintptr; New func() any}") },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")] "struct{name string; zone []time.zone; tx []time.zoneTrans; extend string; cacheStart int64; cacheEnd int64; cacheZone *time.zone}") },
+  { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")] "struct{name string; offset int; isDST bool}") },
+  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")] "struct{when int64; index uint8; isstd bool; isutc bool}") }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "std", ty := (.pointer (.named "log" "Logger" [])), blankName := "_@log.go:87" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "log" "Logger" [])), mode := .value }) }, { lhs := [{ name := "bufferPool", ty := (.named "sync" "Pool" []), blankName := "_@log.go:166" }], rhs := (.compositeLit true [(.kv (.ident "New" .field { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .novalue }) (.funcLit [] [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }] [
+(.ret [(.call (.ident "new" (.builtin "new") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.pointer (.slice (.alias "" "byte" [] (.basic .uint8))))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr })] false { ty := (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))), mode := .value })])] { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .value }))] { ty := (.named "sync" "Pool" []), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["Ldate", "Ltime", "LstdFlags", "bufferPool", "New", "Logger.SetOutput", "Logger.SetPrefix", "Logger.SetFlags"], imports := ["!*", "sync", "sync/atomic", "io"], trusted := ["Printf", "Println", "std", "init.0"], skip := [], extraTranslated := ["Logger"], bootstrap := none }
 
 def pkg : Package where
   path := "log"
@@ -210,5 +665,8 @@ def pkg : Package where
   imports := [{ path := "fmt", name := "fmt" }, { path := "io", name := "io" }, { path := "log/internal", name := "internal" }, { path := "os", name := "os" }, { path := "runtime", name := "runtime" }, { path := "sync", name := "sync" }, { path := "sync/atomic", name := "atomic" }, { path := "time", name := "time" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.log

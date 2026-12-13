@@ -14,52 +14,218 @@ namespace Perennial.GoSource.github_com.goose_lang.primitive
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): RandomUint64" "prims.go:15:1")
+  (.func {
+  name := "RandomUint64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RandomUint64 returns a random uint64 using the global seed."
+  pos := "prims.go:15:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): UInt64ToString" "prims.go:22:1")
+  (.func {
+  name := "UInt64ToString"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UInt64ToString formats a number as a string.\n\nAssumed to be pure and injective in the Coq model."
+  pos := "prims.go:22:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): Linearize" "prims.go:31:1")
+  (.func {
+  name := "Linearize"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Linearize does nothing.\n\nTranslates to an atomic step that supports opening invariants conveniently for\nthe sake of executing a simulation fancy update at the linearization point of\na procedure."
+  pos := "prims.go:31:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): Assume" "prims.go:37:1")
+  (.func {
+  name := "Assume"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.basic .bool) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Assume lets the proof assume that `c` is true.\n\nIn Go, if the assumption is violated this function will panic, whereas in the\nGooseLang model it will loop infinitely."
+  pos := "prims.go:37:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): Assert" "prims.go:50:1")
+  (.func {
+  name := "Assert"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.basic .bool) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Assert induces a proof obligation that `c` is true.\n\nThe Go implementation will panic (quit the process in a controlled manner) if\n`c` is not true. In GooseLang, it will make the machine stuck, i.e., cause UB.\n\nUsing `panic()` directly is preferred (which is also modeled as the machine\ngetting stuck), unless the extra control flow is unsupported."
+  pos := "prims.go:50:6" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Exit" "prims.go:59:1")
+  (.func {
+  name := "Exit"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .uint64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Exit terminates the program with the given exit code.\n\nModeled as an infinite loop since no more steps will be taken."
+  pos := "prims.go:59:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): TimeNow" "prims.go:64:1")
+  (.func {
+  name := "TimeNow"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TimeNow returns the current time in nanoseconds."
+  pos := "prims.go:64:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): Sleep" "prims.go:71:1")
+  (.func {
+  name := "Sleep"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ns", ty := (.basic .uint64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sleep waits for ns nanoseconds.\n\nModeled as a no-op."
+  pos := "prims.go:71:6" })
 
 def decl8 : Decl :=
-  (.unsupported "type declaration" "prims.go:80:1")
+  (.types [{ name := "Mutex", isAlias := false, typeParams := [], defn := (.struct [(.mk "m" (.named "sync" "Mutex" []) false "")] "struct{m sync.Mutex}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Lock", id := "Lock", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "Mutex", origin := "Mutex.Lock" }, { name := "Unlock", id := "Unlock", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "Mutex", origin := "Mutex.Unlock" }], pos := "prims.go:80:6" }])
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): Lock" "prims.go:85:1")
+  (.func {
+  name := "Lock"
+  recv := (some { name := "m", ty := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), typeName := "Mutex" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Lock locks m"
+  pos := "prims.go:85:17" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): Unlock" "prims.go:90:1")
+  (.func {
+  name := "Unlock"
+  recv := (some { name := "m", ty := (.pointer (.named "github.com/goose-lang/primitive" "Mutex" [])), typeName := "Mutex" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Unlock unlocks m (which should be held)"
+  pos := "prims.go:90:17" })
 
 def decl11 : Decl :=
-  (.unsupported "type declaration" "proph.go:3:1")
+  (.types [{ name := "ProphId", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "ResolveBool", id := "ResolveBool", index := [0], sig := (.func [(.basic .bool)] false []), recvPtr := false, recvName := "ProphId", origin := "ProphId.ResolveBool" }, { name := "ResolveU64", id := "ResolveU64", index := [1], sig := (.func [(.basic .uint64)] false []), recvPtr := false, recvName := "ProphId", origin := "ProphId.ResolveU64" }], ptrMethodSet := [{ name := "ResolveBool", id := "ResolveBool", index := [0], sig := (.func [(.basic .bool)] false []), recvPtr := false, recvName := "ProphId", origin := "ProphId.ResolveBool" }, { name := "ResolveU64", id := "ResolveU64", index := [1], sig := (.func [(.basic .uint64)] false []), recvPtr := false, recvName := "ProphId", origin := "ProphId.ResolveU64" }], pos := "proph.go:3:6" }])
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): NewProph" "proph.go:5:1")
+  (.func {
+  name := "NewProph"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "github.com/goose-lang/primitive" "ProphId" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "proph.go:5:6" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): ResolveBool" "proph.go:9:1")
+  (.func {
+  name := "ResolveBool"
+  recv := (some { name := "p", ty := (.named "github.com/goose-lang/primitive" "ProphId" []), typeName := "ProphId" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.basic .bool) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "proph.go:9:18" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): ResolveU64" "proph.go:10:1")
+  (.func {
+  name := "ResolveU64"
+  recv := (some { name := "p", ty := (.named "github.com/goose-lang/primitive" "ProphId" []), typeName := "ProphId" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .uint64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "proph.go:10:18" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "github.com/goose-lang/primitive", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "m" (.named "sync" "Mutex" []) false "")] "struct{m sync.Mutex}") },
+  { pkg := "github.com/goose-lang/primitive", name := "ProphId", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*"], imports := ["!*"], trusted := ["Assume", "RandomUint64", "Mutex*", "ProphId", "NewProph", "ProphId.ResolveBool", "ProphId.ResolveU64"], skip := [], extraTranslated := [], bootstrap := (some []) }
 
 def pkg : Package where
   path := "github.com/goose-lang/primitive"
@@ -67,5 +233,8 @@ def pkg : Package where
   imports := [{ path := "fmt", name := "fmt" }, { path := "math/rand", name := "rand" }, { path := "os", name := "os" }, { path := "sync", name := "sync" }, { path := "time", name := "time" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.goose_lang.primitive

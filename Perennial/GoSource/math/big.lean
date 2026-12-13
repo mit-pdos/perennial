@@ -17,403 +17,1711 @@ def decl0 : Decl :=
   (.unsupported "function _" "accuracy_string.go:7:1")
 
 def decl1 : Decl :=
-  (.unsupported "const declaration" "accuracy_string.go:16:1")
+  (.consts [{ names := [{ name := "_Accuracy_name", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [66, 101, 108, 111, 119, 69, 120, 97, 99, 116, 65, 98, 111, 118, 101]) } }], comment := "" }])
 
 def decl2 : Decl :=
-  (.unsupported "var declaration" "accuracy_string.go:18:1")
+  (.vars [{ names := [{ name := "_Accuracy_index", ty := (.array 4 (.basic .uint8)), blankName := "_@accuracy_string.go:18" }], hasValues := true, source := "var _Accuracy_index = [...]uint8{0, 5, 10, 15}", declaresTypes := false }])
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): String" "accuracy_string.go:20:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "i", ty := (.named "math/big" "Accuracy" []), typeName := "Accuracy" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "accuracy_string.go:20:19" })
 
 def decl4 : Decl :=
-  (.unsupported "type declaration" "arith.go:19:1")
+  (.types [{ name := "Word", isAlias := false, typeParams := [], defn := (.basic .uint), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "arith.go:19:6" }])
 
 def decl5 : Decl :=
-  (.unsupported "const declaration" "arith.go:21:1")
+  (.consts [{ names := [{ name := "_S", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "word size in bytes" }, { names := [{ name := "_W", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "word size in bits" }, { names := [{ name := "_B", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18446744073709551616)) } }], comment := "digit base" }, { names := [{ name := "_M", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18446744073709551615)) } }], comment := "digit mask" }])
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): mulWW" "arith.go:43:1")
+  (.func {
+  name := "mulWW"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "Word" []) }, { name := "y", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "z1", ty := (.named "math/big" "Word" []) }, { name := "z0", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "z1<<_W + z0 = x*y"
+  pos := "arith.go:43:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): mulAddWWW_g" "arith.go:49:1")
+  (.func {
+  name := "mulAddWWW_g"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "Word" []) }, { name := "y", ty := (.named "math/big" "Word" []) }, { name := "c", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "z1", ty := (.named "math/big" "Word" []) }, { name := "z0", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "z1<<_W + z0 = x*y + c"
+  pos := "arith.go:49:6" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): nlz" "arith.go:58:1")
+  (.func {
+  name := "nlz"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "nlz returns the number of leading zeros in x.\nWraps bits.LeadingZeros call for convenience."
+  pos := "arith.go:58:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): addVV_g" "arith.go:63:1")
+  (.func {
+  name := "addVV_g"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.slice (.named "math/big" "Word" [])) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "The resulting carry c is either 0 or 1."
+  pos := "arith.go:63:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): subVV_g" "arith.go:77:1")
+  (.func {
+  name := "subVV_g"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.slice (.named "math/big" "Word" [])) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "The resulting carry c is either 0 or 1."
+  pos := "arith.go:77:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): addVW" "arith.go:103:1")
+  (.func {
+  name := "addVW"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "addVW sets z = x + y, returning the final carry c.\nThe behavior is undefined if len(x) != len(z).\nIf len(z) == 0, c = y; otherwise, c is 0 or 1.\n\naddVW should be an internal detail,\nbut widely used packages access it using linkname.\nNotable members of the hall of shame include:\n  - github.com/remyoudompheng/bigfft\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "arith.go:103:6" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): addVW_ref" "arith.go:134:1")
+  (.func {
+  name := "addVW_ref"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "addVW_ref is the reference implementation for addVW, used only for testing."
+  pos := "arith.go:134:6" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): subVW" "arith.go:157:1")
+  (.func {
+  name := "subVW"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "subVW sets z = x - y, returning the final carry c.\nThe behavior is undefined if len(x) != len(z).\nIf len(z) == 0, c = y; otherwise, c is 0 or 1.\n\nsubVW should be an internal detail,\nbut widely used packages access it using linkname.\nNotable members of the hall of shame include:\n  - github.com/remyoudompheng/bigfft\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "arith.go:157:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): subVW_ref" "arith.go:188:1")
+  (.func {
+  name := "subVW_ref"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "subVW_ref is the reference implementation for subVW, used only for testing."
+  pos := "arith.go:188:6" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): lshVU_g" "arith.go:198:1")
+  (.func {
+  name := "lshVU_g"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "s", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "arith.go:198:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): rshVU_g" "arith.go:221:1")
+  (.func {
+  name := "rshVU_g"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "s", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "arith.go:221:6" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): mulAddVWW_g" "arith.go:244:1")
+  (.func {
+  name := "mulAddVWW_g"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.named "math/big" "Word" []) }, { name := "r", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "arith.go:244:6" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): addMulVVWW_g" "arith.go:255:1")
+  (.func {
+  name := "addMulVVWW_g"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.slice (.named "math/big" "Word" [])) }, { name := "m", ty := (.named "math/big" "Word" []) }, { name := "a", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "arith.go:255:6" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): divWW" "arith.go:273:1")
+  (.func {
+  name := "divWW"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x1", ty := (.named "math/big" "Word" []) }, { name := "x0", ty := (.named "math/big" "Word" []) }, { name := "y", ty := (.named "math/big" "Word" []) }, { name := "m", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "q", ty := (.named "math/big" "Word" []) }, { name := "r", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "q = ( x1 << _W + x0 - r)/y. m = floor(( _B^2 - 1 ) / d - _B). Requiring x1<y.\nAn approximate reciprocal with a reference to \"Improved Division by Invariant Integers\n(IEEE Transactions on Computers, 11 Jun. 2010)\""
+  pos := "arith.go:273:6" })
 
 def decl20 : Decl :=
-  (.unsupported "not translated (goose config): reciprocalWord" "arith.go:333:1")
+  (.func {
+  name := "reciprocalWord"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "d1", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "reciprocalWord return the reciprocal of the divisor. rec = floor(( _B^2 - 1 ) / u - _B). u = d1 << nlz(d1)."
+  pos := "arith.go:333:6" })
 
 def decl21 : Decl :=
-  (.unsupported "var declaration" "arith_amd64.go:11:1")
+  (.vars [{ names := [{ name := "hasADX", ty := (.basic .bool), blankName := "_@arith_amd64.go:11" }], hasValues := true, source := "var hasADX = cpu.X86.HasADX && cpu.X86.HasBMI2", declaresTypes := false }])
 
 def decl22 : Decl :=
-  (.unsupported "not translated (goose config): addVV" "arith_decl.go:25:1")
+  (.func {
+  name := "addVV"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.slice (.named "math/big" "Word" [])) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "addVV should be an internal detail,\nbut widely used packages access it using linkname.\nNotable members of the hall of shame include:\n  - github.com/remyoudompheng/bigfft\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "arith_decl.go:25:6" })
 
 def decl23 : Decl :=
-  (.unsupported "not translated (goose config): subVV" "arith_decl.go:37:1")
+  (.func {
+  name := "subVV"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.slice (.named "math/big" "Word" [])) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "subVV should be an internal detail,\nbut widely used packages access it using linkname.\nNotable members of the hall of shame include:\n  - github.com/remyoudompheng/bigfft\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "arith_decl.go:37:6" })
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): shlVU" "arith_decl.go:48:1")
+  (.func {
+  name := "shlVU"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "s", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "shlVU should be an internal detail (and a stale one at that),\nbut widely used packages access it using linkname.\nNotable members of the hall of shame include:\n  - github.com/remyoudompheng/bigfft\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "arith_decl.go:48:6" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): lshVU" "arith_decl.go:59:1")
+  (.func {
+  name := "lshVU"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "s", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "lshVU sets z = x<<s, returning the high bits c. 1 ≤ s ≤ _B-1."
+  pos := "arith_decl.go:59:6" })
 
 def decl26 : Decl :=
-  (.unsupported "not translated (goose config): rshVU" "arith_decl.go:64:1")
+  (.func {
+  name := "rshVU"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "s", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "rshVU sets z = x>>s, returning the low bits c. 1 ≤ s ≤ _B-1."
+  pos := "arith_decl.go:64:6" })
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): mulAddVWW" "arith_decl.go:76:1")
+  (.func {
+  name := "mulAddVWW"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "m", ty := (.named "math/big" "Word" []) }, { name := "a", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "mulAddVWW should be an internal detail,\nbut widely used packages access it using linkname.\nNotable members of the hall of shame include:\n  - github.com/remyoudompheng/bigfft\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "arith_decl.go:76:6" })
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): addMulVVW" "arith_decl.go:87:1")
+  (.func {
+  name := "addMulVVW"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "addMulVVW should be an internal detail (and a stale one at that),\nbut widely used packages access it using linkname.\nNotable members of the hall of shame include:\n  - github.com/remyoudompheng/bigfft\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "arith_decl.go:87:6" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): addMulVVWW" "arith_decl.go:94:1")
+  (.func {
+  name := "addMulVVWW"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.slice (.named "math/big" "Word" [])) }, { name := "m", ty := (.named "math/big" "Word" []) }, { name := "a", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "c", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "addMulVVWW sets z = x+y*m+a."
+  pos := "arith_decl.go:94:6" })
 
 def decl30 : Decl :=
-  (.unsupported "type declaration" "decimal.go:27:1")
+  (.types [{ name := "decimal", isAlias := false, typeParams := [], defn := (.struct [(.mk "mant" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "exp" (.basic .int) false "")] "struct{mant []byte; exp int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "String", id := "String", index := [2], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "decimal", origin := "decimal.String" }, { name := "at", id := "math/big.at", index := [0], sig := (.func [(.basic .int)] false [(.alias "" "byte" [] (.basic .uint8))]), recvPtr := true, recvName := "decimal", origin := "decimal.at" }, { name := "init", id := "math/big.init", index := [1], sig := (.func [(.named "math/big" "nat" []), (.basic .int)] false []), recvPtr := true, recvName := "decimal", origin := "decimal.init" }, { name := "round", id := "math/big.round", index := [3], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "decimal", origin := "decimal.round" }, { name := "roundDown", id := "math/big.roundDown", index := [5], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "decimal", origin := "decimal.roundDown" }, { name := "roundUp", id := "math/big.roundUp", index := [4], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "decimal", origin := "decimal.roundUp" }], pos := "decimal.go:27:6" }])
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): at" "decimal.go:33:1")
+  (.func {
+  name := "at"
+  recv := (some { name := "d", ty := (.pointer (.named "math/big" "decimal" [])), typeName := "decimal" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "byte" [] (.basic .uint8)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "at returns the i'th mantissa digit, starting with the most significant digit at 0."
+  pos := "decimal.go:33:19" })
 
 def decl32 : Decl :=
-  (.unsupported "const declaration" "decimal.go:42:1")
+  (.consts [{ names := [{ name := "maxShift", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (60)) } }], comment := "" }])
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): init" "decimal.go:55:1")
+  (.func {
+  name := "init"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "decimal" [])), typeName := "decimal" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "m", ty := (.named "math/big" "nat" []) }, { name := "shift", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Init initializes x to the decimal representation of m << shift (for\nshift >= 0), or m >> -shift (for shift < 0)."
+  pos := "decimal.go:55:19" })
 
 def decl34 : Decl :=
-  (.unsupported "not translated (goose config): rsh" "decimal.go:104:1")
+  (.func {
+  name := "rsh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "decimal" [])) }, { name := "s", ty := (.basic .uint) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "rsh implements x >> s, for s <= maxShift."
+  pos := "decimal.go:104:6" })
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): String" "decimal.go:160:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "decimal" [])), typeName := "decimal" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "decimal.go:160:19" })
 
 def decl36 : Decl :=
-  (.unsupported "not translated (goose config): appendZeros" "decimal.go:192:1")
+  (.func {
+  name := "appendZeros"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "appendZeros appends n 0 digits to buf and returns buf."
+  pos := "decimal.go:192:6" })
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): shouldRoundUp" "decimal.go:202:1")
+  (.func {
+  name := "shouldRoundUp"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "decimal" [])) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "shouldRoundUp reports if x should be rounded up\nif shortened to n digits. n must be a valid index\nfor x.mant."
+  pos := "decimal.go:202:6" })
 
 def decl38 : Decl :=
-  (.unsupported "not translated (goose config): round" "decimal.go:214:1")
+  (.func {
+  name := "round"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "decimal" [])), typeName := "decimal" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "round sets x to (at most) n mantissa digits by rounding it\nto the nearest even value with n (or fever) mantissa digits.\nIf n < 0, x remains unchanged."
+  pos := "decimal.go:214:19" })
 
 def decl39 : Decl :=
-  (.unsupported "not translated (goose config): roundUp" "decimal.go:226:1")
+  (.func {
+  name := "roundUp"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "decimal" [])), typeName := "decimal" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "decimal.go:226:19" })
 
 def decl40 : Decl :=
-  (.unsupported "not translated (goose config): roundDown" "decimal.go:251:1")
+  (.func {
+  name := "roundDown"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "decimal" [])), typeName := "decimal" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "decimal.go:251:19" })
 
 def decl41 : Decl :=
-  (.unsupported "not translated (goose config): trim" "decimal.go:261:1")
+  (.func {
+  name := "trim"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "decimal" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "trim cuts off any trailing zeros from x's mantissa;\nthey are meaningless for the value of x."
+  pos := "decimal.go:261:6" })
 
 def decl42 : Decl :=
-  (.unsupported "const declaration" "float.go:20:1")
+  (.consts [{ names := [{ name := "debugFloat", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "enable for debugging" }])
 
 def decl43 : Decl :=
-  (.unsupported "type declaration" "float.go:65:1")
+  (.types [{ name := "Float", isAlias := false, typeParams := [], defn := (.struct [(.mk "prec" (.basic .uint32) false ""), (.mk "mode" (.named "math/big" "RoundingMode" []) false ""), (.mk "acc" (.named "math/big" "Accuracy" []) false ""), (.mk "form" (.named "math/big" "form" []) false ""), (.mk "neg" (.basic .bool) false ""), (.mk "mant" (.named "math/big" "nat" []) false ""), (.mk "exp" (.basic .int32) false "")] "struct{prec uint32; mode math/big.RoundingMode; acc math/big.Accuracy; form math/big.form; neg bool; mant math/big.nat; exp int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Abs", id := "Abs", index := [31], sig := (.func [(.pointer (.named "math/big" "Float" []))] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.Abs" }, { name := "Acc", id := "Acc", index := [5], sig := (.func [] false [(.named "math/big" "Accuracy" [])]), recvPtr := true, recvName := "Float", origin := "Float.Acc" }, { name := "Add", id := "Add", index := [38], sig := (.func [(.pointer (.named "math/big" "Float" [])), (.pointer (.named "math/big" "Float" []))] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.Add" }, { name := "Append", id := "Append", index := [56], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.alias "" "byte" [] (.basic .uint8)), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Float", origin := "Float.Append" }, { name := "AppendText", id := "AppendText", index := [51], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "Float", origin := "Float.AppendText" }, { name := "Cmp", id := "Cmp", index := [42], sig := (.func [(.pointer (.named "math/big" "Float" []))] false [(.basic .int)]), recvPtr := true, recvName := "Float", origin := "Float.Cmp" }, { name := "Copy", id := "Copy", index := [24], sig := (.func [(.pointer (.named "math/big" "Float" []))] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.Copy" }, { name := "Float32", id := "Float32", index := [27], sig := (.func [] false [(.basic .float32), (.named "math/big" "Accuracy" [])]), recvPtr := true, recvName := "Float", origin := "Float.Float32" }, { name := "Float64", id := "Float64", index := [28], sig := (.func [] false [(.basic .float64), (.named "math/big" "Accuracy" [])]), recvPtr := true, recvName := "Float", origin := "Float.Float64" }, { name := "Format", id := "Format", index := [60], sig := (.func [(.named "fmt" "State" []), (.alias "" "rune" [] (.basic .int32))] false []), recvPtr := true, recvName := "Float", origin := "Float.Format" }, { name := "GobDecode", id := "GobDecode", index := [50], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Float", origin := "Float.GobDecode" }, { name := "GobEncode", id := "GobEncode", index := [49], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "Float", origin := "Float.GobEncode" }, { name := "Int", id := "Int", index := [29], sig := (.func [(.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" [])), (.named "math/big" "Accuracy" [])]), recvPtr := true, recvName := "Float", origin := "Float.Int" }, { name := "Int64", id := "Int64", index := [26], sig := (.func [] false [(.basic .int64), (.named "math/big" "Accuracy" [])]), recvPtr := true, recvName := "Float", origin := "Float.Int64" }, { name := "IsInf", id := "IsInf", index := [11], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Float", origin := "Float.IsInf" }, { name := "IsInt", id := "IsInt", index := [12], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Float", origin := "Float.IsInt" }, { name := "MantExp", id := "MantExp", index := [7], sig := (.func [(.pointer (.named "math/big" "Float" []))] false [(.basic .int)]), recvPtr := true, recvName := "Float", origin := "Float.MantExp" }, { name := "MarshalText", id := "MarshalText", index := [52], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "Float", origin := "Float.MarshalText" }, { name := "MinPrec", id := "MinPrec", index := [3], sig := (.func [] false [(.basic .uint)]), recvPtr := true, recvName := "Float", origin := "Float.MinPrec" }, { name := "Mode", id := "Mode", index := [4], sig := (.func [] false [(.named "math/big" "RoundingMode" [])]), recvPtr := true, recvName := "Float", origin := "Float.Mode" }, { name := "Mul", id := "Mul", index := [40], sig := (.func [(.pointer (.named "math/big" "Float" [])), (.pointer (.named "math/big" "Float" []))] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.Mul" }, { name := "Neg", id := "Neg", index := [32], sig := (.func [(.pointer (.named "math/big" "Float" []))] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.Neg" }, { name := "Parse", id := "Parse", index := [47], sig := (.func [(.basic .string), (.basic .int)] false [(.pointer (.named "math/big" "Float" [])), (.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "Float", origin := "Float.Parse" }, { name := "Prec", id := "Prec", index := [2], sig := (.func [] false [(.basic .uint)]), recvPtr := true, recvName := "Float", origin := "Float.Prec" }, { name := "Quo", id := "Quo", index := [41], sig := (.func [(.pointer (.named "math/big" "Float" [])), (.pointer (.named "math/big" "Float" []))] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.Quo" }, { name := "Rat", id := "Rat", index := [30], sig := (.func [(.pointer (.named "math/big" "Rat" []))] false [(.pointer (.named "math/big" "Rat" [])), (.named "math/big" "Accuracy" [])]), recvPtr := true, recvName := "Float", origin := "Float.Rat" }, { name := "Scan", id := "Scan", index := [48], sig := (.func [(.named "fmt" "ScanState" []), (.alias "" "rune" [] (.basic .int32))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Float", origin := "Float.Scan" }, { name := "Set", id := "Set", index := [23], sig := (.func [(.pointer (.named "math/big" "Float" []))] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.Set" }, { name := "SetFloat64", id := "SetFloat64", index := [19], sig := (.func [(.basic .float64)] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.SetFloat64" }, { name := "SetInf", id := "SetInf", index := [22], sig := (.func [(.basic .bool)] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.SetInf" }, { name := "SetInt", id := "SetInt", index := [20], sig := (.func [(.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.SetInt" }, { name := "SetInt64", id := "SetInt64", index := [18], sig := (.func [(.basic .int64)] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.SetInt64" }, { name := "SetMantExp", id := "SetMantExp", index := [9], sig := (.func [(.pointer (.named "math/big" "Float" [])), (.basic .int)] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.SetMantExp" }, { name := "SetMode", id := "SetMode", index := [1], sig := (.func [(.named "math/big" "RoundingMode" [])] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.SetMode" }, { name := "SetPrec", id := "SetPrec", index := [0], sig := (.func [(.basic .uint)] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.SetPrec" }, { name := "SetRat", id := "SetRat", index := [21], sig := (.func [(.pointer (.named "math/big" "Rat" []))] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.SetRat" }, { name := "SetString", id := "SetString", index := [44], sig := (.func [(.basic .string)] false [(.pointer (.named "math/big" "Float" [])), (.basic .bool)]), recvPtr := true, recvName := "Float", origin := "Float.SetString" }, { name := "SetUint64", id := "SetUint64", index := [17], sig := (.func [(.basic .uint64)] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.SetUint64" }, { name := "Sign", id := "Sign", index := [6], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Float", origin := "Float.Sign" }, { name := "Signbit", id := "Signbit", index := [10], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Float", origin := "Float.Signbit" }, { name := "Sqrt", id := "Sqrt", index := [61], sig := (.func [(.pointer (.named "math/big" "Float" []))] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.Sqrt" }, { name := "String", id := "String", index := [55], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Float", origin := "Float.String" }, { name := "Sub", id := "Sub", index := [39], sig := (.func [(.pointer (.named "math/big" "Float" [])), (.pointer (.named "math/big" "Float" []))] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.Sub" }, { name := "Text", id := "Text", index := [54], sig := (.func [(.alias "" "byte" [] (.basic .uint8)), (.basic .int)] false [(.basic .string)]), recvPtr := true, recvName := "Float", origin := "Float.Text" }, { name := "Uint64", id := "Uint64", index := [25], sig := (.func [] false [(.basic .uint64), (.named "math/big" "Accuracy" [])]), recvPtr := true, recvName := "Float", origin := "Float.Uint64" }, { name := "UnmarshalText", id := "UnmarshalText", index := [53], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Float", origin := "Float.UnmarshalText" }, { name := "fmtB", id := "math/big.fmtB", index := [57], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Float", origin := "Float.fmtB" }, { name := "fmtP", id := "math/big.fmtP", index := [59], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Float", origin := "Float.fmtP" }, { name := "fmtX", id := "math/big.fmtX", index := [58], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Float", origin := "Float.fmtX" }, { name := "ord", id := "math/big.ord", index := [43], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Float", origin := "Float.ord" }, { name := "pow5", id := "math/big.pow5", index := [46], sig := (.func [(.basic .uint64)] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.pow5" }, { name := "round", id := "math/big.round", index := [15], sig := (.func [(.basic .uint)] false []), recvPtr := true, recvName := "Float", origin := "Float.round" }, { name := "scan", id := "math/big.scan", index := [45], sig := (.func [(.named "io" "ByteScanner" []), (.basic .int)] false [(.pointer (.named "math/big" "Float" [])), (.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "Float", origin := "Float.scan" }, { name := "setBits64", id := "math/big.setBits64", index := [16], sig := (.func [(.basic .bool), (.basic .uint64)] false [(.pointer (.named "math/big" "Float" []))]), recvPtr := true, recvName := "Float", origin := "Float.setBits64" }, { name := "setExpAndRound", id := "math/big.setExpAndRound", index := [8], sig := (.func [(.basic .int64), (.basic .uint)] false []), recvPtr := true, recvName := "Float", origin := "Float.setExpAndRound" }, { name := "sqrtInverse", id := "math/big.sqrtInverse", index := [62], sig := (.func [(.pointer (.named "math/big" "Float" []))] false []), recvPtr := true, recvName := "Float", origin := "Float.sqrtInverse" }, { name := "uadd", id := "math/big.uadd", index := [33], sig := (.func [(.pointer (.named "math/big" "Float" [])), (.pointer (.named "math/big" "Float" []))] false []), recvPtr := true, recvName := "Float", origin := "Float.uadd" }, { name := "ucmp", id := "math/big.ucmp", index := [37], sig := (.func [(.pointer (.named "math/big" "Float" []))] false [(.basic .int)]), recvPtr := true, recvName := "Float", origin := "Float.ucmp" }, { name := "umul", id := "math/big.umul", index := [35], sig := (.func [(.pointer (.named "math/big" "Float" [])), (.pointer (.named "math/big" "Float" []))] false []), recvPtr := true, recvName := "Float", origin := "Float.umul" }, { name := "uquo", id := "math/big.uquo", index := [36], sig := (.func [(.pointer (.named "math/big" "Float" [])), (.pointer (.named "math/big" "Float" []))] false []), recvPtr := true, recvName := "Float", origin := "Float.uquo" }, { name := "usub", id := "math/big.usub", index := [34], sig := (.func [(.pointer (.named "math/big" "Float" [])), (.pointer (.named "math/big" "Float" []))] false []), recvPtr := true, recvName := "Float", origin := "Float.usub" }, { name := "validate", id := "math/big.validate", index := [13], sig := (.func [] false []), recvPtr := true, recvName := "Float", origin := "Float.validate" }, { name := "validate0", id := "math/big.validate0", index := [14], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Float", origin := "Float.validate0" }], pos := "float.go:65:6" }])
 
 def decl44 : Decl :=
-  (.unsupported "type declaration" "float.go:77:1")
+  (.types [{ name := "ErrNaN", isAlias := false, typeParams := [], defn := (.struct [(.mk "msg" (.basic .string) false "")] "struct{msg string}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "ErrNaN", origin := "ErrNaN.Error" }], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "ErrNaN", origin := "ErrNaN.Error" }], pos := "float.go:77:6" }])
 
 def decl45 : Decl :=
-  (.unsupported "not translated (goose config): Error" "float.go:81:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "err", ty := (.named "math/big" "ErrNaN" []), typeName := "ErrNaN" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "float.go:81:19" })
 
 def decl46 : Decl :=
-  (.unsupported "not translated (goose config): NewFloat" "float.go:88:1")
+  (.func {
+  name := "NewFloat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NewFloat allocates and returns a new [Float] set to x,\nwith precision 53 and rounding mode [ToNearestEven].\nNewFloat panics with [ErrNaN] if x is a NaN."
+  pos := "float.go:88:6" })
 
 def decl47 : Decl :=
-  (.unsupported "const declaration" "float.go:96:1")
+  (.consts [{ names := [{ name := "MaxExp", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147483647)) } }], comment := "largest supported exponent" }, { names := [{ name := "MinExp", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-2147483648)) } }], comment := "smallest supported exponent" }, { names := [{ name := "MaxPrec", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4294967295)) } }], comment := "largest (theoretically) supported precision; likely memory-limited" }])
 
 def decl48 : Decl :=
-  (.unsupported "type declaration" "float.go:120:1")
+  (.types [{ name := "form", isAlias := false, typeParams := [], defn := (.alias "" "byte" [] (.basic .uint8)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "float.go:120:6" }])
 
 def decl49 : Decl :=
-  (.unsupported "const declaration" "float.go:123:1")
+  (.consts [{ names := [{ name := "zero", info := { ty := (.named "math/big" "form" []), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "finite", info := { ty := (.named "math/big" "form" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "inf", info := { ty := (.named "math/big" "form" []), mode := .constant, val := some (.int (2)) } }], comment := "" }])
 
 def decl50 : Decl :=
-  (.unsupported "type declaration" "float.go:132:1")
+  (.types [{ name := "RoundingMode", isAlias := false, typeParams := [], defn := (.alias "" "byte" [] (.basic .uint8)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "RoundingMode", origin := "RoundingMode.String" }], ptrMethodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "RoundingMode", origin := "RoundingMode.String" }], pos := "float.go:132:6" }])
 
 def decl51 : Decl :=
-  (.unsupported "const declaration" "float.go:135:1")
+  (.consts [{ names := [{ name := "ToNearestEven", info := { ty := (.named "math/big" "RoundingMode" []), mode := .constant, val := some (.int (0)) } }], comment := "== IEEE 754-2008 roundTiesToEven" }, { names := [{ name := "ToNearestAway", info := { ty := (.named "math/big" "RoundingMode" []), mode := .constant, val := some (.int (1)) } }], comment := "== IEEE 754-2008 roundTiesToAway" }, { names := [{ name := "ToZero", info := { ty := (.named "math/big" "RoundingMode" []), mode := .constant, val := some (.int (2)) } }], comment := "== IEEE 754-2008 roundTowardZero" }, { names := [{ name := "AwayFromZero", info := { ty := (.named "math/big" "RoundingMode" []), mode := .constant, val := some (.int (3)) } }], comment := "no IEEE 754-2008 equivalent" }, { names := [{ name := "ToNegativeInf", info := { ty := (.named "math/big" "RoundingMode" []), mode := .constant, val := some (.int (4)) } }], comment := "== IEEE 754-2008 roundTowardNegative" }, { names := [{ name := "ToPositiveInf", info := { ty := (.named "math/big" "RoundingMode" []), mode := .constant, val := some (.int (5)) } }], comment := "== IEEE 754-2008 roundTowardPositive" }])
 
 def decl52 : Decl :=
-  (.unsupported "type declaration" "float.go:148:1")
+  (.types [{ name := "Accuracy", isAlias := false, typeParams := [], defn := (.basic .int8), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Accuracy", origin := "Accuracy.String" }], ptrMethodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Accuracy", origin := "Accuracy.String" }], pos := "float.go:148:6" }])
 
 def decl53 : Decl :=
-  (.unsupported "const declaration" "float.go:151:1")
+  (.consts [{ names := [{ name := "Below", info := { ty := (.named "math/big" "Accuracy" []), mode := .constant, val := some (.int (-1)) } }], comment := "" }, { names := [{ name := "Exact", info := { ty := (.named "math/big" "Accuracy" []), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "Above", info := { ty := (.named "math/big" "Accuracy" []), mode := .constant, val := some (.int (1)) } }], comment := "" }])
 
 def decl54 : Decl :=
-  (.unsupported "not translated (goose config): SetPrec" "float.go:164:1")
+  (.func {
+  name := "SetPrec"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "prec", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetPrec sets z's precision to prec and returns the (possibly) rounded\nvalue of z. Rounding occurs according to z's rounding mode if the mantissa\ncannot be represented in prec bits without loss of precision.\nSetPrec(0) maps all finite values to ±0; infinite values remain unchanged.\nIf prec > [MaxPrec], it is set to [MaxPrec]."
+  pos := "float.go:164:17" })
 
 def decl55 : Decl :=
-  (.unsupported "not translated (goose config): makeAcc" "float.go:190:1")
+  (.func {
+  name := "makeAcc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "above", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "Accuracy" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "float.go:190:6" })
 
 def decl56 : Decl :=
-  (.unsupported "not translated (goose config): SetMode" "float.go:200:1")
+  (.func {
+  name := "SetMode"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "mode", ty := (.named "math/big" "RoundingMode" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetMode sets z's rounding mode to mode and returns an exact z.\nz remains unchanged otherwise.\nz.SetMode(z.Mode()) is a cheap way to set z's accuracy to [Exact]."
+  pos := "float.go:200:17" })
 
 def decl57 : Decl :=
-  (.unsupported "not translated (goose config): Prec" "float.go:208:1")
+  (.func {
+  name := "Prec"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Prec returns the mantissa precision of x in bits.\nThe result may be 0 for |x| == 0 and |x| == Inf."
+  pos := "float.go:208:17" })
 
 def decl58 : Decl :=
-  (.unsupported "not translated (goose config): MinPrec" "float.go:215:1")
+  (.func {
+  name := "MinPrec"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MinPrec returns the minimum precision required to represent x exactly\n(i.e., the smallest prec before x.SetPrec(prec) would start rounding x).\nThe result is 0 for |x| == 0 and |x| == Inf."
+  pos := "float.go:215:17" })
 
 def decl59 : Decl :=
-  (.unsupported "not translated (goose config): Mode" "float.go:223:1")
+  (.func {
+  name := "Mode"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "RoundingMode" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Mode returns the rounding mode of x."
+  pos := "float.go:223:17" })
 
 def decl60 : Decl :=
-  (.unsupported "not translated (goose config): Acc" "float.go:230:1")
+  (.func {
+  name := "Acc"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "Accuracy" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Acc returns the accuracy of x produced by the most recent\noperation, unless explicitly documented otherwise by that\noperation."
+  pos := "float.go:230:17" })
 
 def decl61 : Decl :=
-  (.unsupported "not translated (goose config): Sign" "float.go:238:1")
+  (.func {
+  name := "Sign"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sign returns:\n  - -1 if x < 0;\n  - 0 if x is ±0;\n  - +1 if x > 0."
+  pos := "float.go:238:17" })
 
 def decl62 : Decl :=
-  (.unsupported "not translated (goose config): MantExp" "float.go:266:1")
+  (.func {
+  name := "MantExp"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "mant", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "exp", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MantExp breaks x into its mantissa and exponent components\nand returns the exponent. If a non-nil mant argument is\nprovided its value is set to the mantissa of x, with the\nsame precision and rounding mode as x. The components\nsatisfy x == mant × 2**exp, with 0.5 <= |mant| < 1.0.\nCalling MantExp with a nil argument is an efficient way to\nget the exponent of the receiver.\n\nSpecial cases are:\n\n\t(  ±0).MantExp(mant) = 0, with mant set to   ±0\n\t(±Inf).MantExp(mant) = 0, with mant set to ±Inf\n\nx and mant may be the same in which case x is set to its\nmantissa value."
+  pos := "float.go:266:17" })
 
 def decl63 : Decl :=
-  (.unsupported "not translated (goose config): setExpAndRound" "float.go:282:1")
+  (.func {
+  name := "setExpAndRound"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "exp", ty := (.basic .int64) }, { name := "sbit", ty := (.basic .uint) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "float.go:282:17" })
 
 def decl64 : Decl :=
-  (.unsupported "not translated (goose config): SetMantExp" "float.go:319:1")
+  (.func {
+  name := "SetMantExp"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "mant", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "exp", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetMantExp sets z to mant × 2**exp and returns z.\nThe result z has the same precision and rounding mode\nas mant. SetMantExp is an inverse of [Float.MantExp] but does\nnot require 0.5 <= |mant| < 1.0. Specifically, for a\ngiven x of type *[Float], SetMantExp relates to [Float.MantExp]\nas follows:\n\n\tmant := new(Float)\n\tnew(Float).SetMantExp(mant, x.MantExp(mant)).Cmp(x) == 0\n\nSpecial cases are:\n\n\tz.SetMantExp(  ±0, exp) =   ±0\n\tz.SetMantExp(±Inf, exp) = ±Inf\n\nz and mant may be the same in which case z's exponent\nis set to exp."
+  pos := "float.go:319:17" })
 
 def decl65 : Decl :=
-  (.unsupported "not translated (goose config): Signbit" "float.go:334:1")
+  (.func {
+  name := "Signbit"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Signbit reports whether x is negative or negative zero."
+  pos := "float.go:334:17" })
 
 def decl66 : Decl :=
-  (.unsupported "not translated (goose config): IsInf" "float.go:339:1")
+  (.func {
+  name := "IsInf"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsInf reports whether x is +Inf or -Inf."
+  pos := "float.go:339:17" })
 
 def decl67 : Decl :=
-  (.unsupported "not translated (goose config): IsInt" "float.go:345:1")
+  (.func {
+  name := "IsInt"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsInt reports whether x is an integer.\n±Inf values are not integers."
+  pos := "float.go:345:17" })
 
 def decl68 : Decl :=
-  (.unsupported "not translated (goose config): validate" "float.go:362:1")
+  (.func {
+  name := "validate"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "debugging support"
+  pos := "float.go:362:17" })
 
 def decl69 : Decl :=
-  (.unsupported "not translated (goose config): validate0" "float.go:372:1")
+  (.func {
+  name := "validate0"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "float.go:372:17" })
 
 def decl70 : Decl :=
-  (.unsupported "not translated (goose config): round" "float.go:398:1")
+  (.func {
+  name := "round"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "sbit", ty := (.basic .uint) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "round rounds z according to z.mode to z.prec bits and sets z.acc accordingly.\nsbit must be 0 or 1 and summarizes any \"sticky bit\" information one might\nhave before calling round. z's mantissa must be normalized (with the msb set)\nor empty.\n\nCAUTION: The rounding modes [ToNegativeInf], [ToPositiveInf] are affected by the\nsign of z. For correct rounding, the sign of z must be set correctly before\ncalling round."
+  pos := "float.go:398:17" })
 
 def decl71 : Decl :=
-  (.unsupported "not translated (goose config): setBits64" "float.go:507:1")
+  (.func {
+  name := "setBits64"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "neg", ty := (.basic .bool) }, { name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "float.go:507:17" })
 
 def decl72 : Decl :=
-  (.unsupported "not translated (goose config): SetUint64" "float.go:531:1")
+  (.func {
+  name := "SetUint64"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetUint64 sets z to the (possibly rounded) value of x and returns z.\nIf z's precision is 0, it is changed to 64 (and rounding will have\nno effect)."
+  pos := "float.go:531:17" })
 
 def decl73 : Decl :=
-  (.unsupported "not translated (goose config): SetInt64" "float.go:538:1")
+  (.func {
+  name := "SetInt64"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetInt64 sets z to the (possibly rounded) value of x and returns z.\nIf z's precision is 0, it is changed to 64 (and rounding will have\nno effect)."
+  pos := "float.go:538:17" })
 
 def decl74 : Decl :=
-  (.unsupported "not translated (goose config): SetFloat64" "float.go:551:1")
+  (.func {
+  name := "SetFloat64"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetFloat64 sets z to the (possibly rounded) value of x and returns z.\nIf z's precision is 0, it is changed to 53 (and rounding will have\nno effect). SetFloat64 panics with [ErrNaN] if x is a NaN."
+  pos := "float.go:551:17" })
 
 def decl75 : Decl :=
-  (.unsupported "not translated (goose config): fnorm" "float.go:582:1")
+  (.func {
+  name := "fnorm"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "m", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "fnorm normalizes mantissa m by shifting it to the left\nsuch that the msb of the most-significant word (msw) is 1.\nIt returns the shift amount. It assumes that len(m) != 0."
+  pos := "float.go:582:6" })
 
 def decl76 : Decl :=
-  (.unsupported "not translated (goose config): SetInt" "float.go:599:1")
+  (.func {
+  name := "SetInt"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetInt sets z to the (possibly rounded) value of x and returns z.\nIf z's precision is 0, it is changed to the larger of x.BitLen()\nor 64 (and rounding will have no effect)."
+  pos := "float.go:599:17" })
 
 def decl77 : Decl :=
-  (.unsupported "not translated (goose config): SetRat" "float.go:623:1")
+  (.func {
+  name := "SetRat"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetRat sets z to the (possibly rounded) value of x and returns z.\nIf z's precision is 0, it is changed to the largest of a.BitLen(),\nb.BitLen(), or 64; with x = a/b."
+  pos := "float.go:623:17" })
 
 def decl78 : Decl :=
-  (.unsupported "not translated (goose config): SetInf" "float.go:640:1")
+  (.func {
+  name := "SetInf"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "signbit", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetInf sets z to the infinite Float -Inf if signbit is\nset, or +Inf if signbit is not set, and returns z. The\nprecision of z is unchanged and the result is always\n[Exact]."
+  pos := "float.go:640:17" })
 
 def decl79 : Decl :=
-  (.unsupported "not translated (goose config): Set" "float.go:653:1")
+  (.func {
+  name := "Set"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Set sets z to the (possibly rounded) value of x and returns z.\nIf z's precision is 0, it is changed to the precision of x\nbefore setting z (and rounding will have no effect).\nRounding is performed according to z's precision and rounding\nmode; and z's accuracy reports the result error relative to the\nexact (not rounded) result."
+  pos := "float.go:653:17" })
 
 def decl80 : Decl :=
-  (.unsupported "not translated (goose config): Copy" "float.go:676:1")
+  (.func {
+  name := "Copy"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Copy sets z to x, with the same precision, rounding mode, and accuracy as x.\nCopy returns z. If x and z are identical, Copy is a no-op."
+  pos := "float.go:676:17" })
 
 def decl81 : Decl :=
-  (.unsupported "not translated (goose config): msb32" "float.go:695:1")
+  (.func {
+  name := "msb32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "msb32 returns the 32 most significant bits of x."
+  pos := "float.go:695:6" })
 
 def decl82 : Decl :=
-  (.unsupported "not translated (goose config): msb64" "float.go:713:1")
+  (.func {
+  name := "msb64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "msb64 returns the 64 most significant bits of x."
+  pos := "float.go:713:6" })
 
 def decl83 : Decl :=
-  (.unsupported "not translated (goose config): Uint64" "float.go:739:1")
+  (.func {
+  name := "Uint64"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.named "math/big" "Accuracy" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Uint64 returns the unsigned integer resulting from truncating x\ntowards zero. If 0 <= x <= [math.MaxUint64], the result is [Exact]\nif x is an integer and [Below] otherwise.\nThe result is (0, [Above]) for x < 0, and ([math.MaxUint64], [Below])\nfor x > [math.MaxUint64]."
+  pos := "float.go:739:17" })
 
 def decl84 : Decl :=
-  (.unsupported "not translated (goose config): Int64" "float.go:784:1")
+  (.func {
+  name := "Int64"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }, { name := "_", ty := (.named "math/big" "Accuracy" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Int64 returns the integer resulting from truncating x towards zero.\nIf [math.MinInt64] <= x <= [math.MaxInt64], the result is [Exact] if x is\nan integer, and [Above] (x < 0) or [Below] (x > 0) otherwise.\nThe result is ([math.MinInt64], [Above]) for x < [math.MinInt64],\nand ([math.MaxInt64], [Below]) for x > [math.MaxInt64]."
+  pos := "float.go:784:17" })
 
 def decl85 : Decl :=
-  (.unsupported "not translated (goose config): Float32" "float.go:839:1")
+  (.func {
+  name := "Float32"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float32) }, { name := "_", ty := (.named "math/big" "Accuracy" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Float32 returns the float32 value nearest to x. If x is too small to be\nrepresented by a float32 (|x| < [math.SmallestNonzeroFloat32]), the result\nis (0, [Below]) or (-0, [Above]), respectively, depending on the sign of x.\nIf x is too large to be represented by a float32 (|x| > [math.MaxFloat32]),\nthe result is (+Inf, [Above]) or (-Inf, [Below]), depending on the sign of x."
+  pos := "float.go:839:17" })
 
 def decl86 : Decl :=
-  (.unsupported "not translated (goose config): Float64" "float.go:959:1")
+  (.func {
+  name := "Float64"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }, { name := "_", ty := (.named "math/big" "Accuracy" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Float64 returns the float64 value nearest to x. If x is too small to be\nrepresented by a float64 (|x| < [math.SmallestNonzeroFloat64]), the result\nis (0, [Below]) or (-0, [Above]), respectively, depending on the sign of x.\nIf x is too large to be represented by a float64 (|x| > [math.MaxFloat64]),\nthe result is (+Inf, [Above]) or (-Inf, [Below]), depending on the sign of x."
+  pos := "float.go:959:17" })
 
 def decl87 : Decl :=
-  (.unsupported "not translated (goose config): Int" "float.go:1080:1")
+  (.func {
+  name := "Int"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "_", ty := (.named "math/big" "Accuracy" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Int returns the result of truncating x towards zero;\nor nil if x is an infinity.\nThe result is [Exact] if x.IsInt(); otherwise it is [Below]\nfor x > 0, and [Above] for x < 0.\nIf a non-nil *[Int] argument z is provided, [Int] stores\nthe result in z instead of allocating a new [Int]."
+  pos := "float.go:1080:17" })
 
 def decl88 : Decl :=
-  (.unsupported "not translated (goose config): Rat" "float.go:1136:1")
+  (.func {
+  name := "Rat"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }, { name := "_", ty := (.named "math/big" "Accuracy" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Rat returns the rational number corresponding to x;\nor nil if x is an infinity.\nThe result is [Exact] if x is not an Inf.\nIf a non-nil *[Rat] argument z is provided, [Rat] stores\nthe result in z instead of allocating a new [Rat]."
+  pos := "float.go:1136:17" })
 
 def decl89 : Decl :=
-  (.unsupported "not translated (goose config): Abs" "float.go:1180:1")
+  (.func {
+  name := "Abs"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Abs sets z to the (possibly rounded) value |x| (the absolute value of x)\nand returns z."
+  pos := "float.go:1180:17" })
 
 def decl90 : Decl :=
-  (.unsupported "not translated (goose config): Neg" "float.go:1188:1")
+  (.func {
+  name := "Neg"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Neg sets z to the (possibly rounded) value of x with its sign negated,\nand returns z."
+  pos := "float.go:1188:17" })
 
 def decl91 : Decl :=
-  (.unsupported "not translated (goose config): validateBinaryOperands" "float.go:1194:1")
+  (.func {
+  name := "validateBinaryOperands"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "float.go:1194:6" })
 
 def decl92 : Decl :=
-  (.unsupported "not translated (goose config): uadd" "float.go:1210:1")
+  (.func {
+  name := "uadd"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "z = x + y, ignoring signs of x and y for the addition\nbut using the sign of z for rounding the result.\nx and y must have a non-empty mantissa and valid exponent."
+  pos := "float.go:1210:17" })
 
 def decl93 : Decl :=
-  (.unsupported "not translated (goose config): usub" "float.go:1264:1")
+  (.func {
+  name := "usub"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "z = x - y for |x| > |y|, ignoring signs of x and y for the subtraction\nbut using the sign of z for rounding the result.\nx and y must have a non-empty mantissa and valid exponent."
+  pos := "float.go:1264:17" })
 
 def decl94 : Decl :=
-  (.unsupported "not translated (goose config): umul" "float.go:1317:1")
+  (.func {
+  name := "umul"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "z = x * y, ignoring signs of x and y for the multiplication\nbut using the sign of z for rounding the result.\nx and y must have a non-empty mantissa and valid exponent."
+  pos := "float.go:1317:17" })
 
 def decl95 : Decl :=
-  (.unsupported "not translated (goose config): uquo" "float.go:1340:1")
+  (.func {
+  name := "uquo"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "z = x / y, ignoring signs of x and y for the division\nbut using the sign of z for rounding the result.\nx and y must have a non-empty mantissa and valid exponent."
+  pos := "float.go:1340:17" })
 
 def decl96 : Decl :=
-  (.unsupported "not translated (goose config): ucmp" "float.go:1387:1")
+  (.func {
+  name := "ucmp"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "y", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ucmp returns -1, 0, or +1, depending on whether\n|x| < |y|, |x| == |y|, or |x| > |y|.\nx and y must have a non-empty mantissa and valid exponent."
+  pos := "float.go:1387:17" })
 
 def decl97 : Decl :=
-  (.unsupported "not translated (goose config): Add" "float.go:1449:1")
+  (.func {
+  name := "Add"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Add sets z to the rounded sum x+y and returns z. If z's precision is 0,\nit is changed to the larger of x's or y's precision before the operation.\nRounding is performed according to z's precision and rounding mode; and\nz's accuracy reports the result error relative to the exact (not rounded)\nresult. Add panics with [ErrNaN] if x and y are infinities with opposite\nsigns. The value of z is undefined in that case."
+  pos := "float.go:1449:17" })
 
 def decl98 : Decl :=
-  (.unsupported "not translated (goose config): Sub" "float.go:1523:1")
+  (.func {
+  name := "Sub"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sub sets z to the rounded difference x-y and returns z.\nPrecision, rounding, and accuracy reporting are as for [Float.Add].\nSub panics with [ErrNaN] if x and y are infinities with equal\nsigns. The value of z is undefined in that case."
+  pos := "float.go:1523:17" })
 
 def decl99 : Decl :=
-  (.unsupported "not translated (goose config): Mul" "float.go:1590:1")
+  (.func {
+  name := "Mul"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Mul sets z to the rounded product x*y and returns z.\nPrecision, rounding, and accuracy reporting are as for [Float.Add].\nMul panics with [ErrNaN] if one operand is zero and the other\noperand an infinity. The value of z is undefined in that case."
+  pos := "float.go:1590:17" })
 
 def decl100 : Decl :=
-  (.unsupported "not translated (goose config): Quo" "float.go:1635:1")
+  (.func {
+  name := "Quo"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Quo sets z to the rounded quotient x/y and returns z.\nPrecision, rounding, and accuracy reporting are as for [Float.Add].\nQuo panics with [ErrNaN] if both operands are zero or infinities.\nThe value of z is undefined in that case."
+  pos := "float.go:1635:17" })
 
 def decl101 : Decl :=
-  (.unsupported "not translated (goose config): Cmp" "float.go:1680:1")
+  (.func {
+  name := "Cmp"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "y", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Cmp compares x and y and returns:\n  - -1 if x < y;\n  - 0 if x == y (incl. -0 == 0, -Inf == -Inf, and +Inf == +Inf);\n  - +1 if x > y."
+  pos := "float.go:1680:17" })
 
 def decl102 : Decl :=
-  (.unsupported "not translated (goose config): ord" "float.go:1714:1")
+  (.func {
+  name := "ord"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ord classifies x and returns:\n\n\t-2 if -Inf == x\n\t-1 if -Inf < x < 0\n\t 0 if x == 0 (signed or unsigned)\n\t+1 if 0 < x < +Inf\n\t+2 if x == +Inf"
+  pos := "float.go:1714:17" })
 
 def decl103 : Decl :=
-  (.unsupported "var declaration" "floatconv.go:15:1")
+  (.vars [{ names := [{ name := "floatZero", ty := (.named "math/big" "Float" []), blankName := "_@floatconv.go:15" }], hasValues := false, source := "var floatZero Float", declaresTypes := false }])
 
 def decl104 : Decl :=
-  (.unsupported "not translated (goose config): SetString" "floatconv.go:22:1")
+  (.func {
+  name := "SetString"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetString sets z to the value of s and returns z and a boolean indicating\nsuccess. s must be a floating-point number of the same format as accepted\nby [Float.Parse], with base argument 0. The entire string (not just a prefix) must\nbe valid for success. If the operation failed, the value of z is undefined\nbut the returned value is nil."
+  pos := "floatconv.go:22:17" })
 
 def decl105 : Decl :=
-  (.unsupported "not translated (goose config): scan" "floatconv.go:33:1")
+  (.func {
+  name := "scan"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "ByteScanner" []) }, { name := "base", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "f", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "b", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "scan is like Parse but reads the longest possible prefix representing a valid\nfloating point number from an io.ByteScanner rather than a string. It serves\nas the implementation of Parse. It does not recognize ±Inf and does not expect\nEOF at the end."
+  pos := "floatconv.go:33:17" })
 
 def decl106 : Decl :=
-  (.unsupported "var declaration" "floatconv.go:156:1")
+  (.vars [{ names := [{ name := "pow5tab", ty := (.array 28 (.basic .uint64)), blankName := "_@floatconv.go:156" }], hasValues := true, source := "var pow5tab = [...]uint64{ 1, 5, 25, 125, 625, 3125, 15625, 78125, 390625, 1953125, 9765625, 48828125, 244140625, 1220703125, 6103515625, 30517578125, 152587890625, 762939453125, 3814697265625, 19073486328125, 95367431640625, 476837158203125, 2384185791015625, 11920928955078125, 59604644775390625, 298023223876953125, 1490116119384765625, 7450580596923828125, }", declaresTypes := false }])
 
 def decl107 : Decl :=
-  (.unsupported "not translated (goose config): pow5" "floatconv.go:189:1")
+  (.func {
+  name := "pow5"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pow5 sets z to 5**n and returns z.\nn must not be negative."
+  pos := "floatconv.go:189:17" })
 
 def decl108 : Decl :=
-  (.unsupported "not translated (goose config): Parse" "floatconv.go:259:1")
+  (.func {
+  name := "Parse"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "base", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "f", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "b", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Parse parses s which must contain a text representation of a floating-\npoint number with a mantissa in the given conversion base (the exponent\nis always a decimal number), or a string representing an infinite value.\n\nFor base 0, an underscore character “_” may appear between a base\nprefix and an adjacent digit, and between successive digits; such\nunderscores do not change the value of the number, or the returned\ndigit count. Incorrect placement of underscores is reported as an\nerror if there are no other errors. If base != 0, underscores are\nnot recognized and thus terminate scanning like any other character\nthat is not a valid radix point or digit.\n\nIt sets z to the (possibly rounded) value of the corresponding floating-\npoint value, and returns z, the actual base b, and an error err, if any.\nThe entire string (not just a prefix) must be consumed for success.\nIf z's precision is 0, it is changed to 64 before rounding takes effect.\nThe number must be of the form:\n\n\tnumber    = [ sign ] ( float | \"inf\" | \"Inf\" ) .\n\tsign      = \"+\" | \"-\" .\n\tfloat     = ( mantissa | prefix pmantissa ) [ exponent ] .\n\tprefix    = \"0\" [ \"b\" | \"B\" | \"o\" | \"O\" | \"x\" | \"X\" ] .\n\tmantissa  = digits \".\" [ digits ] | digits | \".\" digits .\n\tpmantissa = [ \"_\" ] digits \".\" [ digits ] | [ \"_\" ] digits | \".\" digits .\n\texponent  = ( \"e\" | \"E\" | \"p\" | \"P\" ) [ sign ] digits .\n\tdigits    = digit { [ \"_\" ] digit } .\n\tdigit     = \"0\" ... \"9\" | \"a\" ... \"z\" | \"A\" ... \"Z\" .\n\nThe base argument must be 0, 2, 8, 10, or 16. Providing an invalid base\nargument will lead to a run-time panic.\n\nFor base 0, the number prefix determines the actual base: A prefix of\n“0b” or “0B” selects base 2, “0o” or “0O” selects base 8, and\n“0x” or “0X” selects base 16. Otherwise, the actual base is 10 and\nno prefix is accepted. The octal prefix \"0\" is not supported (a leading\n\"0\" is simply considered a \"0\").\n\nA \"p\" or \"P\" exponent indicates a base 2 (rather than base 10) exponent;\nfor instance, \"0x1.fffffffffffffp1023\" (using base 0) represents the\nmaximum float64 value. For hexadecimal mantissae, the exponent character\nmust be one of 'p' or 'P', if present (an \"e\" or \"E\" exponent indicator\ncannot be distinguished from a mantissa digit).\n\nThe returned *Float f is nil and the value of z is valid but not\ndefined if an error is reported."
+  pos := "floatconv.go:259:17" })
 
 def decl109 : Decl :=
-  (.unsupported "not translated (goose config): ParseFloat" "floatconv.go:287:1")
+  (.func {
+  name := "ParseFloat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "base", ty := (.basic .int) }, { name := "prec", ty := (.basic .uint) }, { name := "mode", ty := (.named "math/big" "RoundingMode" []) }]
+  variadic := false
+  results := [{ name := "f", ty := (.pointer (.named "math/big" "Float" [])) }, { name := "b", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ParseFloat is like f.Parse(s, base) with f set to the given precision\nand rounding mode."
+  pos := "floatconv.go:287:6" })
 
 def decl110 : Decl :=
-  (.unsupported "var declaration" "floatconv.go:291:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "fmt" "Scanner" []), blankName := "_@floatconv.go:291" }], hasValues := true, source := "var _ fmt.Scanner = (*Float)(nil) // *Float must implement fmt.Scanner", declaresTypes := false }])
 
 def decl111 : Decl :=
-  (.unsupported "not translated (goose config): Scan" "floatconv.go:298:1")
+  (.func {
+  name := "Scan"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.named "fmt" "ScanState" []) }, { name := "ch", ty := (.alias "" "rune" [] (.basic .int32)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Scan is a support routine for [fmt.Scanner]; it sets z to the value of\nthe scanned number. It accepts formats whose verbs are supported by\n[fmt.Scan] for floating point values, which are:\n'b' (binary), 'e', 'E', 'f', 'F', 'g' and 'G'.\nScan doesn't handle ±Inf."
+  pos := "floatconv.go:298:17" })
 
 def decl112 : Decl :=
-  (.unsupported "const declaration" "floatmarsh.go:16:1")
+  (.consts [{ names := [{ name := "floatGobVersion", info := { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (1)) } }], comment := "" }])
 
 def decl113 : Decl :=
-  (.unsupported "not translated (goose config): GobEncode" "floatmarsh.go:21:1")
+  (.func {
+  name := "GobEncode"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GobEncode implements the [encoding/gob.GobEncoder] interface.\nThe [Float] value and all its attributes (precision,\nrounding mode, accuracy) are marshaled."
+  pos := "floatmarsh.go:21:17" })
 
 def decl114 : Decl :=
-  (.unsupported "not translated (goose config): GobDecode" "floatmarsh.go:65:1")
+  (.func {
+  name := "GobDecode"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GobDecode implements the [encoding/gob.GobDecoder] interface.\nThe result is rounded per the precision and rounding mode of\nz unless z's precision is 0, in which case z is set exactly\nto the decoded value."
+  pos := "floatmarsh.go:65:17" })
 
 def decl115 : Decl :=
-  (.unsupported "not translated (goose config): AppendText" "floatmarsh.go:112:1")
+  (.func {
+  name := "AppendText"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AppendText implements the [encoding.TextAppender] interface.\nOnly the [Float] value is marshaled (in full precision), other\nattributes such as precision or accuracy are ignored."
+  pos := "floatmarsh.go:112:17" })
 
 def decl116 : Decl :=
-  (.unsupported "not translated (goose config): MarshalText" "floatmarsh.go:122:1")
+  (.func {
+  name := "MarshalText"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "text", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MarshalText implements the [encoding.TextMarshaler] interface.\nOnly the [Float] value is marshaled (in full precision), other\nattributes such as precision or accuracy are ignored."
+  pos := "floatmarsh.go:122:17" })
 
 def decl117 : Decl :=
-  (.unsupported "not translated (goose config): UnmarshalText" "floatmarsh.go:130:1")
+  (.func {
+  name := "UnmarshalText"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "text", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnmarshalText implements the [encoding.TextUnmarshaler] interface.\nThe result is rounded per the precision and rounding mode of z.\nIf z's precision is 0, it is changed to 64 before rounding takes\neffect."
+  pos := "floatmarsh.go:130:17" })
 
 def decl118 : Decl :=
-  (.unsupported "not translated (goose config): Text" "ftoa.go:47:1")
+  (.func {
+  name := "Text"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "format", ty := (.alias "" "byte" [] (.basic .uint8)) }, { name := "prec", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Text converts the floating-point number x to a string according\nto the given format and precision prec. The format is one of:\n\n\t'e'\t-d.dddde±dd, decimal exponent, at least two (possibly 0) exponent digits\n\t'E'\t-d.ddddE±dd, decimal exponent, at least two (possibly 0) exponent digits\n\t'f'\t-ddddd.dddd, no exponent\n\t'g'\tlike 'e' for large exponents, like 'f' otherwise\n\t'G'\tlike 'E' for large exponents, like 'f' otherwise\n\t'x'\t-0xd.dddddp±dd, hexadecimal mantissa, decimal power of two exponent\n\t'p'\t-0x.dddp±dd, hexadecimal mantissa, decimal power of two exponent (non-standard)\n\t'b'\t-ddddddp±dd, decimal mantissa, decimal power of two exponent (non-standard)\n\nFor the power-of-two exponent formats, the mantissa is printed in normalized form:\n\n\t'x'\thexadecimal mantissa in [1, 2), or 0\n\t'p'\thexadecimal mantissa in [½, 1), or 0\n\t'b'\tdecimal integer mantissa using x.Prec() bits, or 0\n\nNote that the 'x' form is the one used by most other languages and libraries.\n\nIf format is a different character, Text returns a \"%\" followed by the\nunrecognized format character.\n\nThe precision prec controls the number of digits (excluding the exponent)\nprinted by the 'e', 'E', 'f', 'g', 'G', and 'x' formats.\nFor 'e', 'E', 'f', and 'x', it is the number of digits after the decimal point.\nFor 'g' and 'G' it is the total number of digits. A negative precision selects\nthe smallest number of decimal digits necessary to identify the value x uniquely\nusing x.Prec() mantissa bits.\nThe prec value is ignored for the 'b' and 'p' formats."
+  pos := "ftoa.go:47:17" })
 
 def decl119 : Decl :=
-  (.unsupported "not translated (goose config): String" "ftoa.go:57:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "String formats x like x.Text('g', 10).\n(String must be called explicitly, [Float.Format] does not support %s verb.)"
+  pos := "ftoa.go:57:17" })
 
 def decl120 : Decl :=
-  (.unsupported "not translated (goose config): Append" "ftoa.go:63:1")
+  (.func {
+  name := "Append"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "fmt", ty := (.alias "" "byte" [] (.basic .uint8)) }, { name := "prec", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Append appends to buf the string form of the floating-point number x,\nas generated by x.Text, and returns the extended buffer."
+  pos := "ftoa.go:63:17" })
 
 def decl121 : Decl :=
-  (.unsupported "not translated (goose config): roundShortest" "ftoa.go:169:1")
+  (.func {
+  name := "roundShortest"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "d", ty := (.pointer (.named "math/big" "decimal" [])) }, { name := "x", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "ftoa.go:169:6" })
 
 def decl122 : Decl :=
-  (.unsupported "not translated (goose config): fmtE" "ftoa.go:244:1")
+  (.func {
+  name := "fmtE"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "fmt", ty := (.alias "" "byte" [] (.basic .uint8)) }, { name := "prec", ty := (.basic .int) }, { name := "d", ty := (.named "math/big" "decimal" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "%e: d.ddddde±dd"
+  pos := "ftoa.go:244:6" })
 
 def decl123 : Decl :=
-  (.unsupported "not translated (goose config): fmtF" "ftoa.go:288:1")
+  (.func {
+  name := "fmtF"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "prec", ty := (.basic .int) }, { name := "d", ty := (.named "math/big" "decimal" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "%f: ddddddd.ddddd"
+  pos := "ftoa.go:288:6" })
 
 def decl124 : Decl :=
-  (.unsupported "not translated (goose config): fmtB" "ftoa.go:318:1")
+  (.func {
+  name := "fmtB"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "fmtB appends the string of x in the format mantissa \"p\" exponent\nwith a decimal mantissa and a binary exponent, or \"0\" if x is zero,\nand returns the extended buffer.\nThe mantissa is normalized such that is uses x.Prec() bits in binary\nrepresentation.\nThe sign of x is ignored, and x must not be an Inf.\n(The caller handles Inf before invoking fmtB.)"
+  pos := "ftoa.go:318:17" })
 
 def decl125 : Decl :=
-  (.unsupported "not translated (goose config): fmtX" "ftoa.go:352:1")
+  (.func {
+  name := "fmtX"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "prec", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "fmtX appends the string of x in the format \"0x1.\" mantissa \"p\" exponent\nwith a hexadecimal mantissa and a binary exponent, or \"0x0p0\" if x is zero,\nand returns the extended buffer.\nA non-zero mantissa is normalized such that 1.0 <= mantissa < 2.0.\nThe sign of x is ignored, and x must not be an Inf.\n(The caller handles Inf before invoking fmtX.)"
+  pos := "ftoa.go:352:17" })
 
 def decl126 : Decl :=
-  (.unsupported "not translated (goose config): fmtP" "ftoa.go:419:1")
+  (.func {
+  name := "fmtP"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "fmtP appends the string of x in the format \"0x.\" mantissa \"p\" exponent\nwith a hexadecimal mantissa and a binary exponent, or \"0\" if x is zero,\nand returns the extended buffer.\nThe mantissa is normalized such that 0.5 <= 0.mantissa < 1.0.\nThe sign of x is ignored, and x must not be an Inf.\n(The caller handles Inf before invoking fmtP.)"
+  pos := "ftoa.go:419:17" })
 
 def decl127 : Decl :=
-  (.unsupported "var declaration" "ftoa.go:447:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "fmt" "Formatter" []), blankName := "_@ftoa.go:447" }], hasValues := true, source := "var _ fmt.Formatter = &floatZero // *Float must implement fmt.Formatter", declaresTypes := false }])
 
 def decl128 : Decl :=
-  (.unsupported "not translated (goose config): Format" "ftoa.go:458:1")
+  (.func {
+  name := "Format"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.named "fmt" "State" []) }, { name := "format", ty := (.alias "" "rune" [] (.basic .int32)) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Format implements [fmt.Formatter]. It accepts all the regular\nformats for floating-point numbers ('b', 'e', 'E', 'f', 'F',\n'g', 'G', 'x') as well as 'p' and 'v'. See (*Float).Text for the\ninterpretation of 'p'. The 'v' format is handled like 'g'.\nFormat also supports specification of the minimum precision\nin digits, the output field width, as well as the format flags\n'+' and ' ' for sign control, '0' for space or zero padding,\nand '-' for left or right justification. See the fmt package\nfor details."
+  pos := "ftoa.go:458:17" })
 
 def decl129 : Decl :=
-  (.unsupported "type declaration" "int.go:33:1")
+  (.types [{ name := "Int", isAlias := false, typeParams := [], defn := (.struct [(.mk "neg" (.basic .bool) false ""), (.mk "abs" (.named "math/big" "nat" []) false "")] "struct{neg bool; abs math/big.nat}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Abs", id := "Abs", index := [6], sig := (.func [(.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Abs" }, { name := "Add", id := "Add", index := [8], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Add" }, { name := "And", id := "And", index := [49], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.And" }, { name := "AndNot", id := "AndNot", index := [50], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.AndNot" }, { name := "Append", id := "Append", index := [56], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Int", origin := "Int.Append" }, { name := "AppendText", id := "AppendText", index := [63], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "Int", origin := "Int.AppendText" }, { name := "Binomial", id := "Binomial", index := [13], sig := (.func [(.basic .int64), (.basic .int64)] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Binomial" }, { name := "Bit", id := "Bit", index := [47], sig := (.func [(.basic .int)] false [(.basic .uint)]), recvPtr := true, recvName := "Int", origin := "Int.Bit" }, { name := "BitLen", id := "BitLen", index := [32], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Int", origin := "Int.BitLen" }, { name := "Bits", id := "Bits", index := [4], sig := (.func [] false [(.slice (.named "math/big" "Word" []))]), recvPtr := true, recvName := "Int", origin := "Int.Bits" }, { name := "Bytes", id := "Bytes", index := [30], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Int", origin := "Int.Bytes" }, { name := "Cmp", id := "Cmp", index := [20], sig := (.func [(.pointer (.named "math/big" "Int" []))] false [(.basic .int)]), recvPtr := true, recvName := "Int", origin := "Int.Cmp" }, { name := "CmpAbs", id := "CmpAbs", index := [21], sig := (.func [(.pointer (.named "math/big" "Int" []))] false [(.basic .int)]), recvPtr := true, recvName := "Int", origin := "Int.CmpAbs" }, { name := "Div", id := "Div", index := [17], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Div" }, { name := "DivMod", id := "DivMod", index := [19], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.DivMod" }, { name := "Exp", id := "Exp", index := [34], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Exp" }, { name := "FillBytes", id := "FillBytes", index := [31], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Int", origin := "Int.FillBytes" }, { name := "Float64", id := "Float64", index := [26], sig := (.func [] false [(.basic .float64), (.named "math/big" "Accuracy" [])]), recvPtr := true, recvName := "Int", origin := "Int.Float64" }, { name := "Format", id := "Format", index := [58], sig := (.func [(.named "fmt" "State" []), (.alias "" "rune" [] (.basic .int32))] false []), recvPtr := true, recvName := "Int", origin := "Int.Format" }, { name := "GCD", id := "GCD", index := [37], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.GCD" }, { name := "GobDecode", id := "GobDecode", index := [62], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Int", origin := "Int.GobDecode" }, { name := "GobEncode", id := "GobEncode", index := [61], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "Int", origin := "Int.GobEncode" }, { name := "Int64", id := "Int64", index := [22], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "Int", origin := "Int.Int64" }, { name := "IsInt64", id := "IsInt64", index := [24], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Int", origin := "Int.IsInt64" }, { name := "IsUint64", id := "IsUint64", index := [25], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Int", origin := "Int.IsUint64" }, { name := "Lsh", id := "Lsh", index := [45], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.basic .uint)] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Lsh" }, { name := "MarshalJSON", id := "MarshalJSON", index := [66], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "Int", origin := "Int.MarshalJSON" }, { name := "MarshalText", id := "MarshalText", index := [64], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "Int", origin := "Int.MarshalText" }, { name := "Mod", id := "Mod", index := [18], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Mod" }, { name := "ModInverse", id := "ModInverse", index := [40], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.ModInverse" }, { name := "ModSqrt", id := "ModSqrt", index := [44], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.ModSqrt" }, { name := "Mul", id := "Mul", index := [10], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Mul" }, { name := "MulRange", id := "MulRange", index := [12], sig := (.func [(.basic .int64), (.basic .int64)] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.MulRange" }, { name := "Neg", id := "Neg", index := [7], sig := (.func [(.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Neg" }, { name := "Not", id := "Not", index := [53], sig := (.func [(.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Not" }, { name := "Or", id := "Or", index := [51], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Or" }, { name := "ProbablyPrime", id := "ProbablyPrime", index := [68], sig := (.func [(.basic .int)] false [(.basic .bool)]), recvPtr := true, recvName := "Int", origin := "Int.ProbablyPrime" }, { name := "Quo", id := "Quo", index := [14], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Quo" }, { name := "QuoRem", id := "QuoRem", index := [16], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.QuoRem" }, { name := "Rand", id := "Rand", index := [39], sig := (.func [(.pointer (.named "math/rand" "Rand" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Rand" }, { name := "Rem", id := "Rem", index := [15], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Rem" }, { name := "Rsh", id := "Rsh", index := [46], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.basic .uint)] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Rsh" }, { name := "Scan", id := "Scan", index := [60], sig := (.func [(.named "fmt" "ScanState" []), (.alias "" "rune" [] (.basic .int32))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Int", origin := "Int.Scan" }, { name := "Set", id := "Set", index := [3], sig := (.func [(.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Set" }, { name := "SetBit", id := "SetBit", index := [48], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.basic .int), (.basic .uint)] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.SetBit" }, { name := "SetBits", id := "SetBits", index := [5], sig := (.func [(.slice (.named "math/big" "Word" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.SetBits" }, { name := "SetBytes", id := "SetBytes", index := [29], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.SetBytes" }, { name := "SetInt64", id := "SetInt64", index := [1], sig := (.func [(.basic .int64)] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.SetInt64" }, { name := "SetString", id := "SetString", index := [27], sig := (.func [(.basic .string), (.basic .int)] false [(.pointer (.named "math/big" "Int" [])), (.basic .bool)]), recvPtr := true, recvName := "Int", origin := "Int.SetString" }, { name := "SetUint64", id := "SetUint64", index := [2], sig := (.func [(.basic .uint64)] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.SetUint64" }, { name := "Sign", id := "Sign", index := [0], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Int", origin := "Int.Sign" }, { name := "Sqrt", id := "Sqrt", index := [54], sig := (.func [(.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Sqrt" }, { name := "String", id := "String", index := [57], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Int", origin := "Int.String" }, { name := "Sub", id := "Sub", index := [9], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Sub" }, { name := "Text", id := "Text", index := [55], sig := (.func [(.basic .int)] false [(.basic .string)]), recvPtr := true, recvName := "Int", origin := "Int.Text" }, { name := "TrailingZeroBits", id := "TrailingZeroBits", index := [33], sig := (.func [] false [(.basic .uint)]), recvPtr := true, recvName := "Int", origin := "Int.TrailingZeroBits" }, { name := "Uint64", id := "Uint64", index := [23], sig := (.func [] false [(.basic .uint64)]), recvPtr := true, recvName := "Int", origin := "Int.Uint64" }, { name := "UnmarshalJSON", id := "UnmarshalJSON", index := [67], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Int", origin := "Int.UnmarshalJSON" }, { name := "UnmarshalText", id := "UnmarshalText", index := [65], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Int", origin := "Int.UnmarshalText" }, { name := "Xor", id := "Xor", index := [52], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.Xor" }, { name := "exp", id := "math/big.exp", index := [36], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" [])), (.basic .bool)] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.exp" }, { name := "expSlow", id := "math/big.expSlow", index := [35], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.expSlow" }, { name := "lehmerGCD", id := "math/big.lehmerGCD", index := [38], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.lehmerGCD" }, { name := "modSqrt3Mod4Prime", id := "math/big.modSqrt3Mod4Prime", index := [41], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.modSqrt3Mod4Prime" }, { name := "modSqrt5Mod8Prime", id := "math/big.modSqrt5Mod8Prime", index := [42], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.modSqrt5Mod8Prime" }, { name := "modSqrtTonelliShanks", id := "math/big.modSqrtTonelliShanks", index := [43], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Int", origin := "Int.modSqrtTonelliShanks" }, { name := "mul", id := "math/big.mul", index := [11], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false []), recvPtr := true, recvName := "Int", origin := "Int.mul" }, { name := "scaleDenom", id := "math/big.scaleDenom", index := [69], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.pointer (.named "math/big" "Int" [])), (.named "math/big" "nat" [])] false []), recvPtr := true, recvName := "Int", origin := "Int.scaleDenom" }, { name := "scan", id := "math/big.scan", index := [59], sig := (.func [(.named "io" "ByteScanner" []), (.basic .int)] false [(.pointer (.named "math/big" "Int" [])), (.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "Int", origin := "Int.scan" }, { name := "setFromScanner", id := "math/big.setFromScanner", index := [28], sig := (.func [(.named "io" "ByteScanner" []), (.basic .int)] false [(.pointer (.named "math/big" "Int" [])), (.basic .bool)]), recvPtr := true, recvName := "Int", origin := "Int.setFromScanner" }], pos := "int.go:33:6" }])
 
 def decl130 : Decl :=
-  (.unsupported "var declaration" "int.go:38:1")
+  (.vars [{ names := [{ name := "intOne", ty := (.pointer (.named "math/big" "Int" [])), blankName := "_@int.go:38" }], hasValues := true, source := "var intOne = &Int{false, natOne}", declaresTypes := false }])
 
 def decl131 : Decl :=
-  (.unsupported "not translated (goose config): Sign" "int.go:44:1")
+  (.func {
+  name := "Sign"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sign returns:\n  - -1 if x < 0;\n  - 0 if x == 0;\n  - +1 if x > 0."
+  pos := "int.go:44:15" })
 
 def decl132 : Decl :=
-  (.unsupported "not translated (goose config): SetInt64" "int.go:58:1")
+  (.func {
+  name := "SetInt64"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetInt64 sets z to x and returns z."
+  pos := "int.go:58:15" })
 
 def decl133 : Decl :=
-  (.unsupported "not translated (goose config): SetUint64" "int.go:70:1")
+  (.func {
+  name := "SetUint64"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetUint64 sets z to x and returns z."
+  pos := "int.go:70:15" })
 
 def decl134 : Decl :=
   (.func {
@@ -433,67 +1741,310 @@ def decl134 : Decl :=
 (.assign [(.ident "abs" (.localVar false 2) { ty := (.slice (.named "math/big" "Word" [])), mode := .variable })] [(.compositeLit true [(.val (.call (.typeExpr { ty := (.named "math/big" "Word" []), mode := .typexpr }) [(.ident "u" (.localVar false 0) { ty := (.basic .uint64), mode := .variable })] false { ty := (.named "math/big" "Word" []), mode := .value })), (.val (.call (.typeExpr { ty := (.named "math/big" "Word" []), mode := .typexpr }) [(.binary .shr (.ident "u" (.localVar false 0) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) false true { ty := (.basic .uint64), mode := .value })] false { ty := (.named "math/big" "Word" []), mode := .value }))] { ty := (.slice (.named "math/big" "Word" [])), mode := .value })])] (some (.block [
 (.assign [(.ident "abs" (.localVar false 2) { ty := (.slice (.named "math/big" "Word" [])), mode := .variable })] [(.compositeLit true [(.val (.call (.typeExpr { ty := (.named "math/big" "Word" []), mode := .typexpr }) [(.ident "u" (.localVar false 0) { ty := (.basic .uint64), mode := .variable })] false { ty := (.named "math/big" "Word" []), mode := .value }))] { ty := (.slice (.named "math/big" "Word" [])), mode := .value })])]))))),
 (.ret [(.unary .addr (.compositeLit true [(.kv (.ident "neg" .field { ty := (.basic .bool), mode := .novalue }) (.binary .lss (.ident "x" (.localVar false 1) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })), (.kv (.ident "abs" .field { ty := (.named "math/big" "nat" []), mode := .novalue }) (.ident "abs" (.localVar false 2) { ty := (.slice (.named "math/big" "Word" [])), mode := .variable }))] { ty := (.named "math/big" "Int" []), mode := .value }) { ty := (.pointer (.named "math/big" "Int" [])), mode := .value })])])
-  pos := "int.go:77:1" })
+  localTypes := []
+  hasBody := true
+  doc := "NewInt allocates and returns a new [Int] set to x."
+  pos := "int.go:77:6" })
 
 def decl135 : Decl :=
-  (.unsupported "not translated (goose config): Set" "int.go:95:1")
+  (.func {
+  name := "Set"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Set sets z to x and returns z."
+  pos := "int.go:95:15" })
 
 def decl136 : Decl :=
-  (.unsupported "not translated (goose config): Bits" "int.go:108:1")
+  (.func {
+  name := "Bits"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.named "math/big" "Word" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Bits provides raw (unchecked but fast) access to x by returning its\nabsolute value as a little-endian [Word] slice. The result and x share\nthe same underlying array.\nBits is intended to support implementation of missing low-level [Int]\nfunctionality outside this package; it should be avoided otherwise."
+  pos := "int.go:108:15" })
 
 def decl137 : Decl :=
-  (.unsupported "not translated (goose config): SetBits" "int.go:120:1")
+  (.func {
+  name := "SetBits"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "abs", ty := (.slice (.named "math/big" "Word" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetBits provides raw (unchecked but fast) access to z by setting its\nvalue to abs, interpreted as a little-endian [Word] slice, and returning\nz. The result and abs share the same underlying array.\nSetBits is intended to support implementation of missing low-level [Int]\nfunctionality outside this package; it should be avoided otherwise."
+  pos := "int.go:120:15" })
 
 def decl138 : Decl :=
-  (.unsupported "not translated (goose config): Abs" "int.go:127:1")
+  (.func {
+  name := "Abs"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Abs sets z to |x| (the absolute value of x) and returns z."
+  pos := "int.go:127:15" })
 
 def decl139 : Decl :=
-  (.unsupported "not translated (goose config): Neg" "int.go:134:1")
+  (.func {
+  name := "Neg"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Neg sets z to -x and returns z."
+  pos := "int.go:134:15" })
 
 def decl140 : Decl :=
-  (.unsupported "not translated (goose config): Add" "int.go:141:1")
+  (.func {
+  name := "Add"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Add sets z to the sum x+y and returns z."
+  pos := "int.go:141:15" })
 
 def decl141 : Decl :=
-  (.unsupported "not translated (goose config): Sub" "int.go:162:1")
+  (.func {
+  name := "Sub"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sub sets z to the difference x-y and returns z."
+  pos := "int.go:162:15" })
 
 def decl142 : Decl :=
-  (.unsupported "not translated (goose config): Mul" "int.go:183:1")
+  (.func {
+  name := "Mul"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Mul sets z to the product x*y and returns z."
+  pos := "int.go:183:15" })
 
 def decl143 : Decl :=
-  (.unsupported "not translated (goose config): mul" "int.go:191:1")
+  (.func {
+  name := "mul"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "mul is like Mul but takes an explicit stack to use, for internal use.\nIt does not return a *Int because doing so makes the stack-allocated Ints\nused in natmul.go escape to the heap (even though the result is unused)."
+  pos := "int.go:191:15" })
 
 def decl144 : Decl :=
-  (.unsupported "not translated (goose config): MulRange" "int.go:208:1")
+  (.func {
+  name := "MulRange"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "a", ty := (.basic .int64) }, { name := "b", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MulRange sets z to the product of all integers\nin the range [a, b] inclusively and returns z.\nIf a > b (empty range), the result is 1."
+  pos := "int.go:208:15" })
 
 def decl145 : Decl :=
-  (.unsupported "not translated (goose config): Binomial" "int.go:229:1")
+  (.func {
+  name := "Binomial"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int64) }, { name := "k", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Binomial sets z to the binomial coefficient C(n, k) and returns z."
+  pos := "int.go:229:15" })
 
 def decl146 : Decl :=
-  (.unsupported "not translated (goose config): Quo" "int.go:273:1")
+  (.func {
+  name := "Quo"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Quo sets z to the quotient x/y for y != 0 and returns z.\nIf y == 0, a division-by-zero run-time panic occurs.\nQuo implements truncated division (like Go); see [Int.QuoRem] for more details."
+  pos := "int.go:273:15" })
 
 def decl147 : Decl :=
-  (.unsupported "not translated (goose config): Rem" "int.go:282:1")
+  (.func {
+  name := "Rem"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Rem sets z to the remainder x%y for y != 0 and returns z.\nIf y == 0, a division-by-zero run-time panic occurs.\nRem implements truncated modulus (like Go); see [Int.QuoRem] for more details."
+  pos := "int.go:282:15" })
 
 def decl148 : Decl :=
-  (.unsupported "not translated (goose config): QuoRem" "int.go:299:1")
+  (.func {
+  name := "QuoRem"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "r", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "QuoRem sets z to the quotient x/y and r to the remainder x%y\nand returns the pair (z, r) for y != 0.\nIf y == 0, a division-by-zero run-time panic occurs.\n\nQuoRem implements T-division and modulus (like Go):\n\n\tq = x/y      with the result truncated to zero\n\tr = x - y*q\n\n(See Daan Leijen, “Division and Modulus for Computer Scientists”.)\nSee [Int.DivMod] for Euclidean division and modulus (unlike Go)."
+  pos := "int.go:299:15" })
 
 def decl149 : Decl :=
-  (.unsupported "not translated (goose config): Div" "int.go:308:1")
+  (.func {
+  name := "Div"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Div sets z to the quotient x/y for y != 0 and returns z.\nIf y == 0, a division-by-zero run-time panic occurs.\nDiv implements Euclidean division (unlike Go); see [Int.DivMod] for more details."
+  pos := "int.go:308:15" })
 
 def decl150 : Decl :=
-  (.unsupported "not translated (goose config): Mod" "int.go:325:1")
+  (.func {
+  name := "Mod"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Mod sets z to the modulus x%y for y != 0 and returns z.\nIf y == 0, a division-by-zero run-time panic occurs.\nMod implements Euclidean modulus (unlike Go); see [Int.DivMod] for more details."
+  pos := "int.go:325:15" })
 
 def decl151 : Decl :=
-  (.unsupported "not translated (goose config): DivMod" "int.go:356:1")
+  (.func {
+  name := "DivMod"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "m", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "DivMod sets z to the quotient x div y and m to the modulus x mod y\nand returns the pair (z, m) for y != 0.\nIf y == 0, a division-by-zero run-time panic occurs.\n\nDivMod implements Euclidean division and modulus (unlike Go):\n\n\tq = x div y  such that\n\tm = x - y*q  with 0 <= m < |y|\n\n(See Raymond T. Boute, “The Euclidean definition of the functions\ndiv and mod”. ACM Transactions on Programming Languages and\nSystems (TOPLAS), 14(2):127-144, New York, NY, USA, 4/1992.\nACM press.)\nSee [Int.QuoRem] for T-division and modulus (like Go)."
+  pos := "int.go:356:15" })
 
 def decl152 : Decl :=
-  (.unsupported "not translated (goose config): Cmp" "int.go:378:1")
+  (.func {
+  name := "Cmp"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "r", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Cmp compares x and y and returns:\n  - -1 if x < y;\n  - 0 if x == y;\n  - +1 if x > y."
+  pos := "int.go:378:15" })
 
 def decl153 : Decl :=
-  (.unsupported "not translated (goose config): CmpAbs" "int.go:403:1")
+  (.func {
+  name := "CmpAbs"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CmpAbs compares the absolute values of x and y and returns:\n  - -1 if |x| < |y|;\n  - 0 if |x| == |y|;\n  - +1 if |x| > |y|."
+  pos := "int.go:403:15" })
 
 def decl154 : Decl :=
-  (.unsupported "not translated (goose config): low32" "int.go:408:1")
+  (.func {
+  name := "low32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "low32 returns the least significant 32 bits of x."
+  pos := "int.go:408:6" })
 
 def decl155 : Decl :=
   (.func {
@@ -511,7 +2062,10 @@ def decl155 : Decl :=
 (.ifS none (.binary .land (.binary .eql (.ident "_W" (.const "math/big" (.basic .untypedInt) (.int (64))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) true true { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) (.binary .gtr (.call (.ident "len" (.builtin "len") { ty := (.func [(.named "math/big" "nat" [])] false [(.basic .int)]), mode := .builtin }) [(.ident "x" (.localVar false 3) { ty := (.named "math/big" "nat" []), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.binary .or (.binary .shl (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.index (.ident "x" (.localVar false 3) { ty := (.named "math/big" "nat" []), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) { ty := (.named "math/big" "Word" []), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) }) false true { ty := (.basic .uint64), mode := .value }) (.ident "v" (.localVar false 4) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value })])] none),
 (.ret [(.ident "v" (.localVar false 4) { ty := (.basic .uint64), mode := .variable })])])
-  pos := "int.go:416:1" })
+  localTypes := []
+  hasBody := true
+  doc := "low64 returns the least significant 64 bits of x."
+  pos := "int.go:416:6" })
 
 def decl156 : Decl :=
   (.func {
@@ -527,613 +2081,2722 @@ def decl156 : Decl :=
 (.ifS none (.fieldSel (.ident "x" (.localVar false 6) { ty := (.pointer (.named "math/big" "Int" [])), mode := .variable }) "neg" { kind := .fieldVal, recv := (.pointer (.named "math/big" "Int" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) [
 (.assign [(.ident "v" (.localVar false 5) { ty := (.basic .int64), mode := .variable })] [(.unary .neg (.ident "v" (.localVar false 5) { ty := (.basic .int64), mode := .variable }) { ty := (.basic .int64), mode := .value })])] none),
 (.ret [(.ident "v" (.localVar false 5) { ty := (.basic .int64), mode := .variable })])])
-  pos := "int.go:429:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Int64 returns the int64 representation of x.\nIf x cannot be represented in an int64, the result is undefined."
+  pos := "int.go:429:15" })
 
 def decl157 : Decl :=
-  (.unsupported "not translated (goose config): Uint64" "int.go:439:1")
+  (.func {
+  name := "Uint64"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Uint64 returns the uint64 representation of x.\nIf x cannot be represented in a uint64, the result is undefined."
+  pos := "int.go:439:15" })
 
 def decl158 : Decl :=
-  (.unsupported "not translated (goose config): IsInt64" "int.go:444:1")
+  (.func {
+  name := "IsInt64"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsInt64 reports whether x can be represented as an int64."
+  pos := "int.go:444:15" })
 
 def decl159 : Decl :=
-  (.unsupported "not translated (goose config): IsUint64" "int.go:453:1")
+  (.func {
+  name := "IsUint64"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsUint64 reports whether x can be represented as a uint64."
+  pos := "int.go:453:15" })
 
 def decl160 : Decl :=
-  (.unsupported "not translated (goose config): Float64" "int.go:459:1")
+  (.func {
+  name := "Float64"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }, { name := "_", ty := (.named "math/big" "Accuracy" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Float64 returns the float64 value nearest x,\nand an indication of any rounding that occurred."
+  pos := "int.go:459:15" })
 
 def decl161 : Decl :=
-  (.unsupported "not translated (goose config): SetString" "int.go:499:1")
+  (.func {
+  name := "SetString"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "base", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetString sets z to the value of s, interpreted in the given base,\nand returns z and a boolean indicating success. The entire string\n(not just a prefix) must be valid for success. If SetString fails,\nthe value of z is undefined but the returned value is nil.\n\nThe base argument must be 0 or a value between 2 and [MaxBase].\nFor base 0, the number prefix determines the actual base: A prefix of\n“0b” or “0B” selects base 2, “0”, “0o” or “0O” selects base 8,\nand “0x” or “0X” selects base 16. Otherwise, the selected base is 10\nand no prefix is accepted.\n\nFor bases <= 36, lower and upper case letters are considered the same:\nThe letters 'a' to 'z' and 'A' to 'Z' represent digit values 10 to 35.\nFor bases > 36, the upper case letters 'A' to 'Z' represent the digit\nvalues 36 to 61.\n\nFor base 0, an underscore character “_” may appear between a base\nprefix and an adjacent digit, and between successive digits; such\nunderscores do not change the value of the number.\nIncorrect placement of underscores is reported as an error if there\nare no other errors. If base != 0, underscores are not recognized\nand act like any other character that is not a valid digit."
+  pos := "int.go:499:15" })
 
 def decl162 : Decl :=
-  (.unsupported "not translated (goose config): setFromScanner" "int.go:505:1")
+  (.func {
+  name := "setFromScanner"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "ByteScanner" []) }, { name := "base", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "setFromScanner implements SetString given an io.ByteScanner.\nFor documentation see comments of SetString."
+  pos := "int.go:505:15" })
 
 def decl163 : Decl :=
-  (.unsupported "not translated (goose config): SetBytes" "int.go:518:1")
+  (.func {
+  name := "SetBytes"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetBytes interprets buf as the bytes of a big-endian unsigned\ninteger, sets z to that value, and returns z."
+  pos := "int.go:518:15" })
 
 def decl164 : Decl :=
-  (.unsupported "not translated (goose config): Bytes" "int.go:527:1")
+  (.func {
+  name := "Bytes"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Bytes returns the absolute value of x as a big-endian byte slice.\n\nTo use a fixed length slice, or a preallocated one, use [Int.FillBytes]."
+  pos := "int.go:527:15" })
 
 def decl165 : Decl :=
-  (.unsupported "not translated (goose config): FillBytes" "int.go:539:1")
+  (.func {
+  name := "FillBytes"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FillBytes sets buf to the absolute value of x, storing it as a zero-extended\nbig-endian byte slice, and returns buf.\n\nIf the absolute value of x doesn't fit in buf, FillBytes will panic."
+  pos := "int.go:539:15" })
 
 def decl166 : Decl :=
-  (.unsupported "not translated (goose config): BitLen" "int.go:548:1")
+  (.func {
+  name := "BitLen"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "BitLen returns the length of the absolute value of x in bits.\nThe bit length of 0 is 0."
+  pos := "int.go:548:15" })
 
 def decl167 : Decl :=
-  (.unsupported "not translated (goose config): TrailingZeroBits" "int.go:557:1")
+  (.func {
+  name := "TrailingZeroBits"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TrailingZeroBits returns the number of consecutive least significant zero\nbits of |x|."
+  pos := "int.go:557:15" })
 
 def decl168 : Decl :=
-  (.unsupported "not translated (goose config): Exp" "int.go:567:1")
+  (.func {
+  name := "Exp"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "m", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Exp sets z = x**y mod |m| (i.e. the sign of m is ignored), and returns z.\nIf m == nil or m == 0, z = x**y unless y <= 0 then z = 1. If m != 0, y < 0,\nand x and m are not relatively prime, z is unchanged and nil is returned.\n\nModular exponentiation of inputs of a particular size is not a\ncryptographically constant-time operation."
+  pos := "int.go:567:15" })
 
 def decl169 : Decl :=
-  (.unsupported "not translated (goose config): expSlow" "int.go:571:1")
+  (.func {
+  name := "expSlow"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "m", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "int.go:571:15" })
 
 def decl170 : Decl :=
-  (.unsupported "not translated (goose config): exp" "int.go:575:1")
+  (.func {
+  name := "exp"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "m", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "slow", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "int.go:575:15" })
 
 def decl171 : Decl :=
-  (.unsupported "not translated (goose config): GCD" "int.go:621:1")
+  (.func {
+  name := "GCD"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "a", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "b", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GCD sets z to the greatest common divisor of a and b and returns z.\nIf x or y are not nil, GCD sets their value such that z = a*x + b*y.\n\na and b may be positive, zero or negative. (Before Go 1.14 both had\nto be > 0.) Regardless of the signs of a and b, z is always >= 0.\n\nIf a == b == 0, GCD sets z = x = y = 0.\n\nIf a == 0 and b != 0, GCD sets z = |b|, x = 0, y = sign(b) * 1.\n\nIf a != 0 and b == 0, GCD sets z = |a|, x = sign(a) * 1, y = 0."
+  pos := "int.go:621:15" })
 
 def decl172 : Decl :=
-  (.unsupported "not translated (goose config): lehmerSimulate" "int.go:664:1")
+  (.func {
+  name := "lehmerSimulate"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "A", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "B", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "u0", ty := (.named "math/big" "Word" []) }, { name := "u1", ty := (.named "math/big" "Word" []) }, { name := "v0", ty := (.named "math/big" "Word" []) }, { name := "v1", ty := (.named "math/big" "Word" []) }, { name := "even", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "lehmerSimulate attempts to simulate several Euclidean update steps\nusing the leading digits of A and B.  It returns u0, u1, v0, v1\nsuch that A and B can be updated as:\n\n\tA = u0*A + v0*B\n\tB = u1*A + v1*B\n\nRequirements: A >= B and len(B.abs) >= 2\nSince we are calculating with full words to avoid overflow,\nwe use 'even' to track the sign of the cosequences.\nFor even iterations: u0, v1 >= 0 && u1, v0 <= 0\nFor odd  iterations: u0, v1 <= 0 && u1, v0 >= 0"
+  pos := "int.go:664:6" })
 
 def decl173 : Decl :=
-  (.unsupported "not translated (goose config): lehmerUpdate" "int.go:717:1")
+  (.func {
+  name := "lehmerUpdate"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "A", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "B", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "q", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "r", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "u0", ty := (.named "math/big" "Word" []) }, { name := "u1", ty := (.named "math/big" "Word" []) }, { name := "v0", ty := (.named "math/big" "Word" []) }, { name := "v1", ty := (.named "math/big" "Word" []) }, { name := "even", ty := (.basic .bool) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "lehmerUpdate updates the inputs A and B such that:\n\n\tA = u0*A + v0*B\n\tB = u1*A + v1*B\n\nwhere the signs of u0, u1, v0, v1 are given by even\nFor even == true: u0, v1 >= 0 && u1, v0 <= 0\nFor even == false: u0, v1 <= 0 && u1, v0 >= 0\nq, r, s, t are temporary variables to avoid allocations in the multiplication."
+  pos := "int.go:717:6" })
 
 def decl174 : Decl :=
-  (.unsupported "not translated (goose config): mulW" "int.go:728:1")
+  (.func {
+  name := "mulW"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "neg", ty := (.basic .bool) }, { name := "w", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "mulW sets z = x * (-?)w\nwhere the minus sign is present when neg is true."
+  pos := "int.go:728:6" })
 
 def decl175 : Decl :=
-  (.unsupported "not translated (goose config): euclidUpdate" "int.go:736:1")
+  (.func {
+  name := "euclidUpdate"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "A", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "B", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "Ua", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "Ub", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "q", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "r", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "extended", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "nA", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "nB", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "nr", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "nUa", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "nUb", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "euclidUpdate performs a single step of the Euclidean GCD algorithm\nif extended is true, it also updates the cosequence Ua, Ub.\nq and r are used as temporaries; the initial values are ignored."
+  pos := "int.go:736:6" })
 
 def decl176 : Decl :=
-  (.unsupported "not translated (goose config): lehmerGCD" "int.go:759:1")
+  (.func {
+  name := "lehmerGCD"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "a", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "b", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "lehmerGCD sets z to the greatest common divisor of a and b,\nwhich both must be != 0, and returns z.\nIf x or y are not nil, their values are set such that z = a*x + b*y.\nSee Knuth, The Art of Computer Programming, Vol. 2, Section 4.5.2, Algorithm L.\nThis implementation uses the improved condition by Collins requiring only one\nquotient and avoiding the possibility of single Word overflow.\nSee Jebelean, \"Improving the multiprecision Euclidean algorithm\",\nDesign and Implementation of Symbolic Computation Systems, pp 45-58.\nThe cosequences are updated according to Algorithm 10.45 from\nCohen et al. \"Handbook of Elliptic and Hyperelliptic Curve Cryptography\" pp 192."
+  pos := "int.go:759:15" })
 
 def decl177 : Decl :=
-  (.unsupported "not translated (goose config): Rand" "int.go:874:1")
+  (.func {
+  name := "Rand"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "rnd", ty := (.pointer (.named "math/rand" "Rand" [])) }, { name := "n", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Rand sets z to a pseudo-random number in [0, n) and returns z.\n\nAs this uses the [math/rand] package, it must not be used for\nsecurity-sensitive work. Use [crypto/rand.Int] instead."
+  pos := "int.go:874:15" })
 
 def decl178 : Decl :=
-  (.unsupported "not translated (goose config): ModInverse" "int.go:890:1")
+  (.func {
+  name := "ModInverse"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "g", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "n", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ModInverse sets z to the multiplicative inverse of g in the ring ℤ/nℤ\nand returns z. If g and n are not relatively prime, g has no multiplicative\ninverse in the ring ℤ/nℤ.  In this case, z is unchanged and the return value\nis nil. If n == 0, a division-by-zero run-time panic occurs."
+  pos := "int.go:890:15" })
 
 def decl179 : Decl :=
-  (.unsupported "not translated (goose config): modInverse" "int.go:918:1")
+  (.func {
+  name := "modInverse"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "g", ty := (.named "math/big" "nat" []) }, { name := "n", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "int.go:918:14" })
 
 def decl180 : Decl :=
-  (.unsupported "not translated (goose config): Jacobi" "int.go:925:1")
+  (.func {
+  name := "Jacobi"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Jacobi returns the Jacobi symbol (x/y), either +1, -1, or 0.\nThe y argument must be an odd integer."
+  pos := "int.go:925:6" })
 
 def decl181 : Decl :=
-  (.unsupported "not translated (goose config): modSqrt3Mod4Prime" "int.go:986:1")
+  (.func {
+  name := "modSqrt3Mod4Prime"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "p", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "modSqrt3Mod4 uses the identity\n\n\t   (a^((p+1)/4))^2  mod p\n\t== u^(p+1)          mod p\n\t== u^2              mod p\n\nto calculate the square root of any quadratic residue mod p quickly for 3\nmod 4 primes."
+  pos := "int.go:986:15" })
 
 def decl182 : Decl :=
-  (.unsupported "not translated (goose config): modSqrt5Mod8Prime" "int.go:1001:1")
+  (.func {
+  name := "modSqrt5Mod8Prime"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "p", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "modSqrt5Mod8Prime uses Atkin's observation that 2 is not a square mod p\n\n\talpha ==  (2*a)^((p-5)/8)    mod p\n\tbeta  ==  2*a*alpha^2        mod p  is a square root of -1\n\tb     ==  a*alpha*(beta-1)   mod p  is a square root of a\n\nto calculate the square root of any quadratic residue mod p quickly for 5\nmod 8 primes."
+  pos := "int.go:1001:15" })
 
 def decl183 : Decl :=
-  (.unsupported "not translated (goose config): modSqrtTonelliShanks" "int.go:1021:1")
+  (.func {
+  name := "modSqrtTonelliShanks"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "p", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "modSqrtTonelliShanks uses the Tonelli-Shanks algorithm to find the square\nroot of a quadratic residue modulo any prime."
+  pos := "int.go:1021:15" })
 
 def decl184 : Decl :=
-  (.unsupported "not translated (goose config): ModSqrt" "int.go:1072:1")
+  (.func {
+  name := "ModSqrt"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "p", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ModSqrt sets z to a square root of x mod p if such a square root exists, and\nreturns z. The modulus p must be an odd prime. If x is not a square mod p,\nModSqrt leaves z unchanged and returns nil. This function panics if p is\nnot an odd integer, its behavior is undefined if p is odd but not prime."
+  pos := "int.go:1072:15" })
 
 def decl185 : Decl :=
-  (.unsupported "not translated (goose config): Lsh" "int.go:1099:1")
+  (.func {
+  name := "Lsh"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "n", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Lsh sets z = x << n and returns z."
+  pos := "int.go:1099:15" })
 
 def decl186 : Decl :=
-  (.unsupported "not translated (goose config): Rsh" "int.go:1106:1")
+  (.func {
+  name := "Rsh"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "n", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Rsh sets z = x >> n and returns z."
+  pos := "int.go:1106:15" })
 
 def decl187 : Decl :=
-  (.unsupported "not translated (goose config): Bit" "int.go:1123:1")
+  (.func {
+  name := "Bit"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Bit returns the value of the i'th bit of x. That is, it\nreturns (x>>i)&1. The bit index i must be >= 0."
+  pos := "int.go:1123:15" })
 
 def decl188 : Decl :=
-  (.unsupported "not translated (goose config): SetBit" "int.go:1147:1")
+  (.func {
+  name := "SetBit"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "i", ty := (.basic .int) }, { name := "b", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetBit sets z to x, with x's i'th bit set to b (0 or 1).\nThat is,\n  - if b is 1, SetBit sets z = x | (1 << i);\n  - if b is 0, SetBit sets z = x &^ (1 << i);\n  - if b is not 0 or 1, SetBit will panic."
+  pos := "int.go:1147:15" })
 
 def decl189 : Decl :=
-  (.unsupported "not translated (goose config): And" "int.go:1164:1")
+  (.func {
+  name := "And"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "And sets z = x & y and returns z."
+  pos := "int.go:1164:15" })
 
 def decl190 : Decl :=
-  (.unsupported "not translated (goose config): AndNot" "int.go:1194:1")
+  (.func {
+  name := "AndNot"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AndNot sets z = x &^ y and returns z."
+  pos := "int.go:1194:15" })
 
 def decl191 : Decl :=
-  (.unsupported "not translated (goose config): Or" "int.go:1227:1")
+  (.func {
+  name := "Or"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Or sets z = x | y and returns z."
+  pos := "int.go:1227:15" })
 
 def decl192 : Decl :=
-  (.unsupported "not translated (goose config): Xor" "int.go:1257:1")
+  (.func {
+  name := "Xor"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Xor sets z = x ^ y and returns z."
+  pos := "int.go:1257:15" })
 
 def decl193 : Decl :=
-  (.unsupported "not translated (goose config): Not" "int.go:1287:1")
+  (.func {
+  name := "Not"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Not sets z = ^x and returns z."
+  pos := "int.go:1287:15" })
 
 def decl194 : Decl :=
-  (.unsupported "not translated (goose config): Sqrt" "int.go:1303:1")
+  (.func {
+  name := "Sqrt"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sqrt sets z to ⌊√x⌋, the largest integer such that z² ≤ x, and returns z.\nIt panics if x is negative."
+  pos := "int.go:1303:15" })
 
 def decl195 : Decl :=
-  (.unsupported "not translated (goose config): Text" "intconv.go:21:1")
+  (.func {
+  name := "Text"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "base", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Text returns the string representation of x in the given base.\nBase must be between 2 and 62, inclusive. The result uses the\nlower-case letters 'a' to 'z' for digit values 10 to 35, and\nthe upper-case letters 'A' to 'Z' for digit values 36 to 61.\nNo prefix (such as \"0x\") is added to the string. If x is a nil\npointer it returns \"<nil>\"."
+  pos := "intconv.go:21:15" })
 
 def decl196 : Decl :=
-  (.unsupported "not translated (goose config): Append" "intconv.go:30:1")
+  (.func {
+  name := "Append"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "base", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Append appends the string representation of x, as generated by\nx.Text(base), to buf and returns the extended buffer."
+  pos := "intconv.go:30:15" })
 
 def decl197 : Decl :=
-  (.unsupported "not translated (goose config): String" "intconv.go:39:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "String returns the decimal representation of x as generated by\nx.Text(10)."
+  pos := "intconv.go:39:15" })
 
 def decl198 : Decl :=
-  (.unsupported "not translated (goose config): writeMultiple" "intconv.go:44:1")
+  (.func {
+  name := "writeMultiple"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.named "fmt" "State" []) }, { name := "text", ty := (.basic .string) }, { name := "count", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "write count copies of text to s."
+  pos := "intconv.go:44:6" })
 
 def decl199 : Decl :=
-  (.unsupported "var declaration" "intconv.go:53:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "fmt" "Formatter" []), blankName := "_@intconv.go:53" }], hasValues := true, source := "var _ fmt.Formatter = intOne // *Int must implement fmt.Formatter", declaresTypes := false }])
 
 def decl200 : Decl :=
-  (.unsupported "not translated (goose config): Format" "intconv.go:66:1")
+  (.func {
+  name := "Format"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.named "fmt" "State" []) }, { name := "ch", ty := (.alias "" "rune" [] (.basic .int32)) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Format implements [fmt.Formatter]. It accepts the formats\n'b' (binary), 'o' (octal with 0 prefix), 'O' (octal with 0o prefix),\n'd' (decimal), 'x' (lowercase hexadecimal), and\n'X' (uppercase hexadecimal).\nAlso supported are the full suite of package fmt's format\nflags for integral types, including '+' and ' ' for sign\ncontrol, '#' for leading zero in octal and for hexadecimal,\na leading \"0x\" or \"0X\" for \"%#x\" and \"%#X\" respectively,\nspecification of minimum digits precision, output field\nwidth, space or zero padding, and '-' for left or right\njustification."
+  pos := "intconv.go:66:15" })
 
 def decl201 : Decl :=
-  (.unsupported "not translated (goose config): scan" "intconv.go:180:1")
+  (.func {
+  name := "scan"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "ByteScanner" []) }, { name := "base", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "scan sets z to the integer value corresponding to the longest possible prefix\nread from r representing a signed integer number in a given conversion base.\nIt returns z, the actual conversion base used, and an error, if any. In the\nerror case, the value of z is undefined but the returned value is nil. The\nsyntax follows the syntax of integer literals in Go.\n\nThe base argument must be 0 or a value from 2 through MaxBase. If the base\nis 0, the string prefix determines the actual conversion base. A prefix of\n“0b” or “0B” selects base 2; a “0”, “0o”, or “0O” prefix selects\nbase 8, and a “0x” or “0X” prefix selects base 16. Otherwise the selected\nbase is 10."
+  pos := "intconv.go:180:15" })
 
 def decl202 : Decl :=
-  (.unsupported "not translated (goose config): scanSign" "intconv.go:197:1")
+  (.func {
+  name := "scanSign"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "ByteScanner" []) }]
+  variadic := false
+  results := [{ name := "neg", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "intconv.go:197:6" })
 
 def decl203 : Decl :=
-  (.unsupported "type declaration" "intconv.go:215:1")
+  (.types [{ name := "byteReader", isAlias := false, typeParams := [], defn := (.struct [(.mk "ScanState" (.named "fmt" "ScanState" []) true "")] "struct{fmt.ScanState}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Read", id := "Read", index := [0, 0], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "ScanState", origin := "" }, { name := "ReadByte", id := "ReadByte", index := [0], sig := (.func [] false [(.alias "" "byte" [] (.basic .uint8)), (.named "" "error" [])]), recvPtr := false, recvName := "byteReader", origin := "byteReader.ReadByte" }, { name := "ReadRune", id := "ReadRune", index := [0, 1], sig := (.func [] false [(.alias "" "rune" [] (.basic .int32)), (.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "ScanState", origin := "" }, { name := "SkipSpace", id := "SkipSpace", index := [0, 2], sig := (.func [] false []), recvPtr := false, recvName := "ScanState", origin := "" }, { name := "Token", id := "Token", index := [0, 3], sig := (.func [(.basic .bool), (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)])] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "ScanState", origin := "" }, { name := "UnreadByte", id := "UnreadByte", index := [1], sig := (.func [] false [(.named "" "error" [])]), recvPtr := false, recvName := "byteReader", origin := "byteReader.UnreadByte" }, { name := "UnreadRune", id := "UnreadRune", index := [0, 4], sig := (.func [] false [(.named "" "error" [])]), recvPtr := false, recvName := "ScanState", origin := "" }, { name := "Width", id := "Width", index := [0, 5], sig := (.func [] false [(.basic .int), (.basic .bool)]), recvPtr := false, recvName := "ScanState", origin := "" }], ptrMethodSet := [{ name := "Read", id := "Read", index := [0, 0], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "ScanState", origin := "" }, { name := "ReadByte", id := "ReadByte", index := [0], sig := (.func [] false [(.alias "" "byte" [] (.basic .uint8)), (.named "" "error" [])]), recvPtr := false, recvName := "byteReader", origin := "byteReader.ReadByte" }, { name := "ReadRune", id := "ReadRune", index := [0, 1], sig := (.func [] false [(.alias "" "rune" [] (.basic .int32)), (.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "ScanState", origin := "" }, { name := "SkipSpace", id := "SkipSpace", index := [0, 2], sig := (.func [] false []), recvPtr := false, recvName := "ScanState", origin := "" }, { name := "Token", id := "Token", index := [0, 3], sig := (.func [(.basic .bool), (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)])] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "ScanState", origin := "" }, { name := "UnreadByte", id := "UnreadByte", index := [1], sig := (.func [] false [(.named "" "error" [])]), recvPtr := false, recvName := "byteReader", origin := "byteReader.UnreadByte" }, { name := "UnreadRune", id := "UnreadRune", index := [0, 4], sig := (.func [] false [(.named "" "error" [])]), recvPtr := false, recvName := "ScanState", origin := "" }, { name := "Width", id := "Width", index := [0, 5], sig := (.func [] false [(.basic .int), (.basic .bool)]), recvPtr := false, recvName := "ScanState", origin := "" }], pos := "intconv.go:215:6" }])
 
 def decl204 : Decl :=
-  (.unsupported "not translated (goose config): ReadByte" "intconv.go:219:1")
+  (.func {
+  name := "ReadByte"
+  recv := (some { name := "r", ty := (.named "math/big" "byteReader" []), typeName := "byteReader" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "byte" [] (.basic .uint8)) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "intconv.go:219:21" })
 
 def decl205 : Decl :=
-  (.unsupported "not translated (goose config): UnreadByte" "intconv.go:227:1")
+  (.func {
+  name := "UnreadByte"
+  recv := (some { name := "r", ty := (.named "math/big" "byteReader" []), typeName := "byteReader" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "intconv.go:227:21" })
 
 def decl206 : Decl :=
-  (.unsupported "var declaration" "intconv.go:231:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "fmt" "Scanner" []), blankName := "_@intconv.go:231" }], hasValues := true, source := "var _ fmt.Scanner = intOne // *Int must implement fmt.Scanner", declaresTypes := false }])
 
 def decl207 : Decl :=
-  (.unsupported "not translated (goose config): Scan" "intconv.go:236:1")
+  (.func {
+  name := "Scan"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.named "fmt" "ScanState" []) }, { name := "ch", ty := (.alias "" "rune" [] (.basic .int32)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Scan is a support routine for [fmt.Scanner]; it sets z to the value of\nthe scanned number. It accepts the formats 'b' (binary), 'o' (octal),\n'd' (decimal), 'x' (lowercase hexadecimal), and 'X' (uppercase hexadecimal)."
+  pos := "intconv.go:236:15" })
 
 def decl208 : Decl :=
-  (.unsupported "const declaration" "intmarsh.go:15:1")
+  (.consts [{ names := [{ name := "intGobVersion", info := { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (1)) } }], comment := "" }])
 
 def decl209 : Decl :=
-  (.unsupported "not translated (goose config): GobEncode" "intmarsh.go:18:1")
+  (.func {
+  name := "GobEncode"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GobEncode implements the [encoding/gob.GobEncoder] interface."
+  pos := "intmarsh.go:18:15" })
 
 def decl210 : Decl :=
-  (.unsupported "not translated (goose config): GobDecode" "intmarsh.go:33:1")
+  (.func {
+  name := "GobDecode"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GobDecode implements the [encoding/gob.GobDecoder] interface."
+  pos := "intmarsh.go:33:15" })
 
 def decl211 : Decl :=
-  (.unsupported "not translated (goose config): AppendText" "intmarsh.go:49:1")
+  (.func {
+  name := "AppendText"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "text", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AppendText implements the [encoding.TextAppender] interface."
+  pos := "intmarsh.go:49:15" })
 
 def decl212 : Decl :=
-  (.unsupported "not translated (goose config): MarshalText" "intmarsh.go:54:1")
+  (.func {
+  name := "MarshalText"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "text", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MarshalText implements the [encoding.TextMarshaler] interface."
+  pos := "intmarsh.go:54:15" })
 
 def decl213 : Decl :=
-  (.unsupported "not translated (goose config): UnmarshalText" "intmarsh.go:59:1")
+  (.func {
+  name := "UnmarshalText"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "text", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnmarshalText implements the [encoding.TextUnmarshaler] interface."
+  pos := "intmarsh.go:59:15" })
 
 def decl214 : Decl :=
-  (.unsupported "not translated (goose config): MarshalJSON" "intmarsh.go:71:1")
+  (.func {
+  name := "MarshalJSON"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MarshalJSON implements the [encoding/json.Marshaler] interface."
+  pos := "intmarsh.go:71:15" })
 
 def decl215 : Decl :=
-  (.unsupported "not translated (goose config): UnmarshalJSON" "intmarsh.go:79:1")
+  (.func {
+  name := "UnmarshalJSON"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "text", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnmarshalJSON implements the [encoding/json.Unmarshaler] interface."
+  pos := "intmarsh.go:79:15" })
 
 def decl216 : Decl :=
-  (.unsupported "type declaration" "nat.go:35:1")
+  (.types [{ name := "nat", isAlias := false, typeParams := [], defn := (.slice (.named "math/big" "Word" [])), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "String", id := "String", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "nat", origin := "nat.String" }, { name := "add", id := "math/big.add", index := [7], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.add" }, { name := "and", id := "math/big.and", index := [20], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.and" }, { name := "andNot", id := "math/big.andNot", index := [22], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.andNot" }, { name := "bit", id := "math/big.bit", index := [18], sig := (.func [(.basic .uint)] false [(.basic .uint)]), recvPtr := false, recvName := "nat", origin := "nat.bit" }, { name := "bitLen", id := "math/big.bitLen", index := [12], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "nat", origin := "nat.bitLen" }, { name := "bytes", id := "math/big.bytes", index := [30], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), recvPtr := false, recvName := "nat", origin := "nat.bytes" }, { name := "cmp", id := "math/big.cmp", index := [9], sig := (.func [(.named "math/big" "nat" [])] false [(.basic .int)]), recvPtr := false, recvName := "nat", origin := "nat.cmp" }, { name := "convertWords", id := "math/big.convertWords", index := [37], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.slice (.alias "" "byte" [] (.basic .uint8))), (.named "math/big" "Word" []), (.basic .int), (.named "math/big" "Word" []), (.slice (.named "math/big" "divisor" []))] false []), recvPtr := false, recvName := "nat", origin := "nat.convertWords" }, { name := "div", id := "math/big.div", index := [40], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" []), (.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.div" }, { name := "divBasic", id := "math/big.divBasic", index := [44], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false []), recvPtr := false, recvName := "nat", origin := "nat.divBasic" }, { name := "divLarge", id := "math/big.divLarge", index := [43], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" []), (.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.divLarge" }, { name := "divRecursive", id := "math/big.divRecursive", index := [45], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false []), recvPtr := false, recvName := "nat", origin := "nat.divRecursive" }, { name := "divRecursiveStep", id := "math/big.divRecursiveStep", index := [46], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.basic .int)] false []), recvPtr := false, recvName := "nat", origin := "nat.divRecursiveStep" }, { name := "divW", id := "math/big.divW", index := [41], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "Word" [])] false [(.named "math/big" "nat" []), (.named "math/big" "Word" [])]), recvPtr := false, recvName := "nat", origin := "nat.divW" }, { name := "expNN", id := "math/big.expNN", index := [26], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.basic .bool)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.expNN" }, { name := "expNNMontgomery", id := "math/big.expNNMontgomery", index := [29], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.expNNMontgomery" }, { name := "expNNMontgomeryEven", id := "math/big.expNNMontgomeryEven", index := [27], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.expNNMontgomeryEven" }, { name := "expNNWindowed", id := "math/big.expNNWindowed", index := [28], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.expNNWindowed" }, { name := "expWW", id := "math/big.expWW", index := [38], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "Word" []), (.named "math/big" "Word" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.expWW" }, { name := "isPow2", id := "math/big.isPow2", index := [14], sig := (.func [] false [(.basic .uint), (.basic .bool)]), recvPtr := false, recvName := "nat", origin := "nat.isPow2" }, { name := "itoa", id := "math/big.itoa", index := [36], sig := (.func [(.basic .bool), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "nat", origin := "nat.itoa" }, { name := "lsh", id := "math/big.lsh", index := [15], sig := (.func [(.named "math/big" "nat" []), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.lsh" }, { name := "make", id := "math/big.make", index := [3], sig := (.func [(.basic .int)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.make" }, { name := "modInverse", id := "math/big.modInverse", index := [0], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.modInverse" }, { name := "modW", id := "math/big.modW", index := [42], sig := (.func [(.named "math/big" "Word" [])] false [(.named "math/big" "Word" [])]), recvPtr := false, recvName := "nat", origin := "nat.modW" }, { name := "montgomery", id := "math/big.montgomery", index := [10], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "Word" []), (.basic .int)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.montgomery" }, { name := "mul", id := "math/big.mul", index := [47], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.mul" }, { name := "mulAddWW", id := "math/big.mulAddWW", index := [49], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "Word" []), (.named "math/big" "Word" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.mulAddWW" }, { name := "mulRange", id := "math/big.mulRange", index := [11], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.basic .uint64), (.basic .uint64)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.mulRange" }, { name := "norm", id := "math/big.norm", index := [2], sig := (.func [] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.norm" }, { name := "or", id := "math/big.or", index := [23], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.or" }, { name := "probablyPrimeLucas", id := "math/big.probablyPrimeLucas", index := [51], sig := (.func [(.pointer (.named "math/big" "stack" []))] false [(.basic .bool)]), recvPtr := false, recvName := "nat", origin := "nat.probablyPrimeLucas" }, { name := "probablyPrimeMillerRabin", id := "math/big.probablyPrimeMillerRabin", index := [50], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.basic .int), (.basic .bool)] false [(.basic .bool)]), recvPtr := false, recvName := "nat", origin := "nat.probablyPrimeMillerRabin" }, { name := "random", id := "math/big.random", index := [25], sig := (.func [(.pointer (.named "math/rand" "Rand" [])), (.named "math/big" "nat" []), (.basic .int)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.random" }, { name := "rem", id := "math/big.rem", index := [39], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.rem" }, { name := "rsh", id := "math/big.rsh", index := [16], sig := (.func [(.named "math/big" "nat" []), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.rsh" }, { name := "scan", id := "math/big.scan", index := [34], sig := (.func [(.named "io" "ByteScanner" []), (.basic .int), (.basic .bool)] false [(.named "math/big" "nat" []), (.basic .int), (.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "nat", origin := "nat.scan" }, { name := "set", id := "math/big.set", index := [6], sig := (.func [(.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.set" }, { name := "setBit", id := "math/big.setBit", index := [17], sig := (.func [(.named "math/big" "nat" []), (.basic .uint), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.setBit" }, { name := "setBytes", id := "math/big.setBytes", index := [31], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.setBytes" }, { name := "setUint64", id := "math/big.setUint64", index := [5], sig := (.func [(.basic .uint64)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.setUint64" }, { name := "setWord", id := "math/big.setWord", index := [4], sig := (.func [(.named "math/big" "Word" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.setWord" }, { name := "sqr", id := "math/big.sqr", index := [48], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.sqr" }, { name := "sqrt", id := "math/big.sqrt", index := [32], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.sqrt" }, { name := "sticky", id := "math/big.sticky", index := [19], sig := (.func [(.basic .uint)] false [(.basic .uint)]), recvPtr := false, recvName := "nat", origin := "nat.sticky" }, { name := "sub", id := "math/big.sub", index := [8], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.sub" }, { name := "subMod2N", id := "math/big.subMod2N", index := [33], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" []), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.subMod2N" }, { name := "trailingZeroBits", id := "math/big.trailingZeroBits", index := [13], sig := (.func [] false [(.basic .uint)]), recvPtr := false, recvName := "nat", origin := "nat.trailingZeroBits" }, { name := "trunc", id := "math/big.trunc", index := [21], sig := (.func [(.named "math/big" "nat" []), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.trunc" }, { name := "utoa", id := "math/big.utoa", index := [35], sig := (.func [(.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "nat", origin := "nat.utoa" }, { name := "xor", id := "math/big.xor", index := [24], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.xor" }], ptrMethodSet := [{ name := "String", id := "String", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "nat", origin := "nat.String" }, { name := "add", id := "math/big.add", index := [7], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.add" }, { name := "and", id := "math/big.and", index := [20], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.and" }, { name := "andNot", id := "math/big.andNot", index := [22], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.andNot" }, { name := "bit", id := "math/big.bit", index := [18], sig := (.func [(.basic .uint)] false [(.basic .uint)]), recvPtr := false, recvName := "nat", origin := "nat.bit" }, { name := "bitLen", id := "math/big.bitLen", index := [12], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "nat", origin := "nat.bitLen" }, { name := "bytes", id := "math/big.bytes", index := [30], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), recvPtr := false, recvName := "nat", origin := "nat.bytes" }, { name := "cmp", id := "math/big.cmp", index := [9], sig := (.func [(.named "math/big" "nat" [])] false [(.basic .int)]), recvPtr := false, recvName := "nat", origin := "nat.cmp" }, { name := "convertWords", id := "math/big.convertWords", index := [37], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.slice (.alias "" "byte" [] (.basic .uint8))), (.named "math/big" "Word" []), (.basic .int), (.named "math/big" "Word" []), (.slice (.named "math/big" "divisor" []))] false []), recvPtr := false, recvName := "nat", origin := "nat.convertWords" }, { name := "div", id := "math/big.div", index := [40], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" []), (.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.div" }, { name := "divBasic", id := "math/big.divBasic", index := [44], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false []), recvPtr := false, recvName := "nat", origin := "nat.divBasic" }, { name := "divLarge", id := "math/big.divLarge", index := [43], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" []), (.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.divLarge" }, { name := "divRecursive", id := "math/big.divRecursive", index := [45], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false []), recvPtr := false, recvName := "nat", origin := "nat.divRecursive" }, { name := "divRecursiveStep", id := "math/big.divRecursiveStep", index := [46], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.basic .int)] false []), recvPtr := false, recvName := "nat", origin := "nat.divRecursiveStep" }, { name := "divW", id := "math/big.divW", index := [41], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "Word" [])] false [(.named "math/big" "nat" []), (.named "math/big" "Word" [])]), recvPtr := false, recvName := "nat", origin := "nat.divW" }, { name := "expNN", id := "math/big.expNN", index := [26], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.basic .bool)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.expNN" }, { name := "expNNMontgomery", id := "math/big.expNNMontgomery", index := [29], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.expNNMontgomery" }, { name := "expNNMontgomeryEven", id := "math/big.expNNMontgomeryEven", index := [27], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.expNNMontgomeryEven" }, { name := "expNNWindowed", id := "math/big.expNNWindowed", index := [28], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.expNNWindowed" }, { name := "expWW", id := "math/big.expWW", index := [38], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "Word" []), (.named "math/big" "Word" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.expWW" }, { name := "isPow2", id := "math/big.isPow2", index := [14], sig := (.func [] false [(.basic .uint), (.basic .bool)]), recvPtr := false, recvName := "nat", origin := "nat.isPow2" }, { name := "itoa", id := "math/big.itoa", index := [36], sig := (.func [(.basic .bool), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "nat", origin := "nat.itoa" }, { name := "lsh", id := "math/big.lsh", index := [15], sig := (.func [(.named "math/big" "nat" []), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.lsh" }, { name := "make", id := "math/big.make", index := [3], sig := (.func [(.basic .int)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.make" }, { name := "modInverse", id := "math/big.modInverse", index := [0], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.modInverse" }, { name := "modW", id := "math/big.modW", index := [42], sig := (.func [(.named "math/big" "Word" [])] false [(.named "math/big" "Word" [])]), recvPtr := false, recvName := "nat", origin := "nat.modW" }, { name := "montgomery", id := "math/big.montgomery", index := [10], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "nat" []), (.named "math/big" "Word" []), (.basic .int)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.montgomery" }, { name := "mul", id := "math/big.mul", index := [47], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.mul" }, { name := "mulAddWW", id := "math/big.mulAddWW", index := [49], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "Word" []), (.named "math/big" "Word" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.mulAddWW" }, { name := "mulRange", id := "math/big.mulRange", index := [11], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.basic .uint64), (.basic .uint64)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.mulRange" }, { name := "norm", id := "math/big.norm", index := [2], sig := (.func [] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.norm" }, { name := "or", id := "math/big.or", index := [23], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.or" }, { name := "probablyPrimeLucas", id := "math/big.probablyPrimeLucas", index := [51], sig := (.func [(.pointer (.named "math/big" "stack" []))] false [(.basic .bool)]), recvPtr := false, recvName := "nat", origin := "nat.probablyPrimeLucas" }, { name := "probablyPrimeMillerRabin", id := "math/big.probablyPrimeMillerRabin", index := [50], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.basic .int), (.basic .bool)] false [(.basic .bool)]), recvPtr := false, recvName := "nat", origin := "nat.probablyPrimeMillerRabin" }, { name := "random", id := "math/big.random", index := [25], sig := (.func [(.pointer (.named "math/rand" "Rand" [])), (.named "math/big" "nat" []), (.basic .int)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.random" }, { name := "rem", id := "math/big.rem", index := [39], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.rem" }, { name := "rsh", id := "math/big.rsh", index := [16], sig := (.func [(.named "math/big" "nat" []), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.rsh" }, { name := "scan", id := "math/big.scan", index := [34], sig := (.func [(.named "io" "ByteScanner" []), (.basic .int), (.basic .bool)] false [(.named "math/big" "nat" []), (.basic .int), (.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "nat", origin := "nat.scan" }, { name := "set", id := "math/big.set", index := [6], sig := (.func [(.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.set" }, { name := "setBit", id := "math/big.setBit", index := [17], sig := (.func [(.named "math/big" "nat" []), (.basic .uint), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.setBit" }, { name := "setBytes", id := "math/big.setBytes", index := [31], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.setBytes" }, { name := "setUint64", id := "math/big.setUint64", index := [5], sig := (.func [(.basic .uint64)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.setUint64" }, { name := "setWord", id := "math/big.setWord", index := [4], sig := (.func [(.named "math/big" "Word" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.setWord" }, { name := "sqr", id := "math/big.sqr", index := [48], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.sqr" }, { name := "sqrt", id := "math/big.sqrt", index := [32], sig := (.func [(.pointer (.named "math/big" "stack" [])), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.sqrt" }, { name := "sticky", id := "math/big.sticky", index := [19], sig := (.func [(.basic .uint)] false [(.basic .uint)]), recvPtr := false, recvName := "nat", origin := "nat.sticky" }, { name := "sub", id := "math/big.sub", index := [8], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.sub" }, { name := "subMod2N", id := "math/big.subMod2N", index := [33], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" []), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.subMod2N" }, { name := "trailingZeroBits", id := "math/big.trailingZeroBits", index := [13], sig := (.func [] false [(.basic .uint)]), recvPtr := false, recvName := "nat", origin := "nat.trailingZeroBits" }, { name := "trunc", id := "math/big.trunc", index := [21], sig := (.func [(.named "math/big" "nat" []), (.basic .uint)] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.trunc" }, { name := "utoa", id := "math/big.utoa", index := [35], sig := (.func [(.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "nat", origin := "nat.utoa" }, { name := "xor", id := "math/big.xor", index := [24], sig := (.func [(.named "math/big" "nat" []), (.named "math/big" "nat" [])] false [(.named "math/big" "nat" [])]), recvPtr := false, recvName := "nat", origin := "nat.xor" }], pos := "nat.go:35:6" }])
 
 def decl217 : Decl :=
-  (.unsupported "var declaration" "nat.go:37:1")
+  (.vars [{ names := [{ name := "natOne", ty := (.named "math/big" "nat" []), blankName := "_@nat.go:38" }], hasValues := true, source := "var natOne = nat{1}", declaresTypes := false }, { names := [{ name := "natTwo", ty := (.named "math/big" "nat" []), blankName := "_@nat.go:39" }], hasValues := true, source := "var natTwo = nat{2}", declaresTypes := false }, { names := [{ name := "natFive", ty := (.named "math/big" "nat" []), blankName := "_@nat.go:40" }], hasValues := true, source := "var natFive = nat{5}", declaresTypes := false }, { names := [{ name := "natTen", ty := (.named "math/big" "nat" []), blankName := "_@nat.go:41" }], hasValues := true, source := "var natTen = nat{10}", declaresTypes := false }])
 
 def decl218 : Decl :=
-  (.unsupported "not translated (goose config): String" "nat.go:44:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:44:14" })
 
 def decl219 : Decl :=
-  (.unsupported "not translated (goose config): norm" "nat.go:48:1")
+  (.func {
+  name := "norm"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:48:14" })
 
 def decl220 : Decl :=
-  (.unsupported "not translated (goose config): make" "nat.go:56:1")
+  (.func {
+  name := "make"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:56:14" })
 
 def decl221 : Decl :=
-  (.unsupported "not translated (goose config): setWord" "nat.go:70:1")
+  (.func {
+  name := "setWord"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:70:14" })
 
 def decl222 : Decl :=
-  (.unsupported "not translated (goose config): setUint64" "nat.go:79:1")
+  (.func {
+  name := "setUint64"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:79:14" })
 
 def decl223 : Decl :=
-  (.unsupported "not translated (goose config): set" "nat.go:91:1")
+  (.func {
+  name := "set"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:91:14" })
 
 def decl224 : Decl :=
-  (.unsupported "not translated (goose config): add" "nat.go:97:1")
+  (.func {
+  name := "add"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:97:14" })
 
 def decl225 : Decl :=
-  (.unsupported "not translated (goose config): sub" "nat.go:123:1")
+  (.func {
+  name := "sub"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:123:14" })
 
 def decl226 : Decl :=
-  (.unsupported "not translated (goose config): cmp" "nat.go:151:1")
+  (.func {
+  name := "cmp"
+  recv := (some { name := "x", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "r", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:151:14" })
 
 def decl227 : Decl :=
-  (.unsupported "not translated (goose config): montgomery" "nat.go:187:1")
+  (.func {
+  name := "montgomery"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }, { name := "m", ty := (.named "math/big" "nat" []) }, { name := "k", ty := (.named "math/big" "Word" []) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "montgomery computes z mod m = x*y*2**(-n*_W) mod m,\nassuming k = -1/m mod 2**_W.\nz is used for storing the result which is returned;\nz must not alias x, y or m.\nSee Gueron, \"Efficient Software Implementations of Modular Exponentiation\".\nhttps://eprint.iacr.org/2011/239.pdf\nIn the terminology of that paper, this is an \"Almost Montgomery Multiplication\":\nx and y are required to satisfy 0 <= z < 2**(n*_W) and then the result\nz is guaranteed to satisfy 0 <= z < 2**(n*_W), but it may not be < m."
+  pos := "nat.go:187:14" })
 
 def decl228 : Decl :=
-  (.unsupported "not translated (goose config): alias" "nat.go:226:1")
+  (.func {
+  name := "alias"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "alias reports whether x and y share the same base array.\n\nNote: alias assumes that the capacity of underlying arrays\nis never changed for nat values; i.e. that there are\nno 3-operand slice expressions in this code (or worse,\nreflect-based operations to the same effect)."
+  pos := "nat.go:226:6" })
 
 def decl229 : Decl :=
-  (.unsupported "not translated (goose config): addTo" "nat.go:233:1")
+  (.func {
+  name := "addTo"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.named "math/big" "nat" []) }, { name := "x", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "addTo implements z += x; z must be long enough.\n(we don't use nat.add because we need z to stay the same\nslice, and we don't need to normalize z after each addition)"
+  pos := "nat.go:233:6" })
 
 def decl230 : Decl :=
-  (.unsupported "not translated (goose config): mulRange" "nat.go:246:1")
+  (.func {
+  name := "mulRange"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "a", ty := (.basic .uint64) }, { name := "b", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "mulRange computes the product of all the unsigned integers in the\nrange [a, b] inclusively. If a > b (empty range), the result is 1.\nThe caller may pass stk == nil to request that mulRange obtain and release one itself."
+  pos := "nat.go:246:14" })
 
 def decl231 : Decl :=
-  (.unsupported "type declaration" "nat.go:277:1")
+  (.types [{ name := "stack", isAlias := false, typeParams := [], defn := (.struct [(.mk "w" (.slice (.named "math/big" "Word" [])) false "")] "struct{w []math/big.Word}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "free", id := "math/big.free", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "stack", origin := "stack.free" }, { name := "nat", id := "math/big.nat", index := [3], sig := (.func [(.basic .int)] false [(.named "math/big" "nat" [])]), recvPtr := true, recvName := "stack", origin := "stack.nat" }, { name := "restore", id := "math/big.restore", index := [2], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "stack", origin := "stack.restore" }, { name := "save", id := "math/big.save", index := [1], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "stack", origin := "stack.save" }], pos := "nat.go:277:6" }])
 
 def decl232 : Decl :=
-  (.unsupported "var declaration" "nat.go:281:1")
+  (.vars [{ names := [{ name := "stackPool", ty := (.named "sync" "Pool" []), blankName := "_@nat.go:281" }], hasValues := false, source := "var stackPool sync.Pool", declaresTypes := false }])
 
 def decl233 : Decl :=
-  (.unsupported "not translated (goose config): getStack" "nat.go:285:1")
+  (.func {
+  name := "getStack"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "stack" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "getStack returns a temporary stack.\nThe caller must call [stack.free] to give up use of the stack when finished."
+  pos := "nat.go:285:6" })
 
 def decl234 : Decl :=
-  (.unsupported "not translated (goose config): free" "nat.go:294:1")
+  (.func {
+  name := "free"
+  recv := (some { name := "s", ty := (.pointer (.named "math/big" "stack" [])), typeName := "stack" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "free returns the stack for use by another calculation."
+  pos := "nat.go:294:17" })
 
 def decl235 : Decl :=
-  (.unsupported "not translated (goose config): save" "nat.go:302:1")
+  (.func {
+  name := "save"
+  recv := (some { name := "s", ty := (.pointer (.named "math/big" "stack" [])), typeName := "stack" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "save returns the current stack pointer.\nA future call to restore with the same value\nfrees any temporaries allocated on the stack after the call to save."
+  pos := "nat.go:302:17" })
 
 def decl236 : Decl :=
-  (.unsupported "not translated (goose config): restore" "nat.go:313:1")
+  (.func {
+  name := "restore"
+  recv := (some { name := "s", ty := (.pointer (.named "math/big" "stack" [])), typeName := "stack" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "restore restores the stack pointer to n.\nIt is almost always invoked as\n\n\tdefer stk.restore(stk.save())\n\nwhich makes sure to pop any temporaries allocated in the current function\nfrom the stack before returning."
+  pos := "nat.go:313:17" })
 
 def decl237 : Decl :=
-  (.unsupported "not translated (goose config): nat" "nat.go:318:1")
+  (.func {
+  name := "nat"
+  recv := (some { name := "s", ty := (.pointer (.named "math/big" "stack" [])), typeName := "stack" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "nat returns a nat of n words, allocated on the stack."
+  pos := "nat.go:318:17" })
 
 def decl238 : Decl :=
-  (.unsupported "not translated (goose config): bitLen" "nat.go:332:1")
+  (.func {
+  name := "bitLen"
+  recv := (some { name := "x", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "bitLen returns the length of x in bits.\nUnlike most methods, it works even if x is not normalized."
+  pos := "nat.go:332:14" })
 
 def decl239 : Decl :=
-  (.unsupported "not translated (goose config): trailingZeroBits" "nat.go:354:1")
+  (.func {
+  name := "trailingZeroBits"
+  recv := (some { name := "x", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "trailingZeroBits returns the number of consecutive least significant zero\nbits of x."
+  pos := "nat.go:354:14" })
 
 def decl240 : Decl :=
-  (.unsupported "not translated (goose config): isPow2" "nat.go:367:1")
+  (.func {
+  name := "isPow2"
+  recv := (some { name := "x", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "isPow2 returns i, true when x == 2**i and 0, false otherwise."
+  pos := "nat.go:367:14" })
 
 def decl241 : Decl :=
-  (.unsupported "not translated (goose config): same" "nat.go:378:1")
+  (.func {
+  name := "same"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:378:6" })
 
 def decl242 : Decl :=
-  (.unsupported "not translated (goose config): lsh" "nat.go:383:1")
+  (.func {
+  name := "lsh"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "s", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "z = x << s"
+  pos := "nat.go:383:14" })
 
 def decl243 : Decl :=
-  (.unsupported "not translated (goose config): rsh" "nat.go:413:1")
+  (.func {
+  name := "rsh"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "s", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "z = x >> s"
+  pos := "nat.go:413:14" })
 
 def decl244 : Decl :=
-  (.unsupported "not translated (goose config): setBit" "nat.go:440:1")
+  (.func {
+  name := "setBit"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "i", ty := (.basic .uint) }, { name := "b", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:440:14" })
 
 def decl245 : Decl :=
-  (.unsupported "not translated (goose config): bit" "nat.go:470:1")
+  (.func {
+  name := "bit"
+  recv := (some { name := "x", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "bit returns the value of the i'th bit, with lsb == bit 0."
+  pos := "nat.go:470:14" })
 
 def decl246 : Decl :=
-  (.unsupported "not translated (goose config): sticky" "nat.go:481:1")
+  (.func {
+  name := "sticky"
+  recv := (some { name := "x", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "sticky returns 1 if there's a 1 bit within the\ni least significant bits, otherwise it returns 0."
+  pos := "nat.go:481:14" })
 
 def decl247 : Decl :=
-  (.unsupported "not translated (goose config): and" "nat.go:501:1")
+  (.func {
+  name := "and"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:501:14" })
 
 def decl248 : Decl :=
-  (.unsupported "not translated (goose config): trunc" "nat.go:518:1")
+  (.func {
+  name := "trunc"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "n", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "trunc returns z = x mod 2ⁿ."
+  pos := "nat.go:518:14" })
 
 def decl249 : Decl :=
-  (.unsupported "not translated (goose config): andNot" "nat.go:531:1")
+  (.func {
+  name := "andNot"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:531:14" })
 
 def decl250 : Decl :=
-  (.unsupported "not translated (goose config): or" "nat.go:548:1")
+  (.func {
+  name := "or"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:548:14" })
 
 def decl251 : Decl :=
-  (.unsupported "not translated (goose config): xor" "nat.go:567:1")
+  (.func {
+  name := "xor"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nat.go:567:14" })
 
 def decl252 : Decl :=
-  (.unsupported "not translated (goose config): random" "nat.go:588:1")
+  (.func {
+  name := "random"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "rand", ty := (.pointer (.named "math/rand" "Rand" [])) }, { name := "limit", ty := (.named "math/big" "nat" []) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "random creates a random integer in [0..limit), using the space in z if\npossible. n is the bit length of limit."
+  pos := "nat.go:588:14" })
 
 def decl253 : Decl :=
-  (.unsupported "not translated (goose config): expNN" "nat.go:625:1")
+  (.func {
+  name := "expNN"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }, { name := "m", ty := (.named "math/big" "nat" []) }, { name := "slow", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "If m != 0 (i.e., len(m) != 0), expNN sets z to x**y mod m;\notherwise it sets z to x**y. The result is the value of z.\nThe caller may pass stk == nil to request that expNN obtain and release one itself."
+  pos := "nat.go:625:14" })
 
 def decl254 : Decl :=
-  (.unsupported "not translated (goose config): expNNMontgomeryEven" "nat.go:754:1")
+  (.func {
+  name := "expNNMontgomeryEven"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }, { name := "m", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "expNNMontgomeryEven calculates x**y mod m where m = m1 × m2 for m1 = 2ⁿ and m2 odd.\nIt uses two recursive calls to expNN for x**y mod m1 and x**y mod m2\nand then uses the Chinese Remainder Theorem to combine the results.\nThe recursive call using m1 will use expNNWindowed,\nwhile the recursive call using m2 will use expNNMontgomery.\nFor more details, see Ç. K. Koç, “Montgomery Reduction with Even Modulus”,\nIEE Proceedings: Computers and Digital Techniques, 141(5) 314-316, September 1994.\nhttp://www.people.vcu.edu/~jwang3/CMSC691/j34monex.pdf"
+  pos := "nat.go:754:14" })
 
 def decl255 : Decl :=
-  (.unsupported "not translated (goose config): expNNWindowed" "nat.go:797:1")
+  (.func {
+  name := "expNNWindowed"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }, { name := "logM", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "expNNWindowed calculates x**y mod m using a fixed, 4-bit window,\nwhere m = 2**logM."
+  pos := "nat.go:797:14" })
 
 def decl256 : Decl :=
-  (.unsupported "not translated (goose config): expNNMontgomery" "nat.go:890:1")
+  (.func {
+  name := "expNNMontgomery"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }, { name := "m", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "expNNMontgomery calculates x**y mod m using a fixed, 4-bit window.\nUses Montgomery representation."
+  pos := "nat.go:890:14" })
 
 def decl257 : Decl :=
-  (.unsupported "not translated (goose config): bytes" "nat.go:985:1")
+  (.func {
+  name := "bytes"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "i", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "bytes writes the value of z into buf using big-endian encoding.\nThe value of z is encoded in the slice buf[i:]. If the value of z\ncannot be represented in buf, bytes panics. The number i of unused\nbytes at the beginning of buf is returned as result."
+  pos := "nat.go:985:14" })
 
 def decl258 : Decl :=
-  (.unsupported "not translated (goose config): bigEndianWord" "nat.go:1013:1")
+  (.func {
+  name := "bigEndianWord"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "bigEndianWord returns the contents of buf interpreted as a big-endian encoded Word value."
+  pos := "nat.go:1013:6" })
 
 def decl259 : Decl :=
-  (.unsupported "not translated (goose config): setBytes" "nat.go:1022:1")
+  (.func {
+  name := "setBytes"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "setBytes interprets buf as the bytes of a big-endian unsigned\ninteger, sets z to that value, and returns z."
+  pos := "nat.go:1022:14" })
 
 def decl260 : Decl :=
-  (.unsupported "not translated (goose config): sqrt" "nat.go:1044:1")
+  (.func {
+  name := "sqrt"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "x", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "sqrt sets z = ⌊√x⌋\nThe caller may pass stk == nil to request that sqrt obtain and release one itself."
+  pos := "nat.go:1044:14" })
 
 def decl261 : Decl :=
-  (.unsupported "not translated (goose config): subMod2N" "nat.go:1083:1")
+  (.func {
+  name := "subMod2N"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }, { name := "n", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "subMod2N returns z = (x - y) mod 2ⁿ."
+  pos := "nat.go:1083:14" })
 
 def decl262 : Decl :=
-  (.unsupported "const declaration" "natconv.go:19:1")
+  (.consts [{ names := [{ name := "digits", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90]) } }], comment := "" }])
 
 def decl263 : Decl :=
-  (.unsupported "const declaration" "natconv.go:25:1")
+  (.consts [{ names := [{ name := "MaxBase", info := { ty := (.basic .untypedRune), mode := .constant, val := some (.int (62)) } }], comment := "" }])
 
 def decl264 : Decl :=
-  (.unsupported "const declaration" "natconv.go:26:1")
+  (.consts [{ names := [{ name := "maxBaseSmall", info := { ty := (.basic .untypedRune), mode := .constant, val := some (.int (36)) } }], comment := "" }])
 
 def decl265 : Decl :=
-  (.unsupported "not translated (goose config): maxPow" "natconv.go:32:1")
+  (.func {
+  name := "maxPow"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "p", ty := (.named "math/big" "Word" []) }, { name := "n", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "maxPow returns (b**n, n) such that b**n is the largest power b**n <= _M.\nFor instance maxPow(10) == (1e19, 19) for 19 decimal digits in a 64bit Word.\nIn other words, at most n digits in base b fit into a Word.\nTODO(gri) replace this with a table, generated at build time."
+  pos := "natconv.go:32:6" })
 
 def decl266 : Decl :=
-  (.unsupported "not translated (goose config): pow" "natconv.go:44:1")
+  (.func {
+  name := "pow"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "Word" []) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "p", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pow returns x**n for n > 0, and 1 otherwise."
+  pos := "natconv.go:44:6" })
 
 def decl267 : Decl :=
-  (.unsupported "var declaration" "natconv.go:60:1")
+  (.vars [{ names := [{ name := "errNoDigits", ty := (.named "" "error" []), blankName := "_@natconv.go:61" }], hasValues := true, source := "var errNoDigits = errors.New(\"number has no digits\")", declaresTypes := false }, { names := [{ name := "errInvalSep", ty := (.named "" "error" []), blankName := "_@natconv.go:62" }], hasValues := true, source := "var errInvalSep = errors.New(\"'_' must separate successive digits\")", declaresTypes := false }])
 
 def decl268 : Decl :=
-  (.unsupported "not translated (goose config): scan" "natconv.go:109:1")
+  (.func {
+  name := "scan"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "ByteScanner" []) }, { name := "base", ty := (.basic .int) }, { name := "fracOk", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "res", ty := (.named "math/big" "nat" []) }, { name := "b", ty := (.basic .int) }, { name := "count", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "scan scans the number corresponding to the longest possible prefix\nfrom r representing an unsigned number in a given conversion base.\nscan returns the corresponding natural number res, the actual base b,\na digit count, and a read or syntax error err, if any.\n\nFor base 0, an underscore character “_” may appear between a base\nprefix and an adjacent digit, and between successive digits; such\nunderscores do not change the value of the number, or the returned\ndigit count. Incorrect placement of underscores is reported as an\nerror if there are no other errors. If base != 0, underscores are\nnot recognized and thus terminate scanning like any other character\nthat is not a valid radix point or digit.\n\n\tnumber    = mantissa | prefix pmantissa .\n\tprefix    = \"0\" [ \"b\" | \"B\" | \"o\" | \"O\" | \"x\" | \"X\" ] .\n\tmantissa  = digits \".\" [ digits ] | digits | \".\" digits .\n\tpmantissa = [ \"_\" ] digits \".\" [ digits ] | [ \"_\" ] digits | \".\" digits .\n\tdigits    = digit { [ \"_\" ] digit } .\n\tdigit     = \"0\" ... \"9\" | \"a\" ... \"z\" | \"A\" ... \"Z\" .\n\nUnless fracOk is set, the base argument must be 0 or a value between\n2 and MaxBase. If fracOk is set, the base argument must be one of\n0, 2, 8, 10, or 16. Providing an invalid base argument leads to a run-\ntime panic.\n\nFor base 0, the number prefix determines the actual base: A prefix of\n“0b” or “0B” selects base 2, “0o” or “0O” selects base 8, and\n“0x” or “0X” selects base 16. If fracOk is false, a “0” prefix\n(immediately followed by digits) selects base 8 as well. Otherwise,\nthe selected base is 10 and no prefix is accepted.\n\nIf fracOk is set, a period followed by a fractional part is permitted.\nThe result value is computed as if there were no period present; and\nthe count value is used to determine the fractional part.\n\nFor bases <= 36, lower and upper case letters are considered the same:\nThe letters 'a' to 'z' and 'A' to 'Z' represent digit values 10 to 35.\nFor bases > 36, the upper case letters 'A' to 'Z' represent the digit\nvalues 36 to 61.\n\nA result digit count > 0 corresponds to the number of (non-prefix) digits\nparsed. A digit count <= 0 indicates the presence of a period (if fracOk\nis set, only), and -count is the number of fractional digits found.\nIn this case, the actual value of the scanned number is res * b**count."
+  pos := "natconv.go:109:14" })
 
 def decl269 : Decl :=
-  (.unsupported "not translated (goose config): utoa" "natconv.go:292:1")
+  (.func {
+  name := "utoa"
+  recv := (some { name := "x", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "base", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "utoa converts x to an ASCII representation in the given base;\nbase must be between 2 and MaxBase, inclusive."
+  pos := "natconv.go:292:14" })
 
 def decl270 : Decl :=
-  (.unsupported "not translated (goose config): itoa" "natconv.go:297:1")
+  (.func {
+  name := "itoa"
+  recv := (some { name := "x", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "neg", ty := (.basic .bool) }, { name := "base", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "itoa is like utoa but it prepends a '-' if neg && x != 0."
+  pos := "natconv.go:297:14" })
 
 def decl271 : Decl :=
-  (.unsupported "not translated (goose config): convertWords" "natconv.go:405:1")
+  (.func {
+  name := "convertWords"
+  recv := (some { name := "q", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "s", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "b", ty := (.named "math/big" "Word" []) }, { name := "ndigits", ty := (.basic .int) }, { name := "bb", ty := (.named "math/big" "Word" []) }, { name := "table", ty := (.slice (.named "math/big" "divisor" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Convert words of q to base b digits in s. If q is large, it is recursively \"split in half\"\nby nat/nat division using tabulated divisors. Otherwise, it is converted iteratively using\nrepeated nat/Word division.\n\nThe iterative method processes n Words by n divW() calls, each of which visits every Word in the\nincrementally shortened q for a total of n + (n-1) + (n-2) ... + 2 + 1, or n(n+1)/2 divW()'s.\nRecursive conversion divides q by its approximate square root, yielding two parts, each half\nthe size of q. Using the iterative method on both halves means 2 * (n/2)(n/2 + 1)/2 divW()'s\nplus the expensive long div(). Asymptotically, the ratio is favorable at 1/2 the divW()'s, and\nis made better by splitting the subblocks recursively. Best is to split blocks until one more\nsplit would take longer (because of the nat/nat div()) than the twice as many divW()'s of the\niterative approach. This threshold is represented by leafSize. Benchmarking of leafSize in the\nrange 2..64 shows that values of 8 and 16 work well, with a 4x speedup at medium lengths and\n~30x for 20000 digits. Use nat_test.go's BenchmarkLeafSize tests to optimize leafSize for\nspecific hardware."
+  pos := "natconv.go:405:14" })
 
 def decl272 : Decl :=
-  (.unsupported "var declaration" "natconv.go:477:1")
+  (.vars [{ names := [{ name := "leafSize", ty := (.basic .int), blankName := "_@natconv.go:477" }], hasValues := true, source := "var leafSize int = 8 // number of Word-size binary values treat as a monolithic block", declaresTypes := false }])
 
 def decl273 : Decl :=
-  (.unsupported "type declaration" "natconv.go:479:1")
+  (.types [{ name := "divisor", isAlias := false, typeParams := [], defn := (.struct [(.mk "bbb" (.named "math/big" "nat" []) false ""), (.mk "nbits" (.basic .int) false ""), (.mk "ndigits" (.basic .int) false "")] "struct{bbb math/big.nat; nbits int; ndigits int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "natconv.go:479:6" }])
 
 def decl274 : Decl :=
-  (.unsupported "var declaration" "natconv.go:485:1")
+  (.vars [{ names := [{ name := "cacheBase10", ty := (.struct [(.mk "Mutex" (.named "sync" "Mutex" []) true ""), (.mk "table" (.array 64 (.named "math/big" "divisor" [])) false "")] "struct{sync.Mutex; table [64]math/big.divisor}"), blankName := "_@natconv.go:485" }], hasValues := false, source := "var cacheBase10 struct { sync.Mutex table [64]divisor // cached divisors for base 10 }", declaresTypes := false }])
 
 def decl275 : Decl :=
-  (.unsupported "not translated (goose config): expWW" "natconv.go:491:1")
+  (.func {
+  name := "expWW"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "x", ty := (.named "math/big" "Word" []) }, { name := "y", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "expWW computes x**y"
+  pos := "natconv.go:491:14" })
 
 def decl276 : Decl :=
-  (.unsupported "not translated (goose config): divisors" "natconv.go:496:1")
+  (.func {
+  name := "divisors"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "m", ty := (.basic .int) }, { name := "b", ty := (.named "math/big" "Word" []) }, { name := "ndigits", ty := (.basic .int) }, { name := "bb", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.named "math/big" "divisor" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "construct table of powers of bb*leafSize to use in subdivisions."
+  pos := "natconv.go:496:6" })
 
 def decl277 : Decl :=
-  (.unsupported "not translated (goose config): rem" "natdiv.go:505:1")
+  (.func {
+  name := "rem"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "u", ty := (.named "math/big" "nat" []) }, { name := "v", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "r", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "rem returns r such that r = u%v.\nIt uses z as the storage for r."
+  pos := "natdiv.go:505:14" })
 
 def decl278 : Decl :=
-  (.unsupported "not translated (goose config): div" "natdiv.go:518:1")
+  (.func {
+  name := "div"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "z2", ty := (.named "math/big" "nat" []) }, { name := "u", ty := (.named "math/big" "nat" []) }, { name := "v", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "q", ty := (.named "math/big" "nat" []) }, { name := "r", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "div returns q, r such that q = ⌊u/v⌋ and r = u%v = u - q·v.\nIt uses z and z2 as the storage for q and r.\nThe caller may pass stk == nil to request that div obtain and release one itself."
+  pos := "natdiv.go:518:14" })
 
 def decl279 : Decl :=
-  (.unsupported "not translated (goose config): divW" "natdiv.go:550:1")
+  (.func {
+  name := "divW"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "q", ty := (.named "math/big" "nat" []) }, { name := "r", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "divW returns q, r such that q = ⌊x/y⌋ and r = x%y = x - q·y.\nIt uses z as the storage for q.\nNote that y is a single digit (Word), not a big number."
+  pos := "natdiv.go:550:14" })
 
 def decl280 : Decl :=
-  (.unsupported "not translated (goose config): modW" "natdiv.go:570:1")
+  (.func {
+  name := "modW"
+  recv := (some { name := "x", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "d", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "r", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "modW returns x % d."
+  pos := "natdiv.go:570:14" })
 
 def decl281 : Decl :=
-  (.unsupported "not translated (goose config): divWVW" "natdiv.go:579:1")
+  (.func {
+  name := "divWVW"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.slice (.named "math/big" "Word" [])) }, { name := "xn", ty := (.named "math/big" "Word" []) }, { name := "x", ty := (.slice (.named "math/big" "Word" [])) }, { name := "y", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "r", ty := (.named "math/big" "Word" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "divWVW overwrites z with ⌊x/y⌋, returning the remainder r.\nThe caller must ensure that len(z) = len(x)."
+  pos := "natdiv.go:579:6" })
 
 def decl282 : Decl :=
-  (.unsupported "not translated (goose config): divLarge" "natdiv.go:597:1")
+  (.func {
+  name := "divLarge"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "u", ty := (.named "math/big" "nat" []) }, { name := "uIn", ty := (.named "math/big" "nat" []) }, { name := "vIn", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "q", ty := (.named "math/big" "nat" []) }, { name := "r", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "div returns q, r such that q = ⌊uIn/vIn⌋ and r = uIn%vIn = uIn - q·vIn.\nIt uses z and u as the storage for q and r.\nThe caller must ensure that len(vIn) ≥ 2 (use divW otherwise)\nand that len(uIn) ≥ len(vIn) (the answer is 0, uIn otherwise)."
+  pos := "natdiv.go:597:14" })
 
 def decl283 : Decl :=
-  (.unsupported "not translated (goose config): divBasic" "natdiv.go:646:1")
+  (.func {
+  name := "divBasic"
+  recv := (some { name := "q", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "u", ty := (.named "math/big" "nat" []) }, { name := "v", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "divBasic implements long division as described above.\nIt overwrites q with ⌊u/v⌋ and overwrites u with the remainder r.\nq must be large enough to hold ⌊u/v⌋."
+  pos := "natdiv.go:646:14" })
 
 def decl284 : Decl :=
-  (.unsupported "not translated (goose config): greaterThan" "natdiv.go:727:1")
+  (.func {
+  name := "greaterThan"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x1", ty := (.named "math/big" "Word" []) }, { name := "x2", ty := (.named "math/big" "Word" []) }, { name := "y1", ty := (.named "math/big" "Word" []) }, { name := "y2", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "greaterThan reports whether the two digit numbers x1 x2 > y1 y2.\nTODO(rsc): In contradiction to most of this file, x1 is the high\ndigit and x2 is the low digit. This should be fixed."
+  pos := "natdiv.go:727:6" })
 
 def decl285 : Decl :=
-  (.unsupported "var declaration" "natdiv.go:733:1")
+  (.vars [{ names := [{ name := "divRecursiveThreshold", ty := (.basic .int), blankName := "_@natdiv.go:733" }], hasValues := true, source := "var divRecursiveThreshold = 40 // see calibrate_test.go", declaresTypes := false }])
 
 def decl286 : Decl :=
-  (.unsupported "not translated (goose config): divRecursive" "natdiv.go:740:1")
+  (.func {
+  name := "divRecursive"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "u", ty := (.named "math/big" "nat" []) }, { name := "v", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "divRecursive implements recursive division as described above.\nIt overwrites z with ⌊u/v⌋ and overwrites u with the remainder r.\nz must be large enough to hold ⌊u/v⌋.\nThis function is just for allocating and freeing temporaries\naround divRecursiveStep, the real implementation."
+  pos := "natdiv.go:740:14" })
 
 def decl287 : Decl :=
-  (.unsupported "not translated (goose config): divRecursiveStep" "natdiv.go:750:1")
+  (.func {
+  name := "divRecursiveStep"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "u", ty := (.named "math/big" "nat" []) }, { name := "v", ty := (.named "math/big" "nat" []) }, { name := "depth", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "divRecursiveStep is the actual implementation of recursive division.\nIt adds ⌊u/v⌋ to z and overwrites u with the remainder r.\nz must be large enough to hold ⌊u/v⌋.\nIt uses temps[depth] (allocating if needed) as a temporary live across\nthe recursive call. It also uses tmp, but not live across the recursion."
+  pos := "natdiv.go:750:14" })
 
 def decl288 : Decl :=
-  (.unsupported "var declaration" "natmul.go:12:1")
+  (.vars [{ names := [{ name := "karatsubaThreshold", ty := (.basic .int), blankName := "_@natmul.go:12" }], hasValues := true, source := "var karatsubaThreshold = 40 // see calibrate_test.go", declaresTypes := false }])
 
 def decl289 : Decl :=
-  (.unsupported "not translated (goose config): mul" "natmul.go:16:1")
+  (.func {
+  name := "mul"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "mul sets z = x*y, using stk for temporary storage.\nThe caller may pass stk == nil to request that mul obtain and release one itself."
+  pos := "natmul.go:16:14" })
 
 def decl290 : Decl :=
-  (.unsupported "var declaration" "natmul.go:68:1")
+  (.vars [{ names := [{ name := "basicSqrThreshold", ty := (.basic .int), blankName := "_@natmul.go:68" }], hasValues := true, source := "var basicSqrThreshold = 12 // see calibrate_test.go", declaresTypes := false }])
 
 def decl291 : Decl :=
-  (.unsupported "var declaration" "natmul.go:69:1")
+  (.vars [{ names := [{ name := "karatsubaSqrThreshold", ty := (.basic .int), blankName := "_@natmul.go:69" }], hasValues := true, source := "var karatsubaSqrThreshold = 80 // see calibrate_test.go", declaresTypes := false }])
 
 def decl292 : Decl :=
-  (.unsupported "not translated (goose config): sqr" "natmul.go:73:1")
+  (.func {
+  name := "sqr"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "x", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "sqr sets z = x*x, using stk for temporary storage.\nThe caller may pass stk == nil to request that sqr obtain and release one itself."
+  pos := "natmul.go:73:14" })
 
 def decl293 : Decl :=
-  (.unsupported "not translated (goose config): basicSqr" "natmul.go:113:1")
+  (.func {
+  name := "basicSqr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "z", ty := (.named "math/big" "nat" []) }, { name := "x", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "basicSqr sets z = x*x and is asymptotically faster than basicMul\nby about a factor of 2, but slower for small arguments due to overhead.\nRequirements: len(x) > 0, len(z) == 2*len(x)\nThe (non-normalized) result is placed in z."
+  pos := "natmul.go:113:6" })
 
 def decl294 : Decl :=
-  (.unsupported "not translated (goose config): mulAddWW" "natmul.go:136:1")
+  (.func {
+  name := "mulAddWW"
+  recv := (some { name := "z", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "Word" []) }, { name := "r", ty := (.named "math/big" "Word" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "mulAddWW returns z = x*y + r."
+  pos := "natmul.go:136:14" })
 
 def decl295 : Decl :=
-  (.unsupported "not translated (goose config): basicMul" "natmul.go:151:1")
+  (.func {
+  name := "basicMul"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "z", ty := (.named "math/big" "nat" []) }, { name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "basicMul multiplies x and y and leaves the result in z.\nThe (non-normalized) result is placed in z[0 : len(x) + len(y)]."
+  pos := "natmul.go:151:6" })
 
 def decl296 : Decl :=
-  (.unsupported "not translated (goose config): karatsuba" "natmul.go:164:1")
+  (.func {
+  name := "karatsuba"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "z", ty := (.named "math/big" "nat" []) }, { name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "karatsuba multiplies x and y,\nwriting the (non-normalized) result to z.\nx and y must have the same length n,\nand z must have length twice that."
+  pos := "natmul.go:164:6" })
 
 def decl297 : Decl :=
-  (.unsupported "not translated (goose config): karatsubaSqr" "natmul.go:257:1")
+  (.func {
+  name := "karatsubaSqr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "z", ty := (.named "math/big" "nat" []) }, { name := "x", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "karatsubaSqr squares x,\nwriting the (non-normalized) result to z.\nz must have length 2*len(x).\nIt is analogous to [karatsuba] but can run faster\nknowing both multiplicands are the same value."
+  pos := "natmul.go:257:6" })
 
 def decl298 : Decl :=
-  (.unsupported "not translated (goose config): ifmt" "natmul.go:335:1")
+  (.func {
+  name := "ifmt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ifmt returns the debug formatting of the Int x: 0xHEX."
+  pos := "natmul.go:335:6" })
 
 def decl299 : Decl :=
-  (.unsupported "not translated (goose config): trace" "natmul.go:353:1")
+  (.func {
+  name := "trace"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "x", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "trace prints a single debug value."
+  pos := "natmul.go:353:6" })
 
 def decl300 : Decl :=
-  (.unsupported "not translated (goose config): ProbablyPrime" "prime.go:26:1")
+  (.func {
+  name := "ProbablyPrime"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ProbablyPrime reports whether x is probably prime,\napplying the Miller-Rabin test with n pseudorandomly chosen bases\nas well as a Baillie-PSW test.\n\nIf x is prime, ProbablyPrime returns true.\nIf x is chosen randomly and not prime, ProbablyPrime probably returns false.\nThe probability of returning true for a randomly chosen non-prime is at most ¼ⁿ.\n\nProbablyPrime is 100% accurate for inputs less than 2⁶⁴.\nSee Menezes et al., Handbook of Applied Cryptography, 1997, pp. 145-149,\nand FIPS 186-4 Appendix F for further discussion of the error probabilities.\n\nProbablyPrime is not suitable for judging primes that an adversary may\nhave crafted to fool the test.\n\nAs of Go 1.8, ProbablyPrime(0) is allowed and applies only a Baillie-PSW test.\nBefore Go 1.8, ProbablyPrime applied only the Miller-Rabin tests, and ProbablyPrime(0) panicked."
+  pos := "prime.go:26:15" })
 
 def decl301 : Decl :=
-  (.unsupported "not translated (goose config): probablyPrimeMillerRabin" "prime.go:88:1")
+  (.func {
+  name := "probablyPrimeMillerRabin"
+  recv := (some { name := "n", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "reps", ty := (.basic .int) }, { name := "force2", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "probablyPrimeMillerRabin reports whether n passes reps rounds of the\nMiller-Rabin primality test, using pseudo-randomly chosen bases.\nIf force2 is true, one of the rounds is forced to use base 2.\nSee Handbook of Applied Cryptography, p. 139, Algorithm 4.24.\nThe number n is known to be non-zero."
+  pos := "prime.go:88:14" })
 
 def decl302 : Decl :=
-  (.unsupported "not translated (goose config): probablyPrimeLucas" "prime.go:152:1")
+  (.func {
+  name := "probablyPrimeLucas"
+  recv := (some { name := "n", ty := (.named "math/big" "nat" []), typeName := "nat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "probablyPrimeLucas reports whether n passes the \"almost extra strong\" Lucas probable prime test,\nusing Baillie-OEIS parameter selection. This corresponds to \"AESLPSP\" on Jacobsen's tables (link below).\nThe combination of this test and a Miller-Rabin/Fermat test with base 2 gives a Baillie-PSW test.\n\nReferences:\n\nBaillie and Wagstaff, \"Lucas Pseudoprimes\", Mathematics of Computation 35(152),\nOctober 1980, pp. 1391-1417, especially page 1401.\nhttps://www.ams.org/journals/mcom/1980-35-152/S0025-5718-1980-0583518-6/S0025-5718-1980-0583518-6.pdf\n\nGrantham, \"Frobenius Pseudoprimes\", Mathematics of Computation 70(234),\nMarch 2000, pp. 873-891.\nhttps://www.ams.org/journals/mcom/2001-70-234/S0025-5718-00-01197-2/S0025-5718-00-01197-2.pdf\n\nBaillie, \"Extra strong Lucas pseudoprimes\", OEIS A217719, https://oeis.org/A217719.\n\nJacobsen, \"Pseudoprime Statistics, Tables, and Data\", http://ntheory.org/pseudoprimes.html.\n\nNicely, \"The Baillie-PSW Primality Test\", https://web.archive.org/web/20191121062007/http://www.trnicely.net/misc/bpsw.html.\n(Note that Nicely's definition of the \"extra strong\" test gives the wrong Jacobi condition,\nas pointed out by Jacobsen.)\n\nCrandall and Pomerance, Prime Numbers: A Computational Perspective, 2nd ed.\nSpringer, 2005."
+  pos := "prime.go:152:14" })
 
 def decl303 : Decl :=
-  (.unsupported "type declaration" "rat.go:23:1")
+  (.types [{ name := "Rat", isAlias := false, typeParams := [], defn := (.struct [(.mk "a" (.named "math/big" "Int" []) false ""), (.mk "b" (.named "math/big" "Int" []) false "")] "struct{a math/big.Int; b math/big.Int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Abs", id := "Abs", index := [9], sig := (.func [(.pointer (.named "math/big" "Rat" []))] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.Abs" }, { name := "Add", id := "Add", index := [18], sig := (.func [(.pointer (.named "math/big" "Rat" [])), (.pointer (.named "math/big" "Rat" []))] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.Add" }, { name := "AppendText", id := "AppendText", index := [31], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "Rat", origin := "Rat.AppendText" }, { name := "Cmp", id := "Cmp", index := [17], sig := (.func [(.pointer (.named "math/big" "Rat" []))] false [(.basic .int)]), recvPtr := true, recvName := "Rat", origin := "Rat.Cmp" }, { name := "Denom", id := "Denom", index := [15], sig := (.func [] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.Denom" }, { name := "Float32", id := "Float32", index := [1], sig := (.func [] false [(.basic .float32), (.basic .bool)]), recvPtr := true, recvName := "Rat", origin := "Rat.Float32" }, { name := "Float64", id := "Float64", index := [2], sig := (.func [] false [(.basic .float64), (.basic .bool)]), recvPtr := true, recvName := "Rat", origin := "Rat.Float64" }, { name := "FloatPrec", id := "FloatPrec", index := [28], sig := (.func [] false [(.basic .int), (.basic .bool)]), recvPtr := true, recvName := "Rat", origin := "Rat.FloatPrec" }, { name := "FloatString", id := "FloatString", index := [27], sig := (.func [(.basic .int)] false [(.basic .string)]), recvPtr := true, recvName := "Rat", origin := "Rat.FloatString" }, { name := "GobDecode", id := "GobDecode", index := [30], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Rat", origin := "Rat.GobDecode" }, { name := "GobEncode", id := "GobEncode", index := [29], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "Rat", origin := "Rat.GobEncode" }, { name := "Inv", id := "Inv", index := [11], sig := (.func [(.pointer (.named "math/big" "Rat" []))] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.Inv" }, { name := "IsInt", id := "IsInt", index := [13], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Rat", origin := "Rat.IsInt" }, { name := "MarshalText", id := "MarshalText", index := [32], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "Rat", origin := "Rat.MarshalText" }, { name := "Mul", id := "Mul", index := [20], sig := (.func [(.pointer (.named "math/big" "Rat" [])), (.pointer (.named "math/big" "Rat" []))] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.Mul" }, { name := "Neg", id := "Neg", index := [10], sig := (.func [(.pointer (.named "math/big" "Rat" []))] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.Neg" }, { name := "Num", id := "Num", index := [14], sig := (.func [] false [(.pointer (.named "math/big" "Int" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.Num" }, { name := "Quo", id := "Quo", index := [21], sig := (.func [(.pointer (.named "math/big" "Rat" [])), (.pointer (.named "math/big" "Rat" []))] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.Quo" }, { name := "RatString", id := "RatString", index := [26], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Rat", origin := "Rat.RatString" }, { name := "Scan", id := "Scan", index := [22], sig := (.func [(.named "fmt" "ScanState" []), (.alias "" "rune" [] (.basic .int32))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Rat", origin := "Rat.Scan" }, { name := "Set", id := "Set", index := [8], sig := (.func [(.pointer (.named "math/big" "Rat" []))] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.Set" }, { name := "SetFloat64", id := "SetFloat64", index := [0], sig := (.func [(.basic .float64)] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.SetFloat64" }, { name := "SetFrac", id := "SetFrac", index := [3], sig := (.func [(.pointer (.named "math/big" "Int" [])), (.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.SetFrac" }, { name := "SetFrac64", id := "SetFrac64", index := [4], sig := (.func [(.basic .int64), (.basic .int64)] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.SetFrac64" }, { name := "SetInt", id := "SetInt", index := [5], sig := (.func [(.pointer (.named "math/big" "Int" []))] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.SetInt" }, { name := "SetInt64", id := "SetInt64", index := [6], sig := (.func [(.basic .int64)] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.SetInt64" }, { name := "SetString", id := "SetString", index := [23], sig := (.func [(.basic .string)] false [(.pointer (.named "math/big" "Rat" [])), (.basic .bool)]), recvPtr := true, recvName := "Rat", origin := "Rat.SetString" }, { name := "SetUint64", id := "SetUint64", index := [7], sig := (.func [(.basic .uint64)] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.SetUint64" }, { name := "Sign", id := "Sign", index := [12], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Rat", origin := "Rat.Sign" }, { name := "String", id := "String", index := [24], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Rat", origin := "Rat.String" }, { name := "Sub", id := "Sub", index := [19], sig := (.func [(.pointer (.named "math/big" "Rat" [])), (.pointer (.named "math/big" "Rat" []))] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.Sub" }, { name := "UnmarshalText", id := "UnmarshalText", index := [33], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Rat", origin := "Rat.UnmarshalText" }, { name := "marshal", id := "math/big.marshal", index := [25], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Rat", origin := "Rat.marshal" }, { name := "norm", id := "math/big.norm", index := [16], sig := (.func [] false [(.pointer (.named "math/big" "Rat" []))]), recvPtr := true, recvName := "Rat", origin := "Rat.norm" }], pos := "rat.go:23:6" }])
 
 def decl304 : Decl :=
-  (.unsupported "not translated (goose config): NewRat" "rat.go:33:1")
+  (.func {
+  name := "NewRat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "a", ty := (.basic .int64) }, { name := "b", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NewRat creates a new [Rat] with numerator a and denominator b."
+  pos := "rat.go:33:6" })
 
 def decl305 : Decl :=
-  (.unsupported "not translated (goose config): SetFloat64" "rat.go:39:1")
+  (.func {
+  name := "SetFloat64"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetFloat64 sets z to exactly f and returns z.\nIf f is not finite, SetFloat returns nil."
+  pos := "rat.go:39:15" })
 
 def decl306 : Decl :=
-  (.unsupported "not translated (goose config): quotToFloat32" "rat.go:77:1")
+  (.func {
+  name := "quotToFloat32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "a", ty := (.named "math/big" "nat" []) }, { name := "b", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "f", ty := (.basic .float32) }, { name := "exact", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "quotToFloat32 returns the non-negative float32 value\nnearest to the quotient a/b, using round-to-even in\nhalfway cases. It does not mutate its arguments.\nPreconditions: b is non-zero; a and b have no common factors."
+  pos := "rat.go:77:6" })
 
 def decl307 : Decl :=
-  (.unsupported "not translated (goose config): quotToFloat64" "rat.go:175:1")
+  (.func {
+  name := "quotToFloat64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "a", ty := (.named "math/big" "nat" []) }, { name := "b", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "f", ty := (.basic .float64) }, { name := "exact", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "quotToFloat64 returns the non-negative float64 value\nnearest to the quotient a/b, using round-to-even in\nhalfway cases. It does not mutate its arguments.\nPreconditions: b is non-zero; a and b have no common factors."
+  pos := "rat.go:175:6" })
 
 def decl308 : Decl :=
-  (.unsupported "not translated (goose config): Float32" "rat.go:273:1")
+  (.func {
+  name := "Float32"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "f", ty := (.basic .float32) }, { name := "exact", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Float32 returns the nearest float32 value for x and a bool indicating\nwhether f represents x exactly. If the magnitude of x is too large to\nbe represented by a float32, f is an infinity and exact is false.\nThe sign of f always matches the sign of x, even if f == 0."
+  pos := "rat.go:273:15" })
 
 def decl309 : Decl :=
-  (.unsupported "not translated (goose config): Float64" "rat.go:291:1")
+  (.func {
+  name := "Float64"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "f", ty := (.basic .float64) }, { name := "exact", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Float64 returns the nearest float64 value for x and a bool indicating\nwhether f represents x exactly. If the magnitude of x is too large to\nbe represented by a float64, f is an infinity and exact is false.\nThe sign of f always matches the sign of x, even if f == 0."
+  pos := "rat.go:291:15" })
 
 def decl310 : Decl :=
-  (.unsupported "not translated (goose config): SetFrac" "rat.go:307:1")
+  (.func {
+  name := "SetFrac"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "a", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "b", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetFrac sets z to a/b and returns z.\nIf b == 0, SetFrac panics."
+  pos := "rat.go:307:15" })
 
 def decl311 : Decl :=
-  (.unsupported "not translated (goose config): SetFrac64" "rat.go:323:1")
+  (.func {
+  name := "SetFrac64"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "a", ty := (.basic .int64) }, { name := "b", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetFrac64 sets z to a/b and returns z.\nIf b == 0, SetFrac64 panics."
+  pos := "rat.go:323:15" })
 
 def decl312 : Decl :=
-  (.unsupported "not translated (goose config): SetInt" "rat.go:337:1")
+  (.func {
+  name := "SetInt"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetInt sets z to x (by making a copy of x) and returns z."
+  pos := "rat.go:337:15" })
 
 def decl313 : Decl :=
-  (.unsupported "not translated (goose config): SetInt64" "rat.go:344:1")
+  (.func {
+  name := "SetInt64"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetInt64 sets z to x and returns z."
+  pos := "rat.go:344:15" })
 
 def decl314 : Decl :=
-  (.unsupported "not translated (goose config): SetUint64" "rat.go:351:1")
+  (.func {
+  name := "SetUint64"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetUint64 sets z to x and returns z."
+  pos := "rat.go:351:15" })
 
 def decl315 : Decl :=
-  (.unsupported "not translated (goose config): Set" "rat.go:358:1")
+  (.func {
+  name := "Set"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Set sets z to x (by making a copy of x) and returns z."
+  pos := "rat.go:358:15" })
 
 def decl316 : Decl :=
-  (.unsupported "not translated (goose config): Abs" "rat.go:370:1")
+  (.func {
+  name := "Abs"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Abs sets z to |x| (the absolute value of x) and returns z."
+  pos := "rat.go:370:15" })
 
 def decl317 : Decl :=
-  (.unsupported "not translated (goose config): Neg" "rat.go:377:1")
+  (.func {
+  name := "Neg"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Neg sets z to -x and returns z."
+  pos := "rat.go:377:15" })
 
 def decl318 : Decl :=
-  (.unsupported "not translated (goose config): Inv" "rat.go:385:1")
+  (.func {
+  name := "Inv"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Inv sets z to 1/x and returns z.\nIf x == 0, Inv panics."
+  pos := "rat.go:385:15" })
 
 def decl319 : Decl :=
-  (.unsupported "not translated (goose config): Sign" "rat.go:398:1")
+  (.func {
+  name := "Sign"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sign returns:\n  - -1 if x < 0;\n  - 0 if x == 0;\n  - +1 if x > 0."
+  pos := "rat.go:398:15" })
 
 def decl320 : Decl :=
-  (.unsupported "not translated (goose config): IsInt" "rat.go:403:1")
+  (.func {
+  name := "IsInt"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsInt reports whether the denominator of x is 1."
+  pos := "rat.go:403:15" })
 
 def decl321 : Decl :=
-  (.unsupported "not translated (goose config): Num" "rat.go:411:1")
+  (.func {
+  name := "Num"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Num returns the numerator of x; it may be <= 0.\nThe result is a reference to x's numerator; it\nmay change if a new value is assigned to x, and vice versa.\nThe sign of the numerator corresponds to the sign of x."
+  pos := "rat.go:411:15" })
 
 def decl322 : Decl :=
-  (.unsupported "not translated (goose config): Denom" "rat.go:422:1")
+  (.func {
+  name := "Denom"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Denom returns the denominator of x; it is always > 0.\nThe result is a reference to x's denominator, unless\nx is an uninitialized (zero value) [Rat], in which case\nthe result is a new [Int] of value 1. (To initialize x,\nany operation that sets x will do, including x.Set(x).)\nIf the result is a reference to x's denominator it\nmay change if a new value is assigned to x, and vice versa."
+  pos := "rat.go:422:15" })
 
 def decl323 : Decl :=
-  (.unsupported "not translated (goose config): norm" "rat.go:433:1")
+  (.func {
+  name := "norm"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rat.go:433:15" })
 
 def decl324 : Decl :=
-  (.unsupported "not translated (goose config): mulDenom" "rat.go:461:1")
+  (.func {
+  name := "mulDenom"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "z", ty := (.named "math/big" "nat" []) }, { name := "x", ty := (.named "math/big" "nat" []) }, { name := "y", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "math/big" "nat" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "mulDenom sets z to the denominator product x*y (by taking into\naccount that 0 values for x or y must be interpreted as 1) and\nreturns z."
+  pos := "rat.go:461:6" })
 
 def decl325 : Decl :=
-  (.unsupported "not translated (goose config): scaleDenom" "rat.go:475:1")
+  (.func {
+  name := "scaleDenom"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Int" [])), typeName := "Int" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stk", ty := (.pointer (.named "math/big" "stack" [])) }, { name := "x", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "f", ty := (.named "math/big" "nat" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "scaleDenom sets z to the product x*f.\nIf f == 0 (zero value of denominator), z is set to (a copy of) x."
+  pos := "rat.go:475:15" })
 
 def decl326 : Decl :=
-  (.unsupported "not translated (goose config): Cmp" "rat.go:488:1")
+  (.func {
+  name := "Cmp"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "y", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Cmp compares x and y and returns:\n  - -1 if x < y;\n  - 0 if x == y;\n  - +1 if x > y."
+  pos := "rat.go:488:15" })
 
 def decl327 : Decl :=
-  (.unsupported "not translated (goose config): Add" "rat.go:498:1")
+  (.func {
+  name := "Add"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Rat" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Add sets z to the sum x+y and returns z."
+  pos := "rat.go:498:15" })
 
 def decl328 : Decl :=
-  (.unsupported "not translated (goose config): Sub" "rat.go:511:1")
+  (.func {
+  name := "Sub"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Rat" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sub sets z to the difference x-y and returns z."
+  pos := "rat.go:511:15" })
 
 def decl329 : Decl :=
-  (.unsupported "not translated (goose config): Mul" "rat.go:524:1")
+  (.func {
+  name := "Mul"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Rat" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Mul sets z to the product x*y and returns z."
+  pos := "rat.go:524:15" })
 
 def decl330 : Decl :=
-  (.unsupported "not translated (goose config): Quo" "rat.go:547:1")
+  (.func {
+  name := "Quo"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Rat" [])) }, { name := "y", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Quo sets z to the quotient x/y and returns z.\nIf y == 0, Quo panics."
+  pos := "rat.go:547:15" })
 
 def decl331 : Decl :=
-  (.unsupported "not translated (goose config): ratTok" "ratconv.go:17:1")
+  (.func {
+  name := "ratTok"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ch", ty := (.alias "" "rune" [] (.basic .int32)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "ratconv.go:17:6" })
 
 def decl332 : Decl :=
-  (.unsupported "var declaration" "ratconv.go:21:1")
+  (.vars [{ names := [{ name := "ratZero", ty := (.named "math/big" "Rat" []), blankName := "_@ratconv.go:21" }], hasValues := false, source := "var ratZero Rat", declaresTypes := false }])
 
 def decl333 : Decl :=
-  (.unsupported "var declaration" "ratconv.go:22:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "fmt" "Scanner" []), blankName := "_@ratconv.go:22" }], hasValues := true, source := "var _ fmt.Scanner = &ratZero // *Rat must implement fmt.Scanner", declaresTypes := false }])
 
 def decl334 : Decl :=
-  (.unsupported "not translated (goose config): Scan" "ratconv.go:26:1")
+  (.func {
+  name := "Scan"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.named "fmt" "ScanState" []) }, { name := "ch", ty := (.alias "" "rune" [] (.basic .int32)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Scan is a support routine for fmt.Scanner. It accepts the formats\n'e', 'E', 'f', 'F', 'g', 'G', and 'v'. All formats are equivalent."
+  pos := "ratconv.go:26:15" })
 
 def decl335 : Decl :=
-  (.unsupported "not translated (goose config): SetString" "ratconv.go:58:1")
+  (.func {
+  name := "SetString"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Rat" [])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetString sets z to the value of s and returns z and a boolean indicating\nsuccess. s can be given as a (possibly signed) fraction \"a/b\", or as a\nfloating-point number optionally followed by an exponent.\nIf a fraction is provided, both the dividend and the divisor may be a\ndecimal integer or independently use a prefix of “0b”, “0” or “0o”,\nor “0x” (or their upper-case variants) to denote a binary, octal, or\nhexadecimal integer, respectively. The divisor may not be signed.\nIf a floating-point number is provided, it may be in decimal form or\nuse any of the same prefixes as above but for “0” to denote a non-decimal\nmantissa. A leading “0” is considered a decimal leading 0; it does not\nindicate octal representation in this case.\nAn optional base-10 “e” or base-2 “p” (or their upper-case variants)\nexponent may be provided as well, except for hexadecimal floats which\nonly accept an (optional) “p” exponent (because an “e” or “E” cannot\nbe distinguished from a mantissa digit). If the exponent's absolute value\nis too large, the operation may fail.\nThe entire string, not just a prefix, must be valid for success. If the\noperation failed, the value of z is undefined but the returned value is nil."
+  pos := "ratconv.go:58:15" })
 
 def decl336 : Decl :=
-  (.unsupported "not translated (goose config): scanExponent" "ratconv.go:226:1")
+  (.func {
+  name := "scanExponent"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "ByteScanner" []) }, { name := "base2ok", ty := (.basic .bool) }, { name := "sepOk", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "exp", ty := (.basic .int64) }, { name := "base", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "scanExponent scans the longest possible prefix of r representing a base 10\n(“e”, “E”) or a base 2 (“p”, “P”) exponent, if any. It returns the\nexponent, the exponent base (10 or 2), or a read or syntax error, if any.\n\nIf sepOk is set, an underscore character “_” may appear between successive\nexponent digits; such underscores do not change the value of the exponent.\nIncorrect placement of underscores is reported as an error if there are no\nother errors. If sepOk is not set, underscores are not recognized and thus\nterminate scanning like any other character that is not a valid digit.\n\n\texponent = ( \"e\" | \"E\" | \"p\" | \"P\" ) [ sign ] digits .\n\tsign     = \"+\" | \"-\" .\n\tdigits   = digit { [ '_' ] digit } .\n\tdigit    = \"0\" ... \"9\" .\n\nA base 2 exponent is only permitted if base2ok is set."
+  pos := "ratconv.go:226:6" })
 
 def decl337 : Decl :=
-  (.unsupported "not translated (goose config): String" "ratconv.go:304:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "String returns a string representation of x in the form \"a/b\" (even if b == 1)."
+  pos := "ratconv.go:304:15" })
 
 def decl338 : Decl :=
-  (.unsupported "not translated (goose config): marshal" "ratconv.go:311:1")
+  (.func {
+  name := "marshal"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "marshal implements [Rat.String] returning a slice of bytes.\nIt appends the string representation of x in the form \"a/b\" (even if b == 1) to buf,\nand returns the extended buffer."
+  pos := "ratconv.go:311:15" })
 
 def decl339 : Decl :=
-  (.unsupported "not translated (goose config): RatString" "ratconv.go:324:1")
+  (.func {
+  name := "RatString"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RatString returns a string representation of x in the form \"a/b\" if b != 1,\nand in the form \"a\" if b == 1."
+  pos := "ratconv.go:324:15" })
 
 def decl340 : Decl :=
-  (.unsupported "not translated (goose config): FloatString" "ratconv.go:334:1")
+  (.func {
+  name := "FloatString"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "prec", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FloatString returns a string representation of x in decimal form with prec\ndigits of precision after the radix point. The last digit is rounded to\nnearest, with halves rounded away from zero."
+  pos := "ratconv.go:334:15" })
 
 def decl341 : Decl :=
-  (.unsupported "not translated (goose config): FloatPrec" "ratconv.go:405:1")
+  (.func {
+  name := "FloatPrec"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "exact", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FloatPrec returns the number n of non-repeating digits immediately\nfollowing the decimal point of the decimal representation of x.\nThe boolean result indicates whether a decimal representation of x\nwith that many fractional digits is exact or rounded.\n\nExamples:\n\n\tx      n    exact    decimal representation n fractional digits\n\t0      0    true     0\n\t1      0    true     1\n\t1/2    1    true     0.5\n\t1/3    0    false    0       (0.333... rounded)\n\t1/4    2    true     0.25\n\t1/6    1    false    0.2     (0.166... rounded)"
+  pos := "ratconv.go:405:15" })
 
 def decl342 : Decl :=
-  (.unsupported "const declaration" "ratmarsh.go:17:1")
+  (.consts [{ names := [{ name := "ratGobVersion", info := { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (1)) } }], comment := "" }])
 
 def decl343 : Decl :=
-  (.unsupported "not translated (goose config): GobEncode" "ratmarsh.go:20:1")
+  (.func {
+  name := "GobEncode"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GobEncode implements the [encoding/gob.GobEncoder] interface."
+  pos := "ratmarsh.go:20:15" })
 
 def decl344 : Decl :=
-  (.unsupported "not translated (goose config): GobDecode" "ratmarsh.go:43:1")
+  (.func {
+  name := "GobDecode"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GobDecode implements the [encoding/gob.GobDecoder] interface."
+  pos := "ratmarsh.go:43:15" })
 
 def decl345 : Decl :=
-  (.unsupported "not translated (goose config): AppendText" "ratmarsh.go:72:1")
+  (.func {
+  name := "AppendText"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AppendText implements the [encoding.TextAppender] interface."
+  pos := "ratmarsh.go:72:15" })
 
 def decl346 : Decl :=
-  (.unsupported "not translated (goose config): MarshalText" "ratmarsh.go:80:1")
+  (.func {
+  name := "MarshalText"
+  recv := (some { name := "x", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "text", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MarshalText implements the [encoding.TextMarshaler] interface."
+  pos := "ratmarsh.go:80:15" })
 
 def decl347 : Decl :=
-  (.unsupported "not translated (goose config): UnmarshalText" "ratmarsh.go:85:1")
+  (.func {
+  name := "UnmarshalText"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Rat" [])), typeName := "Rat" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "text", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnmarshalText implements the [encoding.TextUnmarshaler] interface."
+  pos := "ratmarsh.go:85:15" })
 
 def decl348 : Decl :=
   (.unsupported "function _" "roundingmode_string.go:7:1")
 
 def decl349 : Decl :=
-  (.unsupported "const declaration" "roundingmode_string.go:19:1")
+  (.consts [{ names := [{ name := "_RoundingMode_name", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [84, 111, 78, 101, 97, 114, 101, 115, 116, 69, 118, 101, 110, 84, 111, 78, 101, 97, 114, 101, 115, 116, 65, 119, 97, 121, 84, 111, 90, 101, 114, 111, 65, 119, 97, 121, 70, 114, 111, 109, 90, 101, 114, 111, 84, 111, 78, 101, 103, 97, 116, 105, 118, 101, 73, 110, 102, 84, 111, 80, 111, 115, 105, 116, 105, 118, 101, 73, 110, 102]) } }], comment := "" }])
 
 def decl350 : Decl :=
-  (.unsupported "var declaration" "roundingmode_string.go:21:1")
+  (.vars [{ names := [{ name := "_RoundingMode_index", ty := (.array 7 (.basic .uint8)), blankName := "_@roundingmode_string.go:21" }], hasValues := true, source := "var _RoundingMode_index = [...]uint8{0, 13, 26, 32, 44, 57, 70}", declaresTypes := false }])
 
 def decl351 : Decl :=
-  (.unsupported "not translated (goose config): String" "roundingmode_string.go:23:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "i", ty := (.named "math/big" "RoundingMode" []), typeName := "RoundingMode" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "roundingmode_string.go:23:23" })
 
 def decl352 : Decl :=
-  (.unsupported "var declaration" "sqrt.go:12:1")
+  (.vars [{ names := [{ name := "threeOnce", ty := (.struct [(.mk "Once" (.named "sync" "Once" []) true ""), (.mk "v" (.pointer (.named "math/big" "Float" [])) false "")] "struct{sync.Once; v *math/big.Float}"), blankName := "_@sqrt.go:12" }], hasValues := false, source := "var threeOnce struct { sync.Once v *Float }", declaresTypes := false }])
 
 def decl353 : Decl :=
-  (.unsupported "not translated (goose config): three" "sqrt.go:17:1")
+  (.func {
+  name := "three"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sqrt.go:17:6" })
 
 def decl354 : Decl :=
-  (.unsupported "not translated (goose config): Sqrt" "sqrt.go:33:1")
+  (.func {
+  name := "Sqrt"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sqrt sets z to the rounded square root of x, and returns it.\n\nIf z's precision is 0, it is changed to x's precision before the\noperation. Rounding is performed according to z's precision and\nrounding mode, but z's accuracy is not computed. Specifically, the\nresult of z.Acc() is undefined.\n\nThe function panics if z < 0. The value of z is undefined in that\ncase."
+  pos := "sqrt.go:33:17" })
 
 def decl355 : Decl :=
-  (.unsupported "not translated (goose config): sqrtInverse" "sqrt.go:89:1")
+  (.func {
+  name := "sqrtInverse"
+  recv := (some { name := "z", ty := (.pointer (.named "math/big" "Float" [])), typeName := "Float" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "math/big" "Float" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Compute √x (to z.prec precision) by solving\n\n\t1/t² - x = 0\n\nfor t (using Newton's method), and then inverting."
+  pos := "sqrt.go:89:17" })
 
 def decl356 : Decl :=
-  (.unsupported "not translated (goose config): newFloat" "sqrt.go:125:1")
+  (.func {
+  name := "newFloat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "prec2", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Float" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "newFloat returns a new *Float with space for twice the given\nprecision."
+  pos := "sqrt.go:125:6" })
 
 def typeDecls : List TypeDecl := [
+  { pkg := "math/big", name := "Accuracy", typeParams := [], underlying := (.basic .int8) },
   { pkg := "math/big", name := "Word", typeParams := [], underlying := (.basic .uint) },
   { pkg := "math/big", name := "nat", typeParams := [], underlying := (.slice (.named "math/big" "Word" [])) },
-  { pkg := "math/big", name := "Int", typeParams := [], underlying := (.struct [(.mk "neg" (.basic .bool) false ""), (.mk "abs" (.named "math/big" "nat" []) false "")]) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "math/big", name := "decimal", typeParams := [], underlying := (.struct [(.mk "mant" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "exp" (.basic .int) false "")] "struct{mant []byte; exp int}") },
+  { pkg := "math/big", name := "Float", typeParams := [], underlying := (.struct [(.mk "prec" (.basic .uint32) false ""), (.mk "mode" (.named "math/big" "RoundingMode" []) false ""), (.mk "acc" (.named "math/big" "Accuracy" []) false ""), (.mk "form" (.named "math/big" "form" []) false ""), (.mk "neg" (.basic .bool) false ""), (.mk "mant" (.named "math/big" "nat" []) false ""), (.mk "exp" (.basic .int32) false "")] "struct{prec uint32; mode math/big.RoundingMode; acc math/big.Accuracy; form math/big.form; neg bool; mant math/big.nat; exp int32}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "fmt", name := "State", typeParams := [], underlying := (.interface [(.mk "Flag" "" (.func [(.basic .int)] false [(.basic .bool)])), (.mk "Precision" "" (.func [] false [(.basic .int), (.basic .bool)])), (.mk "Width" "" (.func [] false [(.basic .int), (.basic .bool)])), (.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "math/big", name := "Int", typeParams := [], underlying := (.struct [(.mk "neg" (.basic .bool) false ""), (.mk "abs" (.named "math/big" "nat" []) false "")] "struct{neg bool; abs math/big.nat}") },
+  { pkg := "math/big", name := "RoundingMode", typeParams := [], underlying := (.alias "" "byte" [] (.basic .uint8)) },
+  { pkg := "math/big", name := "Rat", typeParams := [], underlying := (.struct [(.mk "a" (.named "math/big" "Int" []) false ""), (.mk "b" (.named "math/big" "Int" []) false "")] "struct{a math/big.Int; b math/big.Int}") },
+  { pkg := "fmt", name := "ScanState", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])), (.mk "ReadRune" "" (.func [] false [(.alias "" "rune" [] (.basic .int32)), (.basic .int), (.named "" "error" [])])), (.mk "SkipSpace" "" (.func [] false [])), (.mk "Token" "" (.func [(.basic .bool), (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)])] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])])), (.mk "UnreadRune" "" (.func [] false [(.named "" "error" [])])), (.mk "Width" "" (.func [] false [(.basic .int), (.basic .bool)]))] []) },
+  { pkg := "io", name := "ByteScanner", typeParams := [], underlying := (.interface [(.mk "ReadByte" "" (.func [] false [(.alias "" "byte" [] (.basic .uint8)), (.named "" "error" [])])), (.mk "UnreadByte" "" (.func [] false [(.named "" "error" [])]))] []) },
+  { pkg := "math/big", name := "form", typeParams := [], underlying := (.alias "" "byte" [] (.basic .uint8)) },
+  { pkg := "math/big", name := "ErrNaN", typeParams := [], underlying := (.struct [(.mk "msg" (.basic .string) false "")] "struct{msg string}") },
+  { pkg := "fmt", name := "Scanner", typeParams := [], underlying := (.interface [(.mk "Scan" "" (.func [(.named "fmt" "ScanState" []), (.alias "" "rune" [] (.basic .int32))] false [(.named "" "error" [])]))] []) },
+  { pkg := "fmt", name := "Formatter", typeParams := [], underlying := (.interface [(.mk "Format" "" (.func [(.named "fmt" "State" []), (.alias "" "rune" [] (.basic .int32))] false []))] []) },
+  { pkg := "math/rand", name := "Rand", typeParams := [], underlying := (.struct [(.mk "src" (.named "math/rand" "Source" []) false ""), (.mk "s64" (.named "math/rand" "Source64" []) false ""), (.mk "readVal" (.basic .int64) false ""), (.mk "readPos" (.basic .int8) false "")] "struct{src math/rand.Source; s64 math/rand.Source64; readVal int64; readPos int8}") },
+  { pkg := "math/big", name := "stack", typeParams := [], underlying := (.struct [(.mk "w" (.slice (.named "math/big" "Word" [])) false "")] "struct{w []math/big.Word}") },
+  { pkg := "math/big", name := "byteReader", typeParams := [], underlying := (.struct [(.mk "ScanState" (.named "fmt" "ScanState" []) true "")] "struct{fmt.ScanState}") },
+  { pkg := "math/big", name := "divisor", typeParams := [], underlying := (.struct [(.mk "bbb" (.named "math/big" "nat" []) false ""), (.mk "nbits" (.basic .int) false ""), (.mk "ndigits" (.basic .int) false "")] "struct{bbb math/big.nat; nbits int; ndigits int}") },
+  { pkg := "sync", name := "Pool", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "local" (.basic .unsafePointer) false ""), (.mk "localSize" (.basic .uintptr) false ""), (.mk "victim" (.basic .unsafePointer) false ""), (.mk "victimSize" (.basic .uintptr) false ""), (.mk "New" (.func [] false [(.alias "" "any" [] (.interface [] []))]) false "")] "struct{noCopy sync.noCopy; local unsafe.Pointer; localSize uintptr; victim unsafe.Pointer; victimSize uintptr; New func() any}") },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}") },
+  { pkg := "math/rand", name := "Source", typeParams := [], underlying := (.interface [(.mk "Int63" "" (.func [] false [(.basic .int64)])), (.mk "Seed" "" (.func [(.basic .int64)] false []))] []) },
+  { pkg := "math/rand", name := "Source64", typeParams := [], underlying := (.interface [(.mk "Int63" "" (.func [] false [(.basic .int64)])), (.mk "Seed" "" (.func [(.basic .int64)] false [])), (.mk "Uint64" "" (.func [] false [(.basic .uint64)]))] []) },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "_Accuracy_index", ty := (.array 4 (.basic .uint8)), blankName := "_@accuracy_string.go:18" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (0)) })), (.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (5)) })), (.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (10)) })), (.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (15)) }))] { ty := (.array 4 (.basic .uint8)), mode := .value }) }, { lhs := [{ name := "hasADX", ty := (.basic .bool), blankName := "_@arith_amd64.go:11" }], rhs := (.unsupported "not translated (goose config)" { ty := (.basic .bool), mode := .value }) }, { lhs := [{ name := "pow5tab", ty := (.array 28 (.basic .uint64)), blankName := "_@floatconv.go:156" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (5)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (25)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (3125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (15625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (78125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (390625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1953125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (9765625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (48828125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (244140625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1220703125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (6103515625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (30517578125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (152587890625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (762939453125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (3814697265625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (19073486328125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (95367431640625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (476837158203125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (2384185791015625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (11920928955078125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (59604644775390625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (298023223876953125)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1490116119384765625)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (7450580596923828125)) }))] { ty := (.array 28 (.basic .uint64)), mode := .value }) }, { lhs := [{ name := "_", ty := (.named "fmt" "Scanner" []), blankName := "_@floatconv.go:291" }], rhs := (.call (.typeExpr { ty := (.pointer (.named "math/big" "Float" [])), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.pointer (.named "math/big" "Float" [])), mode := .value }) }, { lhs := [{ name := "_", ty := (.named "fmt" "Formatter" []), blankName := "_@ftoa.go:447" }], rhs := (.unary .addr (.ident "floatZero" (.pkgVar "math/big") { ty := (.named "math/big" "Float" []), mode := .variable }) { ty := (.pointer (.named "math/big" "Float" [])), mode := .value }) }, { lhs := [{ name := "natOne", ty := (.named "math/big" "nat" []), blankName := "_@nat.go:38" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.named "math/big" "Word" []), mode := .constant, val := some (.int (1)) }))] { ty := (.named "math/big" "nat" []), mode := .value }) }, { lhs := [{ name := "intOne", ty := (.pointer (.named "math/big" "Int" [])), blankName := "_@int.go:38" }], rhs := (.unary .addr (.compositeLit true [(.val (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })), (.val (.ident "natOne" (.pkgVar "math/big") { ty := (.named "math/big" "nat" []), mode := .variable }))] { ty := (.named "math/big" "Int" []), mode := .value }) { ty := (.pointer (.named "math/big" "Int" [])), mode := .value }) }, { lhs := [{ name := "_", ty := (.named "fmt" "Formatter" []), blankName := "_@intconv.go:53" }], rhs := (.ident "intOne" (.pkgVar "math/big") { ty := (.pointer (.named "math/big" "Int" [])), mode := .variable }) }, { lhs := [{ name := "_", ty := (.named "fmt" "Scanner" []), blankName := "_@intconv.go:231" }], rhs := (.ident "intOne" (.pkgVar "math/big") { ty := (.pointer (.named "math/big" "Int" [])), mode := .variable }) }, { lhs := [{ name := "natTwo", ty := (.named "math/big" "nat" []), blankName := "_@nat.go:39" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.named "math/big" "Word" []), mode := .constant, val := some (.int (2)) }))] { ty := (.named "math/big" "nat" []), mode := .value }) }, { lhs := [{ name := "natFive", ty := (.named "math/big" "nat" []), blankName := "_@nat.go:40" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.named "math/big" "Word" []), mode := .constant, val := some (.int (5)) }))] { ty := (.named "math/big" "nat" []), mode := .value }) }, { lhs := [{ name := "natTen", ty := (.named "math/big" "nat" []), blankName := "_@nat.go:41" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.named "math/big" "Word" []), mode := .constant, val := some (.int (10)) }))] { ty := (.named "math/big" "nat" []), mode := .value }) }, { lhs := [{ name := "errNoDigits", ty := (.named "" "error" []), blankName := "_@natconv.go:61" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 117, 109, 98, 101, 114, 32, 104, 97, 115, 32, 110, 111, 32, 100, 105, 103, 105, 116, 115]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "errInvalSep", ty := (.named "" "error" []), blankName := "_@natconv.go:62" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [39, 95, 39, 32, 109, 117, 115, 116, 32, 115, 101, 112, 97, 114, 97, 116, 101, 32, 115, 117, 99, 99, 101, 115, 115, 105, 118, 101, 32, 100, 105, 103, 105, 116, 115]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "leafSize", ty := (.basic .int), blankName := "_@natconv.go:477" }], rhs := (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (8)) }) }, { lhs := [{ name := "divRecursiveThreshold", ty := (.basic .int), blankName := "_@natdiv.go:733" }], rhs := (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (40)) }) }, { lhs := [{ name := "karatsubaThreshold", ty := (.basic .int), blankName := "_@natmul.go:12" }], rhs := (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (40)) }) }, { lhs := [{ name := "basicSqrThreshold", ty := (.basic .int), blankName := "_@natmul.go:68" }], rhs := (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (12)) }) }, { lhs := [{ name := "karatsubaSqrThreshold", ty := (.basic .int), blankName := "_@natmul.go:69" }], rhs := (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (80)) }) }, { lhs := [{ name := "_", ty := (.named "fmt" "Scanner" []), blankName := "_@ratconv.go:22" }], rhs := (.unary .addr (.ident "ratZero" (.pkgVar "math/big") { ty := (.named "math/big" "Rat" []), mode := .variable }) { ty := (.pointer (.named "math/big" "Rat" [])), mode := .value }) }, { lhs := [{ name := "_RoundingMode_index", ty := (.array 7 (.basic .uint8)), blankName := "_@roundingmode_string.go:21" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (0)) })), (.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (13)) })), (.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (26)) })), (.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (32)) })), (.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (44)) })), (.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (57)) })), (.val (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (70)) }))] { ty := (.array 7 (.basic .uint8)), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["NewInt", "Int.Int64", "low64", "_Accuracy_index", "_RoundingMode_index", "pow5tab", "intOne", "natOne", "natTwo", "natFive", "natTen", "errNoDigits", "errInvalSep", "leafSize", "divRecursiveThreshold", "karatsubaThreshold", "basicSqrThreshold", "karatsubaSqrThreshold", "_"], imports := ["!*", "errors", "fmt"], trusted := [], skip := [("hasADX", "`cpu.X86.HasADX && cpu.X86.HasBMI2` (arith_amd64.go): reads two booleans of `internal/cpu`,\nwhich the runtime sets before any package is initialized; cannot panic, no effect beyond the\nvariable. Read only by the assembly of `addMulVVWW` (arith_amd64.s), which is not translated.")], extraTranslated := ["Word", "decimal", "Float", "ErrNaN", "form", "RoundingMode", "Accuracy", "Int", "byteReader", "nat", "stack", "divisor", "Rat"], bootstrap := none }
 
 def pkg : Package where
   path := "math/big"
@@ -1141,5 +4804,8 @@ def pkg : Package where
   imports := [{ path := "strconv", name := "strconv" }, { path := "math/bits", name := "bits" }, { path := "unsafe", name := "unsafe" }, { path := "internal/cpu", name := "cpu" }, { path := "fmt", name := "fmt" }, { path := "math", name := "math" }, { path := "io", name := "io" }, { path := "strings", name := "strings" }, { path := "errors", name := "errors" }, { path := "internal/byteorder", name := "byteorder" }, { path := "bytes", name := "bytes" }, { path := "math/rand", name := "rand" }, { path := "slices", name := "slices" }, { path := "sync", name := "sync" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131, decl132, decl133, decl134, decl135, decl136, decl137, decl138, decl139, decl140, decl141, decl142, decl143, decl144, decl145, decl146, decl147, decl148, decl149, decl150, decl151, decl152, decl153, decl154, decl155, decl156, decl157, decl158, decl159, decl160, decl161, decl162, decl163, decl164, decl165, decl166, decl167, decl168, decl169, decl170, decl171, decl172, decl173, decl174, decl175, decl176, decl177, decl178, decl179, decl180, decl181, decl182, decl183, decl184, decl185, decl186, decl187, decl188, decl189, decl190, decl191, decl192, decl193, decl194, decl195, decl196, decl197, decl198, decl199, decl200, decl201, decl202, decl203, decl204, decl205, decl206, decl207, decl208, decl209, decl210, decl211, decl212, decl213, decl214, decl215, decl216, decl217, decl218, decl219, decl220, decl221, decl222, decl223, decl224, decl225, decl226, decl227, decl228, decl229, decl230, decl231, decl232, decl233, decl234, decl235, decl236, decl237, decl238, decl239, decl240, decl241, decl242, decl243, decl244, decl245, decl246, decl247, decl248, decl249, decl250, decl251, decl252, decl253, decl254, decl255, decl256, decl257, decl258, decl259, decl260, decl261, decl262, decl263, decl264, decl265, decl266, decl267, decl268, decl269, decl270, decl271, decl272, decl273, decl274, decl275, decl276, decl277, decl278, decl279, decl280, decl281, decl282, decl283, decl284, decl285, decl286, decl287, decl288, decl289, decl290, decl291, decl292, decl293, decl294, decl295, decl296, decl297, decl298, decl299, decl300, decl301, decl302, decl303, decl304, decl305, decl306, decl307, decl308, decl309, decl310, decl311, decl312, decl313, decl314, decl315, decl316, decl317, decl318, decl319, decl320, decl321, decl322, decl323, decl324, decl325, decl326, decl327, decl328, decl329, decl330, decl331, decl332, decl333, decl334, decl335, decl336, decl337, decl338, decl339, decl340, decl341, decl342, decl343, decl344, decl345, decl346, decl347, decl348, decl349, decl350, decl351, decl352, decl353, decl354, decl355, decl356]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.math.big

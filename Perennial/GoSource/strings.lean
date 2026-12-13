@@ -14,7 +14,7 @@ namespace Perennial.GoSource.strings
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "builder.go:17:1")
+  (.types [{ name := "Builder", isAlias := false, typeParams := [], defn := (.struct [(.mk "addr" (.pointer (.named "strings" "Builder" [])) false ""), (.mk "buf" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{addr *strings.Builder; buf []byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Cap", id := "Cap", index := [3], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Builder", origin := "Builder.Cap" }, { name := "Grow", id := "Grow", index := [6], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "Builder", origin := "Builder.Grow" }, { name := "Len", id := "Len", index := [2], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Builder", origin := "Builder.Len" }, { name := "Reset", id := "Reset", index := [4], sig := (.func [] false []), recvPtr := true, recvName := "Builder", origin := "Builder.Reset" }, { name := "String", id := "String", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Builder", origin := "Builder.String" }, { name := "Write", id := "Write", index := [7], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "Builder", origin := "Builder.Write" }, { name := "WriteByte", id := "WriteByte", index := [8], sig := (.func [(.alias "" "byte" [] (.basic .uint8))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Builder", origin := "Builder.WriteByte" }, { name := "WriteRune", id := "WriteRune", index := [9], sig := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "Builder", origin := "Builder.WriteRune" }, { name := "WriteString", id := "WriteString", index := [10], sig := (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "Builder", origin := "Builder.WriteString" }, { name := "copyCheck", id := "strings.copyCheck", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "Builder", origin := "Builder.copyCheck" }, { name := "grow", id := "strings.grow", index := [5], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "Builder", origin := "Builder.grow" }], pos := "builder.go:17:6" }])
 
 def decl1 : Decl :=
   (.func {
@@ -30,7 +30,10 @@ def decl1 : Decl :=
 (.assign [(.fieldSel (.ident "b" (.localVar false 0) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "addr" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable })] [(.ident "b" (.localVar false 0) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable })]),
 (.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "StartRead" (.func "internal/gomodel" [(.pointer (.named "strings" "Builder" []))]) { ty := (.func [(.pointer (.pointer (.named "strings" "Builder" [])))] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "b" (.localVar false 0) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "addr" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) { ty := (.pointer (.pointer (.named "strings" "Builder" []))), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] (some (.ifS none (.binary .neq (.fieldSel (.ident "b" (.localVar false 0) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "addr" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) (.ident "b" (.localVar false 0) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] none)))])
-  pos := "builder.go:60:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's copyCheck panics if b is a copy by value of a Builder that has\nbeen written to, and on first use records b in b.addr. Go's is\n\n\tif b.addr == nil {\n\t\tb.addr = (*Builder)(abi.NoEscape(unsafe.Pointer(b)))\n\t} else if b.addr != b {\n\t\tpanic(\"strings: illegal use of non-zero Builder copied by value\")\n\t}\n\nGoose translates it, but the translation is stuck at the conversion of an\nunsafe.Pointer back to *Builder: the semantics converts an unsafe.Pointer\nonly to a pointer to a plain type (Golang/Defn/Unsafe.lean), and Builder (a\npointer and a slice) is not one. The model writes b for that conversion,\nand after setting b.addr makes it read-only for good (gomodel.StartRead), so\nthat any later store to b.addr is stuck (loads still step). Where Go's check\nfails, the model is stuck (gomodel.Stuck) instead of panicking: Go's panic\ncan be recovered, and the model cannot tell whether gc's check fails (see\nbelow), so a model panic where gc's check passes would be a behaviour Go\ndoes not have.\n\nWhy read-only: abi.NoEscape hides b from escape analysis, so a Builder that\ndoes not otherwise escape lives on its goroutine's stack, and b.addr points\ninto that stack. When the stack grows, gc moves it and rewrites the pointers\nin the stack's own frames (b.addr among them, together with b), but not\npointers into the stack held elsewhere. A copy by value of a used Builder\nkept outside the stack therefore holds a stale addr, and storing it back\nover b makes the next copyCheck panic (goose/model/strings/\nbuilder_alias_test.go, TestBuilderStaleCopyPanics):\n\n\tvar saved strings.Builder // a package variable: on the heap\n\tb.WriteString(\"a\"); saved = b; deep(10000); b = saved; b.WriteString(\"c\") // panics\n\nWith b.addr = b alone the model would let that WriteString succeed: it would\nbe more defined than Go. With b.addr read-only, the store b = saved is stuck\ninstead. In the model, copyCheck at b passes with a non-nil b.addr only if\ncopyCheck at b set it and nothing has stored to b.addr since (every store\nafter the first is stuck, and before it no value with addr = b exists: only\ncopyCheck at b makes one, and addr is unexported). In gc that b.addr is b's\nown field, set to &b and moved with b if the stack moves, so gc's check\npasses too. Everywhere else the model is stuck, so less defined than Go,\nnever more:\n  - storing a copy back over a used Builder (b = saved, b = strings.Builder{})\n    is stuck, though gc does not panic when the stack has not moved;\n  - a copy stored into a Builder at another address keeps addr pointing to\n    the original, so the model's copyCheck is stuck there, where gc's\n    panics, or passes when that address is where the original was (a stack\n    slot reused, as by a var b strings.Builder inside a loop: the model\n    allocates a fresh location each time and never reuses one);\n  - Reset leaves b.addr set, where Go clears it, so that the model's\n    copyCheck is stuck at a copy of a Builder reset after use, where Go's\n    passes."
+  pos := "builder.go:60:19" })
 
 def decl2 : Decl :=
   (.func {
@@ -42,12 +45,15 @@ def decl2 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.define [(.ident "buf" (.localVar true 1) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.fieldSel (.ident "b" (.localVar false 2) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })]),
-(.define [(.ident "s" (.localVar true 3) { ty := (.basic .string), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "buf" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })]),
-(.range (some (.ident "i" (.localVar true 4) { ty := (.basic .int), mode := .novalue })) none true (.ident "buf" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable }) [
-(.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "StartRead" (.func "internal/gomodel" [(.basic .uint8)]) { ty := (.func [(.pointer (.basic .uint8))] false []), mode := .value }) [(.unary .addr (.index (.ident "buf" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "i" (.localVar false 4) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable }) { ty := (.pointer (.basic .uint8)), mode := .value })] false { ty := (.tuple []), mode := .novalue }))]),
+(.define [(.ident "buf" (.localVar true 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.fieldSel (.ident "b" (.localVar false 2) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })]),
+(.define [(.ident "s" (.localVar true 3) { ty := (.basic .string), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "buf" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .string), mode := .value })]),
+(.range (some (.ident "i" (.localVar true 4) { ty := (.basic .int), mode := .novalue })) none true (.ident "buf" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) [
+(.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "StartRead" (.func "internal/gomodel" [(.alias "" "byte" [] (.basic .uint8))]) { ty := (.func [(.pointer (.alias "" "byte" [] (.basic .uint8)))] false []), mode := .value }) [(.unary .addr (.index (.ident "buf" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (.ident "i" (.localVar false 4) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) { ty := (.pointer (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.tuple []), mode := .novalue }))]),
 (.ret [(.ident "s" (.localVar false 3) { ty := (.basic .string), mode := .variable })])])
-  pos := "builder.go:91:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: String returns the accumulated string. Go's is\n\n\treturn unsafe.String(unsafe.SliceData(b.buf), len(b.buf))\n\nwhich returns a string that shares the buffer's bytes. The model (older than\ngoose's unsafe.String, whose rule, unsafe.Semantics.string_unfold, does the\nsame) returns string(b.buf), a copy, and then makes each byte of b.buf\nread-only for good (gomodel.StartRead), so that any later store to one of\nthem is stuck. Go strings are immutable only while nothing writes the bytes\nthey share: after\n\n\tb.WriteString(\"a\"); saved := b; b.WriteString(\"b\"); s := b.String()\n\tb = saved; b.WriteString(\"c\")   // copyCheck passes: b.addr == &b\n\ngc's s is \"ac\", where a copy would stay \"ab\". Builder itself only appends\npast len(b.buf); the bytes the string shares are written again only through\na Builder restored from a copy by value (as above), and in the model that\nwrite is stuck: the model is less defined than Go there, never different.\nLoads of the bytes (more String calls, grow's copy) still step. (Since\ncopyCheck's model makes b.addr read-only, the restore b = saved above is\nitself stuck in the model; the read-only bytes keep String's model correct\non its own, whatever the model of copyCheck.)"
+  pos := "builder.go:91:19" })
 
 def decl3 : Decl :=
   (.func {
@@ -59,8 +65,11 @@ def decl3 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 5) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
-  pos := "builder.go:51:1" })
+(.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 5) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "Len returns the number of accumulated bytes; b.Len() == len(b.String())."
+  pos := "builder.go:51:19" })
 
 def decl4 : Decl :=
   (.func {
@@ -72,8 +81,11 @@ def decl4 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.ret [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 6) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
-  pos := "builder.go:56:1" })
+(.ret [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 6) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "Cap returns the capacity of the builder's underlying byte slice. It is the\ntotal space allocated for the string being built and includes any bytes\nalready written."
+  pos := "builder.go:56:19" })
 
 def decl5 : Decl :=
   (.func {
@@ -85,8 +97,11 @@ def decl5 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.assign [(.fieldSel (.ident "b" (.localVar false 7) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
-  pos := "builder.go:110:1" })
+(.assign [(.fieldSel (.ident "b" (.localVar false 7) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Reset empties the Builder. Go's is\n\n\tb.addr = nil\n\tb.buf = nil\n\nThe model leaves out b.addr = nil: copyCheck's model makes b.addr read-only\nonce it is set, so that store would be stuck. Keeping addr only makes the\nmodel less defined: addr is unexported and only copyCheck reads it, which\nat b passes alike for addr = b and nil, and is stuck at a copy whose addr is\nb where Go's, whose addr is nil, passes."
+  pos := "builder.go:110:19" })
 
 def decl6 : Decl :=
   (.func {
@@ -98,10 +113,13 @@ def decl6 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "buf" (.localVar true 8) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.slice (.call (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "MakeNoZero" (.func "internal/bytealg" []) { ty := (.func [(.basic .int)] false [(.slice (.basic .uint8))]), mode := .value }) [(.binary .add (.binary .mul (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 10) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value }) none (some (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })) none { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "buf" (.localVar false 8) { ty := (.slice (.basic .uint8)), mode := .variable }), (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })),
-(.assign [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] [(.ident "buf" (.localVar false 8) { ty := (.slice (.basic .uint8)), mode := .variable })])])
-  pos := "builder.go:66:1" })
+(.define [(.ident "buf" (.localVar true 8) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.slice (.call (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "MakeNoZero" (.func "internal/bytealg" []) { ty := (.func [(.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.binary .add (.binary .mul (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 10) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value }) none (some (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })) none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "buf" (.localVar false 8) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })),
+(.assign [(.fieldSel (.ident "b" (.localVar false 9) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] [(.ident "buf" (.localVar false 8) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := "grow copies the buffer to a new, larger buffer so that there are at least n\nbytes of capacity beyond len(b.buf)."
+  pos := "builder.go:66:19" })
 
 def decl7 : Decl :=
   (.func {
@@ -116,9 +134,12 @@ def decl7 : Decl :=
 (.expr (.call (.fieldSel (.ident "b" (.localVar false 11) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "copyCheck" { kind := .methodVal, recv := (.pointer (.named "strings" "Builder" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Builder" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.ifS none (.binary .lss (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 114, 105, 110, 103, 115, 46, 66, 117, 105, 108, 100, 101, 114, 46, 71, 114, 111, 119, 58, 32, 110, 101, 103, 97, 116, 105, 118, 101, 32, 99, 111, 117, 110, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ifS none (.binary .lss (.binary .sub (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 11) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 11) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .lss (.binary .sub (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 11) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 11) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.fieldSel (.ident "b" (.localVar false 11) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "grow" { kind := .methodVal, recv := (.pointer (.named "strings" "Builder" [])), index := [5], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Builder" } { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "n" (.localVar false 12) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "builder.go:75:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Grow grows b's capacity, if necessary, to guarantee space for\nanother n bytes. After Grow(n), at least n bytes can be written to b\nwithout another allocation. If n is negative, Grow panics."
+  pos := "builder.go:75:19" })
 
 def decl8 : Decl :=
   (.func {
@@ -126,14 +147,17 @@ def decl8 : Decl :=
   recv := (some { name := "b", ty := (.pointer (.named "strings" "Builder" [])), typeName := "Builder" })
   isInit := false
   typeParams := []
-  params := [{ name := "p", ty := (.slice (.basic .uint8)) }]
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
   body := (some [
 (.expr (.call (.fieldSel (.ident "b" (.localVar false 13) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "copyCheck" { kind := .methodVal, recv := (.pointer (.named "strings" "Builder" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Builder" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.assign [(.fieldSel (.ident "b" (.localVar false 13) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 13) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "p" (.localVar false 14) { ty := (.slice (.basic .uint8)), mode := .variable })] true { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "p" (.localVar false 14) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
-  pos := "builder.go:87:1" })
+(.assign [(.fieldSel (.ident "b" (.localVar false 13) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] true [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 13) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "p" (.localVar false 14) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] true { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "p" (.localVar false 14) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "Write appends the contents of p to b's buffer.\nWrite always returns len(p), nil."
+  pos := "builder.go:87:19" })
 
 def decl9 : Decl :=
   (.func {
@@ -141,14 +165,17 @@ def decl9 : Decl :=
   recv := (some { name := "b", ty := (.pointer (.named "strings" "Builder" [])), typeName := "Builder" })
   isInit := false
   typeParams := []
-  params := [{ name := "c", ty := (.basic .uint8) }]
+  params := [{ name := "c", ty := (.alias "" "byte" [] (.basic .uint8)) }]
   variadic := false
   results := [{ name := "_", ty := (.named "" "error" []) }]
   body := (some [
 (.expr (.call (.fieldSel (.ident "b" (.localVar false 15) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "copyCheck" { kind := .methodVal, recv := (.pointer (.named "strings" "Builder" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Builder" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.assign [(.fieldSel (.ident "b" (.localVar false 15) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 15) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "c" (.localVar false 16) { ty := (.basic .uint8), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.assign [(.fieldSel (.ident "b" (.localVar false 15) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] true [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 15) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "c" (.localVar false 16) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
-  pos := "builder.go:95:1" })
+  localTypes := []
+  hasBody := true
+  doc := "WriteByte appends the byte c to b's buffer.\nThe returned error is always nil."
+  pos := "builder.go:95:19" })
 
 def decl10 : Decl :=
   (.func {
@@ -156,15 +183,18 @@ def decl10 : Decl :=
   recv := (some { name := "b", ty := (.pointer (.named "strings" "Builder" [])), typeName := "Builder" })
   isInit := false
   typeParams := []
-  params := [{ name := "r", ty := (.basic .int32) }]
+  params := [{ name := "r", ty := (.alias "" "rune" [] (.basic .int32)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
   body := (some [
 (.expr (.call (.fieldSel (.ident "b" (.localVar false 17) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "copyCheck" { kind := .methodVal, recv := (.pointer (.named "strings" "Builder" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Builder" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.define [(.ident "n" (.localVar true 18) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 17) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
-(.assign [(.fieldSel (.ident "b" (.localVar false 17) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "AppendRune" (.func "unicode/utf8" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .int32)] false [(.slice (.basic .uint8))]), mode := .value }) [(.fieldSel (.ident "b" (.localVar false 17) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "r" (.localVar false 19) { ty := (.basic .int32), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.ret [(.binary .sub (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 17) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 18) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
-  pos := "builder.go:103:1" })
+(.define [(.ident "n" (.localVar true 18) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 17) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
+(.assign [(.fieldSel (.ident "b" (.localVar false 17) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] [(.call (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "AppendRune" (.func "unicode/utf8" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.alias "" "rune" [] (.basic .int32))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.fieldSel (.ident "b" (.localVar false 17) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "r" (.localVar false 19) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.ret [(.binary .sub (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 17) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 18) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "WriteRune appends the UTF-8 encoding of Unicode code point r to b's buffer.\nIt returns the length of r and a nil error."
+  pos := "builder.go:103:19" })
 
 def decl11 : Decl :=
   (.func {
@@ -177,12 +207,27 @@ def decl11 : Decl :=
   results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
   body := (some [
 (.expr (.call (.fieldSel (.ident "b" (.localVar false 20) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "copyCheck" { kind := .methodVal, recv := (.pointer (.named "strings" "Builder" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Builder" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.assign [(.fieldSel (.ident "b" (.localVar false 20) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.basic .string)] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 20) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "s" (.localVar false 21) { ty := (.basic .string), mode := .variable })] true { ty := (.slice (.basic .uint8)), mode := .value })]),
+(.assign [(.fieldSel (.ident "b" (.localVar false 20) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .string)] true [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.fieldSel (.ident "b" (.localVar false 20) { ty := (.pointer (.named "strings" "Builder" [])), mode := .variable }) "buf" { kind := .fieldVal, recv := (.pointer (.named "strings" "Builder" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "s" (.localVar false 21) { ty := (.basic .string), mode := .variable })] true { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
 (.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 21) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
-  pos := "builder.go:112:1" })
+  localTypes := []
+  hasBody := true
+  doc := "WriteString appends the contents of s to b's buffer.\nIt returns the length of s and a nil error."
+  pos := "builder.go:112:19" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): Clone" "clone.go:21:1")
+  (.func {
+  name := "Clone"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Clone returns a fresh copy of s.\nIt guarantees to make a copy of s into a new allocation,\nwhich can be important when retaining only a small substring\nof a much larger string. Using Clone can help such programs\nuse less memory. Of course, since using Clone makes a copy,\noveruse of Clone can make programs use more memory.\nClone should typically be used only rarely, and only when\nprofiling indicates that it is needed.\nFor strings of length zero the string \"\" will be returned\nand no allocation is made."
+  pos := "clone.go:21:6" })
 
 def decl13 : Decl :=
   (.func {
@@ -195,70 +240,289 @@ def decl13 : Decl :=
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
 (.ret [(.call (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareString" (.func "internal/bytealg" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .int)]), mode := .value }) [(.ident "a" (.localVar false 22) { ty := (.basic .string), mode := .variable }), (.ident "b" (.localVar false 23) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
-  pos := "compare.go:15:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Compare returns an integer comparing two strings lexicographically.\nThe result will be 0 if a == b, -1 if a < b, and +1 if a > b.\n\nUse Compare when you need to perform a three-way comparison (with\n[slices.SortFunc], for example). It is usually clearer and always faster\nto use the built-in string comparison operators ==, <, >, and so on."
+  pos := "compare.go:15:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): Lines" "iter.go:18:1")
+  (.func {
+  name := "Lines"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "iter" "Seq" [(.basic .string)]) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Lines returns an iterator over the newline-terminated lines in the string s.\nThe lines yielded by the iterator include their terminating newlines.\nIf s is empty, the iterator yields no lines at all.\nIf s does not end in a newline, the final yielded line will not end in a newline.\nIt returns a single-use iterator."
+  pos := "iter.go:18:6" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): splitSeq" "iter.go:36:1")
+  (.func {
+  name := "splitSeq"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "sep", ty := (.basic .string) }, { name := "sepSave", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "iter" "Seq" [(.basic .string)]) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "splitSeq is SplitSeq or SplitAfterSeq, configured by how many\nbytes of sep to include in the results (none or all)."
+  pos := "iter.go:36:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): SplitSeq" "iter.go:67:1")
+  (.func {
+  name := "SplitSeq"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "sep", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "iter" "Seq" [(.basic .string)]) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SplitSeq returns an iterator over all substrings of s separated by sep.\nThe iterator yields the same strings that would be returned by [Split](s, sep),\nbut without constructing the slice.\nIt returns a single-use iterator."
+  pos := "iter.go:67:6" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): SplitAfterSeq" "iter.go:75:1")
+  (.func {
+  name := "SplitAfterSeq"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "sep", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "iter" "Seq" [(.basic .string)]) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SplitAfterSeq returns an iterator over substrings of s split after each instance of sep.\nThe iterator yields the same strings that would be returned by [SplitAfter](s, sep),\nbut without constructing the slice.\nIt returns a single-use iterator."
+  pos := "iter.go:75:6" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): FieldsSeq" "iter.go:83:1")
+  (.func {
+  name := "FieldsSeq"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "iter" "Seq" [(.basic .string)]) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FieldsSeq returns an iterator over substrings of s split around runs of\nwhitespace characters, as defined by [unicode.IsSpace].\nThe iterator yields the same strings that would be returned by [Fields](s),\nbut without constructing the slice."
+  pos := "iter.go:83:6" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): FieldsFuncSeq" "iter.go:116:1")
+  (.func {
+  name := "FieldsFuncSeq"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "f", ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "iter" "Seq" [(.basic .string)]) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FieldsFuncSeq returns an iterator over substrings of s split around runs of\nUnicode code points satisfying f(c).\nThe iterator yields the same strings that would be returned by [FieldsFunc](s),\nbut without constructing the slice."
+  pos := "iter.go:116:6" })
 
 def decl20 : Decl :=
-  (.unsupported "type declaration" "reader.go:17:1")
+  (.types [{ name := "Reader", isAlias := false, typeParams := [], defn := (.struct [(.mk "s" (.basic .string) false ""), (.mk "i" (.basic .int64) false ""), (.mk "prevRune" (.basic .int) false "")] "struct{s string; i int64; prevRune int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Len", id := "Len", index := [0], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Reader", origin := "Reader.Len" }, { name := "Read", id := "Read", index := [2], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "Reader", origin := "Reader.Read" }, { name := "ReadAt", id := "ReadAt", index := [3], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "Reader", origin := "Reader.ReadAt" }, { name := "ReadByte", id := "ReadByte", index := [4], sig := (.func [] false [(.alias "" "byte" [] (.basic .uint8)), (.named "" "error" [])]), recvPtr := true, recvName := "Reader", origin := "Reader.ReadByte" }, { name := "ReadRune", id := "ReadRune", index := [6], sig := (.func [] false [(.alias "" "rune" [] (.basic .int32)), (.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "Reader", origin := "Reader.ReadRune" }, { name := "Reset", id := "Reset", index := [10], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "Reader", origin := "Reader.Reset" }, { name := "Seek", id := "Seek", index := [8], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "Reader", origin := "Reader.Seek" }, { name := "Size", id := "Size", index := [1], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "Reader", origin := "Reader.Size" }, { name := "UnreadByte", id := "UnreadByte", index := [5], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "Reader", origin := "Reader.UnreadByte" }, { name := "UnreadRune", id := "UnreadRune", index := [7], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "Reader", origin := "Reader.UnreadRune" }, { name := "WriteTo", id := "WriteTo", index := [9], sig := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "Reader", origin := "Reader.WriteTo" }], pos := "reader.go:17:6" }])
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): Len" "reader.go:25:1")
+  (.func {
+  name := "Len"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Reader" [])), typeName := "Reader" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Len returns the number of bytes of the unread portion of the\nstring."
+  pos := "reader.go:25:18" })
 
 def decl22 : Decl :=
-  (.unsupported "not translated (goose config): Size" "reader.go:36:1")
+  (.func {
+  name := "Size"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Reader" [])), typeName := "Reader" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Size returns the original length of the underlying string.\nSize is the number of bytes available for reading via [Reader.ReadAt].\nThe returned value is always the same and is not affected by calls\nto any other method."
+  pos := "reader.go:36:18" })
 
 def decl23 : Decl :=
-  (.unsupported "not translated (goose config): Read" "reader.go:39:1")
+  (.func {
+  name := "Read"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Reader" [])), typeName := "Reader" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Read implements the [io.Reader] interface."
+  pos := "reader.go:39:18" })
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): ReadAt" "reader.go:50:1")
+  (.func {
+  name := "ReadAt"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Reader" [])), typeName := "Reader" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "off", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadAt implements the [io.ReaderAt] interface."
+  pos := "reader.go:50:18" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): ReadByte" "reader.go:66:1")
+  (.func {
+  name := "ReadByte"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Reader" [])), typeName := "Reader" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "byte" [] (.basic .uint8)) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadByte implements the [io.ByteReader] interface."
+  pos := "reader.go:66:18" })
 
 def decl26 : Decl :=
-  (.unsupported "not translated (goose config): UnreadByte" "reader.go:77:1")
+  (.func {
+  name := "UnreadByte"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Reader" [])), typeName := "Reader" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnreadByte implements the [io.ByteScanner] interface."
+  pos := "reader.go:77:18" })
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): ReadRune" "reader.go:87:1")
+  (.func {
+  name := "ReadRune"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Reader" [])), typeName := "Reader" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "ch", ty := (.alias "" "rune" [] (.basic .int32)) }, { name := "size", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadRune implements the [io.RuneReader] interface."
+  pos := "reader.go:87:18" })
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): UnreadRune" "reader.go:99:1")
+  (.func {
+  name := "UnreadRune"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Reader" [])), typeName := "Reader" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnreadRune implements the [io.RuneScanner] interface."
+  pos := "reader.go:99:18" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): Seek" "reader.go:112:1")
+  (.func {
+  name := "Seek"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Reader" [])), typeName := "Reader" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "offset", ty := (.basic .int64) }, { name := "whence", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Seek implements the [io.Seeker] interface."
+  pos := "reader.go:112:18" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): WriteTo" "reader.go:133:1")
+  (.func {
+  name := "WriteTo"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Reader" [])), typeName := "Reader" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteTo implements the [io.WriterTo] interface."
+  pos := "reader.go:133:18" })
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): Reset" "reader.go:152:1")
+  (.func {
+  name := "Reset"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Reader" [])), typeName := "Reader" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Reset resets the [Reader] to be reading from s."
+  pos := "reader.go:152:18" })
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): NewReader" "reader.go:156:1")
+  (.func {
+  name := "NewReader"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "strings" "Reader" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NewReader returns a new [Reader] reading from s.\nIt is similar to [bytes.NewBufferString] but more efficient and non-writable."
+  pos := "reader.go:156:6" })
 
 def decl33 : Decl :=
-  (.unsupported "type declaration" "replace.go:14:1")
+  (.types [{ name := "Replacer", isAlias := false, typeParams := [], defn := (.struct [(.mk "once" (.named "sync" "Once" []) false ""), (.mk "r" (.named "strings" "replacer" []) false ""), (.mk "oldnew" (.slice (.basic .string)) false "")] "struct{once sync.Once; r strings.replacer; oldnew []string}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Replace", id := "Replace", index := [2], sig := (.func [(.basic .string)] false [(.basic .string)]), recvPtr := true, recvName := "Replacer", origin := "Replacer.Replace" }, { name := "WriteString", id := "WriteString", index := [3], sig := (.func [(.named "io" "Writer" []), (.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "Replacer", origin := "Replacer.WriteString" }, { name := "build", id := "strings.build", index := [1], sig := (.func [] false [(.named "strings" "replacer" [])]), recvPtr := true, recvName := "Replacer", origin := "Replacer.build" }, { name := "buildOnce", id := "strings.buildOnce", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "Replacer", origin := "Replacer.buildOnce" }], pos := "replace.go:14:6" }])
 
 def decl34 : Decl :=
-  (.unsupported "type declaration" "replace.go:21:1")
+  (.types [{ name := "replacer", isAlias := false, typeParams := [], defn := (.interface [(.mk "Replace" "" (.func [(.basic .string)] false [(.basic .string)])), (.mk "WriteString" "" (.func [(.named "io" "Writer" []), (.basic .string)] false [(.basic .int), (.named "" "error" [])]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Replace", id := "Replace", index := [0], sig := (.func [(.basic .string)] false [(.basic .string)]), recvPtr := false, recvName := "replacer", origin := "replacer.Replace" }, { name := "WriteString", id := "WriteString", index := [1], sig := (.func [(.named "io" "Writer" []), (.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "replacer", origin := "replacer.WriteString" }], ptrMethodSet := [], pos := "replace.go:21:6" }])
 
 def decl35 : Decl :=
   (.func {
@@ -273,109 +537,400 @@ def decl35 : Decl :=
 (.ifS none (.binary .eql (.binary .rem (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .string))] false [(.basic .int)]), mode := .builtin }) [(.ident "oldnew" (.localVar false 24) { ty := (.slice (.basic .string)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) true true { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 114, 105, 110, 103, 115, 46, 78, 101, 119, 82, 101, 112, 108, 97, 99, 101, 114, 58, 32, 111, 100, 100, 32, 97, 114, 103, 117, 109, 101, 110, 116, 32, 99, 111, 117, 110, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ret [(.unary .addr (.compositeLit true [(.kv (.ident "oldnew" .field { ty := (.slice (.basic .string)), mode := .novalue }) (.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .string)), (.slice (.basic .string))] true [(.slice (.basic .string))]), mode := .builtin }) [(.call (.typeExpr { ty := (.slice (.basic .string)), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.slice (.basic .string)), mode := .value }), (.ident "oldnew" (.localVar false 24) { ty := (.slice (.basic .string)), mode := .variable })] true { ty := (.slice (.basic .string)), mode := .value }))] { ty := (.named "strings" "Replacer" []), mode := .value }) { ty := (.pointer (.named "strings" "Replacer" [])), mode := .value })])])
-  pos := "replace.go:32:1" })
+  localTypes := []
+  hasBody := true
+  doc := "NewReplacer returns a new [Replacer] from a list of old, new string\npairs. Replacements are performed in the order they appear in the\ntarget string, without overlapping matches. The old string\ncomparisons are done in argument order.\n\nNewReplacer panics if given an odd number of arguments."
+  pos := "replace.go:32:6" })
 
 def decl36 : Decl :=
-  (.unsupported "not translated (goose config): buildOnce" "replace.go:39:1")
+  (.func {
+  name := "buildOnce"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Replacer" [])), typeName := "Replacer" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:39:20" })
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): build" "replace.go:44:1")
+  (.func {
+  name := "build"
+  recv := (some { name := "b", ty := (.pointer (.named "strings" "Replacer" [])), typeName := "Replacer" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "strings" "replacer" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:44:20" })
 
 def decl38 : Decl :=
-  (.unsupported "not translated (goose config): Replace" "replace.go:95:1")
+  (.func {
+  name := "Replace"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Replacer" [])), typeName := "Replacer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Replace returns a copy of s with all replacements performed."
+  pos := "replace.go:95:20" })
 
 def decl39 : Decl :=
-  (.unsupported "not translated (goose config): WriteString" "replace.go:101:1")
+  (.func {
+  name := "WriteString"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "Replacer" [])), typeName := "Replacer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteString writes s to w with all replacements performed."
+  pos := "replace.go:101:20" })
 
 def decl40 : Decl :=
-  (.unsupported "type declaration" "replace.go:123:1")
+  (.types [{ name := "trieNode", isAlias := false, typeParams := [], defn := (.struct [(.mk "value" (.basic .string) false ""), (.mk "priority" (.basic .int) false ""), (.mk "prefix" (.basic .string) false ""), (.mk "next" (.pointer (.named "strings" "trieNode" [])) false ""), (.mk "table" (.slice (.pointer (.named "strings" "trieNode" []))) false "")] "struct{value string; priority int; prefix string; next *strings.trieNode; table []*strings.trieNode}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "add", id := "strings.add", index := [0], sig := (.func [(.basic .string), (.basic .string), (.basic .int), (.pointer (.named "strings" "genericReplacer" []))] false []), recvPtr := true, recvName := "trieNode", origin := "trieNode.add" }], pos := "replace.go:123:6" }])
 
 def decl41 : Decl :=
-  (.unsupported "not translated (goose config): add" "replace.go:158:1")
+  (.func {
+  name := "add"
+  recv := (some { name := "t", ty := (.pointer (.named "strings" "trieNode" [])), typeName := "trieNode" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.basic .string) }, { name := "val", ty := (.basic .string) }, { name := "priority", ty := (.basic .int) }, { name := "r", ty := (.pointer (.named "strings" "genericReplacer" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:158:20" })
 
 def decl42 : Decl :=
-  (.unsupported "not translated (goose config): lookup" "replace.go:221:1")
+  (.func {
+  name := "lookup"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "genericReplacer" [])), typeName := "genericReplacer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "ignoreRoot", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "val", ty := (.basic .string) }, { name := "keylen", ty := (.basic .int) }, { name := "found", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:221:27" })
 
 def decl43 : Decl :=
-  (.unsupported "type declaration" "replace.go:259:1")
+  (.types [{ name := "genericReplacer", isAlias := false, typeParams := [], defn := (.struct [(.mk "root" (.named "strings" "trieNode" []) false ""), (.mk "tableSize" (.basic .int) false ""), (.mk "mapping" (.array 256 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{root strings.trieNode; tableSize int; mapping [256]byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Replace", id := "Replace", index := [1], sig := (.func [(.basic .string)] false [(.basic .string)]), recvPtr := true, recvName := "genericReplacer", origin := "genericReplacer.Replace" }, { name := "WriteString", id := "WriteString", index := [2], sig := (.func [(.named "io" "Writer" []), (.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "genericReplacer", origin := "genericReplacer.WriteString" }, { name := "lookup", id := "strings.lookup", index := [0], sig := (.func [(.basic .string), (.basic .bool)] false [(.basic .string), (.basic .int), (.basic .bool)]), recvPtr := true, recvName := "genericReplacer", origin := "genericReplacer.lookup" }], pos := "replace.go:259:6" }])
 
 def decl44 : Decl :=
-  (.unsupported "not translated (goose config): makeGenericReplacer" "replace.go:268:1")
+  (.func {
+  name := "makeGenericReplacer"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldnew", ty := (.slice (.basic .string)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "strings" "genericReplacer" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:268:6" })
 
 def decl45 : Decl :=
-  (.unsupported "type declaration" "replace.go:300:1")
+  (.types [{ name := "appendSliceWriter", isAlias := false, typeParams := [], defn := (.slice (.alias "" "byte" [] (.basic .uint8))), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Write", id := "Write", index := [0], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "appendSliceWriter", origin := "appendSliceWriter.Write" }, { name := "WriteString", id := "WriteString", index := [1], sig := (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "appendSliceWriter", origin := "appendSliceWriter.WriteString" }], pos := "replace.go:300:6" }])
 
 def decl46 : Decl :=
-  (.unsupported "not translated (goose config): Write" "replace.go:303:1")
+  (.func {
+  name := "Write"
+  recv := (some { name := "w", ty := (.pointer (.named "strings" "appendSliceWriter" [])), typeName := "appendSliceWriter" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Write writes to the buffer to satisfy [io.Writer]."
+  pos := "replace.go:303:29" })
 
 def decl47 : Decl :=
-  (.unsupported "not translated (goose config): WriteString" "replace.go:309:1")
+  (.func {
+  name := "WriteString"
+  recv := (some { name := "w", ty := (.pointer (.named "strings" "appendSliceWriter" [])), typeName := "appendSliceWriter" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteString writes to the buffer without string->[]byte->string allocations."
+  pos := "replace.go:309:29" })
 
 def decl48 : Decl :=
-  (.unsupported "type declaration" "replace.go:314:1")
+  (.types [{ name := "stringWriter", isAlias := false, typeParams := [], defn := (.struct [(.mk "w" (.named "io" "Writer" []) false "")] "struct{w io.Writer}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "WriteString", id := "WriteString", index := [0], sig := (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "stringWriter", origin := "stringWriter.WriteString" }], ptrMethodSet := [{ name := "WriteString", id := "WriteString", index := [0], sig := (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "stringWriter", origin := "stringWriter.WriteString" }], pos := "replace.go:314:6" }])
 
 def decl49 : Decl :=
-  (.unsupported "not translated (goose config): WriteString" "replace.go:318:1")
+  (.func {
+  name := "WriteString"
+  recv := (some { name := "w", ty := (.named "strings" "stringWriter" []), typeName := "stringWriter" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:318:23" })
 
 def decl50 : Decl :=
-  (.unsupported "not translated (goose config): getStringWriter" "replace.go:322:1")
+  (.func {
+  name := "getStringWriter"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "io" "StringWriter" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:322:6" })
 
 def decl51 : Decl :=
-  (.unsupported "not translated (goose config): Replace" "replace.go:330:1")
+  (.func {
+  name := "Replace"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "genericReplacer" [])), typeName := "genericReplacer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:330:27" })
 
 def decl52 : Decl :=
-  (.unsupported "not translated (goose config): WriteString" "replace.go:336:1")
+  (.func {
+  name := "WriteString"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "genericReplacer" [])), typeName := "genericReplacer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:336:27" })
 
 def decl53 : Decl :=
-  (.unsupported "type declaration" "replace.go:379:1")
+  (.types [{ name := "singleStringReplacer", isAlias := false, typeParams := [], defn := (.struct [(.mk "finder" (.pointer (.named "strings" "stringFinder" [])) false ""), (.mk "value" (.basic .string) false "")] "struct{finder *strings.stringFinder; value string}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Replace", id := "Replace", index := [0], sig := (.func [(.basic .string)] false [(.basic .string)]), recvPtr := true, recvName := "singleStringReplacer", origin := "singleStringReplacer.Replace" }, { name := "WriteString", id := "WriteString", index := [1], sig := (.func [(.named "io" "Writer" []), (.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "singleStringReplacer", origin := "singleStringReplacer.WriteString" }], pos := "replace.go:379:6" }])
 
 def decl54 : Decl :=
-  (.unsupported "not translated (goose config): makeSingleStringReplacer" "replace.go:385:1")
+  (.func {
+  name := "makeSingleStringReplacer"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pattern", ty := (.basic .string) }, { name := "value", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "strings" "singleStringReplacer" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:385:6" })
 
 def decl55 : Decl :=
-  (.unsupported "not translated (goose config): Replace" "replace.go:389:1")
+  (.func {
+  name := "Replace"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "singleStringReplacer" [])), typeName := "singleStringReplacer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:389:32" })
 
 def decl56 : Decl :=
-  (.unsupported "not translated (goose config): WriteString" "replace.go:410:1")
+  (.func {
+  name := "WriteString"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "singleStringReplacer" [])), typeName := "singleStringReplacer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:410:32" })
 
 def decl57 : Decl :=
-  (.unsupported "type declaration" "replace.go:438:1")
+  (.types [{ name := "byteReplacer", isAlias := false, typeParams := [], defn := (.array 256 (.alias "" "byte" [] (.basic .uint8))), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Replace", id := "Replace", index := [0], sig := (.func [(.basic .string)] false [(.basic .string)]), recvPtr := true, recvName := "byteReplacer", origin := "byteReplacer.Replace" }, { name := "WriteString", id := "WriteString", index := [1], sig := (.func [(.named "io" "Writer" []), (.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "byteReplacer", origin := "byteReplacer.WriteString" }], pos := "replace.go:438:6" }])
 
 def decl58 : Decl :=
-  (.unsupported "not translated (goose config): Replace" "replace.go:440:1")
+  (.func {
+  name := "Replace"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "byteReplacer" [])), typeName := "byteReplacer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:440:24" })
 
 def decl59 : Decl :=
-  (.unsupported "not translated (goose config): WriteString" "replace.go:457:1")
+  (.func {
+  name := "WriteString"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "byteReplacer" [])), typeName := "byteReplacer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:457:24" })
 
 def decl60 : Decl :=
-  (.unsupported "type declaration" "replace.go:491:1")
+  (.types [{ name := "byteStringReplacer", isAlias := false, typeParams := [], defn := (.struct [(.mk "replacements" (.array 256 (.slice (.alias "" "byte" [] (.basic .uint8)))) false ""), (.mk "toReplace" (.slice (.basic .string)) false "")] "struct{replacements [256][]byte; toReplace []string}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Replace", id := "Replace", index := [0], sig := (.func [(.basic .string)] false [(.basic .string)]), recvPtr := true, recvName := "byteStringReplacer", origin := "byteStringReplacer.Replace" }, { name := "WriteString", id := "WriteString", index := [1], sig := (.func [(.named "io" "Writer" []), (.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "byteStringReplacer", origin := "byteStringReplacer.WriteString" }], pos := "replace.go:491:6" }])
 
 def decl61 : Decl :=
-  (.unsupported "const declaration" "replace.go:508:1")
+  (.consts [{ names := [{ name := "countCutOff", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }])
 
 def decl62 : Decl :=
-  (.unsupported "not translated (goose config): Replace" "replace.go:510:1")
+  (.func {
+  name := "Replace"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "byteStringReplacer" [])), typeName := "byteStringReplacer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:510:30" })
 
 def decl63 : Decl :=
-  (.unsupported "not translated (goose config): WriteString" "replace.go:550:1")
+  (.func {
+  name := "WriteString"
+  recv := (some { name := "r", ty := (.pointer (.named "strings" "byteStringReplacer" [])), typeName := "byteStringReplacer" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "replace.go:550:30" })
 
 def decl64 : Decl :=
-  (.unsupported "type declaration" "search.go:12:1")
+  (.types [{ name := "stringFinder", isAlias := false, typeParams := [], defn := (.struct [(.mk "pattern" (.basic .string) false ""), (.mk "badCharSkip" (.array 256 (.basic .int)) false ""), (.mk "goodSuffixSkip" (.slice (.basic .int)) false "")] "struct{pattern string; badCharSkip [256]int; goodSuffixSkip []int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "next", id := "strings.next", index := [0], sig := (.func [(.basic .string)] false [(.basic .int)]), recvPtr := true, recvName := "stringFinder", origin := "stringFinder.next" }], pos := "search.go:12:6" }])
 
 def decl65 : Decl :=
-  (.unsupported "not translated (goose config): makeStringFinder" "search.go:48:1")
+  (.func {
+  name := "makeStringFinder"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pattern", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "strings" "stringFinder" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "search.go:48:6" })
 
 def decl66 : Decl :=
-  (.unsupported "not translated (goose config): longestCommonSuffix" "search.go:91:1")
+  (.func {
+  name := "longestCommonSuffix"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "a", ty := (.basic .string) }, { name := "b", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "i", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "search.go:91:6" })
 
 def decl67 : Decl :=
-  (.unsupported "not translated (goose config): next" "search.go:102:1")
+  (.func {
+  name := "next"
+  recv := (some { name := "f", ty := (.pointer (.named "strings" "stringFinder" [])), typeName := "stringFinder" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "text", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "next returns the index in text of the first occurrence of the pattern. If\nthe pattern is not found, it returns -1."
+  pos := "search.go:102:24" })
 
 def decl68 : Decl :=
-  (.unsupported "const declaration" "strings.go:18:1")
+  (.consts [{ names := [{ name := "maxInt", info := { ty := (.basic .int), mode := .constant, val := some (.int (9223372036854775807)) } }], comment := "" }])
 
 def decl69 : Decl :=
-  (.unsupported "not translated (goose config): explode" "strings.go:23:1")
+  (.func {
+  name := "explode"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "explode splits s into a slice of UTF-8 strings,\none string per Unicode character up to a maximum of n (n < 0 means no limit).\nInvalid UTF-8 bytes are sliced individually."
+  pos := "strings.go:23:6" })
 
 def decl70 : Decl :=
   (.func {
@@ -390,7 +945,7 @@ def decl70 : Decl :=
 (.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "substr" (.localVar false 25) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.binary .add (.call (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneCountInString" (.func "unicode/utf8" []) { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 26) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })])] none),
 (.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "substr" (.localVar false 25) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.call (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "CountString" (.func "internal/bytealg" []) { ty := (.func [(.basic .string), (.basic .uint8)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 26) { ty := (.basic .string), mode := .variable }), (.index (.ident "substr" (.localVar false 25) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .value })] false { ty := (.basic .int), mode := .value })])] none),
+(.ret [(.call (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "CountString" (.func "internal/bytealg" []) { ty := (.func [(.basic .string), (.alias "" "byte" [] (.basic .uint8))] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 26) { ty := (.basic .string), mode := .variable }), (.index (.ident "substr" (.localVar false 25) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })] false { ty := (.basic .int), mode := .value })])] none),
 (.define [(.ident "n" (.localVar true 27) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
 (.forS none none none [
 (.define [(.ident "i" (.localVar true 28) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "Index" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 26) { ty := (.basic .string), mode := .variable }), (.ident "substr" (.localVar false 25) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
@@ -398,7 +953,10 @@ def decl70 : Decl :=
 (.ret [(.ident "n" (.localVar false 27) { ty := (.basic .int), mode := .variable })])] none),
 (.incDec (.ident "n" (.localVar false 27) { ty := (.basic .int), mode := .variable }) true),
 (.assign [(.ident "s" (.localVar false 26) { ty := (.basic .string), mode := .variable })] [(.slice (.ident "s" (.localVar false 26) { ty := (.basic .string), mode := .variable }) (some (.binary .add (.ident "i" (.localVar false 28) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "substr" (.localVar false 25) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value })) none none { ty := (.basic .string), mode := .value })])])])
-  pos := "strings.go:42:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Count counts the number of non-overlapping instances of substr in s.\nIf substr is an empty string, Count returns 1 + the number of Unicode code points in s."
+  pos := "strings.go:42:6" })
 
 def decl71 : Decl :=
   (.func {
@@ -411,7 +969,10 @@ def decl71 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .geq (.call (.ident "Index" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 29) { ty := (.basic .string), mode := .variable }), (.ident "substr" (.localVar false 30) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "strings.go:62:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Contains reports whether substr is within s."
+  pos := "strings.go:62:6" })
 
 def decl72 : Decl :=
   (.func {
@@ -424,13 +985,40 @@ def decl72 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .geq (.call (.ident "IndexAny" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 31) { ty := (.basic .string), mode := .variable }), (.ident "chars" (.localVar false 32) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "strings.go:67:1" })
+  localTypes := []
+  hasBody := true
+  doc := "ContainsAny reports whether any Unicode code points in chars are within s."
+  pos := "strings.go:67:6" })
 
 def decl73 : Decl :=
-  (.unsupported "not translated (goose config): ContainsRune" "strings.go:72:1")
+  (.func {
+  name := "ContainsRune"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "r", ty := (.alias "" "rune" [] (.basic .int32)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ContainsRune reports whether the Unicode code point r is within s."
+  pos := "strings.go:72:6" })
 
 def decl74 : Decl :=
-  (.unsupported "not translated (goose config): ContainsFunc" "strings.go:77:1")
+  (.func {
+  name := "ContainsFunc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "f", ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ContainsFunc reports whether any Unicode code points r within s satisfy f(r)."
+  pos := "strings.go:77:6" })
 
 def decl75 : Decl :=
   (.func {
@@ -445,7 +1033,7 @@ def decl75 : Decl :=
 (.define [(.ident "n" (.localVar true 33) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "substr" (.localVar false 34) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
 (.switch none none [(.mk (some [(.binary .eql (.ident "n" (.localVar false 33) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
 (.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value })])]), (.mk (some [(.binary .eql (.ident "n" (.localVar false 33) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
-(.ret [(.call (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "LastIndexByteString" (.func "internal/bytealg" []) { ty := (.func [(.basic .string), (.basic .uint8)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable }), (.index (.ident "substr" (.localVar false 34) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .value })] false { ty := (.basic .int), mode := .value })])]), (.mk (some [(.binary .eql (.ident "n" (.localVar false 33) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.call (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "LastIndexByteString" (.func "internal/bytealg" []) { ty := (.func [(.basic .string), (.alias "" "byte" [] (.basic .uint8))] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable }), (.index (.ident "substr" (.localVar false 34) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })] false { ty := (.basic .int), mode := .value })])]), (.mk (some [(.binary .eql (.ident "n" (.localVar false 33) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
 (.ifS none (.binary .eql (.ident "substr" (.localVar false 34) { ty := (.basic .string), mode := .variable }) (.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])] none),
 (.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])]), (.mk (some [(.binary .gtr (.ident "n" (.localVar false 33) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
@@ -454,17 +1042,20 @@ def decl75 : Decl :=
 (.define [(.ident "last" (.localVar true 38) { ty := (.basic .int), mode := .novalue })] [(.binary .sub (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.ident "n" (.localVar false 33) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })]),
 (.varDecl [(.varSpec [(.ident "h" (.localVar true 39) { ty := (.basic .uint32), mode := .novalue })] [])]),
 (.forS (some (.define [(.ident "i" (.localVar true 40) { ty := (.basic .int), mode := .novalue })] [(.binary .sub (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })])) (some (.binary .geq (.ident "i" (.localVar false 40) { ty := (.basic .int), mode := .variable }) (.ident "last" (.localVar false 38) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 40) { ty := (.basic .int), mode := .variable }) false)) [
-(.assign [(.ident "h" (.localVar false 39) { ty := (.basic .uint32), mode := .variable })] [(.binary .add (.binary .mul (.ident "h" (.localVar false 39) { ty := (.basic .uint32), mode := .variable }) (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "PrimeRK" (.const "internal/bytealg" (.basic .untypedInt) (.int (16777619))) { ty := (.basic .uint32), mode := .constant, val := some (.int (16777619)) }) true true { ty := (.basic .uint32), mode := .value }) (.call (.typeExpr { ty := (.basic .uint32), mode := .typexpr }) [(.index (.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 40) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .value })] false { ty := (.basic .uint32), mode := .value }) true true { ty := (.basic .uint32), mode := .value })])]),
+(.assign [(.ident "h" (.localVar false 39) { ty := (.basic .uint32), mode := .variable })] [(.binary .add (.binary .mul (.ident "h" (.localVar false 39) { ty := (.basic .uint32), mode := .variable }) (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "PrimeRK" (.const "internal/bytealg" (.basic .untypedInt) (.int (16777619))) { ty := (.basic .uint32), mode := .constant, val := some (.int (16777619)) }) true true { ty := (.basic .uint32), mode := .value }) (.call (.typeExpr { ty := (.basic .uint32), mode := .typexpr }) [(.index (.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 40) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })] false { ty := (.basic .uint32), mode := .value }) true true { ty := (.basic .uint32), mode := .value })])]),
 (.ifS none (.binary .land (.binary .eql (.ident "h" (.localVar false 39) { ty := (.basic .uint32), mode := .variable }) (.ident "hashss" (.localVar false 36) { ty := (.basic .uint32), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.slice (.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable }) (some (.ident "last" (.localVar false 38) { ty := (.basic .int), mode := .variable })) none none { ty := (.basic .string), mode := .value }) (.ident "substr" (.localVar false 34) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "last" (.localVar false 38) { ty := (.basic .int), mode := .variable })])] none),
 (.forS (some (.define [(.ident "i" (.localVar true 41) { ty := (.basic .int), mode := .novalue })] [(.binary .sub (.ident "last" (.localVar false 38) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })])) (some (.binary .geq (.ident "i" (.localVar false 41) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 41) { ty := (.basic .int), mode := .variable }) false)) [
 (.assignOp .mul (.ident "h" (.localVar false 39) { ty := (.basic .uint32), mode := .variable }) (.selector (.ident "bytealg" (.pkgName "internal/bytealg") { ty := (.unsupported "invalid type"), mode := .novalue }) "PrimeRK" (.const "internal/bytealg" (.basic .untypedInt) (.int (16777619))) { ty := (.basic .uint32), mode := .constant, val := some (.int (16777619)) }) true true),
-(.assignOp .add (.ident "h" (.localVar false 39) { ty := (.basic .uint32), mode := .variable }) (.call (.typeExpr { ty := (.basic .uint32), mode := .typexpr }) [(.index (.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 41) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .value })] false { ty := (.basic .uint32), mode := .value }) true true),
-(.assignOp .sub (.ident "h" (.localVar false 39) { ty := (.basic .uint32), mode := .variable }) (.binary .mul (.ident "pow" (.localVar false 37) { ty := (.basic .uint32), mode := .variable }) (.call (.typeExpr { ty := (.basic .uint32), mode := .typexpr }) [(.index (.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable }) (.binary .add (.ident "i" (.localVar false 41) { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 33) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }) { ty := (.basic .uint8), mode := .value })] false { ty := (.basic .uint32), mode := .value }) true true { ty := (.basic .uint32), mode := .value }) true true),
+(.assignOp .add (.ident "h" (.localVar false 39) { ty := (.basic .uint32), mode := .variable }) (.call (.typeExpr { ty := (.basic .uint32), mode := .typexpr }) [(.index (.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 41) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })] false { ty := (.basic .uint32), mode := .value }) true true),
+(.assignOp .sub (.ident "h" (.localVar false 39) { ty := (.basic .uint32), mode := .variable }) (.binary .mul (.ident "pow" (.localVar false 37) { ty := (.basic .uint32), mode := .variable }) (.call (.typeExpr { ty := (.basic .uint32), mode := .typexpr }) [(.index (.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable }) (.binary .add (.ident "i" (.localVar false 41) { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 33) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })] false { ty := (.basic .uint32), mode := .value }) true true { ty := (.basic .uint32), mode := .value }) true true),
 (.ifS none (.binary .land (.binary .eql (.ident "h" (.localVar false 39) { ty := (.basic .uint32), mode := .variable }) (.ident "hashss" (.localVar false 36) { ty := (.basic .uint32), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.slice (.ident "s" (.localVar false 35) { ty := (.basic .string), mode := .variable }) (some (.ident "i" (.localVar false 41) { ty := (.basic .int), mode := .variable })) (some (.binary .add (.ident "i" (.localVar false 41) { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 33) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })) none { ty := (.basic .string), mode := .value }) (.ident "substr" (.localVar false 34) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "i" (.localVar false 41) { ty := (.basic .int), mode := .variable })])] none)]),
 (.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])])
-  pos := "strings.go:82:1" })
+  localTypes := []
+  hasBody := true
+  doc := "LastIndex returns the index of the last instance of substr in s, or -1 if substr is not present in s."
+  pos := "strings.go:82:6" })
 
 def decl76 : Decl :=
   (.func {
@@ -472,12 +1063,15 @@ def decl76 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "s", ty := (.basic .string) }, { name := "c", ty := (.basic .uint8) }]
+  params := [{ name := "s", ty := (.basic .string) }, { name := "c", ty := (.alias "" "byte" [] (.basic .uint8)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.ret [(.call (.selector (.ident "stringslite" (.pkgName "internal/stringslite") { ty := (.unsupported "invalid type"), mode := .novalue }) "IndexByte" (.func "internal/stringslite" []) { ty := (.func [(.basic .string), (.basic .uint8)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 42) { ty := (.basic .string), mode := .variable }), (.ident "c" (.localVar false 43) { ty := (.basic .uint8), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
-  pos := "strings.go:119:1" })
+(.ret [(.call (.selector (.ident "stringslite" (.pkgName "internal/stringslite") { ty := (.unsupported "invalid type"), mode := .novalue }) "IndexByte" (.func "internal/stringslite" []) { ty := (.func [(.basic .string), (.alias "" "byte" [] (.basic .uint8))] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 42) { ty := (.basic .string), mode := .variable }), (.ident "c" (.localVar false 43) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "IndexByte returns the index of the first instance of c in s, or -1 if c is not present in s."
+  pos := "strings.go:119:6" })
 
 def decl77 : Decl :=
   (.func {
@@ -485,19 +1079,22 @@ def decl77 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "s", ty := (.basic .string) }, { name := "r", ty := (.basic .int32) }]
+  params := [{ name := "s", ty := (.basic .string) }, { name := "r", ty := (.alias "" "rune" [] (.basic .int32)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.switch none none [(.mk (some [(.binary .land (.binary .leq (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (0)) }) (.ident "r" (.localVar false 44) { ty := (.basic .int32), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.binary .lss (.ident "r" (.localVar false 44) { ty := (.basic .int32), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.basic .int32), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
-(.ret [(.call (.ident "IndexByte" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .uint8)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 45) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.basic .uint8), mode := .typexpr }) [(.ident "r" (.localVar false 44) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .uint8), mode := .value })] false { ty := (.basic .int), mode := .value })])]), (.mk (some [(.binary .eql (.ident "r" (.localVar false 44) { ty := (.basic .int32), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneError" (.const "unicode/utf8" (.basic .untypedRune) (.int (65533))) { ty := (.basic .int32), mode := .constant, val := some (.int (65533)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
-(.range (some (.ident "i" (.localVar true 46) { ty := (.basic .int), mode := .novalue })) (some (.ident "r" (.localVar true 47) { ty := (.basic .int32), mode := .novalue })) true (.ident "s" (.localVar false 45) { ty := (.basic .string), mode := .variable }) [
-(.ifS none (.binary .eql (.ident "r" (.localVar false 47) { ty := (.basic .int32), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneError" (.const "unicode/utf8" (.basic .untypedRune) (.int (65533))) { ty := (.basic .int32), mode := .constant, val := some (.int (65533)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.switch none none [(.mk (some [(.binary .land (.binary .leq (.basicLit { ty := (.alias "" "rune" [] (.basic .int32)), mode := .constant, val := some (.int (0)) }) (.ident "r" (.localVar false 44) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.binary .lss (.ident "r" (.localVar false 44) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.call (.ident "IndexByte" (.func "strings" []) { ty := (.func [(.basic .string), (.alias "" "byte" [] (.basic .uint8))] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 45) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .typexpr }) [(.ident "r" (.localVar false 44) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })] false { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })] false { ty := (.basic .int), mode := .value })])]), (.mk (some [(.binary .eql (.ident "r" (.localVar false 44) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneError" (.const "unicode/utf8" (.basic .untypedRune) (.int (65533))) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .constant, val := some (.int (65533)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.range (some (.ident "i" (.localVar true 46) { ty := (.basic .int), mode := .novalue })) (some (.ident "r" (.localVar true 47) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .novalue })) true (.ident "s" (.localVar false 45) { ty := (.basic .string), mode := .variable }) [
+(.ifS none (.binary .eql (.ident "r" (.localVar false 47) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneError" (.const "unicode/utf8" (.basic .untypedRune) (.int (65533))) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .constant, val := some (.int (65533)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "i" (.localVar false 46) { ty := (.basic .int), mode := .variable })])] none)]),
-(.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])]), (.mk (some [(.unary .not (.call (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "ValidRune" (.func "unicode/utf8" []) { ty := (.func [(.basic .int32)] false [(.basic .bool)]), mode := .value }) [(.ident "r" (.localVar false 44) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])]), (.mk (some [(.unary .not (.call (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "ValidRune" (.func "unicode/utf8" []) { ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)]), mode := .value }) [(.ident "r" (.localVar false 44) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value })]) [(true, true)] [
 (.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])]), (.mk none [] [
-(.ret [(.call (.ident "Index" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 45) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "r" (.localVar false 44) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .string), mode := .value })] false { ty := (.basic .int), mode := .value })])])])])
-  pos := "strings.go:58:1" })
+(.ret [(.call (.ident "Index" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 45) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "r" (.localVar false 44) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })] false { ty := (.basic .string), mode := .value })] false { ty := (.basic .int), mode := .value })])])])])
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: IndexRune(s, r) is the index of the first instance of the Unicode\ncode point r in s, or -1. The first three cases are Go's, verbatim: an ASCII\nr is searched for as a byte, utf8.RuneError as the first rune a range loop\nover s decodes to RuneError (an invalid UTF-8 sequence, or U+FFFD itself),\nand an invalid r is in no string. Go's last case, a valid non-ASCII r, uses\ngoto, which goose does not translate: it searches for the last byte of\nrs := string(r) with IndexByte, compares the bytes before it, and after\nbytealg.Cutover failed candidates hands the rest of s to\nbytealg.IndexString(s[i-last:], rs); each step skips only positions where rs\ndoes not start, so it returns the first index of rs in s, or -1. The model\ncomputes that with Index(s, string(r)) (stringslite.Index, whose search\nends in the same bytealg.IndexString)."
+  pos := "strings.go:58:6" })
 
 def decl78 : Decl :=
   (.func {
@@ -512,36 +1109,99 @@ def decl78 : Decl :=
 (.ifS none (.binary .eql (.ident "chars" (.localVar false 48) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])] none),
 (.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "chars" (.localVar false 48) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.define [(.ident "r" (.localVar true 49) { ty := (.basic .int32), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .int32), mode := .typexpr }) [(.index (.ident "chars" (.localVar false 48) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .value })] false { ty := (.basic .int32), mode := .value })]),
-(.ifS none (.binary .geq (.ident "r" (.localVar false 49) { ty := (.basic .int32), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.basic .int32), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "r" (.localVar false 49) { ty := (.basic .int32), mode := .variable })] [(.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneError" (.const "unicode/utf8" (.basic .untypedRune) (.int (65533))) { ty := (.basic .int32), mode := .constant, val := some (.int (65533)) })])] none),
-(.ret [(.call (.ident "IndexRune" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .int32)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 50) { ty := (.basic .string), mode := .variable }), (.ident "r" (.localVar false 49) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .int), mode := .value })])] none),
+(.define [(.ident "r" (.localVar true 49) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .novalue })] [(.call (.typeExpr { ty := (.alias "" "rune" [] (.basic .int32)), mode := .typexpr }) [(.index (.ident "chars" (.localVar false 48) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })] false { ty := (.alias "" "rune" [] (.basic .int32)), mode := .value })]),
+(.ifS none (.binary .geq (.ident "r" (.localVar false 49) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "r" (.localVar false 49) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })] [(.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneError" (.const "unicode/utf8" (.basic .untypedRune) (.int (65533))) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .constant, val := some (.int (65533)) })])] none),
+(.ret [(.call (.ident "IndexRune" (.func "strings" []) { ty := (.func [(.basic .string), (.alias "" "rune" [] (.basic .int32))] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 50) { ty := (.basic .string), mode := .variable }), (.ident "r" (.localVar false 49) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })] false { ty := (.basic .int), mode := .value })])] none),
 (.ifS none (.binary .gtr (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 50) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (8)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ifS (some (.define [(.ident "as" (.localVar true 51) { ty := (.named "strings" "asciiSet" []), mode := .novalue }), (.ident "isASCII" (.localVar true 52) { ty := (.basic .bool), mode := .novalue })] [(.call (.ident "makeASCIISet" (.func "strings" []) { ty := (.func [(.basic .string)] false [(.named "strings" "asciiSet" []), (.basic .bool)]), mode := .value }) [(.ident "chars" (.localVar false 48) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple [(.named "strings" "asciiSet" []), (.basic .bool)]), mode := .value })])) (.ident "isASCII" (.localVar false 52) { ty := (.basic .bool), mode := .variable }) [
 (.forS (some (.define [(.ident "i" (.localVar true 53) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false 53) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 50) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 53) { ty := (.basic .int), mode := .variable }) true)) [
-(.ifS none (.call (.fieldSel (.ident "as" (.localVar false 51) { ty := (.named "strings" "asciiSet" []), mode := .variable }) "contains" { kind := .methodVal, recv := (.named "strings" "asciiSet" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "asciiSet" } { ty := (.func [(.basic .uint8)] false [(.basic .bool)]), mode := .value }) [(.index (.ident "s" (.localVar false 50) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 53) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .value })] false { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.call (.fieldSel (.ident "as" (.localVar false 51) { ty := (.named "strings" "asciiSet" []), mode := .variable }) "contains" { kind := .methodVal, recv := (.named "strings" "asciiSet" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "asciiSet" } { ty := (.func [(.alias "" "byte" [] (.basic .uint8))] false [(.basic .bool)]), mode := .value }) [(.index (.ident "s" (.localVar false 50) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 53) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })] false { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "i" (.localVar false 53) { ty := (.basic .int), mode := .variable })])] none)]),
 (.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])] none)] none),
-(.range (some (.ident "i" (.localVar true 54) { ty := (.basic .int), mode := .novalue })) (some (.ident "c" (.localVar true 55) { ty := (.basic .int32), mode := .novalue })) true (.ident "s" (.localVar false 50) { ty := (.basic .string), mode := .variable }) [
-(.ifS none (.binary .geq (.call (.ident "IndexRune" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .int32)] false [(.basic .int)]), mode := .value }) [(.ident "chars" (.localVar false 48) { ty := (.basic .string), mode := .variable }), (.ident "c" (.localVar false 55) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.range (some (.ident "i" (.localVar true 54) { ty := (.basic .int), mode := .novalue })) (some (.ident "c" (.localVar true 55) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .novalue })) true (.ident "s" (.localVar false 50) { ty := (.basic .string), mode := .variable }) [
+(.ifS none (.binary .geq (.call (.ident "IndexRune" (.func "strings" []) { ty := (.func [(.basic .string), (.alias "" "rune" [] (.basic .int32))] false [(.basic .int)]), mode := .value }) [(.ident "chars" (.localVar false 48) { ty := (.basic .string), mode := .variable }), (.ident "c" (.localVar false 55) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "i" (.localVar false 54) { ty := (.basic .int), mode := .variable })])] none)]),
 (.ret [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })])])
-  pos := "strings.go:201:1" })
+  localTypes := []
+  hasBody := true
+  doc := "IndexAny returns the index of the first instance of any Unicode code point\nfrom chars in s, or -1 if no Unicode code point from chars is present in s."
+  pos := "strings.go:201:6" })
 
 def decl79 : Decl :=
-  (.unsupported "not translated (goose config): LastIndexAny" "strings.go:235:1")
+  (.func {
+  name := "LastIndexAny"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "chars", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LastIndexAny returns the index of the last instance of any Unicode code\npoint from chars in s, or -1 if no Unicode code point from chars is\npresent in s."
+  pos := "strings.go:235:6" })
 
 def decl80 : Decl :=
-  (.unsupported "not translated (goose config): LastIndexByte" "strings.go:285:1")
+  (.func {
+  name := "LastIndexByte"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "c", ty := (.alias "" "byte" [] (.basic .uint8)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LastIndexByte returns the index of the last instance of c in s, or -1 if c is not present in s."
+  pos := "strings.go:285:6" })
 
 def decl81 : Decl :=
-  (.unsupported "not translated (goose config): genSplit" "strings.go:291:1")
+  (.func {
+  name := "genSplit"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "sep", ty := (.basic .string) }, { name := "sepSave", ty := (.basic .int) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Generic split: splits after each instance of sep,\nincluding sepSave bytes of sep in the subarrays."
+  pos := "strings.go:291:6" })
 
 def decl82 : Decl :=
-  (.unsupported "not translated (goose config): SplitN" "strings.go:333:1")
+  (.func {
+  name := "SplitN"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "sep", ty := (.basic .string) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SplitN slices s into substrings separated by sep and returns a slice of\nthe substrings between those separators.\n\nThe count determines the number of substrings to return:\n  - n > 0: at most n substrings; the last substring will be the unsplit remainder;\n  - n == 0: the result is nil (zero substrings);\n  - n < 0: all substrings.\n\nEdge cases for s and sep (for example, empty strings) are handled\nas described in the documentation for [Split].\n\nTo split around the first instance of a separator, see [Cut]."
+  pos := "strings.go:333:6" })
 
 def decl83 : Decl :=
-  (.unsupported "not translated (goose config): SplitAfterN" "strings.go:345:1")
+  (.func {
+  name := "SplitAfterN"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "sep", ty := (.basic .string) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SplitAfterN slices s into substrings after each instance of sep and\nreturns a slice of those substrings.\n\nThe count determines the number of substrings to return:\n  - n > 0: at most n substrings; the last substring will be the unsplit remainder;\n  - n == 0: the result is nil (zero substrings);\n  - n < 0: all substrings.\n\nEdge cases for s and sep (for example, empty strings) are handled\nas described in the documentation for [SplitAfter]."
+  pos := "strings.go:345:6" })
 
 def decl84 : Decl :=
   (.func {
@@ -567,19 +1227,58 @@ def decl84 : Decl :=
 (.assignOp .add (.ident "field" (.localVar false 58) { ty := (.basic .string), mode := .variable }) (.slice (.ident "rest" (.localVar false 59) { ty := (.basic .string), mode := .variable }) none (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })) none { ty := (.basic .string), mode := .value }) true true),
 (.assign [(.ident "rest" (.localVar false 59) { ty := (.basic .string), mode := .variable })] [(.slice (.ident "rest" (.localVar false 59) { ty := (.basic .string), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })) none none { ty := (.basic .string), mode := .value })])]),
 (.ret [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .string)), (.slice (.basic .string))] true [(.slice (.basic .string))]), mode := .builtin }) [(.ident "a" (.localVar false 57) { ty := (.slice (.basic .string)), mode := .variable }), (.ident "field" (.localVar false 58) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.basic .string)), mode := .value })])])
-  pos := "strings.go:26:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Split(s, sep) is the substrings of s between the occurrences of sep\n(found left to right, not overlapping), as Go's genSplit(s, sep, 0, -1)\ncomputes them. The model finds the occurrences by testing HasPrefix at each\nposition, where Go's genSplit counts them with Count and finds them with\nIndex. Goose translates the real Split, but at len(s) = 2^63-1 (a string gc\ncannot hold) genSplit's len(s)+1 overflows and it panics, so its spec would\nneed a bound on len(s) that Split's spec does not have\n(Perennial/Code/strings.toml). The model returns the same fields as\ngenSplit wherever genSplit does not panic, and there only: building such a\nstring needs an allocation gc refuses, which the semantics allows\n(docs/KNOWN_LIMITATIONS.md, \"No limit on allocation size\"). For an empty\nsep, Go splits s into its UTF-8 sequences (explode); the model is stuck\nthere, so every spec of Split requires sep to be non-empty."
+  pos := "strings.go:26:6" })
 
 def decl85 : Decl :=
-  (.unsupported "not translated (goose config): SplitAfter" "strings.go:373:1")
+  (.func {
+  name := "SplitAfter"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "sep", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SplitAfter slices s into all substrings after each instance of sep and\nreturns a slice of those substrings.\n\nIf s does not contain sep and sep is not empty, SplitAfter returns\na slice of length 1 whose only element is s.\n\nIf sep is empty, SplitAfter splits after each UTF-8 sequence. If\nboth s and sep are empty, SplitAfter returns an empty slice.\n\nIt is equivalent to [SplitAfterN] with a count of -1."
+  pos := "strings.go:373:6" })
 
 def decl86 : Decl :=
-  (.unsupported "var declaration" "strings.go:377:1")
+  (.vars [{ names := [{ name := "asciiSpace", ty := (.array 256 (.basic .uint8)), blankName := "_@strings.go:377" }], hasValues := true, source := "var asciiSpace = [256]uint8{'\\t': 1, '\\n': 1, '\\v': 1, '\\f': 1, '\\r': 1, ' ': 1}", declaresTypes := false }])
 
 def decl87 : Decl :=
-  (.unsupported "not translated (goose config): Fields" "strings.go:384:1")
+  (.func {
+  name := "Fields"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fields splits the string s around each instance of one or more consecutive white space\ncharacters, as defined by [unicode.IsSpace], returning a slice of substrings of s or an\nempty slice if s contains only white space. Every element of the returned slice is\nnon-empty. Unlike [Split], leading and trailing runs of white space characters\nare discarded."
+  pos := "strings.go:384:6" })
 
 def decl88 : Decl :=
-  (.unsupported "not translated (goose config): FieldsFunc" "strings.go:441:1")
+  (.func {
+  name := "FieldsFunc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "f", ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FieldsFunc splits the string s at each run of Unicode code points c satisfying f(c)\nand returns an array of slices of s. If all code points in s satisfy f(c) or the\nstring is empty, an empty slice is returned. Every element of the returned slice is\nnon-empty. Unlike [Split], leading and trailing runs of code points satisfying f(c)\nare discarded.\n\nFieldsFunc makes no guarantees about the order in which it calls f(c)\nand assumes that f always returns the same value for a given c."
+  pos := "strings.go:441:6" })
 
 def decl89 : Decl :=
   (.func {
@@ -610,7 +1309,10 @@ def decl89 : Decl :=
 (.expr (.call (.fieldSel (.ident "b" (.localVar false 66) { ty := (.named "strings" "Builder" []), mode := .variable }) "WriteString" { kind := .methodVal, recv := (.named "strings" "Builder" []), index := [10], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Builder" } { ty := (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "sep" (.localVar false 63) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })),
 (.expr (.call (.fieldSel (.ident "b" (.localVar false 66) { ty := (.named "strings" "Builder" []), mode := .variable }) "WriteString" { kind := .methodVal, recv := (.named "strings" "Builder" []), index := [10], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Builder" } { ty := (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "s" (.localVar false 68) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value }))]),
 (.ret [(.call (.fieldSel (.ident "b" (.localVar false 66) { ty := (.named "strings" "Builder" []), mode := .variable }) "String" { kind := .methodVal, recv := (.named "strings" "Builder" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Builder" } { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value })])])
-  pos := "strings.go:487:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Join concatenates the elements of its first argument to create a single string. The separator\nstring sep is placed between elements in the resulting string."
+  pos := "strings.go:487:6" })
 
 def decl90 : Decl :=
   (.func {
@@ -623,7 +1325,10 @@ def decl90 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.selector (.ident "stringslite" (.pkgName "internal/stringslite") { ty := (.unsupported "invalid type"), mode := .novalue }) "HasPrefix" (.func "internal/stringslite" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool)]), mode := .value }) [(.ident "s" (.localVar false 69) { ty := (.basic .string), mode := .variable }), (.ident "prefix" (.localVar false 70) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "strings.go:520:1" })
+  localTypes := []
+  hasBody := true
+  doc := "HasPrefix reports whether the string s begins with prefix."
+  pos := "strings.go:520:6" })
 
 def decl91 : Decl :=
   (.func {
@@ -636,67 +1341,286 @@ def decl91 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.selector (.ident "stringslite" (.pkgName "internal/stringslite") { ty := (.unsupported "invalid type"), mode := .novalue }) "HasSuffix" (.func "internal/stringslite" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool)]), mode := .value }) [(.ident "s" (.localVar false 71) { ty := (.basic .string), mode := .variable }), (.ident "suffix" (.localVar false 72) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "strings.go:525:1" })
+  localTypes := []
+  hasBody := true
+  doc := "HasSuffix reports whether the string s ends with suffix."
+  pos := "strings.go:525:6" })
 
 def decl92 : Decl :=
-  (.unsupported "not translated (goose config): Map" "strings.go:532:1")
+  (.func {
+  name := "Map"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "mapping", ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.alias "" "rune" [] (.basic .int32))]) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Map returns a copy of the string s with all its characters modified\naccording to the mapping function. If mapping returns a negative value, the character is\ndropped from the string with no replacement."
+  pos := "strings.go:532:6" })
 
 def decl93 : Decl :=
-  (.unsupported "const declaration" "strings.go:595:1")
+  (.consts [{ names := [{ name := "repeatedSpaces", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]) } }], comment := "" }, { names := [{ name := "repeatedDashes", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45]) } }], comment := "" }, { names := [{ name := "repeatedZeroes", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48]) } }], comment := "" }, { names := [{ name := "repeatedEquals", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]) } }], comment := "" }, { names := [{ name := "repeatedTabs", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]) } }], comment := "" }])
 
 def decl94 : Decl :=
-  (.unsupported "not translated (goose config): Repeat" "strings.go:616:1")
+  (.func {
+  name := "Repeat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "count", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Repeat returns a new string consisting of count copies of the string s.\n\nIt panics if count is negative or if the result of (len(s) * count)\noverflows."
+  pos := "strings.go:616:6" })
 
 def decl95 : Decl :=
-  (.unsupported "not translated (goose config): ToUpper" "strings.go:687:1")
+  (.func {
+  name := "ToUpper"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ToUpper returns s with all Unicode letters mapped to their upper case."
+  pos := "strings.go:687:6" })
 
 def decl96 : Decl :=
-  (.unsupported "not translated (goose config): ToLower" "strings.go:727:1")
+  (.func {
+  name := "ToLower"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ToLower returns s with all Unicode letters mapped to their lower case."
+  pos := "strings.go:727:6" })
 
 def decl97 : Decl :=
-  (.unsupported "not translated (goose config): ToTitle" "strings.go:768:1")
+  (.func {
+  name := "ToTitle"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ToTitle returns a copy of the string s with all Unicode letters mapped to\ntheir Unicode title case."
+  pos := "strings.go:768:6" })
 
 def decl98 : Decl :=
-  (.unsupported "not translated (goose config): ToUpperSpecial" "strings.go:772:1")
+  (.func {
+  name := "ToUpperSpecial"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.named "unicode" "SpecialCase" []) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ToUpperSpecial returns a copy of the string s with all Unicode letters mapped to their\nupper case using the case mapping specified by c."
+  pos := "strings.go:772:6" })
 
 def decl99 : Decl :=
-  (.unsupported "not translated (goose config): ToLowerSpecial" "strings.go:778:1")
+  (.func {
+  name := "ToLowerSpecial"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.named "unicode" "SpecialCase" []) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ToLowerSpecial returns a copy of the string s with all Unicode letters mapped to their\nlower case using the case mapping specified by c."
+  pos := "strings.go:778:6" })
 
 def decl100 : Decl :=
-  (.unsupported "not translated (goose config): ToTitleSpecial" "strings.go:784:1")
+  (.func {
+  name := "ToTitleSpecial"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.named "unicode" "SpecialCase" []) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ToTitleSpecial returns a copy of the string s with all Unicode letters mapped to their\nUnicode title case, giving priority to the special casing rules."
+  pos := "strings.go:784:6" })
 
 def decl101 : Decl :=
-  (.unsupported "not translated (goose config): ToValidUTF8" "strings.go:790:1")
+  (.func {
+  name := "ToValidUTF8"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "replacement", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ToValidUTF8 returns a copy of the string s with each run of invalid UTF-8 byte sequences\nreplaced by the replacement string, which may be empty."
+  pos := "strings.go:790:6" })
 
 def decl102 : Decl :=
-  (.unsupported "not translated (goose config): isSeparator" "strings.go:840:1")
+  (.func {
+  name := "isSeparator"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.alias "" "rune" [] (.basic .int32)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "isSeparator reports whether the rune could mark a word boundary.\nTODO: update when package unicode captures more of the properties."
+  pos := "strings.go:840:6" })
 
 def decl103 : Decl :=
-  (.unsupported "not translated (goose config): Title" "strings.go:868:1")
+  (.func {
+  name := "Title"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Title returns a copy of the string s with all Unicode letters that begin words\nmapped to their Unicode title case.\n\nDeprecated: The rule Title uses for word boundaries does not handle Unicode\npunctuation properly. Use golang.org/x/text/cases instead."
+  pos := "strings.go:868:6" })
 
 def decl104 : Decl :=
-  (.unsupported "not translated (goose config): TrimLeftFunc" "strings.go:887:1")
+  (.func {
+  name := "TrimLeftFunc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "f", ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TrimLeftFunc returns a slice of the string s with all leading\nUnicode code points c satisfying f(c) removed."
+  pos := "strings.go:887:6" })
 
 def decl105 : Decl :=
-  (.unsupported "not translated (goose config): TrimRightFunc" "strings.go:897:1")
+  (.func {
+  name := "TrimRightFunc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "f", ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TrimRightFunc returns a slice of the string s with all trailing\nUnicode code points c satisfying f(c) removed."
+  pos := "strings.go:897:6" })
 
 def decl106 : Decl :=
-  (.unsupported "not translated (goose config): TrimFunc" "strings.go:910:1")
+  (.func {
+  name := "TrimFunc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "f", ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TrimFunc returns a slice of the string s with all leading\nand trailing Unicode code points c satisfying f(c) removed."
+  pos := "strings.go:910:6" })
 
 def decl107 : Decl :=
-  (.unsupported "not translated (goose config): IndexFunc" "strings.go:916:1")
+  (.func {
+  name := "IndexFunc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "f", ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IndexFunc returns the index into s of the first Unicode\ncode point satisfying f(c), or -1 if none do."
+  pos := "strings.go:916:6" })
 
 def decl108 : Decl :=
-  (.unsupported "not translated (goose config): LastIndexFunc" "strings.go:922:1")
+  (.func {
+  name := "LastIndexFunc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "f", ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LastIndexFunc returns the index into s of the last\nUnicode code point satisfying f(c), or -1 if none do."
+  pos := "strings.go:922:6" })
 
 def decl109 : Decl :=
-  (.unsupported "not translated (goose config): indexFunc" "strings.go:929:1")
+  (.func {
+  name := "indexFunc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "f", ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)]) }, { name := "truth", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "indexFunc is the same as IndexFunc except that if\ntruth==false, the sense of the predicate function is\ninverted."
+  pos := "strings.go:929:6" })
 
 def decl110 : Decl :=
-  (.unsupported "not translated (goose config): lastIndexFunc" "strings.go:941:1")
+  (.func {
+  name := "lastIndexFunc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "f", ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.basic .bool)]) }, { name := "truth", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "lastIndexFunc is the same as LastIndexFunc except that if\ntruth==false, the sense of the predicate function is\ninverted."
+  pos := "strings.go:941:6" })
 
 def decl111 : Decl :=
-  (.unsupported "type declaration" "strings.go:960:1")
+  (.types [{ name := "asciiSet", isAlias := false, typeParams := [], defn := (.array 8 (.basic .uint32)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "contains", id := "strings.contains", index := [0], sig := (.func [(.alias "" "byte" [] (.basic .uint8))] false [(.basic .bool)]), recvPtr := true, recvName := "asciiSet", origin := "asciiSet.contains" }], pos := "strings.go:960:6" }])
 
 def decl112 : Decl :=
   (.func {
@@ -709,12 +1633,15 @@ def decl112 : Decl :=
   results := [{ name := "as", ty := (.named "strings" "asciiSet" []) }, { name := "ok", ty := (.basic .bool) }]
   body := (some [
 (.forS (some (.define [(.ident "i" (.localVar true 73) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false 73) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "chars" (.localVar false 74) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 73) { ty := (.basic .int), mode := .variable }) true)) [
-(.define [(.ident "c" (.localVar true 75) { ty := (.basic .uint8), mode := .novalue })] [(.index (.ident "chars" (.localVar false 74) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 73) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .value })]),
-(.ifS none (.binary .geq (.ident "c" (.localVar false 75) { ty := (.basic .uint8), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.basic .uint8), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "c" (.localVar true 75) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .novalue })] [(.index (.ident "chars" (.localVar false 74) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 73) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })]),
+(.ifS none (.binary .geq (.ident "c" (.localVar false 75) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "as" (.localVar false 76) { ty := (.named "strings" "asciiSet" []), mode := .variable }), (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
-(.assignOp .or (.index (.ident "as" (.localVar false 76) { ty := (.named "strings" "asciiSet" []), mode := .variable }) (.binary .quo (.ident "c" (.localVar false 75) { ty := (.basic .uint8), mode := .variable }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (32)) }) true true { ty := (.basic .uint8), mode := .value }) { ty := (.basic .uint32), mode := .variable }) (.binary .shl (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (1)) }) (.paren (.binary .rem (.ident "c" (.localVar false 75) { ty := (.basic .uint8), mode := .variable }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (32)) }) true true { ty := (.basic .uint8), mode := .value }) { ty := (.basic .uint8), mode := .value }) false false { ty := (.basic .uint32), mode := .value }) true true)]),
+(.assignOp .or (.index (.ident "as" (.localVar false 76) { ty := (.named "strings" "asciiSet" []), mode := .variable }) (.binary .quo (.ident "c" (.localVar false 75) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (32)) }) true true { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) { ty := (.basic .uint32), mode := .variable }) (.binary .shl (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (1)) }) (.paren (.binary .rem (.ident "c" (.localVar false 75) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (32)) }) true true { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) false false { ty := (.basic .uint32), mode := .value }) true true)]),
 (.ret [(.ident "as" (.localVar false 76) { ty := (.named "strings" "asciiSet" []), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
-  pos := "strings.go:964:1" })
+  localTypes := []
+  hasBody := true
+  doc := "makeASCIISet creates a set of ASCII characters and reports whether all\ncharacters in chars are ASCII."
+  pos := "strings.go:964:6" })
 
 def decl113 : Decl :=
   (.func {
@@ -722,15 +1649,30 @@ def decl113 : Decl :=
   recv := (some { name := "as", ty := (.pointer (.named "strings" "asciiSet" [])), typeName := "asciiSet" })
   isInit := false
   typeParams := []
-  params := [{ name := "c", ty := (.basic .uint8) }]
+  params := [{ name := "c", ty := (.alias "" "byte" [] (.basic .uint8)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.ret [(.binary .neq (.paren (.binary .and (.index (.ident "as" (.localVar false 77) { ty := (.pointer (.named "strings" "asciiSet" [])), mode := .variable }) (.binary .quo (.ident "c" (.localVar false 78) { ty := (.basic .uint8), mode := .variable }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (32)) }) true true { ty := (.basic .uint8), mode := .value }) { ty := (.basic .uint32), mode := .variable }) (.paren (.binary .shl (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (1)) }) (.paren (.binary .rem (.ident "c" (.localVar false 78) { ty := (.basic .uint8), mode := .variable }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (32)) }) true true { ty := (.basic .uint8), mode := .value }) { ty := (.basic .uint8), mode := .value }) false false { ty := (.basic .uint32), mode := .value }) { ty := (.basic .uint32), mode := .value }) true true { ty := (.basic .uint32), mode := .value }) { ty := (.basic .uint32), mode := .value }) (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "strings.go:976:1" })
+(.ret [(.binary .neq (.paren (.binary .and (.index (.ident "as" (.localVar false 77) { ty := (.pointer (.named "strings" "asciiSet" [])), mode := .variable }) (.binary .quo (.ident "c" (.localVar false 78) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (32)) }) true true { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) { ty := (.basic .uint32), mode := .variable }) (.paren (.binary .shl (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (1)) }) (.paren (.binary .rem (.ident "c" (.localVar false 78) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (32)) }) true true { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) false false { ty := (.basic .uint32), mode := .value }) { ty := (.basic .uint32), mode := .value }) true true { ty := (.basic .uint32), mode := .value }) { ty := (.basic .uint32), mode := .value }) (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "contains reports whether c is inside the set."
+  pos := "strings.go:976:21" })
 
 def decl114 : Decl :=
-  (.unsupported "not translated (goose config): Trim" "strings.go:982:1")
+  (.func {
+  name := "Trim"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "cutset", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Trim returns a slice of the string s with all leading and\ntrailing Unicode code points contained in cutset removed."
+  pos := "strings.go:982:6" })
 
 def decl115 : Decl :=
   (.func {
@@ -744,12 +1686,15 @@ def decl115 : Decl :=
   body := (some [
 (.ifS none (.binary .lor (.binary .eql (.ident "s" (.localVar false 79) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "cutset" (.localVar false 80) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "s" (.localVar false 79) { ty := (.basic .string), mode := .variable })])] none),
-(.ifS none (.binary .land (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "cutset" (.localVar false 80) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.index (.ident "cutset" (.localVar false 80) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .value }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.basic .uint8), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.call (.ident "trimLeftByte" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .uint8)] false [(.basic .string)]), mode := .value }) [(.ident "s" (.localVar false 79) { ty := (.basic .string), mode := .variable }), (.index (.ident "cutset" (.localVar false 80) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .value })] false { ty := (.basic .string), mode := .value })])] none),
+(.ifS none (.binary .land (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "cutset" (.localVar false 80) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.index (.ident "cutset" (.localVar false 80) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ret [(.call (.ident "trimLeftByte" (.func "strings" []) { ty := (.func [(.basic .string), (.alias "" "byte" [] (.basic .uint8))] false [(.basic .string)]), mode := .value }) [(.ident "s" (.localVar false 79) { ty := (.basic .string), mode := .variable }), (.index (.ident "cutset" (.localVar false 80) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })] false { ty := (.basic .string), mode := .value })])] none),
 (.ifS (some (.define [(.ident "as" (.localVar true 81) { ty := (.named "strings" "asciiSet" []), mode := .novalue }), (.ident "ok" (.localVar true 82) { ty := (.basic .bool), mode := .novalue })] [(.call (.ident "makeASCIISet" (.func "strings" []) { ty := (.func [(.basic .string)] false [(.named "strings" "asciiSet" []), (.basic .bool)]), mode := .value }) [(.ident "cutset" (.localVar false 80) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple [(.named "strings" "asciiSet" []), (.basic .bool)]), mode := .value })])) (.ident "ok" (.localVar false 82) { ty := (.basic .bool), mode := .variable }) [
 (.ret [(.call (.ident "trimLeftASCII" (.func "strings" []) { ty := (.func [(.basic .string), (.pointer (.named "strings" "asciiSet" []))] false [(.basic .string)]), mode := .value }) [(.ident "s" (.localVar false 79) { ty := (.basic .string), mode := .variable }), (.unary .addr (.ident "as" (.localVar false 81) { ty := (.named "strings" "asciiSet" []), mode := .variable }) { ty := (.pointer (.named "strings" "asciiSet" [])), mode := .value })] false { ty := (.basic .string), mode := .value })])] none),
 (.ret [(.call (.ident "trimLeftUnicode" (.func "strings" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .string)]), mode := .value }) [(.ident "s" (.localVar false 79) { ty := (.basic .string), mode := .variable }), (.ident "cutset" (.localVar false 80) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value })])])
-  pos := "strings.go:999:1" })
+  localTypes := []
+  hasBody := true
+  doc := "TrimLeft returns a slice of the string s with all leading\nUnicode code points contained in cutset removed.\n\nTo remove a prefix, use [TrimPrefix] instead."
+  pos := "strings.go:999:6" })
 
 def decl116 : Decl :=
   (.func {
@@ -757,14 +1702,17 @@ def decl116 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "s", ty := (.basic .string) }, { name := "c", ty := (.basic .uint8) }]
+  params := [{ name := "s", ty := (.basic .string) }, { name := "c", ty := (.alias "" "byte" [] (.basic .uint8)) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.forS none (some (.binary .land (.binary .gtr (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 83) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.index (.ident "s" (.localVar false 83) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .value }) (.ident "c" (.localVar false 84) { ty := (.basic .uint8), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value })) none [
+(.forS none (some (.binary .land (.binary .gtr (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 83) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.index (.ident "s" (.localVar false 83) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) (.ident "c" (.localVar false 84) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value })) none [
 (.assign [(.ident "s" (.localVar false 83) { ty := (.basic .string), mode := .variable })] [(.slice (.ident "s" (.localVar false 83) { ty := (.basic .string), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })) none none { ty := (.basic .string), mode := .value })])]),
 (.ret [(.ident "s" (.localVar false 83) { ty := (.basic .string), mode := .variable })])])
-  pos := "strings.go:1012:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "strings.go:1012:6" })
 
 def decl117 : Decl :=
   (.func {
@@ -777,29 +1725,104 @@ def decl117 : Decl :=
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
 (.forS none (some (.binary .gtr (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 85) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value })) none [
-(.ifS none (.unary .not (.call (.fieldSel (.ident "as" (.localVar false 86) { ty := (.pointer (.named "strings" "asciiSet" [])), mode := .variable }) "contains" { kind := .methodVal, recv := (.pointer (.named "strings" "asciiSet" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "asciiSet" } { ty := (.func [(.basic .uint8)] false [(.basic .bool)]), mode := .value }) [(.index (.ident "s" (.localVar false 85) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .value })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.unary .not (.call (.fieldSel (.ident "as" (.localVar false 86) { ty := (.pointer (.named "strings" "asciiSet" [])), mode := .variable }) "contains" { kind := .methodVal, recv := (.pointer (.named "strings" "asciiSet" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "asciiSet" } { ty := (.func [(.alias "" "byte" [] (.basic .uint8))] false [(.basic .bool)]), mode := .value }) [(.index (.ident "s" (.localVar false 85) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
 .brk] none),
 (.assign [(.ident "s" (.localVar false 85) { ty := (.basic .string), mode := .variable })] [(.slice (.ident "s" (.localVar false 85) { ty := (.basic .string), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })) none none { ty := (.basic .string), mode := .value })])]),
 (.ret [(.ident "s" (.localVar false 85) { ty := (.basic .string), mode := .variable })])])
-  pos := "strings.go:1019:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "strings.go:1019:6" })
 
 def decl118 : Decl :=
-  (.unsupported "not translated (goose config): trimLeftUnicode" "strings.go:1029:1")
+  (.func {
+  name := "trimLeftUnicode"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "cutset", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "strings.go:1029:6" })
 
 def decl119 : Decl :=
-  (.unsupported "not translated (goose config): TrimRight" "strings.go:1044:1")
+  (.func {
+  name := "TrimRight"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "cutset", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TrimRight returns a slice of the string s, with all trailing\nUnicode code points contained in cutset removed.\n\nTo remove a suffix, use [TrimSuffix] instead."
+  pos := "strings.go:1044:6" })
 
 def decl120 : Decl :=
-  (.unsupported "not translated (goose config): trimRightByte" "strings.go:1057:1")
+  (.func {
+  name := "trimRightByte"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "c", ty := (.alias "" "byte" [] (.basic .uint8)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "strings.go:1057:6" })
 
 def decl121 : Decl :=
-  (.unsupported "not translated (goose config): trimRightASCII" "strings.go:1064:1")
+  (.func {
+  name := "trimRightASCII"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "as", ty := (.pointer (.named "strings" "asciiSet" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "strings.go:1064:6" })
 
 def decl122 : Decl :=
-  (.unsupported "not translated (goose config): trimRightUnicode" "strings.go:1074:1")
+  (.func {
+  name := "trimRightUnicode"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "cutset", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "strings.go:1074:6" })
 
 def decl123 : Decl :=
-  (.unsupported "not translated (goose config): TrimSpace" "strings.go:1091:1")
+  (.func {
+  name := "TrimSpace"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TrimSpace returns a slice (substring) of the string s,\nwith all leading and trailing white space removed,\nas defined by Unicode."
+  pos := "strings.go:1091:6" })
 
 def decl124 : Decl :=
   (.func {
@@ -812,7 +1835,10 @@ def decl124 : Decl :=
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
 (.ret [(.call (.selector (.ident "stringslite" (.pkgName "internal/stringslite") { ty := (.unsupported "invalid type"), mode := .novalue }) "TrimPrefix" (.func "internal/stringslite" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .string)]), mode := .value }) [(.ident "s" (.localVar false 87) { ty := (.basic .string), mode := .variable }), (.ident "prefix" (.localVar false 88) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value })])])
-  pos := "strings.go:1122:1" })
+  localTypes := []
+  hasBody := true
+  doc := "TrimPrefix returns s without the provided leading prefix string.\nIf s doesn't start with prefix, s is returned unchanged."
+  pos := "strings.go:1122:6" })
 
 def decl125 : Decl :=
   (.func {
@@ -825,13 +1851,40 @@ def decl125 : Decl :=
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
 (.ret [(.call (.selector (.ident "stringslite" (.pkgName "internal/stringslite") { ty := (.unsupported "invalid type"), mode := .novalue }) "TrimSuffix" (.func "internal/stringslite" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .string)]), mode := .value }) [(.ident "s" (.localVar false 89) { ty := (.basic .string), mode := .variable }), (.ident "suffix" (.localVar false 90) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value })])])
-  pos := "strings.go:1128:1" })
+  localTypes := []
+  hasBody := true
+  doc := "TrimSuffix returns s without the provided trailing suffix string.\nIf s doesn't end with suffix, s is returned unchanged."
+  pos := "strings.go:1128:6" })
 
 def decl126 : Decl :=
-  (.unsupported "not translated (goose config): Replace" "strings.go:1138:1")
+  (.func {
+  name := "Replace"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "old", ty := (.basic .string) }, { name := "new", ty := (.basic .string) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Replace returns a copy of the string s with the first n\nnon-overlapping instances of old replaced by new.\nIf old is empty, it matches at the beginning of the string\nand after each UTF-8 sequence, yielding up to k+1 replacements\nfor a k-rune string.\nIf n < 0, there is no limit on the number of replacements."
+  pos := "strings.go:1138:6" })
 
 def decl127 : Decl :=
-  (.unsupported "not translated (goose config): ReplaceAll" "strings.go:1180:1")
+  (.func {
+  name := "ReplaceAll"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "old", ty := (.basic .string) }, { name := "new", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReplaceAll returns a copy of the string s with all\nnon-overlapping instances of old replaced by new.\nIf old is empty, it matches at the beginning of the string\nand after each UTF-8 sequence, yielding up to k+1 replacements\nfor a k-rune string."
+  pos := "strings.go:1180:6" })
 
 def decl128 : Decl :=
   (.func {
@@ -846,43 +1899,46 @@ def decl128 : Decl :=
 (.define [(.ident "i" (.localVar true 91) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
 (.define [(.ident "hasUnicode" (.localVar true 92) { ty := (.basic .bool), mode := .novalue })] [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })]),
 (.forS (some (.define [(.ident "n" (.localVar true 93) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "min" (.builtin "min") { ty := (.func [(.basic .int), (.basic .int)] false [(.basic .int)]), mode := .builtin }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 94) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .int), mode := .value })])) (some (.binary .lss (.ident "i" (.localVar false 91) { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 93) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 91) { ty := (.basic .int), mode := .variable }) true)) [
-(.define [(.ident "sr" (.localVar true 96) { ty := (.basic .uint8), mode := .novalue })] [(.index (.ident "s" (.localVar false 94) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 91) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .value })]),
-(.define [(.ident "tr" (.localVar true 97) { ty := (.basic .uint8), mode := .novalue })] [(.index (.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 91) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .value })]),
-(.ifS none (.binary .geq (.binary .or (.ident "sr" (.localVar false 96) { ty := (.basic .uint8), mode := .variable }) (.ident "tr" (.localVar false 97) { ty := (.basic .uint8), mode := .variable }) true true { ty := (.basic .uint8), mode := .value }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.basic .uint8), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "sr" (.localVar true 96) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .novalue })] [(.index (.ident "s" (.localVar false 94) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 91) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })]),
+(.define [(.ident "tr" (.localVar true 97) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .novalue })] [(.index (.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable }) (.ident "i" (.localVar false 91) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })]),
+(.ifS none (.binary .geq (.binary .or (.ident "sr" (.localVar false 96) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.ident "tr" (.localVar false 97) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) true true { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.ident "hasUnicode" (.localVar false 92) { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })]),
 .brk] none),
-(.ifS none (.binary .eql (.ident "tr" (.localVar false 97) { ty := (.basic .uint8), mode := .variable }) (.ident "sr" (.localVar false 96) { ty := (.basic .uint8), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "tr" (.localVar false 97) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.ident "sr" (.localVar false 96) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 .cont] none),
-(.ifS none (.binary .lss (.ident "tr" (.localVar false 97) { ty := (.basic .uint8), mode := .variable }) (.ident "sr" (.localVar false 96) { ty := (.basic .uint8), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "tr" (.localVar false 97) { ty := (.basic .uint8), mode := .variable }), (.ident "sr" (.localVar false 96) { ty := (.basic .uint8), mode := .variable })] [(.ident "sr" (.localVar false 96) { ty := (.basic .uint8), mode := .variable }), (.ident "tr" (.localVar false 97) { ty := (.basic .uint8), mode := .variable })])] none),
-(.ifS none (.binary .land (.binary .land (.binary .leq (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (65)) }) (.ident "sr" (.localVar false 96) { ty := (.basic .uint8), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .leq (.ident "sr" (.localVar false 96) { ty := (.basic .uint8), mode := .variable }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (90)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "tr" (.localVar false 97) { ty := (.basic .uint8), mode := .variable }) (.binary .sub (.binary .add (.ident "sr" (.localVar false 96) { ty := (.basic .uint8), mode := .variable }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (97)) }) true true { ty := (.basic .uint8), mode := .value }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (65)) }) true true { ty := (.basic .uint8), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .lss (.ident "tr" (.localVar false 97) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.ident "sr" (.localVar false 96) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "tr" (.localVar false 97) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }), (.ident "sr" (.localVar false 96) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.ident "sr" (.localVar false 96) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }), (.ident "tr" (.localVar false 97) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })])] none),
+(.ifS none (.binary .land (.binary .land (.binary .leq (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (65)) }) (.ident "sr" (.localVar false 96) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .leq (.ident "sr" (.localVar false 96) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (90)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "tr" (.localVar false 97) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.binary .sub (.binary .add (.ident "sr" (.localVar false 96) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (97)) }) true true { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (65)) }) true true { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 .cont] none),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])]),
 (.ifS none (.unary .not (.ident "hasUnicode" (.localVar false 92) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
 (.ret [(.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 94) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .bool), mode := .value })])] none),
 (.assign [(.ident "s" (.localVar false 94) { ty := (.basic .string), mode := .variable })] [(.slice (.ident "s" (.localVar false 94) { ty := (.basic .string), mode := .variable }) (some (.ident "i" (.localVar false 91) { ty := (.basic .int), mode := .variable })) none none { ty := (.basic .string), mode := .value })]),
 (.assign [(.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable })] [(.slice (.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable }) (some (.ident "i" (.localVar false 91) { ty := (.basic .int), mode := .variable })) none none { ty := (.basic .string), mode := .value })]),
-(.range (some (.ident "_" (.localVar true 98) { ty := (.basic .int), mode := .novalue })) (some (.ident "sr" (.localVar true 99) { ty := (.basic .int32), mode := .novalue })) true (.ident "s" (.localVar false 94) { ty := (.basic .string), mode := .variable }) [
+(.range (some (.ident "_" (.localVar true 98) { ty := (.basic .int), mode := .novalue })) (some (.ident "sr" (.localVar true 99) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .novalue })) true (.ident "s" (.localVar false 94) { ty := (.basic .string), mode := .variable }) [
 (.ifS none (.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
-(.define [(.ident "tr" (.localVar true 100) { ty := (.basic .int32), mode := .novalue }), (.ident "size" (.localVar true 101) { ty := (.basic .int), mode := .novalue })] [(.call (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "DecodeRuneInString" (.func "unicode/utf8" []) { ty := (.func [(.basic .string)] false [(.basic .int32), (.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple [(.basic .int32), (.basic .int)]), mode := .value })]),
+(.define [(.ident "tr" (.localVar true 100) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .novalue }), (.ident "size" (.localVar true 101) { ty := (.basic .int), mode := .novalue })] [(.call (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "DecodeRuneInString" (.func "unicode/utf8" []) { ty := (.func [(.basic .string)] false [(.alias "" "rune" [] (.basic .int32)), (.basic .int)]), mode := .value }) [(.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple [(.alias "" "rune" [] (.basic .int32)), (.basic .int)]), mode := .value })]),
 (.assign [(.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable })] [(.slice (.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable }) (some (.ident "size" (.localVar false 101) { ty := (.basic .int), mode := .variable })) none none { ty := (.basic .string), mode := .value })]),
-(.ifS none (.binary .eql (.ident "tr" (.localVar false 100) { ty := (.basic .int32), mode := .variable }) (.ident "sr" (.localVar false 99) { ty := (.basic .int32), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "tr" (.localVar false 100) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.ident "sr" (.localVar false 99) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 .cont] none),
-(.ifS none (.binary .lss (.ident "tr" (.localVar false 100) { ty := (.basic .int32), mode := .variable }) (.ident "sr" (.localVar false 99) { ty := (.basic .int32), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "tr" (.localVar false 100) { ty := (.basic .int32), mode := .variable }), (.ident "sr" (.localVar false 99) { ty := (.basic .int32), mode := .variable })] [(.ident "sr" (.localVar false 99) { ty := (.basic .int32), mode := .variable }), (.ident "tr" (.localVar false 100) { ty := (.basic .int32), mode := .variable })])] none),
-(.ifS none (.binary .lss (.ident "tr" (.localVar false 100) { ty := (.basic .int32), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.basic .int32), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.ifS none (.binary .land (.binary .land (.binary .leq (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (65)) }) (.ident "sr" (.localVar false 99) { ty := (.basic .int32), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .leq (.ident "sr" (.localVar false 99) { ty := (.basic .int32), mode := .variable }) (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (90)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "tr" (.localVar false 100) { ty := (.basic .int32), mode := .variable }) (.binary .sub (.binary .add (.ident "sr" (.localVar false 99) { ty := (.basic .int32), mode := .variable }) (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (97)) }) true true { ty := (.basic .int32), mode := .value }) (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (65)) }) true true { ty := (.basic .int32), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .lss (.ident "tr" (.localVar false 100) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.ident "sr" (.localVar false 99) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "tr" (.localVar false 100) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }), (.ident "sr" (.localVar false 99) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })] [(.ident "sr" (.localVar false 99) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }), (.ident "tr" (.localVar false 100) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })])] none),
+(.ifS none (.binary .lss (.ident "tr" (.localVar false 100) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.selector (.ident "utf8" (.pkgName "unicode/utf8") { ty := (.unsupported "invalid type"), mode := .novalue }) "RuneSelf" (.const "unicode/utf8" (.basic .untypedInt) (.int (128))) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .constant, val := some (.int (128)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .land (.binary .land (.binary .leq (.basicLit { ty := (.alias "" "rune" [] (.basic .int32)), mode := .constant, val := some (.int (65)) }) (.ident "sr" (.localVar false 99) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .leq (.ident "sr" (.localVar false 99) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.basicLit { ty := (.alias "" "rune" [] (.basic .int32)), mode := .constant, val := some (.int (90)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "tr" (.localVar false 100) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.binary .sub (.binary .add (.ident "sr" (.localVar false 99) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.basicLit { ty := (.alias "" "rune" [] (.basic .int32)), mode := .constant, val := some (.int (97)) }) true true { ty := (.alias "" "rune" [] (.basic .int32)), mode := .value }) (.basicLit { ty := (.alias "" "rune" [] (.basic .int32)), mode := .constant, val := some (.int (65)) }) true true { ty := (.alias "" "rune" [] (.basic .int32)), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 .cont] none),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
-(.define [(.ident "r" (.localVar true 102) { ty := (.basic .int32), mode := .novalue })] [(.call (.selector (.ident "unicode" (.pkgName "unicode") { ty := (.unsupported "invalid type"), mode := .novalue }) "SimpleFold" (.func "unicode" []) { ty := (.func [(.basic .int32)] false [(.basic .int32)]), mode := .value }) [(.ident "sr" (.localVar false 99) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .int32), mode := .value })]),
-(.forS none (some (.binary .land (.binary .neq (.ident "r" (.localVar false 102) { ty := (.basic .int32), mode := .variable }) (.ident "sr" (.localVar false 99) { ty := (.basic .int32), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.ident "r" (.localVar false 102) { ty := (.basic .int32), mode := .variable }) (.ident "tr" (.localVar false 100) { ty := (.basic .int32), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value })) none [
-(.assign [(.ident "r" (.localVar false 102) { ty := (.basic .int32), mode := .variable })] [(.call (.selector (.ident "unicode" (.pkgName "unicode") { ty := (.unsupported "invalid type"), mode := .novalue }) "SimpleFold" (.func "unicode" []) { ty := (.func [(.basic .int32)] false [(.basic .int32)]), mode := .value }) [(.ident "r" (.localVar false 102) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .int32), mode := .value })])]),
-(.ifS none (.binary .eql (.ident "r" (.localVar false 102) { ty := (.basic .int32), mode := .variable }) (.ident "tr" (.localVar false 100) { ty := (.basic .int32), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "r" (.localVar true 102) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .novalue })] [(.call (.selector (.ident "unicode" (.pkgName "unicode") { ty := (.unsupported "invalid type"), mode := .novalue }) "SimpleFold" (.func "unicode" []) { ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.alias "" "rune" [] (.basic .int32))]), mode := .value }) [(.ident "sr" (.localVar false 99) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })] false { ty := (.alias "" "rune" [] (.basic .int32)), mode := .value })]),
+(.forS none (some (.binary .land (.binary .neq (.ident "r" (.localVar false 102) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.ident "sr" (.localVar false 99) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.ident "r" (.localVar false 102) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.ident "tr" (.localVar false 100) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value })) none [
+(.assign [(.ident "r" (.localVar false 102) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })] [(.call (.selector (.ident "unicode" (.pkgName "unicode") { ty := (.unsupported "invalid type"), mode := .novalue }) "SimpleFold" (.func "unicode" []) { ty := (.func [(.alias "" "rune" [] (.basic .int32))] false [(.alias "" "rune" [] (.basic .int32))]), mode := .value }) [(.ident "r" (.localVar false 102) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable })] false { ty := (.alias "" "rune" [] (.basic .int32)), mode := .value })])]),
+(.ifS none (.binary .eql (.ident "r" (.localVar false 102) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) (.ident "tr" (.localVar false 100) { ty := (.alias "" "rune" [] (.basic .int32)), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 .cont] none),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])]),
 (.ret [(.binary .eql (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "t" (.localVar false 95) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "strings.go:85:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: EqualFold(s, t) is go1.26.11's, verbatim but for its goto: goose takes\nno `goto`; this model replaces it with a flag and `break`. The ASCII loop's\n`goto hasUnicode` jumps out of the loop and past `return len(s) == len(t)`;\nhere a `break` sets hasUnicode, and that return is taken only when\nhasUnicode is unset. Like the goto, the break skips the loop's i++, so the\ncode after it sees the same i, s and t. Evidence:\ngoose/model/overlaytests/equalfold_test.go (the same checks pass on the real\nEqualFold and on this model) and strings' own TestEqualFold under the\noverlay (etc/model-tests.sh)."
+  pos := "strings.go:85:6" })
 
 def decl129 : Decl :=
   (.func {
@@ -895,7 +1951,10 @@ def decl129 : Decl :=
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
 (.ret [(.call (.selector (.ident "stringslite" (.pkgName "internal/stringslite") { ty := (.unsupported "invalid type"), mode := .novalue }) "Index" (.func "internal/stringslite" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .int)]), mode := .value }) [(.ident "s" (.localVar false 103) { ty := (.basic .string), mode := .variable }), (.ident "substr" (.localVar false 104) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
-  pos := "strings.go:1265:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Index returns the index of the first instance of substr in s, or -1 if substr is not present in s."
+  pos := "strings.go:1265:6" })
 
 def decl130 : Decl :=
   (.func {
@@ -908,27 +1967,73 @@ def decl130 : Decl :=
   results := [{ name := "before", ty := (.basic .string) }, { name := "after", ty := (.basic .string) }, { name := "found", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.selector (.ident "stringslite" (.pkgName "internal/stringslite") { ty := (.unsupported "invalid type"), mode := .novalue }) "Cut" (.func "internal/stringslite" []) { ty := (.func [(.basic .string), (.basic .string)] false [(.basic .string), (.basic .string), (.basic .bool)]), mode := .value }) [(.ident "s" (.localVar false 105) { ty := (.basic .string), mode := .variable }), (.ident "sep" (.localVar false 106) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple [(.basic .string), (.basic .string), (.basic .bool)]), mode := .value })])])
-  pos := "strings.go:1273:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Cut slices s around the first instance of sep,\nreturning the text before and after sep.\nThe found result reports whether sep appears in s.\nIf sep does not appear in s, cut returns s, \"\", false."
+  pos := "strings.go:1273:6" })
 
 def decl131 : Decl :=
-  (.unsupported "not translated (goose config): CutPrefix" "strings.go:1281:1")
+  (.func {
+  name := "CutPrefix"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "prefix", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "after", ty := (.basic .string) }, { name := "found", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CutPrefix returns s without the provided leading prefix string\nand reports whether it found the prefix.\nIf s doesn't start with prefix, CutPrefix returns s, false.\nIf prefix is the empty string, CutPrefix returns s, true."
+  pos := "strings.go:1281:6" })
 
 def decl132 : Decl :=
-  (.unsupported "not translated (goose config): CutSuffix" "strings.go:1289:1")
+  (.func {
+  name := "CutSuffix"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "suffix", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "before", ty := (.basic .string) }, { name := "found", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CutSuffix returns s without the provided ending suffix string\nand reports whether it found the suffix.\nIf s doesn't end with suffix, CutSuffix returns s, false.\nIf suffix is the empty string, CutSuffix returns s, true."
+  pos := "strings.go:1289:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "strings", name := "Builder", typeParams := [], underlying := (.struct [(.mk "addr" (.pointer (.named "strings" "Builder" [])) false ""), (.mk "buf" (.slice (.basic .uint8)) false "")]) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "strings", name := "Replacer", typeParams := [], underlying := (.struct [(.mk "once" (.named "sync" "Once" []) false ""), (.mk "r" (.named "strings" "replacer" []) false ""), (.mk "oldnew" (.slice (.basic .string)) false "")]) },
-  { pkg := "strings", name := "asciiSet", typeParams := [], underlying := (.array 8 (.basic .uint32)) },
-  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")]) },
+  { pkg := "strings", name := "Builder", typeParams := [], underlying := (.struct [(.mk "addr" (.pointer (.named "strings" "Builder" [])) false ""), (.mk "buf" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{addr *strings.Builder; buf []byte}") },
+  { pkg := "iter", name := "Seq", typeParams := ["V"], underlying := (.func [(.func [(.typeParam "V" 0)] false [(.basic .bool)])] false []) },
+  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "strings", name := "Reader", typeParams := [], underlying := (.struct [(.mk "s" (.basic .string) false ""), (.mk "i" (.basic .int64) false ""), (.mk "prevRune" (.basic .int) false "")] "struct{s string; i int64; prevRune int}") },
   { pkg := "strings", name := "replacer", typeParams := [], underlying := (.interface [(.mk "Replace" "" (.func [(.basic .string)] false [(.basic .string)])), (.mk "WriteString" "" (.func [(.named "io" "Writer" []), (.basic .string)] false [(.basic .int), (.named "" "error" [])]))] []) },
-  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) },
-  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")]) },
-  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")]) },
-  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]))] []) },
-  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct []) },
-  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) }]
+  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}") },
+  { pkg := "strings", name := "Replacer", typeParams := [], underlying := (.struct [(.mk "once" (.named "sync" "Once" []) false ""), (.mk "r" (.named "strings" "replacer" []) false ""), (.mk "oldnew" (.slice (.basic .string)) false "")] "struct{once sync.Once; r strings.replacer; oldnew []string}") },
+  { pkg := "strings", name := "genericReplacer", typeParams := [], underlying := (.struct [(.mk "root" (.named "strings" "trieNode" []) false ""), (.mk "tableSize" (.basic .int) false ""), (.mk "mapping" (.array 256 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{root strings.trieNode; tableSize int; mapping [256]byte}") },
+  { pkg := "strings", name := "trieNode", typeParams := [], underlying := (.struct [(.mk "value" (.basic .string) false ""), (.mk "priority" (.basic .int) false ""), (.mk "prefix" (.basic .string) false ""), (.mk "next" (.pointer (.named "strings" "trieNode" [])) false ""), (.mk "table" (.slice (.pointer (.named "strings" "trieNode" []))) false "")] "struct{value string; priority int; prefix string; next *strings.trieNode; table []*strings.trieNode}") },
+  { pkg := "strings", name := "appendSliceWriter", typeParams := [], underlying := (.slice (.alias "" "byte" [] (.basic .uint8))) },
+  { pkg := "strings", name := "stringWriter", typeParams := [], underlying := (.struct [(.mk "w" (.named "io" "Writer" []) false "")] "struct{w io.Writer}") },
+  { pkg := "io", name := "StringWriter", typeParams := [], underlying := (.interface [(.mk "WriteString" "" (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "strings", name := "stringFinder", typeParams := [], underlying := (.struct [(.mk "pattern" (.basic .string) false ""), (.mk "badCharSkip" (.array 256 (.basic .int)) false ""), (.mk "goodSuffixSkip" (.slice (.basic .int)) false "")] "struct{pattern string; badCharSkip [256]int; goodSuffixSkip []int}") },
+  { pkg := "strings", name := "singleStringReplacer", typeParams := [], underlying := (.struct [(.mk "finder" (.pointer (.named "strings" "stringFinder" [])) false ""), (.mk "value" (.basic .string) false "")] "struct{finder *strings.stringFinder; value string}") },
+  { pkg := "strings", name := "byteReplacer", typeParams := [], underlying := (.array 256 (.alias "" "byte" [] (.basic .uint8))) },
+  { pkg := "strings", name := "byteStringReplacer", typeParams := [], underlying := (.struct [(.mk "replacements" (.array 256 (.slice (.alias "" "byte" [] (.basic .uint8)))) false ""), (.mk "toReplace" (.slice (.basic .string)) false "")] "struct{replacements [256][]byte; toReplace []string}") },
+  { pkg := "strings", name := "asciiSet", typeParams := [], underlying := (.array 8 (.basic .uint32)) },
+  { pkg := "unicode", name := "SpecialCase", typeParams := [], underlying := (.slice (.named "unicode" "CaseRange" [])) },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "unicode", name := "CaseRange", typeParams := [], underlying := (.struct [(.mk "Lo" (.basic .uint32) false ""), (.mk "Hi" (.basic .uint32) false ""), (.mk "Delta" (.named "unicode" "d" []) false "")] "struct{Lo uint32; Hi uint32; Delta unicode.d}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "unicode", name := "d", typeParams := [], underlying := (.array 3 (.alias "" "rune" [] (.basic .int32))) }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "asciiSpace", ty := (.array 256 (.basic .uint8)), blankName := "_@strings.go:377" }], rhs := (.compositeLit true [(.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (9)) }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (1)) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (10)) }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (1)) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (11)) }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (1)) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (12)) }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (1)) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (13)) }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (1)) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (32)) }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (1)) }))] { ty := (.array 256 (.basic .uint8)), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["Builder", "Builder.*", "asciiSpace", "Compare", "HasPrefix", "HasSuffix", "Join", "maxInt", "TrimPrefix", "TrimSuffix", "NewReplacer", "LastIndex", "IndexByte", "Cut", "TrimLeft", "trimLeftByte", "trimLeftASCII", "makeASCIISet", "asciiSet.contains", "Index", "IndexAny", "IndexRune", "Count", "Contains", "ContainsAny", "Split", "EqualFold"], imports := ["!*", "internal/stringslite", "sync", "io", "internal/bytealg", "unicode/utf8", "unicode", "internal/gomodel"], trusted := [], skip := [], extraTranslated := ["Reader", "Replacer", "replacer", "trieNode", "genericReplacer", "appendSliceWriter", "stringWriter", "singleStringReplacer", "byteReplacer", "byteStringReplacer", "stringFinder", "span", "asciiSet"], bootstrap := none }
 
 def pkg : Package where
   path := "strings"
@@ -936,5 +2041,8 @@ def pkg : Package where
   imports := [{ path := "internal/gomodel", name := "gomodel" }, { path := "internal/abi", name := "abi" }, { path := "internal/bytealg", name := "bytealg" }, { path := "unicode/utf8", name := "utf8" }, { path := "unsafe", name := "unsafe" }, { path := "internal/stringslite", name := "stringslite" }, { path := "iter", name := "iter" }, { path := "unicode", name := "unicode" }, { path := "errors", name := "errors" }, { path := "io", name := "io" }, { path := "sync", name := "sync" }, { path := "math/bits", name := "bits" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131, decl132]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.strings

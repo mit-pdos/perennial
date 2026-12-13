@@ -23,10 +23,18 @@ def decl0 : Decl :=
   variadic := false
   results := []
   body := (some [])
-  pos := "helpers.go:3:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "helpers.go:3:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics/helpers"
@@ -34,5 +42,8 @@ def pkg : Package where
   imports := []
   decls := [decl0]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.helpers

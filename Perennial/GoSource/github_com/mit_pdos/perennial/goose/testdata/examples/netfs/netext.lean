@@ -14,10 +14,34 @@ namespace Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.exampl
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): send" "netext.go:20:1")
+  (.func {
+  name := "send"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "to", ty := (.basic .string) }, { name := "data", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "send sends data to the node with address to."
+  pos := "netext.go:20:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): recv" "netext.go:26:1")
+  (.func {
+  name := "recv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "recv waits for a message sent to this node, and returns its sender's address\nand its data."
+  pos := "netext.go:26:6" })
 
 def decl2 : Decl :=
   (.func {
@@ -25,12 +49,15 @@ def decl2 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "to", ty := (.basic .string) }, { name := "data", ty := (.slice (.basic .uint8)) }]
+  params := [{ name := "to", ty := (.basic .string) }, { name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   variadic := false
   results := []
   body := (some [
-(.expr (.call (.ident "send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.basic .string)] false []), mode := .value }) [(.ident "to" (.localVar false 0) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "data" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "netext.go:32:1" })
+(.expr (.call (.ident "send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.basic .string)] false []), mode := .value }) [(.ident "to" (.localVar false 0) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "data" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  localTypes := []
+  hasBody := true
+  doc := "Send sends data to the node with address to. The network may deliver the\nmessage any number of times, in any order, or never."
+  pos := "netext.go:32:6" })
 
 def decl3 : Decl :=
   (.func {
@@ -40,14 +67,22 @@ def decl3 : Decl :=
   typeParams := []
   params := []
   variadic := false
-  results := [{ name := "from", ty := (.basic .string) }, { name := "data", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "from", ty := (.basic .string) }, { name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
 (.define [(.ident "from" (.localVar false 2) { ty := (.basic .string), mode := .novalue }), (.ident "s" (.localVar true 3) { ty := (.basic .string), mode := .novalue })] [(.call (.ident "recv" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [] false [(.basic .string), (.basic .string)]), mode := .value }) [] false { ty := (.tuple [(.basic .string), (.basic .string)]), mode := .value })]),
-(.ret [(.ident "from" (.localVar false 2) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.ident "s" (.localVar false 3) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })])])
-  pos := "netext.go:38:1" })
+(.ret [(.ident "from" (.localVar false 2) { ty := (.basic .string), mode := .variable }), (.call (.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }) [(.ident "s" (.localVar false 3) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "Recv waits for a message sent to this node, and returns its sender's address\nand its data."
+  pos := "netext.go:38:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["Send", "Recv"], imports := ["*"], trusted := ["send", "recv"], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext"
@@ -55,5 +90,8 @@ def pkg : Package where
   imports := []
   decls := [decl0, decl1, decl2, decl3]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.netfs.netext

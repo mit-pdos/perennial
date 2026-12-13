@@ -14,469 +14,1997 @@ namespace Perennial.GoSource.internal.poll
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "var declaration" "copy_file_range_linux.go:13:1")
+  (.vars [{ names := [{ name := "supportCopyFileRange", ty := (.func [] false [(.basic .bool)]), blankName := "_@copy_file_range_linux.go:13" }], hasValues := true, source := "var supportCopyFileRange = sync.OnceValue(func() bool { return unix.KernelVersionGE(5, 3) })", declaresTypes := false }])
 
 def decl1 : Decl :=
-  (.unsupported "const declaration" "copy_file_range_linux.go:26:1")
+  (.consts [{ names := [{ name := "maxCopyFileRangeRound", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147479552)) } }], comment := "" }])
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): handleCopyFileRangeErr" "copy_file_range_linux.go:28:1")
+  (.func {
+  name := "handleCopyFileRangeErr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "err", ty := (.named "" "error" []) }, { name := "copied", ty := (.basic .int64) }, { name := "written", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "copy_file_range_linux.go:28:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): CopyFileRange" "copy_file_range_unix.go:13:1")
+  (.func {
+  name := "CopyFileRange"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dst", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "src", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "remain", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "written", ty := (.basic .int64) }, { name := "handled", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CopyFileRange copies at most remain bytes of data from src to dst, using\nthe copy_file_range system call. dst and src must refer to regular files."
+  pos := "copy_file_range_unix.go:13:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): copyFileRange" "copy_file_range_unix.go:35:1")
+  (.func {
+  name := "copyFileRange"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dst", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "src", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "max", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "written", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "copyFileRange performs one round of copy_file_range(2)."
+  pos := "copy_file_range_unix.go:35:6" })
 
 def decl5 : Decl :=
-  (.unsupported "var declaration" "errno_unix.go:13:1")
+  (.vars [{ names := [{ name := "errEAGAIN", ty := (.named "" "error" []), blankName := "_@errno_unix.go:14" }], hasValues := true, source := "var errEAGAIN error = syscall.EAGAIN", declaresTypes := false }, { names := [{ name := "errEINVAL", ty := (.named "" "error" []), blankName := "_@errno_unix.go:15" }], hasValues := true, source := "var errEINVAL error = syscall.EINVAL", declaresTypes := false }, { names := [{ name := "errENOENT", ty := (.named "" "error" []), blankName := "_@errno_unix.go:16" }], hasValues := true, source := "var errENOENT error = syscall.ENOENT", declaresTypes := false }])
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): errnoErr" "errno_unix.go:21:1")
+  (.func {
+  name := "errnoErr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "e", ty := (.named "syscall" "Errno" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "errnoErr returns common boxed Errno values, to prevent\nallocations at runtime."
+  pos := "errno_unix.go:21:6" })
 
 def decl7 : Decl :=
-  (.unsupported "type declaration" "fd.go:18:1")
+  (.types [{ name := "errNetClosing", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "errNetClosing", origin := "errNetClosing.Error" }, { name := "Temporary", id := "Temporary", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "errNetClosing", origin := "errNetClosing.Temporary" }, { name := "Timeout", id := "Timeout", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "errNetClosing", origin := "errNetClosing.Timeout" }], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "errNetClosing", origin := "errNetClosing.Error" }, { name := "Temporary", id := "Temporary", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "errNetClosing", origin := "errNetClosing.Temporary" }, { name := "Timeout", id := "Timeout", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "errNetClosing", origin := "errNetClosing.Timeout" }], pos := "fd.go:18:6" }])
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): Error" "fd.go:24:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "e", ty := (.named "internal/poll" "errNetClosing" []), typeName := "errNetClosing" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Error returns the error message for ErrNetClosing.\nKeep this string consistent because of issue #4373:\nsince historically programs have not been able to detect\nthis error, they look for the string."
+  pos := "fd.go:24:24" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): Timeout" "fd.go:26:1")
+  (.func {
+  name := "Timeout"
+  recv := (some { name := "e", ty := (.named "internal/poll" "errNetClosing" []), typeName := "errNetClosing" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd.go:26:24" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): Temporary" "fd.go:27:1")
+  (.func {
+  name := "Temporary"
+  recv := (some { name := "e", ty := (.named "internal/poll" "errNetClosing" []), typeName := "errNetClosing" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd.go:27:24" })
 
 def decl11 : Decl :=
-  (.unsupported "var declaration" "fd.go:31:1")
+  (.vars [{ names := [{ name := "ErrNetClosing", ty := (.named "internal/poll" "errNetClosing" []), blankName := "_@fd.go:31" }], hasValues := true, source := "var ErrNetClosing = errNetClosing{}", declaresTypes := false }])
 
 def decl12 : Decl :=
-  (.unsupported "var declaration" "fd.go:35:1")
+  (.vars [{ names := [{ name := "ErrFileClosing", ty := (.named "" "error" []), blankName := "_@fd.go:35" }], hasValues := true, source := "var ErrFileClosing = errors.New(\"use of closed file\")", declaresTypes := false }])
 
 def decl13 : Decl :=
-  (.unsupported "var declaration" "fd.go:39:1")
+  (.vars [{ names := [{ name := "ErrNoDeadline", ty := (.named "" "error" []), blankName := "_@fd.go:39" }], hasValues := true, source := "var ErrNoDeadline = errors.New(\"file type does not support deadline\")", declaresTypes := false }])
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): errClosing" "fd.go:42:1")
+  (.func {
+  name := "errClosing"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "isFile", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Return the appropriate closing error based on isFile."
+  pos := "fd.go:42:6" })
 
 def decl15 : Decl :=
-  (.unsupported "var declaration" "fd.go:51:1")
+  (.vars [{ names := [{ name := "ErrDeadlineExceeded", ty := (.named "" "error" []), blankName := "_@fd.go:51" }], hasValues := true, source := "var ErrDeadlineExceeded error = &DeadlineExceededError{}", declaresTypes := false }])
 
 def decl16 : Decl :=
-  (.unsupported "type declaration" "fd.go:54:1")
+  (.types [{ name := "DeadlineExceededError", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "DeadlineExceededError", origin := "DeadlineExceededError.Error" }, { name := "Temporary", id := "Temporary", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "DeadlineExceededError", origin := "DeadlineExceededError.Temporary" }, { name := "Timeout", id := "Timeout", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "DeadlineExceededError", origin := "DeadlineExceededError.Timeout" }], pos := "fd.go:54:6" }])
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): Error" "fd.go:60:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "e", ty := (.pointer (.named "internal/poll" "DeadlineExceededError" [])), typeName := "DeadlineExceededError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Implement the net.Error interface.\nThe string is \"i/o timeout\" because that is what was returned\nby earlier Go versions. Changing it may break programs that\nmatch on error strings."
+  pos := "fd.go:60:33" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): Timeout" "fd.go:61:1")
+  (.func {
+  name := "Timeout"
+  recv := (some { name := "e", ty := (.pointer (.named "internal/poll" "DeadlineExceededError" [])), typeName := "DeadlineExceededError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd.go:61:33" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): Temporary" "fd.go:62:1")
+  (.func {
+  name := "Temporary"
+  recv := (some { name := "e", ty := (.pointer (.named "internal/poll" "DeadlineExceededError" [])), typeName := "DeadlineExceededError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd.go:62:33" })
 
 def decl20 : Decl :=
-  (.unsupported "var declaration" "fd.go:66:1")
+  (.vars [{ names := [{ name := "ErrNotPollable", ty := (.named "" "error" []), blankName := "_@fd.go:66" }], hasValues := true, source := "var ErrNotPollable = errors.New(\"not pollable\")", declaresTypes := false }])
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): consume" "fd.go:69:1")
+  (.func {
+  name := "consume"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.pointer (.slice (.slice (.alias "" "byte" [] (.basic .uint8))))) }, { name := "n", ty := (.basic .int64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "consume removes data from a slice of byte slices, for writev."
+  pos := "fd.go:69:6" })
 
 def decl22 : Decl :=
-  (.unsupported "var declaration" "fd.go:83:1")
+  (.vars [{ names := [{ name := "TestHookDidWritev", ty := (.func [(.basic .int)] false []), blankName := "_@fd.go:83" }], hasValues := true, source := "var TestHookDidWritev = func(wrote int) {}", declaresTypes := false }])
 
 def decl23 : Decl :=
-  (.unsupported "type declaration" "fd.go:94:1")
+  (.types [{ name := "String", isAlias := false, typeParams := [], defn := (.basic .string), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "fd.go:94:6" }])
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): Fsync" "fd_fsync_posix.go:12:1")
+  (.func {
+  name := "Fsync"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fsync wraps syscall.Fsync."
+  pos := "fd_fsync_posix.go:12:15" })
 
 def decl25 : Decl :=
-  (.unsupported "type declaration" "fd_mutex.go:12:1")
+  (.types [{ name := "fdMutex", isAlias := false, typeParams := [], defn := (.struct [(.mk "state" (.basic .uint64) false ""), (.mk "rsema" (.basic .uint32) false ""), (.mk "wsema" (.basic .uint32) false "")] "struct{state uint64; rsema uint32; wsema uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "decref", id := "internal/poll.decref", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "fdMutex", origin := "fdMutex.decref" }, { name := "incref", id := "internal/poll.incref", index := [0], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "fdMutex", origin := "fdMutex.incref" }, { name := "increfAndClose", id := "internal/poll.increfAndClose", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "fdMutex", origin := "fdMutex.increfAndClose" }, { name := "rwlock", id := "internal/poll.rwlock", index := [3], sig := (.func [(.basic .bool)] false [(.basic .bool)]), recvPtr := true, recvName := "fdMutex", origin := "fdMutex.rwlock" }, { name := "rwunlock", id := "internal/poll.rwunlock", index := [4], sig := (.func [(.basic .bool)] false [(.basic .bool)]), recvPtr := true, recvName := "fdMutex", origin := "fdMutex.rwunlock" }], pos := "fd_mutex.go:12:6" }])
 
 def decl26 : Decl :=
-  (.unsupported "const declaration" "fd_mutex.go:25:1")
+  (.consts [{ names := [{ name := "mutexClosed", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "mutexRLock", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "mutexWLock", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "mutexRef", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "mutexRefMask", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8388600)) } }], comment := "" }, { names := [{ name := "mutexRWait", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8388608)) } }], comment := "" }, { names := [{ name := "mutexRMask", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8796084633600)) } }], comment := "" }, { names := [{ name := "mutexWWait", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8796093022208)) } }], comment := "" }, { names := [{ name := "mutexWMask", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223363240761753600)) } }], comment := "" }])
 
 def decl27 : Decl :=
-  (.unsupported "const declaration" "fd_mutex.go:37:1")
+  (.consts [{ names := [{ name := "overflowMsg", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [116, 111, 111, 32, 109, 97, 110, 121, 32, 99, 111, 110, 99, 117, 114, 114, 101, 110, 116, 32, 111, 112, 101, 114, 97, 116, 105, 111, 110, 115, 32, 111, 110, 32, 97, 32, 115, 105, 110, 103, 108, 101, 32, 102, 105, 108, 101, 32, 111, 114, 32, 115, 111, 99, 107, 101, 116, 32, 40, 109, 97, 120, 32, 49, 48, 52, 56, 53, 55, 53, 41]) } }], comment := "" }])
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): incref" "fd_mutex.go:53:1")
+  (.func {
+  name := "incref"
+  recv := (some { name := "mu", ty := (.pointer (.named "internal/poll" "fdMutex" [])), typeName := "fdMutex" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "incref adds a reference to mu.\nIt reports whether mu is available for reading or writing."
+  pos := "fd_mutex.go:53:20" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): increfAndClose" "fd_mutex.go:71:1")
+  (.func {
+  name := "increfAndClose"
+  recv := (some { name := "mu", ty := (.pointer (.named "internal/poll" "fdMutex" [])), typeName := "fdMutex" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "increfAndClose sets the state of mu to closed.\nIt returns false if the file was already closed."
+  pos := "fd_mutex.go:71:20" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): decref" "fd_mutex.go:102:1")
+  (.func {
+  name := "decref"
+  recv := (some { name := "mu", ty := (.pointer (.named "internal/poll" "fdMutex" [])), typeName := "fdMutex" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "decref removes a reference from mu.\nIt reports whether there is no remaining reference."
+  pos := "fd_mutex.go:102:20" })
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): rwlock" "fd_mutex.go:117:1")
+  (.func {
+  name := "rwlock"
+  recv := (some { name := "mu", ty := (.pointer (.named "internal/poll" "fdMutex" [])), typeName := "fdMutex" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "read", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "lock adds a reference to mu and locks mu.\nIt reports whether mu is available for reading or writing."
+  pos := "fd_mutex.go:117:20" })
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): rwunlock" "fd_mutex.go:162:1")
+  (.func {
+  name := "rwunlock"
+  recv := (some { name := "mu", ty := (.pointer (.named "internal/poll" "fdMutex" [])), typeName := "fdMutex" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "read", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "unlock removes a reference from mu and unlocks mu.\nIt reports whether there is no remaining reference."
+  pos := "fd_mutex.go:162:20" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): runtime_Semacquire" "fd_mutex.go:196:1")
+  (.func {
+  name := "runtime_Semacquire"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "sema", ty := (.pointer (.basic .uint32)) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Implemented in runtime package."
+  pos := "fd_mutex.go:196:6" })
 
 def decl34 : Decl :=
-  (.unsupported "not translated (goose config): runtime_Semrelease" "fd_mutex.go:197:1")
+  (.func {
+  name := "runtime_Semrelease"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "sema", ty := (.pointer (.basic .uint32)) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "fd_mutex.go:197:6" })
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): incref" "fd_mutex.go:201:1")
+  (.func {
+  name := "incref"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "incref adds a reference to fd.\nIt returns an error when fd cannot be used."
+  pos := "fd_mutex.go:201:15" })
 
 def decl36 : Decl :=
-  (.unsupported "not translated (goose config): decref" "fd_mutex.go:211:1")
+  (.func {
+  name := "decref"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "decref removes a reference from fd.\nIt also closes fd when the state of fd is set to closed and there\nis no remaining reference."
+  pos := "fd_mutex.go:211:15" })
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): readLock" "fd_mutex.go:220:1")
+  (.func {
+  name := "readLock"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "readLock adds a reference to fd and locks fd for reading.\nIt returns an error when fd cannot be used for reading."
+  pos := "fd_mutex.go:220:15" })
 
 def decl38 : Decl :=
-  (.unsupported "not translated (goose config): readUnlock" "fd_mutex.go:230:1")
+  (.func {
+  name := "readUnlock"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "readUnlock removes a reference from fd and unlocks fd for reading.\nIt also closes fd when the state of fd is set to closed and there\nis no remaining reference."
+  pos := "fd_mutex.go:230:15" })
 
 def decl39 : Decl :=
-  (.unsupported "not translated (goose config): writeLock" "fd_mutex.go:238:1")
+  (.func {
+  name := "writeLock"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "writeLock adds a reference to fd and locks fd for writing.\nIt returns an error when fd cannot be used for writing."
+  pos := "fd_mutex.go:238:15" })
 
 def decl40 : Decl :=
-  (.unsupported "not translated (goose config): writeUnlock" "fd_mutex.go:248:1")
+  (.func {
+  name := "writeUnlock"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "writeUnlock removes a reference from fd and unlocks fd for writing.\nIt also closes fd when the state of fd is set to closed and there\nis no remaining reference."
+  pos := "fd_mutex.go:248:15" })
 
 def decl41 : Decl :=
-  (.unsupported "not translated (goose config): readWriteLock" "fd_mutex.go:256:1")
+  (.func {
+  name := "readWriteLock"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "readWriteLock adds a reference to fd and locks fd for reading and writing.\nIt returns an error when fd cannot be used for reading and writing."
+  pos := "fd_mutex.go:256:15" })
 
 def decl42 : Decl :=
-  (.unsupported "not translated (goose config): readWriteUnlock" "fd_mutex.go:266:1")
+  (.func {
+  name := "readWriteUnlock"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "readWriteUnlock removes a reference from fd and unlocks fd for reading and writing.\nIt also closes fd when the state of fd is set to closed and there\nis no remaining reference."
+  pos := "fd_mutex.go:266:15" })
 
 def decl43 : Decl :=
-  (.unsupported "not translated (goose config): closing" "fd_mutex.go:274:1")
+  (.func {
+  name := "closing"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "closing returns true if fd is closing."
+  pos := "fd_mutex.go:274:15" })
 
 def decl44 : Decl :=
-  (.unsupported "not translated (goose config): runtimeNano" "fd_poll_runtime.go:20:1")
+  (.func {
+  name := "runtimeNano"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "runtimeNano returns the current value of the runtime clock in nanoseconds."
+  pos := "fd_poll_runtime.go:20:6" })
 
 def decl45 : Decl :=
-  (.unsupported "not translated (goose config): runtime_pollServerInit" "fd_poll_runtime.go:22:1")
+  (.func {
+  name := "runtime_pollServerInit"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "fd_poll_runtime.go:22:6" })
 
 def decl46 : Decl :=
-  (.unsupported "not translated (goose config): runtime_pollOpen" "fd_poll_runtime.go:23:1")
+  (.func {
+  name := "runtime_pollOpen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }, { name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "fd_poll_runtime.go:23:6" })
 
 def decl47 : Decl :=
-  (.unsupported "not translated (goose config): runtime_pollClose" "fd_poll_runtime.go:24:1")
+  (.func {
+  name := "runtime_pollClose"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ctx", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "fd_poll_runtime.go:24:6" })
 
 def decl48 : Decl :=
-  (.unsupported "not translated (goose config): runtime_pollWait" "fd_poll_runtime.go:25:1")
+  (.func {
+  name := "runtime_pollWait"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ctx", ty := (.basic .uintptr) }, { name := "mode", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "fd_poll_runtime.go:25:6" })
 
 def decl49 : Decl :=
-  (.unsupported "not translated (goose config): runtime_pollWaitCanceled" "fd_poll_runtime.go:26:1")
+  (.func {
+  name := "runtime_pollWaitCanceled"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ctx", ty := (.basic .uintptr) }, { name := "mode", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "fd_poll_runtime.go:26:6" })
 
 def decl50 : Decl :=
-  (.unsupported "not translated (goose config): runtime_pollReset" "fd_poll_runtime.go:27:1")
+  (.func {
+  name := "runtime_pollReset"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ctx", ty := (.basic .uintptr) }, { name := "mode", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "fd_poll_runtime.go:27:6" })
 
 def decl51 : Decl :=
-  (.unsupported "not translated (goose config): runtime_pollSetDeadline" "fd_poll_runtime.go:28:1")
+  (.func {
+  name := "runtime_pollSetDeadline"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ctx", ty := (.basic .uintptr) }, { name := "d", ty := (.basic .int64) }, { name := "mode", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "fd_poll_runtime.go:28:6" })
 
 def decl52 : Decl :=
-  (.unsupported "not translated (goose config): runtime_pollUnblock" "fd_poll_runtime.go:29:1")
+  (.func {
+  name := "runtime_pollUnblock"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ctx", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "fd_poll_runtime.go:29:6" })
 
 def decl53 : Decl :=
-  (.unsupported "not translated (goose config): runtime_isPollServerDescriptor" "fd_poll_runtime.go:30:1")
+  (.func {
+  name := "runtime_isPollServerDescriptor"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "fd_poll_runtime.go:30:6" })
 
 def decl54 : Decl :=
-  (.unsupported "type declaration" "fd_poll_runtime.go:32:1")
+  (.types [{ name := "pollDesc", isAlias := false, typeParams := [], defn := (.struct [(.mk "runtimeCtx" (.basic .uintptr) false "")] "struct{runtimeCtx uintptr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "close", id := "internal/poll.close", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "pollDesc", origin := "pollDesc.close" }, { name := "evict", id := "internal/poll.evict", index := [2], sig := (.func [] false []), recvPtr := true, recvName := "pollDesc", origin := "pollDesc.evict" }, { name := "init", id := "internal/poll.init", index := [0], sig := (.func [(.pointer (.named "internal/poll" "FD" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "pollDesc", origin := "pollDesc.init" }, { name := "pollable", id := "internal/poll.pollable", index := [10], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "pollDesc", origin := "pollDesc.pollable" }, { name := "prepare", id := "internal/poll.prepare", index := [3], sig := (.func [(.basic .int), (.basic .bool)] false [(.named "" "error" [])]), recvPtr := true, recvName := "pollDesc", origin := "pollDesc.prepare" }, { name := "prepareRead", id := "internal/poll.prepareRead", index := [4], sig := (.func [(.basic .bool)] false [(.named "" "error" [])]), recvPtr := true, recvName := "pollDesc", origin := "pollDesc.prepareRead" }, { name := "prepareWrite", id := "internal/poll.prepareWrite", index := [5], sig := (.func [(.basic .bool)] false [(.named "" "error" [])]), recvPtr := true, recvName := "pollDesc", origin := "pollDesc.prepareWrite" }, { name := "wait", id := "internal/poll.wait", index := [6], sig := (.func [(.basic .int), (.basic .bool)] false [(.named "" "error" [])]), recvPtr := true, recvName := "pollDesc", origin := "pollDesc.wait" }, { name := "waitCanceled", id := "internal/poll.waitCanceled", index := [9], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "pollDesc", origin := "pollDesc.waitCanceled" }, { name := "waitRead", id := "internal/poll.waitRead", index := [7], sig := (.func [(.basic .bool)] false [(.named "" "error" [])]), recvPtr := true, recvName := "pollDesc", origin := "pollDesc.waitRead" }, { name := "waitWrite", id := "internal/poll.waitWrite", index := [8], sig := (.func [(.basic .bool)] false [(.named "" "error" [])]), recvPtr := true, recvName := "pollDesc", origin := "pollDesc.waitWrite" }], pos := "fd_poll_runtime.go:32:6" }])
 
 def decl55 : Decl :=
-  (.unsupported "var declaration" "fd_poll_runtime.go:36:1")
+  (.vars [{ names := [{ name := "serverInit", ty := (.named "sync" "Once" []), blankName := "_@fd_poll_runtime.go:36" }], hasValues := false, source := "var serverInit sync.Once", declaresTypes := false }])
 
 def decl56 : Decl :=
-  (.unsupported "not translated (goose config): init" "fd_poll_runtime.go:38:1")
+  (.func {
+  name := "init"
+  recv := (some { name := "pd", ty := (.pointer (.named "internal/poll" "pollDesc" [])), typeName := "pollDesc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:38:21" })
 
 def decl57 : Decl :=
-  (.unsupported "not translated (goose config): close" "fd_poll_runtime.go:48:1")
+  (.func {
+  name := "close"
+  recv := (some { name := "pd", ty := (.pointer (.named "internal/poll" "pollDesc" [])), typeName := "pollDesc" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:48:21" })
 
 def decl58 : Decl :=
-  (.unsupported "not translated (goose config): evict" "fd_poll_runtime.go:57:1")
+  (.func {
+  name := "evict"
+  recv := (some { name := "pd", ty := (.pointer (.named "internal/poll" "pollDesc" [])), typeName := "pollDesc" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Evict evicts fd from the pending list, unblocking any I/O running on fd."
+  pos := "fd_poll_runtime.go:57:21" })
 
 def decl59 : Decl :=
-  (.unsupported "not translated (goose config): prepare" "fd_poll_runtime.go:64:1")
+  (.func {
+  name := "prepare"
+  recv := (some { name := "pd", ty := (.pointer (.named "internal/poll" "pollDesc" [])), typeName := "pollDesc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "mode", ty := (.basic .int) }, { name := "isFile", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:64:21" })
 
 def decl60 : Decl :=
-  (.unsupported "not translated (goose config): prepareRead" "fd_poll_runtime.go:72:1")
+  (.func {
+  name := "prepareRead"
+  recv := (some { name := "pd", ty := (.pointer (.named "internal/poll" "pollDesc" [])), typeName := "pollDesc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "isFile", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:72:21" })
 
 def decl61 : Decl :=
-  (.unsupported "not translated (goose config): prepareWrite" "fd_poll_runtime.go:76:1")
+  (.func {
+  name := "prepareWrite"
+  recv := (some { name := "pd", ty := (.pointer (.named "internal/poll" "pollDesc" [])), typeName := "pollDesc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "isFile", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:76:21" })
 
 def decl62 : Decl :=
-  (.unsupported "not translated (goose config): wait" "fd_poll_runtime.go:80:1")
+  (.func {
+  name := "wait"
+  recv := (some { name := "pd", ty := (.pointer (.named "internal/poll" "pollDesc" [])), typeName := "pollDesc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "mode", ty := (.basic .int) }, { name := "isFile", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:80:21" })
 
 def decl63 : Decl :=
-  (.unsupported "not translated (goose config): waitRead" "fd_poll_runtime.go:88:1")
+  (.func {
+  name := "waitRead"
+  recv := (some { name := "pd", ty := (.pointer (.named "internal/poll" "pollDesc" [])), typeName := "pollDesc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "isFile", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:88:21" })
 
 def decl64 : Decl :=
-  (.unsupported "not translated (goose config): waitWrite" "fd_poll_runtime.go:92:1")
+  (.func {
+  name := "waitWrite"
+  recv := (some { name := "pd", ty := (.pointer (.named "internal/poll" "pollDesc" [])), typeName := "pollDesc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "isFile", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:92:21" })
 
 def decl65 : Decl :=
-  (.unsupported "not translated (goose config): waitCanceled" "fd_poll_runtime.go:96:1")
+  (.func {
+  name := "waitCanceled"
+  recv := (some { name := "pd", ty := (.pointer (.named "internal/poll" "pollDesc" [])), typeName := "pollDesc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "mode", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:96:21" })
 
 def decl66 : Decl :=
-  (.unsupported "not translated (goose config): pollable" "fd_poll_runtime.go:103:1")
+  (.func {
+  name := "pollable"
+  recv := (some { name := "pd", ty := (.pointer (.named "internal/poll" "pollDesc" [])), typeName := "pollDesc" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:103:21" })
 
 def decl67 : Decl :=
-  (.unsupported "const declaration" "fd_poll_runtime.go:109:1")
+  (.consts [{ names := [{ name := "pollNoError", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "pollErrClosing", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "pollErrTimeout", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "pollErrNotPollable", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }])
 
 def decl68 : Decl :=
-  (.unsupported "not translated (goose config): convertErr" "fd_poll_runtime.go:116:1")
+  (.func {
+  name := "convertErr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "res", ty := (.basic .int) }, { name := "isFile", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:116:6" })
 
 def decl69 : Decl :=
-  (.unsupported "not translated (goose config): SetDeadline" "fd_poll_runtime.go:132:1")
+  (.func {
+  name := "SetDeadline"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetDeadline sets the read and write deadlines associated with fd."
+  pos := "fd_poll_runtime.go:132:15" })
 
 def decl70 : Decl :=
-  (.unsupported "not translated (goose config): SetReadDeadline" "fd_poll_runtime.go:137:1")
+  (.func {
+  name := "SetReadDeadline"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetReadDeadline sets the read deadline associated with fd."
+  pos := "fd_poll_runtime.go:137:15" })
 
 def decl71 : Decl :=
-  (.unsupported "not translated (goose config): SetWriteDeadline" "fd_poll_runtime.go:142:1")
+  (.func {
+  name := "SetWriteDeadline"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetWriteDeadline sets the write deadline associated with fd."
+  pos := "fd_poll_runtime.go:142:15" })
 
 def decl72 : Decl :=
-  (.unsupported "not translated (goose config): setDeadlineImpl" "fd_poll_runtime.go:146:1")
+  (.func {
+  name := "setDeadlineImpl"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "t", ty := (.named "time" "Time" []) }, { name := "mode", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_poll_runtime.go:146:6" })
 
 def decl73 : Decl :=
-  (.unsupported "not translated (goose config): IsPollDescriptor" "fd_poll_runtime.go:178:1")
+  (.func {
+  name := "IsPollDescriptor"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsPollDescriptor reports whether fd is the descriptor being used by the poller.\nThis is only used for testing.\n\nIsPollDescriptor should be an internal detail,\nbut widely used packages access it using linkname.\nNotable members of the hall of shame include:\n  - github.com/opencontainers/runc\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "fd_poll_runtime.go:178:6" })
 
 def decl74 : Decl :=
-  (.unsupported "not translated (goose config): eofError" "fd_posix.go:16:1")
+  (.func {
+  name := "eofError"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "eofError returns io.EOF when fd is available for reading end of\nfile."
+  pos := "fd_posix.go:16:15" })
 
 def decl75 : Decl :=
-  (.unsupported "not translated (goose config): Shutdown" "fd_posix.go:24:1")
+  (.func {
+  name := "Shutdown"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "how", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Shutdown wraps syscall.Shutdown."
+  pos := "fd_posix.go:24:15" })
 
 def decl76 : Decl :=
-  (.unsupported "not translated (goose config): Fchown" "fd_posix.go:33:1")
+  (.func {
+  name := "Fchown"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fchown wraps syscall.Fchown."
+  pos := "fd_posix.go:33:15" })
 
 def decl77 : Decl :=
-  (.unsupported "not translated (goose config): Ftruncate" "fd_posix.go:44:1")
+  (.func {
+  name := "Ftruncate"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "size", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Ftruncate wraps syscall.Ftruncate."
+  pos := "fd_posix.go:44:15" })
 
 def decl78 : Decl :=
-  (.unsupported "not translated (goose config): RawControl" "fd_posix.go:56:1")
+  (.func {
+  name := "RawControl"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [(.basic .uintptr)] false []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RawControl invokes the user-defined function f for a non-IO\noperation."
+  pos := "fd_posix.go:56:15" })
 
 def decl79 : Decl :=
-  (.unsupported "not translated (goose config): ignoringEINTR" "fd_posix.go:72:1")
+  (.func {
+  name := "ignoringEINTR"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fn", ty := (.func [] false [(.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ignoringEINTR makes a function call and repeats it if it returns\nan EINTR error. This appears to be required even though we install all\nsignal handlers with SA_RESTART: see #22838, #38033, #38836, #40846.\nAlso #20400 and #36644 are issues in which a signal handler is\ninstalled without setting SA_RESTART. None of these are the common case,\nbut there are enough of them that it seems that we can't avoid\nan EINTR loop."
+  pos := "fd_posix.go:72:6" })
 
 def decl80 : Decl :=
-  (.unsupported "not translated (goose config): ignoringEINTR2" "fd_posix.go:82:1")
+  (.func {
+  name := "ignoringEINTR2"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "fn", ty := (.func [] false [(.typeParam "T" 0), (.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.typeParam "T" 0) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ignoringEINTR2 is ignoringEINTR, but returning an additional value."
+  pos := "fd_posix.go:82:6" })
 
 def decl81 : Decl :=
-  (.unsupported "type declaration" "fd_unix.go:19:1")
+  (.types [{ name := "FD", isAlias := false, typeParams := [], defn := (.struct [(.mk "fdmu" (.named "internal/poll" "fdMutex" []) false ""), (.mk "Sysfd" (.basic .int) false ""), (.mk "SysFile" (.named "internal/poll" "SysFile" []) true ""), (.mk "pd" (.named "internal/poll" "pollDesc" []) false ""), (.mk "csema" (.basic .uint32) false ""), (.mk "isBlocking" (.basic .uint32) false ""), (.mk "IsStream" (.basic .bool) false ""), (.mk "ZeroReadIsEOF" (.basic .bool) false ""), (.mk "isFile" (.basic .bool) false "")] "struct{fdmu internal/poll.fdMutex; Sysfd int; internal/poll.SysFile; pd internal/poll.pollDesc; csema uint32; isBlocking uint32; IsStream bool; ZeroReadIsEOF bool; isFile bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Accept", id := "Accept", index := [38], sig := (.func [] false [(.basic .int), (.named "syscall" "Sockaddr" []), (.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Accept" }, { name := "Close", id := "Close", index := [20], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Close" }, { name := "Dup", id := "Dup", index := [41], sig := (.func [] false [(.basic .int), (.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Dup" }, { name := "Fchdir", id := "Fchdir", index := [46], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Fchdir" }, { name := "Fchmod", id := "Fchmod", index := [39], sig := (.func [(.basic .uint32)] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Fchmod" }, { name := "Fchown", id := "Fchown", index := [15], sig := (.func [(.basic .int), (.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Fchown" }, { name := "Fstat", id := "Fstat", index := [40], sig := (.func [(.pointer (.named "syscall" "Stat_t" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Fstat" }, { name := "Fstatat", id := "Fstatat", index := [49], sig := (.func [(.basic .string), (.pointer (.named "syscall" "Stat_t" [])), (.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Fstatat" }, { name := "Fsync", id := "Fsync", index := [0], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Fsync" }, { name := "Ftruncate", id := "Ftruncate", index := [16], sig := (.func [(.basic .int64)] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Ftruncate" }, { name := "GetsockoptInt", id := "GetsockoptInt", index := [53], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.GetsockoptInt" }, { name := "Init", id := "Init", index := [18], sig := (.func [(.basic .string), (.basic .bool)] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Init" }, { name := "Pread", id := "Pread", index := [23], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Pread" }, { name := "Pwrite", id := "Pwrite", index := [31], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Pwrite" }, { name := "RawControl", id := "RawControl", index := [17], sig := (.func [(.func [(.basic .uintptr)] false [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.RawControl" }, { name := "RawRead", id := "RawRead", index := [44], sig := (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.RawRead" }, { name := "RawWrite", id := "RawWrite", index := [45], sig := (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.RawWrite" }, { name := "Read", id := "Read", index := [22], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Read" }, { name := "ReadDirent", id := "ReadDirent", index := [47], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.ReadDirent" }, { name := "ReadFrom", id := "ReadFrom", index := [24], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "syscall" "Sockaddr" []), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.ReadFrom" }, { name := "ReadFromInet4", id := "ReadFromInet4", index := [25], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.pointer (.named "syscall" "SockaddrInet4" []))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.ReadFromInet4" }, { name := "ReadFromInet6", id := "ReadFromInet6", index := [26], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.pointer (.named "syscall" "SockaddrInet6" []))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.ReadFromInet6" }, { name := "ReadMsg", id := "ReadMsg", index := [27], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int)] false [(.basic .int), (.basic .int), (.basic .int), (.named "syscall" "Sockaddr" []), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.ReadMsg" }, { name := "ReadMsgInet4", id := "ReadMsgInet4", index := [28], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int), (.pointer (.named "syscall" "SockaddrInet4" []))] false [(.basic .int), (.basic .int), (.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.ReadMsgInet4" }, { name := "ReadMsgInet6", id := "ReadMsgInet6", index := [29], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int), (.pointer (.named "syscall" "SockaddrInet6" []))] false [(.basic .int), (.basic .int), (.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.ReadMsgInet6" }, { name := "Seek", id := "Seek", index := [48], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Seek" }, { name := "SetBlocking", id := "SetBlocking", index := [21], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.SetBlocking" }, { name := "SetDeadline", id := "SetDeadline", index := [10], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.SetDeadline" }, { name := "SetReadDeadline", id := "SetReadDeadline", index := [11], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.SetReadDeadline" }, { name := "SetWriteDeadline", id := "SetWriteDeadline", index := [12], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.SetWriteDeadline" }, { name := "SetsockoptByte", id := "SetsockoptByte", index := [55], sig := (.func [(.basic .int), (.basic .int), (.alias "" "byte" [] (.basic .uint8))] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.SetsockoptByte" }, { name := "SetsockoptIPMreq", id := "SetsockoptIPMreq", index := [56], sig := (.func [(.basic .int), (.basic .int), (.pointer (.named "syscall" "IPMreq" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.SetsockoptIPMreq" }, { name := "SetsockoptIPMreqn", id := "SetsockoptIPMreqn", index := [54], sig := (.func [(.basic .int), (.basic .int), (.pointer (.named "syscall" "IPMreqn" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.SetsockoptIPMreqn" }, { name := "SetsockoptIPv6Mreq", id := "SetsockoptIPv6Mreq", index := [57], sig := (.func [(.basic .int), (.basic .int), (.pointer (.named "syscall" "IPv6Mreq" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.SetsockoptIPv6Mreq" }, { name := "SetsockoptInet4Addr", id := "SetsockoptInet4Addr", index := [51], sig := (.func [(.basic .int), (.basic .int), (.array 4 (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.SetsockoptInet4Addr" }, { name := "SetsockoptInt", id := "SetsockoptInt", index := [50], sig := (.func [(.basic .int), (.basic .int), (.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.SetsockoptInt" }, { name := "SetsockoptLinger", id := "SetsockoptLinger", index := [52], sig := (.func [(.basic .int), (.basic .int), (.pointer (.named "syscall" "Linger" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.SetsockoptLinger" }, { name := "Shutdown", id := "Shutdown", index := [14], sig := (.func [(.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Shutdown" }, { name := "WaitWrite", id := "WaitWrite", index := [42], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.WaitWrite" }, { name := "Write", id := "Write", index := [30], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Write" }, { name := "WriteMsg", id := "WriteMsg", index := [35], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.named "syscall" "Sockaddr" [])] false [(.basic .int), (.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.WriteMsg" }, { name := "WriteMsgInet4", id := "WriteMsgInet4", index := [36], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.pointer (.named "syscall" "SockaddrInet4" []))] false [(.basic .int), (.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.WriteMsgInet4" }, { name := "WriteMsgInet6", id := "WriteMsgInet6", index := [37], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8))), (.pointer (.named "syscall" "SockaddrInet6" []))] false [(.basic .int), (.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.WriteMsgInet6" }, { name := "WriteOnce", id := "WriteOnce", index := [43], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.WriteOnce" }, { name := "WriteTo", id := "WriteTo", index := [34], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "syscall" "Sockaddr" [])] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.WriteTo" }, { name := "WriteToInet4", id := "WriteToInet4", index := [32], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.pointer (.named "syscall" "SockaddrInet4" []))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.WriteToInet4" }, { name := "WriteToInet6", id := "WriteToInet6", index := [33], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.pointer (.named "syscall" "SockaddrInet6" []))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.WriteToInet6" }, { name := "Writev", id := "Writev", index := [58], sig := (.func [(.pointer (.slice (.slice (.alias "" "byte" [] (.basic .uint8)))))] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.Writev" }, { name := "closing", id := "internal/poll.closing", index := [9], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "FD", origin := "FD.closing" }, { name := "decref", id := "internal/poll.decref", index := [2], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.decref" }, { name := "destroy", id := "internal/poll.destroy", index := [19], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.destroy" }, { name := "eofError", id := "internal/poll.eofError", index := [13], sig := (.func [(.basic .int), (.named "" "error" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.eofError" }, { name := "incref", id := "internal/poll.incref", index := [1], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.incref" }, { name := "init", id := "internal/poll.init", index := [2, 0], sig := (.func [] false []), recvPtr := true, recvName := "SysFile", origin := "SysFile.init" }, { name := "readLock", id := "internal/poll.readLock", index := [3], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.readLock" }, { name := "readUnlock", id := "internal/poll.readUnlock", index := [4], sig := (.func [] false []), recvPtr := true, recvName := "FD", origin := "FD.readUnlock" }, { name := "readWriteLock", id := "internal/poll.readWriteLock", index := [7], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.readWriteLock" }, { name := "readWriteUnlock", id := "internal/poll.readWriteUnlock", index := [8], sig := (.func [] false []), recvPtr := true, recvName := "FD", origin := "FD.readWriteUnlock" }, { name := "writeLock", id := "internal/poll.writeLock", index := [5], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "FD", origin := "FD.writeLock" }, { name := "writeUnlock", id := "internal/poll.writeUnlock", index := [6], sig := (.func [] false []), recvPtr := true, recvName := "FD", origin := "FD.writeUnlock" }], pos := "fd_unix.go:19:6" }])
 
 def decl82 : Decl :=
-  (.unsupported "not translated (goose config): Init" "fd_unix.go:55:1")
+  (.func {
+  name := "Init"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "net", ty := (.basic .string) }, { name := "pollable", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Init initializes the FD. The Sysfd field should already be set.\nThis can be called multiple times on a single FD.\nThe net argument is a network name from the net package (e.g., \"tcp\"),\nor \"file\".\nSet pollable to true if fd should be managed by runtime netpoll."
+  pos := "fd_unix.go:55:15" })
 
 def decl83 : Decl :=
-  (.unsupported "not translated (goose config): destroy" "fd_unix.go:77:1")
+  (.func {
+  name := "destroy"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Destroy closes the file descriptor. This is called when there are\nno remaining references."
+  pos := "fd_unix.go:77:15" })
 
 def decl84 : Decl :=
-  (.unsupported "not translated (goose config): Close" "fd_unix.go:91:1")
+  (.func {
+  name := "Close"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Close closes the FD. The underlying file descriptor is closed by the\ndestroy method when there are no remaining references."
+  pos := "fd_unix.go:91:15" })
 
 def decl85 : Decl :=
-  (.unsupported "not translated (goose config): SetBlocking" "fd_unix.go:121:1")
+  (.func {
+  name := "SetBlocking"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetBlocking puts the file into blocking mode."
+  pos := "fd_unix.go:121:15" })
 
 def decl86 : Decl :=
-  (.unsupported "const declaration" "fd_unix.go:138:1")
+  (.consts [{ names := [{ name := "maxRW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741824)) } }], comment := "" }])
 
 def decl87 : Decl :=
-  (.unsupported "not translated (goose config): Read" "fd_unix.go:141:1")
+  (.func {
+  name := "Read"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Read implements io.Reader."
+  pos := "fd_unix.go:141:15" })
 
 def decl88 : Decl :=
-  (.unsupported "not translated (goose config): Pread" "fd_unix.go:176:1")
+  (.func {
+  name := "Pread"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "off", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Pread wraps the pread system call."
+  pos := "fd_unix.go:176:15" })
 
 def decl89 : Decl :=
-  (.unsupported "not translated (goose config): ReadFrom" "fd_unix.go:198:1")
+  (.func {
+  name := "ReadFrom"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "syscall" "Sockaddr" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadFrom wraps the recvfrom network call."
+  pos := "fd_unix.go:198:15" })
 
 def decl90 : Decl :=
-  (.unsupported "not translated (goose config): ReadFromInet4" "fd_unix.go:225:1")
+  (.func {
+  name := "ReadFromInet4"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "from", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadFromInet4 wraps the recvfrom network call for IPv4."
+  pos := "fd_unix.go:225:15" })
 
 def decl91 : Decl :=
-  (.unsupported "not translated (goose config): ReadFromInet6" "fd_unix.go:252:1")
+  (.func {
+  name := "ReadFromInet6"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "from", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadFromInet6 wraps the recvfrom network call for IPv6."
+  pos := "fd_unix.go:252:15" })
 
 def decl92 : Decl :=
-  (.unsupported "not translated (goose config): ReadMsg" "fd_unix.go:279:1")
+  (.func {
+  name := "ReadMsg"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "syscall" "Sockaddr" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadMsg wraps the recvmsg network call."
+  pos := "fd_unix.go:279:15" })
 
 def decl93 : Decl :=
-  (.unsupported "not translated (goose config): ReadMsgInet4" "fd_unix.go:306:1")
+  (.func {
+  name := "ReadMsgInet4"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "sa4", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadMsgInet4 is ReadMsg, but specialized for syscall.SockaddrInet4."
+  pos := "fd_unix.go:306:15" })
 
 def decl94 : Decl :=
-  (.unsupported "not translated (goose config): ReadMsgInet6" "fd_unix.go:333:1")
+  (.func {
+  name := "ReadMsgInet6"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "sa6", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadMsgInet6 is ReadMsg, but specialized for syscall.SockaddrInet6."
+  pos := "fd_unix.go:333:15" })
 
 def decl95 : Decl :=
-  (.unsupported "not translated (goose config): Write" "fd_unix.go:360:1")
+  (.func {
+  name := "Write"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Write implements io.Writer."
+  pos := "fd_unix.go:360:15" })
 
 def decl96 : Decl :=
-  (.unsupported "not translated (goose config): Pwrite" "fd_unix.go:404:1")
+  (.func {
+  name := "Pwrite"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "off", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Pwrite wraps the pwrite system call."
+  pos := "fd_unix.go:404:15" })
 
 def decl97 : Decl :=
-  (.unsupported "not translated (goose config): WriteToInet4" "fd_unix.go:438:1")
+  (.func {
+  name := "WriteToInet4"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "sa", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteToInet4 wraps the sendto network call for IPv4 addresses."
+  pos := "fd_unix.go:438:15" })
 
 def decl98 : Decl :=
-  (.unsupported "not translated (goose config): WriteToInet6" "fd_unix.go:464:1")
+  (.func {
+  name := "WriteToInet6"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "sa", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteToInet6 wraps the sendto network call for IPv6 addresses."
+  pos := "fd_unix.go:464:15" })
 
 def decl99 : Decl :=
-  (.unsupported "not translated (goose config): WriteTo" "fd_unix.go:490:1")
+  (.func {
+  name := "WriteTo"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "sa", ty := (.named "syscall" "Sockaddr" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteTo wraps the sendto network call."
+  pos := "fd_unix.go:490:15" })
 
 def decl100 : Decl :=
-  (.unsupported "not translated (goose config): WriteMsg" "fd_unix.go:516:1")
+  (.func {
+  name := "WriteMsg"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "sa", ty := (.named "syscall" "Sockaddr" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteMsg wraps the sendmsg network call."
+  pos := "fd_unix.go:516:15" })
 
 def decl101 : Decl :=
-  (.unsupported "not translated (goose config): WriteMsgInet4" "fd_unix.go:542:1")
+  (.func {
+  name := "WriteMsgInet4"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "sa", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteMsgInet4 is WriteMsg specialized for syscall.SockaddrInet4."
+  pos := "fd_unix.go:542:15" })
 
 def decl102 : Decl :=
-  (.unsupported "not translated (goose config): WriteMsgInet6" "fd_unix.go:568:1")
+  (.func {
+  name := "WriteMsgInet6"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "sa", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteMsgInet6 is WriteMsg specialized for syscall.SockaddrInet6."
+  pos := "fd_unix.go:568:15" })
 
 def decl103 : Decl :=
-  (.unsupported "not translated (goose config): Accept" "fd_unix.go:594:1")
+  (.func {
+  name := "Accept"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "syscall" "Sockaddr" []) }, { name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Accept wraps the accept network call."
+  pos := "fd_unix.go:594:15" })
 
 def decl104 : Decl :=
-  (.unsupported "not translated (goose config): Fchmod" "fd_unix.go:628:1")
+  (.func {
+  name := "Fchmod"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fchmod wraps syscall.Fchmod."
+  pos := "fd_unix.go:628:15" })
 
 def decl105 : Decl :=
-  (.unsupported "not translated (goose config): Fstat" "fd_unix.go:639:1")
+  (.func {
+  name := "Fstat"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.pointer (.named "syscall" "Stat_t" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fstat wraps syscall.Fstat"
+  pos := "fd_unix.go:639:15" })
 
 def decl106 : Decl :=
-  (.unsupported "var declaration" "fd_unix.go:650:1")
+  (.vars [{ names := [{ name := "dupCloexecUnsupported", ty := (.named "sync/atomic" "Bool" []), blankName := "_@fd_unix.go:650" }], hasValues := false, source := "var dupCloexecUnsupported atomic.Bool", declaresTypes := false }])
 
 def decl107 : Decl :=
-  (.unsupported "not translated (goose config): DupCloseOnExec" "fd_unix.go:653:1")
+  (.func {
+  name := "DupCloseOnExec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "DupCloseOnExec dups fd and marks it close-on-exec."
+  pos := "fd_unix.go:653:6" })
 
 def decl108 : Decl :=
-  (.unsupported "not translated (goose config): Dup" "fd_unix.go:673:1")
+  (.func {
+  name := "Dup"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Dup duplicates the file descriptor."
+  pos := "fd_unix.go:673:15" })
 
 def decl109 : Decl :=
-  (.unsupported "not translated (goose config): WaitWrite" "fd_unix.go:684:1")
+  (.func {
+  name := "WaitWrite"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WaitWrite waits until data can be written to fd."
+  pos := "fd_unix.go:684:15" })
 
 def decl110 : Decl :=
-  (.unsupported "not translated (goose config): WriteOnce" "fd_unix.go:689:1")
+  (.func {
+  name := "WriteOnce"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteOnce is for testing only. It makes a single write call."
+  pos := "fd_unix.go:689:15" })
 
 def decl111 : Decl :=
-  (.unsupported "not translated (goose config): RawRead" "fd_unix.go:698:1")
+  (.func {
+  name := "RawRead"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [(.basic .uintptr)] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RawRead invokes the user-defined function f for a read operation."
+  pos := "fd_unix.go:698:15" })
 
 def decl112 : Decl :=
-  (.unsupported "not translated (goose config): RawWrite" "fd_unix.go:717:1")
+  (.func {
+  name := "RawWrite"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [(.basic .uintptr)] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RawWrite invokes the user-defined function f for a write operation."
+  pos := "fd_unix.go:717:15" })
 
 def decl113 : Decl :=
-  (.unsupported "not translated (goose config): ignoringEINTRIO" "fd_unix.go:736:1")
+  (.func {
+  name := "ignoringEINTRIO"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fn", ty := (.func [(.basic .int), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]) }, { name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ignoringEINTRIO is like ignoringEINTR, but just for IO calls."
+  pos := "fd_unix.go:736:6" })
 
 def decl114 : Decl :=
-  (.unsupported "type declaration" "fd_unixjs.go:11:1")
+  (.types [{ name := "SysFile", isAlias := false, typeParams := [], defn := (.struct [(.mk "iovecs" (.pointer (.slice (.named "syscall" "Iovec" []))) false "")] "struct{iovecs *[]syscall.Iovec}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "destroy", id := "internal/poll.destroy", index := [1], sig := (.func [(.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "SysFile", origin := "SysFile.destroy" }, { name := "init", id := "internal/poll.init", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "SysFile", origin := "SysFile.init" }], pos := "fd_unixjs.go:11:6" }])
 
 def decl115 : Decl :=
-  (.unsupported "not translated (goose config): init" "fd_unixjs.go:16:1")
+  (.func {
+  name := "init"
+  recv := (some { name := "s", ty := (.pointer (.named "internal/poll" "SysFile" [])), typeName := "SysFile" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_unixjs.go:16:19" })
 
 def decl116 : Decl :=
-  (.unsupported "not translated (goose config): destroy" "fd_unixjs.go:18:1")
+  (.func {
+  name := "destroy"
+  recv := (some { name := "s", ty := (.pointer (.named "internal/poll" "SysFile" [])), typeName := "SysFile" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_unixjs.go:18:19" })
 
 def decl117 : Decl :=
-  (.unsupported "not translated (goose config): dupCloseOnExecOld" "fd_unixjs.go:29:1")
+  (.func {
+  name := "dupCloseOnExecOld"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "dupCloseOnExecOld is the traditional way to dup an fd and\nset its O_CLOEXEC bit, using two system calls."
+  pos := "fd_unixjs.go:29:6" })
 
 def decl118 : Decl :=
-  (.unsupported "not translated (goose config): Fchdir" "fd_unixjs.go:41:1")
+  (.func {
+  name := "Fchdir"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fchdir wraps syscall.Fchdir."
+  pos := "fd_unixjs.go:41:15" })
 
 def decl119 : Decl :=
-  (.unsupported "not translated (goose config): ReadDirent" "fd_unixjs.go:52:1")
+  (.func {
+  name := "ReadDirent"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadDirent wraps syscall.ReadDirent.\nWe treat this like an ordinary system call rather than a call\nthat tries to fill the buffer."
+  pos := "fd_unixjs.go:52:15" })
 
 def decl120 : Decl :=
-  (.unsupported "not translated (goose config): Seek" "fd_unixjs.go:73:1")
+  (.func {
+  name := "Seek"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "offset", ty := (.basic .int64) }, { name := "whence", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Seek wraps syscall.Seek."
+  pos := "fd_unixjs.go:73:15" })
 
 def decl121 : Decl :=
-  (.unsupported "not translated (goose config): writev" "fd_writev_unix.go:14:1")
+  (.func {
+  name := "writev"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "iovecs", ty := (.slice (.named "syscall" "Iovec" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fd_writev_unix.go:14:6" })
 
 def decl122 : Decl :=
-  (.unsupported "not translated (goose config): Fstatat" "fstatat_unix.go:14:1")
+  (.func {
+  name := "Fstatat"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "s", ty := (.pointer (.named "syscall" "Stat_t" [])) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fstatat_unix.go:14:15" })
 
 def decl123 : Decl :=
-  (.unsupported "var declaration" "hook_cloexec.go:12:1")
+  (.vars [{ names := [{ name := "Accept4Func", ty := (.func [(.basic .int), (.basic .int)] false [(.basic .int), (.named "syscall" "Sockaddr" []), (.named "" "error" [])]), blankName := "_@hook_cloexec.go:12" }], hasValues := true, source := "var Accept4Func func(int, int) (int, syscall.Sockaddr, error) = syscall.Accept4", declaresTypes := false }])
 
 def decl124 : Decl :=
-  (.unsupported "var declaration" "hook_unix.go:12:1")
+  (.vars [{ names := [{ name := "CloseFunc", ty := (.func [(.basic .int)] false [(.named "" "error" [])]), blankName := "_@hook_unix.go:12" }], hasValues := true, source := "var CloseFunc func(int) error = syscall.Close", declaresTypes := false }])
 
 def decl125 : Decl :=
-  (.unsupported "var declaration" "hook_unix.go:15:1")
+  (.vars [{ names := [{ name := "AcceptFunc", ty := (.func [(.basic .int)] false [(.basic .int), (.named "syscall" "Sockaddr" []), (.named "" "error" [])]), blankName := "_@hook_unix.go:15" }], hasValues := true, source := "var AcceptFunc func(int) (int, syscall.Sockaddr, error) = syscall.Accept", declaresTypes := false }])
 
 def decl126 : Decl :=
-  (.unsupported "not translated (goose config): newIovecWithBase" "iovec_unix.go:11:1")
+  (.func {
+  name := "newIovecWithBase"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "base", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "syscall" "Iovec" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "iovec_unix.go:11:6" })
 
 def decl127 : Decl :=
-  (.unsupported "var declaration" "sendfile.go:7:1")
+  (.vars [{ names := [{ name := "TestHookDidSendFile", ty := (.func [(.pointer (.named "internal/poll" "FD" [])), (.basic .uintptr), (.basic .int64), (.named "" "error" []), (.basic .bool)] false []), blankName := "_@sendfile.go:7" }], hasValues := true, source := "var TestHookDidSendFile = func(dstFD *FD, src uintptr, written int64, err error, handled bool) {}", declaresTypes := false }])
 
 def decl128 : Decl :=
-  (.unsupported "not translated (goose config): SendFile" "sendfile_unix.go:30:1")
+  (.func {
+  name := "SendFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dstFD", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "src", ty := (.basic .uintptr) }, { name := "size", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }, { name := "handled", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SendFile wraps the sendfile system call.\n\nIt copies data from src (a file descriptor) to dstFD,\nstarting at the current position of src.\nIt updates the current position of src to after the\ncopied data.\n\nIf size is zero, it copies the rest of src.\nOtherwise, it copies up to size bytes.\n\nThe handled return parameter indicates whether SendFile\nwas able to handle some or all of the operation.\nIf handled is false, sendfile was unable to perform the copy,\nhas not modified the source or destination,\nand the caller should perform the copy using a fallback implementation."
+  pos := "sendfile_unix.go:30:6" })
 
 def decl129 : Decl :=
-  (.unsupported "not translated (goose config): sendFile" "sendfile_unix.go:59:1")
+  (.func {
+  name := "sendFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dstFD", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "src", ty := (.basic .int) }, { name := "offset", ty := (.pointer (.basic .int64)) }, { name := "size", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "written", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }, { name := "handled", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "sendFile wraps the sendfile system call."
+  pos := "sendfile_unix.go:59:6" })
 
 def decl130 : Decl :=
-  (.unsupported "not translated (goose config): sendFileChunk" "sendfile_unix.go:133:1")
+  (.func {
+  name := "sendFileChunk"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dst", ty := (.basic .int) }, { name := "src", ty := (.basic .int) }, { name := "offset", ty := (.pointer (.basic .int64)) }, { name := "size", ty := (.basic .int) }, { name := "written", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sendfile_unix.go:133:6" })
 
 def decl131 : Decl :=
-  (.unsupported "not translated (goose config): accept" "sock_cloexec.go:16:1")
+  (.func {
+  name := "accept"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "syscall" "Sockaddr" []) }, { name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Wrapper around the accept system call that marks the returned file\ndescriptor as nonblocking and close-on-exec."
+  pos := "sock_cloexec.go:16:6" })
 
 def decl132 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptInt" "sockopt.go:12:1")
+  (.func {
+  name := "SetsockoptInt"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "level", ty := (.basic .int) }, { name := "name", ty := (.basic .int) }, { name := "arg", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetsockoptInt wraps the setsockopt network call with an int argument."
+  pos := "sockopt.go:12:15" })
 
 def decl133 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptInet4Addr" "sockopt.go:21:1")
+  (.func {
+  name := "SetsockoptInet4Addr"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "level", ty := (.basic .int) }, { name := "name", ty := (.basic .int) }, { name := "arg", ty := (.array 4 (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetsockoptInet4Addr wraps the setsockopt network call with an IPv4 address."
+  pos := "sockopt.go:21:15" })
 
 def decl134 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptLinger" "sockopt.go:30:1")
+  (.func {
+  name := "SetsockoptLinger"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "level", ty := (.basic .int) }, { name := "name", ty := (.basic .int) }, { name := "l", ty := (.pointer (.named "syscall" "Linger" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetsockoptLinger wraps the setsockopt network call with a Linger argument."
+  pos := "sockopt.go:30:15" })
 
 def decl135 : Decl :=
-  (.unsupported "not translated (goose config): GetsockoptInt" "sockopt.go:39:1")
+  (.func {
+  name := "GetsockoptInt"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "level", ty := (.basic .int) }, { name := "name", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GetsockoptInt wraps the getsockopt network call with an int argument."
+  pos := "sockopt.go:39:15" })
 
 def decl136 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptIPMreqn" "sockopt_linux.go:10:1")
+  (.func {
+  name := "SetsockoptIPMreqn"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "level", ty := (.basic .int) }, { name := "name", ty := (.basic .int) }, { name := "mreq", ty := (.pointer (.named "syscall" "IPMreqn" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetsockoptIPMreqn wraps the setsockopt network call with an IPMreqn argument."
+  pos := "sockopt_linux.go:10:15" })
 
 def decl137 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptByte" "sockopt_unix.go:12:1")
+  (.func {
+  name := "SetsockoptByte"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "level", ty := (.basic .int) }, { name := "name", ty := (.basic .int) }, { name := "arg", ty := (.alias "" "byte" [] (.basic .uint8)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetsockoptByte wraps the setsockopt network call with a byte argument."
+  pos := "sockopt_unix.go:12:15" })
 
 def decl138 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptIPMreq" "sockoptip.go:12:1")
+  (.func {
+  name := "SetsockoptIPMreq"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "level", ty := (.basic .int) }, { name := "name", ty := (.basic .int) }, { name := "mreq", ty := (.pointer (.named "syscall" "IPMreq" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetsockoptIPMreq wraps the setsockopt network call with an IPMreq argument."
+  pos := "sockoptip.go:12:15" })
 
 def decl139 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptIPv6Mreq" "sockoptip.go:21:1")
+  (.func {
+  name := "SetsockoptIPv6Mreq"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "level", ty := (.basic .int) }, { name := "name", ty := (.basic .int) }, { name := "mreq", ty := (.pointer (.named "syscall" "IPv6Mreq" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetsockoptIPv6Mreq wraps the setsockopt network call with an IPv6Mreq argument."
+  pos := "sockoptip.go:21:15" })
 
 def decl140 : Decl :=
-  (.unsupported "const declaration" "splice_linux.go:14:1")
+  (.consts [{ names := [{ name := "spliceNonblock", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "maxSpliceSize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1048576)) } }], comment := "" }])
 
 def decl141 : Decl :=
-  (.unsupported "not translated (goose config): Splice" "splice_linux.go:33:1")
+  (.func {
+  name := "Splice"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dst", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "src", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "remain", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "written", ty := (.basic .int64) }, { name := "handled", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Splice transfers at most remain bytes of data from src to dst, using the\nsplice system call to minimize copies of data from and to userspace.\n\nSplice gets a pipe buffer from the pool or creates a new one if needed, to serve as a buffer for the data transfer.\nsrc and dst must both be stream-oriented sockets."
+  pos := "splice_linux.go:33:6" })
 
 def decl142 : Decl :=
-  (.unsupported "not translated (goose config): spliceDrain" "splice_linux.go:86:1")
+  (.func {
+  name := "spliceDrain"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pipefd", ty := (.basic .int) }, { name := "sock", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "max", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "spliceDrain moves data from a socket to a pipe.\n\nInvariant: when entering spliceDrain, the pipe is empty. It is either in its\ninitial state, or splicePump has emptied it previously.\n\nGiven this, spliceDrain can reasonably assume that the pipe is ready for\nwriting, so if splice returns EAGAIN, it must be because the socket is not\nready for reading.\n\nIf spliceDrain returns (0, nil), src is at EOF."
+  pos := "splice_linux.go:86:6" })
 
 def decl143 : Decl :=
-  (.unsupported "not translated (goose config): splicePump" "splice_linux.go:127:1")
+  (.func {
+  name := "splicePump"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "sock", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "pipefd", ty := (.basic .int) }, { name := "inPipe", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "splicePump moves all the buffered data from a pipe to a socket.\n\nInvariant: when entering splicePump, there are exactly inPipe\nbytes of data in the pipe, from a previous call to spliceDrain.\n\nBy analogy to the condition from spliceDrain, splicePump\nonly needs to poll the socket for readiness, if splice returns\nEAGAIN.\n\nIf splicePump cannot move all the data in a single call to\nsplice(2), it loops over the buffered data until it has written\nall of it to the socket. This behavior is similar to the Write\nstep of an io.Copy in userspace."
+  pos := "splice_linux.go:127:6" })
 
 def decl144 : Decl :=
-  (.unsupported "not translated (goose config): splice" "splice_linux.go:168:1")
+  (.func {
+  name := "splice"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "out", ty := (.basic .int) }, { name := "in", ty := (.basic .int) }, { name := "max", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "splice wraps the splice system call. Since the current implementation\nonly uses splice on sockets and pipes, the offset arguments are unused.\nsplice returns int instead of int64, because callers never ask it to\nmove more data in a single call than can fit in an int32."
+  pos := "splice_linux.go:168:6" })
 
 def decl145 : Decl :=
-  (.unsupported "type declaration" "splice_linux.go:173:1")
+  (.types [{ name := "splicePipeFields", isAlias := false, typeParams := [], defn := (.struct [(.mk "rfd" (.basic .int) false ""), (.mk "wfd" (.basic .int) false ""), (.mk "data" (.basic .int) false "")] "struct{rfd int; wfd int; data int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "splice_linux.go:173:6" }])
 
 def decl146 : Decl :=
-  (.unsupported "type declaration" "splice_linux.go:179:1")
+  (.types [{ name := "splicePipe", isAlias := false, typeParams := [], defn := (.struct [(.mk "splicePipeFields" (.named "internal/poll" "splicePipeFields" []) true ""), (.mk "cleanup" (.named "runtime" "Cleanup" []) false "")] "struct{internal/poll.splicePipeFields; cleanup runtime.Cleanup}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "splice_linux.go:179:6" }])
 
 def decl147 : Decl :=
-  (.unsupported "var declaration" "splice_linux.go:187:1")
+  (.vars [{ names := [{ name := "splicePipePool", ty := (.named "sync" "Pool" []), blankName := "_@splice_linux.go:187" }], hasValues := true, source := "var splicePipePool = sync.Pool{New: newPoolPipe}", declaresTypes := false }])
 
 def decl148 : Decl :=
-  (.unsupported "not translated (goose config): newPoolPipe" "splice_linux.go:189:1")
+  (.func {
+  name := "newPoolPipe"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "splice_linux.go:189:6" })
 
 def decl149 : Decl :=
-  (.unsupported "not translated (goose config): getPipe" "splice_linux.go:204:1")
+  (.func {
+  name := "getPipe"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/poll" "splicePipe" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "getPipe tries to acquire a pipe buffer from the pool or create a new one with newPipe() if it gets nil from the cache."
+  pos := "splice_linux.go:204:6" })
 
 def decl150 : Decl :=
-  (.unsupported "not translated (goose config): putPipe" "splice_linux.go:212:1")
+  (.func {
+  name := "putPipe"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.pointer (.named "internal/poll" "splicePipe" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "splice_linux.go:212:6" })
 
 def decl151 : Decl :=
-  (.unsupported "not translated (goose config): newPipe" "splice_linux.go:224:1")
+  (.func {
+  name := "newPipe"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/poll" "splicePipe" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "newPipe sets up a pipe for a splice operation."
+  pos := "splice_linux.go:224:6" })
 
 def decl152 : Decl :=
-  (.unsupported "not translated (goose config): destroyPipe" "splice_linux.go:241:1")
+  (.func {
+  name := "destroyPipe"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.pointer (.named "internal/poll" "splicePipe" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "destroyPipe destroys a pipe."
+  pos := "splice_linux.go:241:6" })
 
 def decl153 : Decl :=
-  (.unsupported "not translated (goose config): Writev" "writev.go:16:1")
+  (.func {
+  name := "Writev"
+  recv := (some { name := "fd", ty := (.pointer (.named "internal/poll" "FD" [])), typeName := "FD" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.pointer (.slice (.slice (.alias "" "byte" [] (.basic .uint8))))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Writev wraps the writev system call."
+  pos := "writev.go:16:15" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "internal/poll", name := "FD", typeParams := [], underlying := (.struct [(.mk "fdmu" (.named "internal/poll" "fdMutex" []) false ""), (.mk "Sysfd" (.basic .int) false ""), (.mk "SysFile" (.named "internal/poll" "SysFile" []) true ""), (.mk "pd" (.named "internal/poll" "pollDesc" []) false ""), (.mk "csema" (.basic .uint32) false ""), (.mk "isBlocking" (.basic .uint32) false ""), (.mk "IsStream" (.basic .bool) false ""), (.mk "ZeroReadIsEOF" (.basic .bool) false ""), (.mk "isFile" (.basic .bool) false "")] "struct{fdmu internal/poll.fdMutex; Sysfd int; internal/poll.SysFile; pd internal/poll.pollDesc; csema uint32; isBlocking uint32; IsStream bool; ZeroReadIsEOF bool; isFile bool}") },
+  { pkg := "syscall", name := "Errno", typeParams := [], underlying := (.basic .uintptr) },
+  { pkg := "internal/poll", name := "errNetClosing", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/poll", name := "DeadlineExceededError", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/poll", name := "fdMutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .uint64) false ""), (.mk "rsema" (.basic .uint32) false ""), (.mk "wsema" (.basic .uint32) false "")] "struct{state uint64; rsema uint32; wsema uint32}") },
+  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}") },
+  { pkg := "internal/poll", name := "pollDesc", typeParams := [], underlying := (.struct [(.mk "runtimeCtx" (.basic .uintptr) false "")] "struct{runtimeCtx uintptr}") },
+  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
+  { pkg := "syscall", name := "Sockaddr", typeParams := [], underlying := (.interface [(.mk "sockaddr" "syscall" (.func [] false [(.basic .unsafePointer), (.named "syscall" "_Socklen" []), (.named "" "error" [])]))] []) },
+  { pkg := "syscall", name := "Stat_t", typeParams := [], underlying := (.struct [(.mk "Dev" (.basic .uint64) false ""), (.mk "Ino" (.basic .uint64) false ""), (.mk "Nlink" (.basic .uint64) false ""), (.mk "Mode" (.basic .uint32) false ""), (.mk "Uid" (.basic .uint32) false ""), (.mk "Gid" (.basic .uint32) false ""), (.mk "X__pad0" (.basic .int32) false ""), (.mk "Rdev" (.basic .uint64) false ""), (.mk "Size" (.basic .int64) false ""), (.mk "Blksize" (.basic .int64) false ""), (.mk "Blocks" (.basic .int64) false ""), (.mk "Atim" (.named "syscall" "Timespec" []) false ""), (.mk "Mtim" (.named "syscall" "Timespec" []) false ""), (.mk "Ctim" (.named "syscall" "Timespec" []) false ""), (.mk "X__unused" (.array 3 (.basic .int64)) false "")] "struct{Dev uint64; Ino uint64; Nlink uint64; Mode uint32; Uid uint32; Gid uint32; X__pad0 int32; Rdev uint64; Size int64; Blksize int64; Blocks int64; Atim syscall.Timespec; Mtim syscall.Timespec; Ctim syscall.Timespec; X__unused [3]int64}") },
+  { pkg := "syscall", name := "SockaddrInet4", typeParams := [], underlying := (.struct [(.mk "Port" (.basic .int) false ""), (.mk "Addr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "raw" (.named "syscall" "RawSockaddrInet4" []) false "")] "struct{Port int; Addr [4]byte; raw syscall.RawSockaddrInet4}") },
+  { pkg := "syscall", name := "SockaddrInet6", typeParams := [], underlying := (.struct [(.mk "Port" (.basic .int) false ""), (.mk "ZoneId" (.basic .uint32) false ""), (.mk "Addr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "raw" (.named "syscall" "RawSockaddrInet6" []) false "")] "struct{Port int; ZoneId uint32; Addr [16]byte; raw syscall.RawSockaddrInet6}") },
+  { pkg := "syscall", name := "IPMreq", typeParams := [], underlying := (.struct [(.mk "Multiaddr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Interface" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Multiaddr [4]byte; Interface [4]byte}") },
+  { pkg := "syscall", name := "IPMreqn", typeParams := [], underlying := (.struct [(.mk "Multiaddr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Address" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Ifindex" (.basic .int32) false "")] "struct{Multiaddr [4]byte; Address [4]byte; Ifindex int32}") },
+  { pkg := "syscall", name := "IPv6Mreq", typeParams := [], underlying := (.struct [(.mk "Multiaddr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Interface" (.basic .uint32) false "")] "struct{Multiaddr [16]byte; Interface uint32}") },
+  { pkg := "syscall", name := "Linger", typeParams := [], underlying := (.struct [(.mk "Onoff" (.basic .int32) false ""), (.mk "Linger" (.basic .int32) false "")] "struct{Onoff int32; Linger int32}") },
+  { pkg := "internal/poll", name := "SysFile", typeParams := [], underlying := (.struct [(.mk "iovecs" (.pointer (.slice (.named "syscall" "Iovec" []))) false "")] "struct{iovecs *[]syscall.Iovec}") },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "syscall", name := "Iovec", typeParams := [], underlying := (.struct [(.mk "Base" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Len" (.basic .uint64) false "")] "struct{Base *byte; Len uint64}") },
+  { pkg := "internal/poll", name := "splicePipeFields", typeParams := [], underlying := (.struct [(.mk "rfd" (.basic .int) false ""), (.mk "wfd" (.basic .int) false ""), (.mk "data" (.basic .int) false "")] "struct{rfd int; wfd int; data int}") },
+  { pkg := "runtime", name := "Cleanup", typeParams := [], underlying := (.struct [(.mk "id" (.basic .uint64) false ""), (.mk "ptr" (.basic .uintptr) false "")] "struct{id uint64; ptr uintptr}") },
+  { pkg := "sync", name := "Pool", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "local" (.basic .unsafePointer) false ""), (.mk "localSize" (.basic .uintptr) false ""), (.mk "victim" (.basic .unsafePointer) false ""), (.mk "victimSize" (.basic .uintptr) false ""), (.mk "New" (.func [] false [(.alias "" "any" [] (.interface [] []))]) false "")] "struct{noCopy sync.noCopy; local unsafe.Pointer; localSize uintptr; victim unsafe.Pointer; victimSize uintptr; New func() any}") },
+  { pkg := "internal/poll", name := "splicePipe", typeParams := [], underlying := (.struct [(.mk "splicePipeFields" (.named "internal/poll" "splicePipeFields" []) true ""), (.mk "cleanup" (.named "runtime" "Cleanup" []) false "")] "struct{internal/poll.splicePipeFields; cleanup runtime.Cleanup}") },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")] "struct{name string; zone []time.zone; tx []time.zoneTrans; extend string; cacheStart int64; cacheEnd int64; cacheZone *time.zone}") },
+  { pkg := "syscall", name := "_Socklen", typeParams := [], underlying := (.basic .uint32) },
+  { pkg := "syscall", name := "Timespec", typeParams := [], underlying := (.struct [(.mk "Sec" (.basic .int64) false ""), (.mk "Nsec" (.basic .int64) false "")] "struct{Sec int64; Nsec int64}") },
+  { pkg := "syscall", name := "RawSockaddrInet4", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Port" (.basic .uint16) false ""), (.mk "Addr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Zero" (.array 8 (.basic .uint8)) false "")] "struct{Family uint16; Port uint16; Addr [4]byte; Zero [8]uint8}") },
+  { pkg := "syscall", name := "RawSockaddrInet6", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Port" (.basic .uint16) false ""), (.mk "Flowinfo" (.basic .uint32) false ""), (.mk "Addr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Scope_id" (.basic .uint32) false "")] "struct{Family uint16; Port uint16; Flowinfo uint32; Addr [16]byte; Scope_id uint32}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")] "struct{name string; offset int; isDST bool}") },
+  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")] "struct{when int64; index uint8; isstd bool; isutc bool}") }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "supportCopyFileRange", ty := (.func [] false [(.basic .bool)]), blankName := "_@copy_file_range_linux.go:13" }], rhs := (.call (.selector (.ident "sync" (.pkgName "sync") { ty := (.unsupported "invalid type"), mode := .novalue }) "OnceValue" (.func "sync" [(.basic .bool)]) { ty := (.func [(.func [] false [(.basic .bool)])] false [(.func [] false [(.basic .bool)])]), mode := .value }) [(.funcLit [] [{ name := "_", ty := (.basic .bool) }] [
+(.ret [(.call (.selector (.ident "unix" (.pkgName "internal/syscall/unix") { ty := (.unsupported "invalid type"), mode := .novalue }) "KernelVersionGE" (.func "internal/syscall/unix" []) { ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (5)) }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (3)) })] false { ty := (.basic .bool), mode := .value })])] { ty := (.func [] false [(.basic .bool)]), mode := .value })] false { ty := (.func [] false [(.basic .bool)]), mode := .value }) }, { lhs := [{ name := "errEAGAIN", ty := (.named "" "error" []), blankName := "_@errno_unix.go:14" }], rhs := (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "EAGAIN" (.const "syscall" (.named "syscall" "Errno" []) (.int (11))) { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (11)) }) }, { lhs := [{ name := "errEINVAL", ty := (.named "" "error" []), blankName := "_@errno_unix.go:15" }], rhs := (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "EINVAL" (.const "syscall" (.named "syscall" "Errno" []) (.int (22))) { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (22)) }) }, { lhs := [{ name := "errENOENT", ty := (.named "" "error" []), blankName := "_@errno_unix.go:16" }], rhs := (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "ENOENT" (.const "syscall" (.named "syscall" "Errno" []) (.int (2))) { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (2)) }) }, { lhs := [{ name := "ErrNetClosing", ty := (.named "internal/poll" "errNetClosing" []), blankName := "_@fd.go:31" }], rhs := (.compositeLit true [] { ty := (.named "internal/poll" "errNetClosing" []), mode := .value }) }, { lhs := [{ name := "ErrFileClosing", ty := (.named "" "error" []), blankName := "_@fd.go:35" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 115, 101, 32, 111, 102, 32, 99, 108, 111, 115, 101, 100, 32, 102, 105, 108, 101]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "ErrNoDeadline", ty := (.named "" "error" []), blankName := "_@fd.go:39" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 108, 101, 32, 116, 121, 112, 101, 32, 100, 111, 101, 115, 32, 110, 111, 116, 32, 115, 117, 112, 112, 111, 114, 116, 32, 100, 101, 97, 100, 108, 105, 110, 101]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "ErrDeadlineExceeded", ty := (.named "" "error" []), blankName := "_@fd.go:51" }], rhs := (.unary .addr (.compositeLit true [] { ty := (.named "internal/poll" "DeadlineExceededError" []), mode := .value }) { ty := (.pointer (.named "internal/poll" "DeadlineExceededError" [])), mode := .value }) }, { lhs := [{ name := "ErrNotPollable", ty := (.named "" "error" []), blankName := "_@fd.go:66" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 116, 32, 112, 111, 108, 108, 97, 98, 108, 101]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "TestHookDidWritev", ty := (.func [(.basic .int)] false []), blankName := "_@fd.go:83" }], rhs := (.funcLit [{ name := "wrote", ty := (.basic .int) }] [] [] { ty := (.func [(.basic .int)] false []), mode := .value }) }, { lhs := [{ name := "Accept4Func", ty := (.func [(.basic .int), (.basic .int)] false [(.basic .int), (.named "syscall" "Sockaddr" []), (.named "" "error" [])]), blankName := "_@hook_cloexec.go:12" }], rhs := (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "Accept4" (.func "syscall" []) { ty := (.func [(.basic .int), (.basic .int)] false [(.basic .int), (.named "syscall" "Sockaddr" []), (.named "" "error" [])]), mode := .value }) }, { lhs := [{ name := "CloseFunc", ty := (.func [(.basic .int)] false [(.named "" "error" [])]), blankName := "_@hook_unix.go:12" }], rhs := (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "Close" (.func "syscall" []) { ty := (.func [(.basic .int)] false [(.named "" "error" [])]), mode := .value }) }, { lhs := [{ name := "AcceptFunc", ty := (.func [(.basic .int)] false [(.basic .int), (.named "syscall" "Sockaddr" []), (.named "" "error" [])]), blankName := "_@hook_unix.go:15" }], rhs := (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "Accept" (.func "syscall" []) { ty := (.func [(.basic .int)] false [(.basic .int), (.named "syscall" "Sockaddr" []), (.named "" "error" [])]), mode := .value }) }, { lhs := [{ name := "TestHookDidSendFile", ty := (.func [(.pointer (.named "internal/poll" "FD" [])), (.basic .uintptr), (.basic .int64), (.named "" "error" []), (.basic .bool)] false []), blankName := "_@sendfile.go:7" }], rhs := (.funcLit [{ name := "dstFD", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "src", ty := (.basic .uintptr) }, { name := "written", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }, { name := "handled", ty := (.basic .bool) }] [] [] { ty := (.func [(.pointer (.named "internal/poll" "FD" [])), (.basic .uintptr), (.basic .int64), (.named "" "error" []), (.basic .bool)] false []), mode := .value }) }, { lhs := [{ name := "splicePipePool", ty := (.named "sync" "Pool" []), blankName := "_@splice_linux.go:187" }], rhs := (.compositeLit true [(.kv (.ident "New" .field { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .novalue }) (.ident "newPoolPipe" (.func "internal/poll" []) { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .value }))] { ty := (.named "sync" "Pool" []), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["!*", "supportCopyFileRange", "errEAGAIN", "errEINVAL", "errENOENT", "ErrNetClosing", "ErrFileClosing", "ErrNoDeadline", "ErrDeadlineExceeded", "ErrNotPollable", "TestHookDidWritev", "TestHookDidSendFile", "Accept4Func", "CloseFunc", "AcceptFunc", "splicePipePool", "_"], imports := ["!*", "errors", "sync", "syscall", "internal/syscall/unix"], trusted := [], skip := [], extraTranslated := ["errNetClosing", "DeadlineExceededError", "String", "fdMutex", "pollDesc", "FD", "SysFile", "splicePipeFields"], bootstrap := none }
 
 def pkg : Package where
   path := "internal/poll"
@@ -484,5 +2012,8 @@ def pkg : Package where
   imports := [{ path := "internal/syscall/unix", name := "unix" }, { path := "sync", name := "sync" }, { path := "syscall", name := "syscall" }, { path := "errors", name := "errors" }, { path := "sync/atomic", name := "atomic" }, { path := "time", name := "time" }, { path := "unsafe", name := "unsafe" }, { path := "io", name := "io" }, { path := "internal/strconv", name := "strconv" }, { path := "runtime", name := "runtime" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131, decl132, decl133, decl134, decl135, decl136, decl137, decl138, decl139, decl140, decl141, decl142, decl143, decl144, decl145, decl146, decl147, decl148, decl149, decl150, decl151, decl152, decl153]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.internal.poll

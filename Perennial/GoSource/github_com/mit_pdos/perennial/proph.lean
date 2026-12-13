@@ -14,22 +14,76 @@ namespace Perennial.GoSource.github_com.mit_pdos.perennial.proph
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "proph.go:13:1")
+  (.types [{ name := "ProphId", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Resolve", id := "Resolve", index := [2], sig := (.func [(.alias "" "any" [] (.interface [] []))] false []), recvPtr := false, recvName := "ProphId", origin := "ProphId.Resolve" }, { name := "ResolveBool", id := "ResolveBool", index := [0], sig := (.func [(.basic .bool)] false []), recvPtr := false, recvName := "ProphId", origin := "ProphId.ResolveBool" }, { name := "ResolveU64", id := "ResolveU64", index := [1], sig := (.func [(.basic .uint64)] false []), recvPtr := false, recvName := "ProphId", origin := "ProphId.ResolveU64" }], ptrMethodSet := [{ name := "Resolve", id := "Resolve", index := [2], sig := (.func [(.alias "" "any" [] (.interface [] []))] false []), recvPtr := false, recvName := "ProphId", origin := "ProphId.Resolve" }, { name := "ResolveBool", id := "ResolveBool", index := [0], sig := (.func [(.basic .bool)] false []), recvPtr := false, recvName := "ProphId", origin := "ProphId.ResolveBool" }, { name := "ResolveU64", id := "ResolveU64", index := [1], sig := (.func [(.basic .uint64)] false []), recvPtr := false, recvName := "ProphId", origin := "ProphId.ResolveU64" }], pos := "proph.go:13:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): NewProph" "proph.go:16:1")
+  (.func {
+  name := "NewProph"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/proph" "ProphId" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NewProph creates a prophecy variable."
+  pos := "proph.go:16:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): ResolveBool" "proph.go:21:1")
+  (.func {
+  name := "ResolveBool"
+  recv := (some { name := "p", ty := (.named "github.com/mit-pdos/perennial/proph" "ProphId" []), typeName := "ProphId" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.basic .bool) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ResolveBool resolves p with b."
+  pos := "proph.go:21:18" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): ResolveU64" "proph.go:24:1")
+  (.func {
+  name := "ResolveU64"
+  recv := (some { name := "p", ty := (.named "github.com/mit-pdos/perennial/proph" "ProphId" []), typeName := "ProphId" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .uint64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ResolveU64 resolves p with i."
+  pos := "proph.go:24:18" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): Resolve" "proph.go:29:1")
+  (.func {
+  name := "Resolve"
+  recv := (some { name := "p", ty := (.named "github.com/mit-pdos/perennial/proph" "ProphId" []), typeName := "ProphId" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Resolve resolves p with v, as an interface value: its dynamic type and\nvalue, so a call with an argument of a non-interface type resolves p with\nthat type and the argument's value."
+  pos := "proph.go:29:18" })
 
 def typeDecls : List TypeDecl := [
+  { pkg := "github.com/mit-pdos/perennial/proph", name := "ProphId", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*"], imports := ["!*"], trusted := ["ProphId", "NewProph", "ProphId.ResolveBool", "ProphId.ResolveU64", "ProphId.Resolve"], skip := [], extraTranslated := [], bootstrap := (some []) }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/proph"
@@ -37,5 +91,8 @@ def pkg : Package where
   imports := []
   decls := [decl0, decl1, decl2, decl3, decl4]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.proph

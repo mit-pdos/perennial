@@ -14,118 +14,340 @@ namespace Perennial.GoSource.internal.runtime.sys
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "const declaration" "consts.go:15:1")
+  (.consts [{ names := [{ name := "StackGuardMultiplier", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }])
 
 def decl1 : Decl :=
-  (.unsupported "const declaration" "consts.go:18:1")
+  (.consts [{ names := [{ name := "DefaultPhysPageSize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }])
 
 def decl2 : Decl :=
-  (.unsupported "const declaration" "consts.go:22:1")
+  (.consts [{ names := [{ name := "PCQuantum", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }])
 
 def decl3 : Decl :=
-  (.unsupported "const declaration" "consts.go:25:1")
+  (.consts [{ names := [{ name := "Int64Align", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }])
 
 def decl4 : Decl :=
-  (.unsupported "const declaration" "consts.go:32:1")
+  (.consts [{ names := [{ name := "MinFrameSize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }])
 
 def decl5 : Decl :=
-  (.unsupported "const declaration" "consts.go:36:1")
+  (.consts [{ names := [{ name := "StackAlign", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }])
 
 def decl6 : Decl :=
-  (.unsupported "const declaration" "consts_norace.go:9:1")
+  (.consts [{ names := [{ name := "isRace", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }])
 
 def decl7 : Decl :=
-  (.unsupported "var declaration" "intrinsics.go:9:1")
+  (.vars [{ names := [{ name := "deBruijn32tab", ty := (.array 32 (.alias "" "byte" [] (.basic .uint8))), blankName := "_@intrinsics.go:9" }], hasValues := true, source := "var deBruijn32tab = [32]byte{ 0, 1, 28, 2, 29, 14, 24, 3, 30, 22, 20, 15, 25, 17, 4, 8, 31, 27, 13, 23, 21, 19, 16, 7, 26, 12, 18, 6, 11, 5, 10, 9, }", declaresTypes := false }])
 
 def decl8 : Decl :=
-  (.unsupported "const declaration" "intrinsics.go:14:1")
+  (.consts [{ names := [{ name := "deBruijn32", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (125613361)) } }], comment := "" }])
 
 def decl9 : Decl :=
-  (.unsupported "var declaration" "intrinsics.go:16:1")
+  (.vars [{ names := [{ name := "deBruijn64tab", ty := (.array 64 (.alias "" "byte" [] (.basic .uint8))), blankName := "_@intrinsics.go:16" }], hasValues := true, source := "var deBruijn64tab = [64]byte{ 0, 1, 56, 2, 57, 49, 28, 3, 61, 58, 42, 50, 38, 29, 17, 4, 62, 47, 59, 36, 45, 43, 51, 22, 53, 39, 33, 30, 24, 18, 12, 5, 63, 55, 48, 27, 60, 41, 37, 16, 46, 35, 44, 21, 52, 32, 23, 11, 54, 26, 40, 15, 34, 20, 31, 10, 25, 14, 19, 9, 13, 8, 7, 6, }", declaresTypes := false }])
 
 def decl10 : Decl :=
-  (.unsupported "const declaration" "intrinsics.go:23:1")
+  (.consts [{ names := [{ name := "deBruijn64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (285870213051353865)) } }], comment := "" }])
 
 def decl11 : Decl :=
-  (.unsupported "const declaration" "intrinsics.go:25:1")
+  (.consts [{ names := [{ name := "ntz8tab", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [8, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 5, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 6, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 5, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 7, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 5, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 6, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 5, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0]) } }], comment := "" }])
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): TrailingZeros32" "intrinsics.go:44:1")
+  (.func {
+  name := "TrailingZeros32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TrailingZeros32 returns the number of trailing zero bits in x; the result is 32 for x == 0."
+  pos := "intrinsics.go:44:6" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): TrailingZeros64" "intrinsics.go:53:1")
+  (.func {
+  name := "TrailingZeros64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TrailingZeros64 returns the number of trailing zero bits in x; the result is 64 for x == 0."
+  pos := "intrinsics.go:53:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): TrailingZeros8" "intrinsics.go:72:1")
+  (.func {
+  name := "TrailingZeros8"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint8) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TrailingZeros8 returns the number of trailing zero bits in x; the result is 8 for x == 0."
+  pos := "intrinsics.go:72:6" })
 
 def decl15 : Decl :=
-  (.unsupported "const declaration" "intrinsics.go:76:1")
+  (.consts [{ names := [{ name := "len8tab", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]) } }], comment := "" }])
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): Len64" "intrinsics.go:99:1")
+  (.func {
+  name := "Len64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Len64 returns the minimum number of bits required to represent x; the result is 0 for x == 0.\n\nnosplit because this is used in src/runtime/histogram.go, which make run in sensitive contexts."
+  pos := "intrinsics.go:99:6" })
 
 def decl17 : Decl :=
-  (.unsupported "const declaration" "intrinsics.go:117:1")
+  (.consts [{ names := [{ name := "m0", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6148914691236517205)) } }], comment := "01010101 ..." }])
 
 def decl18 : Decl :=
-  (.unsupported "const declaration" "intrinsics.go:118:1")
+  (.consts [{ names := [{ name := "m1", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3689348814741910323)) } }], comment := "00110011 ..." }])
 
 def decl19 : Decl :=
-  (.unsupported "const declaration" "intrinsics.go:119:1")
+  (.consts [{ names := [{ name := "m2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1085102592571150095)) } }], comment := "00001111 ..." }])
 
 def decl20 : Decl :=
-  (.unsupported "not translated (goose config): OnesCount64" "intrinsics.go:122:1")
+  (.func {
+  name := "OnesCount64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "OnesCount64 returns the number of one bits (\"population count\") in x."
+  pos := "intrinsics.go:122:6" })
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): LeadingZeros64" "intrinsics.go:153:1")
+  (.func {
+  name := "LeadingZeros64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LeadingZeros64 returns the number of leading zero bits in x; the result is 64 for x == 0."
+  pos := "intrinsics.go:153:6" })
 
 def decl22 : Decl :=
-  (.unsupported "not translated (goose config): LeadingZeros8" "intrinsics.go:156:1")
+  (.func {
+  name := "LeadingZeros8"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint8) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LeadingZeros8 returns the number of leading zero bits in x; the result is 8 for x == 0."
+  pos := "intrinsics.go:156:6" })
 
 def decl23 : Decl :=
-  (.unsupported "not translated (goose config): Len8" "intrinsics.go:159:1")
+  (.func {
+  name := "Len8"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint8) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Len8 returns the minimum number of bits required to represent x; the result is 0 for x == 0."
+  pos := "intrinsics.go:159:6" })
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): Bswap64" "intrinsics.go:165:1")
+  (.func {
+  name := "Bswap64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Bswap64 returns its input with byte order reversed\n0x0102030405060708 -> 0x0807060504030201"
+  pos := "intrinsics.go:165:6" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): Bswap32" "intrinsics.go:183:1")
+  (.func {
+  name := "Bswap32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Bswap32 returns its input with byte order reversed\n0x01020304 -> 0x04030201"
+  pos := "intrinsics.go:183:6" })
 
 def decl26 : Decl :=
-  (.unsupported "not translated (goose config): Prefetch" "intrinsics.go:200:1")
+  (.func {
+  name := "Prefetch"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Prefetch prefetches data from memory addr to cache\n\nAMD64: Produce PREFETCHT0 instruction\n\nARM64: Produce PRFM instruction with PLDL1KEEP option"
+  pos := "intrinsics.go:200:6" })
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): PrefetchStreamed" "intrinsics.go:208:1")
+  (.func {
+  name := "PrefetchStreamed"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "PrefetchStreamed prefetches data from memory addr, with a hint that this data is being streamed.\nThat is, it is likely to be accessed very soon, but only once. If possible, this will avoid polluting the cache.\n\nAMD64: Produce PREFETCHNTA instruction\n\nARM64: Produce PRFM instruction with PLDL1STRM option"
+  pos := "intrinsics.go:208:6" })
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): GetCallerPC" "intrinsics.go:233:1")
+  (.func {
+  name := "GetCallerPC"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "intrinsics.go:233:6" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): GetCallerSP" "intrinsics.go:235:1")
+  (.func {
+  name := "GetCallerSP"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "intrinsics.go:235:6" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): GetClosurePtr" "intrinsics.go:256:1")
+  (.func {
+  name := "GetClosurePtr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "GetClosurePtr returns the pointer to the current closure.\nGetClosurePtr can only be used in an assignment statement\nat the entry of a function. Moreover, go:nosplit directive\nmust be specified at the declaration of caller function,\nso that the function prolog does not clobber the closure register.\nfor example:\n\n\t//go:nosplit\n\tfunc f(arg1, arg2, arg3 int) {\n\t\tdx := GetClosurePtr()\n\t}\n\nThe compiler rewrites calls to this function into instructions that fetch the\npointer from a well-known register (DX on x86 architecture, etc.) directly.\n\nWARNING: PGO-based devirtualization cannot detect that caller of\nGetClosurePtr requires closure context, and thus must maintain a list of\nthese functions, which is in\ncmd/compile/internal/devirtualize/pgo.maybeDevirtualizeFunctionCall."
+  pos := "intrinsics.go:256:6" })
 
 def decl31 : Decl :=
-  (.unsupported "type declaration" "nih.go:9:1")
+  (.types [{ name := "nih", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "nih.go:9:6" }])
 
 def decl32 : Decl :=
-  (.unsupported "type declaration" "nih.go:41:1")
+  (.types [{ name := "NotInHeap", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.named "internal/runtime/sys" "nih" []) false "")] "struct{_ internal/runtime/sys.nih}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "nih.go:41:6" }])
 
 def decl33 : Decl :=
-  (.unsupported "var declaration" "no_dit.go:9:1")
+  (.vars [{ names := [{ name := "DITSupported", ty := (.basic .bool), blankName := "_@no_dit.go:9" }], hasValues := true, source := "var DITSupported = false", declaresTypes := false }])
 
 def decl34 : Decl :=
-  (.unsupported "not translated (goose config): EnableDIT" "no_dit.go:11:1")
+  (.func {
+  name := "EnableDIT"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "no_dit.go:11:6" })
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): DITEnabled" "no_dit.go:12:1")
+  (.func {
+  name := "DITEnabled"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "no_dit.go:12:6" })
 
 def decl36 : Decl :=
-  (.unsupported "not translated (goose config): DisableDIT" "no_dit.go:13:1")
+  (.func {
+  name := "DisableDIT"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "no_dit.go:13:6" })
 
 def typeDecls : List TypeDecl := [
+  { pkg := "internal/runtime/sys", name := "nih", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "deBruijn32tab", ty := (.array 32 (.alias "" "byte" [] (.basic .uint8))), blankName := "_@intrinsics.go:9" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (0)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (1)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (28)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (2)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (29)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (14)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (24)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (3)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (30)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (22)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (20)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (15)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (25)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (17)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (4)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (8)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (31)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (27)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (13)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (23)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (21)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (19)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (16)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (7)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (26)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (12)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (18)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (6)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (11)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (5)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (10)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (9)) }))] { ty := (.array 32 (.alias "" "byte" [] (.basic .uint8))), mode := .value }) }, { lhs := [{ name := "deBruijn64tab", ty := (.array 64 (.alias "" "byte" [] (.basic .uint8))), blankName := "_@intrinsics.go:16" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (0)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (1)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (56)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (2)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (57)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (49)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (28)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (3)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (61)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (58)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (42)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (50)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (38)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (29)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (17)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (4)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (62)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (47)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (59)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (36)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (45)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (43)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (51)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (22)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (53)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (39)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (33)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (30)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (24)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (18)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (12)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (5)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (63)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (55)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (48)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (27)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (60)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (41)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (37)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (16)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (46)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (35)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (44)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (21)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (52)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (32)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (23)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (11)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (54)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (26)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (40)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (15)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (34)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (20)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (31)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (10)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (25)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (14)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (19)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (9)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (13)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (8)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (7)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (6)) }))] { ty := (.array 64 (.alias "" "byte" [] (.basic .uint8))), mode := .value }) }, { lhs := [{ name := "DITSupported", ty := (.basic .bool), blankName := "_@no_dit.go:9" }], rhs := (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }) }]
+
+def config : Config :=
+  { translate := ["!*", "deBruijn32tab", "deBruijn64tab", "DITSupported"], imports := ["!*"], trusted := [], skip := [], extraTranslated := ["nih", "NotInHeap"], bootstrap := none }
 
 def pkg : Package where
   path := "internal/runtime/sys"
@@ -133,5 +355,8 @@ def pkg : Package where
   imports := [{ path := "internal/goarch", name := "goarch" }, { path := "internal/goos", name := "goos" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.internal.runtime.sys

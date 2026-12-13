@@ -14,10 +14,10 @@ namespace Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.exampl
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "skipvars.go:9:1")
+  (.types [{ name := "T", isAlias := false, typeParams := [], defn := (.struct [(.mk "n" (.basic .uint64) false "")] "struct{n uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Get", id := "Get", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := true, recvName := "T", origin := "T.Get" }], pos := "skipvars.go:9:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "type declaration" "skipvars.go:11:1")
+  (.types [{ name := "I", isAlias := false, typeParams := [], defn := (.interface [(.mk "Get" "" (.func [] false [(.basic .uint64)]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Get", id := "Get", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "I", origin := "I.Get" }], ptrMethodSet := [], pos := "skipvars.go:11:6" }])
 
 def decl2 : Decl :=
   (.func {
@@ -30,13 +30,16 @@ def decl2 : Decl :=
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.fieldSel (.ident "t" (.localVar false 0) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "T" [])), mode := .variable }) "n" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "T" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })])])
-  pos := "skipvars.go:13:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "skipvars.go:13:13" })
 
 def decl3 : Decl :=
-  (.unsupported "var declaration" "skipvars.go:16:1")
+  (.vars [{ names := [{ name := "first", ty := (.basic .uint64), blankName := "_@skipvars.go:16" }], hasValues := true, source := "var first = uint64(1)", declaresTypes := false }])
 
 def decl4 : Decl :=
-  (.unsupported "var declaration" "skipvars.go:19:1")
+  (.vars [{ names := [{ name := "X", ty := (.pointer (.basic .uint64)), blankName := "_@skipvars.go:19" }], hasValues := true, source := "var X = newX()", declaresTypes := false }])
 
 def decl5 : Decl :=
   (.func {
@@ -50,13 +53,16 @@ def decl5 : Decl :=
   body := (some [
 (.define [(.ident "v" (.localVar true 1) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (42)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (42)) })]),
 (.ret [(.unary .addr (.ident "v" (.localVar false 1) { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value })])])
-  pos := "skipvars.go:21:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "skipvars.go:21:6" })
 
 def decl6 : Decl :=
-  (.unsupported "var declaration" "skipvars.go:27:1")
+  (.vars [{ names := [{ name := "mid", ty := (.basic .uint64), blankName := "_@skipvars.go:27" }], hasValues := true, source := "var mid = first + 1", declaresTypes := false }])
 
 def decl7 : Decl :=
-  (.unsupported "var declaration" "skipvars.go:30:1")
+  (.vars [{ names := [{ name := "a", ty := (.basic .uint64), blankName := "_@skipvars.go:30" }, { name := "b", ty := (.basic .uint64), blankName := "_@skipvars.go:30" }], hasValues := true, source := "var a, b = pair()", declaresTypes := false }])
 
 def decl8 : Decl :=
   (.func {
@@ -69,19 +75,22 @@ def decl8 : Decl :=
   results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }), (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (2)) })])])
-  pos := "skipvars.go:32:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "skipvars.go:32:6" })
 
 def decl9 : Decl :=
-  (.unsupported "var declaration" "skipvars.go:35:1")
+  (.vars [{ names := [{ name := "Z", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "T" []), blankName := "_@skipvars.go:35" }], hasValues := false, source := "var Z T", declaresTypes := false }])
 
 def decl10 : Decl :=
-  (.unsupported "var declaration" "skipvars.go:38:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "I" []), blankName := "_@skipvars.go:38" }], hasValues := true, source := "var _ I = (*T)(nil)", declaresTypes := false }])
 
 def decl11 : Decl :=
-  (.unsupported "var declaration" "skipvars.go:39:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "T" []), blankName := "_@skipvars.go:39" }], hasValues := true, source := "var _ = T{}", declaresTypes := false }])
 
 def decl12 : Decl :=
-  (.unsupported "var declaration" "skipvars.go:42:1")
+  (.vars [{ names := [{ name := "last", ty := (.basic .uint64), blankName := "_@skipvars.go:42" }], hasValues := true, source := "var last = mid + 1", declaresTypes := false }])
 
 def decl13 : Decl :=
   (.func {
@@ -94,14 +103,23 @@ def decl13 : Decl :=
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.ident "last" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars") { ty := (.basic .uint64), mode := .variable })])])
-  pos := "skipvars.go:45:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Last is translated: it reads only translated variables."
+  pos := "skipvars.go:45:6" })
 
 def decl14 : Decl :=
-  (.unsupported "var declaration" "skipvars.go:51:1")
+  (.vars [{ names := [{ name := "table", ty := (.array 12 (.basic .uint64)), blankName := "_@skipvars.go:51" }], hasValues := true, source := "var table = [12]uint64{1000000001, 1000000002, 1000000003, 1000000004, 1000000005, 1000000006, 1000000007, 1000000008, 1000000009, 1000000010, 1000000011, 1000000012}", declaresTypes := false }])
 
 def typeDecls : List TypeDecl := [
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars", name := "T", typeParams := [], underlying := (.struct [(.mk "n" (.basic .uint64) false "")]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars", name := "T", typeParams := [], underlying := (.struct [(.mk "n" (.basic .uint64) false "")] "struct{n uint64}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars", name := "I", typeParams := [], underlying := (.interface [(.mk "Get" "" (.func [] false [(.basic .uint64)]))] []) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "first", ty := (.basic .uint64), blankName := "_@skipvars.go:16" }], rhs := (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) }, { lhs := [{ name := "X", ty := (.pointer (.basic .uint64)), blankName := "_@skipvars.go:19" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.basic .uint64)), mode := .value }) }, { lhs := [{ name := "mid", ty := (.basic .uint64), blankName := "_@skipvars.go:27" }], rhs := (.binary .add (.ident "first" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars") { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value }) }, { lhs := [{ name := "a", ty := (.basic .uint64), blankName := "_@skipvars.go:30" }, { name := "b", ty := (.basic .uint64), blankName := "_@skipvars.go:30" }], rhs := (.unsupported "not translated (goose config)" { ty := (.tuple [(.basic .uint64), (.basic .uint64)]), mode := .value }) }, { lhs := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "I" []), blankName := "_@skipvars.go:38" }], rhs := (.call (.typeExpr { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "T" [])), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "T" [])), mode := .value }) }, { lhs := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "T" []), blankName := "_@skipvars.go:39" }], rhs := (.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars" "T" []), mode := .value }) }, { lhs := [{ name := "last", ty := (.basic .uint64), blankName := "_@skipvars.go:42" }], rhs := (.binary .add (.ident "mid" (.pkgVar "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars") { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value }) }, { lhs := [{ name := "table", ty := (.array 12 (.basic .uint64)), blankName := "_@skipvars.go:51" }], rhs := (.unsupported "not translated (goose config)" { ty := (.array 12 (.basic .uint64)), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [("X", "newX allocates a uint64 and returns its address: it terminates, cannot panic, and has no effect beyond X"), ("a", "pair returns two constants: it terminates, cannot panic, and has no effect beyond a and b"), ("b", "pair returns two constants: it terminates, cannot panic, and has no effect beyond a and b"), ("Z", "no initializer: Go zeroes Z, with no effect beyond it"), ("_@skipvars.go:38", "an interface check, (*T)(nil) converted to I: no calls, no effect"), ("_@skipvars.go:39", "a struct literal T{}: no calls, no effect"), ("table", "an array of constants: no calls, no effect beyond table")], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/skipvars"
@@ -109,5 +127,8 @@ def pkg : Package where
   imports := []
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.skipvars

@@ -14,13 +14,13 @@ namespace Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.exampl
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "xpkgalias.go:10:1")
+  (.types [{ name := "C", isAlias := true, typeParams := [], defn := (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "A" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" [])), target := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "xpkgalias.go:10:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "type declaration" "xpkgalias.go:14:1")
+  (.types [{ name := "withAliases", isAlias := false, typeParams := [], defn := (.struct [(.mk "a" (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "A" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" [])) false ""), (.mk "c" (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias" "C" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" [])) false ""), (.mk "p" (.pointer (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "L" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" []))) false ""), (.mk "g" (.slice (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "G" [(.basic .uint64)] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Box" [(.basic .uint64)]))) false ""), (.mk "m" (.pointer (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "M" [] (.named "sync" "Mutex" []))) false ""), (.mk "t" (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "Tr" [] (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" []))) false "")] "struct{a github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.A; c github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias.C; p *github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.L; g []github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.G[uint64]; m *github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.M; t github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.Tr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "xpkgalias.go:14:6" }])
 
 def decl2 : Decl :=
-  (.unsupported "type declaration" "xpkgalias.go:25:1")
+  (.types [{ name := "withAxiomatizedAlias", isAlias := false, typeParams := [], defn := (.struct [(.mk "l" (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "L" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" [])) false "")] "struct{l github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.L}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "xpkgalias.go:25:6" }])
 
 def decl3 : Decl :=
   (.func {
@@ -28,24 +28,32 @@ def decl3 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "w", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias" "withAliases" []) }, { name := "l", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" [])) }]
+  params := [{ name := "w", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias" "withAliases" []) }, { name := "l", ty := (.pointer (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "L" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" []))) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.ident "w" (.localVar false 0) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias" "withAliases" []), mode := .variable })]),
-(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.ident "l" (.localVar false 1) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" [])), mode := .variable })]),
+(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.ident "l" (.localVar false 1) { ty := (.pointer (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "L" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" []))), mode := .variable })]),
 (.ret [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) })])])
-  pos := "xpkgalias.go:29:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "xpkgalias.go:29:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias", name := "withAliases", typeParams := [], underlying := (.struct [(.mk "a" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" []) false ""), (.mk "c" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" []) false ""), (.mk "p" (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" [])) false ""), (.mk "g" (.slice (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Box" [(.basic .uint64)])) false ""), (.mk "m" (.pointer (.named "sync" "Mutex" [])) false ""), (.mk "t" (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" [])) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2", name := "Y", typeParams := [], underlying := (.struct [(.mk "v" (.basic .uint64) false "")]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep", name := "X", typeParams := [], underlying := (.struct [(.mk "n" (.basic .uint64) false "")] "struct{n uint64}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2", name := "Y", typeParams := [], underlying := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2", name := "Box", typeParams := ["T"], underlying := (.struct [(.mk "v" (.typeParam "T" 0) false "")] "struct{v T}") },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias", name := "withAliases", typeParams := [], underlying := (.struct [(.mk "a" (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "A" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" [])) false ""), (.mk "c" (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias" "C" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" [])) false ""), (.mk "p" (.pointer (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "L" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" []))) false ""), (.mk "g" (.slice (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "G" [(.basic .uint64)] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Box" [(.basic .uint64)]))) false ""), (.mk "m" (.pointer (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "M" [] (.named "sync" "Mutex" []))) false ""), (.mk "t" (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "Tr" [] (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" []))) false "")] "struct{a github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.A; c github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias.C; p *github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.L; g []github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.G[uint64]; m *github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.M; t github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep.Tr}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep", name := "X", typeParams := [], underlying := (.struct [(.mk "n" (.basic .uint64) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2", name := "Box", typeParams := ["T"], underlying := (.struct [(.mk "v" (.typeParam "T" 0) false "")]) },
-  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")]) },
-  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) },
-  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) }]
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*", "useAliases"], imports := ["*"], trusted := [], skip := [], extraTranslated := ["withAliases"], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias"
@@ -53,5 +61,8 @@ def pkg : Package where
   imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep", name := "dep" }]
   decls := [decl0, decl1, decl2, decl3]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias

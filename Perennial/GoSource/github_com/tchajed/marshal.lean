@@ -14,55 +14,235 @@ namespace Perennial.GoSource.github_com.tchajed.marshal
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "marshal.go:8:1")
+  (.types [{ name := "Enc", isAlias := false, typeParams := [], defn := (.struct [(.mk "b" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "off" (.pointer (.basic .uint64)) false "")] "struct{b []byte; off *uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Finish", id := "Finish", index := [5], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Enc", origin := "Enc.Finish" }, { name := "PutBool", id := "PutBool", index := [4], sig := (.func [(.basic .bool)] false []), recvPtr := false, recvName := "Enc", origin := "Enc.PutBool" }, { name := "PutBytes", id := "PutBytes", index := [3], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false []), recvPtr := false, recvName := "Enc", origin := "Enc.PutBytes" }, { name := "PutInt", id := "PutInt", index := [0], sig := (.func [(.basic .uint64)] false []), recvPtr := false, recvName := "Enc", origin := "Enc.PutInt" }, { name := "PutInt32", id := "PutInt32", index := [1], sig := (.func [(.basic .uint32)] false []), recvPtr := false, recvName := "Enc", origin := "Enc.PutInt32" }, { name := "PutInts", id := "PutInts", index := [2], sig := (.func [(.slice (.basic .uint64))] false []), recvPtr := false, recvName := "Enc", origin := "Enc.PutInts" }], ptrMethodSet := [{ name := "Finish", id := "Finish", index := [5], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Enc", origin := "Enc.Finish" }, { name := "PutBool", id := "PutBool", index := [4], sig := (.func [(.basic .bool)] false []), recvPtr := false, recvName := "Enc", origin := "Enc.PutBool" }, { name := "PutBytes", id := "PutBytes", index := [3], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false []), recvPtr := false, recvName := "Enc", origin := "Enc.PutBytes" }, { name := "PutInt", id := "PutInt", index := [0], sig := (.func [(.basic .uint64)] false []), recvPtr := false, recvName := "Enc", origin := "Enc.PutInt" }, { name := "PutInt32", id := "PutInt32", index := [1], sig := (.func [(.basic .uint32)] false []), recvPtr := false, recvName := "Enc", origin := "Enc.PutInt32" }, { name := "PutInts", id := "PutInts", index := [2], sig := (.func [(.slice (.basic .uint64))] false []), recvPtr := false, recvName := "Enc", origin := "Enc.PutInts" }], pos := "marshal.go:8:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): NewEncFromSlice" "marshal.go:13:1")
+  (.func {
+  name := "NewEncFromSlice"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "github.com/tchajed/marshal" "Enc" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:13:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): NewEnc" "marshal.go:20:1")
+  (.func {
+  name := "NewEnc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "sz", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "github.com/tchajed/marshal" "Enc" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:20:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): PutInt" "marshal.go:25:1")
+  (.func {
+  name := "PutInt"
+  recv := (some { name := "enc", ty := (.named "github.com/tchajed/marshal" "Enc" []), typeName := "Enc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:25:16" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): PutInt32" "marshal.go:31:1")
+  (.func {
+  name := "PutInt32"
+  recv := (some { name := "enc", ty := (.named "github.com/tchajed/marshal" "Enc" []), typeName := "Enc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint32) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:31:16" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): PutInts" "marshal.go:37:1")
+  (.func {
+  name := "PutInts"
+  recv := (some { name := "enc", ty := (.named "github.com/tchajed/marshal" "Enc" []), typeName := "Enc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "xs", ty := (.slice (.basic .uint64)) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:37:16" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): PutBytes" "marshal.go:43:1")
+  (.func {
+  name := "PutBytes"
+  recv := (some { name := "enc", ty := (.named "github.com/tchajed/marshal" "Enc" []), typeName := "Enc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:43:16" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): bool2byte" "marshal.go:49:1")
+  (.func {
+  name := "bool2byte"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "byte" [] (.basic .uint8)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:49:6" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): PutBool" "marshal.go:57:1")
+  (.func {
+  name := "PutBool"
+  recv := (some { name := "enc", ty := (.named "github.com/tchajed/marshal" "Enc" []), typeName := "Enc" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.basic .bool) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:57:16" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): Finish" "marshal.go:63:1")
+  (.func {
+  name := "Finish"
+  recv := (some { name := "enc", ty := (.named "github.com/tchajed/marshal" "Enc" []), typeName := "Enc" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:63:16" })
 
 def decl10 : Decl :=
-  (.unsupported "type declaration" "marshal.go:69:1")
+  (.types [{ name := "Dec", isAlias := false, typeParams := [], defn := (.struct [(.mk "b" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "off" (.pointer (.basic .uint64)) false "")] "struct{b []byte; off *uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "GetBool", id := "GetBool", index := [4], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Dec", origin := "Dec.GetBool" }, { name := "GetBytes", id := "GetBytes", index := [3], sig := (.func [(.basic .uint64)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Dec", origin := "Dec.GetBytes" }, { name := "GetInt", id := "GetInt", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "Dec", origin := "Dec.GetInt" }, { name := "GetInt32", id := "GetInt32", index := [1], sig := (.func [] false [(.basic .uint32)]), recvPtr := false, recvName := "Dec", origin := "Dec.GetInt32" }, { name := "GetInts", id := "GetInts", index := [2], sig := (.func [(.basic .uint64)] false [(.slice (.basic .uint64))]), recvPtr := false, recvName := "Dec", origin := "Dec.GetInts" }], ptrMethodSet := [{ name := "GetBool", id := "GetBool", index := [4], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Dec", origin := "Dec.GetBool" }, { name := "GetBytes", id := "GetBytes", index := [3], sig := (.func [(.basic .uint64)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Dec", origin := "Dec.GetBytes" }, { name := "GetInt", id := "GetInt", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "Dec", origin := "Dec.GetInt" }, { name := "GetInt32", id := "GetInt32", index := [1], sig := (.func [] false [(.basic .uint32)]), recvPtr := false, recvName := "Dec", origin := "Dec.GetInt32" }, { name := "GetInts", id := "GetInts", index := [2], sig := (.func [(.basic .uint64)] false [(.slice (.basic .uint64))]), recvPtr := false, recvName := "Dec", origin := "Dec.GetInts" }], pos := "marshal.go:69:6" }])
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): NewDec" "marshal.go:74:1")
+  (.func {
+  name := "NewDec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "github.com/tchajed/marshal" "Dec" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:74:6" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): GetInt" "marshal.go:78:1")
+  (.func {
+  name := "GetInt"
+  recv := (some { name := "dec", ty := (.named "github.com/tchajed/marshal" "Dec" []), typeName := "Dec" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:78:16" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): GetInt32" "marshal.go:84:1")
+  (.func {
+  name := "GetInt32"
+  recv := (some { name := "dec", ty := (.named "github.com/tchajed/marshal" "Dec" []), typeName := "Dec" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:84:16" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): GetInts" "marshal.go:90:1")
+  (.func {
+  name := "GetInts"
+  recv := (some { name := "dec", ty := (.named "github.com/tchajed/marshal" "Dec" []), typeName := "Dec" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "num", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .uint64)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:90:16" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): GetBytes" "marshal.go:98:1")
+  (.func {
+  name := "GetBytes"
+  recv := (some { name := "dec", ty := (.named "github.com/tchajed/marshal" "Dec" []), typeName := "Dec" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "num", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:98:16" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): GetBool" "marshal.go:105:1")
+  (.func {
+  name := "GetBool"
+  recv := (some { name := "dec", ty := (.named "github.com/tchajed/marshal" "Dec" []), typeName := "Dec" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "marshal.go:105:16" })
 
 def decl17 : Decl :=
   (.func {
@@ -78,7 +258,10 @@ def decl17 : Decl :=
 (.ifS none (.binary .lss (.ident "new_cap" (.localVar false 0) { ty := (.basic .uint64), mode := .variable }) (.ident "min_cap" (.localVar false 2) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.ident "new_cap" (.localVar false 0) { ty := (.basic .uint64), mode := .variable })] [(.ident "min_cap" (.localVar false 2) { ty := (.basic .uint64), mode := .variable })])] none),
 (.ret [(.ident "new_cap" (.localVar false 0) { ty := (.basic .uint64), mode := .variable })])])
-  pos := "stateless.go:8:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless.go:8:6" })
 
 def decl18 : Decl :=
   (.func {
@@ -86,18 +269,21 @@ def decl18 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "additional", ty := (.basic .uint64) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "additional", ty := (.basic .uint64) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "min_cap" (.localVar true 3) { ty := (.basic .uint64), mode := .novalue })] [(.call (.selector (.ident "std" (.pkgName "github.com/goose-lang/std") { ty := (.unsupported "invalid type"), mode := .novalue }) "SumAssumeNoOverflow" (.func "github.com/goose-lang/std" []) { ty := (.func [(.basic .uint64), (.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 4) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value }), (.ident "additional" (.localVar false 5) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
-(.ifS none (.binary .lss (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 4) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value }) (.ident "min_cap" (.localVar false 3) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.define [(.ident "new_cap" (.localVar true 6) { ty := (.basic .uint64), mode := .novalue })] [(.call (.ident "compute_new_cap" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.basic .uint64), (.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 4) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value }), (.ident "min_cap" (.localVar false 3) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
-(.define [(.ident "dest" (.localVar true 7) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int), (.basic .uint64)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 4) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.ident "new_cap" (.localVar false 6) { ty := (.basic .uint64), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "dest" (.localVar false 7) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "b" (.localVar false 4) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })),
-(.ret [(.ident "dest" (.localVar false 7) { ty := (.slice (.basic .uint8)), mode := .variable })])] (some (.block [
-(.ret [(.ident "b" (.localVar false 4) { ty := (.slice (.basic .uint8)), mode := .variable })])])))])
-  pos := "stateless.go:19:1" })
+(.define [(.ident "min_cap" (.localVar true 3) { ty := (.basic .uint64), mode := .novalue })] [(.call (.selector (.ident "std" (.pkgName "github.com/goose-lang/std") { ty := (.unsupported "invalid type"), mode := .novalue }) "SumAssumeNoOverflow" (.func "github.com/goose-lang/std" []) { ty := (.func [(.basic .uint64), (.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 4) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value }), (.ident "additional" (.localVar false 5) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
+(.ifS none (.binary .lss (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 4) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value }) (.ident "min_cap" (.localVar false 3) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "new_cap" (.localVar true 6) { ty := (.basic .uint64), mode := .novalue })] [(.call (.ident "compute_new_cap" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.basic .uint64), (.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 4) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value }), (.ident "min_cap" (.localVar false 3) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
+(.define [(.ident "dest" (.localVar true 7) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int), (.basic .uint64)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }), (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 4) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.ident "new_cap" (.localVar false 6) { ty := (.basic .uint64), mode := .variable })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "dest" (.localVar false 7) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "b" (.localVar false 4) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })),
+(.ret [(.ident "dest" (.localVar false 7) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])] (some (.block [
+(.ret [(.ident "b" (.localVar false 4) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])])))])
+  localTypes := []
+  hasBody := true
+  doc := "Grow a slice to have at least `additional` unused bytes in the capacity.\nRuntime-check against overflow."
+  pos := "stateless.go:19:6" })
 
 def decl19 : Decl :=
   (.func {
@@ -105,13 +291,16 @@ def decl19 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   variadic := false
-  results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "i" (.localVar true 8) { ty := (.basic .uint64), mode := .novalue })] [(.call (.fieldSel (.selector (.ident "binary" (.pkgName "encoding/binary") { ty := (.unsupported "invalid type"), mode := .novalue }) "LittleEndian" (.pkgVar "encoding/binary") { ty := (.named "encoding/binary" "littleEndian" []), mode := .variable }) "Uint64" { kind := .methodVal, recv := (.named "encoding/binary" "littleEndian" []), index := [6], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [(.slice (.basic .uint8))] false [(.basic .uint64)]), mode := .value }) [(.ident "b" (.localVar false 9) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
-(.ret [(.ident "i" (.localVar false 8) { ty := (.basic .uint64), mode := .variable }), (.slice (.ident "b" (.localVar false 9) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (8)) })) none none { ty := (.slice (.basic .uint8)), mode := .value })])])
-  pos := "stateless.go:40:1" })
+(.define [(.ident "i" (.localVar true 8) { ty := (.basic .uint64), mode := .novalue })] [(.call (.fieldSel (.selector (.ident "binary" (.pkgName "encoding/binary") { ty := (.unsupported "invalid type"), mode := .novalue }) "LittleEndian" (.pkgVar "encoding/binary") { ty := (.named "encoding/binary" "littleEndian" []), mode := .variable }) "Uint64" { kind := .methodVal, recv := (.named "encoding/binary" "littleEndian" []), index := [6], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .uint64)]), mode := .value }) [(.ident "b" (.localVar false 9) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
+(.ret [(.ident "i" (.localVar false 8) { ty := (.basic .uint64), mode := .variable }), (.slice (.ident "b" (.localVar false 9) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (8)) })) none none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless.go:40:6" })
 
 def decl20 : Decl :=
   (.func {
@@ -119,16 +308,31 @@ def decl20 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   variadic := false
-  results := [{ name := "_", ty := (.basic .uint32) }, { name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.basic .uint32) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "i" (.localVar true 10) { ty := (.basic .uint32), mode := .novalue })] [(.call (.fieldSel (.selector (.ident "binary" (.pkgName "encoding/binary") { ty := (.unsupported "invalid type"), mode := .novalue }) "LittleEndian" (.pkgVar "encoding/binary") { ty := (.named "encoding/binary" "littleEndian" []), mode := .variable }) "Uint32" { kind := .methodVal, recv := (.named "encoding/binary" "littleEndian" []), index := [3], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [(.slice (.basic .uint8))] false [(.basic .uint32)]), mode := .value }) [(.ident "b" (.localVar false 11) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .uint32), mode := .value })]),
-(.ret [(.ident "i" (.localVar false 10) { ty := (.basic .uint32), mode := .variable }), (.slice (.ident "b" (.localVar false 11) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (4)) })) none none { ty := (.slice (.basic .uint8)), mode := .value })])])
-  pos := "stateless.go:45:1" })
+(.define [(.ident "i" (.localVar true 10) { ty := (.basic .uint32), mode := .novalue })] [(.call (.fieldSel (.selector (.ident "binary" (.pkgName "encoding/binary") { ty := (.unsupported "invalid type"), mode := .novalue }) "LittleEndian" (.pkgVar "encoding/binary") { ty := (.named "encoding/binary" "littleEndian" []), mode := .variable }) "Uint32" { kind := .methodVal, recv := (.named "encoding/binary" "littleEndian" []), index := [3], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .uint32)]), mode := .value }) [(.ident "b" (.localVar false 11) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .uint32), mode := .value })]),
+(.ret [(.ident "i" (.localVar false 10) { ty := (.basic .uint32), mode := .variable }), (.slice (.ident "b" (.localVar false 11) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (4)) })) none none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless.go:45:6" })
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): ReadInts" "stateless.go:50:1")
+  (.func {
+  name := "ReadInts"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "num", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .uint64)) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless.go:50:6" })
 
 def decl22 : Decl :=
   (.func {
@@ -136,13 +340,16 @@ def decl22 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "l", ty := (.basic .uint64) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "l", ty := (.basic .uint64) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }, { name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "s" (.localVar true 12) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.slice (.ident "b" (.localVar false 13) { ty := (.slice (.basic .uint8)), mode := .variable }) none (some (.ident "l" (.localVar false 14) { ty := (.basic .uint64), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.ret [(.ident "s" (.localVar false 12) { ty := (.slice (.basic .uint8)), mode := .variable }), (.slice (.ident "b" (.localVar false 13) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.ident "l" (.localVar false 14) { ty := (.basic .uint64), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value })])])
-  pos := "stateless.go:62:1" })
+(.define [(.ident "s" (.localVar true 12) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.slice (.ident "b" (.localVar false 13) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) none (some (.ident "l" (.localVar false 14) { ty := (.basic .uint64), mode := .variable })) none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.ret [(.ident "s" (.localVar false 12) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.slice (.ident "b" (.localVar false 13) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (some (.ident "l" (.localVar false 14) { ty := (.basic .uint64), mode := .variable })) none none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "ReadBytes reads `l` bytes from b and returns (bs, rest)"
+  pos := "stateless.go:62:6" })
 
 def decl23 : Decl :=
   (.func {
@@ -150,14 +357,17 @@ def decl23 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "l", ty := (.basic .uint64) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "l", ty := (.basic .uint64) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }, { name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "s" (.localVar true 15) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.ident "l" (.localVar false 16) { ty := (.basic .uint64), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 15) { ty := (.slice (.basic .uint8)), mode := .variable }), (.slice (.ident "b" (.localVar false 17) { ty := (.slice (.basic .uint8)), mode := .variable }) none (some (.ident "l" (.localVar false 16) { ty := (.basic .uint64), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.basic .int), mode := .value })),
-(.ret [(.ident "s" (.localVar false 15) { ty := (.slice (.basic .uint8)), mode := .variable }), (.slice (.ident "b" (.localVar false 17) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.ident "l" (.localVar false 16) { ty := (.basic .uint64), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value })])])
-  pos := "stateless.go:68:1" })
+(.define [(.ident "s" (.localVar true 15) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }), (.ident "l" (.localVar false 16) { ty := (.basic .uint64), mode := .variable })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 15) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.slice (.ident "b" (.localVar false 17) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) none (some (.ident "l" (.localVar false 16) { ty := (.basic .uint64), mode := .variable })) none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.basic .int), mode := .value })),
+(.ret [(.ident "s" (.localVar false 15) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.slice (.ident "b" (.localVar false 17) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (some (.ident "l" (.localVar false 16) { ty := (.basic .uint64), mode := .variable })) none none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "Like ReadBytes, but avoids keeping the source slice [b] alive."
+  pos := "stateless.go:68:6" })
 
 def decl24 : Decl :=
   (.func {
@@ -165,13 +375,16 @@ def decl24 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   variadic := false
-  results := [{ name := "_", ty := (.basic .bool) }, { name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.basic .bool) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "x" (.localVar true 18) { ty := (.basic .bool), mode := .novalue })] [(.binary .neq (.index (.ident "b" (.localVar false 19) { ty := (.slice (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint8), mode := .variable }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })]),
-(.ret [(.ident "x" (.localVar false 18) { ty := (.basic .bool), mode := .variable }), (.slice (.ident "b" (.localVar false 19) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })) none none { ty := (.slice (.basic .uint8)), mode := .value })])])
-  pos := "stateless.go:74:1" })
+(.define [(.ident "x" (.localVar true 18) { ty := (.basic .bool), mode := .novalue })] [(.binary .neq (.index (.ident "b" (.localVar false 19) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable }) (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })]),
+(.ret [(.ident "x" (.localVar false 18) { ty := (.basic .bool), mode := .variable }), (.slice (.ident "b" (.localVar false 19) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (some (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })) none none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless.go:74:6" })
 
 def decl25 : Decl :=
   (.func {
@@ -179,14 +392,17 @@ def decl25 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }, { name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "l" (.localVar true 20) { ty := (.basic .uint64), mode := .novalue }), (.ident "b2" (.localVar true 21) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "ReadInt" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.basic .uint8))] false [(.basic .uint64), (.slice (.basic .uint8))]), mode := .value }) [(.ident "b" (.localVar false 22) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .uint64), (.slice (.basic .uint8))]), mode := .value })]),
-(.define [(.ident "bs" (.localVar true 23) { ty := (.slice (.basic .uint8)), mode := .novalue }), (.ident "b3" (.localVar true 24) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "ReadBytes" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64)] false [(.slice (.basic .uint8)), (.slice (.basic .uint8))]), mode := .value }) [(.ident "b2" (.localVar false 21) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "l" (.localVar false 20) { ty := (.basic .uint64), mode := .variable })] false { ty := (.tuple [(.slice (.basic .uint8)), (.slice (.basic .uint8))]), mode := .value })]),
-(.ret [(.ident "bs" (.localVar false 23) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "b3" (.localVar false 24) { ty := (.slice (.basic .uint8)), mode := .variable })])])
-  pos := "stateless.go:79:1" })
+(.define [(.ident "l" (.localVar true 20) { ty := (.basic .uint64), mode := .novalue }), (.ident "b2" (.localVar true 21) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "ReadInt" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .uint64), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.ident "b" (.localVar false 22) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.tuple [(.basic .uint64), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value })]),
+(.define [(.ident "bs" (.localVar true 23) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue }), (.ident "b3" (.localVar true 24) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "ReadBytes" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64)] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.ident "b2" (.localVar false 21) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "l" (.localVar false 20) { ty := (.basic .uint64), mode := .variable })] false { ty := (.tuple [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value })]),
+(.ret [(.ident "bs" (.localVar false 23) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "b3" (.localVar false 24) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless.go:79:6" })
 
 def decl26 : Decl :=
   (.func {
@@ -194,16 +410,19 @@ def decl26 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "i", ty := (.basic .uint64) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "i", ty := (.basic .uint64) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "b2" (.localVar true 25) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "reserve" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64)] false [(.slice (.basic .uint8))]), mode := .value }) [(.ident "b" (.localVar false 26) { ty := (.slice (.basic .uint8)), mode := .variable }), (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (8)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.define [(.ident "off" (.localVar true 27) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b2" (.localVar false 25) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
-(.define [(.ident "b3" (.localVar true 28) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.slice (.ident "b2" (.localVar false 25) { ty := (.slice (.basic .uint8)), mode := .variable }) none (some (.binary .add (.ident "off" (.localVar false 27) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (8)) }) true true { ty := (.basic .int), mode := .value })) none { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.expr (.call (.fieldSel (.selector (.ident "binary" (.pkgName "encoding/binary") { ty := (.unsupported "invalid type"), mode := .novalue }) "LittleEndian" (.pkgVar "encoding/binary") { ty := (.named "encoding/binary" "littleEndian" []), mode := .variable }) "PutUint64" { kind := .methodVal, recv := (.named "encoding/binary" "littleEndian" []), index := [7], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64)] false []), mode := .value }) [(.slice (.ident "b3" (.localVar false 28) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.ident "off" (.localVar false 27) { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value }), (.ident "i" (.localVar false 29) { ty := (.basic .uint64), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.ret [(.ident "b3" (.localVar false 28) { ty := (.slice (.basic .uint8)), mode := .variable })])])
-  pos := "stateless.go:88:1" })
+(.define [(.ident "b2" (.localVar true 25) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "reserve" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.ident "b" (.localVar false 26) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (8)) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.define [(.ident "off" (.localVar true 27) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b2" (.localVar false 25) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
+(.define [(.ident "b3" (.localVar true 28) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.slice (.ident "b2" (.localVar false 25) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) none (some (.binary .add (.ident "off" (.localVar false 27) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (8)) }) true true { ty := (.basic .int), mode := .value })) none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.expr (.call (.fieldSel (.selector (.ident "binary" (.pkgName "encoding/binary") { ty := (.unsupported "invalid type"), mode := .novalue }) "LittleEndian" (.pkgVar "encoding/binary") { ty := (.named "encoding/binary" "littleEndian" []), mode := .variable }) "PutUint64" { kind := .methodVal, recv := (.named "encoding/binary" "littleEndian" []), index := [7], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64)] false []), mode := .value }) [(.slice (.ident "b3" (.localVar false 28) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (some (.ident "off" (.localVar false 27) { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value }), (.ident "i" (.localVar false 29) { ty := (.basic .uint64), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.ident "b3" (.localVar false 28) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := "WriteInt appends i in little-endian format to b, returning the new slice."
+  pos := "stateless.go:88:6" })
 
 def decl27 : Decl :=
   (.func {
@@ -211,16 +430,19 @@ def decl27 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "i", ty := (.basic .uint32) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "i", ty := (.basic .uint32) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "b2" (.localVar true 30) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "reserve" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64)] false [(.slice (.basic .uint8))]), mode := .value }) [(.ident "b" (.localVar false 31) { ty := (.slice (.basic .uint8)), mode := .variable }), (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (4)) })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.define [(.ident "off" (.localVar true 32) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b2" (.localVar false 30) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
-(.define [(.ident "b3" (.localVar true 33) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.slice (.ident "b2" (.localVar false 30) { ty := (.slice (.basic .uint8)), mode := .variable }) none (some (.binary .add (.ident "off" (.localVar false 32) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (4)) }) true true { ty := (.basic .int), mode := .value })) none { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.expr (.call (.fieldSel (.selector (.ident "binary" (.pkgName "encoding/binary") { ty := (.unsupported "invalid type"), mode := .novalue }) "LittleEndian" (.pkgVar "encoding/binary") { ty := (.named "encoding/binary" "littleEndian" []), mode := .variable }) "PutUint32" { kind := .methodVal, recv := (.named "encoding/binary" "littleEndian" []), index := [4], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [(.slice (.basic .uint8)), (.basic .uint32)] false []), mode := .value }) [(.slice (.ident "b3" (.localVar false 33) { ty := (.slice (.basic .uint8)), mode := .variable }) (some (.ident "off" (.localVar false 32) { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value }), (.ident "i" (.localVar false 34) { ty := (.basic .uint32), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
-(.ret [(.ident "b3" (.localVar false 33) { ty := (.slice (.basic .uint8)), mode := .variable })])])
-  pos := "stateless.go:98:1" })
+(.define [(.ident "b2" (.localVar true 30) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "reserve" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.ident "b" (.localVar false 31) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (4)) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.define [(.ident "off" (.localVar true 32) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b2" (.localVar false 30) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
+(.define [(.ident "b3" (.localVar true 33) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.slice (.ident "b2" (.localVar false 30) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) none (some (.binary .add (.ident "off" (.localVar false 32) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (4)) }) true true { ty := (.basic .int), mode := .value })) none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.expr (.call (.fieldSel (.selector (.ident "binary" (.pkgName "encoding/binary") { ty := (.unsupported "invalid type"), mode := .novalue }) "LittleEndian" (.pkgVar "encoding/binary") { ty := (.named "encoding/binary" "littleEndian" []), mode := .variable }) "PutUint32" { kind := .methodVal, recv := (.named "encoding/binary" "littleEndian" []), index := [4], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint32)] false []), mode := .value }) [(.slice (.ident "b3" (.localVar false 33) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (some (.ident "off" (.localVar false 32) { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value }), (.ident "i" (.localVar false 34) { ty := (.basic .uint32), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.ident "b3" (.localVar false 33) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := "WriteInt32 appends 32-bit integer i in little-endian format to b, returning the new slice."
+  pos := "stateless.go:98:6" })
 
 def decl28 : Decl :=
   (.func {
@@ -228,15 +450,30 @@ def decl28 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "data", ty := (.slice (.basic .uint8)) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.ret [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.ident "b" (.localVar false 35) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "data" (.localVar false 36) { ty := (.slice (.basic .uint8)), mode := .variable })] true { ty := (.slice (.basic .uint8)), mode := .value })])])
-  pos := "stateless.go:107:1" })
+(.ret [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] true [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.ident "b" (.localVar false 35) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "data" (.localVar false 36) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] true { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "Append data to b, returning the new slice."
+  pos := "stateless.go:107:6" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): WriteInts" "stateless.go:111:1")
+  (.func {
+  name := "WriteInts"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "xs", ty := (.slice (.basic .uint64)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless.go:111:6" })
 
 def decl30 : Decl :=
   (.func {
@@ -244,14 +481,17 @@ def decl30 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "x", ty := (.basic .bool) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "x", ty := (.basic .bool) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
 (.ifS none (.ident "x" (.localVar false 37) { ty := (.basic .bool), mode := .variable }) [
-(.ret [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.ident "b" (.localVar false 38) { ty := (.slice (.basic .uint8)), mode := .variable }), (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (1)) })] false { ty := (.slice (.basic .uint8)), mode := .value })])] (some (.block [
-(.ret [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.ident "b" (.localVar false 38) { ty := (.slice (.basic .uint8)), mode := .variable }), (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (0)) })] false { ty := (.slice (.basic .uint8)), mode := .value })])])))])
-  pos := "stateless.go:119:1" })
+(.ret [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] true [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.ident "b" (.localVar false 38) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (1)) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])] (some (.block [
+(.ret [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] true [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.ident "b" (.localVar false 38) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (0)) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])])))])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless.go:119:6" })
 
 def decl31 : Decl :=
   (.func {
@@ -259,13 +499,16 @@ def decl31 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "bs", ty := (.slice (.basic .uint8)) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "bs", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "b2" (.localVar true 39) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "WriteInt" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64)] false [(.slice (.basic .uint8))]), mode := .value }) [(.ident "b" (.localVar false 40) { ty := (.slice (.basic .uint8)), mode := .variable }), (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "bs" (.localVar false 41) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.ret [(.call (.ident "WriteBytes" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.slice (.basic .uint8))]), mode := .value }) [(.ident "b2" (.localVar false 39) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "bs" (.localVar false 41) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })])])
-  pos := "stateless.go:127:1" })
+(.define [(.ident "b2" (.localVar true 39) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "WriteInt" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.ident "b" (.localVar false 40) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "bs" (.localVar false 41) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.ret [(.call (.ident "WriteBytes" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.ident "b2" (.localVar false 39) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "bs" (.localVar false 41) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless.go:127:6" })
 
 def decl32 : Decl :=
   (.func {
@@ -273,18 +516,21 @@ def decl32 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "count", ty := (.basic .uint64) }, { name := "readOne", ty := (.func [(.slice (.basic .uint8))] false [(.typeParam "T" 0), (.slice (.basic .uint8))]) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "count", ty := (.basic .uint64) }, { name := "readOne", ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.typeParam "T" 0), (.slice (.alias "" "byte" [] (.basic .uint8)))]) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.typeParam "T" 0)) }, { name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.typeParam "T" 0)) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.varDecl [(.varSpec [(.ident "b2" (.localVar true 42) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.ident "b" (.localVar false 43) { ty := (.slice (.basic .uint8)), mode := .variable })])]),
+(.varDecl [(.varSpec [(.ident "b2" (.localVar true 42) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.ident "b" (.localVar false 43) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])]),
 (.varDecl [(.varSpec [(.ident "xs" (.localVar true 44) { ty := (.slice (.typeParam "T" 0)), mode := .novalue })] [(.compositeLit true [] { ty := (.slice (.typeParam "T" 0)), mode := .value })])]),
 (.forS (some (.define [(.ident "i" (.localVar true 45) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false 45) { ty := (.basic .uint64), mode := .variable }) (.ident "count" (.localVar false 46) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 45) { ty := (.basic .uint64), mode := .variable }) true)) [
-(.define [(.ident "xNew" (.localVar true 47) { ty := (.typeParam "T" 0), mode := .novalue }), (.ident "bNew" (.localVar true 48) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "readOne" (.localVar false 49) { ty := (.func [(.slice (.basic .uint8))] false [(.typeParam "T" 0), (.slice (.basic .uint8))]), mode := .variable }) [(.ident "b2" (.localVar false 42) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.typeParam "T" 0), (.slice (.basic .uint8))]), mode := .value })]),
+(.define [(.ident "xNew" (.localVar true 47) { ty := (.typeParam "T" 0), mode := .novalue }), (.ident "bNew" (.localVar true 48) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "readOne" (.localVar false 49) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.typeParam "T" 0), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .variable }) [(.ident "b2" (.localVar false 42) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.tuple [(.typeParam "T" 0), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value })]),
 (.assign [(.ident "xs" (.localVar false 44) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.typeParam "T" 0)), (.slice (.typeParam "T" 0))] true [(.slice (.typeParam "T" 0))]), mode := .builtin }) [(.ident "xs" (.localVar false 44) { ty := (.slice (.typeParam "T" 0)), mode := .variable }), (.ident "xNew" (.localVar false 47) { ty := (.typeParam "T" 0), mode := .variable })] false { ty := (.slice (.typeParam "T" 0)), mode := .value })]),
-(.assign [(.ident "b2" (.localVar false 42) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.ident "bNew" (.localVar false 48) { ty := (.slice (.basic .uint8)), mode := .variable })])]),
-(.ret [(.ident "xs" (.localVar false 44) { ty := (.slice (.typeParam "T" 0)), mode := .variable }), (.ident "b2" (.localVar false 42) { ty := (.slice (.basic .uint8)), mode := .variable })])])
-  pos := "stateless_slice.go:3:1" })
+(.assign [(.ident "b2" (.localVar false 42) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] [(.ident "bNew" (.localVar false 48) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])]),
+(.ret [(.ident "xs" (.localVar false 44) { ty := (.slice (.typeParam "T" 0)), mode := .variable }), (.ident "b2" (.localVar false 42) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless_slice.go:3:6" })
 
 def decl33 : Decl :=
   (.func {
@@ -292,13 +538,16 @@ def decl33 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "readOne", ty := (.func [(.slice (.basic .uint8))] false [(.typeParam "T" 0), (.slice (.basic .uint8))]) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "readOne", ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.typeParam "T" 0), (.slice (.alias "" "byte" [] (.basic .uint8)))]) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.typeParam "T" 0)) }, { name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.typeParam "T" 0)) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "count" (.localVar true 50) { ty := (.basic .uint64), mode := .novalue }), (.ident "b2" (.localVar true 51) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "ReadInt" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.basic .uint8))] false [(.basic .uint64), (.slice (.basic .uint8))]), mode := .value }) [(.ident "b" (.localVar false 52) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .uint64), (.slice (.basic .uint8))]), mode := .value })]),
-(.ret [(.call (.ident "ReadSlice" (.func "github.com/tchajed/marshal" [(.typeParam "T" 0)]) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64), (.func [(.slice (.basic .uint8))] false [(.typeParam "T" 0), (.slice (.basic .uint8))])] false [(.slice (.typeParam "T" 0)), (.slice (.basic .uint8))]), mode := .value }) [(.ident "b2" (.localVar false 51) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "count" (.localVar false 50) { ty := (.basic .uint64), mode := .variable }), (.ident "readOne" (.localVar false 53) { ty := (.func [(.slice (.basic .uint8))] false [(.typeParam "T" 0), (.slice (.basic .uint8))]), mode := .variable })] false { ty := (.tuple [(.slice (.typeParam "T" 0)), (.slice (.basic .uint8))]), mode := .value })])])
-  pos := "stateless_slice.go:14:1" })
+(.define [(.ident "count" (.localVar true 50) { ty := (.basic .uint64), mode := .novalue }), (.ident "b2" (.localVar true 51) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "ReadInt" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .uint64), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.ident "b" (.localVar false 52) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.tuple [(.basic .uint64), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value })]),
+(.ret [(.call (.ident "ReadSlice" (.func "github.com/tchajed/marshal" [(.typeParam "T" 0)]) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64), (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.typeParam "T" 0), (.slice (.alias "" "byte" [] (.basic .uint8)))])] false [(.slice (.typeParam "T" 0)), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.ident "b2" (.localVar false 51) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "count" (.localVar false 50) { ty := (.basic .uint64), mode := .variable }), (.ident "readOne" (.localVar false 53) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.typeParam "T" 0), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .variable })] false { ty := (.tuple [(.slice (.typeParam "T" 0)), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless_slice.go:14:6" })
 
 def decl34 : Decl :=
   (.func {
@@ -306,15 +555,18 @@ def decl34 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "xs", ty := (.slice (.typeParam "T" 0)) }, { name := "writeOne", ty := (.func [(.slice (.basic .uint8)), (.typeParam "T" 0)] false [(.slice (.basic .uint8))]) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "xs", ty := (.slice (.typeParam "T" 0)) }, { name := "writeOne", ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.typeParam "T" 0)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.varDecl [(.varSpec [(.ident "b2" (.localVar true 54) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.ident "b" (.localVar false 55) { ty := (.slice (.basic .uint8)), mode := .variable })])]),
+(.varDecl [(.varSpec [(.ident "b2" (.localVar true 54) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.ident "b" (.localVar false 55) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])]),
 (.range (some (.ident "_" (.localVar true 56) { ty := (.basic .int), mode := .novalue })) (some (.ident "x" (.localVar true 57) { ty := (.typeParam "T" 0), mode := .novalue })) true (.ident "xs" (.localVar false 58) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) [
-(.assign [(.ident "b2" (.localVar false 54) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "writeOne" (.localVar false 59) { ty := (.func [(.slice (.basic .uint8)), (.typeParam "T" 0)] false [(.slice (.basic .uint8))]), mode := .variable }) [(.ident "b2" (.localVar false 54) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "x" (.localVar false 57) { ty := (.typeParam "T" 0), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })])]),
-(.ret [(.ident "b2" (.localVar false 54) { ty := (.slice (.basic .uint8)), mode := .variable })])])
-  pos := "stateless_slice.go:19:1" })
+(.assign [(.ident "b2" (.localVar false 54) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] [(.call (.ident "writeOne" (.localVar false 59) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.typeParam "T" 0)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .variable }) [(.ident "b2" (.localVar false 54) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "x" (.localVar false 57) { ty := (.typeParam "T" 0), mode := .variable })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])]),
+(.ret [(.ident "b2" (.localVar false 54) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless_slice.go:19:6" })
 
 def decl35 : Decl :=
   (.func {
@@ -322,18 +574,28 @@ def decl35 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }, { name := "xs", ty := (.slice (.typeParam "T" 0)) }, { name := "writeOne", ty := (.func [(.slice (.basic .uint8)), (.typeParam "T" 0)] false [(.slice (.basic .uint8))]) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "xs", ty := (.slice (.typeParam "T" 0)) }, { name := "writeOne", ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.typeParam "T" 0)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
-(.define [(.ident "b2" (.localVar true 60) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "WriteInt" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64)] false [(.slice (.basic .uint8))]), mode := .value }) [(.ident "b" (.localVar false 61) { ty := (.slice (.basic .uint8)), mode := .variable }), (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.ident "xs" (.localVar false 62) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.define [(.ident "b3" (.localVar true 63) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "WriteSlice" (.func "github.com/tchajed/marshal" [(.typeParam "T" 0)]) { ty := (.func [(.slice (.basic .uint8)), (.slice (.typeParam "T" 0)), (.func [(.slice (.basic .uint8)), (.typeParam "T" 0)] false [(.slice (.basic .uint8))])] false [(.slice (.basic .uint8))]), mode := .value }) [(.ident "b2" (.localVar false 60) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "xs" (.localVar false 62) { ty := (.slice (.typeParam "T" 0)), mode := .variable }), (.ident "writeOne" (.localVar false 64) { ty := (.func [(.slice (.basic .uint8)), (.typeParam "T" 0)] false [(.slice (.basic .uint8))]), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.ret [(.ident "b3" (.localVar false 63) { ty := (.slice (.basic .uint8)), mode := .variable })])])
-  pos := "stateless_slice.go:27:1" })
+(.define [(.ident "b2" (.localVar true 60) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "WriteInt" (.func "github.com/tchajed/marshal" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.ident "b" (.localVar false 61) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.ident "xs" (.localVar false 62) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.define [(.ident "b3" (.localVar true 63) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "WriteSlice" (.func "github.com/tchajed/marshal" [(.typeParam "T" 0)]) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.typeParam "T" 0)), (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.typeParam "T" 0)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))])] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.ident "b2" (.localVar false 60) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "xs" (.localVar false 62) { ty := (.slice (.typeParam "T" 0)), mode := .variable }), (.ident "writeOne" (.localVar false 64) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.typeParam "T" 0)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .variable })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.ret [(.ident "b3" (.localVar false 63) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stateless_slice.go:27:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "encoding/binary", name := "littleEndian", typeParams := [], underlying := (.struct []) },
+  { pkg := "github.com/tchajed/marshal", name := "Enc", typeParams := [], underlying := (.struct [(.mk "b" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "off" (.pointer (.basic .uint64)) false "")] "struct{b []byte; off *uint64}") },
+  { pkg := "github.com/tchajed/marshal", name := "Dec", typeParams := [], underlying := (.struct [(.mk "b" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "off" (.pointer (.basic .uint64)) false "")] "struct{b []byte; off *uint64}") },
+  { pkg := "encoding/binary", name := "littleEndian", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["compute_new_cap", "reserve", "ReadInt", "ReadInt32", "ReadBytes", "ReadBytesCopy", "ReadBool", "ReadLenPrefixedBytes", "WriteInt", "WriteInt32", "WriteBytes", "WriteBool", "WriteLenPrefixedBytes", "ReadSlice", "ReadSliceLenPrefix", "WriteSlice", "WriteSliceLenPrefix", "Dec", "Enc"], imports := ["github.com/goose-lang/primitive", "github.com/goose-lang/std", "encoding/binary"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/tchajed/marshal"
@@ -341,5 +603,8 @@ def pkg : Package where
   imports := [{ path := "encoding/binary", name := "binary" }, { path := "github.com/goose-lang/std", name := "std" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.tchajed.marshal

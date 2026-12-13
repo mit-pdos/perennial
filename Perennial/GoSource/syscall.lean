@@ -14,28 +14,100 @@ namespace Perennial.GoSource.syscall
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): readInt" "dirent.go:17:1")
+  (.func {
+  name := "readInt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "off", ty := (.basic .uintptr) }, { name := "size", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "u", ty := (.basic .uint64) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "readInt returns the size-bytes unsigned integer in native byte order at offset off."
+  pos := "dirent.go:17:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): readIntBE" "dirent.go:27:1")
+  (.func {
+  name := "readIntBE"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "size", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dirent.go:27:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): readIntLE" "dirent.go:42:1")
+  (.func {
+  name := "readIntLE"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "size", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dirent.go:42:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): ParseDirent" "dirent.go:61:1")
+  (.func {
+  name := "ParseDirent"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "max", ty := (.basic .int) }, { name := "names", ty := (.slice (.basic .string)) }]
+  variadic := false
+  results := [{ name := "consumed", ty := (.basic .int) }, { name := "count", ty := (.basic .int) }, { name := "newnames", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ParseDirent parses up to max directory entries in buf,\nappending the names to names. It returns the number of\nbytes consumed from buf, the number of entries added\nto names, and the new names slice."
+  pos := "dirent.go:61:6" })
 
 def decl4 : Decl :=
-  (.unsupported "var declaration" "env_unix.go:16:1")
+  (.vars [{ names := [{ name := "envLock", ty := (.named "sync" "RWMutex" []), blankName := "_@env_unix.go:18" }], hasValues := false, source := "var // envLock guards env and envs. envLock sync.RWMutex", declaresTypes := false }, { names := [{ name := "env", ty := (.map (.basic .string) (.basic .int)), blankName := "_@env_unix.go:21" }], hasValues := false, source := "var // env maps from an environment variable to its first occurrence in envs. env map[string]int", declaresTypes := false }, { names := [{ name := "envs", ty := (.slice (.basic .string)), blankName := "_@env_unix.go:26" }], hasValues := true, source := "var // envs is provided by the runtime. elements are expected to // be of the form \"key=value\". An empty string means deleted // (or a duplicate to be ignored). envs []string = runtime_envs()", declaresTypes := false }])
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): runtime_envs" "env_unix.go:29:1")
+  (.func {
+  name := "runtime_envs"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "env_unix.go:29:6" })
 
 def decl6 : Decl :=
-  (.unsupported "var declaration" "env_unix.go:31:1")
+  (.vars [{ names := [{ name := "copyenv", ty := (.func [] false []), blankName := "_@env_unix.go:31" }], hasValues := true, source := "var copyenv = sync.OnceFunc(func() { env = make(map[string]int) for i, s := range envs { for j := 0; j < len(s); j++ { if s[j] == '=' { key := s[:j] if _, ok := env[key]; !ok { env[key] = i } else { envs[i] = \"\" } break } } } })", declaresTypes := false }])
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): Unsetenv" "env_unix.go:52:1")
+  (.func {
+  name := "Unsetenv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "env_unix.go:52:6" })
 
 def decl8 : Decl :=
   (.func {
@@ -50,223 +122,790 @@ def decl8 : Decl :=
 (.ifS (some (.define [(.ident "v" (.localVar true 0) { ty := (.basic .string), mode := .novalue })] [(.call (.ident "envGet" (.func "syscall" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.ident "key" (.localVar false 1) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .string), mode := .value })])) (.binary .neq (.ident "v" (.localVar false 0) { ty := (.basic .string), mode := .variable }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "v" (.localVar false 0) { ty := (.basic .string), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none),
 (.ret [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) }), (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value })])])
-  pos := "env.go:48:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Getenv (env_unix.go). Go's body: copyenv() (once: env maps each key\nto the index of its first entry in envs, runtime_envs() at package\ninitialization, and later duplicates are blanked); \"\", false for the empty\nkey; under envLock.RLock, i, ok := env[key], and if ok the text of envs[i]\nafter its first '=', true; else \"\", false. Only Setenv, Unsetenv and\nClearenv change env or envs, and none is translated or modelled (a call is\nstuck), so every call in a run reads the environment the process was\nlaunched with: envGet's value, which is \"\" for every key Go's Getenv finds\nno entry for (among them the empty key and keys containing '='), so these\nneed no case of their own. envLock and the once are unobservable without a\nsetter. found: true for a non-empty value; for \"\" the model does not know\nwhether the key has an entry (\"K=\" or no entry), so it is chosen (both of\nGo's answers). Neither Go's body nor the model can panic."
+  pos := "env.go:48:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): Setenv" "env_unix.go:88:1")
+  (.func {
+  name := "Setenv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.basic .string) }, { name := "value", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "env_unix.go:88:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): Clearenv" "env_unix.go:123:1")
+  (.func {
+  name := "Clearenv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "env_unix.go:123:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): Environ" "env_unix.go:135:1")
+  (.func {
+  name := "Environ"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "env_unix.go:135:6" })
 
 def decl12 : Decl :=
-  (.unsupported "const declaration" "exec_linux.go:18:1")
+  (.consts [{ names := [{ name := "CLONE_VM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "set if VM shared between processes" }, { names := [{ name := "CLONE_FS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "set if fs info shared between processes" }, { names := [{ name := "CLONE_FILES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "set if open files shared between processes" }, { names := [{ name := "CLONE_SIGHAND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "set if signal handlers and blocked signals shared" }, { names := [{ name := "CLONE_PIDFD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "set if a pidfd should be placed in parent" }, { names := [{ name := "CLONE_PTRACE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "set if we want to let tracing continue on the child too" }, { names := [{ name := "CLONE_VFORK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "set if the parent wants the child to wake it up on mm_release" }, { names := [{ name := "CLONE_PARENT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32768)) } }], comment := "set if we want to have the same parent as the cloner" }, { names := [{ name := "CLONE_THREAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65536)) } }], comment := "Same thread group?" }, { names := [{ name := "CLONE_NEWNS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (131072)) } }], comment := "New mount namespace group" }, { names := [{ name := "CLONE_SYSVSEM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (262144)) } }], comment := "share system V SEM_UNDO semantics" }, { names := [{ name := "CLONE_SETTLS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (524288)) } }], comment := "create a new TLS for the child" }, { names := [{ name := "CLONE_PARENT_SETTID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1048576)) } }], comment := "set the TID in the parent" }, { names := [{ name := "CLONE_CHILD_CLEARTID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2097152)) } }], comment := "clear the TID in the child" }, { names := [{ name := "CLONE_DETACHED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4194304)) } }], comment := "Unused, ignored" }, { names := [{ name := "CLONE_UNTRACED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8388608)) } }], comment := "set if the tracing process can't force CLONE_PTRACE on this clone" }, { names := [{ name := "CLONE_CHILD_SETTID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16777216)) } }], comment := "set the TID in the child" }, { names := [{ name := "CLONE_NEWCGROUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33554432)) } }], comment := "New cgroup namespace" }, { names := [{ name := "CLONE_NEWUTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (67108864)) } }], comment := "New utsname namespace" }, { names := [{ name := "CLONE_NEWIPC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (134217728)) } }], comment := "New ipc namespace" }, { names := [{ name := "CLONE_NEWUSER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (268435456)) } }], comment := "New user namespace" }, { names := [{ name := "CLONE_NEWPID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (536870912)) } }], comment := "New pid namespace" }, { names := [{ name := "CLONE_NEWNET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741824)) } }], comment := "New network namespace" }, { names := [{ name := "CLONE_IO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147483648)) } }], comment := "Clone io context" }, { names := [{ name := "CLONE_CLEAR_SIGHAND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4294967296)) } }], comment := "Clear any signal handler and reset to SIG_DFL." }, { names := [{ name := "CLONE_INTO_CGROUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8589934592)) } }], comment := "Clone into a specific cgroup given the right permissions." }, { names := [{ name := "CLONE_NEWTIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "New time namespace" }])
 
 def decl13 : Decl :=
-  (.unsupported "type declaration" "exec_linux.go:61:1")
+  (.types [{ name := "SysProcIDMap", isAlias := false, typeParams := [], defn := (.struct [(.mk "ContainerID" (.basic .int) false ""), (.mk "HostID" (.basic .int) false ""), (.mk "Size" (.basic .int) false "")] "struct{ContainerID int; HostID int; Size int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "exec_linux.go:61:6" }])
 
 def decl14 : Decl :=
-  (.unsupported "type declaration" "exec_linux.go:67:1")
+  (.types [{ name := "SysProcAttr", isAlias := false, typeParams := [], defn := (.struct [(.mk "Chroot" (.basic .string) false ""), (.mk "Credential" (.pointer (.named "syscall" "Credential" [])) false ""), (.mk "Ptrace" (.basic .bool) false ""), (.mk "Setsid" (.basic .bool) false ""), (.mk "Setpgid" (.basic .bool) false ""), (.mk "Setctty" (.basic .bool) false ""), (.mk "Noctty" (.basic .bool) false ""), (.mk "Ctty" (.basic .int) false ""), (.mk "Foreground" (.basic .bool) false ""), (.mk "Pgid" (.basic .int) false ""), (.mk "Pdeathsig" (.named "syscall" "Signal" []) false ""), (.mk "Cloneflags" (.basic .uintptr) false ""), (.mk "Unshareflags" (.basic .uintptr) false ""), (.mk "UidMappings" (.slice (.named "syscall" "SysProcIDMap" [])) false ""), (.mk "GidMappings" (.slice (.named "syscall" "SysProcIDMap" [])) false ""), (.mk "GidMappingsEnableSetgroups" (.basic .bool) false ""), (.mk "AmbientCaps" (.slice (.basic .uintptr)) false ""), (.mk "UseCgroupFD" (.basic .bool) false ""), (.mk "CgroupFD" (.basic .int) false ""), (.mk "PidFD" (.pointer (.basic .int)) false "")] "struct{Chroot string; Credential *syscall.Credential; Ptrace bool; Setsid bool; Setpgid bool; Setctty bool; Noctty bool; Ctty int; Foreground bool; Pgid int; Pdeathsig syscall.Signal; Cloneflags uintptr; Unshareflags uintptr; UidMappings []syscall.SysProcIDMap; GidMappings []syscall.SysProcIDMap; GidMappingsEnableSetgroups bool; AmbientCaps []uintptr; UseCgroupFD bool; CgroupFD int; PidFD *int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "exec_linux.go:67:6" }])
 
 def decl15 : Decl :=
-  (.unsupported "var declaration" "exec_linux.go:115:1")
+  (.vars [{ names := [{ name := "none", ty := (.array 5 (.alias "" "byte" [] (.basic .uint8))), blankName := "_@exec_linux.go:116" }], hasValues := true, source := "var none = [...]byte{'n', 'o', 'n', 'e', 0}", declaresTypes := false }, { names := [{ name := "slash", ty := (.array 2 (.alias "" "byte" [] (.basic .uint8))), blankName := "_@exec_linux.go:117" }], hasValues := true, source := "var slash = [...]byte{'/', 0}", declaresTypes := false }, { names := [{ name := "forceClone3", ty := (.basic .bool), blankName := "_@exec_linux.go:119" }], hasValues := true, source := "var forceClone3 = false // Used by unit tests only.", declaresTypes := false }])
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): runtime_BeforeFork" "exec_linux.go:123:1")
+  (.func {
+  name := "runtime_BeforeFork"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Implemented in runtime package."
+  pos := "exec_linux.go:123:6" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): runtime_AfterFork" "exec_linux.go:124:1")
+  (.func {
+  name := "runtime_AfterFork"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "exec_linux.go:124:6" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): runtime_AfterForkInChild" "exec_linux.go:125:1")
+  (.func {
+  name := "runtime_AfterForkInChild"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "exec_linux.go:125:6" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): forkAndExecInChild" "exec_linux.go:138:1")
+  (.func {
+  name := "forkAndExecInChild"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "argv0", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }, { name := "argv", ty := (.slice (.pointer (.alias "" "byte" [] (.basic .uint8)))) }, { name := "envv", ty := (.slice (.pointer (.alias "" "byte" [] (.basic .uint8)))) }, { name := "chroot", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }, { name := "dir", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }, { name := "attr", ty := (.pointer (.named "syscall" "ProcAttr" [])) }, { name := "sys", ty := (.pointer (.named "syscall" "SysProcAttr" [])) }, { name := "pipe", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "pid", ty := (.basic .int) }, { name := "err", ty := (.named "syscall" "Errno" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fork, dup fd onto 0..len(fd), and exec(argv0, argvv, envv) in child.\nIf a dup or exec fails, write the errno error to pipe.\n(Pipe is close-on-exec so if exec succeeds, it will be closed.)\nIn the child, this function must not acquire any locks, because\nthey might have been locked at the time of the fork. This means\nno rescheduling, no malloc calls, and no new stack segments.\nFor the same reason compiler does not race instrument it.\nThe calls to RawSyscall are okay because they are assembly\nfunctions that do not grow the stack."
+  pos := "exec_linux.go:138:6" })
 
 def decl20 : Decl :=
-  (.unsupported "const declaration" "exec_linux.go:172:1")
+  (.consts [{ names := [{ name := "_LINUX_CAPABILITY_VERSION_3", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (537396514)) } }], comment := "" }])
 
 def decl21 : Decl :=
-  (.unsupported "type declaration" "exec_linux.go:174:1")
+  (.types [{ name := "capHeader", isAlias := false, typeParams := [], defn := (.struct [(.mk "version" (.basic .uint32) false ""), (.mk "pid" (.basic .int32) false "")] "struct{version uint32; pid int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "exec_linux.go:174:6" }])
 
 def decl22 : Decl :=
-  (.unsupported "type declaration" "exec_linux.go:179:1")
+  (.types [{ name := "capData", isAlias := false, typeParams := [], defn := (.struct [(.mk "effective" (.basic .uint32) false ""), (.mk "permitted" (.basic .uint32) false ""), (.mk "inheritable" (.basic .uint32) false "")] "struct{effective uint32; permitted uint32; inheritable uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "exec_linux.go:179:6" }])
 
 def decl23 : Decl :=
-  (.unsupported "type declaration" "exec_linux.go:184:1")
+  (.types [{ name := "caps", isAlias := false, typeParams := [], defn := (.struct [(.mk "hdr" (.named "syscall" "capHeader" []) false ""), (.mk "data" (.array 2 (.named "syscall" "capData" [])) false "")] "struct{hdr syscall.capHeader; data [2]syscall.capData}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "exec_linux.go:184:6" }])
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): capToIndex" "exec_linux.go:190:1")
+  (.func {
+  name := "capToIndex"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "cap", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "See CAP_TO_INDEX in linux/capability.h:"
+  pos := "exec_linux.go:190:6" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): capToMask" "exec_linux.go:193:1")
+  (.func {
+  name := "capToMask"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "cap", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "See CAP_TO_MASK in linux/capability.h:"
+  pos := "exec_linux.go:193:6" })
 
 def decl26 : Decl :=
-  (.unsupported "type declaration" "exec_linux.go:196:1")
+  (.types [{ name := "cloneArgs", isAlias := false, typeParams := [], defn := (.struct [(.mk "flags" (.basic .uint64) false ""), (.mk "pidFD" (.basic .uint64) false ""), (.mk "childTID" (.basic .uint64) false ""), (.mk "parentTID" (.basic .uint64) false ""), (.mk "exitSignal" (.basic .uint64) false ""), (.mk "stack" (.basic .uint64) false ""), (.mk "stackSize" (.basic .uint64) false ""), (.mk "tls" (.basic .uint64) false ""), (.mk "setTID" (.basic .uint64) false ""), (.mk "setTIDSize" (.basic .uint64) false ""), (.mk "cgroup" (.basic .uint64) false "")] "struct{flags uint64; pidFD uint64; childTID uint64; parentTID uint64; exitSignal uint64; stack uint64; stackSize uint64; tls uint64; setTID uint64; setTIDSize uint64; cgroup uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "exec_linux.go:196:6" }])
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): forkAndExecInChild1" "exec_linux.go:221:1")
+  (.func {
+  name := "forkAndExecInChild1"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "argv0", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }, { name := "argv", ty := (.slice (.pointer (.alias "" "byte" [] (.basic .uint8)))) }, { name := "envv", ty := (.slice (.pointer (.alias "" "byte" [] (.basic .uint8)))) }, { name := "chroot", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }, { name := "dir", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }, { name := "attr", ty := (.pointer (.named "syscall" "ProcAttr" [])) }, { name := "sys", ty := (.pointer (.named "syscall" "SysProcAttr" [])) }, { name := "pipe", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "pid", ty := (.basic .uintptr) }, { name := "pidfd", ty := (.basic .int32) }, { name := "err1", ty := (.named "syscall" "Errno" []) }, { name := "mapPipe", ty := (.array 2 (.basic .int)) }, { name := "locked", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "forkAndExecInChild1 implements the body of forkAndExecInChild up to\nthe parent's post-fork path. This is a separate function so we can\nseparate the child's and parent's stack frames if we're using\nvfork.\n\nThis is go:noinline because the point is to keep the stack frames\nof this and forkAndExecInChild separate."
+  pos := "exec_linux.go:221:6" })
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): formatIDMappings" "exec_linux.go:681:1")
+  (.func {
+  name := "formatIDMappings"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "idMap", ty := (.slice (.named "syscall" "SysProcIDMap" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_linux.go:681:6" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): writeIDMappings" "exec_linux.go:690:1")
+  (.func {
+  name := "writeIDMappings"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "idMap", ty := (.slice (.named "syscall" "SysProcIDMap" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "writeIDMappings writes the user namespace User ID or Group ID mappings to the specified path."
+  pos := "exec_linux.go:690:6" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): writeSetgroups" "exec_linux.go:712:1")
+  (.func {
+  name := "writeSetgroups"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "enable", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "writeSetgroups writes to /proc/PID/setgroups \"deny\" if enable is false\nand \"allow\" if enable is true.\nThis is needed since kernel 3.19, because you can't write gid_map without\ndisabling setgroups() system call."
+  pos := "exec_linux.go:712:6" })
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): writeUidGidMappings" "exec_linux.go:736:1")
+  (.func {
+  name := "writeUidGidMappings"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "sys", ty := (.pointer (.named "syscall" "SysProcAttr" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "writeUidGidMappings writes User ID and Group ID mappings for user namespaces\nfor a process and it is called from the parent process."
+  pos := "exec_linux.go:736:6" })
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): forkAndExecFailureCleanup" "exec_linux.go:759:1")
+  (.func {
+  name := "forkAndExecFailureCleanup"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "attr", ty := (.pointer (.named "syscall" "ProcAttr" [])) }, { name := "sys", ty := (.pointer (.named "syscall" "SysProcAttr" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "forkAndExecFailureCleanup cleans up after an exec failure."
+  pos := "exec_linux.go:759:6" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): os_checkClonePidfd" "exec_linux.go:770:1")
+  (.func {
+  name := "os_checkClonePidfd"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "checkClonePidfd verifies that clone(CLONE_PIDFD) works by actually doing a\nclone."
+  pos := "exec_linux.go:770:6" })
 
 def decl34 : Decl :=
-  (.unsupported "not translated (goose config): doCheckClonePidfd" "exec_linux.go:852:1")
+  (.func {
+  name := "doCheckClonePidfd"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pidfd", ty := (.pointer (.basic .int32)) }]
+  variadic := false
+  results := [{ name := "pid", ty := (.basic .uintptr) }, { name := "errno", ty := (.named "syscall" "Errno" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "doCheckClonePidfd implements the actual clone call of os_checkClonePidfd and\nchild execution. This is a separate function so we can separate the child's\nand parent's stack frames if we're using vfork.\n\nThis is go:noinline because the point is to keep the stack frames of this\nand os_checkClonePidfd separate."
+  pos := "exec_linux.go:852:6" })
 
 def decl35 : Decl :=
-  (.unsupported "var declaration" "exec_unix.go:65:1")
+  (.vars [{ names := [{ name := "ForkLock", ty := (.named "sync" "RWMutex" []), blankName := "_@exec_unix.go:65" }], hasValues := false, source := "var ForkLock sync.RWMutex", declaresTypes := false }])
 
 def decl36 : Decl :=
-  (.unsupported "not translated (goose config): StringSlicePtr" "exec_unix.go:72:1")
+  (.func {
+  name := "StringSlicePtr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ss", ty := (.slice (.basic .string)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.pointer (.alias "" "byte" [] (.basic .uint8)))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "StringSlicePtr converts a slice of strings to a slice of pointers\nto NUL-terminated byte arrays. If any string contains a NUL byte\nthis function panics instead of returning an error.\n\nDeprecated: Use [SlicePtrFromStrings] instead."
+  pos := "exec_unix.go:72:6" })
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): SlicePtrFromStrings" "exec_unix.go:84:1")
+  (.func {
+  name := "SlicePtrFromStrings"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ss", ty := (.slice (.basic .string)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.pointer (.alias "" "byte" [] (.basic .uint8)))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SlicePtrFromStrings converts a slice of strings to a slice of\npointers to NUL-terminated byte arrays. If any string contains\na NUL byte, it returns (nil, [EINVAL])."
+  pos := "exec_unix.go:84:6" })
 
 def decl38 : Decl :=
-  (.unsupported "not translated (goose config): CloseOnExec" "exec_unix.go:103:1")
+  (.func {
+  name := "CloseOnExec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_unix.go:103:6" })
 
 def decl39 : Decl :=
-  (.unsupported "not translated (goose config): SetNonblock" "exec_unix.go:105:1")
+  (.func {
+  name := "SetNonblock"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "nonblocking", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_unix.go:105:6" })
 
 def decl40 : Decl :=
-  (.unsupported "type declaration" "exec_unix.go:124:1")
+  (.types [{ name := "Credential", isAlias := false, typeParams := [], defn := (.struct [(.mk "Uid" (.basic .uint32) false ""), (.mk "Gid" (.basic .uint32) false ""), (.mk "Groups" (.slice (.basic .uint32)) false ""), (.mk "NoSetGroups" (.basic .bool) false "")] "struct{Uid uint32; Gid uint32; Groups []uint32; NoSetGroups bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "exec_unix.go:124:6" }])
 
 def decl41 : Decl :=
-  (.unsupported "type declaration" "exec_unix.go:133:1")
+  (.types [{ name := "ProcAttr", isAlias := false, typeParams := [], defn := (.struct [(.mk "Dir" (.basic .string) false ""), (.mk "Env" (.slice (.basic .string)) false ""), (.mk "Files" (.slice (.basic .uintptr)) false ""), (.mk "Sys" (.pointer (.named "syscall" "SysProcAttr" [])) false "")] "struct{Dir string; Env []string; Files []uintptr; Sys *syscall.SysProcAttr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "exec_unix.go:133:6" }])
 
 def decl42 : Decl :=
-  (.unsupported "var declaration" "exec_unix.go:140:1")
+  (.vars [{ names := [{ name := "zeroProcAttr", ty := (.named "syscall" "ProcAttr" []), blankName := "_@exec_unix.go:140" }], hasValues := false, source := "var zeroProcAttr ProcAttr", declaresTypes := false }])
 
 def decl43 : Decl :=
-  (.unsupported "var declaration" "exec_unix.go:141:1")
+  (.vars [{ names := [{ name := "zeroSysProcAttr", ty := (.named "syscall" "SysProcAttr" []), blankName := "_@exec_unix.go:141" }], hasValues := false, source := "var zeroSysProcAttr SysProcAttr", declaresTypes := false }])
 
 def decl44 : Decl :=
-  (.unsupported "not translated (goose config): forkExec" "exec_unix.go:143:1")
+  (.func {
+  name := "forkExec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "argv0", ty := (.basic .string) }, { name := "argv", ty := (.slice (.basic .string)) }, { name := "attr", ty := (.pointer (.named "syscall" "ProcAttr" [])) }]
+  variadic := false
+  results := [{ name := "pid", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_unix.go:143:6" })
 
 def decl45 : Decl :=
-  (.unsupported "not translated (goose config): ForkExec" "exec_unix.go:252:1")
+  (.func {
+  name := "ForkExec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "argv0", ty := (.basic .string) }, { name := "argv", ty := (.slice (.basic .string)) }, { name := "attr", ty := (.pointer (.named "syscall" "ProcAttr" [])) }]
+  variadic := false
+  results := [{ name := "pid", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Combination of fork and exec, careful to be thread safe."
+  pos := "exec_unix.go:252:6" })
 
 def decl46 : Decl :=
-  (.unsupported "not translated (goose config): StartProcess" "exec_unix.go:257:1")
+  (.func {
+  name := "StartProcess"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "argv0", ty := (.basic .string) }, { name := "argv", ty := (.slice (.basic .string)) }, { name := "attr", ty := (.pointer (.named "syscall" "ProcAttr" [])) }]
+  variadic := false
+  results := [{ name := "pid", ty := (.basic .int) }, { name := "handle", ty := (.basic .uintptr) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "StartProcess wraps [ForkExec] for package os."
+  pos := "exec_unix.go:257:6" })
 
 def decl47 : Decl :=
-  (.unsupported "not translated (goose config): runtime_BeforeExec" "exec_unix.go:263:1")
+  (.func {
+  name := "runtime_BeforeExec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Implemented in runtime package."
+  pos := "exec_unix.go:263:6" })
 
 def decl48 : Decl :=
-  (.unsupported "not translated (goose config): runtime_AfterExec" "exec_unix.go:264:1")
+  (.func {
+  name := "runtime_AfterExec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "exec_unix.go:264:6" })
 
 def decl49 : Decl :=
-  (.unsupported "var declaration" "exec_unix.go:268:1")
+  (.vars [{ names := [{ name := "execveLibc", ty := (.func [(.pointer (.alias "" "byte" [] (.basic .uint8))), (.pointer (.pointer (.alias "" "byte" [] (.basic .uint8)))), (.pointer (.pointer (.alias "" "byte" [] (.basic .uint8))))] false [(.named "" "error" [])]), blankName := "_@exec_unix.go:268" }], hasValues := false, source := "var execveLibc func(path *byte, argv **byte, envp **byte) error", declaresTypes := false }])
 
 def decl50 : Decl :=
-  (.unsupported "not translated (goose config): Exec" "exec_unix.go:271:1")
+  (.func {
+  name := "Exec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "argv0", ty := (.basic .string) }, { name := "argv", ty := (.slice (.basic .string)) }, { name := "envv", ty := (.slice (.basic .string)) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Exec invokes the execve(2) system call."
+  pos := "exec_unix.go:271:6" })
 
 def decl51 : Decl :=
-  (.unsupported "var declaration" "flock_linux.go:11:1")
+  (.vars [{ names := [{ name := "fcntl64Syscall", ty := (.basic .uintptr), blankName := "_@flock_linux.go:11" }], hasValues := true, source := "var fcntl64Syscall uintptr = SYS_FCNTL", declaresTypes := false }])
 
 def decl52 : Decl :=
-  (.unsupported "not translated (goose config): FcntlFlock" "flock_linux.go:14:1")
+  (.func {
+  name := "FcntlFlock"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .uintptr) }, { name := "cmd", ty := (.basic .int) }, { name := "lk", ty := (.pointer (.named "syscall" "Flock_t" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FcntlFlock performs a fcntl syscall for the [F_GETLK], [F_SETLK] or [F_SETLKW] command."
+  pos := "flock_linux.go:14:6" })
 
 def decl53 : Decl :=
-  (.unsupported "not translated (goose config): forkExecPipe" "forkpipe2.go:13:1")
+  (.func {
+  name := "forkExecPipe"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.basic .int)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "forkExecPipe atomically opens a pipe with O_CLOEXEC set on both file\ndescriptors."
+  pos := "forkpipe2.go:13:6" })
 
 def decl54 : Decl :=
-  (.unsupported "var declaration" "forkpipe2.go:17:1")
+  (.vars [{ names := [{ name := "forkingLock", ty := (.named "sync" "Mutex" []), blankName := "_@forkpipe2.go:19" }], hasValues := false, source := "var // Guard the forking variable. forkingLock sync.Mutex", declaresTypes := false }, { names := [{ name := "forking", ty := (.basic .int), blankName := "_@forkpipe2.go:23" }], hasValues := false, source := "var // Number of goroutines currently forking, and thus the // number of goroutines holding a conceptual write lock // on ForkLock. forking int", declaresTypes := false }])
 
 def decl55 : Decl :=
-  (.unsupported "not translated (goose config): hasWaitingReaders" "forkpipe2.go:28:1")
+  (.func {
+  name := "hasWaitingReaders"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "rw", ty := (.pointer (.named "sync" "RWMutex" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "hasWaitingReaders reports whether any goroutine is waiting\nto acquire a read lock on rw. It is defined in the sync package."
+  pos := "forkpipe2.go:28:6" })
 
 def decl56 : Decl :=
-  (.unsupported "not translated (goose config): acquireForkLock" "forkpipe2.go:39:1")
+  (.func {
+  name := "acquireForkLock"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "acquireForkLock acquires a write lock on ForkLock.\nForkLock is exported and we've promised that during a fork\nwe will call ForkLock.Lock, so that no other threads create\nnew fds that are not yet close-on-exec before we fork.\nBut that forces all fork calls to be serialized, which is bad.\nBut we haven't promised that serialization, and it is essentially\nundetectable by other users of ForkLock, which is good.\nAvoid the serialization by ensuring that ForkLock is locked\nat the first fork and unlocked when there are no more forks."
+  pos := "forkpipe2.go:39:6" })
 
 def decl57 : Decl :=
-  (.unsupported "not translated (goose config): releaseForkLock" "forkpipe2.go:84:1")
+  (.func {
+  name := "releaseForkLock"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "releaseForkLock releases the conceptual write lock on ForkLock\nacquired by acquireForkLock."
+  pos := "forkpipe2.go:84:6" })
 
 def decl58 : Decl :=
-  (.unsupported "not translated (goose config): LsfStmt" "lsf_linux.go:14:1")
+  (.func {
+  name := "LsfStmt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "code", ty := (.basic .int) }, { name := "k", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "SockFilter" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Deprecated: Use golang.org/x/net/bpf instead."
+  pos := "lsf_linux.go:14:6" })
 
 def decl59 : Decl :=
-  (.unsupported "not translated (goose config): LsfJump" "lsf_linux.go:19:1")
+  (.func {
+  name := "LsfJump"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "code", ty := (.basic .int) }, { name := "k", ty := (.basic .int) }, { name := "jt", ty := (.basic .int) }, { name := "jf", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "SockFilter" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Deprecated: Use golang.org/x/net/bpf instead."
+  pos := "lsf_linux.go:19:6" })
 
 def decl60 : Decl :=
-  (.unsupported "not translated (goose config): LsfSocket" "lsf_linux.go:24:1")
+  (.func {
+  name := "LsfSocket"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ifindex", ty := (.basic .int) }, { name := "proto", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Deprecated: Use golang.org/x/net/bpf instead."
+  pos := "lsf_linux.go:24:6" })
 
 def decl61 : Decl :=
-  (.unsupported "type declaration" "lsf_linux.go:44:1")
+  (.types [{ name := "iflags", isAlias := false, typeParams := [], defn := (.struct [(.mk "name" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "flags" (.basic .uint16) false "")] "struct{name [16]byte; flags uint16}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "lsf_linux.go:44:6" }])
 
 def decl62 : Decl :=
-  (.unsupported "not translated (goose config): SetLsfPromisc" "lsf_linux.go:50:1")
+  (.func {
+  name := "SetLsfPromisc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "m", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Deprecated: Use golang.org/x/net/bpf instead."
+  pos := "lsf_linux.go:50:6" })
 
 def decl63 : Decl :=
-  (.unsupported "not translated (goose config): AttachLsf" "lsf_linux.go:75:1")
+  (.func {
+  name := "AttachLsf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "i", ty := (.slice (.named "syscall" "SockFilter" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Deprecated: Use golang.org/x/net/bpf instead."
+  pos := "lsf_linux.go:75:6" })
 
 def decl64 : Decl :=
-  (.unsupported "not translated (goose config): DetachLsf" "lsf_linux.go:83:1")
+  (.func {
+  name := "DetachLsf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Deprecated: Use golang.org/x/net/bpf instead."
+  pos := "lsf_linux.go:83:6" })
 
 def decl65 : Decl :=
-  (.unsupported "type declaration" "net.go:8:1")
+  (.types [{ name := "RawConn", isAlias := false, typeParams := [], defn := (.interface [(.mk "Control" "" (.func [(.func [(.basic .uintptr)] false [])] false [(.named "" "error" [])])), (.mk "Read" "" (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])])), (.mk "Write" "" (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Control", id := "Control", index := [0], sig := (.func [(.func [(.basic .uintptr)] false [])] false [(.named "" "error" [])]), recvPtr := false, recvName := "RawConn", origin := "RawConn.Control" }, { name := "Read", id := "Read", index := [1], sig := (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])]), recvPtr := false, recvName := "RawConn", origin := "RawConn.Read" }, { name := "Write", id := "Write", index := [2], sig := (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])]), recvPtr := false, recvName := "RawConn", origin := "RawConn.Write" }], ptrMethodSet := [], pos := "net.go:8:6" }])
 
 def decl66 : Decl :=
-  (.unsupported "type declaration" "net.go:31:1")
+  (.types [{ name := "Conn", isAlias := false, typeParams := [], defn := (.interface [(.mk "SyscallConn" "" (.func [] false [(.named "syscall" "RawConn" []), (.named "" "error" [])]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "SyscallConn", id := "SyscallConn", index := [0], sig := (.func [] false [(.named "syscall" "RawConn" []), (.named "" "error" [])]), recvPtr := false, recvName := "Conn", origin := "Conn.SyscallConn" }], ptrMethodSet := [], pos := "net.go:31:6" }])
 
 def decl67 : Decl :=
-  (.unsupported "not translated (goose config): nlmAlignOf" "netlink_linux.go:15:1")
+  (.func {
+  name := "nlmAlignOf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "msglen", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Round the length of a netlink message up to align it properly."
+  pos := "netlink_linux.go:15:6" })
 
 def decl68 : Decl :=
-  (.unsupported "not translated (goose config): rtaAlignOf" "netlink_linux.go:21:1")
+  (.func {
+  name := "rtaAlignOf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "attrlen", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Round the length of a netlink route attribute up to align it\nproperly."
+  pos := "netlink_linux.go:21:6" })
 
 def decl69 : Decl :=
-  (.unsupported "type declaration" "netlink_linux.go:27:1")
+  (.types [{ name := "NetlinkRouteRequest", isAlias := false, typeParams := [], defn := (.struct [(.mk "Header" (.named "syscall" "NlMsghdr" []) false ""), (.mk "Data" (.named "syscall" "RtGenmsg" []) false "")] "struct{Header syscall.NlMsghdr; Data syscall.RtGenmsg}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "toWireFormat", id := "syscall.toWireFormat", index := [0], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "NetlinkRouteRequest", origin := "NetlinkRouteRequest.toWireFormat" }], pos := "netlink_linux.go:27:6" }])
 
 def decl70 : Decl :=
-  (.unsupported "not translated (goose config): toWireFormat" "netlink_linux.go:32:1")
+  (.func {
+  name := "toWireFormat"
+  recv := (some { name := "rr", ty := (.pointer (.named "syscall" "NetlinkRouteRequest" [])), typeName := "NetlinkRouteRequest" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "netlink_linux.go:32:32" })
 
 def decl71 : Decl :=
-  (.unsupported "not translated (goose config): newNetlinkRouteRequest" "netlink_linux.go:43:1")
+  (.func {
+  name := "newNetlinkRouteRequest"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "proto", ty := (.basic .int) }, { name := "seq", ty := (.basic .int) }, { name := "family", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "netlink_linux.go:43:6" })
 
 def decl72 : Decl :=
-  (.unsupported "var declaration" "netlink_linux.go:53:1")
+  (.vars [{ names := [{ name := "pageBufPool", ty := (.pointer (.named "sync" "Pool" [])), blankName := "_@netlink_linux.go:53" }], hasValues := true, source := "var pageBufPool = &sync.Pool{New: func() any { b := make([]byte, Getpagesize()) return &b }}", declaresTypes := false }])
 
 def decl73 : Decl :=
-  (.unsupported "not translated (goose config): NetlinkRIB" "netlink_linux.go:60:1")
+  (.func {
+  name := "NetlinkRIB"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "proto", ty := (.basic .int) }, { name := "family", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NetlinkRIB returns routing information base, as known as RIB, which\nconsists of network facility information, states and parameters."
+  pos := "netlink_linux.go:60:6" })
 
 def decl74 : Decl :=
-  (.unsupported "type declaration" "netlink_linux.go:118:1")
+  (.types [{ name := "NetlinkMessage", isAlias := false, typeParams := [], defn := (.struct [(.mk "Header" (.named "syscall" "NlMsghdr" []) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Header syscall.NlMsghdr; Data []byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "netlink_linux.go:118:6" }])
 
 def decl75 : Decl :=
-  (.unsupported "not translated (goose config): ParseNetlinkMessage" "netlink_linux.go:125:1")
+  (.func {
+  name := "ParseNetlinkMessage"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.named "syscall" "NetlinkMessage" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ParseNetlinkMessage parses b as an array of netlink messages and\nreturns the slice containing the NetlinkMessage structures."
+  pos := "netlink_linux.go:125:6" })
 
 def decl76 : Decl :=
-  (.unsupported "not translated (goose config): netlinkMessageHeaderAndData" "netlink_linux.go:139:1")
+  (.func {
+  name := "netlinkMessageHeaderAndData"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "NlMsghdr" [])) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "netlink_linux.go:139:6" })
 
 def decl77 : Decl :=
-  (.unsupported "type declaration" "netlink_linux.go:149:1")
+  (.types [{ name := "NetlinkRouteAttr", isAlias := false, typeParams := [], defn := (.struct [(.mk "Attr" (.named "syscall" "RtAttr" []) false ""), (.mk "Value" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Attr syscall.RtAttr; Value []byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "netlink_linux.go:149:6" }])
 
 def decl78 : Decl :=
-  (.unsupported "not translated (goose config): ParseNetlinkRouteAttr" "netlink_linux.go:157:1")
+  (.func {
+  name := "ParseNetlinkRouteAttr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "m", ty := (.pointer (.named "syscall" "NetlinkMessage" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.named "syscall" "NetlinkRouteAttr" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ParseNetlinkRouteAttr parses m's payload as an array of netlink\nroute attributes and returns the slice containing the\nNetlinkRouteAttr structures."
+  pos := "netlink_linux.go:157:6" })
 
 def decl79 : Decl :=
-  (.unsupported "not translated (goose config): netlinkRouteAttrAndValue" "netlink_linux.go:182:1")
+  (.func {
+  name := "netlinkRouteAttrAndValue"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "RtAttr" [])) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "netlink_linux.go:182:6" })
 
 def decl80 : Decl :=
-  (.unsupported "var declaration" "rlimit.go:14:1")
+  (.vars [{ names := [{ name := "origRlimitNofile", ty := (.named "sync/atomic" "Pointer" [(.named "syscall" "Rlimit" [])]), blankName := "_@rlimit.go:14" }], hasValues := false, source := "var origRlimitNofile atomic.Pointer[Rlimit]", declaresTypes := false }])
 
 def decl81 : Decl :=
   (.func {
@@ -285,10 +924,25 @@ def decl81 : Decl :=
 (.assign [(.fieldSel (.ident "nlim" (.localVar false 4) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) "Cur" { kind := .fieldVal, recv := (.named "syscall" "Rlimit" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.binary .sub (.fieldSel (.ident "nlim" (.localVar false 4) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) "Max" { kind := .fieldVal, recv := (.named "syscall" "Rlimit" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value })]),
 (.expr (.call (.ident "adjustFileLimit" (.func "syscall" []) { ty := (.func [(.pointer (.named "syscall" "Rlimit" []))] false []), mode := .value }) [(.unary .addr (.ident "nlim" (.localVar false 4) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.ident "setrlimit" (.func "syscall" []) { ty := (.func [(.basic .int), (.pointer (.named "syscall" "Rlimit" []))] false [(.named "" "error" [])]), mode := .value }) [(.ident "RLIMIT_NOFILE" (.const "syscall" (.basic .untypedInt) (.int (7))) { ty := (.basic .int), mode := .constant, val := some (.int (7)) }), (.unary .addr (.ident "nlim" (.localVar false 4) { ty := (.named "syscall" "Rlimit" []), mode := .variable }) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .value })] false { ty := (.named "" "error" []), mode := .value }))] none)])
-  pos := "rlimit.go:30:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Some systems set an artificially low soft limit on open file count, for compatibility\nwith code that uses select and its hard-coded maximum file descriptor\n(limited by the size of fd_set).\n\nGo does not use select, so it should not be subject to these limits.\nOn some systems the limit is 256, which is very easy to run into,\neven in simple programs like gofmt when they parallelize walking\na file tree.\n\nAfter a long discussion on go.dev/issue/46279, we decided the\nbest approach was for Go to raise the limit unconditionally for itself,\nand then leave old software to set the limit back as needed.\nCode that really wants Go to leave the limit alone can set the hard limit,\nwhich Go of course has no choice but to respect."
+  pos := "rlimit.go:30:6" })
 
 def decl82 : Decl :=
-  (.unsupported "not translated (goose config): Setrlimit" "rlimit.go:49:1")
+  (.func {
+  name := "Setrlimit"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "resource", ty := (.basic .int) }, { name := "rlim", ty := (.pointer (.named "syscall" "Rlimit" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rlimit.go:49:6" })
 
 def decl83 : Decl :=
   (.func {
@@ -300,448 +954,1975 @@ def decl83 : Decl :=
   variadic := false
   results := []
   body := (some [])
-  pos := "rlimit_stub.go:10:1" })
+  localTypes := []
+  hasBody := true
+  doc := "adjustFileLimit adds per-OS limitations on the Rlimit used for RLIMIT_NOFILE. See rlimit.go."
+  pos := "rlimit_stub.go:10:6" })
 
 def decl84 : Decl :=
-  (.unsupported "const declaration" "setuidgid_linux.go:9:1")
+  (.consts [{ names := [{ name := "sys_GETEUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (107)) } }], comment := "" }, { names := [{ name := "sys_SETGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (106)) } }], comment := "" }, { names := [{ name := "sys_SETUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (105)) } }], comment := "" }, { names := [{ name := "sys_SETREGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (114)) } }], comment := "" }, { names := [{ name := "sys_SETREUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (113)) } }], comment := "" }, { names := [{ name := "sys_SETRESGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (119)) } }], comment := "" }, { names := [{ name := "sys_SETRESUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (117)) } }], comment := "" }])
 
 def decl85 : Decl :=
-  (.unsupported "not translated (goose config): UnixCredentials" "sockcmsg_linux.go:14:1")
+  (.func {
+  name := "UnixCredentials"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ucred", ty := (.pointer (.named "syscall" "Ucred" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnixCredentials encodes credentials into a socket control message\nfor sending to another process. This can be used for\nauthentication."
+  pos := "sockcmsg_linux.go:14:6" })
 
 def decl86 : Decl :=
-  (.unsupported "not translated (goose config): ParseUnixCredentials" "sockcmsg_linux.go:27:1")
+  (.func {
+  name := "ParseUnixCredentials"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "m", ty := (.pointer (.named "syscall" "SocketControlMessage" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "Ucred" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ParseUnixCredentials decodes a socket control message that contains\ncredentials in a Ucred structure. To receive such a message, the\nSO_PASSCRED option must be enabled on the socket."
+  pos := "sockcmsg_linux.go:27:6" })
 
 def decl87 : Decl :=
-  (.unsupported "not translated (goose config): CmsgLen" "sockcmsg_unix.go:17:1")
+  (.func {
+  name := "CmsgLen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "datalen", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CmsgLen returns the value to store in the Len field of the [Cmsghdr]\nstructure, taking into account any necessary alignment."
+  pos := "sockcmsg_unix.go:17:6" })
 
 def decl88 : Decl :=
-  (.unsupported "not translated (goose config): CmsgSpace" "sockcmsg_unix.go:23:1")
+  (.func {
+  name := "CmsgSpace"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "datalen", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CmsgSpace returns the number of bytes an ancillary element with\npayload of the passed data length occupies."
+  pos := "sockcmsg_unix.go:23:6" })
 
 def decl89 : Decl :=
-  (.unsupported "not translated (goose config): data" "sockcmsg_unix.go:27:1")
+  (.func {
+  name := "data"
+  recv := (some { name := "h", ty := (.pointer (.named "syscall" "Cmsghdr" [])), typeName := "Cmsghdr" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "offset", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .unsafePointer) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sockcmsg_unix.go:27:19" })
 
 def decl90 : Decl :=
-  (.unsupported "type declaration" "sockcmsg_unix.go:32:1")
+  (.types [{ name := "SocketControlMessage", isAlias := false, typeParams := [], defn := (.struct [(.mk "Header" (.named "syscall" "Cmsghdr" []) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Header syscall.Cmsghdr; Data []byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "sockcmsg_unix.go:32:6" }])
 
 def decl91 : Decl :=
-  (.unsupported "not translated (goose config): ParseSocketControlMessage" "sockcmsg_unix.go:39:1")
+  (.func {
+  name := "ParseSocketControlMessage"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.named "syscall" "SocketControlMessage" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ParseSocketControlMessage parses b as an array of socket control\nmessages."
+  pos := "sockcmsg_unix.go:39:6" })
 
 def decl92 : Decl :=
-  (.unsupported "not translated (goose config): socketControlMessageHeaderAndData" "sockcmsg_unix.go:54:1")
+  (.func {
+  name := "socketControlMessageHeaderAndData"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "Cmsghdr" [])) }, { name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sockcmsg_unix.go:54:6" })
 
 def decl93 : Decl :=
-  (.unsupported "not translated (goose config): UnixRights" "sockcmsg_unix.go:64:1")
+  (.func {
+  name := "UnixRights"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fds", ty := (.slice (.basic .int)) }]
+  variadic := true
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnixRights encodes a set of open file descriptors into a socket\ncontrol message for sending to another process."
+  pos := "sockcmsg_unix.go:64:6" })
 
 def decl94 : Decl :=
-  (.unsupported "not translated (goose config): ParseUnixRights" "sockcmsg_unix.go:79:1")
+  (.func {
+  name := "ParseUnixRights"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "m", ty := (.pointer (.named "syscall" "SocketControlMessage" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .int)) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ParseUnixRights decodes a socket control message that contains an\ninteger array of open file descriptors from another process."
+  pos := "sockcmsg_unix.go:79:6" })
 
 def decl95 : Decl :=
-  (.unsupported "not translated (goose config): cmsgAlignOf" "sockcmsg_unix_other.go:14:1")
+  (.func {
+  name := "cmsgAlignOf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "salen", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Round the length of a raw sockaddr up to align it properly."
+  pos := "sockcmsg_unix_other.go:14:6" })
 
 def decl96 : Decl :=
-  (.unsupported "not translated (goose config): StringByteSlice" "syscall.go:37:1")
+  (.func {
+  name := "StringByteSlice"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "StringByteSlice converts a string to a NUL-terminated []byte,\nIf s contains a NUL byte this function panics instead of\nreturning an error.\n\nDeprecated: Use ByteSliceFromString instead."
+  pos := "syscall.go:37:6" })
 
 def decl97 : Decl :=
-  (.unsupported "not translated (goose config): ByteSliceFromString" "syscall.go:48:1")
+  (.func {
+  name := "ByteSliceFromString"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ByteSliceFromString returns a NUL-terminated slice of bytes\ncontaining the text of s. If s contains a NUL byte at any\nlocation, it returns (nil, [EINVAL])."
+  pos := "syscall.go:48:6" })
 
 def decl98 : Decl :=
-  (.unsupported "not translated (goose config): StringBytePtr" "syscall.go:62:1")
+  (.func {
+  name := "StringBytePtr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "StringBytePtr returns a pointer to a NUL-terminated array of bytes.\nIf s contains a NUL byte this function panics instead of returning\nan error.\n\nDeprecated: Use [BytePtrFromString] instead."
+  pos := "syscall.go:62:6" })
 
 def decl99 : Decl :=
-  (.unsupported "not translated (goose config): BytePtrFromString" "syscall.go:67:1")
+  (.func {
+  name := "BytePtrFromString"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "BytePtrFromString returns a pointer to a NUL-terminated array of\nbytes containing the text of s. If s contains a NUL byte at any\nlocation, it returns (nil, [EINVAL])."
+  pos := "syscall.go:67:6" })
 
 def decl100 : Decl :=
-  (.unsupported "var declaration" "syscall.go:77:1")
+  (.vars [{ names := [{ name := "_zero", ty := (.basic .uintptr), blankName := "_@syscall.go:77" }], hasValues := false, source := "var _zero uintptr", declaresTypes := false }])
 
 def decl101 : Decl :=
-  (.unsupported "not translated (goose config): Unix" "syscall.go:80:1")
+  (.func {
+  name := "Unix"
+  recv := (some { name := "ts", ty := (.pointer (.named "syscall" "Timespec" [])), typeName := "Timespec" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "sec", ty := (.basic .int64) }, { name := "nsec", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Unix returns the time stored in ts as seconds plus nanoseconds."
+  pos := "syscall.go:80:21" })
 
 def decl102 : Decl :=
-  (.unsupported "not translated (goose config): Unix" "syscall.go:85:1")
+  (.func {
+  name := "Unix"
+  recv := (some { name := "tv", ty := (.pointer (.named "syscall" "Timeval" [])), typeName := "Timeval" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "sec", ty := (.basic .int64) }, { name := "nsec", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Unix returns the time stored in tv as seconds plus nanoseconds."
+  pos := "syscall.go:85:20" })
 
 def decl103 : Decl :=
-  (.unsupported "not translated (goose config): Nano" "syscall.go:90:1")
+  (.func {
+  name := "Nano"
+  recv := (some { name := "ts", ty := (.pointer (.named "syscall" "Timespec" [])), typeName := "Timespec" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Nano returns the time stored in ts as nanoseconds."
+  pos := "syscall.go:90:21" })
 
 def decl104 : Decl :=
-  (.unsupported "not translated (goose config): Nano" "syscall.go:95:1")
+  (.func {
+  name := "Nano"
+  recv := (some { name := "tv", ty := (.pointer (.named "syscall" "Timeval" [])), typeName := "Timeval" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Nano returns the time stored in tv as nanoseconds."
+  pos := "syscall.go:95:20" })
 
 def decl105 : Decl :=
-  (.unsupported "not translated (goose config): Getpagesize" "syscall.go:101:1")
+  (.func {
+  name := "Getpagesize"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "syscall.go:101:6" })
 
 def decl106 : Decl :=
-  (.unsupported "not translated (goose config): Exit" "syscall.go:102:1")
+  (.func {
+  name := "Exit"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "code", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "syscall.go:102:6" })
 
 def decl107 : Decl :=
-  (.unsupported "not translated (goose config): runtimeSetenv" "syscall.go:105:1")
+  (.func {
+  name := "runtimeSetenv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "k", ty := (.basic .string) }, { name := "v", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "runtimeSetenv and runtimeUnsetenv are provided by the runtime."
+  pos := "syscall.go:105:6" })
 
 def decl108 : Decl :=
-  (.unsupported "not translated (goose config): runtimeUnsetenv" "syscall.go:106:1")
+  (.func {
+  name := "runtimeUnsetenv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "k", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "syscall.go:106:6" })
 
 def decl109 : Decl :=
-  (.unsupported "not translated (goose config): runtimeClearenv" "syscall.go:110:1")
+  (.func {
+  name := "runtimeClearenv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "env", ty := (.map (.basic .string) (.basic .int)) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "runtimeClearenv is provided by the runtime (on platforms without\nclearenv(3), it is just a wrapper around runtimeUnsetenv)."
+  pos := "syscall.go:110:6" })
 
 def decl110 : Decl :=
-  (.unsupported "not translated (goose config): runtime_entersyscall" "syscall_linux.go:30:1")
+  (.func {
+  name := "runtime_entersyscall"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "syscall_linux.go:30:6" })
 
 def decl111 : Decl :=
-  (.unsupported "not translated (goose config): runtime_exitsyscall" "syscall_linux.go:33:1")
+  (.func {
+  name := "runtime_exitsyscall"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "syscall_linux.go:33:6" })
 
 def decl112 : Decl :=
-  (.unsupported "not translated (goose config): RawSyscall" "syscall_linux.go:55:1")
+  (.func {
+  name := "RawSyscall"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "trap", ty := (.basic .uintptr) }, { name := "a1", ty := (.basic .uintptr) }, { name := "a2", ty := (.basic .uintptr) }, { name := "a3", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uintptr) }, { name := "r2", ty := (.basic .uintptr) }, { name := "err", ty := (.named "syscall" "Errno" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:55:6" })
 
 def decl113 : Decl :=
-  (.unsupported "not translated (goose config): RawSyscall6" "syscall_linux.go:63:1")
+  (.func {
+  name := "RawSyscall6"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "trap", ty := (.basic .uintptr) }, { name := "a1", ty := (.basic .uintptr) }, { name := "a2", ty := (.basic .uintptr) }, { name := "a3", ty := (.basic .uintptr) }, { name := "a4", ty := (.basic .uintptr) }, { name := "a5", ty := (.basic .uintptr) }, { name := "a6", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uintptr) }, { name := "r2", ty := (.basic .uintptr) }, { name := "err", ty := (.named "syscall" "Errno" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:63:6" })
 
 def decl114 : Decl :=
-  (.unsupported "not translated (goose config): Syscall" "syscall_linux.go:73:1")
+  (.func {
+  name := "Syscall"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "trap", ty := (.basic .uintptr) }, { name := "a1", ty := (.basic .uintptr) }, { name := "a2", ty := (.basic .uintptr) }, { name := "a3", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uintptr) }, { name := "r2", ty := (.basic .uintptr) }, { name := "err", ty := (.named "syscall" "Errno" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:73:6" })
 
 def decl115 : Decl :=
-  (.unsupported "not translated (goose config): Syscall6" "syscall_linux.go:95:1")
+  (.func {
+  name := "Syscall6"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "trap", ty := (.basic .uintptr) }, { name := "a1", ty := (.basic .uintptr) }, { name := "a2", ty := (.basic .uintptr) }, { name := "a3", ty := (.basic .uintptr) }, { name := "a4", ty := (.basic .uintptr) }, { name := "a5", ty := (.basic .uintptr) }, { name := "a6", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uintptr) }, { name := "r2", ty := (.basic .uintptr) }, { name := "err", ty := (.named "syscall" "Errno" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:95:6" })
 
 def decl116 : Decl :=
-  (.unsupported "not translated (goose config): rawSyscallNoError" "syscall_linux.go:102:1")
+  (.func {
+  name := "rawSyscallNoError"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "trap", ty := (.basic .uintptr) }, { name := "a1", ty := (.basic .uintptr) }, { name := "a2", ty := (.basic .uintptr) }, { name := "a3", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uintptr) }, { name := "r2", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "syscall_linux.go:102:6" })
 
 def decl117 : Decl :=
-  (.unsupported "not translated (goose config): rawVforkSyscall" "syscall_linux.go:103:1")
+  (.func {
+  name := "rawVforkSyscall"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "trap", ty := (.basic .uintptr) }, { name := "a1", ty := (.basic .uintptr) }, { name := "a2", ty := (.basic .uintptr) }, { name := "a3", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uintptr) }, { name := "err", ty := (.named "syscall" "Errno" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "syscall_linux.go:103:6" })
 
 def decl118 : Decl :=
-  (.unsupported "not translated (goose config): Access" "syscall_linux.go:109:1")
+  (.func {
+  name := "Access"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:109:6" })
 
 def decl119 : Decl :=
-  (.unsupported "not translated (goose config): Chmod" "syscall_linux.go:113:1")
+  (.func {
+  name := "Chmod"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:113:6" })
 
 def decl120 : Decl :=
-  (.unsupported "not translated (goose config): Chown" "syscall_linux.go:117:1")
+  (.func {
+  name := "Chown"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:117:6" })
 
 def decl121 : Decl :=
-  (.unsupported "not translated (goose config): Creat" "syscall_linux.go:121:1")
+  (.func {
+  name := "Creat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:121:6" })
 
 def decl122 : Decl :=
-  (.unsupported "not translated (goose config): EpollCreate" "syscall_linux.go:125:1")
+  (.func {
+  name := "EpollCreate"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "size", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:125:6" })
 
 def decl123 : Decl :=
-  (.unsupported "not translated (goose config): isGroupMember" "syscall_linux.go:132:1")
+  (.func {
+  name := "isGroupMember"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:132:6" })
 
 def decl124 : Decl :=
-  (.unsupported "not translated (goose config): isCapDacOverrideSet" "syscall_linux.go:141:1")
+  (.func {
+  name := "isCapDacOverrideSet"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:141:6" })
 
 def decl125 : Decl :=
-  (.unsupported "not translated (goose config): Faccessat" "syscall_linux.go:154:1")
+  (.func {
+  name := "Faccessat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:154:6" })
 
 def decl126 : Decl :=
-  (.unsupported "not translated (goose config): Fchmodat" "syscall_linux.go:246:1")
+  (.func {
+  name := "Fchmodat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:246:6" })
 
 def decl127 : Decl :=
-  (.unsupported "not translated (goose config): Link" "syscall_linux.go:267:1")
+  (.func {
+  name := "Link"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldpath", ty := (.basic .string) }, { name := "newpath", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:267:6" })
 
 def decl128 : Decl :=
-  (.unsupported "not translated (goose config): Mkdir" "syscall_linux.go:271:1")
+  (.func {
+  name := "Mkdir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:271:6" })
 
 def decl129 : Decl :=
-  (.unsupported "not translated (goose config): Mknod" "syscall_linux.go:275:1")
+  (.func {
+  name := "Mknod"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }, { name := "dev", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:275:6" })
 
 def decl130 : Decl :=
-  (.unsupported "not translated (goose config): Open" "syscall_linux.go:279:1")
+  (.func {
+  name := "Open"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .int) }, { name := "perm", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:279:6" })
 
 def decl131 : Decl :=
-  (.unsupported "not translated (goose config): Openat" "syscall_linux.go:285:1")
+  (.func {
+  name := "Openat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "flags", ty := (.basic .int) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:285:6" })
 
 def decl132 : Decl :=
-  (.unsupported "not translated (goose config): Pipe" "syscall_linux.go:289:1")
+  (.func {
+  name := "Pipe"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.basic .int)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:289:6" })
 
 def decl133 : Decl :=
-  (.unsupported "not translated (goose config): Pipe2" "syscall_linux.go:295:1")
+  (.func {
+  name := "Pipe2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.basic .int)) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:295:6" })
 
 def decl134 : Decl :=
-  (.unsupported "not translated (goose config): Readlink" "syscall_linux.go:310:1")
+  (.func {
+  name := "Readlink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:310:6" })
 
 def decl135 : Decl :=
-  (.unsupported "not translated (goose config): Rename" "syscall_linux.go:314:1")
+  (.func {
+  name := "Rename"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldpath", ty := (.basic .string) }, { name := "newpath", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:314:6" })
 
 def decl136 : Decl :=
-  (.unsupported "not translated (goose config): Rmdir" "syscall_linux.go:318:1")
+  (.func {
+  name := "Rmdir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:318:6" })
 
 def decl137 : Decl :=
-  (.unsupported "not translated (goose config): Symlink" "syscall_linux.go:324:1")
+  (.func {
+  name := "Symlink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldpath", ty := (.basic .string) }, { name := "newpath", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:324:6" })
 
 def decl138 : Decl :=
-  (.unsupported "not translated (goose config): Unlink" "syscall_linux.go:328:1")
+  (.func {
+  name := "Unlink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:328:6" })
 
 def decl139 : Decl :=
-  (.unsupported "not translated (goose config): Unlinkat" "syscall_linux.go:334:1")
+  (.func {
+  name := "Unlinkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:334:6" })
 
 def decl140 : Decl :=
-  (.unsupported "not translated (goose config): Utimes" "syscall_linux.go:338:1")
+  (.func {
+  name := "Utimes"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "tv", ty := (.slice (.named "syscall" "Timeval" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:338:6" })
 
 def decl141 : Decl :=
-  (.unsupported "not translated (goose config): UtimesNano" "syscall_linux.go:347:1")
+  (.func {
+  name := "UtimesNano"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "ts", ty := (.slice (.named "syscall" "Timespec" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:347:6" })
 
 def decl142 : Decl :=
-  (.unsupported "not translated (goose config): Futimesat" "syscall_linux.go:354:1")
+  (.func {
+  name := "Futimesat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "tv", ty := (.slice (.named "syscall" "Timeval" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:354:6" })
 
 def decl143 : Decl :=
-  (.unsupported "not translated (goose config): Futimes" "syscall_linux.go:361:1")
+  (.func {
+  name := "Futimes"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "tv", ty := (.slice (.named "syscall" "Timeval" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:361:6" })
 
 def decl144 : Decl :=
-  (.unsupported "const declaration" "syscall_linux.go:367:1")
+  (.consts [{ names := [{ name := "ImplementsGetwd", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl145 : Decl :=
-  (.unsupported "not translated (goose config): Getwd" "syscall_linux.go:371:1")
+  (.func {
+  name := "Getwd"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "wd", ty := (.basic .string) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:371:6" })
 
 def decl146 : Decl :=
-  (.unsupported "not translated (goose config): Getgroups" "syscall_linux.go:391:1")
+  (.func {
+  name := "Getgroups"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "gids", ty := (.slice (.basic .int)) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:391:6" })
 
 def decl147 : Decl :=
-  (.unsupported "var declaration" "syscall_linux.go:417:1")
+  (.vars [{ names := [{ name := "cgo_libc_setgroups", ty := (.basic .unsafePointer), blankName := "_@syscall_linux.go:417" }], hasValues := false, source := "var cgo_libc_setgroups unsafe.Pointer // non-nil if cgo linked.", declaresTypes := false }])
 
 def decl148 : Decl :=
-  (.unsupported "not translated (goose config): Setgroups" "syscall_linux.go:419:1")
+  (.func {
+  name := "Setgroups"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "gids", ty := (.slice (.basic .int)) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:419:6" })
 
 def decl149 : Decl :=
-  (.unsupported "type declaration" "syscall_linux.go:450:1")
+  (.types [{ name := "WaitStatus", isAlias := false, typeParams := [], defn := (.basic .uint32), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Continued", id := "Continued", index := [3], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.Continued" }, { name := "CoreDump", id := "CoreDump", index := [4], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.CoreDump" }, { name := "ExitStatus", id := "ExitStatus", index := [5], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.ExitStatus" }, { name := "Exited", id := "Exited", index := [0], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.Exited" }, { name := "Signal", id := "Signal", index := [6], sig := (.func [] false [(.named "syscall" "Signal" [])]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.Signal" }, { name := "Signaled", id := "Signaled", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.Signaled" }, { name := "StopSignal", id := "StopSignal", index := [7], sig := (.func [] false [(.named "syscall" "Signal" [])]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.StopSignal" }, { name := "Stopped", id := "Stopped", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.Stopped" }, { name := "TrapCause", id := "TrapCause", index := [8], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.TrapCause" }], ptrMethodSet := [{ name := "Continued", id := "Continued", index := [3], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.Continued" }, { name := "CoreDump", id := "CoreDump", index := [4], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.CoreDump" }, { name := "ExitStatus", id := "ExitStatus", index := [5], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.ExitStatus" }, { name := "Exited", id := "Exited", index := [0], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.Exited" }, { name := "Signal", id := "Signal", index := [6], sig := (.func [] false [(.named "syscall" "Signal" [])]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.Signal" }, { name := "Signaled", id := "Signaled", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.Signaled" }, { name := "StopSignal", id := "StopSignal", index := [7], sig := (.func [] false [(.named "syscall" "Signal" [])]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.StopSignal" }, { name := "Stopped", id := "Stopped", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.Stopped" }, { name := "TrapCause", id := "TrapCause", index := [8], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "WaitStatus", origin := "WaitStatus.TrapCause" }], pos := "syscall_linux.go:450:6" }])
 
 def decl150 : Decl :=
-  (.unsupported "const declaration" "syscall_linux.go:461:1")
+  (.consts [{ names := [{ name := "mask", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (127)) } }], comment := "" }, { names := [{ name := "core", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "exited", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "stopped", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (127)) } }], comment := "" }, { names := [{ name := "shift", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }])
 
 def decl151 : Decl :=
-  (.unsupported "not translated (goose config): Exited" "syscall_linux.go:469:1")
+  (.func {
+  name := "Exited"
+  recv := (some { name := "w", ty := (.named "syscall" "WaitStatus" []), typeName := "WaitStatus" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:469:21" })
 
 def decl152 : Decl :=
-  (.unsupported "not translated (goose config): Signaled" "syscall_linux.go:471:1")
+  (.func {
+  name := "Signaled"
+  recv := (some { name := "w", ty := (.named "syscall" "WaitStatus" []), typeName := "WaitStatus" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:471:21" })
 
 def decl153 : Decl :=
-  (.unsupported "not translated (goose config): Stopped" "syscall_linux.go:473:1")
+  (.func {
+  name := "Stopped"
+  recv := (some { name := "w", ty := (.named "syscall" "WaitStatus" []), typeName := "WaitStatus" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:473:21" })
 
 def decl154 : Decl :=
-  (.unsupported "not translated (goose config): Continued" "syscall_linux.go:475:1")
+  (.func {
+  name := "Continued"
+  recv := (some { name := "w", ty := (.named "syscall" "WaitStatus" []), typeName := "WaitStatus" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:475:21" })
 
 def decl155 : Decl :=
-  (.unsupported "not translated (goose config): CoreDump" "syscall_linux.go:477:1")
+  (.func {
+  name := "CoreDump"
+  recv := (some { name := "w", ty := (.named "syscall" "WaitStatus" []), typeName := "WaitStatus" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:477:21" })
 
 def decl156 : Decl :=
-  (.unsupported "not translated (goose config): ExitStatus" "syscall_linux.go:479:1")
+  (.func {
+  name := "ExitStatus"
+  recv := (some { name := "w", ty := (.named "syscall" "WaitStatus" []), typeName := "WaitStatus" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:479:21" })
 
 def decl157 : Decl :=
-  (.unsupported "not translated (goose config): Signal" "syscall_linux.go:486:1")
+  (.func {
+  name := "Signal"
+  recv := (some { name := "w", ty := (.named "syscall" "WaitStatus" []), typeName := "WaitStatus" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "syscall" "Signal" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:486:21" })
 
 def decl158 : Decl :=
-  (.unsupported "not translated (goose config): StopSignal" "syscall_linux.go:493:1")
+  (.func {
+  name := "StopSignal"
+  recv := (some { name := "w", ty := (.named "syscall" "WaitStatus" []), typeName := "WaitStatus" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "syscall" "Signal" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:493:21" })
 
 def decl159 : Decl :=
-  (.unsupported "not translated (goose config): TrapCause" "syscall_linux.go:500:1")
+  (.func {
+  name := "TrapCause"
+  recv := (some { name := "w", ty := (.named "syscall" "WaitStatus" []), typeName := "WaitStatus" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:500:21" })
 
 def decl160 : Decl :=
-  (.unsupported "not translated (goose config): Wait4" "syscall_linux.go:509:1")
+  (.func {
+  name := "Wait4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "wstatus", ty := (.pointer (.named "syscall" "WaitStatus" [])) }, { name := "options", ty := (.basic .int) }, { name := "rusage", ty := (.pointer (.named "syscall" "Rusage" [])) }]
+  variadic := false
+  results := [{ name := "wpid", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:509:6" })
 
 def decl161 : Decl :=
-  (.unsupported "not translated (goose config): Mkfifo" "syscall_linux.go:518:1")
+  (.func {
+  name := "Mkfifo"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:518:6" })
 
 def decl162 : Decl :=
-  (.unsupported "not translated (goose config): sockaddr" "syscall_linux.go:522:1")
+  (.func {
+  name := "sockaddr"
+  recv := (some { name := "sa", ty := (.pointer (.named "syscall" "SockaddrInet4" [])), typeName := "SockaddrInet4" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .unsafePointer) }, { name := "_", ty := (.named "syscall" "_Socklen" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:522:26" })
 
 def decl163 : Decl :=
-  (.unsupported "not translated (goose config): sockaddr" "syscall_linux.go:534:1")
+  (.func {
+  name := "sockaddr"
+  recv := (some { name := "sa", ty := (.pointer (.named "syscall" "SockaddrInet6" [])), typeName := "SockaddrInet6" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .unsafePointer) }, { name := "_", ty := (.named "syscall" "_Socklen" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:534:26" })
 
 def decl164 : Decl :=
-  (.unsupported "not translated (goose config): sockaddr" "syscall_linux.go:547:1")
+  (.func {
+  name := "sockaddr"
+  recv := (some { name := "sa", ty := (.pointer (.named "syscall" "SockaddrUnix" [])), typeName := "SockaddrUnix" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .unsafePointer) }, { name := "_", ty := (.named "syscall" "_Socklen" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:547:25" })
 
 def decl165 : Decl :=
-  (.unsupported "type declaration" "syscall_linux.go:581:1")
+  (.types [{ name := "SockaddrLinklayer", isAlias := false, typeParams := [], defn := (.struct [(.mk "Protocol" (.basic .uint16) false ""), (.mk "Ifindex" (.basic .int) false ""), (.mk "Hatype" (.basic .uint16) false ""), (.mk "Pkttype" (.basic .uint8) false ""), (.mk "Halen" (.basic .uint8) false ""), (.mk "Addr" (.array 8 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "raw" (.named "syscall" "RawSockaddrLinklayer" []) false "")] "struct{Protocol uint16; Ifindex int; Hatype uint16; Pkttype uint8; Halen uint8; Addr [8]byte; raw syscall.RawSockaddrLinklayer}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "sockaddr", id := "syscall.sockaddr", index := [0], sig := (.func [] false [(.basic .unsafePointer), (.named "syscall" "_Socklen" []), (.named "" "error" [])]), recvPtr := true, recvName := "SockaddrLinklayer", origin := "SockaddrLinklayer.sockaddr" }], pos := "syscall_linux.go:581:6" }])
 
 def decl166 : Decl :=
-  (.unsupported "not translated (goose config): sockaddr" "syscall_linux.go:591:1")
+  (.func {
+  name := "sockaddr"
+  recv := (some { name := "sa", ty := (.pointer (.named "syscall" "SockaddrLinklayer" [])), typeName := "SockaddrLinklayer" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .unsafePointer) }, { name := "_", ty := (.named "syscall" "_Socklen" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:591:30" })
 
 def decl167 : Decl :=
-  (.unsupported "type declaration" "syscall_linux.go:605:1")
+  (.types [{ name := "SockaddrNetlink", isAlias := false, typeParams := [], defn := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Pad" (.basic .uint16) false ""), (.mk "Pid" (.basic .uint32) false ""), (.mk "Groups" (.basic .uint32) false ""), (.mk "raw" (.named "syscall" "RawSockaddrNetlink" []) false "")] "struct{Family uint16; Pad uint16; Pid uint32; Groups uint32; raw syscall.RawSockaddrNetlink}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "sockaddr", id := "syscall.sockaddr", index := [0], sig := (.func [] false [(.basic .unsafePointer), (.named "syscall" "_Socklen" []), (.named "" "error" [])]), recvPtr := true, recvName := "SockaddrNetlink", origin := "SockaddrNetlink.sockaddr" }], pos := "syscall_linux.go:605:6" }])
 
 def decl168 : Decl :=
-  (.unsupported "not translated (goose config): sockaddr" "syscall_linux.go:613:1")
+  (.func {
+  name := "sockaddr"
+  recv := (some { name := "sa", ty := (.pointer (.named "syscall" "SockaddrNetlink" [])), typeName := "SockaddrNetlink" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .unsafePointer) }, { name := "_", ty := (.named "syscall" "_Socklen" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:613:28" })
 
 def decl169 : Decl :=
-  (.unsupported "not translated (goose config): anyToSockaddr" "syscall_linux.go:621:1")
+  (.func {
+  name := "anyToSockaddr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "rsa", ty := (.pointer (.named "syscall" "RawSockaddrAny" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "syscall" "Sockaddr" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:621:6" })
 
 def decl170 : Decl :=
-  (.unsupported "not translated (goose config): Accept" "syscall_linux.go:687:1")
+  (.func {
+  name := "Accept"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "nfd", ty := (.basic .int) }, { name := "sa", ty := (.named "syscall" "Sockaddr" []) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:687:6" })
 
 def decl171 : Decl :=
-  (.unsupported "not translated (goose config): Accept4" "syscall_linux.go:691:1")
+  (.func {
+  name := "Accept4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "nfd", ty := (.basic .int) }, { name := "sa", ty := (.named "syscall" "Sockaddr" []) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:691:6" })
 
 def decl172 : Decl :=
-  (.unsupported "not translated (goose config): Getsockname" "syscall_linux.go:709:1")
+  (.func {
+  name := "Getsockname"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "sa", ty := (.named "syscall" "Sockaddr" []) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:709:6" })
 
 def decl173 : Decl :=
-  (.unsupported "not translated (goose config): GetsockoptInet4Addr" "syscall_linux.go:718:1")
+  (.func {
+  name := "GetsockoptInet4Addr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "value", ty := (.array 4 (.alias "" "byte" [] (.basic .uint8))) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:718:6" })
 
 def decl174 : Decl :=
-  (.unsupported "not translated (goose config): GetsockoptIPMreq" "syscall_linux.go:724:1")
+  (.func {
+  name := "GetsockoptIPMreq"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "IPMreq" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:724:6" })
 
 def decl175 : Decl :=
-  (.unsupported "not translated (goose config): GetsockoptIPMreqn" "syscall_linux.go:731:1")
+  (.func {
+  name := "GetsockoptIPMreqn"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "IPMreqn" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:731:6" })
 
 def decl176 : Decl :=
-  (.unsupported "not translated (goose config): GetsockoptIPv6Mreq" "syscall_linux.go:738:1")
+  (.func {
+  name := "GetsockoptIPv6Mreq"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "IPv6Mreq" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:738:6" })
 
 def decl177 : Decl :=
-  (.unsupported "not translated (goose config): GetsockoptIPv6MTUInfo" "syscall_linux.go:745:1")
+  (.func {
+  name := "GetsockoptIPv6MTUInfo"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "IPv6MTUInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:745:6" })
 
 def decl178 : Decl :=
-  (.unsupported "not translated (goose config): GetsockoptICMPv6Filter" "syscall_linux.go:752:1")
+  (.func {
+  name := "GetsockoptICMPv6Filter"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "ICMPv6Filter" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:752:6" })
 
 def decl179 : Decl :=
-  (.unsupported "not translated (goose config): GetsockoptUcred" "syscall_linux.go:759:1")
+  (.func {
+  name := "GetsockoptUcred"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "Ucred" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:759:6" })
 
 def decl180 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptIPMreqn" "syscall_linux.go:766:1")
+  (.func {
+  name := "SetsockoptIPMreqn"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }, { name := "mreq", ty := (.pointer (.named "syscall" "IPMreqn" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:766:6" })
 
 def decl181 : Decl :=
-  (.unsupported "not translated (goose config): recvmsgRaw" "syscall_linux.go:770:1")
+  (.func {
+  name := "recvmsgRaw"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "rsa", ty := (.pointer (.named "syscall" "RawSockaddrAny" [])) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "oobn", ty := (.basic .int) }, { name := "recvflags", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:770:6" })
 
 def decl182 : Decl :=
-  (.unsupported "not translated (goose config): sendmsgN" "syscall_linux.go:806:1")
+  (.func {
+  name := "sendmsgN"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "ptr", ty := (.basic .unsafePointer) }, { name := "salen", ty := (.named "syscall" "_Socklen" []) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:806:6" })
 
 def decl183 : Decl :=
-  (.unsupported "not translated (goose config): BindToDevice" "syscall_linux.go:844:1")
+  (.func {
+  name := "BindToDevice"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "device", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "BindToDevice binds the socket associated with fd to device."
+  pos := "syscall_linux.go:844:6" })
 
 def decl184 : Decl :=
-  (.unsupported "not translated (goose config): ptracePeek" "syscall_linux.go:851:1")
+  (.func {
+  name := "ptracePeek"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "req", ty := (.basic .int) }, { name := "pid", ty := (.basic .int) }, { name := "addr", ty := (.basic .uintptr) }, { name := "out", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "count", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:851:6" })
 
 def decl185 : Decl :=
-  (.unsupported "not translated (goose config): PtracePeekText" "syscall_linux.go:891:1")
+  (.func {
+  name := "PtracePeekText"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "addr", ty := (.basic .uintptr) }, { name := "out", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "count", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:891:6" })
 
 def decl186 : Decl :=
-  (.unsupported "not translated (goose config): PtracePeekData" "syscall_linux.go:895:1")
+  (.func {
+  name := "PtracePeekData"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "addr", ty := (.basic .uintptr) }, { name := "out", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "count", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:895:6" })
 
 def decl187 : Decl :=
-  (.unsupported "not translated (goose config): ptracePoke" "syscall_linux.go:899:1")
+  (.func {
+  name := "ptracePoke"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pokeReq", ty := (.basic .int) }, { name := "peekReq", ty := (.basic .int) }, { name := "pid", ty := (.basic .int) }, { name := "addr", ty := (.basic .uintptr) }, { name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "count", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:899:6" })
 
 def decl188 : Decl :=
-  (.unsupported "not translated (goose config): PtracePokeText" "syscall_linux.go:950:1")
+  (.func {
+  name := "PtracePokeText"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "addr", ty := (.basic .uintptr) }, { name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "count", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:950:6" })
 
 def decl189 : Decl :=
-  (.unsupported "not translated (goose config): PtracePokeData" "syscall_linux.go:954:1")
+  (.func {
+  name := "PtracePokeData"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "addr", ty := (.basic .uintptr) }, { name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "count", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:954:6" })
 
 def decl190 : Decl :=
-  (.unsupported "const declaration" "syscall_linux.go:958:1")
+  (.consts [{ names := [{ name := "_NT_PRSTATUS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }])
 
 def decl191 : Decl :=
-  (.unsupported "not translated (goose config): PtraceGetRegs" "syscall_linux.go:962:1")
+  (.func {
+  name := "PtraceGetRegs"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "regsout", ty := (.pointer (.named "syscall" "PtraceRegs" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:962:6" })
 
 def decl192 : Decl :=
-  (.unsupported "not translated (goose config): PtraceSetRegs" "syscall_linux.go:969:1")
+  (.func {
+  name := "PtraceSetRegs"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "regs", ty := (.pointer (.named "syscall" "PtraceRegs" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:969:6" })
 
 def decl193 : Decl :=
-  (.unsupported "not translated (goose config): PtraceSetOptions" "syscall_linux.go:976:1")
+  (.func {
+  name := "PtraceSetOptions"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "options", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:976:6" })
 
 def decl194 : Decl :=
-  (.unsupported "not translated (goose config): PtraceGetEventMsg" "syscall_linux.go:980:1")
+  (.func {
+  name := "PtraceGetEventMsg"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "msg", ty := (.basic .uint) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:980:6" })
 
 def decl195 : Decl :=
-  (.unsupported "not translated (goose config): PtraceCont" "syscall_linux.go:987:1")
+  (.func {
+  name := "PtraceCont"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "signal", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:987:6" })
 
 def decl196 : Decl :=
-  (.unsupported "not translated (goose config): PtraceSyscall" "syscall_linux.go:991:1")
+  (.func {
+  name := "PtraceSyscall"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "signal", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:991:6" })
 
 def decl197 : Decl :=
-  (.unsupported "not translated (goose config): PtraceSingleStep" "syscall_linux.go:995:1")
+  (.func {
+  name := "PtraceSingleStep"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:995:6" })
 
 def decl198 : Decl :=
-  (.unsupported "not translated (goose config): PtraceAttach" "syscall_linux.go:997:1")
+  (.func {
+  name := "PtraceAttach"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:997:6" })
 
 def decl199 : Decl :=
-  (.unsupported "not translated (goose config): PtraceDetach" "syscall_linux.go:999:1")
+  (.func {
+  name := "PtraceDetach"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:999:6" })
 
 def decl200 : Decl :=
-  (.unsupported "not translated (goose config): Reboot" "syscall_linux.go:1003:1")
+  (.func {
+  name := "Reboot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "cmd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1003:6" })
 
 def decl201 : Decl :=
-  (.unsupported "not translated (goose config): ReadDirent" "syscall_linux.go:1007:1")
+  (.func {
+  name := "ReadDirent"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1007:6" })
 
 def decl202 : Decl :=
-  (.unsupported "not translated (goose config): direntIno" "syscall_linux.go:1011:1")
+  (.func {
+  name := "direntIno"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1011:6" })
 
 def decl203 : Decl :=
-  (.unsupported "not translated (goose config): direntReclen" "syscall_linux.go:1015:1")
+  (.func {
+  name := "direntReclen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1015:6" })
 
 def decl204 : Decl :=
-  (.unsupported "not translated (goose config): direntNamlen" "syscall_linux.go:1019:1")
+  (.func {
+  name := "direntNamlen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1019:6" })
 
 def decl205 : Decl :=
-  (.unsupported "not translated (goose config): Mount" "syscall_linux.go:1029:1")
+  (.func {
+  name := "Mount"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "source", ty := (.basic .string) }, { name := "target", ty := (.basic .string) }, { name := "fstype", ty := (.basic .string) }, { name := "flags", ty := (.basic .uintptr) }, { name := "data", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1029:6" })
 
 def decl206 : Decl :=
-  (.unsupported "not translated (goose config): Getpgrp" "syscall_linux.go:1069:1")
+  (.func {
+  name := "Getpgrp"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "pid", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1069:6" })
 
 def decl207 : Decl :=
-  (.unsupported "not translated (goose config): runtime_doAllThreadsSyscall" "syscall_linux.go:1104:1")
+  (.func {
+  name := "runtime_doAllThreadsSyscall"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "trap", ty := (.basic .uintptr) }, { name := "a1", ty := (.basic .uintptr) }, { name := "a2", ty := (.basic .uintptr) }, { name := "a3", ty := (.basic .uintptr) }, { name := "a4", ty := (.basic .uintptr) }, { name := "a5", ty := (.basic .uintptr) }, { name := "a6", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uintptr) }, { name := "r2", ty := (.basic .uintptr) }, { name := "err", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Provided by runtime.syscall_runtime_doAllThreadsSyscall which stops the\nworld and invokes the syscall on each OS thread. Once this function returns,\nall threads are in sync."
+  pos := "syscall_linux.go:1104:6" })
 
 def decl208 : Decl :=
-  (.unsupported "not translated (goose config): AllThreadsSyscall" "syscall_linux.go:1123:1")
+  (.func {
+  name := "AllThreadsSyscall"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "trap", ty := (.basic .uintptr) }, { name := "a1", ty := (.basic .uintptr) }, { name := "a2", ty := (.basic .uintptr) }, { name := "a3", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uintptr) }, { name := "r2", ty := (.basic .uintptr) }, { name := "err", ty := (.named "syscall" "Errno" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AllThreadsSyscall performs a syscall on each OS thread of the Go\nruntime. It first invokes the syscall on one thread. Should that\ninvocation fail, it returns immediately with the error status.\nOtherwise, it invokes the syscall on all of the remaining threads\nin parallel. It will terminate the program if it observes any\ninvoked syscall's return value differs from that of the first\ninvocation.\n\nAllThreadsSyscall is intended for emulating simultaneous\nprocess-wide state changes that require consistently modifying\nper-thread state of the Go runtime.\n\nAllThreadsSyscall is unaware of any threads that are launched\nexplicitly by cgo linked code, so the function always returns\n[ENOTSUP] in binaries that use cgo."
+  pos := "syscall_linux.go:1123:6" })
 
 def decl209 : Decl :=
-  (.unsupported "not translated (goose config): AllThreadsSyscall6" "syscall_linux.go:1135:1")
+  (.func {
+  name := "AllThreadsSyscall6"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "trap", ty := (.basic .uintptr) }, { name := "a1", ty := (.basic .uintptr) }, { name := "a2", ty := (.basic .uintptr) }, { name := "a3", ty := (.basic .uintptr) }, { name := "a4", ty := (.basic .uintptr) }, { name := "a5", ty := (.basic .uintptr) }, { name := "a6", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uintptr) }, { name := "r2", ty := (.basic .uintptr) }, { name := "err", ty := (.named "syscall" "Errno" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AllThreadsSyscall6 is like [AllThreadsSyscall], but extended to six\narguments."
+  pos := "syscall_linux.go:1135:6" })
 
 def decl210 : Decl :=
-  (.unsupported "not translated (goose config): cgocaller" "syscall_linux.go:1146:1")
+  (.func {
+  name := "cgocaller"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .unsafePointer) }, { name := "_", ty := (.slice (.basic .uintptr)) }]
+  variadic := true
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "linked by runtime.cgocall.go"
+  pos := "syscall_linux.go:1146:6" })
 
 def decl211 : Decl :=
-  (.unsupported "var declaration" "syscall_linux.go:1148:1")
+  (.vars [{ names := [{ name := "cgo_libc_setegid", ty := (.basic .unsafePointer), blankName := "_@syscall_linux.go:1148" }], hasValues := false, source := "var cgo_libc_setegid unsafe.Pointer // non-nil if cgo linked.", declaresTypes := false }])
 
 def decl212 : Decl :=
-  (.unsupported "const declaration" "syscall_linux.go:1150:1")
+  (.consts [{ names := [{ name := "minus1", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (18446744073709551615)) } }], comment := "" }])
 
 def decl213 : Decl :=
-  (.unsupported "not translated (goose config): Setegid" "syscall_linux.go:1152:1")
+  (.func {
+  name := "Setegid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "egid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1152:6" })
 
 def decl214 : Decl :=
-  (.unsupported "var declaration" "syscall_linux.go:1163:1")
+  (.vars [{ names := [{ name := "cgo_libc_seteuid", ty := (.basic .unsafePointer), blankName := "_@syscall_linux.go:1163" }], hasValues := false, source := "var cgo_libc_seteuid unsafe.Pointer // non-nil if cgo linked.", declaresTypes := false }])
 
 def decl215 : Decl :=
-  (.unsupported "not translated (goose config): Seteuid" "syscall_linux.go:1165:1")
+  (.func {
+  name := "Seteuid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "euid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1165:6" })
 
 def decl216 : Decl :=
-  (.unsupported "var declaration" "syscall_linux.go:1176:1")
+  (.vars [{ names := [{ name := "cgo_libc_setgid", ty := (.basic .unsafePointer), blankName := "_@syscall_linux.go:1176" }], hasValues := false, source := "var cgo_libc_setgid unsafe.Pointer // non-nil if cgo linked.", declaresTypes := false }])
 
 def decl217 : Decl :=
-  (.unsupported "not translated (goose config): Setgid" "syscall_linux.go:1178:1")
+  (.func {
+  name := "Setgid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1178:6" })
 
 def decl218 : Decl :=
-  (.unsupported "var declaration" "syscall_linux.go:1189:1")
+  (.vars [{ names := [{ name := "cgo_libc_setregid", ty := (.basic .unsafePointer), blankName := "_@syscall_linux.go:1189" }], hasValues := false, source := "var cgo_libc_setregid unsafe.Pointer // non-nil if cgo linked.", declaresTypes := false }])
 
 def decl219 : Decl :=
-  (.unsupported "not translated (goose config): Setregid" "syscall_linux.go:1191:1")
+  (.func {
+  name := "Setregid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "rgid", ty := (.basic .int) }, { name := "egid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1191:6" })
 
 def decl220 : Decl :=
-  (.unsupported "var declaration" "syscall_linux.go:1202:1")
+  (.vars [{ names := [{ name := "cgo_libc_setresgid", ty := (.basic .unsafePointer), blankName := "_@syscall_linux.go:1202" }], hasValues := false, source := "var cgo_libc_setresgid unsafe.Pointer // non-nil if cgo linked.", declaresTypes := false }])
 
 def decl221 : Decl :=
-  (.unsupported "not translated (goose config): Setresgid" "syscall_linux.go:1204:1")
+  (.func {
+  name := "Setresgid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "rgid", ty := (.basic .int) }, { name := "egid", ty := (.basic .int) }, { name := "sgid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1204:6" })
 
 def decl222 : Decl :=
-  (.unsupported "var declaration" "syscall_linux.go:1215:1")
+  (.vars [{ names := [{ name := "cgo_libc_setresuid", ty := (.basic .unsafePointer), blankName := "_@syscall_linux.go:1215" }], hasValues := false, source := "var cgo_libc_setresuid unsafe.Pointer // non-nil if cgo linked.", declaresTypes := false }])
 
 def decl223 : Decl :=
-  (.unsupported "not translated (goose config): Setresuid" "syscall_linux.go:1217:1")
+  (.func {
+  name := "Setresuid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ruid", ty := (.basic .int) }, { name := "euid", ty := (.basic .int) }, { name := "suid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1217:6" })
 
 def decl224 : Decl :=
-  (.unsupported "var declaration" "syscall_linux.go:1228:1")
+  (.vars [{ names := [{ name := "cgo_libc_setreuid", ty := (.basic .unsafePointer), blankName := "_@syscall_linux.go:1228" }], hasValues := false, source := "var cgo_libc_setreuid unsafe.Pointer // non-nil if cgo linked.", declaresTypes := false }])
 
 def decl225 : Decl :=
-  (.unsupported "not translated (goose config): Setreuid" "syscall_linux.go:1230:1")
+  (.func {
+  name := "Setreuid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ruid", ty := (.basic .int) }, { name := "euid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1230:6" })
 
 def decl226 : Decl :=
-  (.unsupported "var declaration" "syscall_linux.go:1241:1")
+  (.vars [{ names := [{ name := "cgo_libc_setuid", ty := (.basic .unsafePointer), blankName := "_@syscall_linux.go:1241" }], hasValues := false, source := "var cgo_libc_setuid unsafe.Pointer // non-nil if cgo linked.", declaresTypes := false }])
 
 def decl227 : Decl :=
-  (.unsupported "not translated (goose config): Setuid" "syscall_linux.go:1243:1")
+  (.func {
+  name := "Setuid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "uid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1243:6" })
 
 def decl228 : Decl :=
-  (.unsupported "var declaration" "syscall_linux.go:1272:1")
+  (.vars [{ names := [{ name := "mapper", ty := (.pointer (.named "syscall" "mmapper" [])), blankName := "_@syscall_linux.go:1272" }], hasValues := true, source := "var mapper = &mmapper{ active: make(map[*byte][]byte), mmap: mmap, munmap: munmap, }", declaresTypes := false }])
 
 def decl229 : Decl :=
-  (.unsupported "not translated (goose config): Mmap" "syscall_linux.go:1278:1")
+  (.func {
+  name := "Mmap"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "offset", ty := (.basic .int64) }, { name := "length", ty := (.basic .int) }, { name := "prot", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1278:6" })
 
 def decl230 : Decl :=
-  (.unsupported "not translated (goose config): Munmap" "syscall_linux.go:1282:1")
+  (.func {
+  name := "Munmap"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1282:6" })
 
 def decl231 : Decl :=
   (.func {
@@ -754,7 +2935,10 @@ def decl231 : Decl :=
   results := [{ name := "err", ty := (.named "" "error" []) }]
   body := (some [
 (.ret [(.call (.ident "prlimit1" (.func "syscall" []) { ty := (.func [(.basic .int), (.basic .int), (.pointer (.named "syscall" "Rlimit" [])), (.pointer (.named "syscall" "Rlimit" []))] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "resource" (.localVar false 5) { ty := (.basic .int), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }), (.ident "rlim" (.localVar false 6) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable })] false { ty := (.named "" "error" []), mode := .value })])])
-  pos := "syscall_linux.go:1293:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux.go:1293:6" })
 
 def decl232 : Decl :=
   (.func {
@@ -767,88 +2951,343 @@ def decl232 : Decl :=
   results := [{ name := "err", ty := (.named "" "error" []) }]
   body := (some [
 (.ret [(.call (.ident "prlimit1" (.func "syscall" []) { ty := (.func [(.basic .int), (.basic .int), (.pointer (.named "syscall" "Rlimit" [])), (.pointer (.named "syscall" "Rlimit" []))] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "resource" (.localVar false 7) { ty := (.basic .int), mode := .variable }), (.ident "rlim" (.localVar false 8) { ty := (.pointer (.named "syscall" "Rlimit" [])), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.named "" "error" []), mode := .value })])])
-  pos := "syscall_linux.go:1300:1" })
+  localTypes := []
+  hasBody := true
+  doc := "setrlimit sets a resource limit.\nThe Setrlimit function is in rlimit.go, and calls this one."
+  pos := "syscall_linux.go:1300:6" })
 
 def decl233 : Decl :=
-  (.unsupported "not translated (goose config): prlimit" "syscall_linux.go:1311:1")
+  (.func {
+  name := "prlimit"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "resource", ty := (.basic .int) }, { name := "newlimit", ty := (.pointer (.named "syscall" "Rlimit" [])) }, { name := "old", ty := (.pointer (.named "syscall" "Rlimit" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "prlimit changes a resource limit. We use a single definition so that\nwe can tell StartProcess to not restore the original NOFILE limit.\n\ngolang.org/x/sys linknames prlimit.\nDo not remove or change the type signature."
+  pos := "syscall_linux.go:1311:6" })
 
 def decl234 : Decl :=
-  (.unsupported "const declaration" "syscall_linux_amd64.go:7:1")
+  (.consts [{ names := [{ name := "_SYS_setgroups", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (116)) } }], comment := "" }, { names := [{ name := "_SYS_clone3", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (435)) } }], comment := "" }, { names := [{ name := "_SYS_faccessat2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (439)) } }], comment := "" }, { names := [{ name := "_SYS_fchmodat2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (452)) } }], comment := "" }])
 
 def decl235 : Decl :=
-  (.unsupported "not translated (goose config): Stat" "syscall_linux_amd64.go:60:1")
+  (.func {
+  name := "Stat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "stat", ty := (.pointer (.named "syscall" "Stat_t" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:60:6" })
 
 def decl236 : Decl :=
-  (.unsupported "not translated (goose config): Lchown" "syscall_linux_amd64.go:64:1")
+  (.func {
+  name := "Lchown"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:64:6" })
 
 def decl237 : Decl :=
-  (.unsupported "not translated (goose config): Lstat" "syscall_linux_amd64.go:68:1")
+  (.func {
+  name := "Lstat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "stat", ty := (.pointer (.named "syscall" "Stat_t" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:68:6" })
 
 def decl238 : Decl :=
-  (.unsupported "not translated (goose config): gettimeofday" "syscall_linux_amd64.go:75:1")
+  (.func {
+  name := "gettimeofday"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "tv", ty := (.pointer (.named "syscall" "Timeval" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "syscall" "Errno" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "syscall_linux_amd64.go:75:6" })
 
 def decl239 : Decl :=
-  (.unsupported "not translated (goose config): Gettimeofday" "syscall_linux_amd64.go:77:1")
+  (.func {
+  name := "Gettimeofday"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "tv", ty := (.pointer (.named "syscall" "Timeval" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:77:6" })
 
 def decl240 : Decl :=
-  (.unsupported "not translated (goose config): Time" "syscall_linux_amd64.go:85:1")
+  (.func {
+  name := "Time"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.pointer (.named "syscall" "Time_t" [])) }]
+  variadic := false
+  results := [{ name := "tt", ty := (.named "syscall" "Time_t" []) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:85:6" })
 
 def decl241 : Decl :=
-  (.unsupported "not translated (goose config): setTimespec" "syscall_linux_amd64.go:100:1")
+  (.func {
+  name := "setTimespec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "sec", ty := (.basic .int64) }, { name := "nsec", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "syscall" "Timespec" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:100:6" })
 
 def decl242 : Decl :=
-  (.unsupported "not translated (goose config): setTimeval" "syscall_linux_amd64.go:104:1")
+  (.func {
+  name := "setTimeval"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "sec", ty := (.basic .int64) }, { name := "usec", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "syscall" "Timeval" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:104:6" })
 
 def decl243 : Decl :=
-  (.unsupported "not translated (goose config): PC" "syscall_linux_amd64.go:108:1")
+  (.func {
+  name := "PC"
+  recv := (some { name := "r", ty := (.pointer (.named "syscall" "PtraceRegs" [])), typeName := "PtraceRegs" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:108:22" })
 
 def decl244 : Decl :=
-  (.unsupported "not translated (goose config): SetPC" "syscall_linux_amd64.go:110:1")
+  (.func {
+  name := "SetPC"
+  recv := (some { name := "r", ty := (.pointer (.named "syscall" "PtraceRegs" [])), typeName := "PtraceRegs" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "pc", ty := (.basic .uint64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:110:22" })
 
 def decl245 : Decl :=
-  (.unsupported "not translated (goose config): SetLen" "syscall_linux_amd64.go:112:1")
+  (.func {
+  name := "SetLen"
+  recv := (some { name := "iov", ty := (.pointer (.named "syscall" "Iovec" [])), typeName := "Iovec" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "length", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:112:19" })
 
 def decl246 : Decl :=
-  (.unsupported "not translated (goose config): SetControllen" "syscall_linux_amd64.go:116:1")
+  (.func {
+  name := "SetControllen"
+  recv := (some { name := "msghdr", ty := (.pointer (.named "syscall" "Msghdr" [])), typeName := "Msghdr" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "length", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:116:23" })
 
 def decl247 : Decl :=
-  (.unsupported "not translated (goose config): SetLen" "syscall_linux_amd64.go:120:1")
+  (.func {
+  name := "SetLen"
+  recv := (some { name := "cmsg", ty := (.pointer (.named "syscall" "Cmsghdr" [])), typeName := "Cmsghdr" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "length", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_linux_amd64.go:120:22" })
 
 def decl248 : Decl :=
-  (.unsupported "var declaration" "syscall_unix.go:22:1")
+  (.vars [{ names := [{ name := "Stdin", ty := (.basic .int), blankName := "_@syscall_unix.go:23" }], hasValues := true, source := "var Stdin = 0", declaresTypes := false }, { names := [{ name := "Stdout", ty := (.basic .int), blankName := "_@syscall_unix.go:24" }], hasValues := true, source := "var Stdout = 1", declaresTypes := false }, { names := [{ name := "Stderr", ty := (.basic .int), blankName := "_@syscall_unix.go:25" }], hasValues := true, source := "var Stderr = 2", declaresTypes := false }])
 
 def decl249 : Decl :=
-  (.unsupported "const declaration" "syscall_unix.go:28:1")
+  (.consts [{ names := [{ name := "darwin64Bit", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }, { names := [{ name := "netbsd32Bit", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl250 : Decl :=
-  (.unsupported "not translated (goose config): clen" "syscall_unix.go:34:1")
+  (.func {
+  name := "clen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "clen returns the index of the first NULL byte in n or len(n) if n contains no NULL byte."
+  pos := "syscall_unix.go:34:6" })
 
 def decl251 : Decl :=
-  (.unsupported "type declaration" "syscall_unix.go:43:1")
+  (.types [{ name := "mmapper", isAlias := false, typeParams := [], defn := (.struct [(.mk "Mutex" (.named "sync" "Mutex" []) true ""), (.mk "active" (.map (.pointer (.alias "" "byte" [] (.basic .uint8))) (.slice (.alias "" "byte" [] (.basic .uint8)))) false ""), (.mk "mmap" (.func [(.basic .uintptr), (.basic .uintptr), (.basic .int), (.basic .int), (.basic .int), (.basic .int64)] false [(.basic .uintptr), (.named "" "error" [])]) false ""), (.mk "munmap" (.func [(.basic .uintptr), (.basic .uintptr)] false [(.named "" "error" [])]) false "")] "struct{sync.Mutex; active map[*byte][]byte; mmap func(addr uintptr, length uintptr, prot int, flags int, fd int, offset int64) (uintptr, error); munmap func(addr uintptr, length uintptr) error}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Lock", id := "Lock", index := [0, 0], sig := (.func [] false []), recvPtr := true, recvName := "Mutex", origin := "" }, { name := "Mmap", id := "Mmap", index := [0], sig := (.func [(.basic .int), (.basic .int64), (.basic .int), (.basic .int), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "mmapper", origin := "mmapper.Mmap" }, { name := "Munmap", id := "Munmap", index := [1], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "mmapper", origin := "mmapper.Munmap" }, { name := "TryLock", id := "TryLock", index := [0, 1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Mutex", origin := "" }, { name := "Unlock", id := "Unlock", index := [0, 2], sig := (.func [] false []), recvPtr := true, recvName := "Mutex", origin := "" }], pos := "syscall_unix.go:43:6" }])
 
 def decl252 : Decl :=
-  (.unsupported "not translated (goose config): Mmap" "syscall_unix.go:50:1")
+  (.func {
+  name := "Mmap"
+  recv := (some { name := "m", ty := (.pointer (.named "syscall" "mmapper" [])), typeName := "mmapper" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "offset", ty := (.basic .int64) }, { name := "length", ty := (.basic .int) }, { name := "prot", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:50:19" })
 
 def decl253 : Decl :=
-  (.unsupported "not translated (goose config): Munmap" "syscall_unix.go:72:1")
+  (.func {
+  name := "Munmap"
+  recv := (some { name := "m", ty := (.pointer (.named "syscall" "mmapper" [])), typeName := "mmapper" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:72:19" })
 
 def decl254 : Decl :=
-  (.unsupported "type declaration" "syscall_unix.go:108:1")
+  (.types [{ name := "Errno", isAlias := false, typeParams := [], defn := (.basic .uintptr), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Errno", origin := "Errno.Error" }, { name := "Is", id := "Is", index := [1], sig := (.func [(.named "" "error" [])] false [(.basic .bool)]), recvPtr := false, recvName := "Errno", origin := "Errno.Is" }, { name := "Temporary", id := "Temporary", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Errno", origin := "Errno.Temporary" }, { name := "Timeout", id := "Timeout", index := [3], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Errno", origin := "Errno.Timeout" }], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Errno", origin := "Errno.Error" }, { name := "Is", id := "Is", index := [1], sig := (.func [(.named "" "error" [])] false [(.basic .bool)]), recvPtr := false, recvName := "Errno", origin := "Errno.Is" }, { name := "Temporary", id := "Temporary", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Errno", origin := "Errno.Temporary" }, { name := "Timeout", id := "Timeout", index := [3], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Errno", origin := "Errno.Timeout" }], pos := "syscall_unix.go:108:6" }])
 
 def decl255 : Decl :=
-  (.unsupported "not translated (goose config): Error" "syscall_unix.go:110:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "e", ty := (.named "syscall" "Errno" []), typeName := "Errno" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:110:16" })
 
 def decl256 : Decl :=
-  (.unsupported "not translated (goose config): Is" "syscall_unix.go:120:1")
+  (.func {
+  name := "Is"
+  recv := (some { name := "e", ty := (.named "syscall" "Errno" []), typeName := "Errno" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "target", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:120:16" })
 
 def decl257 : Decl :=
-  (.unsupported "not translated (goose config): Temporary" "syscall_unix.go:134:1")
+  (.func {
+  name := "Temporary"
+  recv := (some { name := "e", ty := (.named "syscall" "Errno" []), typeName := "Errno" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:134:16" })
 
 def decl258 : Decl :=
-  (.unsupported "not translated (goose config): Timeout" "syscall_unix.go:138:1")
+  (.func {
+  name := "Timeout"
+  recv := (some { name := "e", ty := (.named "syscall" "Errno" []), typeName := "Errno" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:138:16" })
 
 def decl259 : Decl :=
-  (.unsupported "var declaration" "syscall_unix.go:144:1")
+  (.vars [{ names := [{ name := "errEAGAIN", ty := (.named "" "error" []), blankName := "_@syscall_unix.go:145" }], hasValues := true, source := "var errEAGAIN error = EAGAIN", declaresTypes := false }, { names := [{ name := "errEINVAL", ty := (.named "" "error" []), blankName := "_@syscall_unix.go:146" }], hasValues := true, source := "var errEINVAL error = EINVAL", declaresTypes := false }, { names := [{ name := "errENOENT", ty := (.named "" "error" []), blankName := "_@syscall_unix.go:147" }], hasValues := true, source := "var errENOENT error = ENOENT", declaresTypes := false }])
 
 def decl260 : Decl :=
   (.func {
@@ -866,322 +3305,1429 @@ def decl260 : Decl :=
 (.ret [(.ident "errEINVAL" (.pkgVar "syscall") { ty := (.named "" "error" []), mode := .variable })])]), (.mk (some [(.ident "ENOENT" (.const "syscall" (.named "syscall" "Errno" []) (.int (2))) { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (2)) })]) [(true, true)] [
 (.ret [(.ident "errENOENT" (.pkgVar "syscall") { ty := (.named "" "error" []), mode := .variable })])])]),
 (.ret [(.ident "e" (.localVar false 9) { ty := (.named "syscall" "Errno" []), mode := .variable })])])
-  pos := "syscall_unix.go:152:1" })
+  localTypes := []
+  hasBody := true
+  doc := "errnoErr returns common boxed Errno values, to prevent\nallocations at runtime."
+  pos := "syscall_unix.go:152:6" })
 
 def decl261 : Decl :=
-  (.unsupported "type declaration" "syscall_unix.go:168:1")
+  (.types [{ name := "Signal", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Signal", id := "Signal", index := [0], sig := (.func [] false []), recvPtr := false, recvName := "Signal", origin := "Signal.Signal" }, { name := "String", id := "String", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Signal", origin := "Signal.String" }], ptrMethodSet := [{ name := "Signal", id := "Signal", index := [0], sig := (.func [] false []), recvPtr := false, recvName := "Signal", origin := "Signal.Signal" }, { name := "String", id := "String", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Signal", origin := "Signal.String" }], pos := "syscall_unix.go:168:6" }])
 
 def decl262 : Decl :=
-  (.unsupported "not translated (goose config): Signal" "syscall_unix.go:170:1")
+  (.func {
+  name := "Signal"
+  recv := (some { name := "s", ty := (.named "syscall" "Signal" []), typeName := "Signal" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:170:17" })
 
 def decl263 : Decl :=
-  (.unsupported "not translated (goose config): String" "syscall_unix.go:172:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "s", ty := (.named "syscall" "Signal" []), typeName := "Signal" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:172:17" })
 
 def decl264 : Decl :=
-  (.unsupported "not translated (goose config): Read" "syscall_unix.go:182:1")
+  (.func {
+  name := "Read"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:182:6" })
 
 def decl265 : Decl :=
-  (.unsupported "not translated (goose config): Write" "syscall_unix.go:201:1")
+  (.func {
+  name := "Write"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:201:6" })
 
 def decl266 : Decl :=
-  (.unsupported "not translated (goose config): Pread" "syscall_unix.go:225:1")
+  (.func {
+  name := "Pread"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "offset", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:225:6" })
 
 def decl267 : Decl :=
-  (.unsupported "not translated (goose config): Pwrite" "syscall_unix.go:244:1")
+  (.func {
+  name := "Pwrite"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "offset", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:244:6" })
 
 def decl268 : Decl :=
-  (.unsupported "var declaration" "syscall_unix.go:263:1")
+  (.vars [{ names := [{ name := "SocketDisableIPv6", ty := (.basic .bool), blankName := "_@syscall_unix.go:263" }], hasValues := false, source := "var SocketDisableIPv6 bool", declaresTypes := false }])
 
 def decl269 : Decl :=
-  (.unsupported "type declaration" "syscall_unix.go:265:1")
+  (.types [{ name := "Sockaddr", isAlias := false, typeParams := [], defn := (.interface [(.mk "sockaddr" "syscall" (.func [] false [(.basic .unsafePointer), (.named "syscall" "_Socklen" []), (.named "" "error" [])]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "sockaddr", id := "syscall.sockaddr", index := [0], sig := (.func [] false [(.basic .unsafePointer), (.named "syscall" "_Socklen" []), (.named "" "error" [])]), recvPtr := false, recvName := "Sockaddr", origin := "Sockaddr.sockaddr" }], ptrMethodSet := [], pos := "syscall_unix.go:265:6" }])
 
 def decl270 : Decl :=
-  (.unsupported "type declaration" "syscall_unix.go:269:1")
+  (.types [{ name := "SockaddrInet4", isAlias := false, typeParams := [], defn := (.struct [(.mk "Port" (.basic .int) false ""), (.mk "Addr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "raw" (.named "syscall" "RawSockaddrInet4" []) false "")] "struct{Port int; Addr [4]byte; raw syscall.RawSockaddrInet4}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "sockaddr", id := "syscall.sockaddr", index := [0], sig := (.func [] false [(.basic .unsafePointer), (.named "syscall" "_Socklen" []), (.named "" "error" [])]), recvPtr := true, recvName := "SockaddrInet4", origin := "SockaddrInet4.sockaddr" }], pos := "syscall_unix.go:269:6" }])
 
 def decl271 : Decl :=
-  (.unsupported "type declaration" "syscall_unix.go:275:1")
+  (.types [{ name := "SockaddrInet6", isAlias := false, typeParams := [], defn := (.struct [(.mk "Port" (.basic .int) false ""), (.mk "ZoneId" (.basic .uint32) false ""), (.mk "Addr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "raw" (.named "syscall" "RawSockaddrInet6" []) false "")] "struct{Port int; ZoneId uint32; Addr [16]byte; raw syscall.RawSockaddrInet6}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "sockaddr", id := "syscall.sockaddr", index := [0], sig := (.func [] false [(.basic .unsafePointer), (.named "syscall" "_Socklen" []), (.named "" "error" [])]), recvPtr := true, recvName := "SockaddrInet6", origin := "SockaddrInet6.sockaddr" }], pos := "syscall_unix.go:275:6" }])
 
 def decl272 : Decl :=
-  (.unsupported "type declaration" "syscall_unix.go:282:1")
+  (.types [{ name := "SockaddrUnix", isAlias := false, typeParams := [], defn := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "raw" (.named "syscall" "RawSockaddrUnix" []) false "")] "struct{Name string; raw syscall.RawSockaddrUnix}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "sockaddr", id := "syscall.sockaddr", index := [0], sig := (.func [] false [(.basic .unsafePointer), (.named "syscall" "_Socklen" []), (.named "" "error" [])]), recvPtr := true, recvName := "SockaddrUnix", origin := "SockaddrUnix.sockaddr" }], pos := "syscall_unix.go:282:6" }])
 
 def decl273 : Decl :=
-  (.unsupported "not translated (goose config): Bind" "syscall_unix.go:287:1")
+  (.func {
+  name := "Bind"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "sa", ty := (.named "syscall" "Sockaddr" []) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:287:6" })
 
 def decl274 : Decl :=
-  (.unsupported "not translated (goose config): Connect" "syscall_unix.go:295:1")
+  (.func {
+  name := "Connect"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "sa", ty := (.named "syscall" "Sockaddr" []) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:295:6" })
 
 def decl275 : Decl :=
-  (.unsupported "not translated (goose config): Getpeername" "syscall_unix.go:303:1")
+  (.func {
+  name := "Getpeername"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "sa", ty := (.named "syscall" "Sockaddr" []) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:303:6" })
 
 def decl276 : Decl :=
-  (.unsupported "not translated (goose config): GetsockoptInt" "syscall_unix.go:312:1")
+  (.func {
+  name := "GetsockoptInt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "value", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:312:6" })
 
 def decl277 : Decl :=
-  (.unsupported "not translated (goose config): Recvfrom" "syscall_unix.go:319:1")
+  (.func {
+  name := "Recvfrom"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "from", ty := (.named "syscall" "Sockaddr" []) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:319:6" })
 
 def decl278 : Decl :=
-  (.unsupported "not translated (goose config): recvfromInet4" "syscall_unix.go:331:1")
+  (.func {
+  name := "recvfromInet4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "from", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:331:6" })
 
 def decl279 : Decl :=
-  (.unsupported "not translated (goose config): recvfromInet6" "syscall_unix.go:344:1")
+  (.func {
+  name := "recvfromInet6"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "from", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:344:6" })
 
 def decl280 : Decl :=
-  (.unsupported "not translated (goose config): recvmsgInet4" "syscall_unix.go:358:1")
+  (.func {
+  name := "recvmsgInet4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "from", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "oobn", ty := (.basic .int) }, { name := "recvflags", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:358:6" })
 
 def decl281 : Decl :=
-  (.unsupported "not translated (goose config): recvmsgInet6" "syscall_unix.go:371:1")
+  (.func {
+  name := "recvmsgInet6"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "from", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "oobn", ty := (.basic .int) }, { name := "recvflags", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:371:6" })
 
 def decl282 : Decl :=
-  (.unsupported "not translated (goose config): Recvmsg" "syscall_unix.go:385:1")
+  (.func {
+  name := "Recvmsg"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "oobn", ty := (.basic .int) }, { name := "recvflags", ty := (.basic .int) }, { name := "from", ty := (.named "syscall" "Sockaddr" []) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:385:6" })
 
 def decl283 : Decl :=
-  (.unsupported "not translated (goose config): Sendmsg" "syscall_unix.go:395:1")
+  (.func {
+  name := "Sendmsg"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "to", ty := (.named "syscall" "Sockaddr" []) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:395:6" })
 
 def decl284 : Decl :=
-  (.unsupported "not translated (goose config): SendmsgN" "syscall_unix.go:400:1")
+  (.func {
+  name := "SendmsgN"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "to", ty := (.named "syscall" "Sockaddr" []) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:400:6" })
 
 def decl285 : Decl :=
-  (.unsupported "not translated (goose config): sendmsgNInet4" "syscall_unix.go:412:1")
+  (.func {
+  name := "sendmsgNInet4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "to", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:412:6" })
 
 def decl286 : Decl :=
-  (.unsupported "not translated (goose config): sendmsgNInet6" "syscall_unix.go:424:1")
+  (.func {
+  name := "sendmsgNInet6"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "to", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:424:6" })
 
 def decl287 : Decl :=
-  (.unsupported "not translated (goose config): sendtoInet4" "syscall_unix.go:436:1")
+  (.func {
+  name := "sendtoInet4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "to", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:436:6" })
 
 def decl288 : Decl :=
-  (.unsupported "not translated (goose config): sendtoInet6" "syscall_unix.go:444:1")
+  (.func {
+  name := "sendtoInet6"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "to", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:444:6" })
 
 def decl289 : Decl :=
-  (.unsupported "not translated (goose config): Sendto" "syscall_unix.go:452:1")
+  (.func {
+  name := "Sendto"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "to", ty := (.named "syscall" "Sockaddr" []) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:452:6" })
 
 def decl290 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptByte" "syscall_unix.go:466:1")
+  (.func {
+  name := "SetsockoptByte"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }, { name := "value", ty := (.alias "" "byte" [] (.basic .uint8)) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:466:6" })
 
 def decl291 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptInt" "syscall_unix.go:470:1")
+  (.func {
+  name := "SetsockoptInt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }, { name := "value", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:470:6" })
 
 def decl292 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptInet4Addr" "syscall_unix.go:475:1")
+  (.func {
+  name := "SetsockoptInet4Addr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }, { name := "value", ty := (.array 4 (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:475:6" })
 
 def decl293 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptIPMreq" "syscall_unix.go:479:1")
+  (.func {
+  name := "SetsockoptIPMreq"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }, { name := "mreq", ty := (.pointer (.named "syscall" "IPMreq" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:479:6" })
 
 def decl294 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptIPv6Mreq" "syscall_unix.go:483:1")
+  (.func {
+  name := "SetsockoptIPv6Mreq"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }, { name := "mreq", ty := (.pointer (.named "syscall" "IPv6Mreq" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:483:6" })
 
 def decl295 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptICMPv6Filter" "syscall_unix.go:487:1")
+  (.func {
+  name := "SetsockoptICMPv6Filter"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }, { name := "filter", ty := (.pointer (.named "syscall" "ICMPv6Filter" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:487:6" })
 
 def decl296 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptLinger" "syscall_unix.go:491:1")
+  (.func {
+  name := "SetsockoptLinger"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }, { name := "l", ty := (.pointer (.named "syscall" "Linger" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:491:6" })
 
 def decl297 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptString" "syscall_unix.go:495:1")
+  (.func {
+  name := "SetsockoptString"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }, { name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:495:6" })
 
 def decl298 : Decl :=
-  (.unsupported "not translated (goose config): SetsockoptTimeval" "syscall_unix.go:503:1")
+  (.func {
+  name := "SetsockoptTimeval"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "opt", ty := (.basic .int) }, { name := "tv", ty := (.pointer (.named "syscall" "Timeval" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:503:6" })
 
 def decl299 : Decl :=
-  (.unsupported "not translated (goose config): Socket" "syscall_unix.go:507:1")
+  (.func {
+  name := "Socket"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "domain", ty := (.basic .int) }, { name := "typ", ty := (.basic .int) }, { name := "proto", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:507:6" })
 
 def decl300 : Decl :=
-  (.unsupported "not translated (goose config): Socketpair" "syscall_unix.go:515:1")
+  (.func {
+  name := "Socketpair"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "domain", ty := (.basic .int) }, { name := "typ", ty := (.basic .int) }, { name := "proto", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.array 2 (.basic .int)) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:515:6" })
 
 def decl301 : Decl :=
-  (.unsupported "not translated (goose config): Sendfile" "syscall_unix.go:525:1")
+  (.func {
+  name := "Sendfile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "outfd", ty := (.basic .int) }, { name := "infd", ty := (.basic .int) }, { name := "offset", ty := (.pointer (.basic .int64)) }, { name := "count", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "written", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "syscall_unix.go:525:6" })
 
 def decl302 : Decl :=
-  (.unsupported "var declaration" "syscall_unix.go:532:1")
+  (.vars [{ names := [{ name := "ioSync", ty := (.basic .int64), blankName := "_@syscall_unix.go:532" }], hasValues := false, source := "var ioSync int64", declaresTypes := false }])
 
 def decl303 : Decl :=
-  (.unsupported "const declaration" "time_nofake.go:9:1")
+  (.consts [{ names := [{ name := "faketime", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl304 : Decl :=
-  (.unsupported "not translated (goose config): faketimeWrite" "time_nofake.go:11:1")
+  (.func {
+  name := "faketimeWrite"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "time_nofake.go:11:6" })
 
 def decl305 : Decl :=
-  (.unsupported "not translated (goose config): TimespecToNsec" "timestruct.go:10:1")
+  (.func {
+  name := "TimespecToNsec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ts", ty := (.named "syscall" "Timespec" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TimespecToNsec returns the time stored in ts as nanoseconds."
+  pos := "timestruct.go:10:6" })
 
 def decl306 : Decl :=
-  (.unsupported "not translated (goose config): NsecToTimespec" "timestruct.go:13:1")
+  (.func {
+  name := "NsecToTimespec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "nsec", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "syscall" "Timespec" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NsecToTimespec converts a number of nanoseconds into a [Timespec]."
+  pos := "timestruct.go:13:6" })
 
 def decl307 : Decl :=
-  (.unsupported "not translated (goose config): TimevalToNsec" "timestruct.go:24:1")
+  (.func {
+  name := "TimevalToNsec"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "tv", ty := (.named "syscall" "Timeval" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TimevalToNsec returns the time stored in tv as nanoseconds."
+  pos := "timestruct.go:24:6" })
 
 def decl308 : Decl :=
-  (.unsupported "not translated (goose config): NsecToTimeval" "timestruct.go:27:1")
+  (.func {
+  name := "NsecToTimeval"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "nsec", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "syscall" "Timeval" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NsecToTimeval converts a number of nanoseconds into a [Timeval]."
+  pos := "timestruct.go:27:6" })
 
 def decl309 : Decl :=
-  (.unsupported "const declaration" "zerrors_linux_amd64.go:9:1")
+  (.consts [{ names := [{ name := "AF_ALG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (38)) } }], comment := "" }, { names := [{ name := "AF_APPLETALK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "AF_ASH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "AF_ATMPVC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "AF_ATMSVC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "AF_AX25", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "AF_BLUETOOTH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (31)) } }], comment := "" }, { names := [{ name := "AF_BRIDGE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "AF_CAIF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (37)) } }], comment := "" }, { names := [{ name := "AF_CAN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (29)) } }], comment := "" }, { names := [{ name := "AF_DECnet", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "AF_ECONET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "AF_FILE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "AF_IEEE802154", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (36)) } }], comment := "" }, { names := [{ name := "AF_INET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "AF_INET6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "AF_IPX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "AF_IRDA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (23)) } }], comment := "" }, { names := [{ name := "AF_ISDN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34)) } }], comment := "" }, { names := [{ name := "AF_IUCV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "AF_KEY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "AF_LLC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (26)) } }], comment := "" }, { names := [{ name := "AF_LOCAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "AF_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (39)) } }], comment := "" }, { names := [{ name := "AF_NETBEUI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "AF_NETLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "AF_NETROM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "AF_PACKET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "AF_PHONET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35)) } }], comment := "" }, { names := [{ name := "AF_PPPOX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "AF_RDS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "AF_ROSE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "AF_ROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "AF_RXRPC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33)) } }], comment := "" }, { names := [{ name := "AF_SECURITY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "AF_SNA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "AF_TIPC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (30)) } }], comment := "" }, { names := [{ name := "AF_UNIX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "AF_UNSPEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "AF_WANPIPE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (25)) } }], comment := "" }, { names := [{ name := "AF_X25", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "ARPHRD_ADAPT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (264)) } }], comment := "" }, { names := [{ name := "ARPHRD_APPLETLK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "ARPHRD_ARCNET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "ARPHRD_ASH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (781)) } }], comment := "" }, { names := [{ name := "ARPHRD_ATM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "ARPHRD_AX25", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "ARPHRD_BIF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (775)) } }], comment := "" }, { names := [{ name := "ARPHRD_CHAOS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "ARPHRD_CISCO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (513)) } }], comment := "" }, { names := [{ name := "ARPHRD_CSLIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (257)) } }], comment := "" }, { names := [{ name := "ARPHRD_CSLIP6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (259)) } }], comment := "" }, { names := [{ name := "ARPHRD_DDCMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (517)) } }], comment := "" }, { names := [{ name := "ARPHRD_DLCI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "ARPHRD_ECONET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (782)) } }], comment := "" }, { names := [{ name := "ARPHRD_EETHER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "ARPHRD_ETHER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "ARPHRD_EUI64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (27)) } }], comment := "" }, { names := [{ name := "ARPHRD_FCAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (785)) } }], comment := "" }, { names := [{ name := "ARPHRD_FCFABRIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (787)) } }], comment := "" }, { names := [{ name := "ARPHRD_FCPL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (786)) } }], comment := "" }, { names := [{ name := "ARPHRD_FCPP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (784)) } }], comment := "" }, { names := [{ name := "ARPHRD_FDDI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (774)) } }], comment := "" }, { names := [{ name := "ARPHRD_FRAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (770)) } }], comment := "" }, { names := [{ name := "ARPHRD_HDLC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (513)) } }], comment := "" }, { names := [{ name := "ARPHRD_HIPPI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (780)) } }], comment := "" }, { names := [{ name := "ARPHRD_HWX25", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (272)) } }], comment := "" }, { names := [{ name := "ARPHRD_IEEE1394", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "ARPHRD_IEEE802", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "ARPHRD_IEEE80211", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (801)) } }], comment := "" }, { names := [{ name := "ARPHRD_IEEE80211_PRISM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (802)) } }], comment := "" }, { names := [{ name := "ARPHRD_IEEE80211_RADIOTAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (803)) } }], comment := "" }, { names := [{ name := "ARPHRD_IEEE802154", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (804)) } }], comment := "" }, { names := [{ name := "ARPHRD_IEEE802154_PHY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (805)) } }], comment := "" }, { names := [{ name := "ARPHRD_IEEE802_TR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (800)) } }], comment := "" }, { names := [{ name := "ARPHRD_INFINIBAND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "ARPHRD_IPDDP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (777)) } }], comment := "" }, { names := [{ name := "ARPHRD_IPGRE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (778)) } }], comment := "" }, { names := [{ name := "ARPHRD_IRDA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (783)) } }], comment := "" }, { names := [{ name := "ARPHRD_LAPB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (516)) } }], comment := "" }, { names := [{ name := "ARPHRD_LOCALTLK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (773)) } }], comment := "" }, { names := [{ name := "ARPHRD_LOOPBACK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (772)) } }], comment := "" }, { names := [{ name := "ARPHRD_METRICOM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (23)) } }], comment := "" }, { names := [{ name := "ARPHRD_NETROM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "ARPHRD_NONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65534)) } }], comment := "" }, { names := [{ name := "ARPHRD_PIMREG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (779)) } }], comment := "" }, { names := [{ name := "ARPHRD_PPP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "ARPHRD_PRONET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "ARPHRD_RAWHDLC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (518)) } }], comment := "" }, { names := [{ name := "ARPHRD_ROSE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (270)) } }], comment := "" }, { names := [{ name := "ARPHRD_RSRVD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (260)) } }], comment := "" }, { names := [{ name := "ARPHRD_SIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (776)) } }], comment := "" }, { names := [{ name := "ARPHRD_SKIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (771)) } }], comment := "" }, { names := [{ name := "ARPHRD_SLIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "ARPHRD_SLIP6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (258)) } }], comment := "" }, { names := [{ name := "ARPHRD_TUNNEL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (768)) } }], comment := "" }, { names := [{ name := "ARPHRD_TUNNEL6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (769)) } }], comment := "" }, { names := [{ name := "ARPHRD_VOID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65535)) } }], comment := "" }, { names := [{ name := "ARPHRD_X25", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (271)) } }], comment := "" }, { names := [{ name := "BPF_A", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "BPF_ABS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "BPF_ADD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "BPF_ALU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "BPF_AND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (80)) } }], comment := "" }, { names := [{ name := "BPF_B", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "BPF_DIV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (48)) } }], comment := "" }, { names := [{ name := "BPF_H", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "BPF_IMM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "BPF_IND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "BPF_JA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "BPF_JEQ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "BPF_JGE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (48)) } }], comment := "" }, { names := [{ name := "BPF_JGT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "BPF_JMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "BPF_JSET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "BPF_K", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "BPF_LD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "BPF_LDX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "BPF_LEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "BPF_LSH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (96)) } }], comment := "" }, { names := [{ name := "BPF_MAJOR_VERSION", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "BPF_MAXINSNS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }, { names := [{ name := "BPF_MEM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (96)) } }], comment := "" }, { names := [{ name := "BPF_MEMWORDS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "BPF_MINOR_VERSION", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "BPF_MISC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "BPF_MSH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (160)) } }], comment := "" }, { names := [{ name := "BPF_MUL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "BPF_NEG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "BPF_OR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "BPF_RET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "BPF_RSH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (112)) } }], comment := "" }, { names := [{ name := "BPF_ST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "BPF_STX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "BPF_SUB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "BPF_TAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "BPF_TXA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "BPF_W", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "BPF_X", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "DT_BLK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "DT_CHR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "DT_DIR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "DT_FIFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "DT_LNK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "DT_REG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "DT_SOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "DT_UNKNOWN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "DT_WHT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "EPOLLERR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "EPOLLET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-2147483648)) } }], comment := "" }, { names := [{ name := "EPOLLHUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "EPOLLIN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "EPOLLMSG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "EPOLLONESHOT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741824)) } }], comment := "" }, { names := [{ name := "EPOLLOUT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "EPOLLPRI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "EPOLLRDBAND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "EPOLLRDHUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "EPOLLRDNORM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "EPOLLWRBAND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "EPOLLWRNORM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "EPOLL_CLOEXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (524288)) } }], comment := "" }, { names := [{ name := "EPOLL_CTL_ADD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "EPOLL_CTL_DEL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "EPOLL_CTL_MOD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "EPOLL_NONBLOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "ETH_P_1588", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35063)) } }], comment := "" }, { names := [{ name := "ETH_P_8021Q", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33024)) } }], comment := "" }, { names := [{ name := "ETH_P_802_2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "ETH_P_802_3", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "ETH_P_AARP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33011)) } }], comment := "" }, { names := [{ name := "ETH_P_ALL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "ETH_P_AOE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34978)) } }], comment := "" }, { names := [{ name := "ETH_P_ARCNET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (26)) } }], comment := "" }, { names := [{ name := "ETH_P_ARP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2054)) } }], comment := "" }, { names := [{ name := "ETH_P_ATALK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32923)) } }], comment := "" }, { names := [{ name := "ETH_P_ATMFATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34948)) } }], comment := "" }, { names := [{ name := "ETH_P_ATMMPOA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34892)) } }], comment := "" }, { names := [{ name := "ETH_P_AX25", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "ETH_P_BPQ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2303)) } }], comment := "" }, { names := [{ name := "ETH_P_CAIF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (247)) } }], comment := "" }, { names := [{ name := "ETH_P_CAN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "ETH_P_CONTROL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "ETH_P_CUST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24582)) } }], comment := "" }, { names := [{ name := "ETH_P_DDCMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "ETH_P_DEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24576)) } }], comment := "" }, { names := [{ name := "ETH_P_DIAG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24581)) } }], comment := "" }, { names := [{ name := "ETH_P_DNA_DL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24577)) } }], comment := "" }, { names := [{ name := "ETH_P_DNA_RC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24578)) } }], comment := "" }, { names := [{ name := "ETH_P_DNA_RT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24579)) } }], comment := "" }, { names := [{ name := "ETH_P_DSA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (27)) } }], comment := "" }, { names := [{ name := "ETH_P_ECONET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "ETH_P_EDSA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (56026)) } }], comment := "" }, { names := [{ name := "ETH_P_FCOE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35078)) } }], comment := "" }, { names := [{ name := "ETH_P_FIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35092)) } }], comment := "" }, { names := [{ name := "ETH_P_HDLC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (25)) } }], comment := "" }, { names := [{ name := "ETH_P_IEEE802154", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (246)) } }], comment := "" }, { names := [{ name := "ETH_P_IEEEPUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2560)) } }], comment := "" }, { names := [{ name := "ETH_P_IEEEPUPAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2561)) } }], comment := "" }, { names := [{ name := "ETH_P_IP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "ETH_P_IPV6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34525)) } }], comment := "" }, { names := [{ name := "ETH_P_IPX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33079)) } }], comment := "" }, { names := [{ name := "ETH_P_IRDA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (23)) } }], comment := "" }, { names := [{ name := "ETH_P_LAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24580)) } }], comment := "" }, { names := [{ name := "ETH_P_LINK_CTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34924)) } }], comment := "" }, { names := [{ name := "ETH_P_LOCALTALK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "ETH_P_LOOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (96)) } }], comment := "" }, { names := [{ name := "ETH_P_MOBITEX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "ETH_P_MPLS_MC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34888)) } }], comment := "" }, { names := [{ name := "ETH_P_MPLS_UC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34887)) } }], comment := "" }, { names := [{ name := "ETH_P_PAE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34958)) } }], comment := "" }, { names := [{ name := "ETH_P_PAUSE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34824)) } }], comment := "" }, { names := [{ name := "ETH_P_PHONET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (245)) } }], comment := "" }, { names := [{ name := "ETH_P_PPPTALK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "ETH_P_PPP_DISC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34915)) } }], comment := "" }, { names := [{ name := "ETH_P_PPP_MP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "ETH_P_PPP_SES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34916)) } }], comment := "" }, { names := [{ name := "ETH_P_PUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "ETH_P_PUPAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (513)) } }], comment := "" }, { names := [{ name := "ETH_P_RARP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32821)) } }], comment := "" }, { names := [{ name := "ETH_P_SCA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24583)) } }], comment := "" }, { names := [{ name := "ETH_P_SLOW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34825)) } }], comment := "" }, { names := [{ name := "ETH_P_SNAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "ETH_P_TEB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (25944)) } }], comment := "" }, { names := [{ name := "ETH_P_TIPC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35018)) } }], comment := "" }, { names := [{ name := "ETH_P_TRAILER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (28)) } }], comment := "" }, { names := [{ name := "ETH_P_TR_802_2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "ETH_P_WAN_PPP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "ETH_P_WCCP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34878)) } }], comment := "" }, { names := [{ name := "ETH_P_X25", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2053)) } }], comment := "" }, { names := [{ name := "FD_CLOEXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "FD_SETSIZE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "F_DUPFD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "F_DUPFD_CLOEXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1030)) } }], comment := "" }, { names := [{ name := "F_EXLCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "F_GETFD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "F_GETFL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "F_GETLEASE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1025)) } }], comment := "" }, { names := [{ name := "F_GETLK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "F_GETLK64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "F_GETOWN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "F_GETOWN_EX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "F_GETPIPE_SZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1032)) } }], comment := "" }, { names := [{ name := "F_GETSIG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "F_LOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "F_NOTIFY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1026)) } }], comment := "" }, { names := [{ name := "F_OK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "F_RDLCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "F_SETFD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "F_SETFL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "F_SETLEASE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "F_SETLK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "F_SETLK64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "F_SETLKW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "F_SETLKW64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "F_SETOWN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "F_SETOWN_EX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "F_SETPIPE_SZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1031)) } }], comment := "" }, { names := [{ name := "F_SETSIG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "F_SHLCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "F_TEST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "F_TLOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "F_ULOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "F_UNLCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "F_WRLCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "ICMPV6_FILTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IFA_F_DADFAILED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "IFA_F_DEPRECATED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "IFA_F_HOMEADDRESS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "IFA_F_NODAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IFA_F_OPTIMISTIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "IFA_F_PERMANENT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "IFA_F_SECONDARY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IFA_F_TEMPORARY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IFA_F_TENTATIVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "IFA_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "IFF_ALLMULTI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "IFF_AUTOMEDIA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "IFF_BROADCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IFF_DEBUG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "IFF_DYNAMIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32768)) } }], comment := "" }, { names := [{ name := "IFF_LOOPBACK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "IFF_MASTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "IFF_MULTICAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }, { names := [{ name := "IFF_NOARP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "IFF_NOTRAILERS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "IFF_NO_PI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }, { names := [{ name := "IFF_ONE_QUEUE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "IFF_POINTOPOINT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "IFF_PORTSEL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "IFF_PROMISC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "IFF_RUNNING", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "IFF_SLAVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "IFF_TAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IFF_TUN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IFF_TUN_EXCL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32768)) } }], comment := "" }, { names := [{ name := "IFF_UP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IFF_VNET_HDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "IFNAMSIZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "IN_ACCESS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IN_ALL_EVENTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4095)) } }], comment := "" }, { names := [{ name := "IN_ATTRIB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "IN_CLASSA_HOST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16777215)) } }], comment := "" }, { names := [{ name := "IN_CLASSA_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "IN_CLASSA_NET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4278190080)) } }], comment := "" }, { names := [{ name := "IN_CLASSA_NSHIFT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "IN_CLASSB_HOST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65535)) } }], comment := "" }, { names := [{ name := "IN_CLASSB_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65536)) } }], comment := "" }, { names := [{ name := "IN_CLASSB_NET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4294901760)) } }], comment := "" }, { names := [{ name := "IN_CLASSB_NSHIFT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "IN_CLASSC_HOST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (255)) } }], comment := "" }, { names := [{ name := "IN_CLASSC_NET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4294967040)) } }], comment := "" }, { names := [{ name := "IN_CLASSC_NSHIFT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "IN_CLOEXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (524288)) } }], comment := "" }, { names := [{ name := "IN_CLOSE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "IN_CLOSE_NOWRITE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "IN_CLOSE_WRITE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "IN_CREATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "IN_DELETE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "IN_DELETE_SELF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "IN_DONT_FOLLOW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33554432)) } }], comment := "" }, { names := [{ name := "IN_EXCL_UNLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (67108864)) } }], comment := "" }, { names := [{ name := "IN_IGNORED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32768)) } }], comment := "" }, { names := [{ name := "IN_ISDIR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741824)) } }], comment := "" }, { names := [{ name := "IN_LOOPBACKNET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (127)) } }], comment := "" }, { names := [{ name := "IN_MASK_ADD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (536870912)) } }], comment := "" }, { names := [{ name := "IN_MODIFY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IN_MOVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (192)) } }], comment := "" }, { names := [{ name := "IN_MOVED_FROM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "IN_MOVED_TO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "IN_MOVE_SELF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "IN_NONBLOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "IN_ONESHOT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147483648)) } }], comment := "" }, { names := [{ name := "IN_ONLYDIR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16777216)) } }], comment := "" }, { names := [{ name := "IN_OPEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "IN_Q_OVERFLOW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "IN_UNMOUNT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "IPPROTO_AH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (51)) } }], comment := "" }, { names := [{ name := "IPPROTO_COMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (108)) } }], comment := "" }, { names := [{ name := "IPPROTO_DCCP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33)) } }], comment := "" }, { names := [{ name := "IPPROTO_DSTOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (60)) } }], comment := "" }, { names := [{ name := "IPPROTO_EGP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "IPPROTO_ENCAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (98)) } }], comment := "" }, { names := [{ name := "IPPROTO_ESP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (50)) } }], comment := "" }, { names := [{ name := "IPPROTO_FRAGMENT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (44)) } }], comment := "" }, { names := [{ name := "IPPROTO_GRE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (47)) } }], comment := "" }, { names := [{ name := "IPPROTO_HOPOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "IPPROTO_ICMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IPPROTO_ICMPV6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (58)) } }], comment := "" }, { names := [{ name := "IPPROTO_IDP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "IPPROTO_IGMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IPPROTO_IP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "IPPROTO_IPIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "IPPROTO_IPV6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (41)) } }], comment := "" }, { names := [{ name := "IPPROTO_MTP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (92)) } }], comment := "" }, { names := [{ name := "IPPROTO_NONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (59)) } }], comment := "" }, { names := [{ name := "IPPROTO_PIM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (103)) } }], comment := "" }, { names := [{ name := "IPPROTO_PUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "IPPROTO_RAW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (255)) } }], comment := "" }, { names := [{ name := "IPPROTO_ROUTING", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (43)) } }], comment := "" }, { names := [{ name := "IPPROTO_RSVP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (46)) } }], comment := "" }, { names := [{ name := "IPPROTO_SCTP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (132)) } }], comment := "" }, { names := [{ name := "IPPROTO_TCP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "IPPROTO_TP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (29)) } }], comment := "" }, { names := [{ name := "IPPROTO_UDP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "IPPROTO_UDPLITE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (136)) } }], comment := "" }, { names := [{ name := "IPV6_2292DSTOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "IPV6_2292HOPLIMIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "IPV6_2292HOPOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "IPV6_2292PKTINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IPV6_2292PKTOPTIONS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "IPV6_2292RTHDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "IPV6_ADDRFORM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IPV6_ADD_MEMBERSHIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "IPV6_AUTHHDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "IPV6_CHECKSUM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "IPV6_DROP_MEMBERSHIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "IPV6_DSTOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (59)) } }], comment := "" }, { names := [{ name := "IPV6_HOPLIMIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) } }], comment := "" }, { names := [{ name := "IPV6_HOPOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (54)) } }], comment := "" }, { names := [{ name := "IPV6_IPSEC_POLICY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34)) } }], comment := "" }, { names := [{ name := "IPV6_JOIN_ANYCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (27)) } }], comment := "" }, { names := [{ name := "IPV6_JOIN_GROUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "IPV6_LEAVE_ANYCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (28)) } }], comment := "" }, { names := [{ name := "IPV6_LEAVE_GROUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "IPV6_MTU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "IPV6_MTU_DISCOVER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (23)) } }], comment := "" }, { names := [{ name := "IPV6_MULTICAST_HOPS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "IPV6_MULTICAST_IF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "IPV6_MULTICAST_LOOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "IPV6_NEXTHOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "IPV6_PKTINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (50)) } }], comment := "" }, { names := [{ name := "IPV6_PMTUDISC_DO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IPV6_PMTUDISC_DONT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "IPV6_PMTUDISC_PROBE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "IPV6_PMTUDISC_WANT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IPV6_RECVDSTOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (58)) } }], comment := "" }, { names := [{ name := "IPV6_RECVERR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (25)) } }], comment := "" }, { names := [{ name := "IPV6_RECVHOPLIMIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (51)) } }], comment := "" }, { names := [{ name := "IPV6_RECVHOPOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (53)) } }], comment := "" }, { names := [{ name := "IPV6_RECVPKTINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (49)) } }], comment := "" }, { names := [{ name := "IPV6_RECVRTHDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (56)) } }], comment := "" }, { names := [{ name := "IPV6_RECVTCLASS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (66)) } }], comment := "" }, { names := [{ name := "IPV6_ROUTER_ALERT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "IPV6_RTHDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (57)) } }], comment := "" }, { names := [{ name := "IPV6_RTHDRDSTOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (55)) } }], comment := "" }, { names := [{ name := "IPV6_RTHDR_LOOSE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "IPV6_RTHDR_STRICT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IPV6_RTHDR_TYPE_0", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "IPV6_RXDSTOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (59)) } }], comment := "" }, { names := [{ name := "IPV6_RXHOPOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (54)) } }], comment := "" }, { names := [{ name := "IPV6_TCLASS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (67)) } }], comment := "" }, { names := [{ name := "IPV6_UNICAST_HOPS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "IPV6_V6ONLY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (26)) } }], comment := "" }, { names := [{ name := "IPV6_XFRM_POLICY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35)) } }], comment := "" }, { names := [{ name := "IP_ADD_MEMBERSHIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35)) } }], comment := "" }, { names := [{ name := "IP_ADD_SOURCE_MEMBERSHIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (39)) } }], comment := "" }, { names := [{ name := "IP_BLOCK_SOURCE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (38)) } }], comment := "" }, { names := [{ name := "IP_DEFAULT_MULTICAST_LOOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IP_DEFAULT_MULTICAST_TTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IP_DF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "IP_DROP_MEMBERSHIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (36)) } }], comment := "" }, { names := [{ name := "IP_DROP_SOURCE_MEMBERSHIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (40)) } }], comment := "" }, { names := [{ name := "IP_FREEBIND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "IP_HDRINCL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "IP_IPSEC_POLICY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "IP_MAXPACKET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65535)) } }], comment := "" }, { names := [{ name := "IP_MAX_MEMBERSHIPS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "IP_MF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "IP_MINTTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "IP_MSFILTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (41)) } }], comment := "" }, { names := [{ name := "IP_MSS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (576)) } }], comment := "" }, { names := [{ name := "IP_MTU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "IP_MTU_DISCOVER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "IP_MULTICAST_IF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "IP_MULTICAST_LOOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34)) } }], comment := "" }, { names := [{ name := "IP_MULTICAST_TTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33)) } }], comment := "" }, { names := [{ name := "IP_OFFMASK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8191)) } }], comment := "" }, { names := [{ name := "IP_OPTIONS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "IP_ORIGDSTADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "IP_PASSSEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "IP_PKTINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "IP_PKTOPTIONS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "IP_PMTUDISC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "IP_PMTUDISC_DO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IP_PMTUDISC_DONT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "IP_PMTUDISC_PROBE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "IP_PMTUDISC_WANT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IP_RECVERR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "IP_RECVOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "IP_RECVORIGDSTADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "IP_RECVRETOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "IP_RECVTOS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "IP_RECVTTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "IP_RETOPTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "IP_RF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32768)) } }], comment := "" }, { names := [{ name := "IP_ROUTER_ALERT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "IP_TOS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IP_TRANSPARENT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "IP_TTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IP_UNBLOCK_SOURCE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (37)) } }], comment := "" }, { names := [{ name := "IP_XFRM_POLICY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "LINUX_REBOOT_CMD_CAD_OFF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "LINUX_REBOOT_CMD_CAD_ON", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2309737967)) } }], comment := "" }, { names := [{ name := "LINUX_REBOOT_CMD_HALT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3454992675)) } }], comment := "" }, { names := [{ name := "LINUX_REBOOT_CMD_KEXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1163412803)) } }], comment := "" }, { names := [{ name := "LINUX_REBOOT_CMD_POWER_OFF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1126301404)) } }], comment := "" }, { names := [{ name := "LINUX_REBOOT_CMD_RESTART", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19088743)) } }], comment := "" }, { names := [{ name := "LINUX_REBOOT_CMD_RESTART2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2712847316)) } }], comment := "" }, { names := [{ name := "LINUX_REBOOT_CMD_SW_SUSPEND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3489725666)) } }], comment := "" }, { names := [{ name := "LINUX_REBOOT_MAGIC1", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4276215469)) } }], comment := "" }, { names := [{ name := "LINUX_REBOOT_MAGIC2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (672274793)) } }], comment := "" }, { names := [{ name := "LOCK_EX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "LOCK_NB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "LOCK_SH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "LOCK_UN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "MADV_DOFORK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "MADV_DONTFORK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "MADV_DONTNEED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "MADV_HUGEPAGE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "MADV_HWPOISON", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (100)) } }], comment := "" }, { names := [{ name := "MADV_MERGEABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "MADV_NOHUGEPAGE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "MADV_NORMAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "MADV_RANDOM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "MADV_REMOVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "MADV_SEQUENTIAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "MADV_UNMERGEABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "MADV_WILLNEED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "MAP_32BIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "MAP_ANON", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "MAP_ANONYMOUS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "MAP_DENYWRITE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "MAP_EXECUTABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }, { names := [{ name := "MAP_FILE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "MAP_FIXED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "MAP_GROWSDOWN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "MAP_HUGETLB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (262144)) } }], comment := "" }, { names := [{ name := "MAP_LOCKED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "MAP_NONBLOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65536)) } }], comment := "" }, { names := [{ name := "MAP_NORESERVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "MAP_POPULATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32768)) } }], comment := "" }, { names := [{ name := "MAP_PRIVATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "MAP_SHARED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "MAP_STACK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (131072)) } }], comment := "" }, { names := [{ name := "MAP_TYPE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "MCL_CURRENT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "MCL_FUTURE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "MNT_DETACH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "MNT_EXPIRE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "MNT_FORCE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "MSG_CMSG_CLOEXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741824)) } }], comment := "" }, { names := [{ name := "MSG_CONFIRM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "MSG_CTRUNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "MSG_DONTROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "MSG_DONTWAIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "MSG_EOR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "MSG_ERRQUEUE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "MSG_FASTOPEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (536870912)) } }], comment := "" }, { names := [{ name := "MSG_FIN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "MSG_MORE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32768)) } }], comment := "" }, { names := [{ name := "MSG_NOSIGNAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "MSG_OOB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "MSG_PEEK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "MSG_PROXY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "MSG_RST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }, { names := [{ name := "MSG_SYN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "MSG_TRUNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "MSG_TRYHARD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "MSG_WAITALL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "MSG_WAITFORONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65536)) } }], comment := "" }, { names := [{ name := "MS_ACTIVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741824)) } }], comment := "" }, { names := [{ name := "MS_ASYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "MS_BIND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }, { names := [{ name := "MS_DIRSYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "MS_INVALIDATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "MS_I_VERSION", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8388608)) } }], comment := "" }, { names := [{ name := "MS_KERNMOUNT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4194304)) } }], comment := "" }, { names := [{ name := "MS_MANDLOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "MS_MGC_MSK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4294901760)) } }], comment := "" }, { names := [{ name := "MS_MGC_VAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3236757504)) } }], comment := "" }, { names := [{ name := "MS_MOVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "MS_NOATIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "MS_NODEV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "MS_NODIRATIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "MS_NOEXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "MS_NOSUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "MS_NOUSER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-2147483648)) } }], comment := "" }, { names := [{ name := "MS_POSIXACL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65536)) } }], comment := "" }, { names := [{ name := "MS_PRIVATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (262144)) } }], comment := "" }, { names := [{ name := "MS_RDONLY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "MS_REC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "MS_RELATIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2097152)) } }], comment := "" }, { names := [{ name := "MS_REMOUNT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "MS_RMT_MASK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8388689)) } }], comment := "" }, { names := [{ name := "MS_SHARED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1048576)) } }], comment := "" }, { names := [{ name := "MS_SILENT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32768)) } }], comment := "" }, { names := [{ name := "MS_SLAVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (524288)) } }], comment := "" }, { names := [{ name := "MS_STRICTATIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16777216)) } }], comment := "" }, { names := [{ name := "MS_SYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "MS_SYNCHRONOUS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "MS_UNBINDABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (131072)) } }], comment := "" }, { names := [{ name := "NAME_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (255)) } }], comment := "" }, { names := [{ name := "NETLINK_ADD_MEMBERSHIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "NETLINK_AUDIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "NETLINK_BROADCAST_ERROR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "NETLINK_CONNECTOR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "NETLINK_DNRTMSG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "NETLINK_DROP_MEMBERSHIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "NETLINK_ECRYPTFS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "NETLINK_FIB_LOOKUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "NETLINK_FIREWALL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "NETLINK_GENERIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "NETLINK_INET_DIAG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "NETLINK_IP6_FW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "NETLINK_ISCSI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "NETLINK_KOBJECT_UEVENT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "NETLINK_NETFILTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "NETLINK_NFLOG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "NETLINK_NO_ENOBUFS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "NETLINK_PKTINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "NETLINK_ROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "NETLINK_SCSITRANSPORT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "NETLINK_SELINUX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "NETLINK_UNUSED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "NETLINK_USERSOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "NETLINK_XFRM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "NLA_ALIGNTO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "NLA_F_NESTED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32768)) } }], comment := "" }, { names := [{ name := "NLA_F_NET_BYTEORDER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "NLA_HDRLEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "NLMSG_ALIGNTO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "NLMSG_DONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "NLMSG_ERROR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "NLMSG_HDRLEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "NLMSG_MIN_TYPE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "NLMSG_NOOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "NLMSG_OVERRUN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "NLM_F_ACK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "NLM_F_APPEND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "NLM_F_ATOMIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "NLM_F_CREATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "NLM_F_DUMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (768)) } }], comment := "" }, { names := [{ name := "NLM_F_ECHO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "NLM_F_EXCL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "NLM_F_MATCH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "NLM_F_MULTI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "NLM_F_REPLACE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "NLM_F_REQUEST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "NLM_F_ROOT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "O_ACCMODE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "O_APPEND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "O_ASYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "O_CLOEXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (524288)) } }], comment := "" }, { names := [{ name := "O_CREAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "O_DIRECT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "O_DIRECTORY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65536)) } }], comment := "" }, { names := [{ name := "O_DSYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }, { names := [{ name := "O_EXCL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "O_FSYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1052672)) } }], comment := "" }, { names := [{ name := "O_LARGEFILE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "O_NDELAY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "O_NOATIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (262144)) } }], comment := "" }, { names := [{ name := "O_NOCTTY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "O_NOFOLLOW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (131072)) } }], comment := "" }, { names := [{ name := "O_NONBLOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "O_RDONLY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "O_RDWR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "O_RSYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1052672)) } }], comment := "" }, { names := [{ name := "O_SYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1052672)) } }], comment := "" }, { names := [{ name := "O_TRUNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "O_WRONLY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PACKET_ADD_MEMBERSHIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PACKET_BROADCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PACKET_DROP_MEMBERSHIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PACKET_FASTROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "PACKET_HOST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "PACKET_LOOPBACK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "PACKET_MR_ALLMULTI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PACKET_MR_MULTICAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "PACKET_MR_PROMISC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PACKET_MULTICAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PACKET_OTHERHOST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "PACKET_OUTGOING", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "PACKET_RECV_OUTPUT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "PACKET_RX_RING", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "PACKET_STATISTICS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "PRIO_PGRP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PRIO_PROCESS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "PRIO_USER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PROT_EXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "PROT_GROWSDOWN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16777216)) } }], comment := "" }, { names := [{ name := "PROT_GROWSUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33554432)) } }], comment := "" }, { names := [{ name := "PROT_NONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "PROT_READ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PROT_WRITE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PR_CAPBSET_DROP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "PR_CAPBSET_READ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (23)) } }], comment := "" }, { names := [{ name := "PR_ENDIAN_BIG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "PR_ENDIAN_LITTLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PR_ENDIAN_PPC_LITTLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PR_FPEMU_NOPRINT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PR_FPEMU_SIGFPE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PR_FP_EXC_ASYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PR_FP_EXC_DISABLED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "PR_FP_EXC_DIV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65536)) } }], comment := "" }, { names := [{ name := "PR_FP_EXC_INV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1048576)) } }], comment := "" }, { names := [{ name := "PR_FP_EXC_NONRECOV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PR_FP_EXC_OVF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (131072)) } }], comment := "" }, { names := [{ name := "PR_FP_EXC_PRECISE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "PR_FP_EXC_RES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (524288)) } }], comment := "" }, { names := [{ name := "PR_FP_EXC_SW_ENABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "PR_FP_EXC_UND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (262144)) } }], comment := "" }, { names := [{ name := "PR_GET_DUMPABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "PR_GET_ENDIAN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "PR_GET_FPEMU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "PR_GET_FPEXC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "PR_GET_KEEPCAPS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "PR_GET_NAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "PR_GET_PDEATHSIG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PR_GET_SECCOMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "PR_GET_SECUREBITS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (27)) } }], comment := "" }, { names := [{ name := "PR_GET_TIMERSLACK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (30)) } }], comment := "" }, { names := [{ name := "PR_GET_TIMING", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "PR_GET_TSC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (25)) } }], comment := "" }, { names := [{ name := "PR_GET_UNALIGN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "PR_MCE_KILL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33)) } }], comment := "" }, { names := [{ name := "PR_MCE_KILL_CLEAR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "PR_MCE_KILL_DEFAULT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PR_MCE_KILL_EARLY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PR_MCE_KILL_GET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34)) } }], comment := "" }, { names := [{ name := "PR_MCE_KILL_LATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "PR_MCE_KILL_SET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PR_SET_DUMPABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "PR_SET_ENDIAN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "PR_SET_FPEMU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "PR_SET_FPEXC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "PR_SET_KEEPCAPS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "PR_SET_NAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "PR_SET_PDEATHSIG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PR_SET_PTRACER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1499557217)) } }], comment := "" }, { names := [{ name := "PR_SET_SECCOMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "PR_SET_SECUREBITS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (28)) } }], comment := "" }, { names := [{ name := "PR_SET_TIMERSLACK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (29)) } }], comment := "" }, { names := [{ name := "PR_SET_TIMING", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "PR_SET_TSC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (26)) } }], comment := "" }, { names := [{ name := "PR_SET_UNALIGN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "PR_TASK_PERF_EVENTS_DISABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (31)) } }], comment := "" }, { names := [{ name := "PR_TASK_PERF_EVENTS_ENABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "PR_TIMING_STATISTICAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "PR_TIMING_TIMESTAMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PR_TSC_ENABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PR_TSC_SIGSEGV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PR_UNALIGN_NOPRINT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PR_UNALIGN_SIGBUS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PTRACE_ARCH_PRCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (30)) } }], comment := "" }, { names := [{ name := "PTRACE_ATTACH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "PTRACE_CONT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "PTRACE_DETACH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "PTRACE_EVENT_CLONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "PTRACE_EVENT_EXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "PTRACE_EVENT_EXIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "PTRACE_EVENT_FORK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PTRACE_EVENT_VFORK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PTRACE_EVENT_VFORK_DONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "PTRACE_GETEVENTMSG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16897)) } }], comment := "" }, { names := [{ name := "PTRACE_GETFPREGS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "PTRACE_GETFPXREGS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "PTRACE_GETREGS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "PTRACE_GETREGSET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16900)) } }], comment := "" }, { names := [{ name := "PTRACE_GETSIGINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16898)) } }], comment := "" }, { names := [{ name := "PTRACE_GET_THREAD_AREA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (25)) } }], comment := "" }, { names := [{ name := "PTRACE_KILL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "PTRACE_OLDSETOPTIONS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "PTRACE_O_MASK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (127)) } }], comment := "" }, { names := [{ name := "PTRACE_O_TRACECLONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "PTRACE_O_TRACEEXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "PTRACE_O_TRACEEXIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "PTRACE_O_TRACEFORK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PTRACE_O_TRACESYSGOOD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PTRACE_O_TRACEVFORK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "PTRACE_O_TRACEVFORKDONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "PTRACE_PEEKDATA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PTRACE_PEEKTEXT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PTRACE_PEEKUSR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "PTRACE_POKEDATA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "PTRACE_POKETEXT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "PTRACE_POKEUSR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "PTRACE_SETFPREGS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "PTRACE_SETFPXREGS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "PTRACE_SETOPTIONS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16896)) } }], comment := "" }, { names := [{ name := "PTRACE_SETREGS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "PTRACE_SETREGSET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16901)) } }], comment := "" }, { names := [{ name := "PTRACE_SETSIGINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16899)) } }], comment := "" }, { names := [{ name := "PTRACE_SET_THREAD_AREA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (26)) } }], comment := "" }, { names := [{ name := "PTRACE_SINGLEBLOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33)) } }], comment := "" }, { names := [{ name := "PTRACE_SINGLESTEP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "PTRACE_SYSCALL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "PTRACE_SYSEMU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (31)) } }], comment := "" }, { names := [{ name := "PTRACE_SYSEMU_SINGLESTEP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "PTRACE_TRACEME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "RLIMIT_AS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "RLIMIT_CORE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "RLIMIT_CPU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "RLIMIT_DATA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "RLIMIT_FSIZE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "RLIMIT_NOFILE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "RLIMIT_STACK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "RLIM_INFINITY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-1)) } }], comment := "" }, { names := [{ name := "RTAX_ADVMSS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "RTAX_CWND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "RTAX_FEATURES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "RTAX_FEATURE_ALLFRAG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "RTAX_FEATURE_ECN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "RTAX_FEATURE_SACK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "RTAX_FEATURE_TIMESTAMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "RTAX_HOPLIMIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "RTAX_INITCWND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "RTAX_INITRWND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "RTAX_LOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "RTAX_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "RTAX_MTU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "RTAX_REORDERING", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "RTAX_RTO_MIN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "RTAX_RTT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "RTAX_RTTVAR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "RTAX_SSTHRESH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "RTAX_UNSPEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "RTAX_WINDOW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "RTA_ALIGNTO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "RTA_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "RTCF_DIRECTSRC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (67108864)) } }], comment := "" }, { names := [{ name := "RTCF_DOREDIRECT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16777216)) } }], comment := "" }, { names := [{ name := "RTCF_LOG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33554432)) } }], comment := "" }, { names := [{ name := "RTCF_MASQ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4194304)) } }], comment := "" }, { names := [{ name := "RTCF_NAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8388608)) } }], comment := "" }, { names := [{ name := "RTCF_VALVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2097152)) } }], comment := "" }, { names := [{ name := "RTF_ADDRCLASSMASK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4160749568)) } }], comment := "" }, { names := [{ name := "RTF_ADDRCONF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (262144)) } }], comment := "" }, { names := [{ name := "RTF_ALLONLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (131072)) } }], comment := "" }, { names := [{ name := "RTF_BROADCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (268435456)) } }], comment := "" }, { names := [{ name := "RTF_CACHE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16777216)) } }], comment := "" }, { names := [{ name := "RTF_DEFAULT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65536)) } }], comment := "" }, { names := [{ name := "RTF_DYNAMIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "RTF_FLOW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33554432)) } }], comment := "" }, { names := [{ name := "RTF_GATEWAY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "RTF_HOST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "RTF_INTERFACE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741824)) } }], comment := "" }, { names := [{ name := "RTF_IRTT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "RTF_LINKRT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1048576)) } }], comment := "" }, { names := [{ name := "RTF_LOCAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147483648)) } }], comment := "" }, { names := [{ name := "RTF_MODIFIED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "RTF_MSS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "RTF_MTU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "RTF_MULTICAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (536870912)) } }], comment := "" }, { names := [{ name := "RTF_NAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (134217728)) } }], comment := "" }, { names := [{ name := "RTF_NOFORWARD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }, { names := [{ name := "RTF_NONEXTHOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2097152)) } }], comment := "" }, { names := [{ name := "RTF_NOPMTUDISC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "RTF_POLICY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (67108864)) } }], comment := "" }, { names := [{ name := "RTF_REINSTATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "RTF_REJECT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "RTF_STATIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "RTF_THROW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "RTF_UP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "RTF_WINDOW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "RTF_XRESOLVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "RTM_BASE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "RTM_DELACTION", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (49)) } }], comment := "" }, { names := [{ name := "RTM_DELADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "RTM_DELADDRLABEL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (73)) } }], comment := "" }, { names := [{ name := "RTM_DELLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "RTM_DELNEIGH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (29)) } }], comment := "" }, { names := [{ name := "RTM_DELQDISC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (37)) } }], comment := "" }, { names := [{ name := "RTM_DELROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (25)) } }], comment := "" }, { names := [{ name := "RTM_DELRULE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33)) } }], comment := "" }, { names := [{ name := "RTM_DELTCLASS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (41)) } }], comment := "" }, { names := [{ name := "RTM_DELTFILTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (45)) } }], comment := "" }, { names := [{ name := "RTM_F_CLONED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "RTM_F_EQUALIZE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "RTM_F_NOTIFY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "RTM_F_PREFIX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "RTM_GETACTION", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (50)) } }], comment := "" }, { names := [{ name := "RTM_GETADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "RTM_GETADDRLABEL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (74)) } }], comment := "" }, { names := [{ name := "RTM_GETANYCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (62)) } }], comment := "" }, { names := [{ name := "RTM_GETDCB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (78)) } }], comment := "" }, { names := [{ name := "RTM_GETLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "RTM_GETMULTICAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (58)) } }], comment := "" }, { names := [{ name := "RTM_GETNEIGH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (30)) } }], comment := "" }, { names := [{ name := "RTM_GETNEIGHTBL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (66)) } }], comment := "" }, { names := [{ name := "RTM_GETQDISC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (38)) } }], comment := "" }, { names := [{ name := "RTM_GETROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (26)) } }], comment := "" }, { names := [{ name := "RTM_GETRULE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34)) } }], comment := "" }, { names := [{ name := "RTM_GETTCLASS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (42)) } }], comment := "" }, { names := [{ name := "RTM_GETTFILTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (46)) } }], comment := "" }, { names := [{ name := "RTM_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (79)) } }], comment := "" }, { names := [{ name := "RTM_NEWACTION", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (48)) } }], comment := "" }, { names := [{ name := "RTM_NEWADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "RTM_NEWADDRLABEL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (72)) } }], comment := "" }, { names := [{ name := "RTM_NEWLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "RTM_NEWNDUSEROPT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (68)) } }], comment := "" }, { names := [{ name := "RTM_NEWNEIGH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (28)) } }], comment := "" }, { names := [{ name := "RTM_NEWNEIGHTBL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "RTM_NEWPREFIX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) } }], comment := "" }, { names := [{ name := "RTM_NEWQDISC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (36)) } }], comment := "" }, { names := [{ name := "RTM_NEWROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "RTM_NEWRULE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "RTM_NEWTCLASS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (40)) } }], comment := "" }, { names := [{ name := "RTM_NEWTFILTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (44)) } }], comment := "" }, { names := [{ name := "RTM_NR_FAMILIES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "RTM_NR_MSGTYPES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "RTM_SETDCB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (79)) } }], comment := "" }, { names := [{ name := "RTM_SETLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "RTM_SETNEIGHTBL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (67)) } }], comment := "" }, { names := [{ name := "RTNH_ALIGNTO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "RTNH_F_DEAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "RTNH_F_ONLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "RTNH_F_PERVASIVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "RTN_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "RTPROT_BIRD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "RTPROT_BOOT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "RTPROT_DHCP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "RTPROT_DNROUTED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "RTPROT_GATED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "RTPROT_KERNEL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "RTPROT_MRT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "RTPROT_NTK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "RTPROT_RA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "RTPROT_REDIRECT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "RTPROT_STATIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "RTPROT_UNSPEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "RTPROT_XORP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "RTPROT_ZEBRA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "RT_CLASS_DEFAULT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (253)) } }], comment := "" }, { names := [{ name := "RT_CLASS_LOCAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (255)) } }], comment := "" }, { names := [{ name := "RT_CLASS_MAIN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (254)) } }], comment := "" }, { names := [{ name := "RT_CLASS_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (255)) } }], comment := "" }, { names := [{ name := "RT_CLASS_UNSPEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "RUSAGE_CHILDREN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-1)) } }], comment := "" }, { names := [{ name := "RUSAGE_SELF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "RUSAGE_THREAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "SCM_CREDENTIALS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "SCM_RIGHTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "SCM_TIMESTAMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (29)) } }], comment := "" }, { names := [{ name := "SCM_TIMESTAMPING", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (37)) } }], comment := "" }, { names := [{ name := "SCM_TIMESTAMPNS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35)) } }], comment := "" }, { names := [{ name := "SHUT_RD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "SHUT_RDWR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "SHUT_WR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "SIOCADDDLCI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35200)) } }], comment := "" }, { names := [{ name := "SIOCADDMULTI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35121)) } }], comment := "" }, { names := [{ name := "SIOCADDRT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35083)) } }], comment := "" }, { names := [{ name := "SIOCATMARK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35077)) } }], comment := "" }, { names := [{ name := "SIOCDARP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35155)) } }], comment := "" }, { names := [{ name := "SIOCDELDLCI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35201)) } }], comment := "" }, { names := [{ name := "SIOCDELMULTI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35122)) } }], comment := "" }, { names := [{ name := "SIOCDELRT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35084)) } }], comment := "" }, { names := [{ name := "SIOCDEVPRIVATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35312)) } }], comment := "" }, { names := [{ name := "SIOCDIFADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35126)) } }], comment := "" }, { names := [{ name := "SIOCDRARP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35168)) } }], comment := "" }, { names := [{ name := "SIOCGARP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35156)) } }], comment := "" }, { names := [{ name := "SIOCGIFADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35093)) } }], comment := "" }, { names := [{ name := "SIOCGIFBR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35136)) } }], comment := "" }, { names := [{ name := "SIOCGIFBRDADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35097)) } }], comment := "" }, { names := [{ name := "SIOCGIFCONF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35090)) } }], comment := "" }, { names := [{ name := "SIOCGIFCOUNT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35128)) } }], comment := "" }, { names := [{ name := "SIOCGIFDSTADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35095)) } }], comment := "" }, { names := [{ name := "SIOCGIFENCAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35109)) } }], comment := "" }, { names := [{ name := "SIOCGIFFLAGS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35091)) } }], comment := "" }, { names := [{ name := "SIOCGIFHWADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35111)) } }], comment := "" }, { names := [{ name := "SIOCGIFINDEX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35123)) } }], comment := "" }, { names := [{ name := "SIOCGIFMAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35184)) } }], comment := "" }, { names := [{ name := "SIOCGIFMEM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35103)) } }], comment := "" }, { names := [{ name := "SIOCGIFMETRIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35101)) } }], comment := "" }, { names := [{ name := "SIOCGIFMTU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35105)) } }], comment := "" }, { names := [{ name := "SIOCGIFNAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35088)) } }], comment := "" }, { names := [{ name := "SIOCGIFNETMASK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35099)) } }], comment := "" }, { names := [{ name := "SIOCGIFPFLAGS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35125)) } }], comment := "" }, { names := [{ name := "SIOCGIFSLAVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35113)) } }], comment := "" }, { names := [{ name := "SIOCGIFTXQLEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35138)) } }], comment := "" }, { names := [{ name := "SIOCGPGRP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35076)) } }], comment := "" }, { names := [{ name := "SIOCGRARP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35169)) } }], comment := "" }, { names := [{ name := "SIOCGSTAMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35078)) } }], comment := "" }, { names := [{ name := "SIOCGSTAMPNS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35079)) } }], comment := "" }, { names := [{ name := "SIOCPROTOPRIVATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35296)) } }], comment := "" }, { names := [{ name := "SIOCRTMSG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35085)) } }], comment := "" }, { names := [{ name := "SIOCSARP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35157)) } }], comment := "" }, { names := [{ name := "SIOCSIFADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35094)) } }], comment := "" }, { names := [{ name := "SIOCSIFBR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35137)) } }], comment := "" }, { names := [{ name := "SIOCSIFBRDADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35098)) } }], comment := "" }, { names := [{ name := "SIOCSIFDSTADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35096)) } }], comment := "" }, { names := [{ name := "SIOCSIFENCAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35110)) } }], comment := "" }, { names := [{ name := "SIOCSIFFLAGS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35092)) } }], comment := "" }, { names := [{ name := "SIOCSIFHWADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35108)) } }], comment := "" }, { names := [{ name := "SIOCSIFHWBROADCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35127)) } }], comment := "" }, { names := [{ name := "SIOCSIFLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35089)) } }], comment := "" }, { names := [{ name := "SIOCSIFMAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35185)) } }], comment := "" }, { names := [{ name := "SIOCSIFMEM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35104)) } }], comment := "" }, { names := [{ name := "SIOCSIFMETRIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35102)) } }], comment := "" }, { names := [{ name := "SIOCSIFMTU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35106)) } }], comment := "" }, { names := [{ name := "SIOCSIFNAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35107)) } }], comment := "" }, { names := [{ name := "SIOCSIFNETMASK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35100)) } }], comment := "" }, { names := [{ name := "SIOCSIFPFLAGS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35124)) } }], comment := "" }, { names := [{ name := "SIOCSIFSLAVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35120)) } }], comment := "" }, { names := [{ name := "SIOCSIFTXQLEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35139)) } }], comment := "" }, { names := [{ name := "SIOCSPGRP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35074)) } }], comment := "" }, { names := [{ name := "SIOCSRARP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35170)) } }], comment := "" }, { names := [{ name := "SOCK_CLOEXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (524288)) } }], comment := "" }, { names := [{ name := "SOCK_DCCP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "SOCK_DGRAM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "SOCK_NONBLOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "SOCK_PACKET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "SOCK_RAW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "SOCK_RDM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "SOCK_SEQPACKET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "SOCK_STREAM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "SOL_AAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (265)) } }], comment := "" }, { names := [{ name := "SOL_ATM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (264)) } }], comment := "" }, { names := [{ name := "SOL_DECNET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (261)) } }], comment := "" }, { names := [{ name := "SOL_ICMPV6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (58)) } }], comment := "" }, { names := [{ name := "SOL_IP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "SOL_IPV6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (41)) } }], comment := "" }, { names := [{ name := "SOL_IRDA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (266)) } }], comment := "" }, { names := [{ name := "SOL_PACKET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (263)) } }], comment := "" }, { names := [{ name := "SOL_RAW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (255)) } }], comment := "" }, { names := [{ name := "SOL_SOCKET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "SOL_TCP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "SOL_X25", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (262)) } }], comment := "" }, { names := [{ name := "SOMAXCONN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "SO_ACCEPTCONN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (30)) } }], comment := "" }, { names := [{ name := "SO_ATTACH_FILTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (26)) } }], comment := "" }, { names := [{ name := "SO_BINDTODEVICE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (25)) } }], comment := "" }, { names := [{ name := "SO_BROADCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "SO_BSDCOMPAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "SO_DEBUG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "SO_DETACH_FILTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (27)) } }], comment := "" }, { names := [{ name := "SO_DOMAIN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (39)) } }], comment := "" }, { names := [{ name := "SO_DONTROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "SO_ERROR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "SO_KEEPALIVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "SO_LINGER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "SO_MARK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (36)) } }], comment := "" }, { names := [{ name := "SO_NO_CHECK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "SO_OOBINLINE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "SO_PASSCRED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "SO_PASSSEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34)) } }], comment := "" }, { names := [{ name := "SO_PEERCRED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "SO_PEERNAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (28)) } }], comment := "" }, { names := [{ name := "SO_PEERSEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (31)) } }], comment := "" }, { names := [{ name := "SO_PRIORITY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "SO_PROTOCOL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (38)) } }], comment := "" }, { names := [{ name := "SO_RCVBUF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "SO_RCVBUFFORCE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33)) } }], comment := "" }, { names := [{ name := "SO_RCVLOWAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "SO_RCVTIMEO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "SO_REUSEADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "SO_RXQ_OVFL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (40)) } }], comment := "" }, { names := [{ name := "SO_SECURITY_AUTHENTICATION", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "SO_SECURITY_ENCRYPTION_NETWORK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "SO_SECURITY_ENCRYPTION_TRANSPORT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (23)) } }], comment := "" }, { names := [{ name := "SO_SNDBUF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "SO_SNDBUFFORCE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "SO_SNDLOWAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "SO_SNDTIMEO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "SO_TIMESTAMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (29)) } }], comment := "" }, { names := [{ name := "SO_TIMESTAMPING", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (37)) } }], comment := "" }, { names := [{ name := "SO_TIMESTAMPNS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35)) } }], comment := "" }, { names := [{ name := "SO_TYPE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "S_BLKSIZE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "S_IEXEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "S_IFBLK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24576)) } }], comment := "" }, { names := [{ name := "S_IFCHR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "S_IFDIR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "S_IFIFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }, { names := [{ name := "S_IFLNK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (40960)) } }], comment := "" }, { names := [{ name := "S_IFMT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (61440)) } }], comment := "" }, { names := [{ name := "S_IFREG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32768)) } }], comment := "" }, { names := [{ name := "S_IFSOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (49152)) } }], comment := "" }, { names := [{ name := "S_IREAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "S_IRGRP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "S_IROTH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "S_IRUSR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "S_IRWXG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (56)) } }], comment := "" }, { names := [{ name := "S_IRWXO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "S_IRWXU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (448)) } }], comment := "" }, { names := [{ name := "S_ISGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "S_ISUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "S_ISVTX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "S_IWGRP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "S_IWOTH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "S_IWRITE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "S_IWUSR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "S_IXGRP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "S_IXOTH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "S_IXUSR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "TCIFLUSH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "TCIOFLUSH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "TCOFLUSH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "TCP_CONGESTION", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "TCP_CORK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "TCP_DEFER_ACCEPT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "TCP_INFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "TCP_KEEPCNT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "TCP_KEEPIDLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "TCP_KEEPINTVL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "TCP_LINGER2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "TCP_MAXSEG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "TCP_MAXWIN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65535)) } }], comment := "" }, { names := [{ name := "TCP_MAX_WINSHIFT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "TCP_MD5SIG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "TCP_MD5SIG_MAXKEYLEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (80)) } }], comment := "" }, { names := [{ name := "TCP_MSS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "TCP_NODELAY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "TCP_QUICKACK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "TCP_SYNCNT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "TCP_WINDOW_CLAMP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "TIOCCBRK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21544)) } }], comment := "" }, { names := [{ name := "TIOCCONS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21533)) } }], comment := "" }, { names := [{ name := "TIOCEXCL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21516)) } }], comment := "" }, { names := [{ name := "TIOCGDEV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147767346)) } }], comment := "" }, { names := [{ name := "TIOCGETD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21540)) } }], comment := "" }, { names := [{ name := "TIOCGICOUNT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21597)) } }], comment := "" }, { names := [{ name := "TIOCGLCKTRMIOS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21590)) } }], comment := "" }, { names := [{ name := "TIOCGPGRP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21519)) } }], comment := "" }, { names := [{ name := "TIOCGPTN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147767344)) } }], comment := "" }, { names := [{ name := "TIOCGRS485", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21550)) } }], comment := "" }, { names := [{ name := "TIOCGSERIAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21534)) } }], comment := "" }, { names := [{ name := "TIOCGSID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21545)) } }], comment := "" }, { names := [{ name := "TIOCGSOFTCAR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21529)) } }], comment := "" }, { names := [{ name := "TIOCGWINSZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21523)) } }], comment := "" }, { names := [{ name := "TIOCINQ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21531)) } }], comment := "" }, { names := [{ name := "TIOCLINUX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21532)) } }], comment := "" }, { names := [{ name := "TIOCMBIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21527)) } }], comment := "" }, { names := [{ name := "TIOCMBIS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21526)) } }], comment := "" }, { names := [{ name := "TIOCMGET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21525)) } }], comment := "" }, { names := [{ name := "TIOCMIWAIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21596)) } }], comment := "" }, { names := [{ name := "TIOCMSET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21528)) } }], comment := "" }, { names := [{ name := "TIOCM_CAR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "TIOCM_CD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "TIOCM_CTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "TIOCM_DSR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "TIOCM_DTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "TIOCM_LE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "TIOCM_RI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "TIOCM_RNG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "TIOCM_RTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "TIOCM_SR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "TIOCM_ST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "TIOCNOTTY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21538)) } }], comment := "" }, { names := [{ name := "TIOCNXCL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21517)) } }], comment := "" }, { names := [{ name := "TIOCOUTQ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21521)) } }], comment := "" }, { names := [{ name := "TIOCPKT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21536)) } }], comment := "" }, { names := [{ name := "TIOCPKT_DATA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "TIOCPKT_DOSTOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "TIOCPKT_FLUSHREAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "TIOCPKT_FLUSHWRITE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "TIOCPKT_IOCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "TIOCPKT_NOSTOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "TIOCPKT_START", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "TIOCPKT_STOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "TIOCSBRK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21543)) } }], comment := "" }, { names := [{ name := "TIOCSCTTY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21518)) } }], comment := "" }, { names := [{ name := "TIOCSERCONFIG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21587)) } }], comment := "" }, { names := [{ name := "TIOCSERGETLSR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21593)) } }], comment := "" }, { names := [{ name := "TIOCSERGETMULTI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21594)) } }], comment := "" }, { names := [{ name := "TIOCSERGSTRUCT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21592)) } }], comment := "" }, { names := [{ name := "TIOCSERGWILD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21588)) } }], comment := "" }, { names := [{ name := "TIOCSERSETMULTI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21595)) } }], comment := "" }, { names := [{ name := "TIOCSERSWILD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21589)) } }], comment := "" }, { names := [{ name := "TIOCSER_TEMT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "TIOCSETD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21539)) } }], comment := "" }, { names := [{ name := "TIOCSIG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025526)) } }], comment := "" }, { names := [{ name := "TIOCSLCKTRMIOS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21591)) } }], comment := "" }, { names := [{ name := "TIOCSPGRP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21520)) } }], comment := "" }, { names := [{ name := "TIOCSPTLCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025521)) } }], comment := "" }, { names := [{ name := "TIOCSRS485", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21551)) } }], comment := "" }, { names := [{ name := "TIOCSSERIAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21535)) } }], comment := "" }, { names := [{ name := "TIOCSSOFTCAR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21530)) } }], comment := "" }, { names := [{ name := "TIOCSTI", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21522)) } }], comment := "" }, { names := [{ name := "TIOCSWINSZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21524)) } }], comment := "" }, { names := [{ name := "TUNATTACHFILTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074812117)) } }], comment := "" }, { names := [{ name := "TUNDETACHFILTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074812118)) } }], comment := "" }, { names := [{ name := "TUNGETFEATURES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147767503)) } }], comment := "" }, { names := [{ name := "TUNGETIFF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147767506)) } }], comment := "" }, { names := [{ name := "TUNGETSNDBUF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147767507)) } }], comment := "" }, { names := [{ name := "TUNGETVNETHDRSZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147767511)) } }], comment := "" }, { names := [{ name := "TUNSETDEBUG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025673)) } }], comment := "" }, { names := [{ name := "TUNSETGROUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025678)) } }], comment := "" }, { names := [{ name := "TUNSETIFF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025674)) } }], comment := "" }, { names := [{ name := "TUNSETLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025677)) } }], comment := "" }, { names := [{ name := "TUNSETNOCSUM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025672)) } }], comment := "" }, { names := [{ name := "TUNSETOFFLOAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025680)) } }], comment := "" }, { names := [{ name := "TUNSETOWNER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025676)) } }], comment := "" }, { names := [{ name := "TUNSETPERSIST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025675)) } }], comment := "" }, { names := [{ name := "TUNSETSNDBUF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025684)) } }], comment := "" }, { names := [{ name := "TUNSETTXFILTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025681)) } }], comment := "" }, { names := [{ name := "TUNSETVNETHDRSZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1074025688)) } }], comment := "" }, { names := [{ name := "WALL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741824)) } }], comment := "" }, { names := [{ name := "WCLONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147483648)) } }], comment := "" }, { names := [{ name := "WCONTINUED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "WEXITED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "WNOHANG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "WNOTHREAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (536870912)) } }], comment := "" }, { names := [{ name := "WNOWAIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16777216)) } }], comment := "" }, { names := [{ name := "WORDSIZE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "WSTOPPED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "WUNTRACED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }])
 
 def decl310 : Decl :=
-  (.unsupported "const declaration" "zerrors_linux_amd64.go:1181:1")
+  (.consts [{ names := [{ name := "E2BIG", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "EACCES", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "EADDRINUSE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (98)) } }], comment := "" }, { names := [{ name := "EADDRNOTAVAIL", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (99)) } }], comment := "" }, { names := [{ name := "EADV", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (68)) } }], comment := "" }, { names := [{ name := "EAFNOSUPPORT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (97)) } }], comment := "" }, { names := [{ name := "EAGAIN", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "EALREADY", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (114)) } }], comment := "" }, { names := [{ name := "EBADE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (52)) } }], comment := "" }, { names := [{ name := "EBADF", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "EBADFD", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (77)) } }], comment := "" }, { names := [{ name := "EBADMSG", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (74)) } }], comment := "" }, { names := [{ name := "EBADR", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (53)) } }], comment := "" }, { names := [{ name := "EBADRQC", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (56)) } }], comment := "" }, { names := [{ name := "EBADSLT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (57)) } }], comment := "" }, { names := [{ name := "EBFONT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (59)) } }], comment := "" }, { names := [{ name := "EBUSY", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "ECANCELED", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (125)) } }], comment := "" }, { names := [{ name := "ECHILD", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "ECHRNG", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (44)) } }], comment := "" }, { names := [{ name := "ECOMM", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (70)) } }], comment := "" }, { names := [{ name := "ECONNABORTED", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (103)) } }], comment := "" }, { names := [{ name := "ECONNREFUSED", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (111)) } }], comment := "" }, { names := [{ name := "ECONNRESET", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (104)) } }], comment := "" }, { names := [{ name := "EDEADLK", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (35)) } }], comment := "" }, { names := [{ name := "EDEADLOCK", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (35)) } }], comment := "" }, { names := [{ name := "EDESTADDRREQ", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (89)) } }], comment := "" }, { names := [{ name := "EDOM", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (33)) } }], comment := "" }, { names := [{ name := "EDOTDOT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (73)) } }], comment := "" }, { names := [{ name := "EDQUOT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (122)) } }], comment := "" }, { names := [{ name := "EEXIST", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "EFAULT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "EFBIG", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (27)) } }], comment := "" }, { names := [{ name := "EHOSTDOWN", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (112)) } }], comment := "" }, { names := [{ name := "EHOSTUNREACH", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (113)) } }], comment := "" }, { names := [{ name := "EIDRM", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (43)) } }], comment := "" }, { names := [{ name := "EILSEQ", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (84)) } }], comment := "" }, { names := [{ name := "EINPROGRESS", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (115)) } }], comment := "" }, { names := [{ name := "EINTR", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "EINVAL", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "EIO", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "EISCONN", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (106)) } }], comment := "" }, { names := [{ name := "EISDIR", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "EISNAM", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (120)) } }], comment := "" }, { names := [{ name := "EKEYEXPIRED", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (127)) } }], comment := "" }, { names := [{ name := "EKEYREJECTED", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (129)) } }], comment := "" }, { names := [{ name := "EKEYREVOKED", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "EL2HLT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (51)) } }], comment := "" }, { names := [{ name := "EL2NSYNC", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (45)) } }], comment := "" }, { names := [{ name := "EL3HLT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (46)) } }], comment := "" }, { names := [{ name := "EL3RST", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (47)) } }], comment := "" }, { names := [{ name := "ELIBACC", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (79)) } }], comment := "" }, { names := [{ name := "ELIBBAD", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (80)) } }], comment := "" }, { names := [{ name := "ELIBEXEC", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (83)) } }], comment := "" }, { names := [{ name := "ELIBMAX", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (82)) } }], comment := "" }, { names := [{ name := "ELIBSCN", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (81)) } }], comment := "" }, { names := [{ name := "ELNRNG", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (48)) } }], comment := "" }, { names := [{ name := "ELOOP", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (40)) } }], comment := "" }, { names := [{ name := "EMEDIUMTYPE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (124)) } }], comment := "" }, { names := [{ name := "EMFILE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "EMLINK", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (31)) } }], comment := "" }, { names := [{ name := "EMSGSIZE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (90)) } }], comment := "" }, { names := [{ name := "EMULTIHOP", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (72)) } }], comment := "" }, { names := [{ name := "ENAMETOOLONG", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (36)) } }], comment := "" }, { names := [{ name := "ENAVAIL", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (119)) } }], comment := "" }, { names := [{ name := "ENETDOWN", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (100)) } }], comment := "" }, { names := [{ name := "ENETRESET", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (102)) } }], comment := "" }, { names := [{ name := "ENETUNREACH", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (101)) } }], comment := "" }, { names := [{ name := "ENFILE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (23)) } }], comment := "" }, { names := [{ name := "ENOANO", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (55)) } }], comment := "" }, { names := [{ name := "ENOBUFS", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (105)) } }], comment := "" }, { names := [{ name := "ENOCSI", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (50)) } }], comment := "" }, { names := [{ name := "ENODATA", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (61)) } }], comment := "" }, { names := [{ name := "ENODEV", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "ENOENT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "ENOEXEC", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "ENOKEY", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (126)) } }], comment := "" }, { names := [{ name := "ENOLCK", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (37)) } }], comment := "" }, { names := [{ name := "ENOLINK", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (67)) } }], comment := "" }, { names := [{ name := "ENOMEDIUM", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (123)) } }], comment := "" }, { names := [{ name := "ENOMEM", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "ENOMSG", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (42)) } }], comment := "" }, { names := [{ name := "ENONET", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "ENOPKG", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (65)) } }], comment := "" }, { names := [{ name := "ENOPROTOOPT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (92)) } }], comment := "" }, { names := [{ name := "ENOSPC", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (28)) } }], comment := "" }, { names := [{ name := "ENOSR", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (63)) } }], comment := "" }, { names := [{ name := "ENOSTR", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (60)) } }], comment := "" }, { names := [{ name := "ENOSYS", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (38)) } }], comment := "" }, { names := [{ name := "ENOTBLK", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "ENOTCONN", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (107)) } }], comment := "" }, { names := [{ name := "ENOTDIR", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "ENOTEMPTY", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (39)) } }], comment := "" }, { names := [{ name := "ENOTNAM", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (118)) } }], comment := "" }, { names := [{ name := "ENOTRECOVERABLE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (131)) } }], comment := "" }, { names := [{ name := "ENOTSOCK", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (88)) } }], comment := "" }, { names := [{ name := "ENOTSUP", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (95)) } }], comment := "" }, { names := [{ name := "ENOTTY", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (25)) } }], comment := "" }, { names := [{ name := "ENOTUNIQ", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (76)) } }], comment := "" }, { names := [{ name := "ENXIO", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "EOPNOTSUPP", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (95)) } }], comment := "" }, { names := [{ name := "EOVERFLOW", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (75)) } }], comment := "" }, { names := [{ name := "EOWNERDEAD", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (130)) } }], comment := "" }, { names := [{ name := "EPERM", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "EPFNOSUPPORT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (96)) } }], comment := "" }, { names := [{ name := "EPIPE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "EPROTO", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (71)) } }], comment := "" }, { names := [{ name := "EPROTONOSUPPORT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (93)) } }], comment := "" }, { names := [{ name := "EPROTOTYPE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (91)) } }], comment := "" }, { names := [{ name := "ERANGE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (34)) } }], comment := "" }, { names := [{ name := "EREMCHG", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (78)) } }], comment := "" }, { names := [{ name := "EREMOTE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (66)) } }], comment := "" }, { names := [{ name := "EREMOTEIO", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (121)) } }], comment := "" }, { names := [{ name := "ERESTART", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (85)) } }], comment := "" }, { names := [{ name := "ERFKILL", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (132)) } }], comment := "" }, { names := [{ name := "EROFS", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (30)) } }], comment := "" }, { names := [{ name := "ESHUTDOWN", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (108)) } }], comment := "" }, { names := [{ name := "ESOCKTNOSUPPORT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (94)) } }], comment := "" }, { names := [{ name := "ESPIPE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (29)) } }], comment := "" }, { names := [{ name := "ESRCH", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "ESRMNT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (69)) } }], comment := "" }, { names := [{ name := "ESTALE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (116)) } }], comment := "" }, { names := [{ name := "ESTRPIPE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (86)) } }], comment := "" }, { names := [{ name := "ETIME", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (62)) } }], comment := "" }, { names := [{ name := "ETIMEDOUT", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (110)) } }], comment := "" }, { names := [{ name := "ETOOMANYREFS", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (109)) } }], comment := "" }, { names := [{ name := "ETXTBSY", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (26)) } }], comment := "" }, { names := [{ name := "EUCLEAN", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (117)) } }], comment := "" }, { names := [{ name := "EUNATCH", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (49)) } }], comment := "" }, { names := [{ name := "EUSERS", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (87)) } }], comment := "" }, { names := [{ name := "EWOULDBLOCK", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "EXDEV", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "EXFULL", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (54)) } }], comment := "" }])
 
 def decl311 : Decl :=
-  (.unsupported "const declaration" "zerrors_linux_amd64.go:1318:1")
+  (.consts [{ names := [{ name := "SIGABRT", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "SIGALRM", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "SIGBUS", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "SIGCHLD", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "SIGCLD", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "SIGCONT", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "SIGFPE", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "SIGHUP", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "SIGILL", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "SIGINT", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "SIGIO", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (29)) } }], comment := "" }, { names := [{ name := "SIGIOT", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "SIGKILL", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "SIGPIPE", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "SIGPOLL", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (29)) } }], comment := "" }, { names := [{ name := "SIGPROF", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (27)) } }], comment := "" }, { names := [{ name := "SIGPWR", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (30)) } }], comment := "" }, { names := [{ name := "SIGQUIT", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "SIGSEGV", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "SIGSTKFLT", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "SIGSTOP", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "SIGSYS", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (31)) } }], comment := "" }, { names := [{ name := "SIGTERM", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "SIGTRAP", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "SIGTSTP", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "SIGTTIN", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "SIGTTOU", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "SIGUNUSED", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (31)) } }], comment := "" }, { names := [{ name := "SIGURG", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (23)) } }], comment := "" }, { names := [{ name := "SIGUSR1", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "SIGUSR2", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "SIGVTALRM", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (26)) } }], comment := "" }, { names := [{ name := "SIGWINCH", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (28)) } }], comment := "" }, { names := [{ name := "SIGXCPU", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "SIGXFSZ", info := { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (25)) } }], comment := "" }])
 
 def decl312 : Decl :=
-  (.unsupported "var declaration" "zerrors_linux_amd64.go:1357:1")
+  (.vars [{ names := [{ name := "errors", ty := (.array 133 (.basic .string)), blankName := "_@zerrors_linux_amd64.go:1357" }], hasValues := true, source := "var errors = [...]string{ 1: \"operation not permitted\", 2: \"no such file or directory\", 3: \"no such process\", 4: \"interrupted system call\", 5: \"input/output error\", 6: \"no such device or address\", 7: \"argument list too long\", 8: \"exec format error\", 9: \"bad file descriptor\", 10: \"no child processes\", 11: \"resource temporarily unavailable\", 12: \"cannot allocate memory\", 13: \"permission denied\", 14: \"bad address\", 15: \"block device required\", 16: \"device or resource busy\", 17: \"file exists\", 18: \"invalid cross-device link\", 19: \"no such device\", 20: \"not a directory\", 21: \"is a directory\", 22: \"invalid argument\", 23: \"too many open files in system\", 24: \"too many open files\", 25: \"inappropriate ioctl for device\", 26: \"text file busy\", 27: \"file too large\", 28: \"no space left on device\", 29: \"illegal seek\", 30: \"read-only file system\", 31: \"too many links\", 32: \"broken pipe\", 33: \"numerical argument out of domain\", 34: \"numerical result out of range\", 35: \"resource deadlock avoided\", 36: \"file name too long\", 37: \"no locks available\", 38: \"function not implemented\", 39: \"directory not empty\", 40: \"too many levels of symbolic links\", 42: \"no message of desired type\", 43: \"identifier removed\", 44: \"channel number out of range\", 45: \"level 2 not synchronized\", 46: \"level 3 halted\", 47: \"level 3 reset\", 48: \"link number out of range\", 49: \"protocol driver not attached\", 50: \"no CSI structure available\", 51: \"level 2 halted\", 52: \"invalid exchange\", 53: \"invalid request descriptor\", 54: \"exchange full\", 55: \"no anode\", 56: \"invalid request code\", 57: \"invalid slot\", 59: \"bad font file format\", 60: \"device not a stream\", 61: \"no data available\", 62: \"timer expired\", 63: \"out of streams resources\", 64: \"machine is not on the network\", 65: \"package not installed\", 66: \"object is remote\", 67: \"link has been severed\", 68: \"advertise error\", 69: \"srmount error\", 70: \"communication error on send\", 71: \"protocol error\", 72: \"multihop attempted\", 73: \"RFS specific error\", 74: \"bad message\", 75: \"value too large for defined data type\", 76: \"name not unique on network\", 77: \"file descriptor in bad state\", 78: \"remote address changed\", 79: \"can not access a needed shared library\", 80: \"accessing a corrupted shared library\", 81: \".lib section in a.out corrupted\", 82: \"attempting to link in too many shared libraries\", 83: \"cannot exec a shared library directly\", 84: \"invalid or incomplete multibyte or wide character\", 85: \"interrupted system call should be restarted\", 86: \"streams pipe error\", 87: \"too many users\", 88: \"socket operation on non-socket\", 89: \"destination address required\", 90: \"message too long\", 91: \"protocol wrong type for socket\", 92: \"protocol not available\", 93: \"protocol not supported\", 94: \"socket type not supported\", 95: \"operation not supported\", 96: \"protocol family not supported\", 97: \"address family not supported by protocol\", 98: \"address already in use\", 99: \"cannot assign requested address\", 100: \"network is down\", 101: \"network is unreachable\", 102: \"network dropped connection on reset\", 103: \"software caused connection abort\", 104: \"connection reset by peer\", 105: \"no buffer space available\", 106: \"transport endpoint is already connected\", 107: \"transport endpoint is not connected\", 108: \"cannot send after transport endpoint shutdown\", 109: \"too many references: cannot splice\", 110: \"connection timed out\", 111: \"connection refused\", 112: \"host is down\", 113: \"no route to host\", 114: \"operation already in progress\", 115: \"operation now in progress\", 116: \"stale file handle\", 117: \"structure needs cleaning\", 118: \"not a XENIX named type file\", 119: \"no XENIX semaphores available\", 120: \"is a named type file\", 121: \"remote I/O error\", 122: \"disk quota exceeded\", 123: \"no medium found\", 124: \"wrong medium type\", 125: \"operation canceled\", 126: \"required key not available\", 127: \"key has expired\", 128: \"key has been revoked\", 129: \"key was rejected by service\", 130: \"owner died\", 131: \"state not recoverable\", 132: \"operation not possible due to RF-kill\", }", declaresTypes := false }])
 
 def decl313 : Decl :=
-  (.unsupported "var declaration" "zerrors_linux_amd64.go:1491:1")
+  (.vars [{ names := [{ name := "signals", ty := (.array 32 (.basic .string)), blankName := "_@zerrors_linux_amd64.go:1491" }], hasValues := true, source := "var signals = [...]string{ 1: \"hangup\", 2: \"interrupt\", 3: \"quit\", 4: \"illegal instruction\", 5: \"trace/breakpoint trap\", 6: \"aborted\", 7: \"bus error\", 8: \"floating point exception\", 9: \"killed\", 10: \"user defined signal 1\", 11: \"segmentation fault\", 12: \"user defined signal 2\", 13: \"broken pipe\", 14: \"alarm clock\", 15: \"terminated\", 16: \"stack fault\", 17: \"child exited\", 18: \"continued\", 19: \"stopped (signal)\", 20: \"stopped\", 21: \"stopped (tty input)\", 22: \"stopped (tty output)\", 23: \"urgent I/O condition\", 24: \"CPU time limit exceeded\", 25: \"file size limit exceeded\", 26: \"virtual timer expired\", 27: \"profiling timer expired\", 28: \"window changed\", 29: \"I/O possible\", 30: \"power failure\", 31: \"bad system call\", }", declaresTypes := false }])
 
 def decl314 : Decl :=
-  (.unsupported "not translated (goose config): faccessat" "zsyscall_linux_amd64.go:12:1")
+  (.func {
+  name := "faccessat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:12:6" })
 
 def decl315 : Decl :=
-  (.unsupported "not translated (goose config): faccessat2" "zsyscall_linux_amd64.go:27:1")
+  (.func {
+  name := "faccessat2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:27:6" })
 
 def decl316 : Decl :=
-  (.unsupported "not translated (goose config): fchmodat" "zsyscall_linux_amd64.go:42:1")
+  (.func {
+  name := "fchmodat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:42:6" })
 
 def decl317 : Decl :=
-  (.unsupported "not translated (goose config): fchmodat2" "zsyscall_linux_amd64.go:57:1")
+  (.func {
+  name := "fchmodat2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:57:6" })
 
 def decl318 : Decl :=
-  (.unsupported "not translated (goose config): linkat" "zsyscall_linux_amd64.go:72:1")
+  (.func {
+  name := "linkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "olddirfd", ty := (.basic .int) }, { name := "oldpath", ty := (.basic .string) }, { name := "newdirfd", ty := (.basic .int) }, { name := "newpath", ty := (.basic .string) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:72:6" })
 
 def decl319 : Decl :=
-  (.unsupported "not translated (goose config): openat" "zsyscall_linux_amd64.go:92:1")
+  (.func {
+  name := "openat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "flags", ty := (.basic .int) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:92:6" })
 
 def decl320 : Decl :=
-  (.unsupported "not translated (goose config): pipe2" "zsyscall_linux_amd64.go:108:1")
+  (.func {
+  name := "pipe2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.pointer (.array 2 (.named "syscall" "_C_int" []))) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:108:6" })
 
 def decl321 : Decl :=
-  (.unsupported "not translated (goose config): readlinkat" "zsyscall_linux_amd64.go:118:1")
+  (.func {
+  name := "readlinkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:118:6" })
 
 def decl322 : Decl :=
-  (.unsupported "not translated (goose config): symlinkat" "zsyscall_linux_amd64.go:140:1")
+  (.func {
+  name := "symlinkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldpath", ty := (.basic .string) }, { name := "newdirfd", ty := (.basic .int) }, { name := "newpath", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:140:6" })
 
 def decl323 : Decl :=
-  (.unsupported "not translated (goose config): unlinkat" "zsyscall_linux_amd64.go:160:1")
+  (.func {
+  name := "unlinkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:160:6" })
 
 def decl324 : Decl :=
-  (.unsupported "not translated (goose config): utimensat" "zsyscall_linux_amd64.go:175:1")
+  (.func {
+  name := "utimensat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "times", ty := (.pointer (.array 2 (.named "syscall" "Timespec" []))) }, { name := "flag", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:175:6" })
 
 def decl325 : Decl :=
-  (.unsupported "not translated (goose config): Getcwd" "zsyscall_linux_amd64.go:190:1")
+  (.func {
+  name := "Getcwd"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:190:6" })
 
 def decl326 : Decl :=
-  (.unsupported "not translated (goose config): wait4" "zsyscall_linux_amd64.go:207:1")
+  (.func {
+  name := "wait4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "wstatus", ty := (.pointer (.named "syscall" "_C_int" [])) }, { name := "options", ty := (.basic .int) }, { name := "rusage", ty := (.pointer (.named "syscall" "Rusage" [])) }]
+  variadic := false
+  results := [{ name := "wpid", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:207:6" })
 
 def decl327 : Decl :=
-  (.unsupported "not translated (goose config): ptrace" "zsyscall_linux_amd64.go:218:1")
+  (.func {
+  name := "ptrace"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "request", ty := (.basic .int) }, { name := "pid", ty := (.basic .int) }, { name := "addr", ty := (.basic .uintptr) }, { name := "data", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:218:6" })
 
 def decl328 : Decl :=
-  (.unsupported "not translated (goose config): ptracePtr" "zsyscall_linux_amd64.go:228:1")
+  (.func {
+  name := "ptracePtr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "request", ty := (.basic .int) }, { name := "pid", ty := (.basic .int) }, { name := "addr", ty := (.basic .uintptr) }, { name := "data", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:228:6" })
 
 def decl329 : Decl :=
-  (.unsupported "not translated (goose config): reboot" "zsyscall_linux_amd64.go:238:1")
+  (.func {
+  name := "reboot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "magic1", ty := (.basic .uint) }, { name := "magic2", ty := (.basic .uint) }, { name := "cmd", ty := (.basic .int) }, { name := "arg", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:238:6" })
 
 def decl330 : Decl :=
-  (.unsupported "not translated (goose config): mount" "zsyscall_linux_amd64.go:253:1")
+  (.func {
+  name := "mount"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "source", ty := (.basic .string) }, { name := "target", ty := (.basic .string) }, { name := "fstype", ty := (.basic .string) }, { name := "flags", ty := (.basic .uintptr) }, { name := "data", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:253:6" })
 
 def decl331 : Decl :=
-  (.unsupported "not translated (goose config): Acct" "zsyscall_linux_amd64.go:278:1")
+  (.func {
+  name := "Acct"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:278:6" })
 
 def decl332 : Decl :=
-  (.unsupported "not translated (goose config): Adjtimex" "zsyscall_linux_amd64.go:293:1")
+  (.func {
+  name := "Adjtimex"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.pointer (.named "syscall" "Timex" [])) }]
+  variadic := false
+  results := [{ name := "state", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:293:6" })
 
 def decl333 : Decl :=
-  (.unsupported "not translated (goose config): Chdir" "zsyscall_linux_amd64.go:304:1")
+  (.func {
+  name := "Chdir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:304:6" })
 
 def decl334 : Decl :=
-  (.unsupported "not translated (goose config): Chroot" "zsyscall_linux_amd64.go:319:1")
+  (.func {
+  name := "Chroot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:319:6" })
 
 def decl335 : Decl :=
-  (.unsupported "not translated (goose config): Close" "zsyscall_linux_amd64.go:334:1")
+  (.func {
+  name := "Close"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:334:6" })
 
 def decl336 : Decl :=
-  (.unsupported "not translated (goose config): Dup" "zsyscall_linux_amd64.go:344:1")
+  (.func {
+  name := "Dup"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldfd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:344:6" })
 
 def decl337 : Decl :=
-  (.unsupported "not translated (goose config): Dup3" "zsyscall_linux_amd64.go:355:1")
+  (.func {
+  name := "Dup3"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldfd", ty := (.basic .int) }, { name := "newfd", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:355:6" })
 
 def decl338 : Decl :=
-  (.unsupported "not translated (goose config): EpollCreate1" "zsyscall_linux_amd64.go:365:1")
+  (.func {
+  name := "EpollCreate1"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "flag", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:365:6" })
 
 def decl339 : Decl :=
-  (.unsupported "not translated (goose config): EpollCtl" "zsyscall_linux_amd64.go:376:1")
+  (.func {
+  name := "EpollCtl"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "epfd", ty := (.basic .int) }, { name := "op", ty := (.basic .int) }, { name := "fd", ty := (.basic .int) }, { name := "event", ty := (.pointer (.named "syscall" "EpollEvent" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:376:6" })
 
 def decl340 : Decl :=
-  (.unsupported "not translated (goose config): Fallocate" "zsyscall_linux_amd64.go:386:1")
+  (.func {
+  name := "Fallocate"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "mode", ty := (.basic .uint32) }, { name := "off", ty := (.basic .int64) }, { name := "len", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:386:6" })
 
 def decl341 : Decl :=
-  (.unsupported "not translated (goose config): Fchdir" "zsyscall_linux_amd64.go:396:1")
+  (.func {
+  name := "Fchdir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:396:6" })
 
 def decl342 : Decl :=
-  (.unsupported "not translated (goose config): Fchmod" "zsyscall_linux_amd64.go:406:1")
+  (.func {
+  name := "Fchmod"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:406:6" })
 
 def decl343 : Decl :=
-  (.unsupported "not translated (goose config): Fchownat" "zsyscall_linux_amd64.go:416:1")
+  (.func {
+  name := "Fchownat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:416:6" })
 
 def decl344 : Decl :=
-  (.unsupported "not translated (goose config): fcntl" "zsyscall_linux_amd64.go:431:1")
+  (.func {
+  name := "fcntl"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "cmd", ty := (.basic .int) }, { name := "arg", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "val", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:431:6" })
 
 def decl345 : Decl :=
-  (.unsupported "not translated (goose config): Fdatasync" "zsyscall_linux_amd64.go:442:1")
+  (.func {
+  name := "Fdatasync"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:442:6" })
 
 def decl346 : Decl :=
-  (.unsupported "not translated (goose config): Flock" "zsyscall_linux_amd64.go:452:1")
+  (.func {
+  name := "Flock"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "how", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:452:6" })
 
 def decl347 : Decl :=
-  (.unsupported "not translated (goose config): Fsync" "zsyscall_linux_amd64.go:462:1")
+  (.func {
+  name := "Fsync"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:462:6" })
 
 def decl348 : Decl :=
-  (.unsupported "not translated (goose config): Getdents" "zsyscall_linux_amd64.go:472:1")
+  (.func {
+  name := "Getdents"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:472:6" })
 
 def decl349 : Decl :=
-  (.unsupported "not translated (goose config): Getpgid" "zsyscall_linux_amd64.go:489:1")
+  (.func {
+  name := "Getpgid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "pgid", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:489:6" })
 
 def decl350 : Decl :=
-  (.unsupported "not translated (goose config): Getpid" "zsyscall_linux_amd64.go:500:1")
+  (.func {
+  name := "Getpid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "pid", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:500:6" })
 
 def decl351 : Decl :=
-  (.unsupported "not translated (goose config): Getppid" "zsyscall_linux_amd64.go:508:1")
+  (.func {
+  name := "Getppid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "ppid", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:508:6" })
 
 def decl352 : Decl :=
-  (.unsupported "not translated (goose config): Getpriority" "zsyscall_linux_amd64.go:516:1")
+  (.func {
+  name := "Getpriority"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "which", ty := (.basic .int) }, { name := "who", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "prio", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:516:6" })
 
 def decl353 : Decl :=
-  (.unsupported "not translated (goose config): Getrusage" "zsyscall_linux_amd64.go:527:1")
+  (.func {
+  name := "Getrusage"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "who", ty := (.basic .int) }, { name := "rusage", ty := (.pointer (.named "syscall" "Rusage" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:527:6" })
 
 def decl354 : Decl :=
-  (.unsupported "not translated (goose config): Gettid" "zsyscall_linux_amd64.go:537:1")
+  (.func {
+  name := "Gettid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "tid", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:537:6" })
 
 def decl355 : Decl :=
-  (.unsupported "not translated (goose config): Getxattr" "zsyscall_linux_amd64.go:545:1")
+  (.func {
+  name := "Getxattr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "attr", ty := (.basic .string) }, { name := "dest", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "sz", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:545:6" })
 
 def decl356 : Decl :=
-  (.unsupported "not translated (goose config): InotifyAddWatch" "zsyscall_linux_amd64.go:572:1")
+  (.func {
+  name := "InotifyAddWatch"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "pathname", ty := (.basic .string) }, { name := "mask", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "watchdesc", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:572:6" })
 
 def decl357 : Decl :=
-  (.unsupported "not translated (goose config): InotifyInit1" "zsyscall_linux_amd64.go:588:1")
+  (.func {
+  name := "InotifyInit1"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:588:6" })
 
 def decl358 : Decl :=
-  (.unsupported "not translated (goose config): InotifyRmWatch" "zsyscall_linux_amd64.go:599:1")
+  (.func {
+  name := "InotifyRmWatch"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "watchdesc", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "success", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:599:6" })
 
 def decl359 : Decl :=
-  (.unsupported "not translated (goose config): Kill" "zsyscall_linux_amd64.go:610:1")
+  (.func {
+  name := "Kill"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "sig", ty := (.named "syscall" "Signal" []) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:610:6" })
 
 def decl360 : Decl :=
-  (.unsupported "not translated (goose config): Klogctl" "zsyscall_linux_amd64.go:620:1")
+  (.func {
+  name := "Klogctl"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "typ", ty := (.basic .int) }, { name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:620:6" })
 
 def decl361 : Decl :=
-  (.unsupported "not translated (goose config): Listxattr" "zsyscall_linux_amd64.go:637:1")
+  (.func {
+  name := "Listxattr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "dest", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "sz", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:637:6" })
 
 def decl362 : Decl :=
-  (.unsupported "not translated (goose config): Mkdirat" "zsyscall_linux_amd64.go:659:1")
+  (.func {
+  name := "Mkdirat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:659:6" })
 
 def decl363 : Decl :=
-  (.unsupported "not translated (goose config): Mknodat" "zsyscall_linux_amd64.go:674:1")
+  (.func {
+  name := "Mknodat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }, { name := "dev", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:674:6" })
 
 def decl364 : Decl :=
-  (.unsupported "not translated (goose config): Nanosleep" "zsyscall_linux_amd64.go:689:1")
+  (.func {
+  name := "Nanosleep"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "time", ty := (.pointer (.named "syscall" "Timespec" [])) }, { name := "leftover", ty := (.pointer (.named "syscall" "Timespec" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:689:6" })
 
 def decl365 : Decl :=
-  (.unsupported "not translated (goose config): PivotRoot" "zsyscall_linux_amd64.go:699:1")
+  (.func {
+  name := "PivotRoot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "newroot", ty := (.basic .string) }, { name := "putold", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:699:6" })
 
 def decl366 : Decl :=
   (.func {
@@ -1202,437 +4748,1447 @@ def decl366 : Decl :=
 (.ifS none (.binary .neq (.ident "e1" (.localVar false 12) { ty := (.named "syscall" "Errno" []), mode := .variable }) (.basicLit { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.ident "err" (.localVar false 13) { ty := (.named "" "error" []), mode := .variable })] [(.call (.ident "errnoErr" (.func "syscall" []) { ty := (.func [(.named "syscall" "Errno" [])] false [(.named "" "error" [])]), mode := .value }) [(.ident "e1" (.localVar false 12) { ty := (.named "syscall" "Errno" []), mode := .variable })] false { ty := (.named "" "error" []), mode := .value })])] none),
 (.ret [])])
-  pos := "prlimit.go:21:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: prlimit1 is the prlimit64 system call: Go's body is\nRawSyscall6(SYS_PRLIMIT64, uintptr(pid), uintptr(resource),\nuintptr(unsafe.Pointer(newlimit)), uintptr(unsafe.Pointer(old)), 0, 0) and,\nfor a non-zero errno, errnoErr(e1). The conversions of pointers to uintptr\nand the system call (assembly) have no semantics. The kernel reads\n*newlimit if newlimit is non-nil, writes *old if old is non-nil and the call\nsucceeds, and returns 0 or an errno; it cannot fault on Go's pointers and\ncannot panic. The model reads *newlimit (so a concurrent write races, as\nwith the kernel's read), may write arbitrary limits to *old (a superset of\nthe kernel's writes: always on success, never on failure), and returns\nerrnoErr of an arbitrary errno, nil for 0, as Go's stub does with the\nkernel's. The limits themselves, the process's state, are not modelled."
+  pos := "prlimit.go:21:6" })
 
 def decl367 : Decl :=
-  (.unsupported "not translated (goose config): read" "zsyscall_linux_amd64.go:729:1")
+  (.func {
+  name := "read"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:729:6" })
 
 def decl368 : Decl :=
-  (.unsupported "not translated (goose config): Removexattr" "zsyscall_linux_amd64.go:746:1")
+  (.func {
+  name := "Removexattr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "attr", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:746:6" })
 
 def decl369 : Decl :=
-  (.unsupported "not translated (goose config): Setdomainname" "zsyscall_linux_amd64.go:766:1")
+  (.func {
+  name := "Setdomainname"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:766:6" })
 
 def decl370 : Decl :=
-  (.unsupported "not translated (goose config): Sethostname" "zsyscall_linux_amd64.go:782:1")
+  (.func {
+  name := "Sethostname"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:782:6" })
 
 def decl371 : Decl :=
-  (.unsupported "not translated (goose config): Setpgid" "zsyscall_linux_amd64.go:798:1")
+  (.func {
+  name := "Setpgid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "pgid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:798:6" })
 
 def decl372 : Decl :=
-  (.unsupported "not translated (goose config): Setsid" "zsyscall_linux_amd64.go:808:1")
+  (.func {
+  name := "Setsid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "pid", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:808:6" })
 
 def decl373 : Decl :=
-  (.unsupported "not translated (goose config): Settimeofday" "zsyscall_linux_amd64.go:819:1")
+  (.func {
+  name := "Settimeofday"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "tv", ty := (.pointer (.named "syscall" "Timeval" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:819:6" })
 
 def decl374 : Decl :=
-  (.unsupported "not translated (goose config): Setpriority" "zsyscall_linux_amd64.go:829:1")
+  (.func {
+  name := "Setpriority"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "which", ty := (.basic .int) }, { name := "who", ty := (.basic .int) }, { name := "prio", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:829:6" })
 
 def decl375 : Decl :=
-  (.unsupported "not translated (goose config): Setxattr" "zsyscall_linux_amd64.go:839:1")
+  (.func {
+  name := "Setxattr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "attr", ty := (.basic .string) }, { name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:839:6" })
 
 def decl376 : Decl :=
-  (.unsupported "not translated (goose config): Sync" "zsyscall_linux_amd64.go:865:1")
+  (.func {
+  name := "Sync"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:865:6" })
 
 def decl377 : Decl :=
-  (.unsupported "not translated (goose config): Sysinfo" "zsyscall_linux_amd64.go:872:1")
+  (.func {
+  name := "Sysinfo"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "info", ty := (.pointer (.named "syscall" "Sysinfo_t" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:872:6" })
 
 def decl378 : Decl :=
-  (.unsupported "not translated (goose config): Tee" "zsyscall_linux_amd64.go:882:1")
+  (.func {
+  name := "Tee"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "rfd", ty := (.basic .int) }, { name := "wfd", ty := (.basic .int) }, { name := "len", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:882:6" })
 
 def decl379 : Decl :=
-  (.unsupported "not translated (goose config): Tgkill" "zsyscall_linux_amd64.go:893:1")
+  (.func {
+  name := "Tgkill"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "tgid", ty := (.basic .int) }, { name := "tid", ty := (.basic .int) }, { name := "sig", ty := (.named "syscall" "Signal" []) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:893:6" })
 
 def decl380 : Decl :=
-  (.unsupported "not translated (goose config): Times" "zsyscall_linux_amd64.go:903:1")
+  (.func {
+  name := "Times"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "tms", ty := (.pointer (.named "syscall" "Tms" [])) }]
+  variadic := false
+  results := [{ name := "ticks", ty := (.basic .uintptr) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:903:6" })
 
 def decl381 : Decl :=
-  (.unsupported "not translated (goose config): Umask" "zsyscall_linux_amd64.go:914:1")
+  (.func {
+  name := "Umask"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "mask", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "oldmask", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:914:6" })
 
 def decl382 : Decl :=
-  (.unsupported "not translated (goose config): Uname" "zsyscall_linux_amd64.go:922:1")
+  (.func {
+  name := "Uname"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.pointer (.named "syscall" "Utsname" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:922:6" })
 
 def decl383 : Decl :=
-  (.unsupported "not translated (goose config): Unmount" "zsyscall_linux_amd64.go:932:1")
+  (.func {
+  name := "Unmount"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "target", ty := (.basic .string) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:932:6" })
 
 def decl384 : Decl :=
-  (.unsupported "not translated (goose config): Unshare" "zsyscall_linux_amd64.go:947:1")
+  (.func {
+  name := "Unshare"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:947:6" })
 
 def decl385 : Decl :=
-  (.unsupported "not translated (goose config): write" "zsyscall_linux_amd64.go:957:1")
+  (.func {
+  name := "write"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:957:6" })
 
 def decl386 : Decl :=
-  (.unsupported "not translated (goose config): exitThread" "zsyscall_linux_amd64.go:974:1")
+  (.func {
+  name := "exitThread"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "code", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:974:6" })
 
 def decl387 : Decl :=
-  (.unsupported "not translated (goose config): readlen" "zsyscall_linux_amd64.go:984:1")
+  (.func {
+  name := "readlen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }, { name := "np", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:984:6" })
 
 def decl388 : Decl :=
-  (.unsupported "not translated (goose config): munmap" "zsyscall_linux_amd64.go:995:1")
+  (.func {
+  name := "munmap"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .uintptr) }, { name := "length", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:995:6" })
 
 def decl389 : Decl :=
-  (.unsupported "not translated (goose config): Madvise" "zsyscall_linux_amd64.go:1005:1")
+  (.func {
+  name := "Madvise"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "advice", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1005:6" })
 
 def decl390 : Decl :=
-  (.unsupported "not translated (goose config): Mprotect" "zsyscall_linux_amd64.go:1021:1")
+  (.func {
+  name := "Mprotect"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "prot", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1021:6" })
 
 def decl391 : Decl :=
-  (.unsupported "not translated (goose config): Mlock" "zsyscall_linux_amd64.go:1037:1")
+  (.func {
+  name := "Mlock"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1037:6" })
 
 def decl392 : Decl :=
-  (.unsupported "not translated (goose config): Munlock" "zsyscall_linux_amd64.go:1053:1")
+  (.func {
+  name := "Munlock"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1053:6" })
 
 def decl393 : Decl :=
-  (.unsupported "not translated (goose config): Mlockall" "zsyscall_linux_amd64.go:1069:1")
+  (.func {
+  name := "Mlockall"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1069:6" })
 
 def decl394 : Decl :=
-  (.unsupported "not translated (goose config): Munlockall" "zsyscall_linux_amd64.go:1079:1")
+  (.func {
+  name := "Munlockall"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1079:6" })
 
 def decl395 : Decl :=
-  (.unsupported "not translated (goose config): Dup2" "zsyscall_linux_amd64.go:1089:1")
+  (.func {
+  name := "Dup2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldfd", ty := (.basic .int) }, { name := "newfd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1089:6" })
 
 def decl396 : Decl :=
-  (.unsupported "not translated (goose config): Fchown" "zsyscall_linux_amd64.go:1099:1")
+  (.func {
+  name := "Fchown"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1099:6" })
 
 def decl397 : Decl :=
-  (.unsupported "not translated (goose config): Fstat" "zsyscall_linux_amd64.go:1109:1")
+  (.func {
+  name := "Fstat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "stat", ty := (.pointer (.named "syscall" "Stat_t" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1109:6" })
 
 def decl398 : Decl :=
-  (.unsupported "not translated (goose config): Fstatfs" "zsyscall_linux_amd64.go:1119:1")
+  (.func {
+  name := "Fstatfs"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "buf", ty := (.pointer (.named "syscall" "Statfs_t" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1119:6" })
 
 def decl399 : Decl :=
-  (.unsupported "not translated (goose config): Ftruncate" "zsyscall_linux_amd64.go:1129:1")
+  (.func {
+  name := "Ftruncate"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "length", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1129:6" })
 
 def decl400 : Decl :=
-  (.unsupported "not translated (goose config): Getegid" "zsyscall_linux_amd64.go:1139:1")
+  (.func {
+  name := "Getegid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "egid", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1139:6" })
 
 def decl401 : Decl :=
-  (.unsupported "not translated (goose config): Geteuid" "zsyscall_linux_amd64.go:1147:1")
+  (.func {
+  name := "Geteuid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "euid", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1147:6" })
 
 def decl402 : Decl :=
-  (.unsupported "not translated (goose config): Getgid" "zsyscall_linux_amd64.go:1155:1")
+  (.func {
+  name := "Getgid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "gid", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1155:6" })
 
 def decl403 : Decl :=
-  (.unsupported "not translated (goose config): Getuid" "zsyscall_linux_amd64.go:1163:1")
+  (.func {
+  name := "Getuid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "uid", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1163:6" })
 
 def decl404 : Decl :=
-  (.unsupported "not translated (goose config): InotifyInit" "zsyscall_linux_amd64.go:1171:1")
+  (.func {
+  name := "InotifyInit"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1171:6" })
 
 def decl405 : Decl :=
-  (.unsupported "not translated (goose config): Ioperm" "zsyscall_linux_amd64.go:1182:1")
+  (.func {
+  name := "Ioperm"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "from", ty := (.basic .int) }, { name := "num", ty := (.basic .int) }, { name := "on", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1182:6" })
 
 def decl406 : Decl :=
-  (.unsupported "not translated (goose config): Iopl" "zsyscall_linux_amd64.go:1192:1")
+  (.func {
+  name := "Iopl"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "level", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1192:6" })
 
 def decl407 : Decl :=
-  (.unsupported "not translated (goose config): Listen" "zsyscall_linux_amd64.go:1202:1")
+  (.func {
+  name := "Listen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .int) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1202:6" })
 
 def decl408 : Decl :=
-  (.unsupported "not translated (goose config): Pause" "zsyscall_linux_amd64.go:1212:1")
+  (.func {
+  name := "Pause"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1212:6" })
 
 def decl409 : Decl :=
-  (.unsupported "not translated (goose config): pread" "zsyscall_linux_amd64.go:1222:1")
+  (.func {
+  name := "pread"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "offset", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1222:6" })
 
 def decl410 : Decl :=
-  (.unsupported "not translated (goose config): pwrite" "zsyscall_linux_amd64.go:1239:1")
+  (.func {
+  name := "pwrite"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "offset", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1239:6" })
 
 def decl411 : Decl :=
-  (.unsupported "not translated (goose config): Renameat" "zsyscall_linux_amd64.go:1256:1")
+  (.func {
+  name := "Renameat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "olddirfd", ty := (.basic .int) }, { name := "oldpath", ty := (.basic .string) }, { name := "newdirfd", ty := (.basic .int) }, { name := "newpath", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1256:6" })
 
 def decl412 : Decl :=
-  (.unsupported "not translated (goose config): Seek" "zsyscall_linux_amd64.go:1276:1")
+  (.func {
+  name := "Seek"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "offset", ty := (.basic .int64) }, { name := "whence", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "off", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1276:6" })
 
 def decl413 : Decl :=
-  (.unsupported "not translated (goose config): Select" "zsyscall_linux_amd64.go:1287:1")
+  (.func {
+  name := "Select"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "nfd", ty := (.basic .int) }, { name := "r", ty := (.pointer (.named "syscall" "FdSet" [])) }, { name := "w", ty := (.pointer (.named "syscall" "FdSet" [])) }, { name := "e", ty := (.pointer (.named "syscall" "FdSet" [])) }, { name := "timeout", ty := (.pointer (.named "syscall" "Timeval" [])) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1287:6" })
 
 def decl414 : Decl :=
-  (.unsupported "not translated (goose config): sendfile" "zsyscall_linux_amd64.go:1298:1")
+  (.func {
+  name := "sendfile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "outfd", ty := (.basic .int) }, { name := "infd", ty := (.basic .int) }, { name := "offset", ty := (.pointer (.basic .int64)) }, { name := "count", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "written", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1298:6" })
 
 def decl415 : Decl :=
-  (.unsupported "not translated (goose config): Setfsgid" "zsyscall_linux_amd64.go:1309:1")
+  (.func {
+  name := "Setfsgid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1309:6" })
 
 def decl416 : Decl :=
-  (.unsupported "not translated (goose config): Setfsuid" "zsyscall_linux_amd64.go:1319:1")
+  (.func {
+  name := "Setfsuid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "uid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1319:6" })
 
 def decl417 : Decl :=
-  (.unsupported "not translated (goose config): Shutdown" "zsyscall_linux_amd64.go:1329:1")
+  (.func {
+  name := "Shutdown"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "how", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1329:6" })
 
 def decl418 : Decl :=
-  (.unsupported "not translated (goose config): Splice" "zsyscall_linux_amd64.go:1339:1")
+  (.func {
+  name := "Splice"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "rfd", ty := (.basic .int) }, { name := "roff", ty := (.pointer (.basic .int64)) }, { name := "wfd", ty := (.basic .int) }, { name := "woff", ty := (.pointer (.basic .int64)) }, { name := "len", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1339:6" })
 
 def decl419 : Decl :=
-  (.unsupported "not translated (goose config): Statfs" "zsyscall_linux_amd64.go:1350:1")
+  (.func {
+  name := "Statfs"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "buf", ty := (.pointer (.named "syscall" "Statfs_t" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1350:6" })
 
 def decl420 : Decl :=
-  (.unsupported "not translated (goose config): SyncFileRange" "zsyscall_linux_amd64.go:1365:1")
+  (.func {
+  name := "SyncFileRange"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "off", ty := (.basic .int64) }, { name := "n", ty := (.basic .int64) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1365:6" })
 
 def decl421 : Decl :=
-  (.unsupported "not translated (goose config): Truncate" "zsyscall_linux_amd64.go:1375:1")
+  (.func {
+  name := "Truncate"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "length", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1375:6" })
 
 def decl422 : Decl :=
-  (.unsupported "not translated (goose config): Ustat" "zsyscall_linux_amd64.go:1390:1")
+  (.func {
+  name := "Ustat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dev", ty := (.basic .int) }, { name := "ubuf", ty := (.pointer (.named "syscall" "Ustat_t" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1390:6" })
 
 def decl423 : Decl :=
-  (.unsupported "not translated (goose config): accept4" "zsyscall_linux_amd64.go:1400:1")
+  (.func {
+  name := "accept4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .int) }, { name := "rsa", ty := (.pointer (.named "syscall" "RawSockaddrAny" [])) }, { name := "addrlen", ty := (.pointer (.named "syscall" "_Socklen" [])) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1400:6" })
 
 def decl424 : Decl :=
-  (.unsupported "not translated (goose config): bind" "zsyscall_linux_amd64.go:1411:1")
+  (.func {
+  name := "bind"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .int) }, { name := "addr", ty := (.basic .unsafePointer) }, { name := "addrlen", ty := (.named "syscall" "_Socklen" []) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1411:6" })
 
 def decl425 : Decl :=
-  (.unsupported "not translated (goose config): connect" "zsyscall_linux_amd64.go:1421:1")
+  (.func {
+  name := "connect"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .int) }, { name := "addr", ty := (.basic .unsafePointer) }, { name := "addrlen", ty := (.named "syscall" "_Socklen" []) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1421:6" })
 
 def decl426 : Decl :=
-  (.unsupported "not translated (goose config): fstatat" "zsyscall_linux_amd64.go:1431:1")
+  (.func {
+  name := "fstatat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "stat", ty := (.pointer (.named "syscall" "Stat_t" [])) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1431:6" })
 
 def decl427 : Decl :=
-  (.unsupported "not translated (goose config): getgroups" "zsyscall_linux_amd64.go:1446:1")
+  (.func {
+  name := "getgroups"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }, { name := "list", ty := (.pointer (.named "syscall" "_Gid_t" [])) }]
+  variadic := false
+  results := [{ name := "nn", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1446:6" })
 
 def decl428 : Decl :=
-  (.unsupported "not translated (goose config): getsockopt" "zsyscall_linux_amd64.go:1457:1")
+  (.func {
+  name := "getsockopt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "name", ty := (.basic .int) }, { name := "val", ty := (.basic .unsafePointer) }, { name := "vallen", ty := (.pointer (.named "syscall" "_Socklen" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1457:6" })
 
 def decl429 : Decl :=
-  (.unsupported "not translated (goose config): setsockopt" "zsyscall_linux_amd64.go:1467:1")
+  (.func {
+  name := "setsockopt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .int) }, { name := "level", ty := (.basic .int) }, { name := "name", ty := (.basic .int) }, { name := "val", ty := (.basic .unsafePointer) }, { name := "vallen", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1467:6" })
 
 def decl430 : Decl :=
-  (.unsupported "not translated (goose config): socket" "zsyscall_linux_amd64.go:1477:1")
+  (.func {
+  name := "socket"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "domain", ty := (.basic .int) }, { name := "typ", ty := (.basic .int) }, { name := "proto", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "fd", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1477:6" })
 
 def decl431 : Decl :=
-  (.unsupported "not translated (goose config): socketpair" "zsyscall_linux_amd64.go:1488:1")
+  (.func {
+  name := "socketpair"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "domain", ty := (.basic .int) }, { name := "typ", ty := (.basic .int) }, { name := "proto", ty := (.basic .int) }, { name := "fd", ty := (.pointer (.array 2 (.basic .int32))) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1488:6" })
 
 def decl432 : Decl :=
-  (.unsupported "not translated (goose config): getpeername" "zsyscall_linux_amd64.go:1498:1")
+  (.func {
+  name := "getpeername"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "rsa", ty := (.pointer (.named "syscall" "RawSockaddrAny" [])) }, { name := "addrlen", ty := (.pointer (.named "syscall" "_Socklen" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1498:6" })
 
 def decl433 : Decl :=
-  (.unsupported "not translated (goose config): getsockname" "zsyscall_linux_amd64.go:1508:1")
+  (.func {
+  name := "getsockname"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "rsa", ty := (.pointer (.named "syscall" "RawSockaddrAny" [])) }, { name := "addrlen", ty := (.pointer (.named "syscall" "_Socklen" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1508:6" })
 
 def decl434 : Decl :=
-  (.unsupported "not translated (goose config): recvfrom" "zsyscall_linux_amd64.go:1518:1")
+  (.func {
+  name := "recvfrom"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "from", ty := (.pointer (.named "syscall" "RawSockaddrAny" [])) }, { name := "fromlen", ty := (.pointer (.named "syscall" "_Socklen" [])) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1518:6" })
 
 def decl435 : Decl :=
-  (.unsupported "not translated (goose config): sendto" "zsyscall_linux_amd64.go:1535:1")
+  (.func {
+  name := "sendto"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .int) }, { name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "to", ty := (.basic .unsafePointer) }, { name := "addrlen", ty := (.named "syscall" "_Socklen" []) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1535:6" })
 
 def decl436 : Decl :=
-  (.unsupported "not translated (goose config): recvmsg" "zsyscall_linux_amd64.go:1551:1")
+  (.func {
+  name := "recvmsg"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .int) }, { name := "msg", ty := (.pointer (.named "syscall" "Msghdr" [])) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1551:6" })
 
 def decl437 : Decl :=
-  (.unsupported "not translated (goose config): sendmsg" "zsyscall_linux_amd64.go:1562:1")
+  (.func {
+  name := "sendmsg"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .int) }, { name := "msg", ty := (.pointer (.named "syscall" "Msghdr" [])) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1562:6" })
 
 def decl438 : Decl :=
-  (.unsupported "not translated (goose config): mmap" "zsyscall_linux_amd64.go:1573:1")
+  (.func {
+  name := "mmap"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .uintptr) }, { name := "length", ty := (.basic .uintptr) }, { name := "prot", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }, { name := "fd", ty := (.basic .int) }, { name := "offset", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "xaddr", ty := (.basic .uintptr) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1573:6" })
 
 def decl439 : Decl :=
-  (.unsupported "not translated (goose config): EpollWait" "zsyscall_linux_amd64.go:1584:1")
+  (.func {
+  name := "EpollWait"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "epfd", ty := (.basic .int) }, { name := "events", ty := (.slice (.named "syscall" "EpollEvent" [])) }, { name := "msec", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1584:6" })
 
 def decl440 : Decl :=
-  (.unsupported "not translated (goose config): futimesat" "zsyscall_linux_amd64.go:1601:1")
+  (.func {
+  name := "futimesat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "times", ty := (.pointer (.array 2 (.named "syscall" "Timeval" []))) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1601:6" })
 
 def decl441 : Decl :=
-  (.unsupported "not translated (goose config): Utime" "zsyscall_linux_amd64.go:1616:1")
+  (.func {
+  name := "Utime"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "buf", ty := (.pointer (.named "syscall" "Utimbuf" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1616:6" })
 
 def decl442 : Decl :=
-  (.unsupported "not translated (goose config): utimes" "zsyscall_linux_amd64.go:1631:1")
+  (.func {
+  name := "utimes"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "times", ty := (.pointer (.array 2 (.named "syscall" "Timeval" []))) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsyscall_linux_amd64.go:1631:6" })
 
 def decl443 : Decl :=
-  (.unsupported "const declaration" "zsysnum_linux_amd64.go:6:1")
+  (.consts [{ names := [{ name := "SYS_READ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "SYS_WRITE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "SYS_OPEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "SYS_CLOSE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "SYS_STAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "SYS_FSTAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "SYS_LSTAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "SYS_POLL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "SYS_LSEEK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "SYS_MMAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "SYS_MPROTECT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "SYS_MUNMAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "SYS_BRK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "SYS_RT_SIGACTION", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "SYS_RT_SIGPROCMASK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "SYS_RT_SIGRETURN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "SYS_IOCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "SYS_PREAD64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "SYS_PWRITE64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "SYS_READV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "SYS_WRITEV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "SYS_ACCESS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "SYS_PIPE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "SYS_SELECT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (23)) } }], comment := "" }, { names := [{ name := "SYS_SCHED_YIELD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "SYS_MREMAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (25)) } }], comment := "" }, { names := [{ name := "SYS_MSYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (26)) } }], comment := "" }, { names := [{ name := "SYS_MINCORE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (27)) } }], comment := "" }, { names := [{ name := "SYS_MADVISE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (28)) } }], comment := "" }, { names := [{ name := "SYS_SHMGET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (29)) } }], comment := "" }, { names := [{ name := "SYS_SHMAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (30)) } }], comment := "" }, { names := [{ name := "SYS_SHMCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (31)) } }], comment := "" }, { names := [{ name := "SYS_DUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "SYS_DUP2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33)) } }], comment := "" }, { names := [{ name := "SYS_PAUSE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34)) } }], comment := "" }, { names := [{ name := "SYS_NANOSLEEP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35)) } }], comment := "" }, { names := [{ name := "SYS_GETITIMER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (36)) } }], comment := "" }, { names := [{ name := "SYS_ALARM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (37)) } }], comment := "" }, { names := [{ name := "SYS_SETITIMER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (38)) } }], comment := "" }, { names := [{ name := "SYS_GETPID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (39)) } }], comment := "" }, { names := [{ name := "SYS_SENDFILE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (40)) } }], comment := "" }, { names := [{ name := "SYS_SOCKET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (41)) } }], comment := "" }, { names := [{ name := "SYS_CONNECT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (42)) } }], comment := "" }, { names := [{ name := "SYS_ACCEPT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (43)) } }], comment := "" }, { names := [{ name := "SYS_SENDTO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (44)) } }], comment := "" }, { names := [{ name := "SYS_RECVFROM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (45)) } }], comment := "" }, { names := [{ name := "SYS_SENDMSG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (46)) } }], comment := "" }, { names := [{ name := "SYS_RECVMSG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (47)) } }], comment := "" }, { names := [{ name := "SYS_SHUTDOWN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (48)) } }], comment := "" }, { names := [{ name := "SYS_BIND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (49)) } }], comment := "" }, { names := [{ name := "SYS_LISTEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (50)) } }], comment := "" }, { names := [{ name := "SYS_GETSOCKNAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (51)) } }], comment := "" }, { names := [{ name := "SYS_GETPEERNAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) } }], comment := "" }, { names := [{ name := "SYS_SOCKETPAIR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (53)) } }], comment := "" }, { names := [{ name := "SYS_SETSOCKOPT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (54)) } }], comment := "" }, { names := [{ name := "SYS_GETSOCKOPT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (55)) } }], comment := "" }, { names := [{ name := "SYS_CLONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (56)) } }], comment := "" }, { names := [{ name := "SYS_FORK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (57)) } }], comment := "" }, { names := [{ name := "SYS_VFORK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (58)) } }], comment := "" }, { names := [{ name := "SYS_EXECVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (59)) } }], comment := "" }, { names := [{ name := "SYS_EXIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (60)) } }], comment := "" }, { names := [{ name := "SYS_WAIT4", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (61)) } }], comment := "" }, { names := [{ name := "SYS_KILL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (62)) } }], comment := "" }, { names := [{ name := "SYS_UNAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (63)) } }], comment := "" }, { names := [{ name := "SYS_SEMGET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "SYS_SEMOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65)) } }], comment := "" }, { names := [{ name := "SYS_SEMCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (66)) } }], comment := "" }, { names := [{ name := "SYS_SHMDT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (67)) } }], comment := "" }, { names := [{ name := "SYS_MSGGET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (68)) } }], comment := "" }, { names := [{ name := "SYS_MSGSND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (69)) } }], comment := "" }, { names := [{ name := "SYS_MSGRCV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (70)) } }], comment := "" }, { names := [{ name := "SYS_MSGCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (71)) } }], comment := "" }, { names := [{ name := "SYS_FCNTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (72)) } }], comment := "" }, { names := [{ name := "SYS_FLOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (73)) } }], comment := "" }, { names := [{ name := "SYS_FSYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (74)) } }], comment := "" }, { names := [{ name := "SYS_FDATASYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (75)) } }], comment := "" }, { names := [{ name := "SYS_TRUNCATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (76)) } }], comment := "" }, { names := [{ name := "SYS_FTRUNCATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (77)) } }], comment := "" }, { names := [{ name := "SYS_GETDENTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (78)) } }], comment := "" }, { names := [{ name := "SYS_GETCWD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (79)) } }], comment := "" }, { names := [{ name := "SYS_CHDIR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (80)) } }], comment := "" }, { names := [{ name := "SYS_FCHDIR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (81)) } }], comment := "" }, { names := [{ name := "SYS_RENAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (82)) } }], comment := "" }, { names := [{ name := "SYS_MKDIR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (83)) } }], comment := "" }, { names := [{ name := "SYS_RMDIR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (84)) } }], comment := "" }, { names := [{ name := "SYS_CREAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (85)) } }], comment := "" }, { names := [{ name := "SYS_LINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (86)) } }], comment := "" }, { names := [{ name := "SYS_UNLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (87)) } }], comment := "" }, { names := [{ name := "SYS_SYMLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (88)) } }], comment := "" }, { names := [{ name := "SYS_READLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (89)) } }], comment := "" }, { names := [{ name := "SYS_CHMOD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (90)) } }], comment := "" }, { names := [{ name := "SYS_FCHMOD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (91)) } }], comment := "" }, { names := [{ name := "SYS_CHOWN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (92)) } }], comment := "" }, { names := [{ name := "SYS_FCHOWN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (93)) } }], comment := "" }, { names := [{ name := "SYS_LCHOWN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (94)) } }], comment := "" }, { names := [{ name := "SYS_UMASK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (95)) } }], comment := "" }, { names := [{ name := "SYS_GETTIMEOFDAY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (96)) } }], comment := "" }, { names := [{ name := "SYS_GETRLIMIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (97)) } }], comment := "" }, { names := [{ name := "SYS_GETRUSAGE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (98)) } }], comment := "" }, { names := [{ name := "SYS_SYSINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (99)) } }], comment := "" }, { names := [{ name := "SYS_TIMES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (100)) } }], comment := "" }, { names := [{ name := "SYS_PTRACE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (101)) } }], comment := "" }, { names := [{ name := "SYS_GETUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (102)) } }], comment := "" }, { names := [{ name := "SYS_SYSLOG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (103)) } }], comment := "" }, { names := [{ name := "SYS_GETGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (104)) } }], comment := "" }, { names := [{ name := "SYS_SETUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (105)) } }], comment := "" }, { names := [{ name := "SYS_SETGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (106)) } }], comment := "" }, { names := [{ name := "SYS_GETEUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (107)) } }], comment := "" }, { names := [{ name := "SYS_GETEGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (108)) } }], comment := "" }, { names := [{ name := "SYS_SETPGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (109)) } }], comment := "" }, { names := [{ name := "SYS_GETPPID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (110)) } }], comment := "" }, { names := [{ name := "SYS_GETPGRP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (111)) } }], comment := "" }, { names := [{ name := "SYS_SETSID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (112)) } }], comment := "" }, { names := [{ name := "SYS_SETREUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (113)) } }], comment := "" }, { names := [{ name := "SYS_SETREGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (114)) } }], comment := "" }, { names := [{ name := "SYS_GETGROUPS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (115)) } }], comment := "" }, { names := [{ name := "SYS_SETGROUPS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (116)) } }], comment := "" }, { names := [{ name := "SYS_SETRESUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (117)) } }], comment := "" }, { names := [{ name := "SYS_GETRESUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (118)) } }], comment := "" }, { names := [{ name := "SYS_SETRESGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (119)) } }], comment := "" }, { names := [{ name := "SYS_GETRESGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (120)) } }], comment := "" }, { names := [{ name := "SYS_GETPGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (121)) } }], comment := "" }, { names := [{ name := "SYS_SETFSUID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (122)) } }], comment := "" }, { names := [{ name := "SYS_SETFSGID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (123)) } }], comment := "" }, { names := [{ name := "SYS_GETSID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (124)) } }], comment := "" }, { names := [{ name := "SYS_CAPGET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (125)) } }], comment := "" }, { names := [{ name := "SYS_CAPSET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (126)) } }], comment := "" }, { names := [{ name := "SYS_RT_SIGPENDING", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (127)) } }], comment := "" }, { names := [{ name := "SYS_RT_SIGTIMEDWAIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "SYS_RT_SIGQUEUEINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (129)) } }], comment := "" }, { names := [{ name := "SYS_RT_SIGSUSPEND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (130)) } }], comment := "" }, { names := [{ name := "SYS_SIGALTSTACK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (131)) } }], comment := "" }, { names := [{ name := "SYS_UTIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (132)) } }], comment := "" }, { names := [{ name := "SYS_MKNOD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (133)) } }], comment := "" }, { names := [{ name := "SYS_USELIB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (134)) } }], comment := "" }, { names := [{ name := "SYS_PERSONALITY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (135)) } }], comment := "" }, { names := [{ name := "SYS_USTAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (136)) } }], comment := "" }, { names := [{ name := "SYS_STATFS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (137)) } }], comment := "" }, { names := [{ name := "SYS_FSTATFS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (138)) } }], comment := "" }, { names := [{ name := "SYS_SYSFS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (139)) } }], comment := "" }, { names := [{ name := "SYS_GETPRIORITY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (140)) } }], comment := "" }, { names := [{ name := "SYS_SETPRIORITY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (141)) } }], comment := "" }, { names := [{ name := "SYS_SCHED_SETPARAM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (142)) } }], comment := "" }, { names := [{ name := "SYS_SCHED_GETPARAM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (143)) } }], comment := "" }, { names := [{ name := "SYS_SCHED_SETSCHEDULER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (144)) } }], comment := "" }, { names := [{ name := "SYS_SCHED_GETSCHEDULER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (145)) } }], comment := "" }, { names := [{ name := "SYS_SCHED_GET_PRIORITY_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (146)) } }], comment := "" }, { names := [{ name := "SYS_SCHED_GET_PRIORITY_MIN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (147)) } }], comment := "" }, { names := [{ name := "SYS_SCHED_RR_GET_INTERVAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (148)) } }], comment := "" }, { names := [{ name := "SYS_MLOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (149)) } }], comment := "" }, { names := [{ name := "SYS_MUNLOCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (150)) } }], comment := "" }, { names := [{ name := "SYS_MLOCKALL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (151)) } }], comment := "" }, { names := [{ name := "SYS_MUNLOCKALL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (152)) } }], comment := "" }, { names := [{ name := "SYS_VHANGUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (153)) } }], comment := "" }, { names := [{ name := "SYS_MODIFY_LDT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (154)) } }], comment := "" }, { names := [{ name := "SYS_PIVOT_ROOT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (155)) } }], comment := "" }, { names := [{ name := "SYS__SYSCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (156)) } }], comment := "" }, { names := [{ name := "SYS_PRCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (157)) } }], comment := "" }, { names := [{ name := "SYS_ARCH_PRCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (158)) } }], comment := "" }, { names := [{ name := "SYS_ADJTIMEX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (159)) } }], comment := "" }, { names := [{ name := "SYS_SETRLIMIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (160)) } }], comment := "" }, { names := [{ name := "SYS_CHROOT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (161)) } }], comment := "" }, { names := [{ name := "SYS_SYNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (162)) } }], comment := "" }, { names := [{ name := "SYS_ACCT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (163)) } }], comment := "" }, { names := [{ name := "SYS_SETTIMEOFDAY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (164)) } }], comment := "" }, { names := [{ name := "SYS_MOUNT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (165)) } }], comment := "" }, { names := [{ name := "SYS_UMOUNT2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (166)) } }], comment := "" }, { names := [{ name := "SYS_SWAPON", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (167)) } }], comment := "" }, { names := [{ name := "SYS_SWAPOFF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (168)) } }], comment := "" }, { names := [{ name := "SYS_REBOOT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (169)) } }], comment := "" }, { names := [{ name := "SYS_SETHOSTNAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (170)) } }], comment := "" }, { names := [{ name := "SYS_SETDOMAINNAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (171)) } }], comment := "" }, { names := [{ name := "SYS_IOPL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (172)) } }], comment := "" }, { names := [{ name := "SYS_IOPERM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (173)) } }], comment := "" }, { names := [{ name := "SYS_CREATE_MODULE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (174)) } }], comment := "" }, { names := [{ name := "SYS_INIT_MODULE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (175)) } }], comment := "" }, { names := [{ name := "SYS_DELETE_MODULE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (176)) } }], comment := "" }, { names := [{ name := "SYS_GET_KERNEL_SYMS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (177)) } }], comment := "" }, { names := [{ name := "SYS_QUERY_MODULE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (178)) } }], comment := "" }, { names := [{ name := "SYS_QUOTACTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (179)) } }], comment := "" }, { names := [{ name := "SYS_NFSSERVCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (180)) } }], comment := "" }, { names := [{ name := "SYS_GETPMSG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (181)) } }], comment := "" }, { names := [{ name := "SYS_PUTPMSG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (182)) } }], comment := "" }, { names := [{ name := "SYS_AFS_SYSCALL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (183)) } }], comment := "" }, { names := [{ name := "SYS_TUXCALL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (184)) } }], comment := "" }, { names := [{ name := "SYS_SECURITY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (185)) } }], comment := "" }, { names := [{ name := "SYS_GETTID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (186)) } }], comment := "" }, { names := [{ name := "SYS_READAHEAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (187)) } }], comment := "" }, { names := [{ name := "SYS_SETXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (188)) } }], comment := "" }, { names := [{ name := "SYS_LSETXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (189)) } }], comment := "" }, { names := [{ name := "SYS_FSETXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (190)) } }], comment := "" }, { names := [{ name := "SYS_GETXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (191)) } }], comment := "" }, { names := [{ name := "SYS_LGETXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (192)) } }], comment := "" }, { names := [{ name := "SYS_FGETXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (193)) } }], comment := "" }, { names := [{ name := "SYS_LISTXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (194)) } }], comment := "" }, { names := [{ name := "SYS_LLISTXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (195)) } }], comment := "" }, { names := [{ name := "SYS_FLISTXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (196)) } }], comment := "" }, { names := [{ name := "SYS_REMOVEXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (197)) } }], comment := "" }, { names := [{ name := "SYS_LREMOVEXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (198)) } }], comment := "" }, { names := [{ name := "SYS_FREMOVEXATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (199)) } }], comment := "" }, { names := [{ name := "SYS_TKILL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (200)) } }], comment := "" }, { names := [{ name := "SYS_TIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (201)) } }], comment := "" }, { names := [{ name := "SYS_FUTEX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (202)) } }], comment := "" }, { names := [{ name := "SYS_SCHED_SETAFFINITY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (203)) } }], comment := "" }, { names := [{ name := "SYS_SCHED_GETAFFINITY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (204)) } }], comment := "" }, { names := [{ name := "SYS_SET_THREAD_AREA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (205)) } }], comment := "" }, { names := [{ name := "SYS_IO_SETUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (206)) } }], comment := "" }, { names := [{ name := "SYS_IO_DESTROY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (207)) } }], comment := "" }, { names := [{ name := "SYS_IO_GETEVENTS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (208)) } }], comment := "" }, { names := [{ name := "SYS_IO_SUBMIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (209)) } }], comment := "" }, { names := [{ name := "SYS_IO_CANCEL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (210)) } }], comment := "" }, { names := [{ name := "SYS_GET_THREAD_AREA", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (211)) } }], comment := "" }, { names := [{ name := "SYS_LOOKUP_DCOOKIE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (212)) } }], comment := "" }, { names := [{ name := "SYS_EPOLL_CREATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (213)) } }], comment := "" }, { names := [{ name := "SYS_EPOLL_CTL_OLD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (214)) } }], comment := "" }, { names := [{ name := "SYS_EPOLL_WAIT_OLD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (215)) } }], comment := "" }, { names := [{ name := "SYS_REMAP_FILE_PAGES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (216)) } }], comment := "" }, { names := [{ name := "SYS_GETDENTS64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (217)) } }], comment := "" }, { names := [{ name := "SYS_SET_TID_ADDRESS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (218)) } }], comment := "" }, { names := [{ name := "SYS_RESTART_SYSCALL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (219)) } }], comment := "" }, { names := [{ name := "SYS_SEMTIMEDOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (220)) } }], comment := "" }, { names := [{ name := "SYS_FADVISE64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (221)) } }], comment := "" }, { names := [{ name := "SYS_TIMER_CREATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (222)) } }], comment := "" }, { names := [{ name := "SYS_TIMER_SETTIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (223)) } }], comment := "" }, { names := [{ name := "SYS_TIMER_GETTIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (224)) } }], comment := "" }, { names := [{ name := "SYS_TIMER_GETOVERRUN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (225)) } }], comment := "" }, { names := [{ name := "SYS_TIMER_DELETE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (226)) } }], comment := "" }, { names := [{ name := "SYS_CLOCK_SETTIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (227)) } }], comment := "" }, { names := [{ name := "SYS_CLOCK_GETTIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (228)) } }], comment := "" }, { names := [{ name := "SYS_CLOCK_GETRES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (229)) } }], comment := "" }, { names := [{ name := "SYS_CLOCK_NANOSLEEP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (230)) } }], comment := "" }, { names := [{ name := "SYS_EXIT_GROUP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (231)) } }], comment := "" }, { names := [{ name := "SYS_EPOLL_WAIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (232)) } }], comment := "" }, { names := [{ name := "SYS_EPOLL_CTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (233)) } }], comment := "" }, { names := [{ name := "SYS_TGKILL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (234)) } }], comment := "" }, { names := [{ name := "SYS_UTIMES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (235)) } }], comment := "" }, { names := [{ name := "SYS_VSERVER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (236)) } }], comment := "" }, { names := [{ name := "SYS_MBIND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (237)) } }], comment := "" }, { names := [{ name := "SYS_SET_MEMPOLICY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (238)) } }], comment := "" }, { names := [{ name := "SYS_GET_MEMPOLICY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (239)) } }], comment := "" }, { names := [{ name := "SYS_MQ_OPEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (240)) } }], comment := "" }, { names := [{ name := "SYS_MQ_UNLINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (241)) } }], comment := "" }, { names := [{ name := "SYS_MQ_TIMEDSEND", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (242)) } }], comment := "" }, { names := [{ name := "SYS_MQ_TIMEDRECEIVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (243)) } }], comment := "" }, { names := [{ name := "SYS_MQ_NOTIFY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (244)) } }], comment := "" }, { names := [{ name := "SYS_MQ_GETSETATTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (245)) } }], comment := "" }, { names := [{ name := "SYS_KEXEC_LOAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (246)) } }], comment := "" }, { names := [{ name := "SYS_WAITID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (247)) } }], comment := "" }, { names := [{ name := "SYS_ADD_KEY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (248)) } }], comment := "" }, { names := [{ name := "SYS_REQUEST_KEY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (249)) } }], comment := "" }, { names := [{ name := "SYS_KEYCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (250)) } }], comment := "" }, { names := [{ name := "SYS_IOPRIO_SET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (251)) } }], comment := "" }, { names := [{ name := "SYS_IOPRIO_GET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (252)) } }], comment := "" }, { names := [{ name := "SYS_INOTIFY_INIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (253)) } }], comment := "" }, { names := [{ name := "SYS_INOTIFY_ADD_WATCH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (254)) } }], comment := "" }, { names := [{ name := "SYS_INOTIFY_RM_WATCH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (255)) } }], comment := "" }, { names := [{ name := "SYS_MIGRATE_PAGES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "SYS_OPENAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (257)) } }], comment := "" }, { names := [{ name := "SYS_MKDIRAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (258)) } }], comment := "" }, { names := [{ name := "SYS_MKNODAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (259)) } }], comment := "" }, { names := [{ name := "SYS_FCHOWNAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (260)) } }], comment := "" }, { names := [{ name := "SYS_FUTIMESAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (261)) } }], comment := "" }, { names := [{ name := "SYS_NEWFSTATAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (262)) } }], comment := "" }, { names := [{ name := "SYS_UNLINKAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (263)) } }], comment := "" }, { names := [{ name := "SYS_RENAMEAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (264)) } }], comment := "" }, { names := [{ name := "SYS_LINKAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (265)) } }], comment := "" }, { names := [{ name := "SYS_SYMLINKAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (266)) } }], comment := "" }, { names := [{ name := "SYS_READLINKAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (267)) } }], comment := "" }, { names := [{ name := "SYS_FCHMODAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (268)) } }], comment := "" }, { names := [{ name := "SYS_FACCESSAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (269)) } }], comment := "" }, { names := [{ name := "SYS_PSELECT6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (270)) } }], comment := "" }, { names := [{ name := "SYS_PPOLL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (271)) } }], comment := "" }, { names := [{ name := "SYS_UNSHARE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (272)) } }], comment := "" }, { names := [{ name := "SYS_SET_ROBUST_LIST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (273)) } }], comment := "" }, { names := [{ name := "SYS_GET_ROBUST_LIST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (274)) } }], comment := "" }, { names := [{ name := "SYS_SPLICE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (275)) } }], comment := "" }, { names := [{ name := "SYS_TEE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (276)) } }], comment := "" }, { names := [{ name := "SYS_SYNC_FILE_RANGE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (277)) } }], comment := "" }, { names := [{ name := "SYS_VMSPLICE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (278)) } }], comment := "" }, { names := [{ name := "SYS_MOVE_PAGES", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (279)) } }], comment := "" }, { names := [{ name := "SYS_UTIMENSAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (280)) } }], comment := "" }, { names := [{ name := "SYS_EPOLL_PWAIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (281)) } }], comment := "" }, { names := [{ name := "SYS_SIGNALFD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (282)) } }], comment := "" }, { names := [{ name := "SYS_TIMERFD_CREATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (283)) } }], comment := "" }, { names := [{ name := "SYS_EVENTFD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (284)) } }], comment := "" }, { names := [{ name := "SYS_FALLOCATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (285)) } }], comment := "" }, { names := [{ name := "SYS_TIMERFD_SETTIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (286)) } }], comment := "" }, { names := [{ name := "SYS_TIMERFD_GETTIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (287)) } }], comment := "" }, { names := [{ name := "SYS_ACCEPT4", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (288)) } }], comment := "" }, { names := [{ name := "SYS_SIGNALFD4", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (289)) } }], comment := "" }, { names := [{ name := "SYS_EVENTFD2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (290)) } }], comment := "" }, { names := [{ name := "SYS_EPOLL_CREATE1", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (291)) } }], comment := "" }, { names := [{ name := "SYS_DUP3", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (292)) } }], comment := "" }, { names := [{ name := "SYS_PIPE2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (293)) } }], comment := "" }, { names := [{ name := "SYS_INOTIFY_INIT1", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (294)) } }], comment := "" }, { names := [{ name := "SYS_PREADV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (295)) } }], comment := "" }, { names := [{ name := "SYS_PWRITEV", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (296)) } }], comment := "" }, { names := [{ name := "SYS_RT_TGSIGQUEUEINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (297)) } }], comment := "" }, { names := [{ name := "SYS_PERF_EVENT_OPEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (298)) } }], comment := "" }, { names := [{ name := "SYS_RECVMMSG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (299)) } }], comment := "" }, { names := [{ name := "SYS_FANOTIFY_INIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (300)) } }], comment := "" }, { names := [{ name := "SYS_FANOTIFY_MARK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (301)) } }], comment := "" }, { names := [{ name := "SYS_PRLIMIT64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (302)) } }], comment := "" }])
 
 def decl444 : Decl :=
-  (.unsupported "const declaration" "ztypes_linux_amd64.go:6:1")
+  (.consts [{ names := [{ name := "sizeofPtr", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "sizeofShort", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "sizeofInt", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "sizeofLong", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "sizeofLongLong", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "PathMax", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }])
 
 def decl445 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:15:1")
+  (.types [{ name := "_C_short", isAlias := false, typeParams := [], defn := (.basic .int16), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:16:2" }, { name := "_C_int", isAlias := false, typeParams := [], defn := (.basic .int32), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:17:2" }, { name := "_C_long", isAlias := false, typeParams := [], defn := (.basic .int64), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:18:2" }, { name := "_C_long_long", isAlias := false, typeParams := [], defn := (.basic .int64), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:19:2" }])
 
 def decl446 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:22:1")
+  (.types [{ name := "Timespec", isAlias := false, typeParams := [], defn := (.struct [(.mk "Sec" (.basic .int64) false ""), (.mk "Nsec" (.basic .int64) false "")] "struct{Sec int64; Nsec int64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Nano", id := "Nano", index := [1], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "Timespec", origin := "Timespec.Nano" }, { name := "Unix", id := "Unix", index := [0], sig := (.func [] false [(.basic .int64), (.basic .int64)]), recvPtr := true, recvName := "Timespec", origin := "Timespec.Unix" }], pos := "ztypes_linux_amd64.go:22:6" }])
 
 def decl447 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:27:1")
+  (.types [{ name := "Timeval", isAlias := false, typeParams := [], defn := (.struct [(.mk "Sec" (.basic .int64) false ""), (.mk "Usec" (.basic .int64) false "")] "struct{Sec int64; Usec int64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Nano", id := "Nano", index := [1], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "Timeval", origin := "Timeval.Nano" }, { name := "Unix", id := "Unix", index := [0], sig := (.func [] false [(.basic .int64), (.basic .int64)]), recvPtr := true, recvName := "Timeval", origin := "Timeval.Unix" }], pos := "ztypes_linux_amd64.go:27:6" }])
 
 def decl448 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:32:1")
+  (.types [{ name := "Timex", isAlias := false, typeParams := [], defn := (.struct [(.mk "Modes" (.basic .uint32) false ""), (.mk "Pad_cgo_0" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Offset" (.basic .int64) false ""), (.mk "Freq" (.basic .int64) false ""), (.mk "Maxerror" (.basic .int64) false ""), (.mk "Esterror" (.basic .int64) false ""), (.mk "Status" (.basic .int32) false ""), (.mk "Pad_cgo_1" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Constant" (.basic .int64) false ""), (.mk "Precision" (.basic .int64) false ""), (.mk "Tolerance" (.basic .int64) false ""), (.mk "Time" (.named "syscall" "Timeval" []) false ""), (.mk "Tick" (.basic .int64) false ""), (.mk "Ppsfreq" (.basic .int64) false ""), (.mk "Jitter" (.basic .int64) false ""), (.mk "Shift" (.basic .int32) false ""), (.mk "Pad_cgo_2" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Stabil" (.basic .int64) false ""), (.mk "Jitcnt" (.basic .int64) false ""), (.mk "Calcnt" (.basic .int64) false ""), (.mk "Errcnt" (.basic .int64) false ""), (.mk "Stbcnt" (.basic .int64) false ""), (.mk "Tai" (.basic .int32) false ""), (.mk "Pad_cgo_3" (.array 44 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Modes uint32; Pad_cgo_0 [4]byte; Offset int64; Freq int64; Maxerror int64; Esterror int64; Status int32; Pad_cgo_1 [4]byte; Constant int64; Precision int64; Tolerance int64; Time syscall.Timeval; Tick int64; Ppsfreq int64; Jitter int64; Shift int32; Pad_cgo_2 [4]byte; Stabil int64; Jitcnt int64; Calcnt int64; Errcnt int64; Stbcnt int64; Tai int32; Pad_cgo_3 [44]byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:32:6" }])
 
 def decl449 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:59:1")
+  (.types [{ name := "Time_t", isAlias := false, typeParams := [], defn := (.basic .int64), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:59:6" }])
 
 def decl450 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:61:1")
+  (.types [{ name := "Tms", isAlias := false, typeParams := [], defn := (.struct [(.mk "Utime" (.basic .int64) false ""), (.mk "Stime" (.basic .int64) false ""), (.mk "Cutime" (.basic .int64) false ""), (.mk "Cstime" (.basic .int64) false "")] "struct{Utime int64; Stime int64; Cutime int64; Cstime int64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:61:6" }])
 
 def decl451 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:68:1")
+  (.types [{ name := "Utimbuf", isAlias := false, typeParams := [], defn := (.struct [(.mk "Actime" (.basic .int64) false ""), (.mk "Modtime" (.basic .int64) false "")] "struct{Actime int64; Modtime int64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:68:6" }])
 
 def decl452 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:73:1")
+  (.types [{ name := "Rusage", isAlias := false, typeParams := [], defn := (.struct [(.mk "Utime" (.named "syscall" "Timeval" []) false ""), (.mk "Stime" (.named "syscall" "Timeval" []) false ""), (.mk "Maxrss" (.basic .int64) false ""), (.mk "Ixrss" (.basic .int64) false ""), (.mk "Idrss" (.basic .int64) false ""), (.mk "Isrss" (.basic .int64) false ""), (.mk "Minflt" (.basic .int64) false ""), (.mk "Majflt" (.basic .int64) false ""), (.mk "Nswap" (.basic .int64) false ""), (.mk "Inblock" (.basic .int64) false ""), (.mk "Oublock" (.basic .int64) false ""), (.mk "Msgsnd" (.basic .int64) false ""), (.mk "Msgrcv" (.basic .int64) false ""), (.mk "Nsignals" (.basic .int64) false ""), (.mk "Nvcsw" (.basic .int64) false ""), (.mk "Nivcsw" (.basic .int64) false "")] "struct{Utime syscall.Timeval; Stime syscall.Timeval; Maxrss int64; Ixrss int64; Idrss int64; Isrss int64; Minflt int64; Majflt int64; Nswap int64; Inblock int64; Oublock int64; Msgsnd int64; Msgrcv int64; Nsignals int64; Nvcsw int64; Nivcsw int64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:73:6" }])
 
 def decl453 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:92:1")
+  (.types [{ name := "Rlimit", isAlias := false, typeParams := [], defn := (.struct [(.mk "Cur" (.basic .uint64) false ""), (.mk "Max" (.basic .uint64) false "")] "struct{Cur uint64; Max uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:92:6" }])
 
 def decl454 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:97:1")
+  (.types [{ name := "_Gid_t", isAlias := false, typeParams := [], defn := (.basic .uint32), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:97:6" }])
 
 def decl455 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:99:1")
+  (.types [{ name := "Stat_t", isAlias := false, typeParams := [], defn := (.struct [(.mk "Dev" (.basic .uint64) false ""), (.mk "Ino" (.basic .uint64) false ""), (.mk "Nlink" (.basic .uint64) false ""), (.mk "Mode" (.basic .uint32) false ""), (.mk "Uid" (.basic .uint32) false ""), (.mk "Gid" (.basic .uint32) false ""), (.mk "X__pad0" (.basic .int32) false ""), (.mk "Rdev" (.basic .uint64) false ""), (.mk "Size" (.basic .int64) false ""), (.mk "Blksize" (.basic .int64) false ""), (.mk "Blocks" (.basic .int64) false ""), (.mk "Atim" (.named "syscall" "Timespec" []) false ""), (.mk "Mtim" (.named "syscall" "Timespec" []) false ""), (.mk "Ctim" (.named "syscall" "Timespec" []) false ""), (.mk "X__unused" (.array 3 (.basic .int64)) false "")] "struct{Dev uint64; Ino uint64; Nlink uint64; Mode uint32; Uid uint32; Gid uint32; X__pad0 int32; Rdev uint64; Size int64; Blksize int64; Blocks int64; Atim syscall.Timespec; Mtim syscall.Timespec; Ctim syscall.Timespec; X__unused [3]int64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:99:6" }])
 
 def decl456 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:117:1")
+  (.types [{ name := "Statfs_t", isAlias := false, typeParams := [], defn := (.struct [(.mk "Type" (.basic .int64) false ""), (.mk "Bsize" (.basic .int64) false ""), (.mk "Blocks" (.basic .uint64) false ""), (.mk "Bfree" (.basic .uint64) false ""), (.mk "Bavail" (.basic .uint64) false ""), (.mk "Files" (.basic .uint64) false ""), (.mk "Ffree" (.basic .uint64) false ""), (.mk "Fsid" (.named "syscall" "Fsid" []) false ""), (.mk "Namelen" (.basic .int64) false ""), (.mk "Frsize" (.basic .int64) false ""), (.mk "Flags" (.basic .int64) false ""), (.mk "Spare" (.array 4 (.basic .int64)) false "")] "struct{Type int64; Bsize int64; Blocks uint64; Bfree uint64; Bavail uint64; Files uint64; Ffree uint64; Fsid syscall.Fsid; Namelen int64; Frsize int64; Flags int64; Spare [4]int64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:117:6" }])
 
 def decl457 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:132:1")
+  (.types [{ name := "Dirent", isAlias := false, typeParams := [], defn := (.struct [(.mk "Ino" (.basic .uint64) false ""), (.mk "Off" (.basic .int64) false ""), (.mk "Reclen" (.basic .uint16) false ""), (.mk "Type" (.basic .uint8) false ""), (.mk "Name" (.array 256 (.basic .int8)) false ""), (.mk "Pad_cgo_0" (.array 5 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Ino uint64; Off int64; Reclen uint16; Type uint8; Name [256]int8; Pad_cgo_0 [5]byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:132:6" }])
 
 def decl458 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:141:1")
+  (.types [{ name := "Fsid", isAlias := false, typeParams := [], defn := (.struct [(.mk "X__val" (.array 2 (.basic .int32)) false "")] "struct{X__val [2]int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:141:6" }])
 
 def decl459 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:145:1")
+  (.types [{ name := "Flock_t", isAlias := false, typeParams := [], defn := (.struct [(.mk "Type" (.basic .int16) false ""), (.mk "Whence" (.basic .int16) false ""), (.mk "Pad_cgo_0" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Start" (.basic .int64) false ""), (.mk "Len" (.basic .int64) false ""), (.mk "Pid" (.basic .int32) false ""), (.mk "Pad_cgo_1" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Type int16; Whence int16; Pad_cgo_0 [4]byte; Start int64; Len int64; Pid int32; Pad_cgo_1 [4]byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:145:6" }])
 
 def decl460 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:155:1")
+  (.types [{ name := "RawSockaddrInet4", isAlias := false, typeParams := [], defn := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Port" (.basic .uint16) false ""), (.mk "Addr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Zero" (.array 8 (.basic .uint8)) false "")] "struct{Family uint16; Port uint16; Addr [4]byte; Zero [8]uint8}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:155:6" }])
 
 def decl461 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:162:1")
+  (.types [{ name := "RawSockaddrInet6", isAlias := false, typeParams := [], defn := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Port" (.basic .uint16) false ""), (.mk "Flowinfo" (.basic .uint32) false ""), (.mk "Addr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Scope_id" (.basic .uint32) false "")] "struct{Family uint16; Port uint16; Flowinfo uint32; Addr [16]byte; Scope_id uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:162:6" }])
 
 def decl462 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:170:1")
+  (.types [{ name := "RawSockaddrUnix", isAlias := false, typeParams := [], defn := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Path" (.array 108 (.basic .int8)) false "")] "struct{Family uint16; Path [108]int8}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:170:6" }])
 
 def decl463 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:175:1")
+  (.types [{ name := "RawSockaddrLinklayer", isAlias := false, typeParams := [], defn := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Protocol" (.basic .uint16) false ""), (.mk "Ifindex" (.basic .int32) false ""), (.mk "Hatype" (.basic .uint16) false ""), (.mk "Pkttype" (.basic .uint8) false ""), (.mk "Halen" (.basic .uint8) false ""), (.mk "Addr" (.array 8 (.basic .uint8)) false "")] "struct{Family uint16; Protocol uint16; Ifindex int32; Hatype uint16; Pkttype uint8; Halen uint8; Addr [8]uint8}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:175:6" }])
 
 def decl464 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:185:1")
+  (.types [{ name := "RawSockaddrNetlink", isAlias := false, typeParams := [], defn := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Pad" (.basic .uint16) false ""), (.mk "Pid" (.basic .uint32) false ""), (.mk "Groups" (.basic .uint32) false "")] "struct{Family uint16; Pad uint16; Pid uint32; Groups uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:185:6" }])
 
 def decl465 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:192:1")
+  (.types [{ name := "RawSockaddr", isAlias := false, typeParams := [], defn := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Data" (.array 14 (.basic .int8)) false "")] "struct{Family uint16; Data [14]int8}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:192:6" }])
 
 def decl466 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:197:1")
+  (.types [{ name := "RawSockaddrAny", isAlias := false, typeParams := [], defn := (.struct [(.mk "Addr" (.named "syscall" "RawSockaddr" []) false ""), (.mk "Pad" (.array 96 (.basic .int8)) false "")] "struct{Addr syscall.RawSockaddr; Pad [96]int8}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:197:6" }])
 
 def decl467 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:202:1")
+  (.types [{ name := "_Socklen", isAlias := false, typeParams := [], defn := (.basic .uint32), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:202:6" }])
 
 def decl468 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:204:1")
+  (.types [{ name := "Linger", isAlias := false, typeParams := [], defn := (.struct [(.mk "Onoff" (.basic .int32) false ""), (.mk "Linger" (.basic .int32) false "")] "struct{Onoff int32; Linger int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:204:6" }])
 
 def decl469 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:209:1")
+  (.types [{ name := "Iovec", isAlias := false, typeParams := [], defn := (.struct [(.mk "Base" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Len" (.basic .uint64) false "")] "struct{Base *byte; Len uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "SetLen", id := "SetLen", index := [0], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "Iovec", origin := "Iovec.SetLen" }], pos := "ztypes_linux_amd64.go:209:6" }])
 
 def decl470 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:214:1")
+  (.types [{ name := "IPMreq", isAlias := false, typeParams := [], defn := (.struct [(.mk "Multiaddr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Interface" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Multiaddr [4]byte; Interface [4]byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:214:6" }])
 
 def decl471 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:219:1")
+  (.types [{ name := "IPMreqn", isAlias := false, typeParams := [], defn := (.struct [(.mk "Multiaddr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Address" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Ifindex" (.basic .int32) false "")] "struct{Multiaddr [4]byte; Address [4]byte; Ifindex int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:219:6" }])
 
 def decl472 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:225:1")
+  (.types [{ name := "IPv6Mreq", isAlias := false, typeParams := [], defn := (.struct [(.mk "Multiaddr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Interface" (.basic .uint32) false "")] "struct{Multiaddr [16]byte; Interface uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:225:6" }])
 
 def decl473 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:230:1")
+  (.types [{ name := "Msghdr", isAlias := false, typeParams := [], defn := (.struct [(.mk "Name" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Namelen" (.basic .uint32) false ""), (.mk "Pad_cgo_0" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Iov" (.pointer (.named "syscall" "Iovec" [])) false ""), (.mk "Iovlen" (.basic .uint64) false ""), (.mk "Control" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Controllen" (.basic .uint64) false ""), (.mk "Flags" (.basic .int32) false ""), (.mk "Pad_cgo_1" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Name *byte; Namelen uint32; Pad_cgo_0 [4]byte; Iov *syscall.Iovec; Iovlen uint64; Control *byte; Controllen uint64; Flags int32; Pad_cgo_1 [4]byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "SetControllen", id := "SetControllen", index := [0], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "Msghdr", origin := "Msghdr.SetControllen" }], pos := "ztypes_linux_amd64.go:230:6" }])
 
 def decl474 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:242:1")
+  (.types [{ name := "Cmsghdr", isAlias := false, typeParams := [], defn := (.struct [(.mk "Len" (.basic .uint64) false ""), (.mk "Level" (.basic .int32) false ""), (.mk "Type" (.basic .int32) false "")] "struct{Len uint64; Level int32; Type int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "SetLen", id := "SetLen", index := [1], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "Cmsghdr", origin := "Cmsghdr.SetLen" }, { name := "data", id := "syscall.data", index := [0], sig := (.func [(.basic .uintptr)] false [(.basic .unsafePointer)]), recvPtr := true, recvName := "Cmsghdr", origin := "Cmsghdr.data" }], pos := "ztypes_linux_amd64.go:242:6" }])
 
 def decl475 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:248:1")
+  (.types [{ name := "Inet4Pktinfo", isAlias := false, typeParams := [], defn := (.struct [(.mk "Ifindex" (.basic .int32) false ""), (.mk "Spec_dst" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Addr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Ifindex int32; Spec_dst [4]byte; Addr [4]byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:248:6" }])
 
 def decl476 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:254:1")
+  (.types [{ name := "Inet6Pktinfo", isAlias := false, typeParams := [], defn := (.struct [(.mk "Addr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Ifindex" (.basic .uint32) false "")] "struct{Addr [16]byte; Ifindex uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:254:6" }])
 
 def decl477 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:259:1")
+  (.types [{ name := "IPv6MTUInfo", isAlias := false, typeParams := [], defn := (.struct [(.mk "Addr" (.named "syscall" "RawSockaddrInet6" []) false ""), (.mk "Mtu" (.basic .uint32) false "")] "struct{Addr syscall.RawSockaddrInet6; Mtu uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:259:6" }])
 
 def decl478 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:264:1")
+  (.types [{ name := "ICMPv6Filter", isAlias := false, typeParams := [], defn := (.struct [(.mk "Data" (.array 8 (.basic .uint32)) false "")] "struct{Data [8]uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:264:6" }])
 
 def decl479 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:268:1")
+  (.types [{ name := "Ucred", isAlias := false, typeParams := [], defn := (.struct [(.mk "Pid" (.basic .int32) false ""), (.mk "Uid" (.basic .uint32) false ""), (.mk "Gid" (.basic .uint32) false "")] "struct{Pid int32; Uid uint32; Gid uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:268:6" }])
 
 def decl480 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:274:1")
+  (.types [{ name := "TCPInfo", isAlias := false, typeParams := [], defn := (.struct [(.mk "State" (.basic .uint8) false ""), (.mk "Ca_state" (.basic .uint8) false ""), (.mk "Retransmits" (.basic .uint8) false ""), (.mk "Probes" (.basic .uint8) false ""), (.mk "Backoff" (.basic .uint8) false ""), (.mk "Options" (.basic .uint8) false ""), (.mk "Pad_cgo_0" (.array 2 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Rto" (.basic .uint32) false ""), (.mk "Ato" (.basic .uint32) false ""), (.mk "Snd_mss" (.basic .uint32) false ""), (.mk "Rcv_mss" (.basic .uint32) false ""), (.mk "Unacked" (.basic .uint32) false ""), (.mk "Sacked" (.basic .uint32) false ""), (.mk "Lost" (.basic .uint32) false ""), (.mk "Retrans" (.basic .uint32) false ""), (.mk "Fackets" (.basic .uint32) false ""), (.mk "Last_data_sent" (.basic .uint32) false ""), (.mk "Last_ack_sent" (.basic .uint32) false ""), (.mk "Last_data_recv" (.basic .uint32) false ""), (.mk "Last_ack_recv" (.basic .uint32) false ""), (.mk "Pmtu" (.basic .uint32) false ""), (.mk "Rcv_ssthresh" (.basic .uint32) false ""), (.mk "Rtt" (.basic .uint32) false ""), (.mk "Rttvar" (.basic .uint32) false ""), (.mk "Snd_ssthresh" (.basic .uint32) false ""), (.mk "Snd_cwnd" (.basic .uint32) false ""), (.mk "Advmss" (.basic .uint32) false ""), (.mk "Reordering" (.basic .uint32) false ""), (.mk "Rcv_rtt" (.basic .uint32) false ""), (.mk "Rcv_space" (.basic .uint32) false ""), (.mk "Total_retrans" (.basic .uint32) false "")] "struct{State uint8; Ca_state uint8; Retransmits uint8; Probes uint8; Backoff uint8; Options uint8; Pad_cgo_0 [2]byte; Rto uint32; Ato uint32; Snd_mss uint32; Rcv_mss uint32; Unacked uint32; Sacked uint32; Lost uint32; Retrans uint32; Fackets uint32; Last_data_sent uint32; Last_ack_sent uint32; Last_data_recv uint32; Last_ack_recv uint32; Pmtu uint32; Rcv_ssthresh uint32; Rtt uint32; Rttvar uint32; Snd_ssthresh uint32; Snd_cwnd uint32; Advmss uint32; Reordering uint32; Rcv_rtt uint32; Rcv_space uint32; Total_retrans uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:274:6" }])
 
 def decl481 : Decl :=
-  (.unsupported "const declaration" "ztypes_linux_amd64.go:308:1")
+  (.consts [{ names := [{ name := "SizeofSockaddrInet4", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "SizeofSockaddrInet6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (28)) } }], comment := "" }, { names := [{ name := "SizeofSockaddrAny", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (112)) } }], comment := "" }, { names := [{ name := "SizeofSockaddrUnix", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (110)) } }], comment := "" }, { names := [{ name := "SizeofSockaddrLinklayer", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "SizeofSockaddrNetlink", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "SizeofLinger", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "SizeofIPMreq", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "SizeofIPMreqn", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "SizeofIPv6Mreq", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "SizeofMsghdr", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (56)) } }], comment := "" }, { names := [{ name := "SizeofCmsghdr", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "SizeofInet4Pktinfo", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "SizeofInet6Pktinfo", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "SizeofIPv6MTUInfo", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "SizeofICMPv6Filter", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "SizeofUcred", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "SizeofTCPInfo", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (104)) } }], comment := "" }])
 
 def decl482 : Decl :=
-  (.unsupported "const declaration" "ztypes_linux_amd64.go:329:1")
+  (.consts [{ names := [{ name := "IFA_UNSPEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "IFA_ADDRESS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IFA_LOCAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IFA_LABEL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "IFA_BROADCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "IFA_ANYCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "IFA_CACHEINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "IFA_MULTICAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "IFLA_UNSPEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "IFLA_ADDRESS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "IFLA_BROADCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IFLA_IFNAME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "IFLA_MTU", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "IFLA_LINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "IFLA_QDISC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "IFLA_STATS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "IFLA_COST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "IFLA_PRIORITY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "IFLA_MASTER", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "IFLA_WIRELESS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "IFLA_PROTINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "IFLA_TXQLEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "IFLA_MAP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "IFLA_WEIGHT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "IFLA_OPERSTATE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "IFLA_LINKMODE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "IFLA_LINKINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "IFLA_NET_NS_PID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "IFLA_IFALIAS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "IFLA_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (29)) } }], comment := "" }, { names := [{ name := "RT_SCOPE_UNIVERSE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "RT_SCOPE_SITE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (200)) } }], comment := "" }, { names := [{ name := "RT_SCOPE_LINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (253)) } }], comment := "" }, { names := [{ name := "RT_SCOPE_HOST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (254)) } }], comment := "" }, { names := [{ name := "RT_SCOPE_NOWHERE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (255)) } }], comment := "" }, { names := [{ name := "RT_TABLE_UNSPEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "RT_TABLE_COMPAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (252)) } }], comment := "" }, { names := [{ name := "RT_TABLE_DEFAULT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (253)) } }], comment := "" }, { names := [{ name := "RT_TABLE_MAIN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (254)) } }], comment := "" }, { names := [{ name := "RT_TABLE_LOCAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (255)) } }], comment := "" }, { names := [{ name := "RT_TABLE_MAX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4294967295)) } }], comment := "" }, { names := [{ name := "RTA_UNSPEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "RTA_DST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "RTA_SRC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "RTA_IIF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "RTA_OIF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "RTA_GATEWAY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "RTA_PRIORITY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "RTA_PREFSRC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "RTA_METRICS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "RTA_MULTIPATH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "RTA_FLOW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "RTA_CACHEINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "RTA_TABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "RTN_UNSPEC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "RTN_UNICAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "RTN_LOCAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "RTN_BROADCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "RTN_ANYCAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "RTN_MULTICAST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "RTN_BLACKHOLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "RTN_UNREACHABLE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "RTN_PROHIBIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "RTN_THROW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "RTN_NAT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "RTN_XRESOLVE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "RTNLGRP_NONE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "RTNLGRP_LINK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "RTNLGRP_NOTIFY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "RTNLGRP_NEIGH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "RTNLGRP_TC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "RTNLGRP_IPV4_IFADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "RTNLGRP_IPV4_MROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "RTNLGRP_IPV4_ROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "RTNLGRP_IPV4_RULE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "RTNLGRP_IPV6_IFADDR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "RTNLGRP_IPV6_MROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "RTNLGRP_IPV6_ROUTE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "RTNLGRP_IPV6_IFINFO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "RTNLGRP_IPV6_PREFIX", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "RTNLGRP_IPV6_RULE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "RTNLGRP_ND_USEROPT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "SizeofNlMsghdr", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "SizeofNlMsgerr", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "SizeofRtGenmsg", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "SizeofNlAttr", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "SizeofRtAttr", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "SizeofIfInfomsg", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "SizeofIfAddrmsg", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "SizeofRtMsg", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "SizeofRtNexthop", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }])
 
 def decl483 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:423:1")
+  (.types [{ name := "NlMsghdr", isAlias := false, typeParams := [], defn := (.struct [(.mk "Len" (.basic .uint32) false ""), (.mk "Type" (.basic .uint16) false ""), (.mk "Flags" (.basic .uint16) false ""), (.mk "Seq" (.basic .uint32) false ""), (.mk "Pid" (.basic .uint32) false "")] "struct{Len uint32; Type uint16; Flags uint16; Seq uint32; Pid uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:423:6" }])
 
 def decl484 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:431:1")
+  (.types [{ name := "NlMsgerr", isAlias := false, typeParams := [], defn := (.struct [(.mk "Error" (.basic .int32) false ""), (.mk "Msg" (.named "syscall" "NlMsghdr" []) false "")] "struct{Error int32; Msg syscall.NlMsghdr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:431:6" }])
 
 def decl485 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:436:1")
+  (.types [{ name := "RtGenmsg", isAlias := false, typeParams := [], defn := (.struct [(.mk "Family" (.basic .uint8) false "")] "struct{Family uint8}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:436:6" }])
 
 def decl486 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:440:1")
+  (.types [{ name := "NlAttr", isAlias := false, typeParams := [], defn := (.struct [(.mk "Len" (.basic .uint16) false ""), (.mk "Type" (.basic .uint16) false "")] "struct{Len uint16; Type uint16}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:440:6" }])
 
 def decl487 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:445:1")
+  (.types [{ name := "RtAttr", isAlias := false, typeParams := [], defn := (.struct [(.mk "Len" (.basic .uint16) false ""), (.mk "Type" (.basic .uint16) false "")] "struct{Len uint16; Type uint16}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:445:6" }])
 
 def decl488 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:450:1")
+  (.types [{ name := "IfInfomsg", isAlias := false, typeParams := [], defn := (.struct [(.mk "Family" (.basic .uint8) false ""), (.mk "X__ifi_pad" (.basic .uint8) false ""), (.mk "Type" (.basic .uint16) false ""), (.mk "Index" (.basic .int32) false ""), (.mk "Flags" (.basic .uint32) false ""), (.mk "Change" (.basic .uint32) false "")] "struct{Family uint8; X__ifi_pad uint8; Type uint16; Index int32; Flags uint32; Change uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:450:6" }])
 
 def decl489 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:459:1")
+  (.types [{ name := "IfAddrmsg", isAlias := false, typeParams := [], defn := (.struct [(.mk "Family" (.basic .uint8) false ""), (.mk "Prefixlen" (.basic .uint8) false ""), (.mk "Flags" (.basic .uint8) false ""), (.mk "Scope" (.basic .uint8) false ""), (.mk "Index" (.basic .uint32) false "")] "struct{Family uint8; Prefixlen uint8; Flags uint8; Scope uint8; Index uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:459:6" }])
 
 def decl490 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:467:1")
+  (.types [{ name := "RtMsg", isAlias := false, typeParams := [], defn := (.struct [(.mk "Family" (.basic .uint8) false ""), (.mk "Dst_len" (.basic .uint8) false ""), (.mk "Src_len" (.basic .uint8) false ""), (.mk "Tos" (.basic .uint8) false ""), (.mk "Table" (.basic .uint8) false ""), (.mk "Protocol" (.basic .uint8) false ""), (.mk "Scope" (.basic .uint8) false ""), (.mk "Type" (.basic .uint8) false ""), (.mk "Flags" (.basic .uint32) false "")] "struct{Family uint8; Dst_len uint8; Src_len uint8; Tos uint8; Table uint8; Protocol uint8; Scope uint8; Type uint8; Flags uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:467:6" }])
 
 def decl491 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:479:1")
+  (.types [{ name := "RtNexthop", isAlias := false, typeParams := [], defn := (.struct [(.mk "Len" (.basic .uint16) false ""), (.mk "Flags" (.basic .uint8) false ""), (.mk "Hops" (.basic .uint8) false ""), (.mk "Ifindex" (.basic .int32) false "")] "struct{Len uint16; Flags uint8; Hops uint8; Ifindex int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:479:6" }])
 
 def decl492 : Decl :=
-  (.unsupported "const declaration" "ztypes_linux_amd64.go:486:1")
+  (.consts [{ names := [{ name := "SizeofSockFilter", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "SizeofSockFprog", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }])
 
 def decl493 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:491:1")
+  (.types [{ name := "SockFilter", isAlias := false, typeParams := [], defn := (.struct [(.mk "Code" (.basic .uint16) false ""), (.mk "Jt" (.basic .uint8) false ""), (.mk "Jf" (.basic .uint8) false ""), (.mk "K" (.basic .uint32) false "")] "struct{Code uint16; Jt uint8; Jf uint8; K uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:491:6" }])
 
 def decl494 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:498:1")
+  (.types [{ name := "SockFprog", isAlias := false, typeParams := [], defn := (.struct [(.mk "Len" (.basic .uint16) false ""), (.mk "Pad_cgo_0" (.array 6 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Filter" (.pointer (.named "syscall" "SockFilter" [])) false "")] "struct{Len uint16; Pad_cgo_0 [6]byte; Filter *syscall.SockFilter}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:498:6" }])
 
 def decl495 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:504:1")
+  (.types [{ name := "InotifyEvent", isAlias := false, typeParams := [], defn := (.struct [(.mk "Wd" (.basic .int32) false ""), (.mk "Mask" (.basic .uint32) false ""), (.mk "Cookie" (.basic .uint32) false ""), (.mk "Len" (.basic .uint32) false ""), (.mk "Name" (.array 0 (.basic .uint8)) false "")] "struct{Wd int32; Mask uint32; Cookie uint32; Len uint32; Name [0]uint8}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:504:6" }])
 
 def decl496 : Decl :=
-  (.unsupported "const declaration" "ztypes_linux_amd64.go:512:1")
+  (.consts [{ names := [{ name := "SizeofInotifyEvent", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }])
 
 def decl497 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:514:1")
+  (.types [{ name := "PtraceRegs", isAlias := false, typeParams := [], defn := (.struct [(.mk "R15" (.basic .uint64) false ""), (.mk "R14" (.basic .uint64) false ""), (.mk "R13" (.basic .uint64) false ""), (.mk "R12" (.basic .uint64) false ""), (.mk "Rbp" (.basic .uint64) false ""), (.mk "Rbx" (.basic .uint64) false ""), (.mk "R11" (.basic .uint64) false ""), (.mk "R10" (.basic .uint64) false ""), (.mk "R9" (.basic .uint64) false ""), (.mk "R8" (.basic .uint64) false ""), (.mk "Rax" (.basic .uint64) false ""), (.mk "Rcx" (.basic .uint64) false ""), (.mk "Rdx" (.basic .uint64) false ""), (.mk "Rsi" (.basic .uint64) false ""), (.mk "Rdi" (.basic .uint64) false ""), (.mk "Orig_rax" (.basic .uint64) false ""), (.mk "Rip" (.basic .uint64) false ""), (.mk "Cs" (.basic .uint64) false ""), (.mk "Eflags" (.basic .uint64) false ""), (.mk "Rsp" (.basic .uint64) false ""), (.mk "Ss" (.basic .uint64) false ""), (.mk "Fs_base" (.basic .uint64) false ""), (.mk "Gs_base" (.basic .uint64) false ""), (.mk "Ds" (.basic .uint64) false ""), (.mk "Es" (.basic .uint64) false ""), (.mk "Fs" (.basic .uint64) false ""), (.mk "Gs" (.basic .uint64) false "")] "struct{R15 uint64; R14 uint64; R13 uint64; R12 uint64; Rbp uint64; Rbx uint64; R11 uint64; R10 uint64; R9 uint64; R8 uint64; Rax uint64; Rcx uint64; Rdx uint64; Rsi uint64; Rdi uint64; Orig_rax uint64; Rip uint64; Cs uint64; Eflags uint64; Rsp uint64; Ss uint64; Fs_base uint64; Gs_base uint64; Ds uint64; Es uint64; Fs uint64; Gs uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "PC", id := "PC", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := true, recvName := "PtraceRegs", origin := "PtraceRegs.PC" }, { name := "SetPC", id := "SetPC", index := [1], sig := (.func [(.basic .uint64)] false []), recvPtr := true, recvName := "PtraceRegs", origin := "PtraceRegs.SetPC" }], pos := "ztypes_linux_amd64.go:514:6" }])
 
 def decl498 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:544:1")
+  (.types [{ name := "FdSet", isAlias := false, typeParams := [], defn := (.struct [(.mk "Bits" (.array 16 (.basic .int64)) false "")] "struct{Bits [16]int64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:544:6" }])
 
 def decl499 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:548:1")
+  (.types [{ name := "Sysinfo_t", isAlias := false, typeParams := [], defn := (.struct [(.mk "Uptime" (.basic .int64) false ""), (.mk "Loads" (.array 3 (.basic .uint64)) false ""), (.mk "Totalram" (.basic .uint64) false ""), (.mk "Freeram" (.basic .uint64) false ""), (.mk "Sharedram" (.basic .uint64) false ""), (.mk "Bufferram" (.basic .uint64) false ""), (.mk "Totalswap" (.basic .uint64) false ""), (.mk "Freeswap" (.basic .uint64) false ""), (.mk "Procs" (.basic .uint16) false ""), (.mk "Pad" (.basic .uint16) false ""), (.mk "Pad_cgo_0" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Totalhigh" (.basic .uint64) false ""), (.mk "Freehigh" (.basic .uint64) false ""), (.mk "Unit" (.basic .uint32) false ""), (.mk "X_f" (.array 0 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Pad_cgo_1" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Uptime int64; Loads [3]uint64; Totalram uint64; Freeram uint64; Sharedram uint64; Bufferram uint64; Totalswap uint64; Freeswap uint64; Procs uint16; Pad uint16; Pad_cgo_0 [4]byte; Totalhigh uint64; Freehigh uint64; Unit uint32; X_f [0]byte; Pad_cgo_1 [4]byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:548:6" }])
 
 def decl500 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:567:1")
+  (.types [{ name := "Utsname", isAlias := false, typeParams := [], defn := (.struct [(.mk "Sysname" (.array 65 (.basic .int8)) false ""), (.mk "Nodename" (.array 65 (.basic .int8)) false ""), (.mk "Release" (.array 65 (.basic .int8)) false ""), (.mk "Version" (.array 65 (.basic .int8)) false ""), (.mk "Machine" (.array 65 (.basic .int8)) false ""), (.mk "Domainname" (.array 65 (.basic .int8)) false "")] "struct{Sysname [65]int8; Nodename [65]int8; Release [65]int8; Version [65]int8; Machine [65]int8; Domainname [65]int8}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:567:6" }])
 
 def decl501 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:576:1")
+  (.types [{ name := "Ustat_t", isAlias := false, typeParams := [], defn := (.struct [(.mk "Tfree" (.basic .int32) false ""), (.mk "Pad_cgo_0" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Tinode" (.basic .uint64) false ""), (.mk "Fname" (.array 6 (.basic .int8)) false ""), (.mk "Fpack" (.array 6 (.basic .int8)) false ""), (.mk "Pad_cgo_1" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Tfree int32; Pad_cgo_0 [4]byte; Tinode uint64; Fname [6]int8; Fpack [6]int8; Pad_cgo_1 [4]byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:576:6" }])
 
 def decl502 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:585:1")
+  (.types [{ name := "EpollEvent", isAlias := false, typeParams := [], defn := (.struct [(.mk "Events" (.basic .uint32) false ""), (.mk "Fd" (.basic .int32) false ""), (.mk "Pad" (.basic .int32) false "")] "struct{Events uint32; Fd int32; Pad int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:585:6" }])
 
 def decl503 : Decl :=
-  (.unsupported "const declaration" "ztypes_linux_amd64.go:591:1")
+  (.consts [{ names := [{ name := "_AT_FDCWD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-100)) } }], comment := "" }, { names := [{ name := "_AT_REMOVEDIR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "_AT_SYMLINK_NOFOLLOW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "_AT_EACCESS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "_AT_EMPTY_PATH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }])
 
 def decl504 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:599:1")
+  (.types [{ name := "pollFd", isAlias := false, typeParams := [], defn := (.struct [(.mk "Fd" (.basic .int32) false ""), (.mk "Events" (.basic .int16) false ""), (.mk "Revents" (.basic .int16) false "")] "struct{Fd int32; Events int16; Revents int16}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:599:6" }])
 
 def decl505 : Decl :=
-  (.unsupported "type declaration" "ztypes_linux_amd64.go:605:1")
+  (.types [{ name := "Termios", isAlias := false, typeParams := [], defn := (.struct [(.mk "Iflag" (.basic .uint32) false ""), (.mk "Oflag" (.basic .uint32) false ""), (.mk "Cflag" (.basic .uint32) false ""), (.mk "Lflag" (.basic .uint32) false ""), (.mk "Line" (.basic .uint8) false ""), (.mk "Cc" (.array 32 (.basic .uint8)) false ""), (.mk "Pad_cgo_0" (.array 3 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Ispeed" (.basic .uint32) false ""), (.mk "Ospeed" (.basic .uint32) false "")] "struct{Iflag uint32; Oflag uint32; Cflag uint32; Lflag uint32; Line uint8; Cc [32]uint8; Pad_cgo_0 [3]byte; Ispeed uint32; Ospeed uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "ztypes_linux_amd64.go:605:6" }])
 
 def decl506 : Decl :=
-  (.unsupported "const declaration" "ztypes_linux_amd64.go:617:1")
+  (.consts [{ names := [{ name := "VINTR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "VQUIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "VERASE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "VKILL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "VEOF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "VTIME", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "VMIN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "VSWTC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "VSTART", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "VSTOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "VSUSP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "VEOL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "VREPRINT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "VDISCARD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "VWERASE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "VLNEXT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "VEOL2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "IGNBRK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "BRKINT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "IGNPAR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "PARMRK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "INPCK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "ISTRIP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "INLCR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "IGNCR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "ICRNL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "IUCLC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "IXON", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "IXANY", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "IXOFF", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }, { names := [{ name := "IMAXBEL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }, { names := [{ name := "IUTF8", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "OPOST", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "OLCUC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "ONLCR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "OCRNL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "ONOCR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "ONLRET", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "OFILL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "OFDEL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "B0", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "B50", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "B75", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "B110", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "B134", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "B150", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "B200", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "B300", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "B600", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "B1200", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "B1800", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "B2400", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "B4800", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "B9600", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "B19200", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "B38400", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "CSIZE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (48)) } }], comment := "" }, { names := [{ name := "CS5", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "CS6", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "CS7", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "CS8", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (48)) } }], comment := "" }, { names := [{ name := "CSTOPB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "CREAD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "PARENB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "PARODD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "HUPCL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "CLOCAL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "B57600", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4097)) } }], comment := "" }, { names := [{ name := "B115200", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4098)) } }], comment := "" }, { names := [{ name := "B230400", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4099)) } }], comment := "" }, { names := [{ name := "B460800", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4100)) } }], comment := "" }, { names := [{ name := "B500000", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4101)) } }], comment := "" }, { names := [{ name := "B576000", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4102)) } }], comment := "" }, { names := [{ name := "B921600", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4103)) } }], comment := "" }, { names := [{ name := "B1000000", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4104)) } }], comment := "" }, { names := [{ name := "B1152000", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4105)) } }], comment := "" }, { names := [{ name := "B1500000", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4106)) } }], comment := "" }, { names := [{ name := "B2000000", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4107)) } }], comment := "" }, { names := [{ name := "B2500000", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4108)) } }], comment := "" }, { names := [{ name := "B3000000", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4109)) } }], comment := "" }, { names := [{ name := "B3500000", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4110)) } }], comment := "" }, { names := [{ name := "B4000000", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4111)) } }], comment := "" }, { names := [{ name := "ISIG", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "ICANON", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "XCASE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "ECHO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "ECHOE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "ECHOK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "ECHONL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "NOFLSH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "TOSTOP", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "ECHOCTL", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "ECHOPRT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }, { names := [{ name := "ECHOKE", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }, { names := [{ name := "FLUSHO", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }, { names := [{ name := "PENDIN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16384)) } }], comment := "" }, { names := [{ name := "IEXTEN", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32768)) } }], comment := "" }, { names := [{ name := "TCGETS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21505)) } }], comment := "" }, { names := [{ name := "TCSETS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (21506)) } }], comment := "" }])
 
 def decl507 : Decl :=
-  (.unsupported "not translated (goose config): envGet" "env.go:18:1")
+  (.func {
+  name := "envGet"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "envGet is the value of key in the environment the process was launched\nwith: a primitive stub (trusted, Perennial/TrustedCode/syscall.lean: the\noperation Getenv of the OS extension named \"os\", whose state holds the\nenvironment; stuck without one). This Go body is\nfor gc builds and difftests only: the value Go's Getenv reads, the text\nafter the first '=' of the first entry of runtime_envs() that contains '='\nand whose text before its first '=' is key (copyenv keeps the first of\nduplicate keys and ignores entries without '='), and \"\"\nwhen there is none or key is empty."
+  pos := "env.go:18:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "syscall", name := "Rlimit", typeParams := [], underlying := (.struct [(.mk "Cur" (.basic .uint64) false ""), (.mk "Max" (.basic .uint64) false "")]) },
+  { pkg := "sync", name := "RWMutex", typeParams := [], underlying := (.struct [(.mk "w" (.named "sync" "Mutex" []) false ""), (.mk "writerSem" (.basic .uint32) false ""), (.mk "readerSem" (.basic .uint32) false ""), (.mk "readerCount" (.named "sync/atomic" "Int32" []) false ""), (.mk "readerWait" (.named "sync/atomic" "Int32" []) false "")] "struct{w sync.Mutex; writerSem uint32; readerSem uint32; readerCount sync/atomic.Int32; readerWait sync/atomic.Int32}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")]) },
+  { pkg := "syscall", name := "Credential", typeParams := [], underlying := (.struct [(.mk "Uid" (.basic .uint32) false ""), (.mk "Gid" (.basic .uint32) false ""), (.mk "Groups" (.slice (.basic .uint32)) false ""), (.mk "NoSetGroups" (.basic .bool) false "")] "struct{Uid uint32; Gid uint32; Groups []uint32; NoSetGroups bool}") },
+  { pkg := "syscall", name := "Signal", typeParams := [], underlying := (.basic .int) },
+  { pkg := "syscall", name := "SysProcIDMap", typeParams := [], underlying := (.struct [(.mk "ContainerID" (.basic .int) false ""), (.mk "HostID" (.basic .int) false ""), (.mk "Size" (.basic .int) false "")] "struct{ContainerID int; HostID int; Size int}") },
+  { pkg := "syscall", name := "ProcAttr", typeParams := [], underlying := (.struct [(.mk "Dir" (.basic .string) false ""), (.mk "Env" (.slice (.basic .string)) false ""), (.mk "Files" (.slice (.basic .uintptr)) false ""), (.mk "Sys" (.pointer (.named "syscall" "SysProcAttr" [])) false "")] "struct{Dir string; Env []string; Files []uintptr; Sys *syscall.SysProcAttr}") },
+  { pkg := "syscall", name := "SysProcAttr", typeParams := [], underlying := (.struct [(.mk "Chroot" (.basic .string) false ""), (.mk "Credential" (.pointer (.named "syscall" "Credential" [])) false ""), (.mk "Ptrace" (.basic .bool) false ""), (.mk "Setsid" (.basic .bool) false ""), (.mk "Setpgid" (.basic .bool) false ""), (.mk "Setctty" (.basic .bool) false ""), (.mk "Noctty" (.basic .bool) false ""), (.mk "Ctty" (.basic .int) false ""), (.mk "Foreground" (.basic .bool) false ""), (.mk "Pgid" (.basic .int) false ""), (.mk "Pdeathsig" (.named "syscall" "Signal" []) false ""), (.mk "Cloneflags" (.basic .uintptr) false ""), (.mk "Unshareflags" (.basic .uintptr) false ""), (.mk "UidMappings" (.slice (.named "syscall" "SysProcIDMap" [])) false ""), (.mk "GidMappings" (.slice (.named "syscall" "SysProcIDMap" [])) false ""), (.mk "GidMappingsEnableSetgroups" (.basic .bool) false ""), (.mk "AmbientCaps" (.slice (.basic .uintptr)) false ""), (.mk "UseCgroupFD" (.basic .bool) false ""), (.mk "CgroupFD" (.basic .int) false ""), (.mk "PidFD" (.pointer (.basic .int)) false "")] "struct{Chroot string; Credential *syscall.Credential; Ptrace bool; Setsid bool; Setpgid bool; Setctty bool; Noctty bool; Ctty int; Foreground bool; Pgid int; Pdeathsig syscall.Signal; Cloneflags uintptr; Unshareflags uintptr; UidMappings []syscall.SysProcIDMap; GidMappings []syscall.SysProcIDMap; GidMappingsEnableSetgroups bool; AmbientCaps []uintptr; UseCgroupFD bool; CgroupFD int; PidFD *int}") },
   { pkg := "syscall", name := "Errno", typeParams := [], underlying := (.basic .uintptr) },
-  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct []) }]
+  { pkg := "syscall", name := "capHeader", typeParams := [], underlying := (.struct [(.mk "version" (.basic .uint32) false ""), (.mk "pid" (.basic .int32) false "")] "struct{version uint32; pid int32}") },
+  { pkg := "syscall", name := "capData", typeParams := [], underlying := (.struct [(.mk "effective" (.basic .uint32) false ""), (.mk "permitted" (.basic .uint32) false ""), (.mk "inheritable" (.basic .uint32) false "")] "struct{effective uint32; permitted uint32; inheritable uint32}") },
+  { pkg := "syscall", name := "Flock_t", typeParams := [], underlying := (.struct [(.mk "Type" (.basic .int16) false ""), (.mk "Whence" (.basic .int16) false ""), (.mk "Pad_cgo_0" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Start" (.basic .int64) false ""), (.mk "Len" (.basic .int64) false ""), (.mk "Pid" (.basic .int32) false ""), (.mk "Pad_cgo_1" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Type int16; Whence int16; Pad_cgo_0 [4]byte; Start int64; Len int64; Pid int32; Pad_cgo_1 [4]byte}") },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "syscall", name := "SockFilter", typeParams := [], underlying := (.struct [(.mk "Code" (.basic .uint16) false ""), (.mk "Jt" (.basic .uint8) false ""), (.mk "Jf" (.basic .uint8) false ""), (.mk "K" (.basic .uint32) false "")] "struct{Code uint16; Jt uint8; Jf uint8; K uint32}") },
+  { pkg := "syscall", name := "RawConn", typeParams := [], underlying := (.interface [(.mk "Control" "" (.func [(.func [(.basic .uintptr)] false [])] false [(.named "" "error" [])])), (.mk "Read" "" (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])])), (.mk "Write" "" (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])]))] []) },
+  { pkg := "syscall", name := "NlMsghdr", typeParams := [], underlying := (.struct [(.mk "Len" (.basic .uint32) false ""), (.mk "Type" (.basic .uint16) false ""), (.mk "Flags" (.basic .uint16) false ""), (.mk "Seq" (.basic .uint32) false ""), (.mk "Pid" (.basic .uint32) false "")] "struct{Len uint32; Type uint16; Flags uint16; Seq uint32; Pid uint32}") },
+  { pkg := "syscall", name := "RtGenmsg", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint8) false "")] "struct{Family uint8}") },
+  { pkg := "syscall", name := "NetlinkRouteRequest", typeParams := [], underlying := (.struct [(.mk "Header" (.named "syscall" "NlMsghdr" []) false ""), (.mk "Data" (.named "syscall" "RtGenmsg" []) false "")] "struct{Header syscall.NlMsghdr; Data syscall.RtGenmsg}") },
+  { pkg := "sync", name := "Pool", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "local" (.basic .unsafePointer) false ""), (.mk "localSize" (.basic .uintptr) false ""), (.mk "victim" (.basic .unsafePointer) false ""), (.mk "victimSize" (.basic .uintptr) false ""), (.mk "New" (.func [] false [(.alias "" "any" [] (.interface [] []))]) false "")] "struct{noCopy sync.noCopy; local unsafe.Pointer; localSize uintptr; victim unsafe.Pointer; victimSize uintptr; New func() any}") },
+  { pkg := "syscall", name := "NetlinkMessage", typeParams := [], underlying := (.struct [(.mk "Header" (.named "syscall" "NlMsghdr" []) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Header syscall.NlMsghdr; Data []byte}") },
+  { pkg := "syscall", name := "RtAttr", typeParams := [], underlying := (.struct [(.mk "Len" (.basic .uint16) false ""), (.mk "Type" (.basic .uint16) false "")] "struct{Len uint16; Type uint16}") },
+  { pkg := "syscall", name := "NetlinkRouteAttr", typeParams := [], underlying := (.struct [(.mk "Attr" (.named "syscall" "RtAttr" []) false ""), (.mk "Value" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Attr syscall.RtAttr; Value []byte}") },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
+  { pkg := "syscall", name := "Rlimit", typeParams := [], underlying := (.struct [(.mk "Cur" (.basic .uint64) false ""), (.mk "Max" (.basic .uint64) false "")] "struct{Cur uint64; Max uint64}") },
+  { pkg := "syscall", name := "Ucred", typeParams := [], underlying := (.struct [(.mk "Pid" (.basic .int32) false ""), (.mk "Uid" (.basic .uint32) false ""), (.mk "Gid" (.basic .uint32) false "")] "struct{Pid int32; Uid uint32; Gid uint32}") },
+  { pkg := "syscall", name := "SocketControlMessage", typeParams := [], underlying := (.struct [(.mk "Header" (.named "syscall" "Cmsghdr" []) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Header syscall.Cmsghdr; Data []byte}") },
+  { pkg := "syscall", name := "Cmsghdr", typeParams := [], underlying := (.struct [(.mk "Len" (.basic .uint64) false ""), (.mk "Level" (.basic .int32) false ""), (.mk "Type" (.basic .int32) false "")] "struct{Len uint64; Level int32; Type int32}") },
+  { pkg := "syscall", name := "Timespec", typeParams := [], underlying := (.struct [(.mk "Sec" (.basic .int64) false ""), (.mk "Nsec" (.basic .int64) false "")] "struct{Sec int64; Nsec int64}") },
+  { pkg := "syscall", name := "Timeval", typeParams := [], underlying := (.struct [(.mk "Sec" (.basic .int64) false ""), (.mk "Usec" (.basic .int64) false "")] "struct{Sec int64; Usec int64}") },
+  { pkg := "syscall", name := "WaitStatus", typeParams := [], underlying := (.basic .uint32) },
+  { pkg := "syscall", name := "Rusage", typeParams := [], underlying := (.struct [(.mk "Utime" (.named "syscall" "Timeval" []) false ""), (.mk "Stime" (.named "syscall" "Timeval" []) false ""), (.mk "Maxrss" (.basic .int64) false ""), (.mk "Ixrss" (.basic .int64) false ""), (.mk "Idrss" (.basic .int64) false ""), (.mk "Isrss" (.basic .int64) false ""), (.mk "Minflt" (.basic .int64) false ""), (.mk "Majflt" (.basic .int64) false ""), (.mk "Nswap" (.basic .int64) false ""), (.mk "Inblock" (.basic .int64) false ""), (.mk "Oublock" (.basic .int64) false ""), (.mk "Msgsnd" (.basic .int64) false ""), (.mk "Msgrcv" (.basic .int64) false ""), (.mk "Nsignals" (.basic .int64) false ""), (.mk "Nvcsw" (.basic .int64) false ""), (.mk "Nivcsw" (.basic .int64) false "")] "struct{Utime syscall.Timeval; Stime syscall.Timeval; Maxrss int64; Ixrss int64; Idrss int64; Isrss int64; Minflt int64; Majflt int64; Nswap int64; Inblock int64; Oublock int64; Msgsnd int64; Msgrcv int64; Nsignals int64; Nvcsw int64; Nivcsw int64}") },
+  { pkg := "syscall", name := "SockaddrInet4", typeParams := [], underlying := (.struct [(.mk "Port" (.basic .int) false ""), (.mk "Addr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "raw" (.named "syscall" "RawSockaddrInet4" []) false "")] "struct{Port int; Addr [4]byte; raw syscall.RawSockaddrInet4}") },
+  { pkg := "syscall", name := "_Socklen", typeParams := [], underlying := (.basic .uint32) },
+  { pkg := "syscall", name := "SockaddrInet6", typeParams := [], underlying := (.struct [(.mk "Port" (.basic .int) false ""), (.mk "ZoneId" (.basic .uint32) false ""), (.mk "Addr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "raw" (.named "syscall" "RawSockaddrInet6" []) false "")] "struct{Port int; ZoneId uint32; Addr [16]byte; raw syscall.RawSockaddrInet6}") },
+  { pkg := "syscall", name := "SockaddrUnix", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "raw" (.named "syscall" "RawSockaddrUnix" []) false "")] "struct{Name string; raw syscall.RawSockaddrUnix}") },
+  { pkg := "syscall", name := "RawSockaddrLinklayer", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Protocol" (.basic .uint16) false ""), (.mk "Ifindex" (.basic .int32) false ""), (.mk "Hatype" (.basic .uint16) false ""), (.mk "Pkttype" (.basic .uint8) false ""), (.mk "Halen" (.basic .uint8) false ""), (.mk "Addr" (.array 8 (.basic .uint8)) false "")] "struct{Family uint16; Protocol uint16; Ifindex int32; Hatype uint16; Pkttype uint8; Halen uint8; Addr [8]uint8}") },
+  { pkg := "syscall", name := "SockaddrLinklayer", typeParams := [], underlying := (.struct [(.mk "Protocol" (.basic .uint16) false ""), (.mk "Ifindex" (.basic .int) false ""), (.mk "Hatype" (.basic .uint16) false ""), (.mk "Pkttype" (.basic .uint8) false ""), (.mk "Halen" (.basic .uint8) false ""), (.mk "Addr" (.array 8 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "raw" (.named "syscall" "RawSockaddrLinklayer" []) false "")] "struct{Protocol uint16; Ifindex int; Hatype uint16; Pkttype uint8; Halen uint8; Addr [8]byte; raw syscall.RawSockaddrLinklayer}") },
+  { pkg := "syscall", name := "RawSockaddrNetlink", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Pad" (.basic .uint16) false ""), (.mk "Pid" (.basic .uint32) false ""), (.mk "Groups" (.basic .uint32) false "")] "struct{Family uint16; Pad uint16; Pid uint32; Groups uint32}") },
+  { pkg := "syscall", name := "SockaddrNetlink", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Pad" (.basic .uint16) false ""), (.mk "Pid" (.basic .uint32) false ""), (.mk "Groups" (.basic .uint32) false ""), (.mk "raw" (.named "syscall" "RawSockaddrNetlink" []) false "")] "struct{Family uint16; Pad uint16; Pid uint32; Groups uint32; raw syscall.RawSockaddrNetlink}") },
+  { pkg := "syscall", name := "RawSockaddrAny", typeParams := [], underlying := (.struct [(.mk "Addr" (.named "syscall" "RawSockaddr" []) false ""), (.mk "Pad" (.array 96 (.basic .int8)) false "")] "struct{Addr syscall.RawSockaddr; Pad [96]int8}") },
+  { pkg := "syscall", name := "Sockaddr", typeParams := [], underlying := (.interface [(.mk "sockaddr" "syscall" (.func [] false [(.basic .unsafePointer), (.named "syscall" "_Socklen" []), (.named "" "error" [])]))] []) },
+  { pkg := "syscall", name := "IPMreq", typeParams := [], underlying := (.struct [(.mk "Multiaddr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Interface" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Multiaddr [4]byte; Interface [4]byte}") },
+  { pkg := "syscall", name := "IPMreqn", typeParams := [], underlying := (.struct [(.mk "Multiaddr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Address" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Ifindex" (.basic .int32) false "")] "struct{Multiaddr [4]byte; Address [4]byte; Ifindex int32}") },
+  { pkg := "syscall", name := "IPv6Mreq", typeParams := [], underlying := (.struct [(.mk "Multiaddr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Interface" (.basic .uint32) false "")] "struct{Multiaddr [16]byte; Interface uint32}") },
+  { pkg := "syscall", name := "IPv6MTUInfo", typeParams := [], underlying := (.struct [(.mk "Addr" (.named "syscall" "RawSockaddrInet6" []) false ""), (.mk "Mtu" (.basic .uint32) false "")] "struct{Addr syscall.RawSockaddrInet6; Mtu uint32}") },
+  { pkg := "syscall", name := "ICMPv6Filter", typeParams := [], underlying := (.struct [(.mk "Data" (.array 8 (.basic .uint32)) false "")] "struct{Data [8]uint32}") },
+  { pkg := "syscall", name := "PtraceRegs", typeParams := [], underlying := (.struct [(.mk "R15" (.basic .uint64) false ""), (.mk "R14" (.basic .uint64) false ""), (.mk "R13" (.basic .uint64) false ""), (.mk "R12" (.basic .uint64) false ""), (.mk "Rbp" (.basic .uint64) false ""), (.mk "Rbx" (.basic .uint64) false ""), (.mk "R11" (.basic .uint64) false ""), (.mk "R10" (.basic .uint64) false ""), (.mk "R9" (.basic .uint64) false ""), (.mk "R8" (.basic .uint64) false ""), (.mk "Rax" (.basic .uint64) false ""), (.mk "Rcx" (.basic .uint64) false ""), (.mk "Rdx" (.basic .uint64) false ""), (.mk "Rsi" (.basic .uint64) false ""), (.mk "Rdi" (.basic .uint64) false ""), (.mk "Orig_rax" (.basic .uint64) false ""), (.mk "Rip" (.basic .uint64) false ""), (.mk "Cs" (.basic .uint64) false ""), (.mk "Eflags" (.basic .uint64) false ""), (.mk "Rsp" (.basic .uint64) false ""), (.mk "Ss" (.basic .uint64) false ""), (.mk "Fs_base" (.basic .uint64) false ""), (.mk "Gs_base" (.basic .uint64) false ""), (.mk "Ds" (.basic .uint64) false ""), (.mk "Es" (.basic .uint64) false ""), (.mk "Fs" (.basic .uint64) false ""), (.mk "Gs" (.basic .uint64) false "")] "struct{R15 uint64; R14 uint64; R13 uint64; R12 uint64; Rbp uint64; Rbx uint64; R11 uint64; R10 uint64; R9 uint64; R8 uint64; Rax uint64; Rcx uint64; Rdx uint64; Rsi uint64; Rdi uint64; Orig_rax uint64; Rip uint64; Cs uint64; Eflags uint64; Rsp uint64; Ss uint64; Fs_base uint64; Gs_base uint64; Ds uint64; Es uint64; Fs uint64; Gs uint64}") },
+  { pkg := "syscall", name := "mmapper", typeParams := [], underlying := (.struct [(.mk "Mutex" (.named "sync" "Mutex" []) true ""), (.mk "active" (.map (.pointer (.alias "" "byte" [] (.basic .uint8))) (.slice (.alias "" "byte" [] (.basic .uint8)))) false ""), (.mk "mmap" (.func [(.basic .uintptr), (.basic .uintptr), (.basic .int), (.basic .int), (.basic .int), (.basic .int64)] false [(.basic .uintptr), (.named "" "error" [])]) false ""), (.mk "munmap" (.func [(.basic .uintptr), (.basic .uintptr)] false [(.named "" "error" [])]) false "")] "struct{sync.Mutex; active map[*byte][]byte; mmap func(addr uintptr, length uintptr, prot int, flags int, fd int, offset int64) (uintptr, error); munmap func(addr uintptr, length uintptr) error}") },
+  { pkg := "syscall", name := "Stat_t", typeParams := [], underlying := (.struct [(.mk "Dev" (.basic .uint64) false ""), (.mk "Ino" (.basic .uint64) false ""), (.mk "Nlink" (.basic .uint64) false ""), (.mk "Mode" (.basic .uint32) false ""), (.mk "Uid" (.basic .uint32) false ""), (.mk "Gid" (.basic .uint32) false ""), (.mk "X__pad0" (.basic .int32) false ""), (.mk "Rdev" (.basic .uint64) false ""), (.mk "Size" (.basic .int64) false ""), (.mk "Blksize" (.basic .int64) false ""), (.mk "Blocks" (.basic .int64) false ""), (.mk "Atim" (.named "syscall" "Timespec" []) false ""), (.mk "Mtim" (.named "syscall" "Timespec" []) false ""), (.mk "Ctim" (.named "syscall" "Timespec" []) false ""), (.mk "X__unused" (.array 3 (.basic .int64)) false "")] "struct{Dev uint64; Ino uint64; Nlink uint64; Mode uint32; Uid uint32; Gid uint32; X__pad0 int32; Rdev uint64; Size int64; Blksize int64; Blocks int64; Atim syscall.Timespec; Mtim syscall.Timespec; Ctim syscall.Timespec; X__unused [3]int64}") },
+  { pkg := "syscall", name := "Time_t", typeParams := [], underlying := (.basic .int64) },
+  { pkg := "syscall", name := "Iovec", typeParams := [], underlying := (.struct [(.mk "Base" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Len" (.basic .uint64) false "")] "struct{Base *byte; Len uint64}") },
+  { pkg := "syscall", name := "Msghdr", typeParams := [], underlying := (.struct [(.mk "Name" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Namelen" (.basic .uint32) false ""), (.mk "Pad_cgo_0" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Iov" (.pointer (.named "syscall" "Iovec" [])) false ""), (.mk "Iovlen" (.basic .uint64) false ""), (.mk "Control" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Controllen" (.basic .uint64) false ""), (.mk "Flags" (.basic .int32) false ""), (.mk "Pad_cgo_1" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Name *byte; Namelen uint32; Pad_cgo_0 [4]byte; Iov *syscall.Iovec; Iovlen uint64; Control *byte; Controllen uint64; Flags int32; Pad_cgo_1 [4]byte}") },
+  { pkg := "syscall", name := "RawSockaddrInet4", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Port" (.basic .uint16) false ""), (.mk "Addr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Zero" (.array 8 (.basic .uint8)) false "")] "struct{Family uint16; Port uint16; Addr [4]byte; Zero [8]uint8}") },
+  { pkg := "syscall", name := "RawSockaddrInet6", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Port" (.basic .uint16) false ""), (.mk "Flowinfo" (.basic .uint32) false ""), (.mk "Addr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Scope_id" (.basic .uint32) false "")] "struct{Family uint16; Port uint16; Flowinfo uint32; Addr [16]byte; Scope_id uint32}") },
+  { pkg := "syscall", name := "RawSockaddrUnix", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Path" (.array 108 (.basic .int8)) false "")] "struct{Family uint16; Path [108]int8}") },
+  { pkg := "syscall", name := "Linger", typeParams := [], underlying := (.struct [(.mk "Onoff" (.basic .int32) false ""), (.mk "Linger" (.basic .int32) false "")] "struct{Onoff int32; Linger int32}") },
+  { pkg := "syscall", name := "_C_int", typeParams := [], underlying := (.basic .int32) },
+  { pkg := "syscall", name := "Timex", typeParams := [], underlying := (.struct [(.mk "Modes" (.basic .uint32) false ""), (.mk "Pad_cgo_0" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Offset" (.basic .int64) false ""), (.mk "Freq" (.basic .int64) false ""), (.mk "Maxerror" (.basic .int64) false ""), (.mk "Esterror" (.basic .int64) false ""), (.mk "Status" (.basic .int32) false ""), (.mk "Pad_cgo_1" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Constant" (.basic .int64) false ""), (.mk "Precision" (.basic .int64) false ""), (.mk "Tolerance" (.basic .int64) false ""), (.mk "Time" (.named "syscall" "Timeval" []) false ""), (.mk "Tick" (.basic .int64) false ""), (.mk "Ppsfreq" (.basic .int64) false ""), (.mk "Jitter" (.basic .int64) false ""), (.mk "Shift" (.basic .int32) false ""), (.mk "Pad_cgo_2" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Stabil" (.basic .int64) false ""), (.mk "Jitcnt" (.basic .int64) false ""), (.mk "Calcnt" (.basic .int64) false ""), (.mk "Errcnt" (.basic .int64) false ""), (.mk "Stbcnt" (.basic .int64) false ""), (.mk "Tai" (.basic .int32) false ""), (.mk "Pad_cgo_3" (.array 44 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Modes uint32; Pad_cgo_0 [4]byte; Offset int64; Freq int64; Maxerror int64; Esterror int64; Status int32; Pad_cgo_1 [4]byte; Constant int64; Precision int64; Tolerance int64; Time syscall.Timeval; Tick int64; Ppsfreq int64; Jitter int64; Shift int32; Pad_cgo_2 [4]byte; Stabil int64; Jitcnt int64; Calcnt int64; Errcnt int64; Stbcnt int64; Tai int32; Pad_cgo_3 [44]byte}") },
+  { pkg := "syscall", name := "EpollEvent", typeParams := [], underlying := (.struct [(.mk "Events" (.basic .uint32) false ""), (.mk "Fd" (.basic .int32) false ""), (.mk "Pad" (.basic .int32) false "")] "struct{Events uint32; Fd int32; Pad int32}") },
+  { pkg := "syscall", name := "Sysinfo_t", typeParams := [], underlying := (.struct [(.mk "Uptime" (.basic .int64) false ""), (.mk "Loads" (.array 3 (.basic .uint64)) false ""), (.mk "Totalram" (.basic .uint64) false ""), (.mk "Freeram" (.basic .uint64) false ""), (.mk "Sharedram" (.basic .uint64) false ""), (.mk "Bufferram" (.basic .uint64) false ""), (.mk "Totalswap" (.basic .uint64) false ""), (.mk "Freeswap" (.basic .uint64) false ""), (.mk "Procs" (.basic .uint16) false ""), (.mk "Pad" (.basic .uint16) false ""), (.mk "Pad_cgo_0" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Totalhigh" (.basic .uint64) false ""), (.mk "Freehigh" (.basic .uint64) false ""), (.mk "Unit" (.basic .uint32) false ""), (.mk "X_f" (.array 0 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Pad_cgo_1" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Uptime int64; Loads [3]uint64; Totalram uint64; Freeram uint64; Sharedram uint64; Bufferram uint64; Totalswap uint64; Freeswap uint64; Procs uint16; Pad uint16; Pad_cgo_0 [4]byte; Totalhigh uint64; Freehigh uint64; Unit uint32; X_f [0]byte; Pad_cgo_1 [4]byte}") },
+  { pkg := "syscall", name := "Tms", typeParams := [], underlying := (.struct [(.mk "Utime" (.basic .int64) false ""), (.mk "Stime" (.basic .int64) false ""), (.mk "Cutime" (.basic .int64) false ""), (.mk "Cstime" (.basic .int64) false "")] "struct{Utime int64; Stime int64; Cutime int64; Cstime int64}") },
+  { pkg := "syscall", name := "Utsname", typeParams := [], underlying := (.struct [(.mk "Sysname" (.array 65 (.basic .int8)) false ""), (.mk "Nodename" (.array 65 (.basic .int8)) false ""), (.mk "Release" (.array 65 (.basic .int8)) false ""), (.mk "Version" (.array 65 (.basic .int8)) false ""), (.mk "Machine" (.array 65 (.basic .int8)) false ""), (.mk "Domainname" (.array 65 (.basic .int8)) false "")] "struct{Sysname [65]int8; Nodename [65]int8; Release [65]int8; Version [65]int8; Machine [65]int8; Domainname [65]int8}") },
+  { pkg := "syscall", name := "Statfs_t", typeParams := [], underlying := (.struct [(.mk "Type" (.basic .int64) false ""), (.mk "Bsize" (.basic .int64) false ""), (.mk "Blocks" (.basic .uint64) false ""), (.mk "Bfree" (.basic .uint64) false ""), (.mk "Bavail" (.basic .uint64) false ""), (.mk "Files" (.basic .uint64) false ""), (.mk "Ffree" (.basic .uint64) false ""), (.mk "Fsid" (.named "syscall" "Fsid" []) false ""), (.mk "Namelen" (.basic .int64) false ""), (.mk "Frsize" (.basic .int64) false ""), (.mk "Flags" (.basic .int64) false ""), (.mk "Spare" (.array 4 (.basic .int64)) false "")] "struct{Type int64; Bsize int64; Blocks uint64; Bfree uint64; Bavail uint64; Files uint64; Ffree uint64; Fsid syscall.Fsid; Namelen int64; Frsize int64; Flags int64; Spare [4]int64}") },
+  { pkg := "syscall", name := "FdSet", typeParams := [], underlying := (.struct [(.mk "Bits" (.array 16 (.basic .int64)) false "")] "struct{Bits [16]int64}") },
+  { pkg := "syscall", name := "Ustat_t", typeParams := [], underlying := (.struct [(.mk "Tfree" (.basic .int32) false ""), (.mk "Pad_cgo_0" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Tinode" (.basic .uint64) false ""), (.mk "Fname" (.array 6 (.basic .int8)) false ""), (.mk "Fpack" (.array 6 (.basic .int8)) false ""), (.mk "Pad_cgo_1" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Tfree int32; Pad_cgo_0 [4]byte; Tinode uint64; Fname [6]int8; Fpack [6]int8; Pad_cgo_1 [4]byte}") },
+  { pkg := "syscall", name := "_Gid_t", typeParams := [], underlying := (.basic .uint32) },
+  { pkg := "syscall", name := "Utimbuf", typeParams := [], underlying := (.struct [(.mk "Actime" (.basic .int64) false ""), (.mk "Modtime" (.basic .int64) false "")] "struct{Actime int64; Modtime int64}") },
+  { pkg := "syscall", name := "Fsid", typeParams := [], underlying := (.struct [(.mk "X__val" (.array 2 (.basic .int32)) false "")] "struct{X__val [2]int32}") },
+  { pkg := "syscall", name := "RawSockaddr", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Data" (.array 14 (.basic .int8)) false "")] "struct{Family uint16; Data [14]int8}") },
+  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")] "struct{_ sync/atomic.noCopy; v int32}") },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "envs", ty := (.slice (.basic .string)), blankName := "_@env_unix.go:26" }], rhs := (.call (.ident "runtime_envs" (.func "syscall" []) { ty := (.func [] false [(.slice (.basic .string))]), mode := .value }) [] false { ty := (.slice (.basic .string)), mode := .value }) }, { lhs := [{ name := "copyenv", ty := (.func [] false []), blankName := "_@env_unix.go:31" }], rhs := (.call (.selector (.ident "sync" (.pkgName "sync") { ty := (.unsupported "invalid type"), mode := .novalue }) "OnceFunc" (.func "sync" []) { ty := (.func [(.func [] false [])] false [(.func [] false [])]), mode := .value }) [(.funcLit [] [] [
+(.assign [(.ident "env" (.pkgVar "syscall") { ty := (.map (.basic .string) (.basic .int)), mode := .variable })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.map (.basic .string) (.basic .int))] false [(.map (.basic .string) (.basic .int))]), mode := .builtin }) [(.typeExpr { ty := (.map (.basic .string) (.basic .int)), mode := .typexpr })] false { ty := (.map (.basic .string) (.basic .int)), mode := .value })]),
+(.range (some (.ident "i" (.localVar true 14) { ty := (.basic .int), mode := .novalue })) (some (.ident "s" (.localVar true 15) { ty := (.basic .string), mode := .novalue })) true (.ident "envs" (.pkgVar "syscall") { ty := (.slice (.basic .string)), mode := .variable }) [
+(.forS (some (.define [(.ident "j" (.localVar true 16) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "j" (.localVar false 16) { ty := (.basic .int), mode := .variable }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 15) { ty := (.basic .string), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "j" (.localVar false 16) { ty := (.basic .int), mode := .variable }) true)) [
+(.ifS none (.binary .eql (.index (.ident "s" (.localVar false 15) { ty := (.basic .string), mode := .variable }) (.ident "j" (.localVar false 16) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (61)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.define [(.ident "key" (.localVar true 17) { ty := (.basic .string), mode := .novalue })] [(.slice (.ident "s" (.localVar false 15) { ty := (.basic .string), mode := .variable }) none (some (.ident "j" (.localVar false 16) { ty := (.basic .int), mode := .variable })) none { ty := (.basic .string), mode := .value })]),
+(.ifS (some (.define [(.ident "_" (.localVar true 18) { ty := (.basic .int), mode := .novalue }), (.ident "ok" (.localVar true 19) { ty := (.basic .bool), mode := .novalue })] [(.index (.ident "env" (.pkgVar "syscall") { ty := (.map (.basic .string) (.basic .int)), mode := .variable }) (.ident "key" (.localVar false 17) { ty := (.basic .string), mode := .variable }) { ty := (.tuple [(.basic .int), (.basic .bool)]), mode := .mapindex })])) (.unary .not (.ident "ok" (.localVar false 19) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.assign [(.index (.ident "env" (.pkgVar "syscall") { ty := (.map (.basic .string) (.basic .int)), mode := .variable }) (.ident "key" (.localVar false 17) { ty := (.basic .string), mode := .variable }) { ty := (.basic .int), mode := .mapindex })] [(.ident "i" (.localVar false 14) { ty := (.basic .int), mode := .variable })])] (some (.block [
+(.assign [(.index (.ident "envs" (.pkgVar "syscall") { ty := (.slice (.basic .string)), mode := .variable }) (.ident "i" (.localVar false 14) { ty := (.basic .int), mode := .variable }) { ty := (.basic .string), mode := .variable })] [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) })])]))),
+.brk] none)])])] { ty := (.func [] false []), mode := .value })] false { ty := (.func [] false []), mode := .value }) }, { lhs := [{ name := "none", ty := (.array 5 (.alias "" "byte" [] (.basic .uint8))), blankName := "_@exec_linux.go:116" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (110)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (111)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (110)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (101)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (0)) }))] { ty := (.array 5 (.alias "" "byte" [] (.basic .uint8))), mode := .value }) }, { lhs := [{ name := "slash", ty := (.array 2 (.alias "" "byte" [] (.basic .uint8))), blankName := "_@exec_linux.go:117" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (47)) })), (.val (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (0)) }))] { ty := (.array 2 (.alias "" "byte" [] (.basic .uint8))), mode := .value }) }, { lhs := [{ name := "forceClone3", ty := (.basic .bool), blankName := "_@exec_linux.go:119" }], rhs := (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }) }, { lhs := [{ name := "fcntl64Syscall", ty := (.basic .uintptr), blankName := "_@flock_linux.go:11" }], rhs := (.ident "SYS_FCNTL" (.const "syscall" (.basic .untypedInt) (.int (72))) { ty := (.basic .uintptr), mode := .constant, val := some (.int (72)) }) }, { lhs := [{ name := "pageBufPool", ty := (.pointer (.named "sync" "Pool" [])), blankName := "_@netlink_linux.go:53" }], rhs := (.unary .addr (.compositeLit true [(.kv (.ident "New" .field { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .novalue }) (.funcLit [] [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }] [
+(.define [(.ident "b" (.localVar true 20) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }), (.call (.ident "Getpagesize" (.func "syscall" []) { ty := (.func [] false [(.basic .int)]), mode := .value }) [] false { ty := (.basic .int), mode := .value })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.ret [(.unary .addr (.ident "b" (.localVar false 20) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) { ty := (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))), mode := .value })])] { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .value }))] { ty := (.named "sync" "Pool" []), mode := .value }) { ty := (.pointer (.named "sync" "Pool" [])), mode := .value }) }, { lhs := [{ name := "Stdin", ty := (.basic .int), blankName := "_@syscall_unix.go:23" }], rhs := (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) }, { lhs := [{ name := "Stdout", ty := (.basic .int), blankName := "_@syscall_unix.go:24" }], rhs := (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) }, { lhs := [{ name := "Stderr", ty := (.basic .int), blankName := "_@syscall_unix.go:25" }], rhs := (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) }, { lhs := [{ name := "errEAGAIN", ty := (.named "" "error" []), blankName := "_@syscall_unix.go:145" }], rhs := (.ident "EAGAIN" (.const "syscall" (.named "syscall" "Errno" []) (.int (11))) { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (11)) }) }, { lhs := [{ name := "errEINVAL", ty := (.named "" "error" []), blankName := "_@syscall_unix.go:146" }], rhs := (.ident "EINVAL" (.const "syscall" (.named "syscall" "Errno" []) (.int (22))) { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (22)) }) }, { lhs := [{ name := "errENOENT", ty := (.named "" "error" []), blankName := "_@syscall_unix.go:147" }], rhs := (.ident "ENOENT" (.const "syscall" (.named "syscall" "Errno" []) (.int (2))) { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (2)) }) }, { lhs := [{ name := "mapper", ty := (.pointer (.named "syscall" "mmapper" [])), blankName := "_@syscall_linux.go:1272" }], rhs := (.unary .addr (.compositeLit true [(.kv (.ident "active" .field { ty := (.map (.pointer (.alias "" "byte" [] (.basic .uint8))) (.slice (.alias "" "byte" [] (.basic .uint8)))), mode := .novalue }) (.call (.ident "make" (.builtin "make") { ty := (.func [(.map (.pointer (.alias "" "byte" [] (.basic .uint8))) (.slice (.alias "" "byte" [] (.basic .uint8))))] false [(.map (.pointer (.alias "" "byte" [] (.basic .uint8))) (.slice (.alias "" "byte" [] (.basic .uint8))))]), mode := .builtin }) [(.typeExpr { ty := (.map (.pointer (.alias "" "byte" [] (.basic .uint8))) (.slice (.alias "" "byte" [] (.basic .uint8)))), mode := .typexpr })] false { ty := (.map (.pointer (.alias "" "byte" [] (.basic .uint8))) (.slice (.alias "" "byte" [] (.basic .uint8)))), mode := .value })), (.kv (.ident "mmap" .field { ty := (.func [(.basic .uintptr), (.basic .uintptr), (.basic .int), (.basic .int), (.basic .int), (.basic .int64)] false [(.basic .uintptr), (.named "" "error" [])]), mode := .novalue }) (.ident "mmap" (.func "syscall" []) { ty := (.func [(.basic .uintptr), (.basic .uintptr), (.basic .int), (.basic .int), (.basic .int), (.basic .int64)] false [(.basic .uintptr), (.named "" "error" [])]), mode := .value })), (.kv (.ident "munmap" .field { ty := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.named "" "error" [])]), mode := .novalue }) (.ident "munmap" (.func "syscall" []) { ty := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.named "" "error" [])]), mode := .value }))] { ty := (.named "syscall" "mmapper" []), mode := .value }) { ty := (.pointer (.named "syscall" "mmapper" [])), mode := .value }) }, { lhs := [{ name := "errors", ty := (.array 133 (.basic .string)), blankName := "_@zerrors_linux_amd64.go:1357" }], rhs := (.compositeLit true [(.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 112, 101, 114, 97, 116, 105, 111, 110, 32, 110, 111, 116, 32, 112, 101, 114, 109, 105, 116, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 115, 117, 99, 104, 32, 102, 105, 108, 101, 32, 111, 114, 32, 100, 105, 114, 101, 99, 116, 111, 114, 121]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (3)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 115, 117, 99, 104, 32, 112, 114, 111, 99, 101, 115, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (4)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 116, 101, 114, 114, 117, 112, 116, 101, 100, 32, 115, 121, 115, 116, 101, 109, 32, 99, 97, 108, 108]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (5)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 112, 117, 116, 47, 111, 117, 116, 112, 117, 116, 32, 101, 114, 114, 111, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (6)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 115, 117, 99, 104, 32, 100, 101, 118, 105, 99, 101, 32, 111, 114, 32, 97, 100, 100, 114, 101, 115, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (7)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 114, 103, 117, 109, 101, 110, 116, 32, 108, 105, 115, 116, 32, 116, 111, 111, 32, 108, 111, 110, 103]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (8)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [101, 120, 101, 99, 32, 102, 111, 114, 109, 97, 116, 32, 101, 114, 114, 111, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (9)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 97, 100, 32, 102, 105, 108, 101, 32, 100, 101, 115, 99, 114, 105, 112, 116, 111, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (10)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 99, 104, 105, 108, 100, 32, 112, 114, 111, 99, 101, 115, 115, 101, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (11)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 115, 111, 117, 114, 99, 101, 32, 116, 101, 109, 112, 111, 114, 97, 114, 105, 108, 121, 32, 117, 110, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (12)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 97, 108, 108, 111, 99, 97, 116, 101, 32, 109, 101, 109, 111, 114, 121]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (13)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 101, 114, 109, 105, 115, 115, 105, 111, 110, 32, 100, 101, 110, 105, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (14)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 97, 100, 32, 97, 100, 100, 114, 101, 115, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (15)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 108, 111, 99, 107, 32, 100, 101, 118, 105, 99, 101, 32, 114, 101, 113, 117, 105, 114, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (16)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 101, 118, 105, 99, 101, 32, 111, 114, 32, 114, 101, 115, 111, 117, 114, 99, 101, 32, 98, 117, 115, 121]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (17)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 108, 101, 32, 101, 120, 105, 115, 116, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (18)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 118, 97, 108, 105, 100, 32, 99, 114, 111, 115, 115, 45, 100, 101, 118, 105, 99, 101, 32, 108, 105, 110, 107]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (19)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 115, 117, 99, 104, 32, 100, 101, 118, 105, 99, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (20)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 116, 32, 97, 32, 100, 105, 114, 101, 99, 116, 111, 114, 121]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (21)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 115, 32, 97, 32, 100, 105, 114, 101, 99, 116, 111, 114, 121]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (22)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 118, 97, 108, 105, 100, 32, 97, 114, 103, 117, 109, 101, 110, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (23)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 111, 111, 32, 109, 97, 110, 121, 32, 111, 112, 101, 110, 32, 102, 105, 108, 101, 115, 32, 105, 110, 32, 115, 121, 115, 116, 101, 109]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (24)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 111, 111, 32, 109, 97, 110, 121, 32, 111, 112, 101, 110, 32, 102, 105, 108, 101, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (25)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 97, 112, 112, 114, 111, 112, 114, 105, 97, 116, 101, 32, 105, 111, 99, 116, 108, 32, 102, 111, 114, 32, 100, 101, 118, 105, 99, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (26)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 101, 120, 116, 32, 102, 105, 108, 101, 32, 98, 117, 115, 121]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (27)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 108, 101, 32, 116, 111, 111, 32, 108, 97, 114, 103, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (28)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 115, 112, 97, 99, 101, 32, 108, 101, 102, 116, 32, 111, 110, 32, 100, 101, 118, 105, 99, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (29)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 108, 108, 101, 103, 97, 108, 32, 115, 101, 101, 107]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (30)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 97, 100, 45, 111, 110, 108, 121, 32, 102, 105, 108, 101, 32, 115, 121, 115, 116, 101, 109]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (31)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 111, 111, 32, 109, 97, 110, 121, 32, 108, 105, 110, 107, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (32)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 114, 111, 107, 101, 110, 32, 112, 105, 112, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (33)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 117, 109, 101, 114, 105, 99, 97, 108, 32, 97, 114, 103, 117, 109, 101, 110, 116, 32, 111, 117, 116, 32, 111, 102, 32, 100, 111, 109, 97, 105, 110]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (34)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 117, 109, 101, 114, 105, 99, 97, 108, 32, 114, 101, 115, 117, 108, 116, 32, 111, 117, 116, 32, 111, 102, 32, 114, 97, 110, 103, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (35)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 115, 111, 117, 114, 99, 101, 32, 100, 101, 97, 100, 108, 111, 99, 107, 32, 97, 118, 111, 105, 100, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (36)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 108, 101, 32, 110, 97, 109, 101, 32, 116, 111, 111, 32, 108, 111, 110, 103]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (37)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 108, 111, 99, 107, 115, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (38)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 117, 110, 99, 116, 105, 111, 110, 32, 110, 111, 116, 32, 105, 109, 112, 108, 101, 109, 101, 110, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (39)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 105, 114, 101, 99, 116, 111, 114, 121, 32, 110, 111, 116, 32, 101, 109, 112, 116, 121]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (40)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 111, 111, 32, 109, 97, 110, 121, 32, 108, 101, 118, 101, 108, 115, 32, 111, 102, 32, 115, 121, 109, 98, 111, 108, 105, 99, 32, 108, 105, 110, 107, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (42)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 109, 101, 115, 115, 97, 103, 101, 32, 111, 102, 32, 100, 101, 115, 105, 114, 101, 100, 32, 116, 121, 112, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (43)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 100, 101, 110, 116, 105, 102, 105, 101, 114, 32, 114, 101, 109, 111, 118, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (44)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 104, 97, 110, 110, 101, 108, 32, 110, 117, 109, 98, 101, 114, 32, 111, 117, 116, 32, 111, 102, 32, 114, 97, 110, 103, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (45)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108, 101, 118, 101, 108, 32, 50, 32, 110, 111, 116, 32, 115, 121, 110, 99, 104, 114, 111, 110, 105, 122, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (46)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108, 101, 118, 101, 108, 32, 51, 32, 104, 97, 108, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (47)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108, 101, 118, 101, 108, 32, 51, 32, 114, 101, 115, 101, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (48)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108, 105, 110, 107, 32, 110, 117, 109, 98, 101, 114, 32, 111, 117, 116, 32, 111, 102, 32, 114, 97, 110, 103, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (49)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 114, 111, 116, 111, 99, 111, 108, 32, 100, 114, 105, 118, 101, 114, 32, 110, 111, 116, 32, 97, 116, 116, 97, 99, 104, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (50)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 67, 83, 73, 32, 115, 116, 114, 117, 99, 116, 117, 114, 101, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (51)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108, 101, 118, 101, 108, 32, 50, 32, 104, 97, 108, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (52)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 118, 97, 108, 105, 100, 32, 101, 120, 99, 104, 97, 110, 103, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (53)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 118, 97, 108, 105, 100, 32, 114, 101, 113, 117, 101, 115, 116, 32, 100, 101, 115, 99, 114, 105, 112, 116, 111, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (54)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [101, 120, 99, 104, 97, 110, 103, 101, 32, 102, 117, 108, 108]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (55)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 97, 110, 111, 100, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (56)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 118, 97, 108, 105, 100, 32, 114, 101, 113, 117, 101, 115, 116, 32, 99, 111, 100, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (57)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 118, 97, 108, 105, 100, 32, 115, 108, 111, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (59)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 97, 100, 32, 102, 111, 110, 116, 32, 102, 105, 108, 101, 32, 102, 111, 114, 109, 97, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (60)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 101, 118, 105, 99, 101, 32, 110, 111, 116, 32, 97, 32, 115, 116, 114, 101, 97, 109]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (61)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 100, 97, 116, 97, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (62)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 105, 109, 101, 114, 32, 101, 120, 112, 105, 114, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (63)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 117, 116, 32, 111, 102, 32, 115, 116, 114, 101, 97, 109, 115, 32, 114, 101, 115, 111, 117, 114, 99, 101, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [109, 97, 99, 104, 105, 110, 101, 32, 105, 115, 32, 110, 111, 116, 32, 111, 110, 32, 116, 104, 101, 32, 110, 101, 116, 119, 111, 114, 107]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (65)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 97, 99, 107, 97, 103, 101, 32, 110, 111, 116, 32, 105, 110, 115, 116, 97, 108, 108, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (66)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 98, 106, 101, 99, 116, 32, 105, 115, 32, 114, 101, 109, 111, 116, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (67)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [108, 105, 110, 107, 32, 104, 97, 115, 32, 98, 101, 101, 110, 32, 115, 101, 118, 101, 114, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (68)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 100, 118, 101, 114, 116, 105, 115, 101, 32, 101, 114, 114, 111, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (69)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 114, 109, 111, 117, 110, 116, 32, 101, 114, 114, 111, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (70)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 109, 109, 117, 110, 105, 99, 97, 116, 105, 111, 110, 32, 101, 114, 114, 111, 114, 32, 111, 110, 32, 115, 101, 110, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (71)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 114, 111, 116, 111, 99, 111, 108, 32, 101, 114, 114, 111, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (72)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [109, 117, 108, 116, 105, 104, 111, 112, 32, 97, 116, 116, 101, 109, 112, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (73)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [82, 70, 83, 32, 115, 112, 101, 99, 105, 102, 105, 99, 32, 101, 114, 114, 111, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (74)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 97, 100, 32, 109, 101, 115, 115, 97, 103, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (75)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [118, 97, 108, 117, 101, 32, 116, 111, 111, 32, 108, 97, 114, 103, 101, 32, 102, 111, 114, 32, 100, 101, 102, 105, 110, 101, 100, 32, 100, 97, 116, 97, 32, 116, 121, 112, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (76)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 97, 109, 101, 32, 110, 111, 116, 32, 117, 110, 105, 113, 117, 101, 32, 111, 110, 32, 110, 101, 116, 119, 111, 114, 107]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (77)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 108, 101, 32, 100, 101, 115, 99, 114, 105, 112, 116, 111, 114, 32, 105, 110, 32, 98, 97, 100, 32, 115, 116, 97, 116, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (78)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 109, 111, 116, 101, 32, 97, 100, 100, 114, 101, 115, 115, 32, 99, 104, 97, 110, 103, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (79)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 32, 110, 111, 116, 32, 97, 99, 99, 101, 115, 115, 32, 97, 32, 110, 101, 101, 100, 101, 100, 32, 115, 104, 97, 114, 101, 100, 32, 108, 105, 98, 114, 97, 114, 121]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (80)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 99, 99, 101, 115, 115, 105, 110, 103, 32, 97, 32, 99, 111, 114, 114, 117, 112, 116, 101, 100, 32, 115, 104, 97, 114, 101, 100, 32, 108, 105, 98, 114, 97, 114, 121]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (81)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [46, 108, 105, 98, 32, 115, 101, 99, 116, 105, 111, 110, 32, 105, 110, 32, 97, 46, 111, 117, 116, 32, 99, 111, 114, 114, 117, 112, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (82)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 116, 116, 101, 109, 112, 116, 105, 110, 103, 32, 116, 111, 32, 108, 105, 110, 107, 32, 105, 110, 32, 116, 111, 111, 32, 109, 97, 110, 121, 32, 115, 104, 97, 114, 101, 100, 32, 108, 105, 98, 114, 97, 114, 105, 101, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (83)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 101, 120, 101, 99, 32, 97, 32, 115, 104, 97, 114, 101, 100, 32, 108, 105, 98, 114, 97, 114, 121, 32, 100, 105, 114, 101, 99, 116, 108, 121]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (84)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 118, 97, 108, 105, 100, 32, 111, 114, 32, 105, 110, 99, 111, 109, 112, 108, 101, 116, 101, 32, 109, 117, 108, 116, 105, 98, 121, 116, 101, 32, 111, 114, 32, 119, 105, 100, 101, 32, 99, 104, 97, 114, 97, 99, 116, 101, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (85)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 116, 101, 114, 114, 117, 112, 116, 101, 100, 32, 115, 121, 115, 116, 101, 109, 32, 99, 97, 108, 108, 32, 115, 104, 111, 117, 108, 100, 32, 98, 101, 32, 114, 101, 115, 116, 97, 114, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (86)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 114, 101, 97, 109, 115, 32, 112, 105, 112, 101, 32, 101, 114, 114, 111, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (87)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 111, 111, 32, 109, 97, 110, 121, 32, 117, 115, 101, 114, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (88)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 111, 99, 107, 101, 116, 32, 111, 112, 101, 114, 97, 116, 105, 111, 110, 32, 111, 110, 32, 110, 111, 110, 45, 115, 111, 99, 107, 101, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (89)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 101, 115, 116, 105, 110, 97, 116, 105, 111, 110, 32, 97, 100, 100, 114, 101, 115, 115, 32, 114, 101, 113, 117, 105, 114, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (90)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [109, 101, 115, 115, 97, 103, 101, 32, 116, 111, 111, 32, 108, 111, 110, 103]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (91)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 114, 111, 116, 111, 99, 111, 108, 32, 119, 114, 111, 110, 103, 32, 116, 121, 112, 101, 32, 102, 111, 114, 32, 115, 111, 99, 107, 101, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (92)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 114, 111, 116, 111, 99, 111, 108, 32, 110, 111, 116, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (93)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 114, 111, 116, 111, 99, 111, 108, 32, 110, 111, 116, 32, 115, 117, 112, 112, 111, 114, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (94)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 111, 99, 107, 101, 116, 32, 116, 121, 112, 101, 32, 110, 111, 116, 32, 115, 117, 112, 112, 111, 114, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (95)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 112, 101, 114, 97, 116, 105, 111, 110, 32, 110, 111, 116, 32, 115, 117, 112, 112, 111, 114, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (96)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 114, 111, 116, 111, 99, 111, 108, 32, 102, 97, 109, 105, 108, 121, 32, 110, 111, 116, 32, 115, 117, 112, 112, 111, 114, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (97)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 100, 100, 114, 101, 115, 115, 32, 102, 97, 109, 105, 108, 121, 32, 110, 111, 116, 32, 115, 117, 112, 112, 111, 114, 116, 101, 100, 32, 98, 121, 32, 112, 114, 111, 116, 111, 99, 111, 108]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (98)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 100, 100, 114, 101, 115, 115, 32, 97, 108, 114, 101, 97, 100, 121, 32, 105, 110, 32, 117, 115, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (99)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 97, 115, 115, 105, 103, 110, 32, 114, 101, 113, 117, 101, 115, 116, 101, 100, 32, 97, 100, 100, 114, 101, 115, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (100)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 101, 116, 119, 111, 114, 107, 32, 105, 115, 32, 100, 111, 119, 110]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (101)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 101, 116, 119, 111, 114, 107, 32, 105, 115, 32, 117, 110, 114, 101, 97, 99, 104, 97, 98, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (102)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 101, 116, 119, 111, 114, 107, 32, 100, 114, 111, 112, 112, 101, 100, 32, 99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 32, 111, 110, 32, 114, 101, 115, 101, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (103)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 111, 102, 116, 119, 97, 114, 101, 32, 99, 97, 117, 115, 101, 100, 32, 99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 32, 97, 98, 111, 114, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (104)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 32, 114, 101, 115, 101, 116, 32, 98, 121, 32, 112, 101, 101, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (105)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 98, 117, 102, 102, 101, 114, 32, 115, 112, 97, 99, 101, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (106)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 114, 97, 110, 115, 112, 111, 114, 116, 32, 101, 110, 100, 112, 111, 105, 110, 116, 32, 105, 115, 32, 97, 108, 114, 101, 97, 100, 121, 32, 99, 111, 110, 110, 101, 99, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (107)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 114, 97, 110, 115, 112, 111, 114, 116, 32, 101, 110, 100, 112, 111, 105, 110, 116, 32, 105, 115, 32, 110, 111, 116, 32, 99, 111, 110, 110, 101, 99, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (108)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 97, 110, 110, 111, 116, 32, 115, 101, 110, 100, 32, 97, 102, 116, 101, 114, 32, 116, 114, 97, 110, 115, 112, 111, 114, 116, 32, 101, 110, 100, 112, 111, 105, 110, 116, 32, 115, 104, 117, 116, 100, 111, 119, 110]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (109)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 111, 111, 32, 109, 97, 110, 121, 32, 114, 101, 102, 101, 114, 101, 110, 99, 101, 115, 58, 32, 99, 97, 110, 110, 111, 116, 32, 115, 112, 108, 105, 99, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (110)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 32, 116, 105, 109, 101, 100, 32, 111, 117, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (111)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 32, 114, 101, 102, 117, 115, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (112)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [104, 111, 115, 116, 32, 105, 115, 32, 100, 111, 119, 110]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (113)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 114, 111, 117, 116, 101, 32, 116, 111, 32, 104, 111, 115, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (114)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 112, 101, 114, 97, 116, 105, 111, 110, 32, 97, 108, 114, 101, 97, 100, 121, 32, 105, 110, 32, 112, 114, 111, 103, 114, 101, 115, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (115)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 112, 101, 114, 97, 116, 105, 111, 110, 32, 110, 111, 119, 32, 105, 110, 32, 112, 114, 111, 103, 114, 101, 115, 115]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (116)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 97, 108, 101, 32, 102, 105, 108, 101, 32, 104, 97, 110, 100, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (117)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 114, 117, 99, 116, 117, 114, 101, 32, 110, 101, 101, 100, 115, 32, 99, 108, 101, 97, 110, 105, 110, 103]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (118)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 116, 32, 97, 32, 88, 69, 78, 73, 88, 32, 110, 97, 109, 101, 100, 32, 116, 121, 112, 101, 32, 102, 105, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (119)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 88, 69, 78, 73, 88, 32, 115, 101, 109, 97, 112, 104, 111, 114, 101, 115, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (120)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 115, 32, 97, 32, 110, 97, 109, 101, 100, 32, 116, 121, 112, 101, 32, 102, 105, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (121)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 109, 111, 116, 101, 32, 73, 47, 79, 32, 101, 114, 114, 111, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (122)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 105, 115, 107, 32, 113, 117, 111, 116, 97, 32, 101, 120, 99, 101, 101, 100, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (123)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 32, 109, 101, 100, 105, 117, 109, 32, 102, 111, 117, 110, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (124)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [119, 114, 111, 110, 103, 32, 109, 101, 100, 105, 117, 109, 32, 116, 121, 112, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (125)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 112, 101, 114, 97, 116, 105, 111, 110, 32, 99, 97, 110, 99, 101, 108, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (126)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 101, 113, 117, 105, 114, 101, 100, 32, 107, 101, 121, 32, 110, 111, 116, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (127)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [107, 101, 121, 32, 104, 97, 115, 32, 101, 120, 112, 105, 114, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (128)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [107, 101, 121, 32, 104, 97, 115, 32, 98, 101, 101, 110, 32, 114, 101, 118, 111, 107, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (129)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [107, 101, 121, 32, 119, 97, 115, 32, 114, 101, 106, 101, 99, 116, 101, 100, 32, 98, 121, 32, 115, 101, 114, 118, 105, 99, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (130)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 119, 110, 101, 114, 32, 100, 105, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (131)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 97, 116, 101, 32, 110, 111, 116, 32, 114, 101, 99, 111, 118, 101, 114, 97, 98, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (132)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 112, 101, 114, 97, 116, 105, 111, 110, 32, 110, 111, 116, 32, 112, 111, 115, 115, 105, 98, 108, 101, 32, 100, 117, 101, 32, 116, 111, 32, 82, 70, 45, 107, 105, 108, 108]) }))] { ty := (.array 133 (.basic .string)), mode := .value }) }, { lhs := [{ name := "signals", ty := (.array 32 (.basic .string)), blankName := "_@zerrors_linux_amd64.go:1491" }], rhs := (.compositeLit true [(.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [104, 97, 110, 103, 117, 112]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 116, 101, 114, 114, 117, 112, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (3)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [113, 117, 105, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (4)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 108, 108, 101, 103, 97, 108, 32, 105, 110, 115, 116, 114, 117, 99, 116, 105, 111, 110]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (5)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 114, 97, 99, 101, 47, 98, 114, 101, 97, 107, 112, 111, 105, 110, 116, 32, 116, 114, 97, 112]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (6)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 98, 111, 114, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (7)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 117, 115, 32, 101, 114, 114, 111, 114]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (8)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 108, 111, 97, 116, 105, 110, 103, 32, 112, 111, 105, 110, 116, 32, 101, 120, 99, 101, 112, 116, 105, 111, 110]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (9)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [107, 105, 108, 108, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (10)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 115, 101, 114, 32, 100, 101, 102, 105, 110, 101, 100, 32, 115, 105, 103, 110, 97, 108, 32, 49]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (11)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 101, 103, 109, 101, 110, 116, 97, 116, 105, 111, 110, 32, 102, 97, 117, 108, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (12)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 115, 101, 114, 32, 100, 101, 102, 105, 110, 101, 100, 32, 115, 105, 103, 110, 97, 108, 32, 50]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (13)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 114, 111, 107, 101, 110, 32, 112, 105, 112, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (14)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 108, 97, 114, 109, 32, 99, 108, 111, 99, 107]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (15)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 101, 114, 109, 105, 110, 97, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (16)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 97, 99, 107, 32, 102, 97, 117, 108, 116]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (17)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 104, 105, 108, 100, 32, 101, 120, 105, 116, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (18)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 110, 116, 105, 110, 117, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (19)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 111, 112, 112, 101, 100, 32, 40, 115, 105, 103, 110, 97, 108, 41]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (20)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 111, 112, 112, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (21)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 111, 112, 112, 101, 100, 32, 40, 116, 116, 121, 32, 105, 110, 112, 117, 116, 41]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (22)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 111, 112, 112, 101, 100, 32, 40, 116, 116, 121, 32, 111, 117, 116, 112, 117, 116, 41]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (23)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 114, 103, 101, 110, 116, 32, 73, 47, 79, 32, 99, 111, 110, 100, 105, 116, 105, 111, 110]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (24)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [67, 80, 85, 32, 116, 105, 109, 101, 32, 108, 105, 109, 105, 116, 32, 101, 120, 99, 101, 101, 100, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (25)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 108, 101, 32, 115, 105, 122, 101, 32, 108, 105, 109, 105, 116, 32, 101, 120, 99, 101, 101, 100, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (26)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [118, 105, 114, 116, 117, 97, 108, 32, 116, 105, 109, 101, 114, 32, 101, 120, 112, 105, 114, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (27)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 114, 111, 102, 105, 108, 105, 110, 103, 32, 116, 105, 109, 101, 114, 32, 101, 120, 112, 105, 114, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (28)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [119, 105, 110, 100, 111, 119, 32, 99, 104, 97, 110, 103, 101, 100]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (29)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [73, 47, 79, 32, 112, 111, 115, 115, 105, 98, 108, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (30)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 111, 119, 101, 114, 32, 102, 97, 105, 108, 117, 114, 101]) })), (.kv (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (31)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 97, 100, 32, 115, 121, 115, 116, 101, 109, 32, 99, 97, 108, 108]) }))] { ty := (.array 32 (.basic .string)), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["!*", "envs", "env", "copyenv", "none", "slash", "forceClone3", "fcntl64Syscall", "pageBufPool", "mapper", "Stdin", "Stdout", "Stderr", "errEAGAIN", "errEINVAL", "errENOENT", "errors", "signals", "_", "init.0", "origRlimitNofile", "Getrlimit", "setrlimit", "adjustFileLimit", "errnoErr", "SYS_FCNTL", "EAGAIN", "EINVAL", "ENOENT", "RLIMIT_NOFILE", "prlimit1", "Getenv"], imports := ["!*", "sync", "sync/atomic", "internal/gomodel"], trusted := ["runtime_envs", "Exit", "envGet"], skip := [], extraTranslated := ["SysProcIDMap", "SysProcAttr", "capHeader", "capData", "caps", "cloneArgs", "sigInfo", "Credential", "ProcAttr", "iflags", "RawConn", "Conn", "NetlinkRouteRequest", "NetlinkMessage", "NetlinkRouteAttr", "SocketControlMessage", "WaitStatus", "SockaddrLinklayer", "SockaddrNetlink", "mmapper", "Errno", "Signal", "Sockaddr", "SockaddrInet4", "SockaddrInet6", "SockaddrUnix", "_C_short", "_C_int", "_C_long", "_C_long_long", "Timespec", "Timeval", "Timex", "Time_t", "Tms", "Utimbuf", "Rusage", "Rlimit", "_Gid_t", "Stat_t", "Statfs_t", "Dirent", "Fsid", "Flock_t", "RawSockaddrInet4", "RawSockaddrInet6", "RawSockaddrUnix", "RawSockaddrLinklayer", "RawSockaddrNetlink", "RawSockaddr", "RawSockaddrAny", "_Socklen", "Linger", "Iovec", "IPMreq", "IPMreqn", "IPv6Mreq", "Msghdr", "Cmsghdr", "Inet4Pktinfo", "Inet6Pktinfo", "IPv6MTUInfo", "ICMPv6Filter", "Ucred", "TCPInfo", "NlMsghdr", "NlMsgerr", "RtGenmsg", "NlAttr", "RtAttr", "IfInfomsg", "IfAddrmsg", "RtMsg", "RtNexthop", "SockFilter", "SockFprog", "InotifyEvent", "PtraceRegs", "FdSet", "Sysinfo_t", "Utsname", "Ustat_t", "EpollEvent", "pollFd", "Termios"], bootstrap := none }
 
 def pkg : Package where
   path := "syscall"
@@ -1640,5 +6196,8 @@ def pkg : Package where
   imports := [{ path := "unsafe", name := "unsafe" }, { path := "internal/byteorder", name := "byteorder" }, { path := "internal/goarch", name := "goarch" }, { path := "runtime", name := "runtime" }, { path := "internal/gomodel", name := "gomodel" }, { path := "sync", name := "sync" }, { path := "errors", name := "errors" }, { path := "internal/strconv", name := "strconv" }, { path := "internal/bytealg", name := "bytealg" }, { path := "sync/atomic", name := "atomic" }, { path := "internal/runtime/syscall/linux", name := "linux" }, { path := "slices", name := "slices" }, { path := "internal/asan", name := "asan" }, { path := "internal/msan", name := "msan" }, { path := "internal/oserror", name := "oserror" }, { path := "internal/race", name := "race" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131, decl132, decl133, decl134, decl135, decl136, decl137, decl138, decl139, decl140, decl141, decl142, decl143, decl144, decl145, decl146, decl147, decl148, decl149, decl150, decl151, decl152, decl153, decl154, decl155, decl156, decl157, decl158, decl159, decl160, decl161, decl162, decl163, decl164, decl165, decl166, decl167, decl168, decl169, decl170, decl171, decl172, decl173, decl174, decl175, decl176, decl177, decl178, decl179, decl180, decl181, decl182, decl183, decl184, decl185, decl186, decl187, decl188, decl189, decl190, decl191, decl192, decl193, decl194, decl195, decl196, decl197, decl198, decl199, decl200, decl201, decl202, decl203, decl204, decl205, decl206, decl207, decl208, decl209, decl210, decl211, decl212, decl213, decl214, decl215, decl216, decl217, decl218, decl219, decl220, decl221, decl222, decl223, decl224, decl225, decl226, decl227, decl228, decl229, decl230, decl231, decl232, decl233, decl234, decl235, decl236, decl237, decl238, decl239, decl240, decl241, decl242, decl243, decl244, decl245, decl246, decl247, decl248, decl249, decl250, decl251, decl252, decl253, decl254, decl255, decl256, decl257, decl258, decl259, decl260, decl261, decl262, decl263, decl264, decl265, decl266, decl267, decl268, decl269, decl270, decl271, decl272, decl273, decl274, decl275, decl276, decl277, decl278, decl279, decl280, decl281, decl282, decl283, decl284, decl285, decl286, decl287, decl288, decl289, decl290, decl291, decl292, decl293, decl294, decl295, decl296, decl297, decl298, decl299, decl300, decl301, decl302, decl303, decl304, decl305, decl306, decl307, decl308, decl309, decl310, decl311, decl312, decl313, decl314, decl315, decl316, decl317, decl318, decl319, decl320, decl321, decl322, decl323, decl324, decl325, decl326, decl327, decl328, decl329, decl330, decl331, decl332, decl333, decl334, decl335, decl336, decl337, decl338, decl339, decl340, decl341, decl342, decl343, decl344, decl345, decl346, decl347, decl348, decl349, decl350, decl351, decl352, decl353, decl354, decl355, decl356, decl357, decl358, decl359, decl360, decl361, decl362, decl363, decl364, decl365, decl366, decl367, decl368, decl369, decl370, decl371, decl372, decl373, decl374, decl375, decl376, decl377, decl378, decl379, decl380, decl381, decl382, decl383, decl384, decl385, decl386, decl387, decl388, decl389, decl390, decl391, decl392, decl393, decl394, decl395, decl396, decl397, decl398, decl399, decl400, decl401, decl402, decl403, decl404, decl405, decl406, decl407, decl408, decl409, decl410, decl411, decl412, decl413, decl414, decl415, decl416, decl417, decl418, decl419, decl420, decl421, decl422, decl423, decl424, decl425, decl426, decl427, decl428, decl429, decl430, decl431, decl432, decl433, decl434, decl435, decl436, decl437, decl438, decl439, decl440, decl441, decl442, decl443, decl444, decl445, decl446, decl447, decl448, decl449, decl450, decl451, decl452, decl453, decl454, decl455, decl456, decl457, decl458, decl459, decl460, decl461, decl462, decl463, decl464, decl465, decl466, decl467, decl468, decl469, decl470, decl471, decl472, decl473, decl474, decl475, decl476, decl477, decl478, decl479, decl480, decl481, decl482, decl483, decl484, decl485, decl486, decl487, decl488, decl489, decl490, decl491, decl492, decl493, decl494, decl495, decl496, decl497, decl498, decl499, decl500, decl501, decl502, decl503, decl504, decl505, decl506, decl507]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.syscall

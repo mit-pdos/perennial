@@ -14,10 +14,22 @@ namespace Perennial.GoSource.crypto.rand
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "var declaration" "rand.go:34:1")
+  (.vars [{ names := [{ name := "Reader", ty := (.named "io" "Reader" []), blankName := "_@rand.go:34" }], hasValues := true, source := "var Reader io.Reader = rand.Reader", declaresTypes := false }])
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): fatal" "rand.go:39:1")
+  (.func {
+  name := "fatal"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "fatal is [runtime.fatal], pushed via linkname."
+  pos := "rand.go:39:6" })
 
 def decl2 : Decl :=
   (.func {
@@ -25,39 +37,86 @@ def decl2 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   variadic := false
   results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
   body := (some [
 (.ifS none (.call (.selector (.ident "rand" (.pkgName "crypto/internal/rand") { ty := (.unsupported "invalid type"), mode := .novalue }) "IsDefaultReader" (.func "crypto/internal/rand" []) { ty := (.func [(.named "io" "Reader" [])] false [(.basic .bool)]), mode := .value }) [(.ident "Reader" (.pkgVar "crypto/rand") { ty := (.named "io" "Reader" []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
 (.ifS none (.selector (.ident "boring" (.pkgName "crypto/internal/boring") { ty := (.unsupported "invalid type"), mode := .novalue }) "Enabled" (.const "crypto/internal/boring" (.basic .untypedBool) (.bool false)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
-(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue }), (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable })] [(.call (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "ReadFull" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.selector (.ident "boring" (.pkgName "crypto/internal/boring") { ty := (.unsupported "invalid type"), mode := .novalue }) "RandReader" (.const "crypto/internal/boring" (.named "crypto/internal/boring" "randReader" []) (.int (0))) { ty := (.named "crypto/internal/boring" "randReader" []), mode := .constant, val := some (.int (0)) }), (.ident "b" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })])] (some (.block [
-(.expr (.call (.selector (.ident "drbg" (.pkgName "crypto/internal/fips140/drbg") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "crypto/internal/fips140/drbg" []) { ty := (.func [(.slice (.basic .uint8))] false []), mode := .value }) [(.ident "b" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])))] (some (.block [
-(.define [(.ident "bb" (.localVar true 2) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .uint8)), (.basic .int)] false [(.slice (.basic .uint8))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }), (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value })]),
-(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue }), (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable })] [(.call (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "ReadFull" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "Reader" (.pkgVar "crypto/rand") { ty := (.named "io" "Reader" []), mode := .variable }), (.ident "bb" (.localVar false 2) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
-(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable }), (.ident "bb" (.localVar false 2) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }))]))),
+(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue }), (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable })] [(.call (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "ReadFull" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.selector (.ident "boring" (.pkgName "crypto/internal/boring") { ty := (.unsupported "invalid type"), mode := .novalue }) "RandReader" (.const "crypto/internal/boring" (.named "crypto/internal/boring" "randReader" []) (.int (0))) { ty := (.named "crypto/internal/boring" "randReader" []), mode := .constant, val := some (.int (0)) }), (.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })])] (some (.block [
+(.expr (.call (.selector (.ident "drbg" (.pkgName "crypto/internal/fips140/drbg") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "crypto/internal/fips140/drbg" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false []), mode := .value }) [(.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])))] (some (.block [
+(.define [(.ident "bb" (.localVar true 2) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }), (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue }), (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable })] [(.call (.selector (.ident "io" (.pkgName "io") { ty := (.unsupported "invalid type"), mode := .novalue }) "ReadFull" (.func "io" []) { ty := (.func [(.named "io" "Reader" []), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), mode := .value }) [(.ident "Reader" (.pkgVar "crypto/rand") { ty := (.named "io" "Reader" []), mode := .variable }), (.ident "bb" (.localVar false 2) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.tuple [(.basic .int), (.named "" "error" [])]), mode := .value })]),
+(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.ident "bb" (.localVar false 2) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }))]))),
 (.ifS none (.binary .neq (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "fatal" (.func "crypto/rand" []) { ty := (.func [(.basic .string)] false []), mode := .value }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 114, 121, 112, 116, 111, 47, 114, 97, 110, 100, 58, 32, 102, 97, 105, 108, 101, 100, 32, 116, 111, 32, 114, 101, 97, 100, 32, 114, 97, 110, 100, 111, 109, 32, 100, 97, 116, 97, 32, 40, 115, 101, 101, 32, 104, 116, 116, 112, 115, 58, 47, 47, 103, 111, 46, 100, 101, 118, 47, 105, 115, 115, 117, 101, 47, 54, 54, 56, 50, 49, 41, 58, 32]) }) (.call (.fieldSel (.ident "err" (.localVar false 0) { ty := (.named "" "error" []), mode := .variable }) "Error" { kind := .methodVal, recv := (.named "" "error" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 114, 101, 97, 99, 104, 97, 98, 108, 101]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
-  pos := "rand.go:47:1" })
+(.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "Read fills b with cryptographically secure random bytes. It never returns an\nerror, and always fills b entirely.\n\nRead calls [io.ReadFull] on [Reader] and crashes the program irrecoverably if\nan error is returned. The default Reader uses operating system APIs that are\ndocumented to never return an error on all but legacy Linux systems."
+  pos := "rand.go:47:6" })
 
 def decl3 : Decl :=
-  (.unsupported "const declaration" "text.go:7:1")
+  (.consts [{ names := [{ name := "base32alphabet", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 50, 51, 52, 53, 54, 55]) } }], comment := "" }])
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): Text" "text.go:14:1")
+  (.func {
+  name := "Text"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Text returns a cryptographically random string using the standard RFC 4648 base32 alphabet\nfor use when a secret string, token, password, or other text is needed.\nThe result contains at least 128 bits of randomness, enough to prevent brute force\nguessing attacks and to make the likelihood of collisions vanishingly small.\nA future version may return longer texts as needed to maintain those properties."
+  pos := "text.go:14:6" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Prime" "util.go:21:1")
+  (.func {
+  name := "Prime"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "Reader" []) }, { name := "bits", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Prime returns a number of the given bit length that is prime with high probability.\nPrime will return error for any error returned by rand.Read or if bits < 2.\n\nSince Go 1.26, a secure source of random bytes is always used, and the Reader is\nignored unless GODEBUG=cryptocustomrand=1 is set. This setting will be removed\nin a future Go release. Instead, use [testing/cryptotest.SetGlobalRandom]."
+  pos := "util.go:21:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): Int" "util.go:71:1")
+  (.func {
+  name := "Int"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "rand", ty := (.named "io" "Reader" []) }, { name := "max", ty := (.pointer (.named "math/big" "Int" [])) }]
+  variadic := false
+  results := [{ name := "n", ty := (.pointer (.named "math/big" "Int" [])) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Int returns a uniform random value in [0, max). It panics if max <= 0, and\nreturns an error if rand.Read returns one."
+  pos := "util.go:71:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.basic .uint8))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "crypto/internal/boring", name := "randReader", typeParams := [], underlying := (.basic .int) }]
+  { pkg := "crypto/internal/boring", name := "randReader", typeParams := [], underlying := (.basic .int) },
+  { pkg := "math/big", name := "Int", typeParams := [], underlying := (.struct [(.mk "neg" (.basic .bool) false ""), (.mk "abs" (.named "math/big" "nat" []) false "")] "struct{neg bool; abs math/big.nat}") },
+  { pkg := "math/big", name := "nat", typeParams := [], underlying := (.slice (.named "math/big" "Word" [])) },
+  { pkg := "math/big", name := "Word", typeParams := [], underlying := (.basic .uint) }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "Reader", ty := (.named "io" "Reader" []), blankName := "_@rand.go:34" }], rhs := (.selector (.ident "rand" (.pkgName "crypto/internal/rand") { ty := (.unsupported "invalid type"), mode := .novalue }) "Reader" (.pkgVar "crypto/internal/rand") { ty := (.named "io" "Reader" []), mode := .variable }) }]
+
+def config : Config :=
+  { translate := ["!*", "Read", "Reader"], imports := ["!*", "math/big", "io", "crypto/internal/boring", "crypto/internal/fips140/drbg", "crypto/internal/rand"], trusted := ["Int"], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "crypto/rand"
@@ -65,5 +124,8 @@ def pkg : Package where
   imports := [{ path := "crypto/internal/boring", name := "boring" }, { path := "crypto/internal/fips140/drbg", name := "drbg" }, { path := "crypto/internal/rand", name := "rand" }, { path := "io", name := "io" }, { path := "unsafe", name := "unsafe" }, { path := "crypto/internal/fips140only", name := "fips140only" }, { path := "errors", name := "errors" }, { path := "math/big", name := "big" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.crypto.rand

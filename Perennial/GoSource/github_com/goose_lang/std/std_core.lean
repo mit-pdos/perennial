@@ -24,7 +24,10 @@ def decl0 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .geq (.binary .add (.ident "x" (.localVar false 0) { ty := (.basic .uint64), mode := .variable }) (.ident "y" (.localVar false 1) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.ident "x" (.localVar false 0) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "std_core.go:11:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Returns true if x + y does not overflow"
+  pos := "std_core.go:11:6" })
 
 def decl1 : Decl :=
   (.func {
@@ -38,7 +41,10 @@ def decl1 : Decl :=
   body := (some [
 (.expr (.call (.selector (.ident "primitive" (.pkgName "github.com/goose-lang/primitive") { ty := (.unsupported "invalid type"), mode := .novalue }) "Assume" (.func "github.com/goose-lang/primitive" []) { ty := (.func [(.basic .bool)] false []), mode := .value }) [(.call (.ident "SumNoOverflow" (.func "github.com/goose-lang/std/std_core" []) { ty := (.func [(.basic .uint64), (.basic .uint64)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 2) { ty := (.basic .uint64), mode := .variable }), (.ident "y" (.localVar false 3) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .bool), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.binary .add (.ident "x" (.localVar false 2) { ty := (.basic .uint64), mode := .variable }) (.ident "y" (.localVar false 3) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value })])])
-  pos := "std_core.go:18:1" })
+  localTypes := []
+  hasBody := true
+  doc := "SumAssumeNoOverflow returns x + y, `Assume`ing that this does not overflow.\n\n*Use with care* - if the assumption is violated this function will panic."
+  pos := "std_core.go:18:6" })
 
 def decl2 : Decl :=
   (.func {
@@ -53,7 +59,10 @@ def decl2 : Decl :=
 (.ifS none (.binary .lor (.binary .eql (.ident "x" (.localVar false 4) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .eql (.ident "y" (.localVar false 5) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none),
 (.ret [(.binary .leq (.ident "x" (.localVar false 4) { ty := (.basic .uint64), mode := .variable }) (.binary .quo (.paren (.binary .sub (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18446744073709551616)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .constant, val := some (.int (18446744073709551615)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (18446744073709551615)) }) (.ident "y" (.localVar false 5) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "std_core.go:24:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MulNoOverflow returns true if x * y does not overflow"
+  pos := "std_core.go:24:6" })
 
 def decl3 : Decl :=
   (.func {
@@ -67,7 +76,10 @@ def decl3 : Decl :=
   body := (some [
 (.expr (.call (.selector (.ident "primitive" (.pkgName "github.com/goose-lang/primitive") { ty := (.unsupported "invalid type"), mode := .novalue }) "Assume" (.func "github.com/goose-lang/primitive" []) { ty := (.func [(.basic .bool)] false []), mode := .value }) [(.call (.ident "MulNoOverflow" (.func "github.com/goose-lang/std/std_core" []) { ty := (.func [(.basic .uint64), (.basic .uint64)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 6) { ty := (.basic .uint64), mode := .variable }), (.ident "y" (.localVar false 7) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .bool), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.binary .mul (.ident "x" (.localVar false 6) { ty := (.basic .uint64), mode := .variable }) (.ident "y" (.localVar false 7) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value })])])
-  pos := "std_core.go:34:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MulAssumeNoOverflow returns x * y, `Assume`ing that this does not overflow.\n\n*Use with care* - if the assumption is violated this function will panic."
+  pos := "std_core.go:34:6" })
 
 def decl4 : Decl :=
   (.func {
@@ -86,7 +98,10 @@ def decl4 : Decl :=
 (.define [(.ident "temp" (.localVar true 11) { ty := (.basic .uint64), mode := .novalue })] [(.index (.ident "xs" (.localVar false 8) { ty := (.slice (.basic .uint64)), mode := .variable }) (.ident "i" (.localVar false 9) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .variable })]),
 (.assign [(.index (.ident "xs" (.localVar false 8) { ty := (.slice (.basic .uint64)), mode := .variable }) (.ident "i" (.localVar false 9) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .variable })] [(.index (.ident "xs" (.localVar false 8) { ty := (.slice (.basic .uint64)), mode := .variable }) (.ident "j" (.localVar false 10) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .variable })]),
 (.assign [(.index (.ident "xs" (.localVar false 8) { ty := (.slice (.basic .uint64)), mode := .variable }) (.ident "j" (.localVar false 10) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .variable })] [(.ident "temp" (.localVar false 11) { ty := (.basic .uint64), mode := .variable })])])])
-  pos := "std_core.go:40:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Shuffle shuffles the elements of xs in place, using a Fisher-Yates shuffle."
+  pos := "std_core.go:40:6" })
 
 def decl5 : Decl :=
   (.func {
@@ -103,10 +118,18 @@ def decl5 : Decl :=
 (.assign [(.index (.ident "order" (.localVar false 12) { ty := (.slice (.basic .uint64)), mode := .variable }) (.ident "i" (.localVar false 14) { ty := (.basic .uint64), mode := .variable }) { ty := (.basic .uint64), mode := .variable })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "i" (.localVar false 14) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })])]),
 (.expr (.call (.ident "Shuffle" (.func "github.com/goose-lang/std/std_core" []) { ty := (.func [(.slice (.basic .uint64))] false []), mode := .value }) [(.ident "order" (.localVar false 12) { ty := (.slice (.basic .uint64)), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "order" (.localVar false 12) { ty := (.slice (.basic .uint64)), mode := .variable })])])
-  pos := "std_core.go:54:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Permutation returns a random permutation of the integers 0, ..., n-1, using a\nFisher-Yates shuffle."
+  pos := "std_core.go:54:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := (some ["Perennial.Golang.Defn.Slice"]) }
 
 def pkg : Package where
   path := "github.com/goose-lang/std/std_core"
@@ -114,5 +137,8 @@ def pkg : Package where
   imports := [{ path := "github.com/goose-lang/primitive", name := "primitive" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.goose_lang.std.std_core

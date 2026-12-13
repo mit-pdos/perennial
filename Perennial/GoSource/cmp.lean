@@ -14,7 +14,7 @@ namespace Perennial.GoSource.cmp
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "cmp.go:18:1")
+  (.types [{ name := "Ordered", isAlias := false, typeParams := [], defn := (.interface [] [(.union [(.mk true (.basic .int)), (.mk true (.basic .int8)), (.mk true (.basic .int16)), (.mk true (.basic .int32)), (.mk true (.basic .int64)), (.mk true (.basic .uint)), (.mk true (.basic .uint8)), (.mk true (.basic .uint16)), (.mk true (.basic .uint32)), (.mk true (.basic .uint64)), (.mk true (.basic .uintptr)), (.mk true (.basic .float32)), (.mk true (.basic .float64)), (.mk true (.basic .string))])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [], ptrMethodSet := [], pos := "cmp.go:18:6" }])
 
 def decl1 : Decl :=
   (.func {
@@ -27,7 +27,10 @@ def decl1 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .lor (.paren (.binary .land (.call (.ident "isNaN" (.func "cmp" [(.typeParam "T" 0)]) { ty := (.func [(.typeParam "T" 0)] false [(.basic .bool)]), mode := .value }) [(.ident "x" (.localVar false 0) { ty := (.typeParam "T" 0), mode := .variable })] false { ty := (.basic .bool), mode := .value }) (.unary .not (.call (.ident "isNaN" (.func "cmp" [(.typeParam "T" 0)]) { ty := (.func [(.typeParam "T" 0)] false [(.basic .bool)]), mode := .value }) [(.ident "y" (.localVar false 1) { ty := (.typeParam "T" 0), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) (.binary .lss (.ident "x" (.localVar false 0) { ty := (.typeParam "T" 0), mode := .variable }) (.ident "y" (.localVar false 1) { ty := (.typeParam "T" 0), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "cmp.go:28:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Less reports whether x is less than y.\nFor floating-point types, a NaN is considered less than any non-NaN,\nand -0.0 is not less than (is equal to) 0.0."
+  pos := "cmp.go:28:6" })
 
 def decl2 : Decl :=
   (.func {
@@ -52,7 +55,10 @@ def decl2 : Decl :=
 (.ifS none (.binary .gtr (.ident "x" (.localVar false 3) { ty := (.typeParam "T" 0), mode := .variable }) (.ident "y" (.localVar false 5) { ty := (.typeParam "T" 0), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.unary .pos (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (1)) })])] none),
 (.ret [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])])
-  pos := "cmp.go:40:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Compare returns\n\n\t-1 if x is less than y,\n\t 0 if x equals y,\n\t+1 if x is greater than y.\n\nFor floating-point types, a NaN is considered less than any non-NaN,\na NaN is considered equal to a NaN, and -0.0 is equal to 0.0."
+  pos := "cmp.go:40:6" })
 
 def decl3 : Decl :=
   (.func {
@@ -65,7 +71,10 @@ def decl3 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .neq (.ident "x" (.localVar false 6) { ty := (.typeParam "T" 0), mode := .variable }) (.ident "x" (.localVar false 6) { ty := (.typeParam "T" 0), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "cmp.go:63:1" })
+  localTypes := []
+  hasBody := true
+  doc := "isNaN reports whether x is a NaN without requiring the math package.\nThis will always return false if T is not floating-point."
+  pos := "cmp.go:63:6" })
 
 def decl4 : Decl :=
   (.func {
@@ -82,10 +91,18 @@ def decl4 : Decl :=
 (.ifS none (.binary .neq (.ident "val" (.localVar false 9) { ty := (.typeParam "T" 0), mode := .variable }) (.ident "zero" (.localVar false 7) { ty := (.typeParam "T" 0), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "val" (.localVar false 9) { ty := (.typeParam "T" 0), mode := .variable })])] none)]),
 (.ret [(.ident "zero" (.localVar false 7) { ty := (.typeParam "T" 0), mode := .variable })])])
-  pos := "cmp.go:69:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Or returns the first of its arguments that is not equal to the zero value.\nIf no argument is non-zero, it returns the zero value."
+  pos := "cmp.go:69:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "cmp"
@@ -93,5 +110,8 @@ def pkg : Package where
   imports := []
   decls := [decl0, decl1, decl2, decl3, decl4]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.cmp

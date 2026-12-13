@@ -14,34 +14,89 @@ namespace Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.exampl
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): IsWindows" "filteredimport.go:16:1")
+  (.func {
+  name := "IsWindows"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "constants of a package the translation does not import are their values, as\nis `runtime.GOOS` (runtime is not imported either)"
+  pos := "filteredimport.go:16:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): DepConsts" "filteredimport.go:18:1")
+  (.func {
+  name := "DepConsts"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "filteredimport.go:18:6" })
 
 def decl2 : Decl :=
-  (.unsupported "type declaration" "filteredimport.go:21:1")
+  (.types [{ name := "T", isAlias := false, typeParams := [], defn := (.struct [(.mk "n" (.basic .uint64) false "")] "struct{n uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Use", id := "Use", index := [0], sig := (.func [(.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep" "X" []))] false []), recvPtr := false, recvName := "T", origin := "T.Use" }], ptrMethodSet := [{ name := "Get", id := "Get", index := [1], sig := (.func [] false [(.basic .uint64)]), recvPtr := true, recvName := "T", origin := "T.Get" }, { name := "Use", id := "Use", index := [0], sig := (.func [(.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep" "X" []))] false []), recvPtr := false, recvName := "T", origin := "T.Use" }], pos := "filteredimport.go:21:6" }])
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): Use" "filteredimport.go:23:1")
+  (.func {
+  name := "Use"
+  recv := (some { name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport" "T" []), typeName := "T" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep" "X" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "filteredimport.go:23:10" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): Get" "filteredimport.go:25:1")
+  (.func {
+  name := "Get"
+  recv := (some { name := "t", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport" "T" [])), typeName := "T" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "filteredimport.go:25:13" })
 
 def decl5 : Decl :=
-  (.unsupported "type declaration" "filteredimport.go:28:1")
+  (.types [{ name := "withDep", isAlias := false, typeParams := [], defn := (.interface [(.mk "Get" "" (.func [] false [(.basic .uint64)])), (.mk "Use" "" (.func [(.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep" "X" []))] false []))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Get", id := "Get", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "withDep", origin := "withDep.Get" }, { name := "Use", id := "Use", index := [1], sig := (.func [(.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep" "X" []))] false []), recvPtr := false, recvName := "withDep", origin := "withDep.Use" }], ptrMethodSet := [], pos := "filteredimport.go:28:6" }])
 
 def decl6 : Decl :=
-  (.unsupported "type declaration" "filteredimport.go:35:1")
+  (.types [{ name := "Getter", isAlias := false, typeParams := [], defn := (.interface [(.mk "Close" "" (.func [] false [])), (.mk "Get" "" (.func [] false [(.basic .uint64)])), (.mk "Use" "" (.func [(.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep" "X" []))] false []))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Close", id := "Close", index := [0], sig := (.func [] false []), recvPtr := false, recvName := "Getter", origin := "Getter.Close" }, { name := "Get", id := "Get", index := [1], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "withDep", origin := "withDep.Get" }, { name := "Use", id := "Use", index := [2], sig := (.func [(.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep" "X" []))] false []), recvPtr := false, recvName := "withDep", origin := "withDep.Use" }], ptrMethodSet := [], pos := "filteredimport.go:35:6" }])
 
 def decl7 : Decl :=
-  (.unsupported "type declaration" "filteredimport.go:41:1")
+  (.types [{ name := "plain", isAlias := false, typeParams := [], defn := (.interface [(.mk "Get" "" (.func [] false [(.basic .uint64)]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Get", id := "Get", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "plain", origin := "plain.Get" }], ptrMethodSet := [], pos := "filteredimport.go:41:6" }])
 
 def decl8 : Decl :=
-  (.unsupported "type declaration" "filteredimport.go:43:1")
+  (.types [{ name := "PlainCloser", isAlias := false, typeParams := [], defn := (.interface [(.mk "Close" "" (.func [] false [])), (.mk "Get" "" (.func [] false [(.basic .uint64)]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Close", id := "Close", index := [0], sig := (.func [] false []), recvPtr := false, recvName := "PlainCloser", origin := "PlainCloser.Close" }, { name := "Get", id := "Get", index := [1], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "plain", origin := "plain.Get" }], ptrMethodSet := [], pos := "filteredimport.go:43:6" }])
 
 def typeDecls : List TypeDecl := [
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep", name := "X", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport", name := "T", typeParams := [], underlying := (.struct [(.mk "n" (.basic .uint64) false "")] "struct{n uint64}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*"], imports := ["!*"], trusted := [], skip := [], extraTranslated := ["T", "Getter", "plain", "PlainCloser"], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport"
@@ -49,5 +104,8 @@ def pkg : Package where
   imports := [{ path := "runtime", name := "runtime" }, { path := "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep", name := "dep" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.filteredimport

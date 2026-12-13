@@ -14,40 +14,51 @@ namespace Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.exampl
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "dep.go:13:1")
+  (.types [{ name := "X", isAlias := false, typeParams := [], defn := (.struct [(.mk "n" (.basic .uint64) false "")] "struct{n uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep.go:13:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "type declaration" "dep.go:16:1")
+  (.types [{ name := "A", isAlias := true, typeParams := [], defn := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" []), target := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep.go:16:6" }])
 
 def decl2 : Decl :=
-  (.unsupported "type declaration" "dep.go:19:1")
+  (.types [{ name := "L", isAlias := true, typeParams := [], defn := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" []), target := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Y" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep.go:19:6" }])
 
 def decl3 : Decl :=
-  (.unsupported "type declaration" "dep.go:23:1")
+  (.types [{ name := "M", isAlias := true, typeParams := [], defn := (.named "sync" "Mutex" []), target := (.named "sync" "Mutex" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep.go:23:6" }])
 
 def decl4 : Decl :=
-  (.unsupported "type declaration" "dep.go:26:1")
+  (.types [{ name := "G", isAlias := true, typeParams := ["T"], defn := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Box" [(.typeParam "T" 0)]), target := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2" "Box" [(.typeParam "T" 0)]), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep.go:26:6" }])
 
 def decl5 : Decl :=
-  (.unsupported "type declaration" "dep.go:29:1")
+  (.types [{ name := "Tr", isAlias := true, typeParams := [], defn := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" [])), target := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" [])), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep.go:29:6" }])
 
 def decl6 : Decl :=
-  (.unsupported "type declaration" "dep.go:33:1")
+  (.types [{ name := "PtrLater", isAlias := true, typeParams := [], defn := (.pointer (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "Later" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" []))), target := (.pointer (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "Later" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" []))), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep.go:33:6" }])
 
 def decl7 : Decl :=
-  (.unsupported "type declaration" "dep.go:35:1")
+  (.types [{ name := "Later", isAlias := true, typeParams := [], defn := (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "A" [] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" [])), target := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep" "X" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep.go:35:6" }])
 
 def decl8 : Decl :=
-  (.unsupported "type declaration" "dep.go:39:1")
+  (.types [{ name := "Tagged", isAlias := true, typeParams := [], defn := (.struct [(.mk "f" (.basic .uint64) false "json:\"f\"")] "struct{f uint64 \"json:\\\"f\\\"\"}"), target := (.struct [(.mk "f" (.basic .uint64) false "json:\"f\"")] "struct{f uint64 \"json:\\\"f\\\"\"}"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep.go:39:6" }])
 
 def decl9 : Decl :=
-  (.unsupported "type declaration" "dep.go:47:1")
+  (.types [{ name := "Opq", isAlias := false, typeParams := ["_", "T"], defn := (.struct [(.mk "x" (.typeParam "T" 1) false "")] "struct{x T}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep.go:47:6" }])
 
 def decl10 : Decl :=
-  (.unsupported "type declaration" "dep.go:49:1")
+  (.types [{ name := "OpqKw", isAlias := false, typeParams := ["def"], defn := (.struct [(.mk "x" (.typeParam "def" 0) false "")] "struct{x def}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep.go:49:6" }])
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep", name := "X", typeParams := [], underlying := (.struct [(.mk "n" (.basic .uint64) false "")] "struct{n uint64}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2", name := "Y", typeParams := [], underlying := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}") },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2", name := "Box", typeParams := ["T"], underlying := (.struct [(.mk "v" (.typeParam "T" 0) false "")] "struct{v T}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*", "X", "A"], imports := ["!*", "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2"], trusted := ["Tr"], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep"
@@ -55,5 +66,8 @@ def pkg : Package where
   imports := [{ path := "sync", name := "sync" }, { path := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2", name := "dep2" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep

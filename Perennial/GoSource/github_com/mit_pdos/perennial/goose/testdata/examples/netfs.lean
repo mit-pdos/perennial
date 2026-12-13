@@ -21,13 +21,16 @@ def decl0 : Decl :=
   typeParams := []
   params := [{ name := "peer", ty := (.basic .string) }]
   variadic := false
-  results := [{ name := "_", ty := (.slice (.basic .uint8)) }]
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   body := (some [
 (.forS none none none [
-(.define [(.ident "from" (.localVar true 0) { ty := (.basic .string), mode := .novalue }), (.ident "data" (.localVar true 1) { ty := (.slice (.basic .uint8)), mode := .novalue })] [(.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Recv" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [] false [(.basic .string), (.slice (.basic .uint8))]), mode := .value }) [] false { ty := (.tuple [(.basic .string), (.slice (.basic .uint8))]), mode := .value })]),
+(.define [(.ident "from" (.localVar true 0) { ty := (.basic .string), mode := .novalue }), (.ident "data" (.localVar true 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Recv" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [] false [(.basic .string), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [] false { ty := (.tuple [(.basic .string), (.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value })]),
 (.ifS none (.binary .eql (.ident "from" (.localVar false 0) { ty := (.basic .string), mode := .variable }) (.ident "peer" (.localVar false 2) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.ret [(.ident "data" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable })])] none)])])
-  pos := "netfs.go:27:1" })
+(.ret [(.ident "data" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })])] none)])])
+  localTypes := []
+  hasBody := true
+  doc := "recvFrom waits for a message from the node peer and returns its data,\nignoring the messages of other nodes."
+  pos := "netfs.go:27:6" })
 
 def decl1 : Decl :=
   (.func {
@@ -40,10 +43,13 @@ def decl1 : Decl :=
   results := []
   body := (some [
 (.define [(.ident "s" (.localVar true 3) { ty := (.basic .string), mode := .novalue })] [(.call (.selector (.ident "fsext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110]) })] false { ty := (.basic .string), mode := .value })]),
-(.expr (.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.slice (.basic .uint8))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98]) }), (.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.ident "s" (.localVar false 3) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
-(.ifS none (.binary .neq (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.call (.ident "recvFrom" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs" []) { ty := (.func [(.basic .string)] false [(.slice (.basic .uint8))]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98]) })] false { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.basic .string), mode := .value }) (.ident "s" (.localVar false 3) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.expr (.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.slice (.alias "" "byte" [] (.basic .uint8)))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98]) }), (.call (.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }) [(.ident "s" (.localVar false 3) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.binary .neq (.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.call (.ident "recvFrom" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs" []) { ty := (.func [(.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98]) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.basic .string), mode := .value }) (.ident "s" (.localVar false 3) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [114, 111, 117, 110, 100, 32, 116, 114, 105, 112, 32, 109, 105, 115, 109, 97, 116, 99, 104]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "netfs.go:36:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "netfs.go:36:6" })
 
 def decl2 : Decl :=
   (.func {
@@ -56,13 +62,16 @@ def decl2 : Decl :=
   results := []
   body := (some [
 (.ifS none (.binary .eql (.call (.selector (.ident "fsext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 101, 110, 116]) })] false { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [121, 101, 115]) }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.expr (.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.slice (.basic .uint8))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97]) }), (.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.call (.selector (.ident "fsext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 117, 116]) })] false { ty := (.basic .string), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.slice (.alias "" "byte" [] (.basic .uint8)))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97]) }), (.call (.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }) [(.call (.selector (.ident "fsext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 117, 116]) })] false { ty := (.basic .string), mode := .value })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [])] none),
-(.define [(.ident "data" (.localVar true 4) { ty := (.basic .string), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.call (.ident "recvFrom" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs" []) { ty := (.func [(.basic .string)] false [(.slice (.basic .uint8))]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97]) })] false { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.basic .string), mode := .value })]),
+(.define [(.ident "data" (.localVar true 4) { ty := (.basic .string), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.call (.ident "recvFrom" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs" []) { ty := (.func [(.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97]) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.basic .string), mode := .value })]),
 (.expr (.call (.selector (.ident "fsext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Write" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" []) { ty := (.func [(.basic .string), (.basic .string)] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 117, 116]) }), (.ident "data" (.localVar false 4) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.selector (.ident "fsext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Write" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" []) { ty := (.func [(.basic .string), (.basic .string)] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 101, 110, 116]) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [121, 101, 115]) })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.slice (.basic .uint8))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97]) }), (.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.ident "data" (.localVar false 4) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "netfs.go:44:1" })
+(.expr (.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.slice (.alias "" "byte" [] (.basic .uint8)))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97]) }), (.call (.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }) [(.ident "data" (.localVar false 4) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "netfs.go:44:6" })
 
 def decl3 : Decl :=
   (.func {
@@ -74,12 +83,20 @@ def decl3 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.expr (.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.slice (.basic .uint8))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97]) }), (.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [106, 117, 110, 107]) })] false { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.slice (.basic .uint8))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98]) }), (.call (.typeExpr { ty := (.slice (.basic .uint8)), mode := .typexpr }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [106, 117, 110, 107]) })] false { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "netfs.go:55:1" })
+(.expr (.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.slice (.alias "" "byte" [] (.basic .uint8)))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97]) }), (.call (.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [106, 117, 110, 107]) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.selector (.ident "netext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Send" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext" []) { ty := (.func [(.basic .string), (.slice (.alias "" "byte" [] (.basic .uint8)))] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98]) }), (.call (.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [106, 117, 110, 107]) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "netfs.go:55:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/netfs"
@@ -87,5 +104,8 @@ def pkg : Package where
   imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext", name := "fsext" }, { path := "github.com/mit-pdos/perennial/goose/testdata/examples/netfs/netext", name := "netext" }]
   decls := [decl0, decl1, decl2, decl3]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.netfs

@@ -14,13 +14,13 @@ namespace Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.exampl
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "blank_params.go:8:1")
+  (.types [{ name := "BlankTwo", isAlias := false, typeParams := ["_", "_"], defn := (.struct [(.mk "X" (.basic .uint64) false "")] "struct{X uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "WithFirst", id := "WithFirst", index := [0], sig := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.typeParam "_" 0), (.basic .uint64)])]), recvPtr := false, recvName := "BlankTwo", origin := "BlankTwo.WithFirst" }], ptrMethodSet := [{ name := "WithFirst", id := "WithFirst", index := [0], sig := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.typeParam "_" 0), (.basic .uint64)])]), recvPtr := false, recvName := "BlankTwo", origin := "BlankTwo.WithFirst" }], pos := "blank_params.go:8:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "type declaration" "blank_params.go:13:1")
+  (.types [{ name := "BlankOne", isAlias := false, typeParams := ["_"], defn := (.struct [(.mk "X" (.basic .uint64) false "")] "struct{X uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Get", id := "Get", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := true, recvName := "BlankOne", origin := "BlankOne.Get" }], pos := "blank_params.go:13:6" }])
 
 def decl2 : Decl :=
-  (.unsupported "type declaration" "blank_params.go:19:1")
+  (.types [{ name := "BlankMixed", isAlias := false, typeParams := ["Index", "_", "T", "_"], defn := (.struct [(.mk "I" (.typeParam "Index" 0) false ""), (.mk "X" (.typeParam "T" 2) false ""), (.mk "P" (.pointer (.typeParam "T" 2)) false ""), (.mk "S" (.slice (.typeParam "Index" 0)) false ""), (.mk "M" (.map (.basic .uint64) (.typeParam "T" 2)) false "")] "struct{I Index; X T; P *T; S []Index; M map[uint64]T}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Count", id := "Count", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "BlankMixed", origin := "BlankMixed.Count" }], ptrMethodSet := [{ name := "Count", id := "Count", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "BlankMixed", origin := "BlankMixed.Count" }, { name := "GetX", id := "GetX", index := [1], sig := (.func [] false [(.typeParam "T" 2)]), recvPtr := true, recvName := "BlankMixed", origin := "BlankMixed.GetX" }, { name := "SetX", id := "SetX", index := [2], sig := (.func [(.basic .uint64)] false []), recvPtr := true, recvName := "BlankMixed", origin := "BlankMixed.SetX" }], pos := "blank_params.go:19:6" }])
 
 def decl3 : Decl :=
   (.func {
@@ -33,7 +33,10 @@ def decl3 : Decl :=
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.typeParam "_" 0))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "m" (.localVar false 0) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "_" 0), (.typeParam "_" 1), (.typeParam "_" 2), (.typeParam "_" 3)]), mode := .variable }) "S" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "_" 0), (.typeParam "_" 1), (.typeParam "_" 2), (.typeParam "_" 3)]), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.typeParam "_" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value })])])
-  pos := "blank_params.go:28:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Methods whose receivers name some parameters blank, at each position."
+  pos := "blank_params.go:28:33" })
 
 def decl4 : Decl :=
   (.func {
@@ -46,7 +49,10 @@ def decl4 : Decl :=
   results := [{ name := "_", ty := (.typeParam "T" 2) }]
   body := (some [
 (.ret [(.fieldSel (.ident "m" (.localVar false 1) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "I" 0), (.typeParam "_" 1), (.typeParam "T" 2), (.typeParam "_" 3)])), mode := .variable }) "X" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "I" 0), (.typeParam "_" 1), (.typeParam "T" 2), (.typeParam "_" 3)])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T" 2), mode := .variable })])])
-  pos := "blank_params.go:32:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "blank_params.go:32:34" })
 
 def decl5 : Decl :=
   (.func {
@@ -60,7 +66,10 @@ def decl5 : Decl :=
   body := (some [
 (.assign [(.fieldSel (.ident "m" (.localVar false 2) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "_" 0), (.typeParam "U" 1), (.typeParam "_" 2), (.typeParam "V" 3)])), mode := .variable }) "S" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "_" 0), (.typeParam "U" 1), (.typeParam "_" 2), (.typeParam "V" 3)])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.typeParam "_" 0)), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })]),
 (.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.ident "x" (.localVar false 3) { ty := (.basic .uint64), mode := .variable })])])
-  pos := "blank_params.go:36:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "blank_params.go:36:34" })
 
 def decl6 : Decl :=
   (.func {
@@ -73,7 +82,10 @@ def decl6 : Decl :=
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.typeParam "A" 0), (.basic .uint64)]) }]
   body := (some [
 (.ret [(.compositeLit true [(.kv (.ident "X" .field { ty := (.basic .uint64), mode := .novalue }) (.fieldSel (.ident "b" (.localVar false 4) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.typeParam "A" 0), (.typeParam "_" 1)]), mode := .variable }) "X" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.typeParam "A" 0), (.typeParam "_" 1)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.typeParam "A" 0), (.basic .uint64)]), mode := .value })])])
-  pos := "blank_params.go:42:1" })
+  localTypes := []
+  hasBody := true
+  doc := "A receiver may name blank what the type names, and the reverse."
+  pos := "blank_params.go:42:25" })
 
 def decl7 : Decl :=
   (.func {
@@ -86,19 +98,22 @@ def decl7 : Decl :=
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.fieldSel (.ident "b" (.localVar false 5) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankOne" [(.typeParam "T" 0)])), mode := .variable }) "X" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankOne" [(.typeParam "T" 0)])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })])])
-  pos := "blank_params.go:46:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "blank_params.go:46:23" })
 
 def decl8 : Decl :=
-  (.unsupported "type declaration" "blank_params.go:51:1")
+  (.types [{ name := "BlankNonStruct", isAlias := false, typeParams := ["_", "_"], defn := (.slice (.basic .uint64)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "blank_params.go:51:6" }])
 
 def decl9 : Decl :=
-  (.unsupported "type declaration" "blank_params.go:54:1")
+  (.types [{ name := "BlankIface", isAlias := false, typeParams := ["_", "_"], defn := (.interface [(.mk "Count" "" (.func [] false [(.basic .uint64)]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Count", id := "Count", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "BlankIface", origin := "BlankIface.Count" }], ptrMethodSet := [], pos := "blank_params.go:54:6" }])
 
 def decl10 : Decl :=
-  (.unsupported "type declaration" "blank_params.go:59:1")
+  (.types [{ name := "BlankAnon", isAlias := false, typeParams := ["_", "T"], defn := (.struct [(.mk "A" (.struct [(.mk "Y" (.typeParam "T" 1) false ""), (.mk "Z" (.basic .uint64) false "")] "struct{Y T; Z uint64}") false "")] "struct{A struct{Y T; Z uint64}}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "blank_params.go:59:6" }])
 
 def decl11 : Decl :=
-  (.unsupported "type declaration" "blank_params.go:67:1")
+  (.types [{ name := "BlankAlias", isAlias := true, typeParams := ["_", "T"], defn := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "T" 1), (.typeParam "T" 1), (.typeParam "T" 1), (.typeParam "T" 1)]), target := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.typeParam "T" 1), (.typeParam "T" 1), (.typeParam "T" 1), (.typeParam "T" 1)]), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "blank_params.go:67:6" }])
 
 def decl12 : Decl :=
   (.func {
@@ -111,7 +126,10 @@ def decl12 : Decl :=
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) })])])
-  pos := "blank_params.go:70:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Generic functions with blank parameters."
+  pos := "blank_params.go:70:6" })
 
 def decl13 : Decl :=
   (.func {
@@ -125,7 +143,10 @@ def decl13 : Decl :=
   body := (some [
 (.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.ident "v" (.localVar false 6) { ty := (.typeParam "Val" 2), mode := .variable })]),
 (.ret [(.ident "x" (.localVar false 7) { ty := (.typeParam "T" 0), mode := .variable })])])
-  pos := "blank_params.go:74:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "blank_params.go:74:6" })
 
 def decl14 : Decl :=
   (.func {
@@ -144,18 +165,21 @@ def decl14 : Decl :=
 (.varDecl [(.varSpec [(.ident "n" (.localVar true 11) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankNonStruct" [(.basic .bool), (.basic .uint64)]), mode := .novalue })] [])]),
 (.assign [(.ident "n" (.localVar false 11) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankNonStruct" [(.basic .bool), (.basic .uint64)]), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankNonStruct" [(.basic .bool), (.basic .uint64)]), (.slice (.basic .uint64))] true [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankNonStruct" [(.basic .bool), (.basic .uint64)])]), mode := .builtin }) [(.ident "n" (.localVar false 11) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankNonStruct" [(.basic .bool), (.basic .uint64)]), mode := .variable }), (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (5)) })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankNonStruct" [(.basic .bool), (.basic .uint64)]), mode := .value })]),
 (.varDecl [(.varSpec [(.ident "i" (.localVar true 12) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankIface" [(.basic .bool), (.basic .bool)]), mode := .novalue })] [(.ident "m" (.localVar false 10) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .string)]), mode := .variable })])]),
-(.varDecl [(.varSpec [(.ident "al" (.localVar true 13) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.basic .uint64), (.basic .uint64), (.basic .uint64), (.basic .uint64)]), mode := .novalue })] [])]),
+(.varDecl [(.varSpec [(.ident "al" (.localVar true 13) { ty := (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAlias" [(.basic .bool), (.basic .uint64)] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.basic .uint64), (.basic .uint64), (.basic .uint64), (.basic .uint64)])), mode := .novalue })] [])]),
 (.define [(.ident "a" (.localVar true 14) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAnon" [(.basic .bool), (.basic .uint64)]), mode := .novalue })] [(.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAnon" [(.basic .bool), (.basic .uint64)]), mode := .value })]),
-(.assign [(.fieldSel (.fieldSel (.ident "a" (.localVar false 14) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAnon" [(.basic .bool), (.basic .uint64)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAnon" [(.basic .bool), (.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.struct [(.mk "Y" (.basic .uint64) false ""), (.mk "Z" (.basic .uint64) false "")]), mode := .variable }) "Y" { kind := .fieldVal, recv := (.struct [(.mk "Y" (.basic .uint64) false ""), (.mk "Z" (.basic .uint64) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (6)) })]),
+(.assign [(.fieldSel (.fieldSel (.ident "a" (.localVar false 14) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAnon" [(.basic .bool), (.basic .uint64)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAnon" [(.basic .bool), (.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.struct [(.mk "Y" (.basic .uint64) false ""), (.mk "Z" (.basic .uint64) false "")] "struct{Y uint64; Z uint64}"), mode := .variable }) "Y" { kind := .fieldVal, recv := (.struct [(.mk "Y" (.basic .uint64) false ""), (.mk "Z" (.basic .uint64) false "")] "struct{Y uint64; Z uint64}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (6)) })]),
 (.define [(.ident "w" (.localVar true 15) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.basic .uint64), (.basic .uint64)]), mode := .novalue })] [(.call (.fieldSel (.ident "b" (.localVar false 8) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.basic .uint64), (.basic .bool)]), mode := .variable }) "WithFirst" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "BlankTwo" } { ty := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.basic .uint64), (.basic .uint64)])]), mode := .value }) [] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.basic .uint64), (.basic .uint64)]), mode := .value })]),
-(.ret [(.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.fieldSel (.ident "w" (.localVar false 15) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.basic .uint64), (.basic .uint64)]), mode := .variable }) "X" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.basic .uint64), (.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.call (.fieldSel (.ident "b1" (.localVar false 9) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankOne" [(.basic .bool)]), mode := .variable }) "Get" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankOne" [(.basic .bool)]), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "BlankOne" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.call (.fieldSel (.ident "m" (.localVar false 10) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .string)]), mode := .variable }) "GetX" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .string)]), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "BlankMixed" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.index (.ident "n" (.localVar false 11) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankNonStruct" [(.basic .bool), (.basic .uint64)]), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.fieldSel (.ident "i" (.localVar false 12) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankIface" [(.basic .bool), (.basic .bool)]), mode := .variable }) "Count" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankIface" [(.basic .bool), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "BlankIface" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "al" (.localVar false 13) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.basic .uint64), (.basic .uint64), (.basic .uint64), (.basic .uint64)]), mode := .variable }) "X" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.basic .uint64), (.basic .uint64), (.basic .uint64), (.basic .uint64)]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.fieldSel (.ident "a" (.localVar false 14) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAnon" [(.basic .bool), (.basic .uint64)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAnon" [(.basic .bool), (.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.struct [(.mk "Y" (.basic .uint64) false ""), (.mk "Z" (.basic .uint64) false "")]), mode := .variable }) "Y" { kind := .fieldVal, recv := (.struct [(.mk "Y" (.basic .uint64) false ""), (.mk "Z" (.basic .uint64) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.indexList (.ident "blankFunc" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .bool), (.basic .uint64)]) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.call (.indexList (.ident "blankFuncMixed" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64), (.basic .bool), (.basic .string)]) { ty := (.func [(.typeParam "T" 0), (.typeParam "Val" 2)] false [(.typeParam "T" 0)]), mode := .value }) { ty := (.func [(.basic .uint64), (.basic .string)] false [(.basic .uint64)]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (7)) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value })])])
-  pos := "blank_params.go:79:1" })
+(.ret [(.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.fieldSel (.ident "w" (.localVar false 15) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.basic .uint64), (.basic .uint64)]), mode := .variable }) "X" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankTwo" [(.basic .uint64), (.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.call (.fieldSel (.ident "b1" (.localVar false 9) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankOne" [(.basic .bool)]), mode := .variable }) "Get" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankOne" [(.basic .bool)]), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "BlankOne" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.call (.fieldSel (.ident "m" (.localVar false 10) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .string)]), mode := .variable }) "GetX" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .string)]), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "BlankMixed" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.index (.ident "n" (.localVar false 11) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankNonStruct" [(.basic .bool), (.basic .uint64)]), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.fieldSel (.ident "i" (.localVar false 12) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankIface" [(.basic .bool), (.basic .bool)]), mode := .variable }) "Count" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankIface" [(.basic .bool), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "BlankIface" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "al" (.localVar false 13) { ty := (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAlias" [(.basic .bool), (.basic .uint64)] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.basic .uint64), (.basic .uint64), (.basic .uint64), (.basic .uint64)])), mode := .variable }) "X" { kind := .fieldVal, recv := (.alias "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAlias" [(.basic .bool), (.basic .uint64)] (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankMixed" [(.basic .uint64), (.basic .uint64), (.basic .uint64), (.basic .uint64)])), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.fieldSel (.ident "a" (.localVar false 14) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAnon" [(.basic .bool), (.basic .uint64)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankAnon" [(.basic .bool), (.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.struct [(.mk "Y" (.basic .uint64) false ""), (.mk "Z" (.basic .uint64) false "")] "struct{Y uint64; Z uint64}"), mode := .variable }) "Y" { kind := .fieldVal, recv := (.struct [(.mk "Y" (.basic .uint64) false ""), (.mk "Z" (.basic .uint64) false "")] "struct{Y uint64; Z uint64}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.indexList (.ident "blankFunc" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .bool), (.basic .uint64)]) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.call (.indexList (.ident "blankFuncMixed" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64), (.basic .bool), (.basic .string)]) { ty := (.func [(.typeParam "T" 0), (.typeParam "Val" 2)] false [(.typeParam "T" 0)]), mode := .value }) { ty := (.func [(.basic .uint64), (.basic .string)] false [(.basic .uint64)]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (7)) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "blank_params.go:79:6" })
 
 def decl15 : Decl :=
-  (.unsupported "type declaration" "blank_params.go:97:1")
+  (.types [{ name := "BlankWithBlankField", isAlias := false, typeParams := ["_"], defn := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "X" (.basic .uint64) false "")] "struct{_ uint64; X uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "blank_params.go:97:6" }])
 
 def decl16 : Decl :=
-  (.unsupported "type declaration" "blank_params.go:102:1")
+  (.types [{ name := "BlankWithBlankFields", isAlias := false, typeParams := ["A", "_"], defn := (.struct [(.mk "a" (.typeParam "A" 0) false ""), (.mk "_" (.basic .uint64) false ""), (.mk "_" (.basic .bool) false "")] "struct{a A; _ uint64; _ bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "blank_params.go:102:6" }])
 
 def decl17 : Decl :=
   (.func {
@@ -165,13 +189,16 @@ def decl17 : Decl :=
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "x", ty := (.typeParam "T" 0) }]
   variadic := false
-  results := [{ name := "_", ty := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "v" (.typeParam "T" 0) false "")]) }]
+  results := [{ name := "_", ty := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "v" (.typeParam "T" 0) false "")] "struct{_ uint64; v T}") }]
   body := (some [
-(.ret [(.compositeLit true [(.kv (.ident "v" .field { ty := (.typeParam "T" 0), mode := .novalue }) (.ident "x" (.localVar false 16) { ty := (.typeParam "T" 0), mode := .variable }))] { ty := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "v" (.typeParam "T" 0) false "")]), mode := .value })])])
-  pos := "blank_params.go:108:1" })
+(.ret [(.compositeLit true [(.kv (.ident "v" .field { ty := (.typeParam "T" 0), mode := .novalue }) (.ident "x" (.localVar false 16) { ty := (.typeParam "T" 0), mode := .variable }))] { ty := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "v" (.typeParam "T" 0) false "")] "struct{_ uint64; v T}"), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "blank_params.go:108:6" })
 
 def decl18 : Decl :=
-  (.unsupported "type declaration" "blank_params.go:118:1")
+  (.types [{ name := "BlankWrapper", isAlias := false, typeParams := ["A"], defn := (.struct [(.mk "a" (.typeParam "A" 0) false "")] "struct{a A}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Wrap", id := "Wrap", index := [0], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := false, recvName := "BlankWrapper", origin := "BlankWrapper.Wrap" }], ptrMethodSet := [{ name := "Wrap", id := "Wrap", index := [0], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := false, recvName := "BlankWrapper", origin := "BlankWrapper.Wrap" }], pos := "blank_params.go:118:6" }])
 
 def decl19 : Decl :=
   (.func {
@@ -181,10 +208,13 @@ def decl19 : Decl :=
   typeParams := [{ name := "_", constraint := (.interface [] []) }]
   params := []
   variadic := false
-  results := [{ name := "_", ty := (.interface [] []) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
   body := (some [
-(.ret [(.call (.ident "blankWrap" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)])]) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)])] false [(.struct [(.mk "_" (.basic .uint64) false ""), (.mk "v" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)]) false "")])]), mode := .value }) [(.ident "q" (.localVar false 17) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)]), mode := .variable })] false { ty := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "v" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)]) false "")]), mode := .value })])])
-  pos := "blank_params.go:122:1" })
+(.ret [(.call (.ident "blankWrap" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)])]) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)])] false [(.struct [(.mk "_" (.basic .uint64) false ""), (.mk "v" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)]) false "")] "struct{_ uint64; v github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.BlankWrapper[_]}")]), mode := .value }) [(.ident "q" (.localVar false 17) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)]), mode := .variable })] false { ty := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "v" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.typeParam "_" 0)]) false "")] "struct{_ uint64; v github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.BlankWrapper[_]}"), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "blank_params.go:122:26" })
 
 def decl20 : Decl :=
   (.func {
@@ -199,12 +229,15 @@ def decl20 : Decl :=
 (.define [(.ident "t" (.localVar true 18) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankField" [(.basic .bool)]), mode := .novalue })] [(.compositeLit true [(.kv (.ident "X" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (2)) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankField" [(.basic .bool)]), mode := .value })]),
 (.varDecl [(.varSpec [(.ident "u" (.localVar true 19) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankFields" [(.basic .uint64), (.basic .bool)]), mode := .novalue })] [])]),
 (.assign [(.fieldSel (.ident "u" (.localVar false 19) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankFields" [(.basic .uint64), (.basic .bool)]), mode := .variable }) "a" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankFields" [(.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (3)) })]),
-(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.call (.fieldSel (.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.basic .bool)]), mode := .value }) "Wrap" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "BlankWrapper" } { ty := (.func [] false [(.interface [] [])]), mode := .value }) [] false { ty := (.interface [] []), mode := .value })]),
+(.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.call (.fieldSel (.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.basic .bool)]), mode := .value }) "Wrap" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWrapper" [(.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "BlankWrapper" } { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .value }) [] false { ty := (.alias "" "any" [] (.interface [] [])), mode := .value })]),
 (.ret [(.binary .add (.fieldSel (.ident "t" (.localVar false 18) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankField" [(.basic .bool)]), mode := .variable }) "X" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankField" [(.basic .bool)]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.fieldSel (.ident "u" (.localVar false 19) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankFields" [(.basic .uint64), (.basic .bool)]), mode := .variable }) "a" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "BlankWithBlankFields" [(.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value })])])
-  pos := "blank_params.go:126:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "blank_params.go:126:6" })
 
 def decl21 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:8:1")
+  (.types [{ name := "CaptureSelf", isAlias := false, typeParams := ["CaptureSelf"], defn := (.struct [(.mk "X" (.typeParam "CaptureSelf" 0) false "")] "struct{X CaptureSelf}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Get", id := "Get", index := [0], sig := (.func [] false [(.typeParam "CaptureSelf" 0)]), recvPtr := false, recvName := "CaptureSelf", origin := "CaptureSelf.Get" }], ptrMethodSet := [{ name := "Get", id := "Get", index := [0], sig := (.func [] false [(.typeParam "CaptureSelf" 0)]), recvPtr := false, recvName := "CaptureSelf", origin := "CaptureSelf.Get" }], pos := "captured_params.go:8:6" }])
 
 def decl22 : Decl :=
   (.func {
@@ -217,7 +250,10 @@ def decl22 : Decl :=
   results := [{ name := "_", ty := (.typeParam "T" 0) }]
   body := (some [
 (.ret [(.fieldSel (.ident "c" (.localVar false 20) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSelf" [(.typeParam "T" 0)]), mode := .variable }) "X" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSelf" [(.typeParam "T" 0)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T" 0), mode := .variable })])])
-  pos := "captured_params.go:12:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "captured_params.go:12:25" })
 
 def decl23 : Decl :=
   (.func {
@@ -230,10 +266,13 @@ def decl23 : Decl :=
   results := [{ name := "_", ty := (.typeParam "captureSelfFunc" 0) }]
   body := (some [
 (.ret [(.ident "x" (.localVar false 21) { ty := (.typeParam "captureSelfFunc" 0), mode := .variable })])])
-  pos := "captured_params.go:17:1" })
+  localTypes := []
+  hasBody := true
+  doc := "captureSelfFunc's parameter is named like the function."
+  pos := "captured_params.go:17:6" })
 
 def decl24 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:23:1")
+  (.types [{ name := "CaptureField", isAlias := false, typeParams := ["A", "Index", "B"], defn := (.struct [(.mk "A" (.typeParam "A" 0) false ""), (.mk "Index" (.typeParam "Index" 1) false ""), (.mk "b" (.typeParam "B" 2) false ""), (.mk "_" (.basic .uint64) false "")] "struct{A A; Index Index; b B; _ uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "SetA", id := "SetA", index := [0], sig := (.func [(.typeParam "A" 0)] false []), recvPtr := true, recvName := "CaptureField", origin := "CaptureField.SetA" }], pos := "captured_params.go:23:6" }])
 
 def decl25 : Decl :=
   (.func {
@@ -246,7 +285,10 @@ def decl25 : Decl :=
   results := []
   body := (some [
 (.assign [(.fieldSel (.ident "c" (.localVar false 22) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureField" [(.typeParam "A" 0), (.typeParam "Index" 1), (.typeParam "B" 2)])), mode := .variable }) "A" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureField" [(.typeParam "A" 0), (.typeParam "Index" 1), (.typeParam "B" 2)])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "A" 0), mode := .variable })] [(.ident "a" (.localVar false 23) { ty := (.typeParam "A" 0), mode := .variable })])])
-  pos := "captured_params.go:30:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "captured_params.go:30:37" })
 
 def decl26 : Decl :=
   (.func {
@@ -256,13 +298,16 @@ def decl26 : Decl :=
   typeParams := [{ name := "A", constraint := (.interface [] []) }]
   params := [{ name := "x", ty := (.typeParam "A" 0) }]
   variadic := false
-  results := [{ name := "_", ty := (.struct [(.mk "A" (.typeParam "A" 0) false "")]) }]
+  results := [{ name := "_", ty := (.struct [(.mk "A" (.typeParam "A" 0) false "")] "struct{A A}") }]
   body := (some [
-(.ret [(.compositeLit true [(.kv (.ident "A" .field { ty := (.typeParam "A" 0), mode := .novalue }) (.ident "x" (.localVar false 24) { ty := (.typeParam "A" 0), mode := .variable }))] { ty := (.struct [(.mk "A" (.typeParam "A" 0) false "")]), mode := .value })])])
-  pos := "captured_params.go:36:1" })
+(.ret [(.compositeLit true [(.kv (.ident "A" .field { ty := (.typeParam "A" 0), mode := .novalue }) (.ident "x" (.localVar false 24) { ty := (.typeParam "A" 0), mode := .variable }))] { ty := (.struct [(.mk "A" (.typeParam "A" 0) false "")] "struct{A A}"), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "captureAnonField returns an unnamed struct with a field named like its\nparameter."
+  pos := "captured_params.go:36:6" })
 
 def decl27 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:42:1")
+  (.types [{ name := "CaptureOther", isAlias := false, typeParams := [], defn := (.struct [(.mk "Y" (.basic .uint64) false "")] "struct{Y uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "captured_params.go:42:6" }])
 
 def decl28 : Decl :=
   (.func {
@@ -275,7 +320,10 @@ def decl28 : Decl :=
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []) }]
   body := (some [
 (.ret [(.compositeLit true [(.kv (.ident "Y" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []), mode := .value })])])
-  pos := "captured_params.go:46:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "captured_params.go:46:6" })
 
 def decl29 : Decl :=
   (.func {
@@ -290,10 +338,13 @@ def decl29 : Decl :=
 (.define [(.ident "o" (.localVar true 25) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []), mode := .novalue })] [(.call (.ident "mkCaptureOther" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" []) { ty := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" [])]), mode := .value }) [] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []), mode := .value })]),
 (.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.ident "x" (.localVar false 26) { ty := (.typeParam "CaptureOther" 0), mode := .variable })]),
 (.ret [(.fieldSel (.ident "o" (.localVar false 25) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []), mode := .variable }) "Y" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })])])
-  pos := "captured_params.go:50:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "captured_params.go:50:6" })
 
 def decl30 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:59:1")
+  (.types [{ name := "CaptureSig", isAlias := false, typeParams := ["CaptureOther"], defn := (.struct [(.mk "X" (.typeParam "CaptureOther" 0) false "")] "struct{X CaptureOther}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Other", id := "Other", index := [0], sig := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" [])]), recvPtr := false, recvName := "CaptureSig", origin := "CaptureSig.Other" }], ptrMethodSet := [{ name := "Other", id := "Other", index := [0], sig := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" [])]), recvPtr := false, recvName := "CaptureSig", origin := "CaptureSig.Other" }], pos := "captured_params.go:59:6" }])
 
 def decl31 : Decl :=
   (.func {
@@ -306,13 +357,16 @@ def decl31 : Decl :=
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []) }]
   body := (some [
 (.ret [(.call (.ident "mkCaptureOther" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" []) { ty := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" [])]), mode := .value }) [] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []), mode := .value })])])
-  pos := "captured_params.go:63:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "captured_params.go:63:24" })
 
 def decl32 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:69:1")
+  (.types [{ name := "CaptureFramework", isAlias := false, typeParams := ["loc", "GoSlice"], defn := (.struct [(.mk "A" (.typeParam "loc" 0) false ""), (.mk "B" (.pointer (.typeParam "loc" 0)) false ""), (.mk "C" (.typeParam "GoSlice" 1) false ""), (.mk "D" (.slice (.typeParam "GoSlice" 1)) false "")] "struct{A loc; B *loc; C GoSlice; D []GoSlice}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "captured_params.go:69:6" }])
 
 def decl33 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:77:1")
+  (.types [{ name := "CaptureFree", isAlias := false, typeParams := ["T", "K"], defn := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "M" (.map (.typeParam "K" 1) (.typeParam "T" 0)) false "")] "struct{X T; M map[K]T}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "captured_params.go:77:6" }])
 
 def decl34 : Decl :=
   (.func {
@@ -320,21 +374,24 @@ def decl34 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "A", constraint := (.interface [] []) }]
-  params := [{ name := "x", ty := (.struct [(.mk "v" (.typeParam "A" 0) false "")]) }]
+  params := [{ name := "x", ty := (.struct [(.mk "v" (.typeParam "A" 0) false "")] "struct{v A}") }]
   variadic := false
   results := [{ name := "_", ty := (.typeParam "A" 0) }]
   body := (some [
-(.ret [(.fieldSel (.ident "x" (.localVar false 27) { ty := (.struct [(.mk "v" (.typeParam "A" 0) false "")]), mode := .variable }) "v" { kind := .fieldVal, recv := (.struct [(.mk "v" (.typeParam "A" 0) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "A" 0), mode := .variable })])])
-  pos := "captured_params.go:84:1" })
+(.ret [(.fieldSel (.ident "x" (.localVar false 27) { ty := (.struct [(.mk "v" (.typeParam "A" 0) false "")] "struct{v A}"), mode := .variable }) "v" { kind := .fieldVal, recv := (.struct [(.mk "v" (.typeParam "A" 0) false "")] "struct{v A}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "A" 0), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := "captureAnonShared and CaptureAnonShared use the same unnamed struct type\nin their own parameter A; CaptureAnonShared also has a field named A."
+  pos := "captured_params.go:84:6" })
 
 def decl35 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:88:1")
+  (.types [{ name := "CaptureAnonShared", isAlias := false, typeParams := ["A"], defn := (.struct [(.mk "w" (.struct [(.mk "v" (.typeParam "A" 0) false "")] "struct{v A}") false ""), (.mk "u" (.struct [(.mk "A" (.basic .uint64) false "")] "struct{A uint64}") false "")] "struct{w struct{v A}; u struct{A uint64}}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "captured_params.go:88:6" }])
 
 def decl36 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:95:1")
+  (.types [{ name := "CaptureElem", isAlias := false, typeParams := [], defn := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "captured_params.go:95:6" }])
 
 def decl37 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:97:1")
+  (.types [{ name := "captureElems", isAlias := false, typeParams := [], defn := (.slice (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureElem" [])), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "captured_params.go:97:6" }])
 
 def decl38 : Decl :=
   (.func {
@@ -347,7 +404,10 @@ def decl38 : Decl :=
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.typeParam "S" 1)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 28) { ty := (.typeParam "S" 1), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value })])])
-  pos := "captured_params.go:99:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "captured_params.go:99:6" })
 
 def decl39 : Decl :=
   (.func {
@@ -361,13 +421,16 @@ def decl39 : Decl :=
   body := (some [
 (.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.ident "e" (.localVar false 29) { ty := (.typeParam "CaptureElem" 0), mode := .variable })]),
 (.ret [(.call (.ident "captureInferG" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureElem" []), (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "captureElems" [])]) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "captureElems" [])] false [(.basic .uint64)]), mode := .value }) [(.ident "xs" (.localVar false 30) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "captureElems" []), mode := .variable })] false { ty := (.basic .uint64), mode := .value })])])
-  pos := "captured_params.go:103:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "captured_params.go:103:6" })
 
 def decl40 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:110:1")
+  (.types [{ name := "CaptureFoo", isAlias := false, typeParams := [], defn := (.struct [(.mk "a" (.basic .uint64) false "")] "struct{a uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "captured_params.go:110:6" }])
 
 def decl41 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:112:1")
+  (.types [{ name := "CaptureInner", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "M", id := "M", index := [0], sig := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" [])]), recvPtr := false, recvName := "CaptureInner", origin := "CaptureInner.M" }], ptrMethodSet := [{ name := "M", id := "M", index := [0], sig := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" [])]), recvPtr := false, recvName := "CaptureInner", origin := "CaptureInner.M" }], pos := "captured_params.go:112:6" }])
 
 def decl42 : Decl :=
   (.func {
@@ -380,13 +443,16 @@ def decl42 : Decl :=
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" []) }]
   body := (some [
 (.ret [(.compositeLit true [(.kv (.ident "a" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" []), mode := .value })])])
-  pos := "captured_params.go:114:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "captured_params.go:114:21" })
 
 def decl43 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:118:1")
+  (.types [{ name := "CapturePromoted", isAlias := false, typeParams := ["CaptureFoo"], defn := (.struct [(.mk "CaptureInner" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureInner" []) true ""), (.mk "x" (.typeParam "CaptureFoo" 0) false "")] "struct{github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.CaptureInner; x CaptureFoo}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "M", id := "M", index := [0, 0], sig := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" [])]), recvPtr := false, recvName := "CaptureInner", origin := "CaptureInner.M" }], ptrMethodSet := [{ name := "M", id := "M", index := [0, 0], sig := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" [])]), recvPtr := false, recvName := "CaptureInner", origin := "CaptureInner.M" }], pos := "captured_params.go:118:6" }])
 
 def decl44 : Decl :=
-  (.unsupported "type declaration" "captured_params.go:125:1")
+  (.types [{ name := "CaptureHead", isAlias := false, typeParams := ["github_com"], defn := (.struct [(.mk "x" (.typeParam "github_com" 0) false "")] "struct{x github_com}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "captured_params.go:125:6" }])
 
 def decl45 : Decl :=
   (.func {
@@ -401,7 +467,7 @@ def decl45 : Decl :=
 (.define [(.ident "s" (.localVar true 31) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSelf" [(.basic .uint64)]), mode := .novalue })] [(.compositeLit true [(.kv (.ident "X" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSelf" [(.basic .uint64)]), mode := .value })]),
 (.define [(.ident "f" (.localVar true 32) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureField" [(.basic .uint64), (.basic .bool), (.basic .string)]), mode := .novalue })] [(.compositeLit true [(.kv (.ident "A" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (2)) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureField" [(.basic .uint64), (.basic .bool), (.basic .string)]), mode := .value })]),
 (.expr (.call (.fieldSel (.ident "f" (.localVar false 32) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureField" [(.basic .uint64), (.basic .bool), (.basic .string)]), mode := .variable }) "SetA" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureField" [(.basic .uint64), (.basic .bool), (.basic .string)]), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "CaptureField" } { ty := (.func [(.basic .uint64)] false []), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (3)) })] false { ty := (.tuple []), mode := .novalue })),
-(.define [(.ident "a" (.localVar true 33) { ty := (.struct [(.mk "A" (.basic .uint64) false "")]), mode := .novalue })] [(.call (.index (.ident "captureAnonField" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64)]) { ty := (.func [(.typeParam "A" 0)] false [(.struct [(.mk "A" (.typeParam "A" 0) false "")])]), mode := .value }) (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) { ty := (.func [(.basic .uint64)] false [(.struct [(.mk "A" (.basic .uint64) false "")])]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (4)) })] false { ty := (.struct [(.mk "A" (.basic .uint64) false "")]), mode := .value })]),
+(.define [(.ident "a" (.localVar true 33) { ty := (.struct [(.mk "A" (.basic .uint64) false "")] "struct{A uint64}"), mode := .novalue })] [(.call (.index (.ident "captureAnonField" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64)]) { ty := (.func [(.typeParam "A" 0)] false [(.struct [(.mk "A" (.typeParam "A" 0) false "")] "struct{A A}")]), mode := .value }) (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) { ty := (.func [(.basic .uint64)] false [(.struct [(.mk "A" (.basic .uint64) false "")] "struct{A uint64}")]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (4)) })] false { ty := (.struct [(.mk "A" (.basic .uint64) false "")] "struct{A uint64}"), mode := .value })]),
 (.define [(.ident "g" (.localVar true 34) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSig" [(.basic .bool)]), mode := .novalue })] [(.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSig" [(.basic .bool)]), mode := .value })]),
 (.varDecl [(.varSpec [(.ident "x" (.localVar true 35) { ty := (.basic .uint64), mode := .novalue })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (5)) })])]),
 (.define [(.ident "fw" (.localVar true 36) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), mode := .novalue })] [(.compositeLit true [(.kv (.ident "A" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (6)) })), (.kv (.ident "B" .field { ty := (.pointer (.basic .uint64)), mode := .novalue }) (.unary .addr (.ident "x" (.localVar false 35) { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value })), (.kv (.ident "C" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (7)) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), mode := .value })]),
@@ -410,8 +476,11 @@ def decl45 : Decl :=
 (.define [(.ident "sh" (.localVar true 39) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureAnonShared" [(.basic .uint64)]), mode := .novalue })] [(.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureAnonShared" [(.basic .uint64)]), mode := .value })]),
 (.define [(.ident "pr" (.localVar true 40) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CapturePromoted" [(.basic .bool)]), mode := .novalue })] [(.compositeLit true [] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CapturePromoted" [(.basic .bool)]), mode := .value })]),
 (.define [(.ident "hd" (.localVar true 41) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureHead" [(.basic .uint64)]), mode := .novalue })] [(.compositeLit true [(.kv (.ident "x" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureHead" [(.basic .uint64)]), mode := .value })]),
-(.ret [(.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.call (.fieldSel (.ident "s" (.localVar false 31) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSelf" [(.basic .uint64)]), mode := .variable }) "Get" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSelf" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "CaptureSelf" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) (.call (.index (.ident "captureSelfFunc" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64)]) { ty := (.func [(.typeParam "captureSelfFunc" 0)] false [(.typeParam "captureSelfFunc" 0)]), mode := .value }) (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) { ty := (.func [(.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (9)) })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "f" (.localVar false 32) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureField" [(.basic .uint64), (.basic .bool), (.basic .string)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureField" [(.basic .uint64), (.basic .bool), (.basic .string)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "a" (.localVar false 33) { ty := (.struct [(.mk "A" (.basic .uint64) false "")]), mode := .variable }) "A" { kind := .fieldVal, recv := (.struct [(.mk "A" (.basic .uint64) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "other" (.localVar false 38) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []), mode := .variable }) "Y" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "fw" (.localVar false 36) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.star (.fieldSel (.ident "fw" (.localVar false 36) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), mode := .variable }) "B" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.basic .uint64)), mode := .variable }) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "fw" (.localVar false 36) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), mode := .variable }) "C" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "fr" (.localVar false 37) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFree" [(.basic .uint64), (.basic .bool)]), mode := .variable }) "X" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFree" [(.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.index (.ident "captureMentioned" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .bool)]) { ty := (.func [(.typeParam "CaptureOther" 0)] false [(.basic .uint64)]), mode := .value }) (.typeExpr { ty := (.basic .bool), mode := .typexpr }) { ty := (.func [(.basic .bool)] false [(.basic .uint64)]), mode := .value }) [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.call (.index (.ident "captureAnonShared" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64)]) { ty := (.func [(.struct [(.mk "v" (.typeParam "A" 0) false "")])] false [(.typeParam "A" 0)]), mode := .value }) (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) { ty := (.func [(.struct [(.mk "v" (.basic .uint64) false "")])] false [(.basic .uint64)]), mode := .value }) [(.compositeLit true [(.kv (.ident "v" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (11)) }))] { ty := (.struct [(.mk "v" (.basic .uint64) false "")]), mode := .value })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.fieldSel (.ident "sh" (.localVar false 39) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureAnonShared" [(.basic .uint64)]), mode := .variable }) "u" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureAnonShared" [(.basic .uint64)]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.struct [(.mk "A" (.basic .uint64) false "")]), mode := .variable }) "A" { kind := .fieldVal, recv := (.struct [(.mk "A" (.basic .uint64) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.index (.ident "captureInfer" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .bool)]) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "captureElems" []), (.typeParam "CaptureElem" 0)] false [(.basic .uint64)]), mode := .value }) (.typeExpr { ty := (.basic .bool), mode := .typexpr }) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "captureElems" []), (.basic .bool)] false [(.basic .uint64)]), mode := .value }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.call (.fieldSel (.ident "pr" (.localVar false 40) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CapturePromoted" [(.basic .bool)]), mode := .variable }) "M" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CapturePromoted" [(.basic .bool)]), index := [0, 0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "CaptureInner" } { ty := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" [])]), mode := .value }) [] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" []), mode := .value }) "a" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "hd" (.localVar false 41) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureHead" [(.basic .uint64)]), mode := .variable }) "x" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureHead" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value })])])
-  pos := "captured_params.go:129:1" })
+(.ret [(.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.call (.fieldSel (.ident "s" (.localVar false 31) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSelf" [(.basic .uint64)]), mode := .variable }) "Get" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureSelf" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "CaptureSelf" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) (.call (.index (.ident "captureSelfFunc" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64)]) { ty := (.func [(.typeParam "captureSelfFunc" 0)] false [(.typeParam "captureSelfFunc" 0)]), mode := .value }) (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) { ty := (.func [(.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (9)) })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "f" (.localVar false 32) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureField" [(.basic .uint64), (.basic .bool), (.basic .string)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureField" [(.basic .uint64), (.basic .bool), (.basic .string)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "a" (.localVar false 33) { ty := (.struct [(.mk "A" (.basic .uint64) false "")] "struct{A uint64}"), mode := .variable }) "A" { kind := .fieldVal, recv := (.struct [(.mk "A" (.basic .uint64) false "")] "struct{A uint64}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "other" (.localVar false 38) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []), mode := .variable }) "Y" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureOther" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "fw" (.localVar false 36) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.star (.fieldSel (.ident "fw" (.localVar false 36) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), mode := .variable }) "B" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.basic .uint64)), mode := .variable }) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "fw" (.localVar false 36) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), mode := .variable }) "C" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFramework" [(.basic .uint64), (.basic .uint64)]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "fr" (.localVar false 37) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFree" [(.basic .uint64), (.basic .bool)]), mode := .variable }) "X" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFree" [(.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.index (.ident "captureMentioned" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .bool)]) { ty := (.func [(.typeParam "CaptureOther" 0)] false [(.basic .uint64)]), mode := .value }) (.typeExpr { ty := (.basic .bool), mode := .typexpr }) { ty := (.func [(.basic .bool)] false [(.basic .uint64)]), mode := .value }) [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.call (.index (.ident "captureAnonShared" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64)]) { ty := (.func [(.struct [(.mk "v" (.typeParam "A" 0) false "")] "struct{v A}")] false [(.typeParam "A" 0)]), mode := .value }) (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) { ty := (.func [(.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}")] false [(.basic .uint64)]), mode := .value }) [(.compositeLit true [(.kv (.ident "v" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (11)) }))] { ty := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}"), mode := .value })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.fieldSel (.ident "sh" (.localVar false 39) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureAnonShared" [(.basic .uint64)]), mode := .variable }) "u" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureAnonShared" [(.basic .uint64)]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.struct [(.mk "A" (.basic .uint64) false "")] "struct{A uint64}"), mode := .variable }) "A" { kind := .fieldVal, recv := (.struct [(.mk "A" (.basic .uint64) false "")] "struct{A uint64}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.index (.ident "captureInfer" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .bool)]) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "captureElems" []), (.typeParam "CaptureElem" 0)] false [(.basic .uint64)]), mode := .value }) (.typeExpr { ty := (.basic .bool), mode := .typexpr }) { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "captureElems" []), (.basic .bool)] false [(.basic .uint64)]), mode := .value }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.call (.fieldSel (.ident "pr" (.localVar false 40) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CapturePromoted" [(.basic .bool)]), mode := .variable }) "M" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CapturePromoted" [(.basic .bool)]), index := [0, 0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "CaptureInner" } { ty := (.func [] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" [])]), mode := .value }) [] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" []), mode := .value }) "a" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureFoo" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "hd" (.localVar false 41) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureHead" [(.basic .uint64)]), mode := .variable }) "x" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureHead" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "captured_params.go:129:6" })
 
 def decl46 : Decl :=
   (.func {
@@ -424,7 +493,10 @@ def decl46 : Decl :=
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
 (.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.typeParam "T" 0)] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 42) { ty := (.typeParam "T" 0), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
-  pos := "constraints.go:3:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "constraints.go:3:6" })
 
 def decl47 : Decl :=
   (.func {
@@ -437,7 +509,10 @@ def decl47 : Decl :=
   results := [{ name := "_", ty := (.typeParam "S" 0) }]
   body := (some [
 (.ret [(.call (.ident "append" (.builtin "append") { ty := (.func [(.typeParam "S" 0), (.slice (.typeParam "E" 1))] true [(.typeParam "S" 0)]), mode := .builtin }) [(.compositeLit true [] { ty := (.typeParam "S" 0), mode := .value }), (.ident "s" (.localVar false 43) { ty := (.typeParam "S" 0), mode := .variable })] true { ty := (.typeParam "S" 0), mode := .value })])])
-  pos := "constraints.go:10:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Clone copies a generic slice.\n\nSlightly simplified from [slices.Clone]."
+  pos := "constraints.go:10:6" })
 
 def decl48 : Decl :=
   (.func {
@@ -455,7 +530,10 @@ def decl48 : Decl :=
 (.define [(.ident "v" (.localVar true 50) { ty := (.typeParam "V" 2), mode := .novalue })] [(.index (.ident "m1" (.localVar false 46) { ty := (.typeParam "M" 0), mode := .variable }) (.ident "k" (.localVar false 44) { ty := (.typeParam "K" 1), mode := .variable }) { ty := (.typeParam "V" 2), mode := .mapindex })]),
 (.assign [(.index (.ident "m2" (.localVar false 49) { ty := (.typeParam "M" 0), mode := .variable }) (.ident "k" (.localVar false 44) { ty := (.typeParam "K" 1), mode := .variable }) { ty := (.typeParam "V" 2), mode := .mapindex })] [(.ident "v" (.localVar false 50) { ty := (.typeParam "V" 2), mode := .variable })])]),
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
-  pos := "constraints.go:16:1" })
+  localTypes := []
+  hasBody := true
+  doc := "A map type parameter is ranged over, indexed and assigned to as its core\ntype (from [maps.Equal] and [maps.Copy])."
+  pos := "constraints.go:16:6" })
 
 def decl49 : Decl :=
   (.func {
@@ -471,19 +549,22 @@ def decl49 : Decl :=
 (.range (some (.ident "i" (.localVar true 52) { ty := (.basic .int), mode := .novalue })) none true (.star (.ident "q" (.localVar false 53) { ty := (.pointer (.typeParam "A" 0)), mode := .variable }) { ty := (.typeParam "A" 0), mode := .variable }) [
 (.assignOp .add (.ident "n" (.localVar false 51) { ty := (.basic .int), mode := .variable }) (.ident "i" (.localVar false 52) { ty := (.basic .int), mode := .variable }) true true)]),
 (.ret [(.ident "n" (.localVar false 51) { ty := (.basic .int), mode := .variable })])])
-  pos := "constraints.go:29:1" })
+  localTypes := []
+  hasBody := true
+  doc := "A type parameter of array core type: the length of `*q` is not constant (its\ntype is not an array type), so Go evaluates `*q` and panics if q is nil."
+  pos := "constraints.go:29:6" })
 
 def decl50 : Decl :=
-  (.unsupported "type declaration" "constraints.go:37:1")
+  (.types [{ name := "ComparableOnly", isAlias := false, typeParams := [], defn := (.interface [] [(.named "" "comparable" [])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [], ptrMethodSet := [], pos := "constraints.go:37:6" }])
 
 def decl51 : Decl :=
-  (.unsupported "type declaration" "constraints.go:41:1")
+  (.types [{ name := "ComparableObject", isAlias := false, typeParams := [], defn := (.interface [(.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "" "comparable" [])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Name", id := "Name", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "ComparableObject", origin := "ComparableObject.Name" }], ptrMethodSet := [], pos := "constraints.go:41:6" }])
 
 def decl52 : Decl :=
-  (.unsupported "type declaration" "constraints.go:46:1")
+  (.types [{ name := "ComparableSubObject", isAlias := false, typeParams := [], defn := (.interface [(.mk "ID" "" (.func [] false [(.basic .uint64)])), (.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "ComparableObject" [])]), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "ID", id := "ID", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := false, recvName := "ComparableSubObject", origin := "ComparableSubObject.ID" }, { name := "Name", id := "Name", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "ComparableObject", origin := "ComparableObject.Name" }], ptrMethodSet := [], pos := "constraints.go:46:6" }])
 
 def decl53 : Decl :=
-  (.unsupported "type declaration" "constraints.go:51:1")
+  (.types [{ name := "ComparableAlias", isAlias := true, typeParams := [], defn := (.named "" "comparable" []), target := (.named "" "comparable" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "constraints.go:51:6" }])
 
 def decl54 : Decl :=
   (.func {
@@ -496,10 +577,13 @@ def decl54 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .land (.binary .eql (.ident "a" (.localVar false 54) { ty := (.typeParam "T" 0), mode := .variable }) (.ident "b" (.localVar false 55) { ty := (.typeParam "T" 0), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.binary .eql (.call (.fieldSel (.ident "a" (.localVar false 54) { ty := (.typeParam "T" 0), mode := .variable }) "Name" { kind := .methodVal, recv := (.typeParam "T" 0), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "ComparableObject" } { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) (.call (.fieldSel (.ident "b" (.localVar false 55) { ty := (.typeParam "T" 0), mode := .variable }) "Name" { kind := .methodVal, recv := (.typeParam "T" 0), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "ComparableObject" } { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "constraints.go:53:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "constraints.go:53:6" })
 
 def decl55 : Decl :=
-  (.unsupported "type declaration" "generics.go:8:1")
+  (.types [{ name := "Box", isAlias := false, typeParams := ["T"], defn := (.struct [(.mk "Value" (.typeParam "T" 0) false "")] "struct{Value T}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Get", id := "Get", index := [0], sig := (.func [] false [(.typeParam "T" 0)]), recvPtr := false, recvName := "Box", origin := "Box.Get" }], ptrMethodSet := [{ name := "Get", id := "Get", index := [0], sig := (.func [] false [(.typeParam "T" 0)]), recvPtr := false, recvName := "Box", origin := "Box.Get" }], pos := "generics.go:8:6" }])
 
 def decl56 : Decl :=
   (.func {
@@ -512,7 +596,10 @@ def decl56 : Decl :=
   results := [{ name := "_", ty := (.typeParam "T" 0) }]
   body := (some [
 (.ret [(.fieldSel (.ident "b" (.localVar false 56) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.typeParam "T" 0)]), mode := .variable }) "Value" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.typeParam "T" 0)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T" 0), mode := .variable })])])
-  pos := "generics.go:13:1" })
+  localTypes := []
+  hasBody := true
+  doc := "BoxGet is a function getter (rather than a method)"
+  pos := "generics.go:13:6" })
 
 def decl57 : Decl :=
   (.func {
@@ -525,7 +612,10 @@ def decl57 : Decl :=
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.fieldSel (.ident "b" (.localVar false 57) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.basic .uint64)]), mode := .variable }) "Value" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })])])
-  pos := "generics.go:17:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "generics.go:17:6" })
 
 def decl58 : Decl :=
   (.func {
@@ -538,7 +628,10 @@ def decl58 : Decl :=
   results := [{ name := "_", ty := (.typeParam "T" 0) }]
   body := (some [
 (.ret [(.fieldSel (.ident "b" (.localVar false 58) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.typeParam "T" 0)]), mode := .variable }) "Value" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.typeParam "T" 0)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T" 0), mode := .variable })])])
-  pos := "generics.go:21:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "generics.go:21:17" })
 
 def decl59 : Decl :=
   (.func {
@@ -551,7 +644,10 @@ def decl59 : Decl :=
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.typeParam "T" 0)]) }]
   body := (some [
 (.ret [(.compositeLit true [(.kv (.ident "Value" .field { ty := (.typeParam "T" 0), mode := .novalue }) (.ident "value" (.localVar false 59) { ty := (.typeParam "T" 0), mode := .variable }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.typeParam "T" 0)]), mode := .value })])])
-  pos := "generics.go:25:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "generics.go:25:6" })
 
 def decl60 : Decl :=
   (.func {
@@ -564,7 +660,10 @@ def decl60 : Decl :=
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.basic .uint64)]) }]
   body := (some [
 (.ret [(.compositeLit true [(.kv (.ident "Value" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (42)) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.basic .uint64)]), mode := .value })])])
-  pos := "generics.go:29:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "generics.go:29:6" })
 
 def decl61 : Decl :=
   (.func {
@@ -578,10 +677,13 @@ def decl61 : Decl :=
   body := (some [
 (.define [(.ident "x" (.localVar true 60) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.basic .uint64)]), mode := .novalue })] [(.call (.ident "makeGenericBox" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64)]) { ty := (.func [(.basic .uint64)] false [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.basic .uint64)])]), mode := .value }) [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (42)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (42)) })] false { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.basic .uint64)]), mode := .value })]),
 (.ret [(.call (.fieldSel (.ident "x" (.localVar false 60) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.basic .uint64)]), mode := .variable }) "Get" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Box" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Box" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })])])
-  pos := "generics.go:34:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "generics.go:34:6" })
 
 def decl62 : Decl :=
-  (.unsupported "type declaration" "generics.go:39:1")
+  (.types [{ name := "Container", isAlias := false, typeParams := ["T"], defn := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "Y" (.map (.basic .int) (.typeParam "T" 0)) false ""), (.mk "Z" (.pointer (.typeParam "T" 0)) false ""), (.mk "W" (.basic .uint64) false "")] "struct{X T; Y map[int]T; Z *T; W uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "generics.go:39:6" }])
 
 def decl63 : Decl :=
   (.func {
@@ -598,19 +700,22 @@ def decl63 : Decl :=
 (.assign [(.index (.fieldSel (.ident "container" (.localVar false 61) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Container" [(.basic .uint64)]), mode := .variable }) "Y" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Container" [(.basic .uint64)]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.map (.basic .int) (.basic .uint64)), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) { ty := (.basic .uint64), mode := .mapindex })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (3)) })]),
 (.assign [(.fieldSel (.ident "container" (.localVar false 61) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Container" [(.basic .uint64)]), mode := .variable }) "Z" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Container" [(.basic .uint64)]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.basic .uint64)), mode := .variable })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.basic .uint64)] false [(.pointer (.basic .uint64))]), mode := .builtin }) [(.typeExpr { ty := (.basic .uint64), mode := .typexpr })] false { ty := (.pointer (.basic .uint64)), mode := .value })]),
 (.assign [(.fieldSel (.ident "container" (.localVar false 61) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Container" [(.basic .uint64)]), mode := .variable }) "W" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Container" [(.basic .uint64)]), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (4)) })])])
-  pos := "generics.go:47:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "generics.go:47:6" })
 
 def decl64 : Decl :=
-  (.unsupported "type declaration" "generics.go:56:1")
+  (.types [{ name := "UseContainer", isAlias := false, typeParams := [], defn := (.struct [(.mk "X" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "Container" [(.basic .uint64)]) false "")] "struct{X github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.Container[uint64]}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "generics.go:56:6" }])
 
 def decl65 : Decl :=
-  (.unsupported "type declaration" "generics.go:62:1")
+  (.types [{ name := "OnlyIndirect", isAlias := false, typeParams := ["T"], defn := (.struct [(.mk "X" (.slice (.typeParam "T" 0)) false ""), (.mk "Y" (.pointer (.typeParam "T" 0)) false "")] "struct{X []T; Y *T}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "generics.go:62:6" }])
 
 def decl66 : Decl :=
-  (.unsupported "type declaration" "generics.go:70:1")
+  (.types [{ name := "MultiParam", isAlias := false, typeParams := ["A", "B"], defn := (.struct [(.mk "Y" (.typeParam "B" 1) false ""), (.mk "X" (.typeParam "A" 0) false "")] "struct{Y B; X A}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "generics.go:70:6" }])
 
 def decl67 : Decl :=
-  (.unsupported "type declaration" "generics.go:75:1")
+  (.types [{ name := "TypeParamCollision", isAlias := false, typeParams := ["T", "C"], defn := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "Y" (.typeParam "C" 1) false "")] "struct{X T; Y C}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "generics.go:75:6" }])
 
 def decl68 : Decl :=
   (.func {
@@ -624,7 +729,10 @@ def decl68 : Decl :=
   body := (some [
 (.define [(.ident "mp" (.localVar true 62) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.basic .uint64), (.basic .bool)]), mode := .novalue })] [(.compositeLit true [(.kv (.ident "Y" .field { ty := (.basic .bool), mode := .novalue }) (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })), (.kv (.ident "X" .field { ty := (.basic .uint64), mode := .novalue }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.basic .uint64), (.basic .bool)]), mode := .value })]),
 (.assign [(.fieldSel (.ident "mp" (.localVar false 62) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.basic .uint64), (.basic .bool)]), mode := .variable }) "X" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.basic .uint64), (.basic .bool)]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (2)) })])])
-  pos := "generics.go:80:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "generics.go:80:6" })
 
 def decl69 : Decl :=
   (.func {
@@ -639,7 +747,10 @@ def decl69 : Decl :=
 (.define [(.ident "temp" (.localVar true 63) { ty := (.typeParam "A" 0), mode := .novalue })] [(.fieldSel (.ident "p" (.localVar false 64) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.typeParam "A" 0), (.typeParam "A" 0)])), mode := .variable }) "X" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.typeParam "A" 0), (.typeParam "A" 0)])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "A" 0), mode := .variable })]),
 (.assign [(.fieldSel (.ident "p" (.localVar false 64) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.typeParam "A" 0), (.typeParam "A" 0)])), mode := .variable }) "X" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.typeParam "A" 0), (.typeParam "A" 0)])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "A" 0), mode := .variable })] [(.fieldSel (.ident "p" (.localVar false 64) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.typeParam "A" 0), (.typeParam "A" 0)])), mode := .variable }) "Y" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.typeParam "A" 0), (.typeParam "A" 0)])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "A" 0), mode := .variable })]),
 (.assign [(.fieldSel (.ident "p" (.localVar false 64) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.typeParam "A" 0), (.typeParam "A" 0)])), mode := .variable }) "Y" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "MultiParam" [(.typeParam "A" 0), (.typeParam "A" 0)])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "A" 0), mode := .variable })] [(.ident "temp" (.localVar false 63) { ty := (.typeParam "A" 0), mode := .variable })])])
-  pos := "generics.go:85:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "generics.go:85:6" })
 
 def decl70 : Decl :=
   (.func {
@@ -652,7 +763,10 @@ def decl70 : Decl :=
   results := [{ name := "_", ty := (.slice (.typeParam "B" 1)) }]
   body := (some [
 (.ret [(.compositeLit true [(.val (.ident "b" (.localVar false 65) { ty := (.typeParam "B" 1), mode := .variable }))] { ty := (.slice (.typeParam "B" 1)), mode := .value })])])
-  pos := "generics.go:91:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "generics.go:91:6" })
 
 def decl71 : Decl :=
   (.func {
@@ -666,7 +780,10 @@ def decl71 : Decl :=
   body := (some [
 (.expr (.call (.indexList (.ident "multiParamFunc" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64), (.basic .bool)]) { ty := (.func [(.typeParam "A" 0), (.typeParam "B" 1)] false [(.slice (.typeParam "B" 1))]), mode := .value }) { ty := (.func [(.basic .uint64), (.basic .bool)] false [(.slice (.basic .bool))]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })] false { ty := (.slice (.basic .bool)), mode := .value })),
 (.ret [])])
-  pos := "generics.go:95:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "generics.go:95:6" })
 
 def decl72 : Decl :=
   (.func {
@@ -680,40 +797,43 @@ def decl72 : Decl :=
   body := (some [
 (.varDecl [(.varSpec [(.ident "x" (.localVar true 66) { ty := (.basic .uint64), mode := .novalue })] [])]),
 (.expr (.call (.selector (.ident "helpers" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics/helpers") { ty := (.unsupported "invalid type"), mode := .novalue }) "AnyPointer" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics/helpers" [(.basic .uint64)]) { ty := (.func [(.pointer (.basic .uint64))] false []), mode := .value }) [(.unary .addr (.ident "x" (.localVar false 66) { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "generics.go:101:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "generics.go:101:6" })
 
 def decl73 : Decl :=
-  (.unsupported "type declaration" "generics.go:106:1")
+  (.types [{ name := "nonStructGeneric", isAlias := false, typeParams := ["T"], defn := (.slice (.typeParam "T" 0)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "generics.go:106:6" }])
 
 def decl74 : Decl :=
-  (.unsupported "type declaration" "generics.go:108:1")
+  (.types [{ name := "useNonStructGeneric", isAlias := false, typeParams := ["T"], defn := (.struct [(.mk "x" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "nonStructGeneric" [(.typeParam "T" 0)]) false "")] "struct{x github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.nonStructGeneric[T]}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "generics.go:108:6" }])
 
 def decl75 : Decl :=
-  (.unsupported "type declaration" "renamed_params.go:8:1")
+  (.types [{ name := "RenamedPrimed", isAlias := false, typeParams := ["Index", "Slice", "W64", "Set"], defn := (.struct [(.mk "A" (.typeParam "Index" 0) false ""), (.mk "B" (.typeParam "Slice" 1) false ""), (.mk "C" (.typeParam "W64" 2) false ""), (.mk "D" (.typeParam "Set" 3) false "")] "struct{A Index; B Slice; C W64; D Set}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "renamed_params.go:8:6" }])
 
 def decl76 : Decl :=
-  (.unsupported "type declaration" "renamed_params.go:16:1")
+  (.types [{ name := "RenamedShadow", isAlias := false, typeParams := ["Val", "Int", "Bool", "List"], defn := (.struct [(.mk "A" (.typeParam "Val" 0) false ""), (.mk "B" (.typeParam "Int" 1) false ""), (.mk "C" (.typeParam "Bool" 2) false ""), (.mk "D" (.typeParam "List" 3) false "")] "struct{A Val; B Int; C Bool; D List}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "renamed_params.go:16:6" }])
 
 def decl77 : Decl :=
-  (.unsupported "type declaration" "renamed_params.go:24:1")
+  (.types [{ name := "RenamedKeyword", isAlias := false, typeParams := ["at", "from", "Ä"], defn := (.struct [(.mk "A" (.typeParam "at" 0) false ""), (.mk "B" (.typeParam "from" 1) false ""), (.mk "C" (.typeParam "Ä" 2) false "")] "struct{A at; B from; C Ä}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "renamed_params.go:24:6" }])
 
 def decl78 : Decl :=
-  (.unsupported "type declaration" "renamed_params.go:31:1")
+  (.types [{ name := "RenamedMixed", isAlias := false, typeParams := ["T", "Index", "U"], defn := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "Y" (.typeParam "Index" 1) false ""), (.mk "Z" (.typeParam "U" 2) false "")] "struct{X T; Y Index; Z U}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "GetX", id := "GetX", index := [1], sig := (.func [] false [(.typeParam "T" 0)]), recvPtr := false, recvName := "RenamedMixed", origin := "RenamedMixed.GetX" }, { name := "GetY", id := "GetY", index := [0], sig := (.func [] false [(.typeParam "Index" 1)]), recvPtr := false, recvName := "RenamedMixed", origin := "RenamedMixed.GetY" }], ptrMethodSet := [{ name := "GetX", id := "GetX", index := [1], sig := (.func [] false [(.typeParam "T" 0)]), recvPtr := false, recvName := "RenamedMixed", origin := "RenamedMixed.GetX" }, { name := "GetY", id := "GetY", index := [0], sig := (.func [] false [(.typeParam "Index" 1)]), recvPtr := false, recvName := "RenamedMixed", origin := "RenamedMixed.GetY" }, { name := "SetY", id := "SetY", index := [2], sig := (.func [(.typeParam "Index" 1)] false []), recvPtr := true, recvName := "RenamedMixed", origin := "RenamedMixed.SetY" }], pos := "renamed_params.go:31:6" }])
 
 def decl79 : Decl :=
-  (.unsupported "type declaration" "renamed_params.go:39:1")
+  (.types [{ name := "RenamedNested", isAlias := false, typeParams := ["Val", "Index"], defn := (.struct [(.mk "Inner" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "Val" 0), (.typeParam "Index" 1), (.typeParam "Val" 0)]) false ""), (.mk "Ptr" (.pointer (.typeParam "Index" 1)) false ""), (.mk "S" (.slice (.typeParam "Val" 0)) false ""), (.mk "M" (.map (.basic .uint64) (.typeParam "Index" 1)) false "")] "struct{Inner github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.RenamedMixed[Val, Index, Val]; Ptr *Index; S []Val; M map[uint64]Index}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "renamed_params.go:39:6" }])
 
 def decl80 : Decl :=
-  (.unsupported "type declaration" "renamed_params.go:47:1")
+  (.types [{ name := "RenamedNonStruct", isAlias := false, typeParams := ["Index"], defn := (.slice (.typeParam "Index" 0)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "renamed_params.go:47:6" }])
 
 def decl81 : Decl :=
-  (.unsupported "type declaration" "renamed_params.go:49:1")
+  (.types [{ name := "useRenamedNonStruct", isAlias := false, typeParams := ["Val"], defn := (.struct [(.mk "x" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNonStruct" [(.typeParam "Val" 0)]) false "")] "struct{x github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.RenamedNonStruct[Val]}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "renamed_params.go:49:6" }])
 
 def decl82 : Decl :=
-  (.unsupported "type declaration" "renamed_params.go:55:1")
+  (.types [{ name := "RenamedAnonField", isAlias := false, typeParams := ["Val"], defn := (.struct [(.mk "inner" (.struct [(.mk "v" (.typeParam "Val" 0) false "")] "struct{v Val}") false "")] "struct{inner struct{v Val}}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "renamed_params.go:55:6" }])
 
 def decl83 : Decl :=
-  (.unsupported "type declaration" "renamed_params.go:60:1")
+  (.types [{ name := "RenamedIface", isAlias := false, typeParams := ["Val"], defn := (.interface [(.mk "GetX" "" (.func [] false [(.typeParam "Val" 0)]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "GetX", id := "GetX", index := [0], sig := (.func [] false [(.typeParam "Val" 0)]), recvPtr := false, recvName := "RenamedIface", origin := "RenamedIface.GetX" }], ptrMethodSet := [], pos := "renamed_params.go:60:6" }])
 
 def decl84 : Decl :=
   (.func {
@@ -726,7 +846,10 @@ def decl84 : Decl :=
   results := [{ name := "_", ty := (.typeParam "Index" 1) }]
   body := (some [
 (.ret [(.fieldSel (.ident "r" (.localVar false 67) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "T" 0), (.typeParam "Index" 1), (.typeParam "U" 2)]), mode := .variable }) "Y" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "T" 0), (.typeParam "Index" 1), (.typeParam "U" 2)]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "Index" 1), mode := .variable })])])
-  pos := "renamed_params.go:66:1" })
+  localTypes := []
+  hasBody := true
+  doc := "The receivers name the parameters as declared, by other renamed names, and\nby plain names."
+  pos := "renamed_params.go:66:36" })
 
 def decl85 : Decl :=
   (.func {
@@ -739,7 +862,10 @@ def decl85 : Decl :=
   results := [{ name := "_", ty := (.typeParam "Val" 0) }]
   body := (some [
 (.ret [(.fieldSel (.ident "r" (.localVar false 68) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "Val" 0), (.typeParam "Int" 1), (.typeParam "List" 2)]), mode := .variable }) "X" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "Val" 0), (.typeParam "Int" 1), (.typeParam "List" 2)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "Val" 0), mode := .variable })])])
-  pos := "renamed_params.go:70:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "renamed_params.go:70:39" })
 
 def decl86 : Decl :=
   (.func {
@@ -752,7 +878,10 @@ def decl86 : Decl :=
   results := []
   body := (some [
 (.assign [(.fieldSel (.ident "r" (.localVar false 69) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "A" 0), (.typeParam "B" 1), (.typeParam "C" 2)])), mode := .variable }) "Y" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "A" 0), (.typeParam "B" 1), (.typeParam "C" 2)])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "B" 1), mode := .variable })] [(.ident "b" (.localVar false 70) { ty := (.typeParam "B" 1), mode := .variable })])])
-  pos := "renamed_params.go:74:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "renamed_params.go:74:33" })
 
 def decl87 : Decl :=
   (.func {
@@ -765,7 +894,10 @@ def decl87 : Decl :=
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "Val" 0), (.typeParam "Index" 1), (.typeParam "Val" 0)]) }]
   body := (some [
 (.ret [(.compositeLit true [(.kv (.ident "X" .field { ty := (.typeParam "Val" 0), mode := .novalue }) (.ident "v" (.localVar false 71) { ty := (.typeParam "Val" 0), mode := .variable })), (.kv (.ident "Y" .field { ty := (.typeParam "Index" 1), mode := .novalue }) (.ident "i" (.localVar false 72) { ty := (.typeParam "Index" 1), mode := .variable })), (.kv (.ident "Z" .field { ty := (.typeParam "Val" 0), mode := .novalue }) (.ident "v" (.localVar false 71) { ty := (.typeParam "Val" 0), mode := .variable }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "Val" 0), (.typeParam "Index" 1), (.typeParam "Val" 0)]), mode := .value })])])
-  pos := "renamed_params.go:78:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "renamed_params.go:78:6" })
 
 def decl88 : Decl :=
   (.func {
@@ -777,9 +909,12 @@ def decl88 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.typeParam "Index" 0) }]
   body := (some [
-(.define [(.ident "s" (.localVar true 73) { ty := (.struct [(.mk "f" (.typeParam "Index" 0) false "")]), mode := .novalue })] [(.compositeLit true [(.kv (.ident "f" .field { ty := (.typeParam "Index" 0), mode := .novalue }) (.ident "i" (.localVar false 74) { ty := (.typeParam "Index" 0), mode := .variable }))] { ty := (.struct [(.mk "f" (.typeParam "Index" 0) false "")]), mode := .value })]),
-(.ret [(.fieldSel (.ident "s" (.localVar false 73) { ty := (.struct [(.mk "f" (.typeParam "Index" 0) false "")]), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.typeParam "Index" 0) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "Index" 0), mode := .variable })])])
-  pos := "renamed_params.go:83:1" })
+(.define [(.ident "s" (.localVar true 73) { ty := (.struct [(.mk "f" (.typeParam "Index" 0) false "")] "struct{f Index}"), mode := .novalue })] [(.compositeLit true [(.kv (.ident "f" .field { ty := (.typeParam "Index" 0), mode := .novalue }) (.ident "i" (.localVar false 74) { ty := (.typeParam "Index" 0), mode := .variable }))] { ty := (.struct [(.mk "f" (.typeParam "Index" 0) false "")] "struct{f Index}"), mode := .value })]),
+(.ret [(.fieldSel (.ident "s" (.localVar false 73) { ty := (.struct [(.mk "f" (.typeParam "Index" 0) false "")] "struct{f Index}"), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.typeParam "Index" 0) false "")] "struct{f Index}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "Index" 0), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := "renamedAnon uses an unnamed struct type over a renamed parameter."
+  pos := "renamed_params.go:83:6" })
 
 def decl89 : Decl :=
   (.func {
@@ -800,48 +935,58 @@ def decl89 : Decl :=
 (.assign [(.fieldSel (.ident "n" (.localVar false 79) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNested" [(.basic .uint64), (.basic .bool)]), mode := .variable }) "Inner" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNested" [(.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), mode := .variable })] [(.ident "m" (.localVar false 78) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), mode := .variable })]),
 (.varDecl [(.varSpec [(.ident "ns" (.localVar true 80) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "useRenamedNonStruct" [(.basic .uint64)]), mode := .novalue })] [])]),
 (.varDecl [(.varSpec [(.ident "a" (.localVar true 81) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedAnonField" [(.basic .uint64)]), mode := .novalue })] [])]),
-(.assign [(.fieldSel (.fieldSel (.ident "a" (.localVar false 81) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedAnonField" [(.basic .uint64)]), mode := .variable }) "inner" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedAnonField" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.struct [(.mk "v" (.basic .uint64) false "")]), mode := .variable }) "v" { kind := .fieldVal, recv := (.struct [(.mk "v" (.basic .uint64) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (8)) })]),
+(.assign [(.fieldSel (.fieldSel (.ident "a" (.localVar false 81) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedAnonField" [(.basic .uint64)]), mode := .variable }) "inner" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedAnonField" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}"), mode := .variable }) "v" { kind := .fieldVal, recv := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable })] [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (8)) })]),
 (.varDecl [(.varSpec [(.ident "i" (.localVar true 82) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedIface" [(.basic .uint64)]), mode := .novalue })] [(.ident "m" (.localVar false 78) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), mode := .variable })])]),
-(.ret [(.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.fieldSel (.ident "p" (.localVar false 75) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedPrimed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedPrimed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.fieldSel (.ident "p" (.localVar false 75) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedPrimed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), mode := .variable }) "C" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedPrimed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "s" (.localVar false 76) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedShadow" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedShadow" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "s" (.localVar false 76) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedShadow" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), mode := .variable }) "C" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedShadow" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "k" (.localVar false 77) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedKeyword" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedKeyword" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "k" (.localVar false 77) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedKeyword" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), mode := .variable }) "C" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedKeyword" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.fieldSel (.ident "i" (.localVar false 82) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedIface" [(.basic .uint64)]), mode := .variable }) "GetX" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedIface" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "RenamedIface" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.fieldSel (.ident "n" (.localVar false 79) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNested" [(.basic .uint64), (.basic .bool)]), mode := .variable }) "Inner" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNested" [(.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), mode := .variable }) "Z" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNonStruct" [(.basic .uint64)])] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "ns" (.localVar false 80) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "useRenamedNonStruct" [(.basic .uint64)]), mode := .variable }) "x" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "useRenamedNonStruct" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNonStruct" [(.basic .uint64)]), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.fieldSel (.ident "a" (.localVar false 81) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedAnonField" [(.basic .uint64)]), mode := .variable }) "inner" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedAnonField" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.struct [(.mk "v" (.basic .uint64) false "")]), mode := .variable }) "v" { kind := .fieldVal, recv := (.struct [(.mk "v" (.basic .uint64) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.index (.ident "renamedAnon" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64)]) { ty := (.func [(.typeParam "Index" 0)] false [(.typeParam "Index" 0)]), mode := .value }) (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) { ty := (.func [(.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (9)) })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value })])])
-  pos := "renamed_params.go:88:1" })
+(.ret [(.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.binary .add (.fieldSel (.ident "p" (.localVar false 75) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedPrimed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedPrimed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.fieldSel (.ident "p" (.localVar false 75) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedPrimed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), mode := .variable }) "C" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedPrimed" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "s" (.localVar false 76) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedShadow" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedShadow" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "s" (.localVar false 76) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedShadow" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), mode := .variable }) "C" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedShadow" [(.basic .uint64), (.basic .bool), (.basic .uint64), (.basic .bool)]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "k" (.localVar false 77) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedKeyword" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), mode := .variable }) "A" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedKeyword" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.ident "k" (.localVar false 77) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedKeyword" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), mode := .variable }) "C" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedKeyword" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.fieldSel (.ident "i" (.localVar false 82) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedIface" [(.basic .uint64)]), mode := .variable }) "GetX" { kind := .methodVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedIface" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "RenamedIface" } { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.fieldSel (.ident "n" (.localVar false 79) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNested" [(.basic .uint64), (.basic .bool)]), mode := .variable }) "Inner" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNested" [(.basic .uint64), (.basic .bool)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), mode := .variable }) "Z" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.basic .uint64), (.basic .bool), (.basic .uint64)]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNonStruct" [(.basic .uint64)])] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "ns" (.localVar false 80) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "useRenamedNonStruct" [(.basic .uint64)]), mode := .variable }) "x" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "useRenamedNonStruct" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNonStruct" [(.basic .uint64)]), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.fieldSel (.fieldSel (.ident "a" (.localVar false 81) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedAnonField" [(.basic .uint64)]), mode := .variable }) "inner" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedAnonField" [(.basic .uint64)]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}"), mode := .variable }) "v" { kind := .fieldVal, recv := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.call (.index (.ident "renamedAnon" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" [(.basic .uint64)]) { ty := (.func [(.typeParam "Index" 0)] false [(.typeParam "Index" 0)]), mode := .value }) (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) { ty := (.func [(.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (9)) })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "renamed_params.go:88:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankMixed", typeParams := ["Index", "_", "T", "_"], underlying := (.struct [(.mk "I" (.typeParam "Index" 0) false ""), (.mk "X" (.typeParam "T" 2) false ""), (.mk "P" (.pointer (.typeParam "T" 2)) false ""), (.mk "S" (.slice (.typeParam "Index" 0)) false ""), (.mk "M" (.map (.basic .uint64) (.typeParam "T" 2)) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankTwo", typeParams := ["_", "_"], underlying := (.struct [(.mk "X" (.basic .uint64) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankOne", typeParams := ["_"], underlying := (.struct [(.mk "X" (.basic .uint64) false "")]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankTwo", typeParams := ["_", "_"], underlying := (.struct [(.mk "X" (.basic .uint64) false "")] "struct{X uint64}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankMixed", typeParams := ["Index", "_", "T", "_"], underlying := (.struct [(.mk "I" (.typeParam "Index" 0) false ""), (.mk "X" (.typeParam "T" 2) false ""), (.mk "P" (.pointer (.typeParam "T" 2)) false ""), (.mk "S" (.slice (.typeParam "Index" 0)) false ""), (.mk "M" (.map (.basic .uint64) (.typeParam "T" 2)) false "")] "struct{I Index; X T; P *T; S []Index; M map[uint64]T}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankOne", typeParams := ["_"], underlying := (.struct [(.mk "X" (.basic .uint64) false "")] "struct{X uint64}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankNonStruct", typeParams := ["_", "_"], underlying := (.slice (.basic .uint64)) },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankIface", typeParams := ["_", "_"], underlying := (.interface [(.mk "Count" "" (.func [] false [(.basic .uint64)]))] []) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankAnon", typeParams := ["_", "T"], underlying := (.struct [(.mk "A" (.struct [(.mk "Y" (.typeParam "T" 1) false ""), (.mk "Z" (.basic .uint64) false "")]) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankWrapper", typeParams := ["A"], underlying := (.struct [(.mk "a" (.typeParam "A" 0) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankWithBlankField", typeParams := ["_"], underlying := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "X" (.basic .uint64) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankWithBlankFields", typeParams := ["A", "_"], underlying := (.struct [(.mk "a" (.typeParam "A" 0) false ""), (.mk "_" (.basic .uint64) false ""), (.mk "_" (.basic .bool) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureSelf", typeParams := ["CaptureSelf"], underlying := (.struct [(.mk "X" (.typeParam "CaptureSelf" 0) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureField", typeParams := ["A", "Index", "B"], underlying := (.struct [(.mk "A" (.typeParam "A" 0) false ""), (.mk "Index" (.typeParam "Index" 1) false ""), (.mk "b" (.typeParam "B" 2) false ""), (.mk "_" (.basic .uint64) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureOther", typeParams := [], underlying := (.struct [(.mk "Y" (.basic .uint64) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureSig", typeParams := ["CaptureOther"], underlying := (.struct [(.mk "X" (.typeParam "CaptureOther" 0) false "")]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankAnon", typeParams := ["_", "T"], underlying := (.struct [(.mk "A" (.struct [(.mk "Y" (.typeParam "T" 1) false ""), (.mk "Z" (.basic .uint64) false "")] "struct{Y T; Z uint64}") false "")] "struct{A struct{Y T; Z uint64}}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankWrapper", typeParams := ["A"], underlying := (.struct [(.mk "a" (.typeParam "A" 0) false "")] "struct{a A}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankWithBlankField", typeParams := ["_"], underlying := (.struct [(.mk "_" (.basic .uint64) false ""), (.mk "X" (.basic .uint64) false "")] "struct{_ uint64; X uint64}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "BlankWithBlankFields", typeParams := ["A", "_"], underlying := (.struct [(.mk "a" (.typeParam "A" 0) false ""), (.mk "_" (.basic .uint64) false ""), (.mk "_" (.basic .bool) false "")] "struct{a A; _ uint64; _ bool}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureSelf", typeParams := ["CaptureSelf"], underlying := (.struct [(.mk "X" (.typeParam "CaptureSelf" 0) false "")] "struct{X CaptureSelf}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureField", typeParams := ["A", "Index", "B"], underlying := (.struct [(.mk "A" (.typeParam "A" 0) false ""), (.mk "Index" (.typeParam "Index" 1) false ""), (.mk "b" (.typeParam "B" 2) false ""), (.mk "_" (.basic .uint64) false "")] "struct{A A; Index Index; b B; _ uint64}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureOther", typeParams := [], underlying := (.struct [(.mk "Y" (.basic .uint64) false "")] "struct{Y uint64}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureSig", typeParams := ["CaptureOther"], underlying := (.struct [(.mk "X" (.typeParam "CaptureOther" 0) false "")] "struct{X CaptureOther}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureElem", typeParams := [], underlying := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "captureElems", typeParams := [], underlying := (.slice (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureElem" [])) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureElem", typeParams := [], underlying := (.struct [(.mk "v" (.basic .uint64) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureInner", typeParams := [], underlying := (.struct []) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureFoo", typeParams := [], underlying := (.struct [(.mk "a" (.basic .uint64) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureFramework", typeParams := ["loc", "GoSlice"], underlying := (.struct [(.mk "A" (.typeParam "loc" 0) false ""), (.mk "B" (.pointer (.typeParam "loc" 0)) false ""), (.mk "C" (.typeParam "GoSlice" 1) false ""), (.mk "D" (.slice (.typeParam "GoSlice" 1)) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureFree", typeParams := ["T", "K"], underlying := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "M" (.map (.typeParam "K" 1) (.typeParam "T" 0)) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureAnonShared", typeParams := ["A"], underlying := (.struct [(.mk "w" (.struct [(.mk "v" (.typeParam "A" 0) false "")]) false ""), (.mk "u" (.struct [(.mk "A" (.basic .uint64) false "")]) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CapturePromoted", typeParams := ["CaptureFoo"], underlying := (.struct [(.mk "CaptureInner" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureInner" []) true ""), (.mk "x" (.typeParam "CaptureFoo" 0) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureHead", typeParams := ["github_com"], underlying := (.struct [(.mk "x" (.typeParam "github_com" 0) false "")]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureFoo", typeParams := [], underlying := (.struct [(.mk "a" (.basic .uint64) false "")] "struct{a uint64}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureInner", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureFramework", typeParams := ["loc", "GoSlice"], underlying := (.struct [(.mk "A" (.typeParam "loc" 0) false ""), (.mk "B" (.pointer (.typeParam "loc" 0)) false ""), (.mk "C" (.typeParam "GoSlice" 1) false ""), (.mk "D" (.slice (.typeParam "GoSlice" 1)) false "")] "struct{A loc; B *loc; C GoSlice; D []GoSlice}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureFree", typeParams := ["T", "K"], underlying := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "M" (.map (.typeParam "K" 1) (.typeParam "T" 0)) false "")] "struct{X T; M map[K]T}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureAnonShared", typeParams := ["A"], underlying := (.struct [(.mk "w" (.struct [(.mk "v" (.typeParam "A" 0) false "")] "struct{v A}") false ""), (.mk "u" (.struct [(.mk "A" (.basic .uint64) false "")] "struct{A uint64}") false "")] "struct{w struct{v A}; u struct{A uint64}}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CapturePromoted", typeParams := ["CaptureFoo"], underlying := (.struct [(.mk "CaptureInner" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "CaptureInner" []) true ""), (.mk "x" (.typeParam "CaptureFoo" 0) false "")] "struct{github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.CaptureInner; x CaptureFoo}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "CaptureHead", typeParams := ["github_com"], underlying := (.struct [(.mk "x" (.typeParam "github_com" 0) false "")] "struct{x github_com}") },
   { pkg := "", name := "comparable", typeParams := [], underlying := (.interface [] []) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "Box", typeParams := ["T"], underlying := (.struct [(.mk "Value" (.typeParam "T" 0) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "Container", typeParams := ["T"], underlying := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "Y" (.map (.basic .int) (.typeParam "T" 0)) false ""), (.mk "Z" (.pointer (.typeParam "T" 0)) false ""), (.mk "W" (.basic .uint64) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "MultiParam", typeParams := ["A", "B"], underlying := (.struct [(.mk "Y" (.typeParam "B" 1) false ""), (.mk "X" (.typeParam "A" 0) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedMixed", typeParams := ["T", "Index", "U"], underlying := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "Y" (.typeParam "Index" 1) false ""), (.mk "Z" (.typeParam "U" 2) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedPrimed", typeParams := ["Index", "Slice", "W64", "Set"], underlying := (.struct [(.mk "A" (.typeParam "Index" 0) false ""), (.mk "B" (.typeParam "Slice" 1) false ""), (.mk "C" (.typeParam "W64" 2) false ""), (.mk "D" (.typeParam "Set" 3) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedShadow", typeParams := ["Val", "Int", "Bool", "List"], underlying := (.struct [(.mk "A" (.typeParam "Val" 0) false ""), (.mk "B" (.typeParam "Int" 1) false ""), (.mk "C" (.typeParam "Bool" 2) false ""), (.mk "D" (.typeParam "List" 3) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedKeyword", typeParams := ["at", "from", "Ä"], underlying := (.struct [(.mk "A" (.typeParam "at" 0) false ""), (.mk "B" (.typeParam "from" 1) false ""), (.mk "C" (.typeParam "Ä" 2) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedNested", typeParams := ["Val", "Index"], underlying := (.struct [(.mk "Inner" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "Val" 0), (.typeParam "Index" 1), (.typeParam "Val" 0)]) false ""), (.mk "Ptr" (.pointer (.typeParam "Index" 1)) false ""), (.mk "S" (.slice (.typeParam "Val" 0)) false ""), (.mk "M" (.map (.basic .uint64) (.typeParam "Index" 1)) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "useRenamedNonStruct", typeParams := ["Val"], underlying := (.struct [(.mk "x" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNonStruct" [(.typeParam "Val" 0)]) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedAnonField", typeParams := ["Val"], underlying := (.struct [(.mk "inner" (.struct [(.mk "v" (.typeParam "Val" 0) false "")]) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedIface", typeParams := ["Val"], underlying := (.interface [(.mk "GetX" "" (.func [] false [(.typeParam "Val" 0)]))] []) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "ComparableObject", typeParams := [], underlying := (.interface [(.mk "Name" "" (.func [] false [(.basic .string)]))] [(.named "" "comparable" [])]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "Box", typeParams := ["T"], underlying := (.struct [(.mk "Value" (.typeParam "T" 0) false "")] "struct{Value T}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "Container", typeParams := ["T"], underlying := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "Y" (.map (.basic .int) (.typeParam "T" 0)) false ""), (.mk "Z" (.pointer (.typeParam "T" 0)) false ""), (.mk "W" (.basic .uint64) false "")] "struct{X T; Y map[int]T; Z *T; W uint64}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "MultiParam", typeParams := ["A", "B"], underlying := (.struct [(.mk "Y" (.typeParam "B" 1) false ""), (.mk "X" (.typeParam "A" 0) false "")] "struct{Y B; X A}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "nonStructGeneric", typeParams := ["T"], underlying := (.slice (.typeParam "T" 0)) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedMixed", typeParams := ["T", "Index", "U"], underlying := (.struct [(.mk "X" (.typeParam "T" 0) false ""), (.mk "Y" (.typeParam "Index" 1) false ""), (.mk "Z" (.typeParam "U" 2) false "")] "struct{X T; Y Index; Z U}") },
   { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedNonStruct", typeParams := ["Index"], underlying := (.slice (.typeParam "Index" 0)) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedPrimed", typeParams := ["Index", "Slice", "W64", "Set"], underlying := (.struct [(.mk "A" (.typeParam "Index" 0) false ""), (.mk "B" (.typeParam "Slice" 1) false ""), (.mk "C" (.typeParam "W64" 2) false ""), (.mk "D" (.typeParam "Set" 3) false "")] "struct{A Index; B Slice; C W64; D Set}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedShadow", typeParams := ["Val", "Int", "Bool", "List"], underlying := (.struct [(.mk "A" (.typeParam "Val" 0) false ""), (.mk "B" (.typeParam "Int" 1) false ""), (.mk "C" (.typeParam "Bool" 2) false ""), (.mk "D" (.typeParam "List" 3) false "")] "struct{A Val; B Int; C Bool; D List}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedKeyword", typeParams := ["at", "from", "Ä"], underlying := (.struct [(.mk "A" (.typeParam "at" 0) false ""), (.mk "B" (.typeParam "from" 1) false ""), (.mk "C" (.typeParam "Ä" 2) false "")] "struct{A at; B from; C Ä}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedNested", typeParams := ["Val", "Index"], underlying := (.struct [(.mk "Inner" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedMixed" [(.typeParam "Val" 0), (.typeParam "Index" 1), (.typeParam "Val" 0)]) false ""), (.mk "Ptr" (.pointer (.typeParam "Index" 1)) false ""), (.mk "S" (.slice (.typeParam "Val" 0)) false ""), (.mk "M" (.map (.basic .uint64) (.typeParam "Index" 1)) false "")] "struct{Inner github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.RenamedMixed[Val, Index, Val]; Ptr *Index; S []Val; M map[uint64]Index}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "useRenamedNonStruct", typeParams := ["Val"], underlying := (.struct [(.mk "x" (.named "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics" "RenamedNonStruct" [(.typeParam "Val" 0)]) false "")] "struct{x github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics.RenamedNonStruct[Val]}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedAnonField", typeParams := ["Val"], underlying := (.struct [(.mk "inner" (.struct [(.mk "v" (.typeParam "Val" 0) false "")] "struct{v Val}") false "")] "struct{inner struct{v Val}}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics", name := "RenamedIface", typeParams := ["Val"], underlying := (.interface [(.mk "GetX" "" (.func [] false [(.typeParam "Val" 0)]))] []) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics"
@@ -849,5 +994,8 @@ def pkg : Package where
   imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/generics/helpers", name := "helpers" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics

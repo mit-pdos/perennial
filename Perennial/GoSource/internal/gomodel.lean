@@ -23,11 +23,14 @@ def decl0 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.varDecl [(.varSpec [(.ident "b" (.localVar true 0) { ty := (.slice (.basic .uint8)), mode := .novalue })] [])]),
+(.varDecl [(.varSpec [(.ident "b" (.localVar true 0) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [])]),
 (.forS none (some (.call (.ident "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value })) none [
-(.assign [(.ident "b" (.localVar false 0) { ty := (.slice (.basic .uint8)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .uint8)), (.slice (.basic .uint8))] true [(.slice (.basic .uint8))]), mode := .builtin }) [(.ident "b" (.localVar false 0) { ty := (.slice (.basic .uint8)), mode := .variable }), (.call (.typeExpr { ty := (.basic .uint8), mode := .typexpr }) [(.call (.ident "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uint8), mode := .value })] false { ty := (.slice (.basic .uint8)), mode := .value })])]),
-(.ret [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "b" (.localVar false 0) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .string), mode := .value })])])
-  pos := "choose.go:8:1" })
+(.assign [(.ident "b" (.localVar false 0) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.slice (.alias "" "byte" [] (.basic .uint8)))] true [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.ident "b" (.localVar false 0) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }), (.call (.typeExpr { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .typexpr }) [(.call (.ident "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })])]),
+(.ret [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.ident "b" (.localVar false 0) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .string), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "ChooseString is an arbitrary string: every string is a result (and the loop\nmay also not terminate). It is translated Go over Choose and ChooseUint64,\nnot a primitive: a model uses it where Go's value is outside what the model\ntracks (a linker-set string, a symbol name, a command-line argument). In Go\nit is \"\"."
+  pos := "choose.go:8:6" })
 
 def decl1 : Decl :=
   (.func {
@@ -45,7 +48,10 @@ def decl1 : Decl :=
 (.forS none (some (.call (.ident "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value })) none [
 (.assign [(.ident "a" (.localVar false 1) { ty := (.slice (.basic .string)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .string)), (.slice (.basic .string))] true [(.slice (.basic .string))]), mode := .builtin }) [(.ident "a" (.localVar false 1) { ty := (.slice (.basic .string)), mode := .variable }), (.call (.ident "ChooseString" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .string)]), mode := .value }) [] false { ty := (.basic .string), mode := .value })] false { ty := (.slice (.basic .string)), mode := .value })])]),
 (.ret [(.ident "a" (.localVar false 1) { ty := (.slice (.basic .string)), mode := .variable })])])
-  pos := "choose.go:21:1" })
+  localTypes := []
+  hasBody := true
+  doc := "ChooseStrings is an arbitrary []string (nil or not, of any length, every\nelement any string; in particular both nil and a non-nil empty slice: Go's\nos.runtime_args and syscall.runtime_envs return append([]string{}, ...),\nnever nil). It is translated Go over Choose and ChooseString. In Go it is\nnil."
+  pos := "choose.go:21:6" })
 
 def decl2 : Decl :=
   (.func {
@@ -58,25 +64,93 @@ def decl2 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "syscallExit" (.func "internal/gomodel" []) { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "code" (.localVar false 2) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "exit.go:8:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Exit ends the process with status code: no deferred function runs, recover\ncannot stop it, and the code after the call is never reached. A model calls\nit where Go ends the process (the runtime's fatal), without importing\nsyscall. It is translated Go over syscallExit (syscall.Exit, by its symbol),\nwhose model is syscall.Exit's."
+  pos := "exit.go:8:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): Choose" "gomodel.go:17:1")
+  (.func {
+  name := "Choose"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Choose is an arbitrary boolean (GooseLang: any). In Go it is false."
+  pos := "gomodel.go:17:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): ChooseUint64" "gomodel.go:22:1")
+  (.func {
+  name := "ChooseUint64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ChooseUint64 is an arbitrary uint64 (GooseLang: any). In Go it is 0."
+  pos := "gomodel.go:22:6" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Stuck" "gomodel.go:33:1")
+  (.func {
+  name := "Stuck"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Stuck has no behaviour: a model calls it where it does not model Go's\nbehaviour (it is less defined than Go there, never more). GooseLang: the\nstuck Panic \"not modelled\", which recover cannot catch and which no WP\nrule steps, so a verified program never reaches a call. (A model that\nblocked forever instead would be unsound for this: a select with no cases\nhas a WP with precondition True, which proves anything after it.) In Go it\nblocks forever."
+  pos := "gomodel.go:33:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): syscallExit" "gomodel.go:47:1")
+  (.func {
+  name := "syscallExit"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "code", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "syscallExit is syscall.Exit (the runtime's syscall_Exit, which it pushes to\nthat name), referred to by its symbol, since internal/gomodel cannot import\nsyscall, which imports it: the process ends with status code; no deferred\nfunction runs and no goroutine takes another step. GooseLang: AngelicExit,\nwhich is also syscall.Exit's model (Perennial/TrustedCode/syscall.lean): the\ncalling goroutine never returns, while the other goroutines keep running,\nwhere Go stops them (each prefix of a model run up to the exit is one of\nGo's). The status is not modelled. The models call it through Exit."
+  pos := "gomodel.go:47:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): StartRead" "gomodel.go:57:1")
+  (.func {
+  name := "StartRead"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "p", ty := (.pointer (.typeParam "T" 0)) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "StartRead makes *p read-only from here on: GooseLang leaves a reader on the\nheap cell at p for good (StartRead with no FinishRead), so later loads of\nthat cell step and stores to it are stuck (the model is less defined than\nGo there, never more). It marks the cell only: for a T stored in several\ncells (a struct, an array), the others are unaffected. A model calls it where\nGo shares memory that the model copies (strings.Builder.String's buffer), so\nthat a later write Go would make visible through the sharing is stuck in the\nmodel instead. In Go it does nothing."
+  pos := "gomodel.go:57:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*", "ChooseString", "ChooseStrings", "Exit"], imports := ["*"], trusted := ["Choose", "ChooseUint64", "Stuck", "syscallExit", "StartRead"], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "internal/gomodel"
@@ -84,5 +158,8 @@ def pkg : Package where
   imports := [{ path := "unsafe", name := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.internal.gomodel

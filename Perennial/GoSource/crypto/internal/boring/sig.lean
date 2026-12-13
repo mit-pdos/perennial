@@ -14,16 +14,57 @@ namespace Perennial.GoSource.crypto.internal.boring.sig
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): BoringCrypto" "sig.go:11:1")
+  (.func {
+  name := "BoringCrypto"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "BoringCrypto indicates that the BoringCrypto module is present."
+  pos := "sig.go:11:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): FIPSOnly" "sig.go:14:1")
+  (.func {
+  name := "FIPSOnly"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "FIPSOnly indicates that package crypto/tls/fipsonly is present."
+  pos := "sig.go:14:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): StandardCrypto" "sig.go:17:1")
+  (.func {
+  name := "StandardCrypto"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "StandardCrypto indicates that standard Go crypto is present."
+  pos := "sig.go:17:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*"], imports := ["!*"], trusted := ["StandardCrypto"], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "crypto/internal/boring/sig"
@@ -31,5 +72,8 @@ def pkg : Package where
   imports := []
   decls := [decl0, decl1, decl2]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.crypto.internal.boring.sig

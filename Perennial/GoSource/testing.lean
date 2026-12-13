@@ -14,730 +14,2988 @@ namespace Perennial.GoSource.testing
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): AllocsPerRun" "allocs.go:20:1")
+  (.func {
+  name := "AllocsPerRun"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "runs", ty := (.basic .int) }, { name := "f", ty := (.func [] false []) }]
+  variadic := false
+  results := [{ name := "avg", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AllocsPerRun returns the average number of allocations during calls to f.\nAlthough the return value has type float64, it will always be an integral value.\n\nTo compute the number of allocations, the function will first be run once as\na warm-up. The average number of allocations over the specified number of\nruns will then be measured and returned.\n\nAllocsPerRun sets [runtime.GOMAXPROCS] to 1 during its measurement and will restore\nit before returning."
+  pos := "allocs.go:20:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): initBenchmarkFlags" "benchmark.go:25:1")
+  (.func {
+  name := "initBenchmarkFlags"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "benchmark.go:25:6" })
 
 def decl2 : Decl :=
-  (.unsupported "var declaration" "benchmark.go:31:1")
+  (.vars [{ names := [{ name := "matchBenchmarks", ty := (.pointer (.basic .string)), blankName := "_@benchmark.go:32" }], hasValues := false, source := "var matchBenchmarks *string", declaresTypes := false }, { names := [{ name := "benchmarkMemory", ty := (.pointer (.basic .bool)), blankName := "_@benchmark.go:33" }], hasValues := false, source := "var benchmarkMemory *bool", declaresTypes := false }, { names := [{ name := "benchTime", ty := (.named "testing" "durationOrCountFlag" []), blankName := "_@benchmark.go:35" }], hasValues := true, source := "var benchTime = durationOrCountFlag{d: 1 * time.Second} // changed during test of testing package", declaresTypes := false }])
 
 def decl3 : Decl :=
-  (.unsupported "type declaration" "benchmark.go:38:1")
+  (.types [{ name := "durationOrCountFlag", isAlias := false, typeParams := [], defn := (.struct [(.mk "d" (.named "time" "Duration" []) false ""), (.mk "n" (.basic .int) false ""), (.mk "allowZero" (.basic .bool) false "")] "struct{d time.Duration; n int; allowZero bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Set", id := "Set", index := [1], sig := (.func [(.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "durationOrCountFlag", origin := "durationOrCountFlag.Set" }, { name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "durationOrCountFlag", origin := "durationOrCountFlag.String" }], pos := "benchmark.go:38:6" }])
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): String" "benchmark.go:44:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "durationOrCountFlag" [])), typeName := "durationOrCountFlag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "benchmark.go:44:31" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Set" "benchmark.go:51:1")
+  (.func {
+  name := "Set"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "durationOrCountFlag" [])), typeName := "durationOrCountFlag" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "benchmark.go:51:31" })
 
 def decl6 : Decl :=
-  (.unsupported "var declaration" "benchmark.go:69:1")
+  (.vars [{ names := [{ name := "benchmarkLock", ty := (.named "sync" "Mutex" []), blankName := "_@benchmark.go:69" }], hasValues := false, source := "var benchmarkLock sync.Mutex", declaresTypes := false }])
 
 def decl7 : Decl :=
-  (.unsupported "var declaration" "benchmark.go:72:1")
+  (.vars [{ names := [{ name := "memStats", ty := (.named "runtime" "MemStats" []), blankName := "_@benchmark.go:72" }], hasValues := false, source := "var memStats runtime.MemStats", declaresTypes := false }])
 
 def decl8 : Decl :=
-  (.unsupported "type declaration" "benchmark.go:76:1")
+  (.types [{ name := "InternalBenchmark", isAlias := false, typeParams := [], defn := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "F" (.func [(.pointer (.named "testing" "B" []))] false []) false "")] "struct{Name string; F func(b *testing.B)}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "benchmark.go:76:6" }])
 
 def decl9 : Decl :=
-  (.unsupported "type declaration" "benchmark.go:94:1")
+  (.types [{ name := "B", isAlias := false, typeParams := [], defn := (.struct [(.mk "common" (.named "testing" "common" []) true ""), (.mk "importPath" (.basic .string) false ""), (.mk "bstate" (.pointer (.named "testing" "benchState" [])) false ""), (.mk "N" (.basic .int) false ""), (.mk "previousN" (.basic .int) false ""), (.mk "previousDuration" (.named "time" "Duration" []) false ""), (.mk "benchFunc" (.func [(.pointer (.named "testing" "B" []))] false []) false ""), (.mk "benchTime" (.named "testing" "durationOrCountFlag" []) false ""), (.mk "bytes" (.basic .int64) false ""), (.mk "missingBytes" (.basic .bool) false ""), (.mk "timerOn" (.basic .bool) false ""), (.mk "showAllocResult" (.basic .bool) false ""), (.mk "result" (.named "testing" "BenchmarkResult" []) false ""), (.mk "parallelism" (.basic .int) false ""), (.mk "startAllocs" (.basic .uint64) false ""), (.mk "startBytes" (.basic .uint64) false ""), (.mk "netAllocs" (.basic .uint64) false ""), (.mk "netBytes" (.basic .uint64) false ""), (.mk "extra" (.map (.basic .string) (.basic .float64)) false ""), (.mk "loop" (.struct [(.mk "n" (.basic .uint64) false ""), (.mk "i" (.basic .uint64) false ""), (.mk "done" (.basic .bool) false "")] "struct{n uint64; i uint64; done bool}") false "")] "struct{testing.common; importPath string; bstate *testing.benchState; N int; previousN int; previousDuration time.Duration; benchFunc func(b *testing.B); benchTime testing.durationOrCountFlag; bytes int64; missingBytes bool; timerOn bool; showAllocResult bool; result testing.BenchmarkResult; parallelism int; startAllocs uint64; startBytes uint64; netAllocs uint64; netBytes uint64; extra map[string]float64; loop struct{n uint64; i uint64; done bool}}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "ArtifactDir", id := "ArtifactDir", index := [0, 27], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.ArtifactDir" }, { name := "Attr", id := "Attr", index := [0, 34], sig := (.func [(.basic .string), (.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.Attr" }, { name := "Chdir", id := "Chdir", index := [0, 32], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.Chdir" }, { name := "Cleanup", id := "Cleanup", index := [0, 26], sig := (.func [(.func [] false [])] false []), recvPtr := true, recvName := "common", origin := "common.Cleanup" }, { name := "Context", id := "Context", index := [0, 33], sig := (.func [] false [(.named "context" "Context" [])]), recvPtr := true, recvName := "common", origin := "common.Context" }, { name := "Elapsed", id := "Elapsed", index := [10], sig := (.func [] false [(.named "time" "Duration" [])]), recvPtr := true, recvName := "B", origin := "B.Elapsed" }, { name := "Error", id := "Error", index := [0, 17], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Error" }, { name := "Errorf", id := "Errorf", index := [0, 18], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Errorf" }, { name := "Fail", id := "Fail", index := [0, 6], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.Fail" }, { name := "FailNow", id := "FailNow", index := [0, 8], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.FailNow" }, { name := "Failed", id := "Failed", index := [0, 7], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "common", origin := "common.Failed" }, { name := "Fatal", id := "Fatal", index := [0, 19], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Fatal" }, { name := "Fatalf", id := "Fatalf", index := [0, 20], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Fatalf" }, { name := "Helper", id := "Helper", index := [0, 25], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.Helper" }, { name := "Log", id := "Log", index := [0, 15], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Log" }, { name := "Logf", id := "Logf", index := [0, 16], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Logf" }, { name := "Loop", id := "Loop", index := [14], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "B", origin := "B.Loop" }, { name := "Name", id := "Name", index := [0, 4], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.Name" }, { name := "Output", id := "Output", index := [0, 13], sig := (.func [] false [(.named "io" "Writer" [])]), recvPtr := true, recvName := "common", origin := "common.Output" }, { name := "ReportAllocs", id := "ReportAllocs", index := [4], sig := (.func [] false []), recvPtr := true, recvName := "B", origin := "B.ReportAllocs" }, { name := "ReportMetric", id := "ReportMetric", index := [11], sig := (.func [(.basic .float64), (.basic .string)] false []), recvPtr := true, recvName := "B", origin := "B.ReportMetric" }, { name := "ResetTimer", id := "ResetTimer", index := [2], sig := (.func [] false []), recvPtr := true, recvName := "B", origin := "B.ResetTimer" }, { name := "Run", id := "Run", index := [15], sig := (.func [(.basic .string), (.func [(.pointer (.named "testing" "B" []))] false [])] false [(.basic .bool)]), recvPtr := true, recvName := "B", origin := "B.Run" }, { name := "RunParallel", id := "RunParallel", index := [18], sig := (.func [(.func [(.pointer (.named "testing" "PB" []))] false [])] false []), recvPtr := true, recvName := "B", origin := "B.RunParallel" }, { name := "SetBytes", id := "SetBytes", index := [3], sig := (.func [(.basic .int64)] false []), recvPtr := true, recvName := "B", origin := "B.SetBytes" }, { name := "SetParallelism", id := "SetParallelism", index := [19], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "B", origin := "B.SetParallelism" }, { name := "Setenv", id := "Setenv", index := [0, 31], sig := (.func [(.basic .string), (.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.Setenv" }, { name := "Skip", id := "Skip", index := [0, 21], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Skip" }, { name := "SkipNow", id := "SkipNow", index := [0, 23], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.SkipNow" }, { name := "Skipf", id := "Skipf", index := [0, 22], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Skipf" }, { name := "Skipped", id := "Skipped", index := [0, 24], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "common", origin := "common.Skipped" }, { name := "StartTimer", id := "StartTimer", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "B", origin := "B.StartTimer" }, { name := "StopTimer", id := "StopTimer", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "B", origin := "B.StopTimer" }, { name := "TempDir", id := "TempDir", index := [0, 29], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.TempDir" }, { name := "add", id := "testing.add", index := [16], sig := (.func [(.named "testing" "BenchmarkResult" [])] false []), recvPtr := true, recvName := "B", origin := "B.add" }, { name := "callSite", id := "testing.callSite", index := [0, 11], sig := (.func [(.basic .int)] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.callSite" }, { name := "checkFuzzFn", id := "testing.checkFuzzFn", index := [0, 0], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.checkFuzzFn" }, { name := "checkRaces", id := "testing.checkRaces", index := [0, 37], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "common", origin := "common.checkRaces" }, { name := "destination", id := "testing.destination", index := [0, 10], sig := (.func [] false [(.pointer (.named "testing" "common" []))]), recvPtr := true, recvName := "common", origin := "common.destination" }, { name := "doBench", id := "testing.doBench", index := [8], sig := (.func [] false [(.named "testing" "BenchmarkResult" [])]), recvPtr := true, recvName := "B", origin := "B.doBench" }, { name := "flushPartial", id := "testing.flushPartial", index := [0, 12], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.flushPartial" }, { name := "flushToParent", id := "testing.flushToParent", index := [0, 2], sig := (.func [(.basic .string), (.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.flushToParent" }, { name := "frameSkip", id := "testing.frameSkip", index := [0, 1], sig := (.func [(.basic .int)] false [(.named "runtime" "Frame" [])]), recvPtr := true, recvName := "common", origin := "common.frameSkip" }, { name := "launch", id := "testing.launch", index := [9], sig := (.func [] false []), recvPtr := true, recvName := "B", origin := "B.launch" }, { name := "log", id := "testing.log", index := [0, 9], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.log" }, { name := "loopSlowPath", id := "testing.loopSlowPath", index := [13], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "B", origin := "B.loopSlowPath" }, { name := "makeArtifactDir", id := "testing.makeArtifactDir", index := [0, 28], sig := (.func [] false [(.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "common", origin := "common.makeArtifactDir" }, { name := "makeTempDir", id := "testing.makeTempDir", index := [0, 30], sig := (.func [] false [(.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "common", origin := "common.makeTempDir" }, { name := "private", id := "testing.private", index := [0, 3], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.private" }, { name := "resetRaces", id := "testing.resetRaces", index := [0, 36], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.resetRaces" }, { name := "run", id := "testing.run", index := [7], sig := (.func [] false []), recvPtr := true, recvName := "B", origin := "B.run" }, { name := "run1", id := "testing.run1", index := [6], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "B", origin := "B.run1" }, { name := "runCleanup", id := "testing.runCleanup", index := [0, 35], sig := (.func [(.named "testing" "panicHandling" [])] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "common", origin := "common.runCleanup" }, { name := "runN", id := "testing.runN", index := [5], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "B", origin := "B.runN" }, { name := "setOutputWriter", id := "testing.setOutputWriter", index := [0, 14], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.setOutputWriter" }, { name := "setRan", id := "testing.setRan", index := [0, 5], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.setRan" }, { name := "stopOrScaleBLoop", id := "testing.stopOrScaleBLoop", index := [12], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "B", origin := "B.stopOrScaleBLoop" }, { name := "trimOutput", id := "testing.trimOutput", index := [17], sig := (.func [] false []), recvPtr := true, recvName := "B", origin := "B.trimOutput" }], pos := "benchmark.go:94:6" }])
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): StartTimer" "benchmark.go:138:1")
+  (.func {
+  name := "StartTimer"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "StartTimer starts timing a test. This function is called automatically\nbefore a benchmark starts, but it can also be used to resume timing after\na call to [B.StopTimer]."
+  pos := "benchmark.go:138:13" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): StopTimer" "benchmark.go:151:1")
+  (.func {
+  name := "StopTimer"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "StopTimer stops timing a test. This can be used to pause the timer\nwhile performing steps that you don't want to measure."
+  pos := "benchmark.go:151:13" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): ResetTimer" "benchmark.go:166:1")
+  (.func {
+  name := "ResetTimer"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ResetTimer zeroes the elapsed benchmark time and memory allocation counters\nand deletes user-reported metrics.\nIt does not affect whether the timer is running."
+  pos := "benchmark.go:166:13" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): SetBytes" "benchmark.go:187:1")
+  (.func {
+  name := "SetBytes"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetBytes records the number of bytes processed in a single operation.\nIf this is called, the benchmark will report ns/op and MB/s."
+  pos := "benchmark.go:187:13" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): ReportAllocs" "benchmark.go:192:1")
+  (.func {
+  name := "ReportAllocs"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReportAllocs enables malloc statistics for this benchmark.\nIt is equivalent to setting -test.benchmem, but it only affects the\nbenchmark function that calls ReportAllocs."
+  pos := "benchmark.go:192:13" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): runN" "benchmark.go:197:1")
+  (.func {
+  name := "runN"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "runN runs a single benchmark for the specified number of iterations."
+  pos := "benchmark.go:197:13" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): run1" "benchmark.go:231:1")
+  (.func {
+  name := "run1"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "run1 runs the first iteration of benchFunc. It reports whether more\niterations of this benchmarks should be run."
+  pos := "benchmark.go:231:13" })
 
 def decl17 : Decl :=
-  (.unsupported "var declaration" "benchmark.go:271:1")
+  (.vars [{ names := [{ name := "labelsOnce", ty := (.named "sync" "Once" []), blankName := "_@benchmark.go:271" }], hasValues := false, source := "var labelsOnce sync.Once", declaresTypes := false }])
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): run" "benchmark.go:275:1")
+  (.func {
+  name := "run"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "run executes the benchmark in a separate goroutine, including all of its\nsubbenchmarks. b must not have subbenchmarks."
+  pos := "benchmark.go:275:13" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): doBench" "benchmark.go:295:1")
+  (.func {
+  name := "doBench"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "testing" "BenchmarkResult" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "benchmark.go:295:13" })
 
 def decl20 : Decl :=
-  (.unsupported "const declaration" "benchmark.go:302:1")
+  (.consts [{ names := [{ name := "maxBenchPredictIters", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1000000000)) } }], comment := "" }])
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): predictN" "benchmark.go:304:1")
+  (.func {
+  name := "predictN"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "goalns", ty := (.basic .int64) }, { name := "prevIters", ty := (.basic .int64) }, { name := "prevns", ty := (.basic .int64) }, { name := "last", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "benchmark.go:304:6" })
 
 def decl22 : Decl :=
-  (.unsupported "not translated (goose config): launch" "benchmark.go:331:1")
+  (.func {
+  name := "launch"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "launch launches the benchmark function. It gradually increases the number\nof benchmark iterations until the benchmark runs for the requested benchtime.\nlaunch is run by the doBench function as a separate goroutine.\nrun1 must have been called on b."
+  pos := "benchmark.go:331:13" })
 
 def decl23 : Decl :=
-  (.unsupported "not translated (goose config): Elapsed" "benchmark.go:367:1")
+  (.func {
+  name := "Elapsed"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Duration" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Elapsed returns the measured elapsed time of the benchmark.\nThe duration reported by Elapsed matches the one measured by\n[B.StartTimer], [B.StopTimer], and [B.ResetTimer]."
+  pos := "benchmark.go:367:13" })
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): ReportMetric" "benchmark.go:384:1")
+  (.func {
+  name := "ReportMetric"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .float64) }, { name := "unit", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReportMetric adds \"n unit\" to the reported benchmark results.\nIf the metric is per-iteration, the caller should divide by b.N,\nand by convention units should end in \"/op\".\nReportMetric overrides any previously reported value for the same unit.\nReportMetric panics if unit is the empty string or if unit contains\nany whitespace.\nIf unit is a unit normally reported by the benchmark framework itself\n(such as \"allocs/op\"), ReportMetric will override that metric.\nSetting \"ns/op\" to 0 will suppress that built-in metric."
+  pos := "benchmark.go:384:13" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): stopOrScaleBLoop" "benchmark.go:394:1")
+  (.func {
+  name := "stopOrScaleBLoop"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "benchmark.go:394:13" })
 
 def decl26 : Decl :=
-  (.unsupported "not translated (goose config): loopSlowPath" "benchmark.go:414:1")
+  (.func {
+  name := "loopSlowPath"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "benchmark.go:414:13" })
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): Loop" "benchmark.go:502:1")
+  (.func {
+  name := "Loop"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Loop returns true as long as the benchmark should continue running.\n\nA typical benchmark is structured like:\n\n\tfunc Benchmark(b *testing.B) {\n\t\t... setup ...\n\t\tfor b.Loop() {\n\t\t\t... code to measure ...\n\t\t}\n\t\t... cleanup ...\n\t}\n\nLoop resets the benchmark timer the first time it is called in a benchmark,\nso any setup performed prior to starting the benchmark loop does not count\ntoward the benchmark measurement. Likewise, when it returns false, it stops\nthe timer so cleanup code is not measured.\n\nWithin the body of a \"for b.Loop() { ... }\" loop, arguments to and\nresults from function calls and assigned variables within the loop are kept\nalive, preventing the compiler from fully optimizing away the loop body.\nCurrently, this is implemented as a compiler transformation that wraps such\nvariables with a runtime.KeepAlive intrinsic call. This applies only to\nstatements syntactically between the curly braces of the loop, and the loop\ncondition must be written exactly as \"b.Loop()\".\n\nAfter Loop returns false, b.N contains the total number of iterations that\nran, so the benchmark may use b.N to compute other average metrics.\n\nPrior to the introduction of Loop, benchmarks were expected to contain an\nexplicit loop from 0 to b.N. Benchmarks should either use Loop or contain a\nloop to b.N, but not both. Loop offers more automatic management of the\nbenchmark timer, and runs each benchmark function only once per measurement,\nwhereas b.N-based benchmarks must run the benchmark function (and any\nassociated setup and cleanup) several times."
+  pos := "benchmark.go:502:13" })
 
 def decl28 : Decl :=
-  (.unsupported "const declaration" "benchmark.go:524:1")
+  (.consts [{ names := [{ name := "loopPoisonTimer", info := { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) } }], comment := "" }, { names := [{ name := "loopPoisonMask", info := { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) } }], comment := "" }])
 
 def decl29 : Decl :=
-  (.unsupported "type declaration" "benchmark.go:536:1")
+  (.types [{ name := "BenchmarkResult", isAlias := false, typeParams := [], defn := (.struct [(.mk "N" (.basic .int) false ""), (.mk "T" (.named "time" "Duration" []) false ""), (.mk "Bytes" (.basic .int64) false ""), (.mk "MemAllocs" (.basic .uint64) false ""), (.mk "MemBytes" (.basic .uint64) false ""), (.mk "Extra" (.map (.basic .string) (.basic .float64)) false "")] "struct{N int; T time.Duration; Bytes int64; MemAllocs uint64; MemBytes uint64; Extra map[string]float64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "AllocedBytesPerOp", id := "AllocedBytesPerOp", index := [3], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.AllocedBytesPerOp" }, { name := "AllocsPerOp", id := "AllocsPerOp", index := [2], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.AllocsPerOp" }, { name := "MemString", id := "MemString", index := [5], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.MemString" }, { name := "NsPerOp", id := "NsPerOp", index := [0], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.NsPerOp" }, { name := "String", id := "String", index := [4], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.String" }, { name := "mbPerSec", id := "testing.mbPerSec", index := [1], sig := (.func [] false [(.basic .float64)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.mbPerSec" }], ptrMethodSet := [{ name := "AllocedBytesPerOp", id := "AllocedBytesPerOp", index := [3], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.AllocedBytesPerOp" }, { name := "AllocsPerOp", id := "AllocsPerOp", index := [2], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.AllocsPerOp" }, { name := "MemString", id := "MemString", index := [5], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.MemString" }, { name := "NsPerOp", id := "NsPerOp", index := [0], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.NsPerOp" }, { name := "String", id := "String", index := [4], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.String" }, { name := "mbPerSec", id := "testing.mbPerSec", index := [1], sig := (.func [] false [(.basic .float64)]), recvPtr := false, recvName := "BenchmarkResult", origin := "BenchmarkResult.mbPerSec" }], pos := "benchmark.go:536:6" }])
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): NsPerOp" "benchmark.go:548:1")
+  (.func {
+  name := "NsPerOp"
+  recv := (some { name := "r", ty := (.named "testing" "BenchmarkResult" []), typeName := "BenchmarkResult" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NsPerOp returns the \"ns/op\" metric."
+  pos := "benchmark.go:548:26" })
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): mbPerSec" "benchmark.go:559:1")
+  (.func {
+  name := "mbPerSec"
+  recv := (some { name := "r", ty := (.named "testing" "BenchmarkResult" []), typeName := "BenchmarkResult" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "mbPerSec returns the \"MB/s\" metric."
+  pos := "benchmark.go:559:26" })
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): AllocsPerOp" "benchmark.go:571:1")
+  (.func {
+  name := "AllocsPerOp"
+  recv := (some { name := "r", ty := (.named "testing" "BenchmarkResult" []), typeName := "BenchmarkResult" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AllocsPerOp returns the \"allocs/op\" metric,\nwhich is calculated as r.MemAllocs / r.N."
+  pos := "benchmark.go:571:26" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): AllocedBytesPerOp" "benchmark.go:583:1")
+  (.func {
+  name := "AllocedBytesPerOp"
+  recv := (some { name := "r", ty := (.named "testing" "BenchmarkResult" []), typeName := "BenchmarkResult" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AllocedBytesPerOp returns the \"B/op\" metric,\nwhich is calculated as r.MemBytes / r.N."
+  pos := "benchmark.go:583:26" })
 
 def decl34 : Decl :=
-  (.unsupported "not translated (goose config): String" "benchmark.go:600:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "r", ty := (.named "testing" "BenchmarkResult" []), typeName := "BenchmarkResult" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "String returns a summary of the benchmark results.\nIt follows the benchmark result line format from\nhttps://golang.org/design/14313-benchmark-format, not including the\nbenchmark name.\nExtra metrics override built-in metrics of the same name.\nString does not include allocs/op or B/op, since those are reported\nby [BenchmarkResult.MemString]."
+  pos := "benchmark.go:600:26" })
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): prettyPrint" "benchmark.go:637:1")
+  (.func {
+  name := "prettyPrint"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }, { name := "x", ty := (.basic .float64) }, { name := "unit", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "benchmark.go:637:6" })
 
 def decl36 : Decl :=
-  (.unsupported "not translated (goose config): MemString" "benchmark.go:665:1")
+  (.func {
+  name := "MemString"
+  recv := (some { name := "r", ty := (.named "testing" "BenchmarkResult" []), typeName := "BenchmarkResult" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MemString returns r.AllocedBytesPerOp and r.AllocsPerOp in the same format as 'go test'."
+  pos := "benchmark.go:665:26" })
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): benchmarkName" "benchmark.go:671:1")
+  (.func {
+  name := "benchmarkName"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "benchmarkName returns full name of benchmark including procs suffix."
+  pos := "benchmark.go:671:6" })
 
 def decl38 : Decl :=
-  (.unsupported "type declaration" "benchmark.go:678:1")
+  (.types [{ name := "benchState", isAlias := false, typeParams := [], defn := (.struct [(.mk "match" (.pointer (.named "testing" "matcher" [])) false ""), (.mk "maxLen" (.basic .int) false ""), (.mk "extLen" (.basic .int) false "")] "struct{match *testing.matcher; maxLen int; extLen int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "processBench", id := "testing.processBench", index := [0], sig := (.func [(.pointer (.named "testing" "B" []))] false []), recvPtr := true, recvName := "benchState", origin := "benchState.processBench" }], pos := "benchmark.go:678:6" }])
 
 def decl39 : Decl :=
-  (.unsupported "not translated (goose config): RunBenchmarks" "benchmark.go:687:1")
+  (.func {
+  name := "RunBenchmarks"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }, { name := "benchmarks", ty := (.slice (.named "testing" "InternalBenchmark" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RunBenchmarks is an internal function but exported because it is cross-package;\nit is part of the implementation of the \"go test\" command."
+  pos := "benchmark.go:687:6" })
 
 def decl40 : Decl :=
-  (.unsupported "not translated (goose config): runBenchmarks" "benchmark.go:691:1")
+  (.func {
+  name := "runBenchmarks"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "importPath", ty := (.basic .string) }, { name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }, { name := "benchmarks", ty := (.slice (.named "testing" "InternalBenchmark" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "benchmark.go:691:6" })
 
 def decl41 : Decl :=
-  (.unsupported "not translated (goose config): processBench" "benchmark.go:740:1")
+  (.func {
+  name := "processBench"
+  recv := (some { name := "s", ty := (.pointer (.named "testing" "benchState" [])), typeName := "benchState" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.pointer (.named "testing" "B" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "processBench runs bench b for the configured CPU counts and prints the results."
+  pos := "benchmark.go:740:22" })
 
 def decl42 : Decl :=
-  (.unsupported "var declaration" "benchmark.go:801:1")
+  (.vars [{ names := [{ name := "hideStdoutForTesting", ty := (.basic .bool), blankName := "_@benchmark.go:801" }], hasValues := true, source := "var hideStdoutForTesting = false", declaresTypes := false }])
 
 def decl43 : Decl :=
-  (.unsupported "not translated (goose config): Run" "benchmark.go:808:1")
+  (.func {
+  name := "Run"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "f", ty := (.func [(.pointer (.named "testing" "B" []))] false []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Run benchmarks f as a subbenchmark with the given name. It reports\nwhether there were any failures.\n\nA subbenchmark is like any other benchmark. A benchmark that calls Run at\nleast once will not be measured itself and will be called once with N=1."
+  pos := "benchmark.go:808:13" })
 
 def decl44 : Decl :=
-  (.unsupported "not translated (goose config): add" "benchmark.go:877:1")
+  (.func {
+  name := "add"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "other", ty := (.named "testing" "BenchmarkResult" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "add simulates running benchmarks in sequence in a single iteration. It is\nused to give some meaningful results in case func Benchmark is used in\ncombination with Run."
+  pos := "benchmark.go:877:13" })
 
 def decl45 : Decl :=
-  (.unsupported "not translated (goose config): trimOutput" "benchmark.go:897:1")
+  (.func {
+  name := "trimOutput"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "trimOutput shortens the output from a benchmark, which can be very long."
+  pos := "benchmark.go:897:13" })
 
 def decl46 : Decl :=
-  (.unsupported "type declaration" "benchmark.go:914:1")
+  (.types [{ name := "PB", isAlias := false, typeParams := [], defn := (.struct [(.mk "globalN" (.pointer (.named "sync/atomic" "Uint64" [])) false ""), (.mk "grain" (.basic .uint64) false ""), (.mk "cache" (.basic .uint64) false ""), (.mk "bN" (.basic .uint64) false "")] "struct{globalN *sync/atomic.Uint64; grain uint64; cache uint64; bN uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Next", id := "Next", index := [0], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "PB", origin := "PB.Next" }], pos := "benchmark.go:914:6" }])
 
 def decl47 : Decl :=
-  (.unsupported "not translated (goose config): Next" "benchmark.go:922:1")
+  (.func {
+  name := "Next"
+  recv := (some { name := "pb", ty := (.pointer (.named "testing" "PB" [])), typeName := "PB" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Next reports whether there are more iterations to execute."
+  pos := "benchmark.go:922:15" })
 
 def decl48 : Decl :=
-  (.unsupported "not translated (goose config): RunParallel" "benchmark.go:950:1")
+  (.func {
+  name := "RunParallel"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "body", ty := (.func [(.pointer (.named "testing" "PB" []))] false []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RunParallel runs a benchmark in parallel.\nIt creates multiple goroutines and distributes b.N iterations among them.\nThe number of goroutines defaults to GOMAXPROCS. To increase parallelism for\nnon-CPU-bound benchmarks, call [B.SetParallelism] before RunParallel.\nRunParallel is usually used with the go test -cpu flag.\n\nThe body function will be run in each goroutine. It should set up any\ngoroutine-local state and then iterate until pb.Next returns false.\nIt should not use the [B.StartTimer], [B.StopTimer], or [B.ResetTimer] functions,\nbecause they have global effect. It should also not call [B.Run].\n\nRunParallel reports ns/op values as wall time for the benchmark as a whole,\nnot the sum of wall time or CPU time over each parallel goroutine."
+  pos := "benchmark.go:950:13" })
 
 def decl49 : Decl :=
-  (.unsupported "not translated (goose config): SetParallelism" "benchmark.go:994:1")
+  (.func {
+  name := "SetParallelism"
+  recv := (some { name := "b", ty := (.pointer (.named "testing" "B" [])), typeName := "B" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetParallelism sets the number of goroutines used by [B.RunParallel] to p*GOMAXPROCS.\nThere is usually no need to call SetParallelism for CPU-bound benchmarks.\nIf p is less than 1, this call will have no effect."
+  pos := "benchmark.go:994:13" })
 
 def decl50 : Decl :=
-  (.unsupported "not translated (goose config): Benchmark" "benchmark.go:1008:1")
+  (.func {
+  name := "Benchmark"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [(.pointer (.named "testing" "B" []))] false []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "testing" "BenchmarkResult" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Benchmark benchmarks a single function. It is useful for creating\ncustom benchmarks that do not use the \"go test\" command.\n\nIf f depends on testing flags, then [Init] must be used to register\nthose flags before calling Benchmark and before calling [flag.Parse].\n\nIf f calls Run, the result will be an estimate of running all its\nsubbenchmarks that don't call Run in sequence in a single benchmark."
+  pos := "benchmark.go:1008:6" })
 
 def decl51 : Decl :=
-  (.unsupported "type declaration" "benchmark.go:1024:1")
+  (.types [{ name := "discard", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Write", id := "Write", index := [0], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "discard", origin := "discard.Write" }], ptrMethodSet := [{ name := "Write", id := "Write", index := [0], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "discard", origin := "discard.Write" }], pos := "benchmark.go:1024:6" }])
 
 def decl52 : Decl :=
-  (.unsupported "not translated (goose config): Write" "benchmark.go:1026:1")
+  (.func {
+  name := "Write"
+  recv := (some { name := "_", ty := (.named "testing" "discard" []), typeName := "discard" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "benchmark.go:1026:16" })
 
 def decl53 : Decl :=
-  (.unsupported "type declaration" "cover.go:15:1")
+  (.types [{ name := "CoverBlock", isAlias := false, typeParams := [], defn := (.struct [(.mk "Line0" (.basic .uint32) false ""), (.mk "Col0" (.basic .uint16) false ""), (.mk "Line1" (.basic .uint32) false ""), (.mk "Col1" (.basic .uint16) false ""), (.mk "Stmts" (.basic .uint16) false "")] "struct{Line0 uint32; Col0 uint16; Line1 uint32; Col1 uint16; Stmts uint16}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "cover.go:15:6" }])
 
 def decl54 : Decl :=
-  (.unsupported "type declaration" "cover.go:26:1")
+  (.types [{ name := "Cover", isAlias := false, typeParams := [], defn := (.struct [(.mk "Mode" (.basic .string) false ""), (.mk "Counters" (.map (.basic .string) (.slice (.basic .uint32))) false ""), (.mk "Blocks" (.map (.basic .string) (.slice (.named "testing" "CoverBlock" []))) false ""), (.mk "CoveredPackages" (.basic .string) false "")] "struct{Mode string; Counters map[string][]uint32; Blocks map[string][]testing.CoverBlock; CoveredPackages string}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "cover.go:26:6" }])
 
 def decl55 : Decl :=
-  (.unsupported "not translated (goose config): RegisterCover" "cover.go:36:1")
+  (.func {
+  name := "RegisterCover"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.named "testing" "Cover" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RegisterCover records the coverage data accumulators for the tests.\nNOTE: This function is internal to the testing infrastructure and may change.\nIt is not covered (yet) by the Go 1 compatibility guidelines."
+  pos := "cover.go:36:6" })
 
 def decl56 : Decl :=
-  (.unsupported "type declaration" "example.go:15:1")
+  (.types [{ name := "InternalExample", isAlias := false, typeParams := [], defn := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "F" (.func [] false []) false ""), (.mk "Output" (.basic .string) false ""), (.mk "Unordered" (.basic .bool) false "")] "struct{Name string; F func(); Output string; Unordered bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "processRunResult", id := "testing.processRunResult", index := [0], sig := (.func [(.basic .string), (.named "time" "Duration" []), (.basic .bool), (.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]), recvPtr := true, recvName := "InternalExample", origin := "InternalExample.processRunResult" }], pos := "example.go:15:6" }])
 
 def decl57 : Decl :=
-  (.unsupported "not translated (goose config): RunExamples" "example.go:24:1")
+  (.func {
+  name := "RunExamples"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }, { name := "examples", ty := (.slice (.named "testing" "InternalExample" [])) }]
+  variadic := false
+  results := [{ name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RunExamples is an internal function but exported because it is cross-package;\nit is part of the implementation of the \"go test\" command."
+  pos := "example.go:24:6" })
 
 def decl58 : Decl :=
-  (.unsupported "not translated (goose config): runExamples" "example.go:29:1")
+  (.func {
+  name := "runExamples"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }, { name := "examples", ty := (.slice (.named "testing" "InternalExample" [])) }]
+  variadic := false
+  results := [{ name := "ran", ty := (.basic .bool) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "example.go:29:6" })
 
 def decl59 : Decl :=
-  (.unsupported "not translated (goose config): processRunResult" "example.go:58:1")
+  (.func {
+  name := "processRunResult"
+  recv := (some { name := "eg", ty := (.pointer (.named "testing" "InternalExample" [])), typeName := "InternalExample" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "stdout", ty := (.basic .string) }, { name := "timeSpent", ty := (.named "time" "Duration" []) }, { name := "finished", ty := (.basic .bool) }, { name := "recovered", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "passed", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "processRunResult computes a summary and status of the result of running an example test.\nstdout is the captured output from stdout of the test.\nrecovered is the result of invoking recover after running the test, in case it panicked.\n\nIf stdout doesn't match the expected output or if recovered is non-nil, it'll print the cause of failure to stdout.\nIf the test is chatty/verbose, it'll print a success message to stdout.\nIf recovered is non-nil, it'll panic with that value.\nIf the test panicked with nil, or invoked runtime.Goexit, it'll be\nmade to fail and panic with errNilPanicOrGoexit"
+  pos := "example.go:58:28" })
 
 def decl60 : Decl :=
-  (.unsupported "not translated (goose config): initFuzzFlags" "fuzz.go:21:1")
+  (.func {
+  name := "initFuzzFlags"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fuzz.go:21:6" })
 
 def decl61 : Decl :=
-  (.unsupported "var declaration" "fuzz.go:30:1")
+  (.vars [{ names := [{ name := "matchFuzz", ty := (.pointer (.basic .string)), blankName := "_@fuzz.go:31" }], hasValues := false, source := "var matchFuzz *string", declaresTypes := false }, { names := [{ name := "fuzzDuration", ty := (.named "testing" "durationOrCountFlag" []), blankName := "_@fuzz.go:32" }], hasValues := false, source := "var fuzzDuration durationOrCountFlag", declaresTypes := false }, { names := [{ name := "minimizeDuration", ty := (.named "testing" "durationOrCountFlag" []), blankName := "_@fuzz.go:33" }], hasValues := true, source := "var minimizeDuration = durationOrCountFlag{d: 60 * time.Second, allowZero: true}", declaresTypes := false }, { names := [{ name := "fuzzCacheDir", ty := (.pointer (.basic .string)), blankName := "_@fuzz.go:34" }], hasValues := false, source := "var fuzzCacheDir *string", declaresTypes := false }, { names := [{ name := "isFuzzWorker", ty := (.pointer (.basic .bool)), blankName := "_@fuzz.go:35" }], hasValues := false, source := "var isFuzzWorker *bool", declaresTypes := false }, { names := [{ name := "corpusDir", ty := (.basic .string), blankName := "_@fuzz.go:39" }], hasValues := true, source := "var // corpusDir is the parent directory of the fuzz test's seed corpus within // the package. corpusDir = \"testdata/fuzz\"", declaresTypes := false }])
 
 def decl62 : Decl :=
-  (.unsupported "const declaration" "fuzz.go:45:1")
+  (.consts [{ names := [{ name := "fuzzWorkerExitCode", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (70)) } }], comment := "" }])
 
 def decl63 : Decl :=
-  (.unsupported "type declaration" "fuzz.go:49:1")
+  (.types [{ name := "InternalFuzzTarget", isAlias := false, typeParams := [], defn := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "Fn" (.func [(.pointer (.named "testing" "F" []))] false []) false "")] "struct{Name string; Fn func(f *testing.F)}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "fuzz.go:49:6" }])
 
 def decl64 : Decl :=
-  (.unsupported "type declaration" "fuzz.go:69:1")
+  (.types [{ name := "F", isAlias := false, typeParams := [], defn := (.struct [(.mk "common" (.named "testing" "common" []) true ""), (.mk "fstate" (.pointer (.named "testing" "fuzzState" [])) false ""), (.mk "tstate" (.pointer (.named "testing" "testState" [])) false ""), (.mk "inFuzzFn" (.basic .bool) false ""), (.mk "corpus" (.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))) false ""), (.mk "result" (.named "testing" "fuzzResult" []) false ""), (.mk "fuzzCalled" (.basic .bool) false "")] "struct{testing.common; fstate *testing.fuzzState; tstate *testing.testState; inFuzzFn bool; corpus []testing.corpusEntry; result testing.fuzzResult; fuzzCalled bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Add", id := "Add", index := [3], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "F", origin := "F.Add" }, { name := "ArtifactDir", id := "ArtifactDir", index := [0, 27], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.ArtifactDir" }, { name := "Attr", id := "Attr", index := [0, 34], sig := (.func [(.basic .string), (.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.Attr" }, { name := "Chdir", id := "Chdir", index := [0, 32], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.Chdir" }, { name := "Cleanup", id := "Cleanup", index := [0, 26], sig := (.func [(.func [] false [])] false []), recvPtr := true, recvName := "common", origin := "common.Cleanup" }, { name := "Context", id := "Context", index := [0, 33], sig := (.func [] false [(.named "context" "Context" [])]), recvPtr := true, recvName := "common", origin := "common.Context" }, { name := "Error", id := "Error", index := [0, 17], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Error" }, { name := "Errorf", id := "Errorf", index := [0, 18], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Errorf" }, { name := "Fail", id := "Fail", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "F", origin := "F.Fail" }, { name := "FailNow", id := "FailNow", index := [0, 8], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.FailNow" }, { name := "Failed", id := "Failed", index := [0, 7], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "common", origin := "common.Failed" }, { name := "Fatal", id := "Fatal", index := [0, 19], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Fatal" }, { name := "Fatalf", id := "Fatalf", index := [0, 20], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Fatalf" }, { name := "Fuzz", id := "Fuzz", index := [4], sig := (.func [(.alias "" "any" [] (.interface [] []))] false []), recvPtr := true, recvName := "F", origin := "F.Fuzz" }, { name := "Helper", id := "Helper", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "F", origin := "F.Helper" }, { name := "Log", id := "Log", index := [0, 15], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Log" }, { name := "Logf", id := "Logf", index := [0, 16], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Logf" }, { name := "Name", id := "Name", index := [0, 4], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.Name" }, { name := "Output", id := "Output", index := [0, 13], sig := (.func [] false [(.named "io" "Writer" [])]), recvPtr := true, recvName := "common", origin := "common.Output" }, { name := "Setenv", id := "Setenv", index := [0, 31], sig := (.func [(.basic .string), (.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.Setenv" }, { name := "Skip", id := "Skip", index := [0, 21], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Skip" }, { name := "SkipNow", id := "SkipNow", index := [0, 23], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.SkipNow" }, { name := "Skipf", id := "Skipf", index := [0, 22], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Skipf" }, { name := "Skipped", id := "Skipped", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "F", origin := "F.Skipped" }, { name := "TempDir", id := "TempDir", index := [0, 29], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.TempDir" }, { name := "callSite", id := "testing.callSite", index := [0, 11], sig := (.func [(.basic .int)] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.callSite" }, { name := "checkFuzzFn", id := "testing.checkFuzzFn", index := [0, 0], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.checkFuzzFn" }, { name := "checkRaces", id := "testing.checkRaces", index := [0, 37], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "common", origin := "common.checkRaces" }, { name := "destination", id := "testing.destination", index := [0, 10], sig := (.func [] false [(.pointer (.named "testing" "common" []))]), recvPtr := true, recvName := "common", origin := "common.destination" }, { name := "flushPartial", id := "testing.flushPartial", index := [0, 12], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.flushPartial" }, { name := "flushToParent", id := "testing.flushToParent", index := [0, 2], sig := (.func [(.basic .string), (.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.flushToParent" }, { name := "frameSkip", id := "testing.frameSkip", index := [0, 1], sig := (.func [(.basic .int)] false [(.named "runtime" "Frame" [])]), recvPtr := true, recvName := "common", origin := "common.frameSkip" }, { name := "log", id := "testing.log", index := [0, 9], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.log" }, { name := "makeArtifactDir", id := "testing.makeArtifactDir", index := [0, 28], sig := (.func [] false [(.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "common", origin := "common.makeArtifactDir" }, { name := "makeTempDir", id := "testing.makeTempDir", index := [0, 30], sig := (.func [] false [(.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "common", origin := "common.makeTempDir" }, { name := "private", id := "testing.private", index := [0, 3], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.private" }, { name := "report", id := "testing.report", index := [5], sig := (.func [] false []), recvPtr := true, recvName := "F", origin := "F.report" }, { name := "resetRaces", id := "testing.resetRaces", index := [0, 36], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.resetRaces" }, { name := "runCleanup", id := "testing.runCleanup", index := [0, 35], sig := (.func [(.named "testing" "panicHandling" [])] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "common", origin := "common.runCleanup" }, { name := "setOutputWriter", id := "testing.setOutputWriter", index := [0, 14], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.setOutputWriter" }, { name := "setRan", id := "testing.setRan", index := [0, 5], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.setRan" }], pos := "fuzz.go:69:6" }])
 
 def decl65 : Decl :=
-  (.unsupported "var declaration" "fuzz.go:86:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "testing" "TB" []), blankName := "_@fuzz.go:86" }], hasValues := true, source := "var _ TB = (*F)(nil)", declaresTypes := false }])
 
 def decl66 : Decl :=
-  (.unsupported "type declaration" "fuzz.go:91:1")
+  (.types [{ name := "corpusEntry", isAlias := true, typeParams := [], defn := (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"), target := (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "fuzz.go:91:6" }])
 
 def decl67 : Decl :=
-  (.unsupported "not translated (goose config): Helper" "fuzz.go:103:1")
+  (.func {
+  name := "Helper"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "F" [])), typeName := "F" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Helper marks the calling function as a test helper function.\nWhen printing file and line information, that function will be skipped.\nHelper may be called simultaneously from multiple goroutines."
+  pos := "fuzz.go:103:13" })
 
 def decl68 : Decl :=
-  (.unsupported "not translated (goose config): Fail" "fuzz.go:129:1")
+  (.func {
+  name := "Fail"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "F" [])), typeName := "F" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fail marks the function as having failed but continues execution."
+  pos := "fuzz.go:129:13" })
 
 def decl69 : Decl :=
-  (.unsupported "not translated (goose config): Skipped" "fuzz.go:140:1")
+  (.func {
+  name := "Skipped"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "F" [])), typeName := "F" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Skipped reports whether the test was skipped."
+  pos := "fuzz.go:140:13" })
 
 def decl70 : Decl :=
-  (.unsupported "not translated (goose config): Add" "fuzz.go:153:1")
+  (.func {
+  name := "Add"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "F" [])), typeName := "F" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Add will add the arguments to the seed corpus for the fuzz test. This will be\na no-op if called after or within the fuzz target, and args must match the\narguments for the fuzz target."
+  pos := "fuzz.go:153:13" })
 
 def decl71 : Decl :=
-  (.unsupported "var declaration" "fuzz.go:165:1")
+  (.vars [{ names := [{ name := "supportedTypes", ty := (.map (.named "reflect" "Type" []) (.basic .bool)), blankName := "_@fuzz.go:165" }], hasValues := true, source := "var supportedTypes = map[reflect.Type]bool{ reflect.TypeFor[[]byte](): true, reflect.TypeFor[string](): true, reflect.TypeFor[bool](): true, reflect.TypeFor[byte](): true, reflect.TypeFor[rune](): true, reflect.TypeFor[float32](): true, reflect.TypeFor[float64](): true, reflect.TypeFor[int](): true, reflect.TypeFor[int8](): true, reflect.TypeFor[int16](): true, reflect.TypeFor[int32](): true, reflect.TypeFor[int64](): true, reflect.TypeFor[uint](): true, reflect.TypeFor[uint8](): true, reflect.TypeFor[uint16](): true, reflect.TypeFor[uint32](): true, reflect.TypeFor[uint64](): true, }", declaresTypes := false }])
 
 def decl72 : Decl :=
-  (.unsupported "not translated (goose config): Fuzz" "fuzz.go:211:1")
+  (.func {
+  name := "Fuzz"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "F" [])), typeName := "F" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "ff", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fuzz runs the fuzz function, ff, for fuzz testing. If ff fails for a set of\narguments, those arguments will be added to the seed corpus.\n\nff must be a function with no return value whose first argument is [*T] and\nwhose remaining arguments are the types to be fuzzed.\nFor example:\n\n\tf.Fuzz(func(t *testing.T, b []byte, i int) { ... })\n\nThe following types are allowed: []byte, string, bool, byte, rune, float32,\nfloat64, int, int8, int16, int32, int64, uint, uint8, uint16, uint32, uint64.\nMore types may be supported in the future.\n\nff must not call any [*F] methods, e.g. [F.Log], [F.Error], [F.Skip]. Use\nthe corresponding [*T] method instead. The only [*F] methods that are allowed in\nthe F.Fuzz function are [F.Failed] and [F.Name].\n\nThis function should be fast and deterministic, and its behavior should not\ndepend on shared state. No mutable input arguments, or pointers to them,\nshould be retained between executions of the fuzz function, as the memory\nbacking them may be mutated during a subsequent invocation. ff must not\nmodify the underlying data of the arguments provided by the fuzzing engine.\n\nWhen fuzzing, F.Fuzz does not return until a problem is found, time runs out\n(set with -fuzztime), or the test process is interrupted by a signal. F.Fuzz\nshould be called exactly once, unless [F.Skip] or [F.Fail] is called beforehand."
+  pos := "fuzz.go:211:13" })
 
 def decl73 : Decl :=
-  (.unsupported "not translated (goose config): report" "fuzz.go:414:1")
+  (.func {
+  name := "report"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "F" [])), typeName := "F" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fuzz.go:414:13" })
 
 def decl74 : Decl :=
-  (.unsupported "type declaration" "fuzz.go:432:1")
+  (.types [{ name := "fuzzResult", isAlias := false, typeParams := [], defn := (.struct [(.mk "N" (.basic .int) false ""), (.mk "T" (.named "time" "Duration" []) false ""), (.mk "Error" (.named "" "error" []) false "")] "struct{N int; T time.Duration; Error error}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "fuzzResult", origin := "fuzzResult.String" }], ptrMethodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "fuzzResult", origin := "fuzzResult.String" }], pos := "fuzz.go:432:6" }])
 
 def decl75 : Decl :=
-  (.unsupported "not translated (goose config): String" "fuzz.go:438:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "r", ty := (.named "testing" "fuzzResult" []), typeName := "fuzzResult" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fuzz.go:438:21" })
 
 def decl76 : Decl :=
-  (.unsupported "type declaration" "fuzz.go:449:1")
+  (.types [{ name := "fuzzCrashError", isAlias := false, typeParams := [], defn := (.interface [(.mk "CrashPath" "" (.func [] false [(.basic .string)])), (.mk "Error" "" (.func [] false [(.basic .string)])), (.mk "Unwrap" "" (.func [] false [(.named "" "error" [])]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "CrashPath", id := "CrashPath", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "fuzzCrashError", origin := "fuzzCrashError.CrashPath" }, { name := "Error", id := "Error", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "error", origin := "" }, { name := "Unwrap", id := "Unwrap", index := [2], sig := (.func [] false [(.named "" "error" [])]), recvPtr := false, recvName := "fuzzCrashError", origin := "fuzzCrashError.Unwrap" }], ptrMethodSet := [], pos := "fuzz.go:449:6" }])
 
 def decl77 : Decl :=
-  (.unsupported "type declaration" "fuzz.go:461:1")
+  (.types [{ name := "fuzzState", isAlias := false, typeParams := [], defn := (.struct [(.mk "deps" (.named "testing" "testDeps" []) false ""), (.mk "mode" (.named "testing" "fuzzMode" []) false "")] "struct{deps testing.testDeps; mode testing.fuzzMode}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "fuzz.go:461:6" }])
 
 def decl78 : Decl :=
-  (.unsupported "type declaration" "fuzz.go:466:1")
+  (.types [{ name := "fuzzMode", isAlias := false, typeParams := [], defn := (.basic .uint8), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "fuzz.go:466:6" }])
 
 def decl79 : Decl :=
-  (.unsupported "const declaration" "fuzz.go:468:1")
+  (.consts [{ names := [{ name := "seedCorpusOnly", info := { ty := (.named "testing" "fuzzMode" []), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "fuzzCoordinator", info := { ty := (.named "testing" "fuzzMode" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "fuzzWorker", info := { ty := (.named "testing" "fuzzMode" []), mode := .constant, val := some (.int (2)) } }], comment := "" }])
 
 def decl80 : Decl :=
-  (.unsupported "not translated (goose config): runFuzzTests" "fuzz.go:477:1")
+  (.func {
+  name := "runFuzzTests"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "deps", ty := (.named "testing" "testDeps" []) }, { name := "fuzzTests", ty := (.slice (.named "testing" "InternalFuzzTarget" [])) }, { name := "deadline", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "ran", ty := (.basic .bool) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "runFuzzTests runs the fuzz tests matching the pattern for -run. This will\nonly run the (*F).Fuzz function for each seed corpus without using the\nfuzzing engine to generate or mutate inputs."
+  pos := "fuzz.go:477:6" })
 
 def decl81 : Decl :=
-  (.unsupported "not translated (goose config): runFuzzing" "fuzz.go:562:1")
+  (.func {
+  name := "runFuzzing"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "deps", ty := (.named "testing" "testDeps" []) }, { name := "fuzzTests", ty := (.slice (.named "testing" "InternalFuzzTarget" [])) }]
+  variadic := false
+  results := [{ name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "runFuzzing runs the fuzz test matching the pattern for -fuzz. Only one such\nfuzz test must match. This will run the fuzzing engine to generate and\nmutate new inputs against the fuzz target.\n\nIf fuzzing is disabled (-test.fuzz is not set), runFuzzing\nreturns immediately."
+  pos := "fuzz.go:562:6" })
 
 def decl82 : Decl :=
-  (.unsupported "not translated (goose config): fRunner" "fuzz.go:641:1")
+  (.func {
+  name := "fRunner"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.pointer (.named "testing" "F" [])) }, { name := "fn", ty := (.func [(.pointer (.named "testing" "F" []))] false []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "fRunner wraps a call to a fuzz test and ensures that cleanup functions are\ncalled and status flags are set. fRunner should be called in its own\ngoroutine. To wait for its completion, receive from f.signal.\n\nfRunner is analogous to tRunner, which wraps subtests started with T.Run.\nUnit tests and fuzz tests work a little differently, so for now, these\nfunctions aren't consolidated. In particular, because there are no F.Run and\nF.Parallel methods, i.e., no fuzz sub-tests or parallel fuzz tests, a few\nsimplifications are made. We also require that F.Fuzz, F.Skip, or F.Fail is\ncalled."
+  pos := "fuzz.go:641:6" })
 
 def decl83 : Decl :=
-  (.unsupported "type declaration" "match.go:16:1")
+  (.types [{ name := "matcher", isAlias := false, typeParams := [], defn := (.struct [(.mk "filter" (.named "testing" "filterMatch" []) false ""), (.mk "skip" (.named "testing" "filterMatch" []) false ""), (.mk "matchFunc" (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) false ""), (.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "subNames" (.map (.basic .string) (.basic .int32)) false "")] "struct{filter testing.filterMatch; skip testing.filterMatch; matchFunc func(pat string, str string) (bool, error); mu sync.Mutex; subNames map[string]int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "clearSubNames", id := "testing.clearSubNames", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "matcher", origin := "matcher.clearSubNames" }, { name := "fullName", id := "testing.fullName", index := [0], sig := (.func [(.pointer (.named "testing" "common" [])), (.basic .string)] false [(.basic .string), (.basic .bool), (.basic .bool)]), recvPtr := true, recvName := "matcher", origin := "matcher.fullName" }, { name := "unique", id := "testing.unique", index := [2], sig := (.func [(.basic .string), (.basic .string)] false [(.basic .string)]), recvPtr := true, recvName := "matcher", origin := "matcher.unique" }], pos := "match.go:16:6" }])
 
 def decl84 : Decl :=
-  (.unsupported "type declaration" "match.go:30:1")
+  (.types [{ name := "filterMatch", isAlias := false, typeParams := [], defn := (.interface [(.mk "matches" "testing" (.func [(.slice (.basic .string)), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.basic .bool), (.basic .bool)])), (.mk "verify" "testing" (.func [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.named "" "error" [])]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "matches", id := "testing.matches", index := [0], sig := (.func [(.slice (.basic .string)), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.basic .bool), (.basic .bool)]), recvPtr := false, recvName := "filterMatch", origin := "filterMatch.matches" }, { name := "verify", id := "testing.verify", index := [1], sig := (.func [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.named "" "error" [])]), recvPtr := false, recvName := "filterMatch", origin := "filterMatch.verify" }], ptrMethodSet := [], pos := "match.go:30:6" }])
 
 def decl85 : Decl :=
-  (.unsupported "type declaration" "match.go:42:1")
+  (.types [{ name := "simpleMatch", isAlias := false, typeParams := [], defn := (.slice (.basic .string)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "matches", id := "testing.matches", index := [0], sig := (.func [(.slice (.basic .string)), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.basic .bool), (.basic .bool)]), recvPtr := false, recvName := "simpleMatch", origin := "simpleMatch.matches" }, { name := "verify", id := "testing.verify", index := [1], sig := (.func [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.named "" "error" [])]), recvPtr := false, recvName := "simpleMatch", origin := "simpleMatch.verify" }], ptrMethodSet := [{ name := "matches", id := "testing.matches", index := [0], sig := (.func [(.slice (.basic .string)), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.basic .bool), (.basic .bool)]), recvPtr := false, recvName := "simpleMatch", origin := "simpleMatch.matches" }, { name := "verify", id := "testing.verify", index := [1], sig := (.func [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.named "" "error" [])]), recvPtr := false, recvName := "simpleMatch", origin := "simpleMatch.verify" }], pos := "match.go:42:6" }])
 
 def decl86 : Decl :=
-  (.unsupported "type declaration" "match.go:45:1")
+  (.types [{ name := "alternationMatch", isAlias := false, typeParams := [], defn := (.slice (.named "testing" "filterMatch" [])), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "matches", id := "testing.matches", index := [0], sig := (.func [(.slice (.basic .string)), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.basic .bool), (.basic .bool)]), recvPtr := false, recvName := "alternationMatch", origin := "alternationMatch.matches" }, { name := "verify", id := "testing.verify", index := [1], sig := (.func [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.named "" "error" [])]), recvPtr := false, recvName := "alternationMatch", origin := "alternationMatch.verify" }], ptrMethodSet := [{ name := "matches", id := "testing.matches", index := [0], sig := (.func [(.slice (.basic .string)), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.basic .bool), (.basic .bool)]), recvPtr := false, recvName := "alternationMatch", origin := "alternationMatch.matches" }, { name := "verify", id := "testing.verify", index := [1], sig := (.func [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.named "" "error" [])]), recvPtr := false, recvName := "alternationMatch", origin := "alternationMatch.verify" }], pos := "match.go:45:6" }])
 
 def decl87 : Decl :=
-  (.unsupported "var declaration" "match.go:49:1")
+  (.vars [{ names := [{ name := "matchMutex", ty := (.named "sync" "Mutex" []), blankName := "_@match.go:49" }], hasValues := false, source := "var matchMutex sync.Mutex", declaresTypes := false }])
 
 def decl88 : Decl :=
-  (.unsupported "not translated (goose config): allMatcher" "match.go:51:1")
+  (.func {
+  name := "allMatcher"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "testing" "matcher" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "match.go:51:6" })
 
 def decl89 : Decl :=
-  (.unsupported "not translated (goose config): newMatcher" "match.go:55:1")
+  (.func {
+  name := "newMatcher"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }, { name := "patterns", ty := (.basic .string) }, { name := "name", ty := (.basic .string) }, { name := "skips", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "testing" "matcher" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "match.go:55:6" })
 
 def decl90 : Decl :=
-  (.unsupported "not translated (goose config): fullName" "match.go:83:1")
+  (.func {
+  name := "fullName"
+  recv := (some { name := "m", ty := (.pointer (.named "testing" "matcher" [])), typeName := "matcher" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.pointer (.named "testing" "common" [])) }, { name := "subname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "name", ty := (.basic .string) }, { name := "ok", ty := (.basic .bool) }, { name := "partial", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "match.go:83:19" })
 
 def decl91 : Decl :=
-  (.unsupported "not translated (goose config): clearSubNames" "match.go:119:1")
+  (.func {
+  name := "clearSubNames"
+  recv := (some { name := "m", ty := (.pointer (.named "testing" "matcher" [])), typeName := "matcher" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "clearSubNames clears the matcher's internal state, potentially freeing\nmemory. After this is called, T.Name may return the same strings as it did\nfor earlier subtests."
+  pos := "match.go:119:19" })
 
 def decl92 : Decl :=
-  (.unsupported "not translated (goose config): matches" "match.go:125:1")
+  (.func {
+  name := "matches"
+  recv := (some { name := "m", ty := (.named "testing" "simpleMatch" []), typeName := "simpleMatch" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.slice (.basic .string)) }, { name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "ok", ty := (.basic .bool) }, { name := "partial", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "match.go:125:22" })
 
 def decl93 : Decl :=
-  (.unsupported "not translated (goose config): verify" "match.go:137:1")
+  (.func {
+  name := "verify"
+  recv := (some { name := "m", ty := (.named "testing" "simpleMatch" []), typeName := "simpleMatch" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "match.go:137:22" })
 
 def decl94 : Decl :=
-  (.unsupported "not translated (goose config): matches" "match.go:150:1")
+  (.func {
+  name := "matches"
+  recv := (some { name := "m", ty := (.named "testing" "alternationMatch" []), typeName := "alternationMatch" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.slice (.basic .string)) }, { name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "ok", ty := (.basic .bool) }, { name := "partial", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "match.go:150:27" })
 
 def decl95 : Decl :=
-  (.unsupported "not translated (goose config): verify" "match.go:159:1")
+  (.func {
+  name := "verify"
+  recv := (some { name := "m", ty := (.named "testing" "alternationMatch" []), typeName := "alternationMatch" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "match.go:159:27" })
 
 def decl96 : Decl :=
-  (.unsupported "not translated (goose config): splitRegexp" "match.go:168:1")
+  (.func {
+  name := "splitRegexp"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "testing" "filterMatch" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "match.go:168:6" })
 
 def decl97 : Decl :=
-  (.unsupported "not translated (goose config): unique" "match.go:220:1")
+  (.func {
+  name := "unique"
+  recv := (some { name := "m", ty := (.pointer (.named "testing" "matcher" [])), typeName := "matcher" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.basic .string) }, { name := "subname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "unique creates a unique name for the given parent and subname by affixing it\nwith one or more counts, if necessary."
+  pos := "match.go:220:19" })
 
 def decl98 : Decl :=
-  (.unsupported "not translated (goose config): parseSubtestNumber" "match.go:255:1")
+  (.func {
+  name := "parseSubtestNumber"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "prefix", ty := (.basic .string) }, { name := "nn", ty := (.basic .int32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "parseSubtestNumber splits a subtest name into a \"#%02d\"-formatted int32\nsuffix (if present), and a prefix preceding that suffix (always)."
+  pos := "match.go:255:6" })
 
 def decl99 : Decl :=
-  (.unsupported "not translated (goose config): rewrite" "match.go:284:1")
+  (.func {
+  name := "rewrite"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "rewrite rewrites a subname to having only printable characters and no white\nspace."
+  pos := "match.go:284:6" })
 
 def decl100 : Decl :=
-  (.unsupported "not translated (goose config): isSpace" "match.go:300:1")
+  (.func {
+  name := "isSpace"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.alias "" "rune" [] (.basic .int32)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "match.go:300:6" })
 
 def decl101 : Decl :=
-  (.unsupported "var declaration" "newcover.go:17:1")
+  (.vars [{ names := [{ name := "cover", ty := (.struct [(.mk "mode" (.basic .string) false ""), (.mk "tearDown" (.func [(.basic .string), (.basic .string)] false [(.basic .string), (.named "" "error" [])]) false ""), (.mk "snapshotcov" (.func [] false [(.basic .float64)]) false "")] "struct{mode string; tearDown func(coverprofile string, gocoverdir string) (string, error); snapshotcov func() float64}"), blankName := "_@newcover.go:17" }], hasValues := false, source := "var cover struct { mode string tearDown func(coverprofile string, gocoverdir string) (string, error) snapshotcov func() float64 }", declaresTypes := false }])
 
 def decl102 : Decl :=
-  (.unsupported "not translated (goose config): registerCover" "newcover.go:26:1")
+  (.func {
+  name := "registerCover"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "mode", ty := (.basic .string) }, { name := "tearDown", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .string), (.named "" "error" [])]) }, { name := "snapcov", ty := (.func [] false [(.basic .float64)]) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "registerCover is invoked during \"go test -cover\" runs.\nIt is used to record a 'tear down' function\n(to be called when the test is complete) and the coverage mode."
+  pos := "newcover.go:26:6" })
 
 def decl103 : Decl :=
-  (.unsupported "not translated (goose config): coverReport" "newcover.go:40:1")
+  (.func {
+  name := "coverReport"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "coverReport reports the coverage percentage and\nwrites a coverage profile if requested.\nThis invokes a callback in _testmain.go that will\nemit coverage data at the point where test execution is complete,\nfor \"go test -cover\" runs."
+  pos := "newcover.go:40:6" })
 
 def decl104 : Decl :=
-  (.unsupported "not translated (goose config): Coverage" "newcover.go:54:1")
+  (.func {
+  name := "Coverage"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Coverage reports the current code coverage as a fraction in the range [0, 1].\nIf coverage is not enabled, Coverage returns 0.\n\nWhen running a large set of sequential test cases, checking Coverage after each one\ncan be useful for identifying which test cases exercise new code paths.\nIt is not a replacement for the reports generated by 'go test -cover' and\n'go tool cover'."
+  pos := "newcover.go:54:6" })
 
 def decl105 : Decl :=
-  (.unsupported "not translated (goose config): runExample" "run_example.go:21:1")
+  (.func {
+  name := "runExample"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "eg", ty := (.named "testing" "InternalExample" []) }]
+  variadic := false
+  results := [{ name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "run_example.go:21:6" })
 
 def decl106 : Decl :=
-  (.unsupported "var declaration" "testing.go:426:1")
+  (.vars [{ names := [{ name := "initRan", ty := (.basic .bool), blankName := "_@testing.go:426" }], hasValues := false, source := "var initRan bool", declaresTypes := false }])
 
 def decl107 : Decl :=
-  (.unsupported "var declaration" "testing.go:428:1")
+  (.vars [{ names := [{ name := "parallelStart", ty := (.named "sync/atomic" "Int64" []), blankName := "_@testing.go:429" }], hasValues := false, source := "var parallelStart atomic.Int64 // number of parallel tests started", declaresTypes := false }, { names := [{ name := "parallelStop", ty := (.named "sync/atomic" "Int64" []), blankName := "_@testing.go:430" }], hasValues := false, source := "var parallelStop atomic.Int64 // number of parallel tests stopped", declaresTypes := false }])
 
 def decl108 : Decl :=
-  (.unsupported "not translated (goose config): Init" "testing.go:438:1")
+  (.func {
+  name := "Init"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Init registers testing flags. These flags are automatically registered by\nthe \"go test\" command before running test functions, so Init is only needed\nwhen calling functions such as Benchmark without using \"go test\".\n\nInit is not safe to call concurrently. It has no effect if it was already called."
+  pos := "testing.go:438:6" })
 
 def decl109 : Decl :=
-  (.unsupported "var declaration" "testing.go:487:1")
+  (.vars [{ names := [{ name := "short", ty := (.pointer (.basic .bool)), blankName := "_@testing.go:489" }], hasValues := false, source := "var // Flags, registered during Init. short *bool", declaresTypes := false }, { names := [{ name := "failFast", ty := (.pointer (.basic .bool)), blankName := "_@testing.go:490" }], hasValues := false, source := "var failFast *bool", declaresTypes := false }, { names := [{ name := "outputDir", ty := (.pointer (.basic .string)), blankName := "_@testing.go:491" }], hasValues := false, source := "var outputDir *string", declaresTypes := false }, { names := [{ name := "artifacts", ty := (.pointer (.basic .bool)), blankName := "_@testing.go:492" }], hasValues := false, source := "var artifacts *bool", declaresTypes := false }, { names := [{ name := "chatty", ty := (.named "testing" "chattyFlag" []), blankName := "_@testing.go:493" }], hasValues := false, source := "var chatty chattyFlag", declaresTypes := false }, { names := [{ name := "count", ty := (.pointer (.basic .uint)), blankName := "_@testing.go:494" }], hasValues := false, source := "var count *uint", declaresTypes := false }, { names := [{ name := "coverProfile", ty := (.pointer (.basic .string)), blankName := "_@testing.go:495" }], hasValues := false, source := "var coverProfile *string", declaresTypes := false }, { names := [{ name := "gocoverdir", ty := (.pointer (.basic .string)), blankName := "_@testing.go:496" }], hasValues := false, source := "var gocoverdir *string", declaresTypes := false }, { names := [{ name := "matchList", ty := (.pointer (.basic .string)), blankName := "_@testing.go:497" }], hasValues := false, source := "var matchList *string", declaresTypes := false }, { names := [{ name := "match", ty := (.pointer (.basic .string)), blankName := "_@testing.go:498" }], hasValues := false, source := "var match *string", declaresTypes := false }, { names := [{ name := "skip", ty := (.pointer (.basic .string)), blankName := "_@testing.go:499" }], hasValues := false, source := "var skip *string", declaresTypes := false }, { names := [{ name := "memProfile", ty := (.pointer (.basic .string)), blankName := "_@testing.go:500" }], hasValues := false, source := "var memProfile *string", declaresTypes := false }, { names := [{ name := "memProfileRate", ty := (.pointer (.basic .int)), blankName := "_@testing.go:501" }], hasValues := false, source := "var memProfileRate *int", declaresTypes := false }, { names := [{ name := "cpuProfile", ty := (.pointer (.basic .string)), blankName := "_@testing.go:502" }], hasValues := false, source := "var cpuProfile *string", declaresTypes := false }, { names := [{ name := "blockProfile", ty := (.pointer (.basic .string)), blankName := "_@testing.go:503" }], hasValues := false, source := "var blockProfile *string", declaresTypes := false }, { names := [{ name := "blockProfileRate", ty := (.pointer (.basic .int)), blankName := "_@testing.go:504" }], hasValues := false, source := "var blockProfileRate *int", declaresTypes := false }, { names := [{ name := "mutexProfile", ty := (.pointer (.basic .string)), blankName := "_@testing.go:505" }], hasValues := false, source := "var mutexProfile *string", declaresTypes := false }, { names := [{ name := "mutexProfileFraction", ty := (.pointer (.basic .int)), blankName := "_@testing.go:506" }], hasValues := false, source := "var mutexProfileFraction *int", declaresTypes := false }, { names := [{ name := "panicOnExit0", ty := (.pointer (.basic .bool)), blankName := "_@testing.go:507" }], hasValues := false, source := "var panicOnExit0 *bool", declaresTypes := false }, { names := [{ name := "traceFile", ty := (.pointer (.basic .string)), blankName := "_@testing.go:508" }], hasValues := false, source := "var traceFile *string", declaresTypes := false }, { names := [{ name := "timeout", ty := (.pointer (.named "time" "Duration" [])), blankName := "_@testing.go:509" }], hasValues := false, source := "var timeout *time.Duration", declaresTypes := false }, { names := [{ name := "cpuListStr", ty := (.pointer (.basic .string)), blankName := "_@testing.go:510" }], hasValues := false, source := "var cpuListStr *string", declaresTypes := false }, { names := [{ name := "parallel", ty := (.pointer (.basic .int)), blankName := "_@testing.go:511" }], hasValues := false, source := "var parallel *int", declaresTypes := false }, { names := [{ name := "shuffle", ty := (.pointer (.basic .string)), blankName := "_@testing.go:512" }], hasValues := false, source := "var shuffle *string", declaresTypes := false }, { names := [{ name := "testlog", ty := (.pointer (.basic .string)), blankName := "_@testing.go:513" }], hasValues := false, source := "var testlog *string", declaresTypes := false }, { names := [{ name := "fullPath", ty := (.pointer (.basic .bool)), blankName := "_@testing.go:514" }], hasValues := false, source := "var fullPath *bool", declaresTypes := false }, { names := [{ name := "haveExamples", ty := (.basic .bool), blankName := "_@testing.go:516" }], hasValues := false, source := "var haveExamples bool // are there examples?", declaresTypes := false }, { names := [{ name := "cpuList", ty := (.slice (.basic .int)), blankName := "_@testing.go:518" }], hasValues := false, source := "var cpuList []int", declaresTypes := false }, { names := [{ name := "testlogFile", ty := (.pointer (.named "os" "File" [])), blankName := "_@testing.go:519" }], hasValues := false, source := "var testlogFile *os.File", declaresTypes := false }, { names := [{ name := "artifactDir", ty := (.basic .string), blankName := "_@testing.go:520" }], hasValues := false, source := "var artifactDir string", declaresTypes := false }, { names := [{ name := "numFailed", ty := (.named "sync/atomic" "Uint32" []), blankName := "_@testing.go:522" }], hasValues := false, source := "var numFailed atomic.Uint32 // number of test failures", declaresTypes := false }, { names := [{ name := "running", ty := (.named "sync" "Map" []), blankName := "_@testing.go:524" }], hasValues := false, source := "var running sync.Map // map[string]time.Time of running, unpaused tests", declaresTypes := false }])
 
 def decl110 : Decl :=
-  (.unsupported "type declaration" "testing.go:527:1")
+  (.types [{ name := "chattyFlag", isAlias := false, typeParams := [], defn := (.struct [(.mk "on" (.basic .bool) false ""), (.mk "json" (.basic .bool) false "")] "struct{on bool; json bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Get", id := "Get", index := [3], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "chattyFlag", origin := "chattyFlag.Get" }, { name := "IsBoolFlag", id := "IsBoolFlag", index := [0], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "chattyFlag", origin := "chattyFlag.IsBoolFlag" }, { name := "Set", id := "Set", index := [1], sig := (.func [(.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "chattyFlag", origin := "chattyFlag.Set" }, { name := "String", id := "String", index := [2], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "chattyFlag", origin := "chattyFlag.String" }, { name := "prefix", id := "testing.prefix", index := [4], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "chattyFlag", origin := "chattyFlag.prefix" }], pos := "testing.go:527:6" }])
 
 def decl111 : Decl :=
-  (.unsupported "not translated (goose config): IsBoolFlag" "testing.go:532:1")
+  (.func {
+  name := "IsBoolFlag"
+  recv := (some { name := "_", ty := (.pointer (.named "testing" "chattyFlag" [])), typeName := "chattyFlag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:532:20" })
 
 def decl112 : Decl :=
-  (.unsupported "not translated (goose config): Set" "testing.go:534:1")
+  (.func {
+  name := "Set"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "chattyFlag" [])), typeName := "chattyFlag" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "arg", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:534:22" })
 
 def decl113 : Decl :=
-  (.unsupported "not translated (goose config): String" "testing.go:548:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "chattyFlag" [])), typeName := "chattyFlag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:548:22" })
 
 def decl114 : Decl :=
-  (.unsupported "not translated (goose config): Get" "testing.go:558:1")
+  (.func {
+  name := "Get"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "chattyFlag" [])), typeName := "chattyFlag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:558:22" })
 
 def decl115 : Decl :=
-  (.unsupported "const declaration" "testing.go:565:1")
+  (.consts [{ names := [{ name := "marker", info := { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (22)) } }], comment := "^V for framing" }])
 
 def decl116 : Decl :=
-  (.unsupported "not translated (goose config): prefix" "testing.go:567:1")
+  (.func {
+  name := "prefix"
+  recv := (some { name := "f", ty := (.pointer (.named "testing" "chattyFlag" [])), typeName := "chattyFlag" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:567:22" })
 
 def decl117 : Decl :=
-  (.unsupported "type declaration" "testing.go:574:1")
+  (.types [{ name := "chattyPrinter", isAlias := false, typeParams := [], defn := (.struct [(.mk "w" (.named "io" "Writer" []) false ""), (.mk "lastNameMu" (.named "sync" "Mutex" []) false ""), (.mk "lastName" (.basic .string) false ""), (.mk "json" (.basic .bool) false "")] "struct{w io.Writer; lastNameMu sync.Mutex; lastName string; json bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Printf", id := "Printf", index := [2], sig := (.func [(.basic .string), (.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "chattyPrinter", origin := "chattyPrinter.Printf" }, { name := "Updatef", id := "Updatef", index := [1], sig := (.func [(.basic .string), (.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "chattyPrinter", origin := "chattyPrinter.Updatef" }, { name := "prefix", id := "testing.prefix", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "chattyPrinter", origin := "chattyPrinter.prefix" }], pos := "testing.go:574:6" }])
 
 def decl118 : Decl :=
-  (.unsupported "not translated (goose config): newChattyPrinter" "testing.go:581:1")
+  (.func {
+  name := "newChattyPrinter"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "testing" "chattyPrinter" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:581:6" })
 
 def decl119 : Decl :=
-  (.unsupported "not translated (goose config): prefix" "testing.go:589:1")
+  (.func {
+  name := "prefix"
+  recv := (some { name := "p", ty := (.pointer (.named "testing" "chattyPrinter" [])), typeName := "chattyPrinter" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "prefix is like chatty.prefix but using p.json instead of chatty.json.\nUsing p.json allows tests to check the json behavior without modifying\nthe global variable. For convenience, we allow p == nil and treat\nthat as not in json mode (because it's not chatty at all)."
+  pos := "testing.go:589:25" })
 
 def decl120 : Decl :=
-  (.unsupported "not translated (goose config): Updatef" "testing.go:599:1")
+  (.func {
+  name := "Updatef"
+  recv := (some { name := "p", ty := (.pointer (.named "testing" "chattyPrinter" [])), typeName := "chattyPrinter" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "testName", ty := (.basic .string) }, { name := "format", ty := (.basic .string) }, { name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Updatef prints a message about the status of the named test to w.\n\nThe formatted message must include the test name itself."
+  pos := "testing.go:599:25" })
 
 def decl121 : Decl :=
-  (.unsupported "not translated (goose config): Printf" "testing.go:613:1")
+  (.func {
+  name := "Printf"
+  recv := (some { name := "p", ty := (.pointer (.named "testing" "chattyPrinter" [])), typeName := "chattyPrinter" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "testName", ty := (.basic .string) }, { name := "format", ty := (.basic .string) }, { name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Printf prints a message, generated by the named test, that does not\nnecessarily mention that tests's name itself."
+  pos := "testing.go:613:25" })
 
 def decl122 : Decl :=
-  (.unsupported "const declaration" "testing.go:629:1")
+  (.consts [{ names := [{ name := "maxStackLen", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (50)) } }], comment := "" }])
 
 def decl123 : Decl :=
-  (.unsupported "type declaration" "testing.go:633:1")
+  (.types [{ name := "common", isAlias := false, typeParams := [], defn := (.struct [(.mk "mu" (.named "sync" "RWMutex" []) false ""), (.mk "output" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "w" (.named "io" "Writer" []) false ""), (.mk "o" (.pointer (.named "testing" "outputWriter" [])) false ""), (.mk "ran" (.basic .bool) false ""), (.mk "failed" (.basic .bool) false ""), (.mk "skipped" (.basic .bool) false ""), (.mk "done" (.basic .bool) false ""), (.mk "helperPCs" (.map (.basic .uintptr) (.struct [] "struct{}")) false ""), (.mk "helperNames" (.map (.basic .string) (.struct [] "struct{}")) false ""), (.mk "cleanups" (.slice (.func [] false [])) false ""), (.mk "cleanupName" (.basic .string) false ""), (.mk "cleanupPc" (.slice (.basic .uintptr)) false ""), (.mk "finished" (.basic .bool) false ""), (.mk "inFuzzFn" (.basic .bool) false ""), (.mk "isSynctest" (.basic .bool) false ""), (.mk "chatty" (.pointer (.named "testing" "chattyPrinter" [])) false ""), (.mk "bench" (.basic .bool) false ""), (.mk "hasSub" (.named "sync/atomic" "Bool" []) false ""), (.mk "cleanupStarted" (.named "sync/atomic" "Bool" []) false ""), (.mk "runner" (.basic .string) false ""), (.mk "isParallel" (.basic .bool) false ""), (.mk "parent" (.pointer (.named "testing" "common" [])) false ""), (.mk "level" (.basic .int) false ""), (.mk "creator" (.slice (.basic .uintptr)) false ""), (.mk "modulePath" (.basic .string) false ""), (.mk "importPath" (.basic .string) false ""), (.mk "name" (.basic .string) false ""), (.mk "start" (.named "testing" "highPrecisionTime" []) false ""), (.mk "duration" (.named "time" "Duration" []) false ""), (.mk "barrier" (.chan .sendRecv (.basic .bool)) false ""), (.mk "signal" (.chan .sendRecv (.basic .bool)) false ""), (.mk "sub" (.slice (.pointer (.named "testing" "T" []))) false ""), (.mk "lastRaceErrors" (.named "sync/atomic" "Int64" []) false ""), (.mk "raceErrorLogged" (.named "sync/atomic" "Bool" []) false ""), (.mk "tempDirMu" (.named "sync" "Mutex" []) false ""), (.mk "tempDir" (.basic .string) false ""), (.mk "tempDirErr" (.named "" "error" []) false ""), (.mk "tempDirSeq" (.basic .int32) false ""), (.mk "artifactDirOnce" (.named "sync" "Once" []) false ""), (.mk "artifactDir" (.basic .string) false ""), (.mk "artifactDirErr" (.named "" "error" []) false ""), (.mk "ctx" (.named "context" "Context" []) false ""), (.mk "cancelCtx" (.named "context" "CancelFunc" []) false "")] "struct{mu sync.RWMutex; output []byte; w io.Writer; o *testing.outputWriter; ran bool; failed bool; skipped bool; done bool; helperPCs map[uintptr]struct{}; helperNames map[string]struct{}; cleanups []func(); cleanupName string; cleanupPc []uintptr; finished bool; inFuzzFn bool; isSynctest bool; chatty *testing.chattyPrinter; bench bool; hasSub sync/atomic.Bool; cleanupStarted sync/atomic.Bool; runner string; isParallel bool; parent *testing.common; level int; creator []uintptr; modulePath string; importPath string; name string; start testing.highPrecisionTime; duration time.Duration; barrier chan bool; signal chan bool; sub []*testing.T; lastRaceErrors sync/atomic.Int64; raceErrorLogged sync/atomic.Bool; tempDirMu sync.Mutex; tempDir string; tempDirErr error; tempDirSeq int32; artifactDirOnce sync.Once; artifactDir string; artifactDirErr error; ctx context.Context; cancelCtx context.CancelFunc}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "ArtifactDir", id := "ArtifactDir", index := [27], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.ArtifactDir" }, { name := "Attr", id := "Attr", index := [34], sig := (.func [(.basic .string), (.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.Attr" }, { name := "Chdir", id := "Chdir", index := [32], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.Chdir" }, { name := "Cleanup", id := "Cleanup", index := [26], sig := (.func [(.func [] false [])] false []), recvPtr := true, recvName := "common", origin := "common.Cleanup" }, { name := "Context", id := "Context", index := [33], sig := (.func [] false [(.named "context" "Context" [])]), recvPtr := true, recvName := "common", origin := "common.Context" }, { name := "Error", id := "Error", index := [17], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Error" }, { name := "Errorf", id := "Errorf", index := [18], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Errorf" }, { name := "Fail", id := "Fail", index := [6], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.Fail" }, { name := "FailNow", id := "FailNow", index := [8], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.FailNow" }, { name := "Failed", id := "Failed", index := [7], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "common", origin := "common.Failed" }, { name := "Fatal", id := "Fatal", index := [19], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Fatal" }, { name := "Fatalf", id := "Fatalf", index := [20], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Fatalf" }, { name := "Helper", id := "Helper", index := [25], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.Helper" }, { name := "Log", id := "Log", index := [15], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Log" }, { name := "Logf", id := "Logf", index := [16], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Logf" }, { name := "Name", id := "Name", index := [4], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.Name" }, { name := "Output", id := "Output", index := [13], sig := (.func [] false [(.named "io" "Writer" [])]), recvPtr := true, recvName := "common", origin := "common.Output" }, { name := "Setenv", id := "Setenv", index := [31], sig := (.func [(.basic .string), (.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.Setenv" }, { name := "Skip", id := "Skip", index := [21], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Skip" }, { name := "SkipNow", id := "SkipNow", index := [23], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.SkipNow" }, { name := "Skipf", id := "Skipf", index := [22], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Skipf" }, { name := "Skipped", id := "Skipped", index := [24], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "common", origin := "common.Skipped" }, { name := "TempDir", id := "TempDir", index := [29], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.TempDir" }, { name := "callSite", id := "testing.callSite", index := [11], sig := (.func [(.basic .int)] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.callSite" }, { name := "checkFuzzFn", id := "testing.checkFuzzFn", index := [0], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.checkFuzzFn" }, { name := "checkRaces", id := "testing.checkRaces", index := [37], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "common", origin := "common.checkRaces" }, { name := "destination", id := "testing.destination", index := [10], sig := (.func [] false [(.pointer (.named "testing" "common" []))]), recvPtr := true, recvName := "common", origin := "common.destination" }, { name := "flushPartial", id := "testing.flushPartial", index := [12], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.flushPartial" }, { name := "flushToParent", id := "testing.flushToParent", index := [2], sig := (.func [(.basic .string), (.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.flushToParent" }, { name := "frameSkip", id := "testing.frameSkip", index := [1], sig := (.func [(.basic .int)] false [(.named "runtime" "Frame" [])]), recvPtr := true, recvName := "common", origin := "common.frameSkip" }, { name := "log", id := "testing.log", index := [9], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.log" }, { name := "makeArtifactDir", id := "testing.makeArtifactDir", index := [28], sig := (.func [] false [(.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "common", origin := "common.makeArtifactDir" }, { name := "makeTempDir", id := "testing.makeTempDir", index := [30], sig := (.func [] false [(.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "common", origin := "common.makeTempDir" }, { name := "private", id := "testing.private", index := [3], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.private" }, { name := "resetRaces", id := "testing.resetRaces", index := [36], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.resetRaces" }, { name := "runCleanup", id := "testing.runCleanup", index := [35], sig := (.func [(.named "testing" "panicHandling" [])] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "common", origin := "common.runCleanup" }, { name := "setOutputWriter", id := "testing.setOutputWriter", index := [14], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.setOutputWriter" }, { name := "setRan", id := "testing.setRan", index := [5], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.setRan" }], pos := "testing.go:633:6" }])
 
 def decl124 : Decl :=
-  (.unsupported "not translated (goose config): Short" "testing.go:687:1")
+  (.func {
+  name := "Short"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Short reports whether the -test.short flag is set."
+  pos := "testing.go:687:6" })
 
 def decl125 : Decl :=
-  (.unsupported "var declaration" "testing.go:706:1")
+  (.vars [{ names := [{ name := "testBinary", ty := (.basic .string), blankName := "_@testing.go:706" }], hasValues := true, source := "var testBinary = \"0\"", declaresTypes := false }])
 
 def decl126 : Decl :=
-  (.unsupported "not translated (goose config): Testing" "testing.go:711:1")
+  (.func {
+  name := "Testing"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Testing reports whether the current code is being run in a test.\nThis will report true in programs created by \"go test\",\nfalse in programs created by \"go build\"."
+  pos := "testing.go:711:6" })
 
 def decl127 : Decl :=
-  (.unsupported "not translated (goose config): CoverMode" "testing.go:718:1")
+  (.func {
+  name := "CoverMode"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CoverMode reports what the test coverage mode is set to. The\nvalues are \"set\", \"count\", or \"atomic\". The return value will be\nempty if test coverage is not enabled."
+  pos := "testing.go:718:6" })
 
 def decl128 : Decl :=
-  (.unsupported "not translated (goose config): Verbose" "testing.go:723:1")
+  (.func {
+  name := "Verbose"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Verbose reports whether the -test.v flag is set."
+  pos := "testing.go:723:6" })
 
 def decl129 : Decl :=
-  (.unsupported "not translated (goose config): checkFuzzFn" "testing.go:731:1")
+  (.func {
+  name := "checkFuzzFn"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:731:18" })
 
 def decl130 : Decl :=
-  (.unsupported "not translated (goose config): frameSkip" "testing.go:742:1")
+  (.func {
+  name := "frameSkip"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "skip", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "runtime" "Frame" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "frameSkip searches, starting after skip frames, for the first caller frame\nin a function not marked as a helper and returns that frame.\nThe search stops if it finds a tRunner function that\nwas the entry point into the test and the test is not a subtest.\nThis function must be called with c.mu held."
+  pos := "testing.go:742:18" })
 
 def decl131 : Decl :=
-  (.unsupported "not translated (goose config): flushToParent" "testing.go:815:1")
+  (.func {
+  name := "flushToParent"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "testName", ty := (.basic .string) }, { name := "format", ty := (.basic .string) }, { name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "flushToParent writes c.output to the parent after first writing the header\nwith the given format and arguments."
+  pos := "testing.go:815:18" })
 
 def decl132 : Decl :=
-  (.unsupported "type declaration" "testing.go:854:1")
+  (.types [{ name := "indenter", isAlias := false, typeParams := [], defn := (.struct [(.mk "c" (.pointer (.named "testing" "common" [])) false "")] "struct{c *testing.common}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Write", id := "Write", index := [0], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "indenter", origin := "indenter.Write" }], ptrMethodSet := [{ name := "Write", id := "Write", index := [0], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := false, recvName := "indenter", origin := "indenter.Write" }], pos := "testing.go:854:6" }])
 
 def decl133 : Decl :=
-  (.unsupported "const declaration" "testing.go:858:1")
+  (.consts [{ names := [{ name := "indent", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [32, 32, 32, 32]) } }], comment := "" }])
 
 def decl134 : Decl :=
-  (.unsupported "not translated (goose config): Write" "testing.go:860:1")
+  (.func {
+  name := "Write"
+  recv := (some { name := "w", ty := (.named "testing" "indenter" []), typeName := "indenter" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:860:19" })
 
 def decl135 : Decl :=
-  (.unsupported "not translated (goose config): fmtDuration" "testing.go:884:1")
+  (.func {
+  name := "fmtDuration"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "d", ty := (.named "time" "Duration" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "fmtDuration returns a string representing d in the form \"87.00s\"."
+  pos := "testing.go:884:6" })
 
 def decl136 : Decl :=
-  (.unsupported "type declaration" "testing.go:889:1")
+  (.types [{ name := "TB", isAlias := false, typeParams := [], defn := (.interface [(.mk "ArtifactDir" "" (.func [] false [(.basic .string)])), (.mk "Attr" "" (.func [(.basic .string), (.basic .string)] false [])), (.mk "Chdir" "" (.func [(.basic .string)] false [])), (.mk "Cleanup" "" (.func [(.func [] false [])] false [])), (.mk "Context" "" (.func [] false [(.named "context" "Context" [])])), (.mk "Error" "" (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Errorf" "" (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Fail" "" (.func [] false [])), (.mk "FailNow" "" (.func [] false [])), (.mk "Failed" "" (.func [] false [(.basic .bool)])), (.mk "Fatal" "" (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Fatalf" "" (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Helper" "" (.func [] false [])), (.mk "Log" "" (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Logf" "" (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Name" "" (.func [] false [(.basic .string)])), (.mk "Output" "" (.func [] false [(.named "io" "Writer" [])])), (.mk "Setenv" "" (.func [(.basic .string), (.basic .string)] false [])), (.mk "Skip" "" (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "SkipNow" "" (.func [] false [])), (.mk "Skipf" "" (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Skipped" "" (.func [] false [(.basic .bool)])), (.mk "TempDir" "" (.func [] false [(.basic .string)])), (.mk "private" "testing" (.func [] false []))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "ArtifactDir", id := "ArtifactDir", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "TB", origin := "TB.ArtifactDir" }, { name := "Attr", id := "Attr", index := [1], sig := (.func [(.basic .string), (.basic .string)] false []), recvPtr := false, recvName := "TB", origin := "TB.Attr" }, { name := "Chdir", id := "Chdir", index := [2], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "TB", origin := "TB.Chdir" }, { name := "Cleanup", id := "Cleanup", index := [3], sig := (.func [(.func [] false [])] false []), recvPtr := false, recvName := "TB", origin := "TB.Cleanup" }, { name := "Context", id := "Context", index := [4], sig := (.func [] false [(.named "context" "Context" [])]), recvPtr := false, recvName := "TB", origin := "TB.Context" }, { name := "Error", id := "Error", index := [5], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := false, recvName := "TB", origin := "TB.Error" }, { name := "Errorf", id := "Errorf", index := [6], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := false, recvName := "TB", origin := "TB.Errorf" }, { name := "Fail", id := "Fail", index := [7], sig := (.func [] false []), recvPtr := false, recvName := "TB", origin := "TB.Fail" }, { name := "FailNow", id := "FailNow", index := [8], sig := (.func [] false []), recvPtr := false, recvName := "TB", origin := "TB.FailNow" }, { name := "Failed", id := "Failed", index := [9], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "TB", origin := "TB.Failed" }, { name := "Fatal", id := "Fatal", index := [10], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := false, recvName := "TB", origin := "TB.Fatal" }, { name := "Fatalf", id := "Fatalf", index := [11], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := false, recvName := "TB", origin := "TB.Fatalf" }, { name := "Helper", id := "Helper", index := [12], sig := (.func [] false []), recvPtr := false, recvName := "TB", origin := "TB.Helper" }, { name := "Log", id := "Log", index := [13], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := false, recvName := "TB", origin := "TB.Log" }, { name := "Logf", id := "Logf", index := [14], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := false, recvName := "TB", origin := "TB.Logf" }, { name := "Name", id := "Name", index := [15], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "TB", origin := "TB.Name" }, { name := "Output", id := "Output", index := [16], sig := (.func [] false [(.named "io" "Writer" [])]), recvPtr := false, recvName := "TB", origin := "TB.Output" }, { name := "Setenv", id := "Setenv", index := [17], sig := (.func [(.basic .string), (.basic .string)] false []), recvPtr := false, recvName := "TB", origin := "TB.Setenv" }, { name := "Skip", id := "Skip", index := [18], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := false, recvName := "TB", origin := "TB.Skip" }, { name := "SkipNow", id := "SkipNow", index := [19], sig := (.func [] false []), recvPtr := false, recvName := "TB", origin := "TB.SkipNow" }, { name := "Skipf", id := "Skipf", index := [20], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := false, recvName := "TB", origin := "TB.Skipf" }, { name := "Skipped", id := "Skipped", index := [21], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "TB", origin := "TB.Skipped" }, { name := "TempDir", id := "TempDir", index := [22], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "TB", origin := "TB.TempDir" }, { name := "private", id := "testing.private", index := [23], sig := (.func [] false []), recvPtr := false, recvName := "TB", origin := "TB.private" }], ptrMethodSet := [], pos := "testing.go:889:6" }])
 
 def decl137 : Decl :=
-  (.unsupported "var declaration" "testing.go:920:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "testing" "TB" []), blankName := "_@testing.go:921" }], hasValues := true, source := "var _ TB = (*T)(nil)", declaresTypes := false }, { names := [{ name := "_", ty := (.named "testing" "TB" []), blankName := "_@testing.go:922" }], hasValues := true, source := "var _ TB = (*B)(nil)", declaresTypes := false }])
 
 def decl138 : Decl :=
-  (.unsupported "type declaration" "testing.go:934:1")
+  (.types [{ name := "T", isAlias := false, typeParams := [], defn := (.struct [(.mk "common" (.named "testing" "common" []) true ""), (.mk "denyParallel" (.basic .bool) false ""), (.mk "tstate" (.pointer (.named "testing" "testState" [])) false "")] "struct{testing.common; denyParallel bool; tstate *testing.testState}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "ArtifactDir", id := "ArtifactDir", index := [0, 27], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.ArtifactDir" }, { name := "Attr", id := "Attr", index := [0, 34], sig := (.func [(.basic .string), (.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.Attr" }, { name := "Chdir", id := "Chdir", index := [3], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "T", origin := "T.Chdir" }, { name := "Cleanup", id := "Cleanup", index := [0, 26], sig := (.func [(.func [] false [])] false []), recvPtr := true, recvName := "common", origin := "common.Cleanup" }, { name := "Context", id := "Context", index := [0, 33], sig := (.func [] false [(.named "context" "Context" [])]), recvPtr := true, recvName := "common", origin := "common.Context" }, { name := "Deadline", id := "Deadline", index := [5], sig := (.func [] false [(.named "time" "Time" []), (.basic .bool)]), recvPtr := true, recvName := "T", origin := "T.Deadline" }, { name := "Error", id := "Error", index := [0, 17], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Error" }, { name := "Errorf", id := "Errorf", index := [0, 18], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Errorf" }, { name := "Fail", id := "Fail", index := [0, 6], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.Fail" }, { name := "FailNow", id := "FailNow", index := [0, 8], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.FailNow" }, { name := "Failed", id := "Failed", index := [0, 7], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "common", origin := "common.Failed" }, { name := "Fatal", id := "Fatal", index := [0, 19], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Fatal" }, { name := "Fatalf", id := "Fatalf", index := [0, 20], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Fatalf" }, { name := "Helper", id := "Helper", index := [0, 25], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.Helper" }, { name := "Log", id := "Log", index := [0, 15], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Log" }, { name := "Logf", id := "Logf", index := [0, 16], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Logf" }, { name := "Name", id := "Name", index := [0, 4], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.Name" }, { name := "Output", id := "Output", index := [0, 13], sig := (.func [] false [(.named "io" "Writer" [])]), recvPtr := true, recvName := "common", origin := "common.Output" }, { name := "Parallel", id := "Parallel", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "T", origin := "T.Parallel" }, { name := "Run", id := "Run", index := [4], sig := (.func [(.basic .string), (.func [(.pointer (.named "testing" "T" []))] false [])] false [(.basic .bool)]), recvPtr := true, recvName := "T", origin := "T.Run" }, { name := "Setenv", id := "Setenv", index := [2], sig := (.func [(.basic .string), (.basic .string)] false []), recvPtr := true, recvName := "T", origin := "T.Setenv" }, { name := "Skip", id := "Skip", index := [0, 21], sig := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Skip" }, { name := "SkipNow", id := "SkipNow", index := [0, 23], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.SkipNow" }, { name := "Skipf", id := "Skipf", index := [0, 22], sig := (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.Skipf" }, { name := "Skipped", id := "Skipped", index := [0, 24], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "common", origin := "common.Skipped" }, { name := "TempDir", id := "TempDir", index := [0, 29], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.TempDir" }, { name := "callSite", id := "testing.callSite", index := [0, 11], sig := (.func [(.basic .int)] false [(.basic .string)]), recvPtr := true, recvName := "common", origin := "common.callSite" }, { name := "checkFuzzFn", id := "testing.checkFuzzFn", index := [0, 0], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.checkFuzzFn" }, { name := "checkParallel", id := "testing.checkParallel", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "T", origin := "T.checkParallel" }, { name := "checkRaces", id := "testing.checkRaces", index := [0, 37], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "common", origin := "common.checkRaces" }, { name := "destination", id := "testing.destination", index := [0, 10], sig := (.func [] false [(.pointer (.named "testing" "common" []))]), recvPtr := true, recvName := "common", origin := "common.destination" }, { name := "flushPartial", id := "testing.flushPartial", index := [0, 12], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.flushPartial" }, { name := "flushToParent", id := "testing.flushToParent", index := [0, 2], sig := (.func [(.basic .string), (.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true []), recvPtr := true, recvName := "common", origin := "common.flushToParent" }, { name := "frameSkip", id := "testing.frameSkip", index := [0, 1], sig := (.func [(.basic .int)] false [(.named "runtime" "Frame" [])]), recvPtr := true, recvName := "common", origin := "common.frameSkip" }, { name := "log", id := "testing.log", index := [0, 9], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "common", origin := "common.log" }, { name := "makeArtifactDir", id := "testing.makeArtifactDir", index := [0, 28], sig := (.func [] false [(.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "common", origin := "common.makeArtifactDir" }, { name := "makeTempDir", id := "testing.makeTempDir", index := [0, 30], sig := (.func [] false [(.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "common", origin := "common.makeTempDir" }, { name := "private", id := "testing.private", index := [0, 3], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.private" }, { name := "report", id := "testing.report", index := [6], sig := (.func [] false []), recvPtr := true, recvName := "T", origin := "T.report" }, { name := "resetRaces", id := "testing.resetRaces", index := [0, 36], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.resetRaces" }, { name := "runCleanup", id := "testing.runCleanup", index := [0, 35], sig := (.func [(.named "testing" "panicHandling" [])] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "common", origin := "common.runCleanup" }, { name := "setOutputWriter", id := "testing.setOutputWriter", index := [0, 14], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.setOutputWriter" }, { name := "setRan", id := "testing.setRan", index := [0, 5], sig := (.func [] false []), recvPtr := true, recvName := "common", origin := "common.setRan" }], pos := "testing.go:934:6" }])
 
 def decl139 : Decl :=
-  (.unsupported "not translated (goose config): private" "testing.go:940:1")
+  (.func {
+  name := "private"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:940:18" })
 
 def decl140 : Decl :=
-  (.unsupported "not translated (goose config): Name" "testing.go:947:1")
+  (.func {
+  name := "Name"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Name returns the name of the running (sub-) test or benchmark.\n\nThe name will include the name of the test along with the names of\nany nested sub-tests. If two sibling sub-tests have the same name,\nName will append a suffix to guarantee the returned name is unique."
+  pos := "testing.go:947:18" })
 
 def decl141 : Decl :=
-  (.unsupported "not translated (goose config): setRan" "testing.go:951:1")
+  (.func {
+  name := "setRan"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:951:18" })
 
 def decl142 : Decl :=
-  (.unsupported "not translated (goose config): Fail" "testing.go:961:1")
+  (.func {
+  name := "Fail"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fail marks the function as having failed but continues execution."
+  pos := "testing.go:961:18" })
 
 def decl143 : Decl :=
-  (.unsupported "not translated (goose config): Failed" "testing.go:975:1")
+  (.func {
+  name := "Failed"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Failed reports whether the function has failed."
+  pos := "testing.go:975:18" })
 
 def decl144 : Decl :=
-  (.unsupported "not translated (goose config): FailNow" "testing.go:996:1")
+  (.func {
+  name := "FailNow"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FailNow marks the function as having failed and stops its execution\nby calling [runtime.Goexit] (which then runs all deferred calls in the\ncurrent goroutine).\nExecution will continue at the next test or benchmark.\nFailNow must be called from the goroutine running the\ntest or benchmark function, not from other goroutines\ncreated during the test. Calling FailNow does not stop\nthose other goroutines."
+  pos := "testing.go:996:18" })
 
 def decl145 : Decl :=
-  (.unsupported "not translated (goose config): log" "testing.go:1028:1")
+  (.func {
+  name := "log"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "log generates the output. It is always at the same stack depth. log inserts\nindentation and the final newline if necessary. It prefixes the string\nwith the file and line of the call site."
+  pos := "testing.go:1028:18" })
 
 def decl146 : Decl :=
-  (.unsupported "not translated (goose config): destination" "testing.go:1054:1")
+  (.func {
+  name := "destination"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "testing" "common" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "destination selects the test to which output should be appended. It returns the\ntest if it is incomplete. Otherwise, it finds its closest incomplete parent."
+  pos := "testing.go:1054:18" })
 
 def decl147 : Decl :=
-  (.unsupported "not translated (goose config): callSite" "testing.go:1072:1")
+  (.func {
+  name := "callSite"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "skip", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "callSite retrieves and formats the file and line of the call site."
+  pos := "testing.go:1072:18" })
 
 def decl148 : Decl :=
-  (.unsupported "not translated (goose config): flushPartial" "testing.go:1096:1")
+  (.func {
+  name := "flushPartial"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "flushPartial checks the buffer for partial logs and outputs them."
+  pos := "testing.go:1096:18" })
 
 def decl149 : Decl :=
-  (.unsupported "not translated (goose config): Output" "testing.go:1114:1")
+  (.func {
+  name := "Output"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "io" "Writer" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Output returns a Writer that writes to the same test output stream as TB.Log.\nThe output is indented like TB.Log lines, but Output does not\nadd source locations or newlines. The output is internally line\nbuffered, and a call to TB.Log or the end of the test will implicitly\nflush the buffer, followed by a newline. After a test function and all its\nparents return, neither Output nor the Write method may be called."
+  pos := "testing.go:1114:18" })
 
 def decl150 : Decl :=
-  (.unsupported "not translated (goose config): setOutputWriter" "testing.go:1124:1")
+  (.func {
+  name := "setOutputWriter"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "setOutputWriter initializes an outputWriter and sets it as a common field."
+  pos := "testing.go:1124:18" })
 
 def decl151 : Decl :=
-  (.unsupported "type declaration" "testing.go:1129:1")
+  (.types [{ name := "outputWriter", isAlias := false, typeParams := [], defn := (.struct [(.mk "c" (.pointer (.named "testing" "common" [])) false ""), (.mk "partial" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{c *testing.common; partial []byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Write", id := "Write", index := [0], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "outputWriter", origin := "outputWriter.Write" }, { name := "writeLine", id := "testing.writeLine", index := [1], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false []), recvPtr := true, recvName := "outputWriter", origin := "outputWriter.writeLine" }], pos := "testing.go:1129:6" }])
 
 def decl152 : Decl :=
-  (.unsupported "not translated (goose config): Write" "testing.go:1136:1")
+  (.func {
+  name := "Write"
+  recv := (some { name := "o", ty := (.pointer (.named "testing" "outputWriter" [])), typeName := "outputWriter" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Write writes a log message to the test's output stream, properly formatted and\nindented. It may not be called after a test function and all its parents return."
+  pos := "testing.go:1136:24" })
 
 def decl153 : Decl :=
-  (.unsupported "not translated (goose config): writeLine" "testing.go:1167:1")
+  (.func {
+  name := "writeLine"
+  recv := (some { name := "o", ty := (.pointer (.named "testing" "outputWriter" [])), typeName := "outputWriter" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "writeLine generates the output for a given line."
+  pos := "testing.go:1167:24" })
 
 def decl154 : Decl :=
-  (.unsupported "not translated (goose config): Log" "testing.go:1187:1")
+  (.func {
+  name := "Log"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Log formats its arguments using default formatting, analogous to [fmt.Println],\nand records the text in the error log. For tests, the text will be printed only if\nthe test fails or the -test.v flag is set. For benchmarks, the text is always\nprinted to avoid having performance depend on the value of the -test.v flag.\nIt is an error to call Log after a test or benchmark returns."
+  pos := "testing.go:1187:18" })
 
 def decl155 : Decl :=
-  (.unsupported "not translated (goose config): Logf" "testing.go:1198:1")
+  (.func {
+  name := "Logf"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "format", ty := (.basic .string) }, { name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Logf formats its arguments according to the format, analogous to [fmt.Printf], and\nrecords the text in the error log. A final newline is added if not provided. For\ntests, the text will be printed only if the test fails or the -test.v flag is\nset. For benchmarks, the text is always printed to avoid having performance\ndepend on the value of the -test.v flag.\nIt is an error to call Logf after a test or benchmark returns."
+  pos := "testing.go:1198:18" })
 
 def decl156 : Decl :=
-  (.unsupported "not translated (goose config): Error" "testing.go:1204:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Error is equivalent to Log followed by Fail."
+  pos := "testing.go:1204:18" })
 
 def decl157 : Decl :=
-  (.unsupported "not translated (goose config): Errorf" "testing.go:1211:1")
+  (.func {
+  name := "Errorf"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "format", ty := (.basic .string) }, { name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Errorf is equivalent to Logf followed by Fail."
+  pos := "testing.go:1211:18" })
 
 def decl158 : Decl :=
-  (.unsupported "not translated (goose config): Fatal" "testing.go:1218:1")
+  (.func {
+  name := "Fatal"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fatal is equivalent to Log followed by FailNow."
+  pos := "testing.go:1218:18" })
 
 def decl159 : Decl :=
-  (.unsupported "not translated (goose config): Fatalf" "testing.go:1225:1")
+  (.func {
+  name := "Fatalf"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "format", ty := (.basic .string) }, { name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fatalf is equivalent to Logf followed by FailNow."
+  pos := "testing.go:1225:18" })
 
 def decl160 : Decl :=
-  (.unsupported "not translated (goose config): Skip" "testing.go:1232:1")
+  (.func {
+  name := "Skip"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Skip is equivalent to Log followed by SkipNow."
+  pos := "testing.go:1232:18" })
 
 def decl161 : Decl :=
-  (.unsupported "not translated (goose config): Skipf" "testing.go:1239:1")
+  (.func {
+  name := "Skipf"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "format", ty := (.basic .string) }, { name := "args", ty := (.slice (.alias "" "any" [] (.interface [] []))) }]
+  variadic := true
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Skipf is equivalent to Logf followed by SkipNow."
+  pos := "testing.go:1239:18" })
 
 def decl162 : Decl :=
-  (.unsupported "not translated (goose config): SkipNow" "testing.go:1253:1")
+  (.func {
+  name := "SkipNow"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SkipNow marks the test as having been skipped and stops its execution\nby calling [runtime.Goexit].\nIf a test fails (see Error, Errorf, Fail) and is then skipped,\nit is still considered to have failed.\nExecution will continue at the next test or benchmark. See also FailNow.\nSkipNow must be called from the goroutine running the test, not from\nother goroutines created during the test. Calling SkipNow does not stop\nthose other goroutines."
+  pos := "testing.go:1253:18" })
 
 def decl163 : Decl :=
-  (.unsupported "not translated (goose config): Skipped" "testing.go:1263:1")
+  (.func {
+  name := "Skipped"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Skipped reports whether the test was skipped."
+  pos := "testing.go:1263:18" })
 
 def decl164 : Decl :=
-  (.unsupported "not translated (goose config): Helper" "testing.go:1272:1")
+  (.func {
+  name := "Helper"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Helper marks the calling function as a test helper function.\nWhen printing file and line information, that function will be skipped.\nHelper may be called simultaneously from multiple goroutines."
+  pos := "testing.go:1272:18" })
 
 def decl165 : Decl :=
-  (.unsupported "not translated (goose config): Cleanup" "testing.go:1296:1")
+  (.func {
+  name := "Cleanup"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [] false []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Cleanup registers a function to be called when the test (or subtest) and all its\nsubtests complete. Cleanup functions will be called in last added,\nfirst called order."
+  pos := "testing.go:1296:18" })
 
 def decl166 : Decl :=
-  (.unsupported "not translated (goose config): ArtifactDir" "testing.go:1333:1")
+  (.func {
+  name := "ArtifactDir"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ArtifactDir returns a directory in which the test should store output files.\nWhen the -artifacts flag is provided, this directory is located\nunder the output directory. Otherwise, ArtifactDir returns a temporary directory\nthat is removed after the test completes.\n\nEach test or subtest within each test package has a unique artifact directory.\nRepeated calls to ArtifactDir in the same test or subtest return the same directory.\nSubtest outputs are not located under the parent test's output directory."
+  pos := "testing.go:1333:18" })
 
 def decl167 : Decl :=
-  (.unsupported "not translated (goose config): hashString" "testing.go:1344:1")
+  (.func {
+  name := "hashString"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "h", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:1344:6" })
 
 def decl168 : Decl :=
-  (.unsupported "not translated (goose config): makeArtifactDir" "testing.go:1361:1")
+  (.func {
+  name := "makeArtifactDir"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "makeArtifactDir creates the artifact directory for a test.\nThe artifact directory is:\n\n\t<output dir>/_artifacts/<test package>/<test name>/<random>\n\nThe test package is the package import path with the module name prefix removed.\nThe test name is truncated if too long.\nSpecial characters are removed from the path."
+  pos := "testing.go:1361:18" })
 
 def decl169 : Decl :=
-  (.unsupported "not translated (goose config): removeSymbolsExcept" "testing.go:1403:1")
+  (.func {
+  name := "removeSymbolsExcept"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "allowed", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:1403:6" })
 
 def decl170 : Decl :=
-  (.unsupported "not translated (goose config): TempDir" "testing.go:1422:1")
+  (.func {
+  name := "TempDir"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TempDir returns a temporary directory for the test to use.\nThe directory is automatically removed when the test and\nall its subtests complete.\nEach subsequent call to TempDir returns a unique directory;\nif the directory creation fails, TempDir terminates the test by calling Fatal.\nIf the environment variable GOTMPDIR is set, the temporary directory will\nbe created somewhere beneath it."
+  pos := "testing.go:1422:18" })
 
 def decl171 : Decl :=
-  (.unsupported "not translated (goose config): makeTempDir" "testing.go:1431:1")
+  (.func {
+  name := "makeTempDir"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:1431:18" })
 
 def decl172 : Decl :=
-  (.unsupported "not translated (goose config): removeAll" "testing.go:1496:1")
+  (.func {
+  name := "removeAll"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "removeAll is like os.RemoveAll, but retries Windows \"Access is denied.\"\nerrors up to an arbitrary timeout.\n\nThose errors have been known to occur spuriously on at least the\nwindows-amd64-2012 builder (https://go.dev/issue/50051), and can only occur\nlegitimately if the test leaves behind a temp file that either is still open\nor the test otherwise lacks permission to delete. In the case of legitimate\nfailures, a failing test may take a bit longer to fail, but once the test is\nfixed the extra latency will go away."
+  pos := "testing.go:1496:6" })
 
 def decl173 : Decl :=
-  (.unsupported "not translated (goose config): Setenv" "testing.go:1523:1")
+  (.func {
+  name := "Setenv"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.basic .string) }, { name := "value", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Setenv calls [os.Setenv] and uses Cleanup to\nrestore the environment variable to its original value\nafter the test.\n\nBecause Setenv affects the whole process, it cannot be used\nin parallel tests or tests with parallel ancestors."
+  pos := "testing.go:1523:18" })
 
 def decl174 : Decl :=
-  (.unsupported "not translated (goose config): Chdir" "testing.go:1548:1")
+  (.func {
+  name := "Chdir"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "dir", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chdir calls [os.Chdir] and uses Cleanup to restore the current\nworking directory to its original value after the test. On Unix, it\nalso sets PWD environment variable for the duration of the test.\n\nBecause Chdir affects the whole process, it cannot be used\nin parallel tests or tests with parallel ancestors."
+  pos := "testing.go:1548:18" })
 
 def decl175 : Decl :=
-  (.unsupported "not translated (goose config): Context" "testing.go:1589:1")
+  (.func {
+  name := "Context"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "context" "Context" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Context returns a context that is canceled just before\nCleanup-registered functions are called.\n\nCleanup functions can wait for any resources\nthat shut down on [context.Context.Done] before the test or benchmark completes."
+  pos := "testing.go:1589:18" })
 
 def decl176 : Decl :=
-  (.unsupported "not translated (goose config): Attr" "testing.go:1604:1")
+  (.func {
+  name := "Attr"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.basic .string) }, { name := "value", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Attr emits a test attribute associated with this test.\n\nThe key must not contain whitespace.\nThe value must not contain newlines or carriage returns.\n\nThe meaning of different attribute keys is left up to\ncontinuous integration systems and test frameworks.\n\nTest attributes are emitted immediately in the test log,\nbut they are intended to be treated as unordered."
+  pos := "testing.go:1604:18" })
 
 def decl177 : Decl :=
-  (.unsupported "type declaration" "testing.go:1620:1")
+  (.types [{ name := "panicHandling", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "testing.go:1620:6" }])
 
 def decl178 : Decl :=
-  (.unsupported "const declaration" "testing.go:1622:1")
+  (.consts [{ names := [{ name := "normalPanic", info := { ty := (.named "testing" "panicHandling" []), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "recoverAndReturnPanic", info := { ty := (.named "testing" "panicHandling" []), mode := .constant, val := some (.int (1)) } }], comment := "" }])
 
 def decl179 : Decl :=
-  (.unsupported "not translated (goose config): runCleanup" "testing.go:1630:1")
+  (.func {
+  name := "runCleanup"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "ph", ty := (.named "testing" "panicHandling" []) }]
+  variadic := false
+  results := [{ name := "panicVal", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "runCleanup is called at the end of the test.\nIf ph is recoverAndReturnPanic, it will catch panics, and return the\nrecovered value if any."
+  pos := "testing.go:1630:18" })
 
 def decl180 : Decl :=
-  (.unsupported "not translated (goose config): resetRaces" "testing.go:1676:1")
+  (.func {
+  name := "resetRaces"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "resetRaces updates c.parent's count of data race errors (or the global count,\nif c has no parent), and updates c.lastRaceErrors to match.\n\nAny races that occurred prior to this call to resetRaces will\nnot be attributed to c."
+  pos := "testing.go:1676:18" })
 
 def decl181 : Decl :=
-  (.unsupported "not translated (goose config): checkRaces" "testing.go:1694:1")
+  (.func {
+  name := "checkRaces"
+  recv := (some { name := "c", ty := (.pointer (.named "testing" "common" [])), typeName := "common" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "raceErrors", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "checkRaces checks whether the global count of data race errors has increased\nsince c's count was last reset.\n\nIf so, it marks c as having failed due to those races (logging an error for\nthe first such race), and updates the race counts for the parents of c so\nthat if they are currently suspended (such as in a call to T.Run) they will\nnot log separate errors for the race(s).\n\nNote that multiple tests may be marked as failed due to the same race if they\nare executing in parallel."
+  pos := "testing.go:1694:18" })
 
 def decl182 : Decl :=
-  (.unsupported "not translated (goose config): callerName" "testing.go:1736:1")
+  (.func {
+  name := "callerName"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "skip", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "callerName gives the function name (qualified with a package path)\nfor the caller after skip frames (where 0 means the current function)."
+  pos := "testing.go:1736:6" })
 
 def decl183 : Decl :=
-  (.unsupported "not translated (goose config): pcToName" "testing.go:1745:1")
+  (.func {
+  name := "pcToName"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pc", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:1745:6" })
 
 def decl184 : Decl :=
-  (.unsupported "const declaration" "testing.go:1752:1")
+  (.consts [{ names := [{ name := "parallelConflict", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [116, 101, 115, 116, 105, 110, 103, 58, 32, 116, 101, 115, 116, 32, 117, 115, 105, 110, 103, 32, 116, 46, 83, 101, 116, 101, 110, 118, 44, 32, 116, 46, 67, 104, 100, 105, 114, 44, 32, 111, 114, 32, 99, 114, 121, 112, 116, 111, 116, 101, 115, 116, 46, 83, 101, 116, 71, 108, 111, 98, 97, 108, 82, 97, 110, 100, 111, 109, 32, 99, 97, 110, 32, 110, 111, 116, 32, 117, 115, 101, 32, 116, 46, 80, 97, 114, 97, 108, 108, 101, 108]) } }], comment := "" }])
 
 def decl185 : Decl :=
-  (.unsupported "not translated (goose config): Parallel" "testing.go:1758:1")
+  (.func {
+  name := "Parallel"
+  recv := (some { name := "t", ty := (.pointer (.named "testing" "T" [])), typeName := "T" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Parallel signals that this test is to be run in parallel with (and only with)\nother parallel tests. When a test is run multiple times due to use of\n-test.count or -test.cpu, multiple instances of a single test never run in\nparallel with each other."
+  pos := "testing.go:1758:13" })
 
 def decl186 : Decl :=
-  (.unsupported "not translated (goose config): checkParallel" "testing.go:1826:1")
+  (.func {
+  name := "checkParallel"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.pointer (.named "testing" "T" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "checkParallel is called by [testing/cryptotest.SetGlobalRandom]."
+  pos := "testing.go:1826:6" })
 
 def decl187 : Decl :=
-  (.unsupported "not translated (goose config): checkParallel" "testing.go:1830:1")
+  (.func {
+  name := "checkParallel"
+  recv := (some { name := "t", ty := (.pointer (.named "testing" "T" [])), typeName := "T" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:1830:13" })
 
 def decl188 : Decl :=
-  (.unsupported "not translated (goose config): Setenv" "testing.go:1851:1")
+  (.func {
+  name := "Setenv"
+  recv := (some { name := "t", ty := (.pointer (.named "testing" "T" [])), typeName := "T" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.basic .string) }, { name := "value", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Setenv calls os.Setenv(key, value) and uses Cleanup to\nrestore the environment variable to its original value\nafter the test.\n\nBecause Setenv affects the whole process, it cannot be used\nin parallel tests or tests with parallel ancestors."
+  pos := "testing.go:1851:13" })
 
 def decl189 : Decl :=
-  (.unsupported "not translated (goose config): Chdir" "testing.go:1862:1")
+  (.func {
+  name := "Chdir"
+  recv := (some { name := "t", ty := (.pointer (.named "testing" "T" [])), typeName := "T" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "dir", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chdir calls [os.Chdir] and uses Cleanup to restore the current\nworking directory to its original value after the test. On Unix, it\nalso sets PWD environment variable for the duration of the test.\n\nBecause Chdir affects the whole process, it cannot be used\nin parallel tests or tests with parallel ancestors."
+  pos := "testing.go:1862:13" })
 
 def decl190 : Decl :=
-  (.unsupported "type declaration" "testing.go:1869:1")
+  (.types [{ name := "InternalTest", isAlias := false, typeParams := [], defn := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "F" (.func [(.pointer (.named "testing" "T" []))] false []) false "")] "struct{Name string; F func(*testing.T)}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "testing.go:1869:6" }])
 
 def decl191 : Decl :=
-  (.unsupported "var declaration" "testing.go:1874:1")
+  (.vars [{ names := [{ name := "errNilPanicOrGoexit", ty := (.named "" "error" []), blankName := "_@testing.go:1874" }], hasValues := true, source := "var errNilPanicOrGoexit = errors.New(\"test executed panic(nil) or runtime.Goexit\")", declaresTypes := false }])
 
 def decl192 : Decl :=
-  (.unsupported "not translated (goose config): tRunner" "testing.go:1876:1")
+  (.func {
+  name := "tRunner"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.pointer (.named "testing" "T" [])) }, { name := "fn", ty := (.func [(.pointer (.named "testing" "T" []))] false []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:1876:6" })
 
 def decl193 : Decl :=
-  (.unsupported "not translated (goose config): Run" "testing.go:2050:1")
+  (.func {
+  name := "Run"
+  recv := (some { name := "t", ty := (.pointer (.named "testing" "T" [])), typeName := "T" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "f", ty := (.func [(.pointer (.named "testing" "T" []))] false []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Run runs f as a subtest of t called name. It runs f in a separate goroutine\nand blocks until f returns or calls t.Parallel to become a parallel test.\nRun reports whether f succeeded (or at least did not fail before calling t.Parallel).\n\nRun may be called simultaneously from multiple goroutines, but all such calls\nmust return before the outer test function for t returns."
+  pos := "testing.go:2050:13" })
 
 def decl194 : Decl :=
-  (.unsupported "not translated (goose config): testingSynctestTest" "testing.go:2125:1")
+  (.func {
+  name := "testingSynctestTest"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.pointer (.named "testing" "T" [])) }, { name := "f", ty := (.func [(.pointer (.named "testing" "T" []))] false []) }]
+  variadic := false
+  results := [{ name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "testingSynctestTest runs f within a synctest bubble.\nIt is called by synctest.Test, from within an already-created bubble."
+  pos := "testing.go:2125:6" })
 
 def decl195 : Decl :=
-  (.unsupported "not translated (goose config): Deadline" "testing.go:2163:1")
+  (.func {
+  name := "Deadline"
+  recv := (some { name := "t", ty := (.pointer (.named "testing" "T" [])), typeName := "T" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "deadline", ty := (.named "time" "Time" []) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Deadline reports the time at which the test binary will have\nexceeded the timeout specified by the -timeout flag.\n\nThe ok result is false if the -timeout flag indicates “no timeout” (0)."
+  pos := "testing.go:2163:13" })
 
 def decl196 : Decl :=
-  (.unsupported "type declaration" "testing.go:2176:1")
+  (.types [{ name := "testState", isAlias := false, typeParams := [], defn := (.struct [(.mk "match" (.pointer (.named "testing" "matcher" [])) false ""), (.mk "deadline" (.named "time" "Time" []) false ""), (.mk "isFuzzing" (.basic .bool) false ""), (.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "startParallel" (.chan .sendRecv (.basic .bool)) false ""), (.mk "running" (.basic .int) false ""), (.mk "numWaiting" (.basic .int) false ""), (.mk "maxParallel" (.basic .int) false "")] "struct{match *testing.matcher; deadline time.Time; isFuzzing bool; mu sync.Mutex; startParallel chan bool; running int; numWaiting int; maxParallel int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "release", id := "testing.release", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "testState", origin := "testState.release" }, { name := "waitParallel", id := "testing.waitParallel", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "testState", origin := "testState.waitParallel" }], pos := "testing.go:2176:6" }])
 
 def decl197 : Decl :=
-  (.unsupported "not translated (goose config): newTestState" "testing.go:2202:1")
+  (.func {
+  name := "newTestState"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "maxParallel", ty := (.basic .int) }, { name := "m", ty := (.pointer (.named "testing" "matcher" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "testing" "testState" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2202:6" })
 
 def decl198 : Decl :=
-  (.unsupported "not translated (goose config): waitParallel" "testing.go:2211:1")
+  (.func {
+  name := "waitParallel"
+  recv := (some { name := "s", ty := (.pointer (.named "testing" "testState" [])), typeName := "testState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2211:21" })
 
 def decl199 : Decl :=
-  (.unsupported "not translated (goose config): release" "testing.go:2223:1")
+  (.func {
+  name := "release"
+  recv := (some { name := "s", ty := (.pointer (.named "testing" "testState" [])), typeName := "testState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2223:21" })
 
 def decl200 : Decl :=
-  (.unsupported "var declaration" "testing.go:2237:1")
+  (.vars [{ names := [{ name := "errMain", ty := (.named "" "error" []), blankName := "_@testing.go:2237" }], hasValues := true, source := "var errMain = errors.New(\"testing: unexpected use of func Main\")", declaresTypes := false }])
 
 def decl201 : Decl :=
-  (.unsupported "type declaration" "testing.go:2239:1")
+  (.types [{ name := "matchStringOnly", isAlias := false, typeParams := [], defn := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "CheckCorpus", id := "CheckCorpus", index := [12], sig := (.func [(.slice (.alias "" "any" [] (.interface [] []))), (.slice (.named "reflect" "Type" []))] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.CheckCorpus" }, { name := "CoordinateFuzzing", id := "CoordinateFuzzing", index := [9], sig := (.func [(.named "time" "Duration" []), (.basic .int64), (.named "time" "Duration" []), (.basic .int64), (.basic .int), (.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))), (.slice (.named "reflect" "Type" [])), (.basic .string), (.basic .string)] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.CoordinateFuzzing" }, { name := "ImportPath", id := "ImportPath", index := [5], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.ImportPath" }, { name := "InitRuntimeCoverage", id := "InitRuntimeCoverage", index := [15], sig := (.func [] false [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .string), (.named "" "error" [])]), (.func [] false [(.basic .float64)])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.InitRuntimeCoverage" }, { name := "MatchString", id := "MatchString", index := [0], sig := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.MatchString" }, { name := "ModulePath", id := "ModulePath", index := [4], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.ModulePath" }, { name := "ReadCorpus", id := "ReadCorpus", index := [11], sig := (.func [(.basic .string), (.slice (.named "reflect" "Type" []))] false [(.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))), (.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.ReadCorpus" }, { name := "ResetCoverage", id := "ResetCoverage", index := [13], sig := (.func [] false []), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.ResetCoverage" }, { name := "RunFuzzWorker", id := "RunFuzzWorker", index := [10], sig := (.func [(.func [(.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))] false [(.named "" "error" [])])] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.RunFuzzWorker" }, { name := "SetPanicOnExit0", id := "SetPanicOnExit0", index := [8], sig := (.func [(.basic .bool)] false []), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.SetPanicOnExit0" }, { name := "SnapshotCoverage", id := "SnapshotCoverage", index := [14], sig := (.func [] false []), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.SnapshotCoverage" }, { name := "StartCPUProfile", id := "StartCPUProfile", index := [1], sig := (.func [(.named "io" "Writer" [])] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.StartCPUProfile" }, { name := "StartTestLog", id := "StartTestLog", index := [6], sig := (.func [(.named "io" "Writer" [])] false []), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.StartTestLog" }, { name := "StopCPUProfile", id := "StopCPUProfile", index := [2], sig := (.func [] false []), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.StopCPUProfile" }, { name := "StopTestLog", id := "StopTestLog", index := [7], sig := (.func [] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.StopTestLog" }, { name := "WriteProfileTo", id := "WriteProfileTo", index := [3], sig := (.func [(.basic .string), (.named "io" "Writer" []), (.basic .int)] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.WriteProfileTo" }], ptrMethodSet := [{ name := "CheckCorpus", id := "CheckCorpus", index := [12], sig := (.func [(.slice (.alias "" "any" [] (.interface [] []))), (.slice (.named "reflect" "Type" []))] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.CheckCorpus" }, { name := "CoordinateFuzzing", id := "CoordinateFuzzing", index := [9], sig := (.func [(.named "time" "Duration" []), (.basic .int64), (.named "time" "Duration" []), (.basic .int64), (.basic .int), (.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))), (.slice (.named "reflect" "Type" [])), (.basic .string), (.basic .string)] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.CoordinateFuzzing" }, { name := "ImportPath", id := "ImportPath", index := [5], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.ImportPath" }, { name := "InitRuntimeCoverage", id := "InitRuntimeCoverage", index := [15], sig := (.func [] false [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .string), (.named "" "error" [])]), (.func [] false [(.basic .float64)])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.InitRuntimeCoverage" }, { name := "MatchString", id := "MatchString", index := [0], sig := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.MatchString" }, { name := "ModulePath", id := "ModulePath", index := [4], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.ModulePath" }, { name := "ReadCorpus", id := "ReadCorpus", index := [11], sig := (.func [(.basic .string), (.slice (.named "reflect" "Type" []))] false [(.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))), (.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.ReadCorpus" }, { name := "ResetCoverage", id := "ResetCoverage", index := [13], sig := (.func [] false []), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.ResetCoverage" }, { name := "RunFuzzWorker", id := "RunFuzzWorker", index := [10], sig := (.func [(.func [(.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))] false [(.named "" "error" [])])] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.RunFuzzWorker" }, { name := "SetPanicOnExit0", id := "SetPanicOnExit0", index := [8], sig := (.func [(.basic .bool)] false []), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.SetPanicOnExit0" }, { name := "SnapshotCoverage", id := "SnapshotCoverage", index := [14], sig := (.func [] false []), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.SnapshotCoverage" }, { name := "StartCPUProfile", id := "StartCPUProfile", index := [1], sig := (.func [(.named "io" "Writer" [])] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.StartCPUProfile" }, { name := "StartTestLog", id := "StartTestLog", index := [6], sig := (.func [(.named "io" "Writer" [])] false []), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.StartTestLog" }, { name := "StopCPUProfile", id := "StopCPUProfile", index := [2], sig := (.func [] false []), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.StopCPUProfile" }, { name := "StopTestLog", id := "StopTestLog", index := [7], sig := (.func [] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.StopTestLog" }, { name := "WriteProfileTo", id := "WriteProfileTo", index := [3], sig := (.func [(.basic .string), (.named "io" "Writer" []), (.basic .int)] false [(.named "" "error" [])]), recvPtr := false, recvName := "matchStringOnly", origin := "matchStringOnly.WriteProfileTo" }], pos := "testing.go:2239:6" }])
 
 def decl202 : Decl :=
-  (.unsupported "not translated (goose config): MatchString" "testing.go:2241:1")
+  (.func {
+  name := "MatchString"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "pat", ty := (.basic .string) }, { name := "str", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2241:26" })
 
 def decl203 : Decl :=
-  (.unsupported "not translated (goose config): StartCPUProfile" "testing.go:2242:1")
+  (.func {
+  name := "StartCPUProfile"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2242:26" })
 
 def decl204 : Decl :=
-  (.unsupported "not translated (goose config): StopCPUProfile" "testing.go:2243:1")
+  (.func {
+  name := "StopCPUProfile"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2243:26" })
 
 def decl205 : Decl :=
-  (.unsupported "not translated (goose config): WriteProfileTo" "testing.go:2244:1")
+  (.func {
+  name := "WriteProfileTo"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "io" "Writer" []) }, { name := "_", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2244:26" })
 
 def decl206 : Decl :=
-  (.unsupported "not translated (goose config): ModulePath" "testing.go:2245:1")
+  (.func {
+  name := "ModulePath"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2245:26" })
 
 def decl207 : Decl :=
-  (.unsupported "not translated (goose config): ImportPath" "testing.go:2246:1")
+  (.func {
+  name := "ImportPath"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2246:26" })
 
 def decl208 : Decl :=
-  (.unsupported "not translated (goose config): StartTestLog" "testing.go:2247:1")
+  (.func {
+  name := "StartTestLog"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.named "io" "Writer" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2247:26" })
 
 def decl209 : Decl :=
-  (.unsupported "not translated (goose config): StopTestLog" "testing.go:2248:1")
+  (.func {
+  name := "StopTestLog"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2248:26" })
 
 def decl210 : Decl :=
-  (.unsupported "not translated (goose config): SetPanicOnExit0" "testing.go:2249:1")
+  (.func {
+  name := "SetPanicOnExit0"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .bool) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2249:26" })
 
 def decl211 : Decl :=
-  (.unsupported "not translated (goose config): CoordinateFuzzing" "testing.go:2250:1")
+  (.func {
+  name := "CoordinateFuzzing"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.named "time" "Duration" []) }, { name := "_", ty := (.basic .int64) }, { name := "_", ty := (.named "time" "Duration" []) }, { name := "_", ty := (.basic .int64) }, { name := "_", ty := (.basic .int) }, { name := "_", ty := (.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))) }, { name := "_", ty := (.slice (.named "reflect" "Type" [])) }, { name := "_", ty := (.basic .string) }, { name := "_", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2250:26" })
 
 def decl212 : Decl :=
-  (.unsupported "not translated (goose config): RunFuzzWorker" "testing.go:2253:1")
+  (.func {
+  name := "RunFuzzWorker"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.func [(.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))] false [(.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2253:26" })
 
 def decl213 : Decl :=
-  (.unsupported "not translated (goose config): ReadCorpus" "testing.go:2254:1")
+  (.func {
+  name := "ReadCorpus"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.slice (.named "reflect" "Type" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2254:26" })
 
 def decl214 : Decl :=
-  (.unsupported "not translated (goose config): CheckCorpus" "testing.go:2257:1")
+  (.func {
+  name := "CheckCorpus"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.slice (.alias "" "any" [] (.interface [] []))) }, { name := "_", ty := (.slice (.named "reflect" "Type" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2257:26" })
 
 def decl215 : Decl :=
-  (.unsupported "not translated (goose config): ResetCoverage" "testing.go:2258:1")
+  (.func {
+  name := "ResetCoverage"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2258:26" })
 
 def decl216 : Decl :=
-  (.unsupported "not translated (goose config): SnapshotCoverage" "testing.go:2259:1")
+  (.func {
+  name := "SnapshotCoverage"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2259:26" })
 
 def decl217 : Decl :=
-  (.unsupported "not translated (goose config): InitRuntimeCoverage" "testing.go:2261:1")
+  (.func {
+  name := "InitRuntimeCoverage"
+  recv := (some { name := "f", ty := (.named "testing" "matchStringOnly" []), typeName := "matchStringOnly" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "mode", ty := (.basic .string) }, { name := "tearDown", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .string), (.named "" "error" [])]) }, { name := "snapcov", ty := (.func [] false [(.basic .float64)]) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2261:26" })
 
 def decl218 : Decl :=
-  (.unsupported "not translated (goose config): Main" "testing.go:2271:1")
+  (.func {
+  name := "Main"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }, { name := "tests", ty := (.slice (.named "testing" "InternalTest" [])) }, { name := "benchmarks", ty := (.slice (.named "testing" "InternalBenchmark" [])) }, { name := "examples", ty := (.slice (.named "testing" "InternalExample" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Main is an internal function, part of the implementation of the \"go test\" command.\nIt was exported because it is cross-package and predates \"internal\" packages.\nIt is no longer used by \"go test\" but preserved, as much as possible, for other\nsystems that simulate \"go test\" using Main, but Main sometimes cannot be updated as\nnew functionality is added to the testing package.\nSystems simulating \"go test\" should be updated to use [MainStart]."
+  pos := "testing.go:2271:6" })
 
 def decl219 : Decl :=
-  (.unsupported "type declaration" "testing.go:2276:1")
+  (.types [{ name := "M", isAlias := false, typeParams := [], defn := (.struct [(.mk "deps" (.named "testing" "testDeps" []) false ""), (.mk "tests" (.slice (.named "testing" "InternalTest" [])) false ""), (.mk "benchmarks" (.slice (.named "testing" "InternalBenchmark" [])) false ""), (.mk "fuzzTargets" (.slice (.named "testing" "InternalFuzzTarget" [])) false ""), (.mk "examples" (.slice (.named "testing" "InternalExample" [])) false ""), (.mk "timer" (.pointer (.named "time" "Timer" [])) false ""), (.mk "afterOnce" (.named "sync" "Once" []) false ""), (.mk "numRun" (.basic .int) false ""), (.mk "exitCode" (.basic .int) false "")] "struct{deps testing.testDeps; tests []testing.InternalTest; benchmarks []testing.InternalBenchmark; fuzzTargets []testing.InternalFuzzTarget; examples []testing.InternalExample; timer *time.Timer; afterOnce sync.Once; numRun int; exitCode int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Run", id := "Run", index := [0], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "M", origin := "M.Run" }, { name := "after", id := "testing.after", index := [2], sig := (.func [] false []), recvPtr := true, recvName := "M", origin := "M.after" }, { name := "before", id := "testing.before", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "M", origin := "M.before" }, { name := "startAlarm", id := "testing.startAlarm", index := [4], sig := (.func [] false [(.named "time" "Time" [])]), recvPtr := true, recvName := "M", origin := "M.startAlarm" }, { name := "stopAlarm", id := "testing.stopAlarm", index := [5], sig := (.func [] false []), recvPtr := true, recvName := "M", origin := "M.stopAlarm" }, { name := "writeProfiles", id := "testing.writeProfiles", index := [3], sig := (.func [] false []), recvPtr := true, recvName := "M", origin := "M.writeProfiles" }], pos := "testing.go:2276:6" }])
 
 def decl220 : Decl :=
-  (.unsupported "type declaration" "testing.go:2297:1")
+  (.types [{ name := "testDeps", isAlias := false, typeParams := [], defn := (.interface [(.mk "CheckCorpus" "" (.func [(.slice (.alias "" "any" [] (.interface [] []))), (.slice (.named "reflect" "Type" []))] false [(.named "" "error" [])])), (.mk "CoordinateFuzzing" "" (.func [(.named "time" "Duration" []), (.basic .int64), (.named "time" "Duration" []), (.basic .int64), (.basic .int), (.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))), (.slice (.named "reflect" "Type" [])), (.basic .string), (.basic .string)] false [(.named "" "error" [])])), (.mk "ImportPath" "" (.func [] false [(.basic .string)])), (.mk "InitRuntimeCoverage" "" (.func [] false [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .string), (.named "" "error" [])]), (.func [] false [(.basic .float64)])])), (.mk "MatchString" "" (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])), (.mk "ModulePath" "" (.func [] false [(.basic .string)])), (.mk "ReadCorpus" "" (.func [(.basic .string), (.slice (.named "reflect" "Type" []))] false [(.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))), (.named "" "error" [])])), (.mk "ResetCoverage" "" (.func [] false [])), (.mk "RunFuzzWorker" "" (.func [(.func [(.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))] false [(.named "" "error" [])])] false [(.named "" "error" [])])), (.mk "SetPanicOnExit0" "" (.func [(.basic .bool)] false [])), (.mk "SnapshotCoverage" "" (.func [] false [])), (.mk "StartCPUProfile" "" (.func [(.named "io" "Writer" [])] false [(.named "" "error" [])])), (.mk "StartTestLog" "" (.func [(.named "io" "Writer" [])] false [])), (.mk "StopCPUProfile" "" (.func [] false [])), (.mk "StopTestLog" "" (.func [] false [(.named "" "error" [])])), (.mk "WriteProfileTo" "" (.func [(.basic .string), (.named "io" "Writer" []), (.basic .int)] false [(.named "" "error" [])]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "CheckCorpus", id := "CheckCorpus", index := [0], sig := (.func [(.slice (.alias "" "any" [] (.interface [] []))), (.slice (.named "reflect" "Type" []))] false [(.named "" "error" [])]), recvPtr := false, recvName := "testDeps", origin := "testDeps.CheckCorpus" }, { name := "CoordinateFuzzing", id := "CoordinateFuzzing", index := [1], sig := (.func [(.named "time" "Duration" []), (.basic .int64), (.named "time" "Duration" []), (.basic .int64), (.basic .int), (.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))), (.slice (.named "reflect" "Type" [])), (.basic .string), (.basic .string)] false [(.named "" "error" [])]), recvPtr := false, recvName := "testDeps", origin := "testDeps.CoordinateFuzzing" }, { name := "ImportPath", id := "ImportPath", index := [2], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "testDeps", origin := "testDeps.ImportPath" }, { name := "InitRuntimeCoverage", id := "InitRuntimeCoverage", index := [3], sig := (.func [] false [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .string), (.named "" "error" [])]), (.func [] false [(.basic .float64)])]), recvPtr := false, recvName := "testDeps", origin := "testDeps.InitRuntimeCoverage" }, { name := "MatchString", id := "MatchString", index := [4], sig := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]), recvPtr := false, recvName := "testDeps", origin := "testDeps.MatchString" }, { name := "ModulePath", id := "ModulePath", index := [5], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "testDeps", origin := "testDeps.ModulePath" }, { name := "ReadCorpus", id := "ReadCorpus", index := [6], sig := (.func [(.basic .string), (.slice (.named "reflect" "Type" []))] false [(.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))), (.named "" "error" [])]), recvPtr := false, recvName := "testDeps", origin := "testDeps.ReadCorpus" }, { name := "ResetCoverage", id := "ResetCoverage", index := [7], sig := (.func [] false []), recvPtr := false, recvName := "testDeps", origin := "testDeps.ResetCoverage" }, { name := "RunFuzzWorker", id := "RunFuzzWorker", index := [8], sig := (.func [(.func [(.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))] false [(.named "" "error" [])])] false [(.named "" "error" [])]), recvPtr := false, recvName := "testDeps", origin := "testDeps.RunFuzzWorker" }, { name := "SetPanicOnExit0", id := "SetPanicOnExit0", index := [9], sig := (.func [(.basic .bool)] false []), recvPtr := false, recvName := "testDeps", origin := "testDeps.SetPanicOnExit0" }, { name := "SnapshotCoverage", id := "SnapshotCoverage", index := [10], sig := (.func [] false []), recvPtr := false, recvName := "testDeps", origin := "testDeps.SnapshotCoverage" }, { name := "StartCPUProfile", id := "StartCPUProfile", index := [11], sig := (.func [(.named "io" "Writer" [])] false [(.named "" "error" [])]), recvPtr := false, recvName := "testDeps", origin := "testDeps.StartCPUProfile" }, { name := "StartTestLog", id := "StartTestLog", index := [12], sig := (.func [(.named "io" "Writer" [])] false []), recvPtr := false, recvName := "testDeps", origin := "testDeps.StartTestLog" }, { name := "StopCPUProfile", id := "StopCPUProfile", index := [13], sig := (.func [] false []), recvPtr := false, recvName := "testDeps", origin := "testDeps.StopCPUProfile" }, { name := "StopTestLog", id := "StopTestLog", index := [14], sig := (.func [] false [(.named "" "error" [])]), recvPtr := false, recvName := "testDeps", origin := "testDeps.StopTestLog" }, { name := "WriteProfileTo", id := "WriteProfileTo", index := [15], sig := (.func [(.basic .string), (.named "io" "Writer" []), (.basic .int)] false [(.named "" "error" [])]), recvPtr := false, recvName := "testDeps", origin := "testDeps.WriteProfileTo" }], ptrMethodSet := [], pos := "testing.go:2297:6" }])
 
 def decl221 : Decl :=
-  (.unsupported "not translated (goose config): MainStart" "testing.go:2319:1")
+  (.func {
+  name := "MainStart"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "deps", ty := (.named "testing" "testDeps" []) }, { name := "tests", ty := (.slice (.named "testing" "InternalTest" [])) }, { name := "benchmarks", ty := (.slice (.named "testing" "InternalBenchmark" [])) }, { name := "fuzzTargets", ty := (.slice (.named "testing" "InternalFuzzTarget" [])) }, { name := "examples", ty := (.slice (.named "testing" "InternalExample" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "testing" "M" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MainStart is meant for use by tests generated by 'go test'.\nIt is not meant to be called directly and is not subject to the Go 1 compatibility document.\nIt may change signature from release to release."
+  pos := "testing.go:2319:6" })
 
 def decl222 : Decl :=
-  (.unsupported "var declaration" "testing.go:2331:1")
+  (.vars [{ names := [{ name := "testingTesting", ty := (.basic .bool), blankName := "_@testing.go:2332" }], hasValues := false, source := "var testingTesting bool", declaresTypes := false }, { names := [{ name := "realStderr", ty := (.pointer (.named "os" "File" [])), blankName := "_@testing.go:2333" }], hasValues := false, source := "var realStderr *os.File", declaresTypes := false }])
 
 def decl223 : Decl :=
-  (.unsupported "not translated (goose config): Run" "testing.go:2340:1")
+  (.func {
+  name := "Run"
+  recv := (some { name := "m", ty := (.pointer (.named "testing" "M" [])), typeName := "M" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "code", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Run runs the tests. It returns an exit code to pass to os.Exit.\nThe exit code is zero when all tests pass, and non-zero for any kind\nof failure. For machine readable test results, parse the output of\n'go test -json'."
+  pos := "testing.go:2340:13" })
 
 def decl224 : Decl :=
-  (.unsupported "not translated (goose config): report" "testing.go:2489:1")
+  (.func {
+  name := "report"
+  recv := (some { name := "t", ty := (.pointer (.named "testing" "T" [])), typeName := "T" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2489:13" })
 
 def decl225 : Decl :=
-  (.unsupported "not translated (goose config): listTests" "testing.go:2509:1")
+  (.func {
+  name := "listTests"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }, { name := "tests", ty := (.slice (.named "testing" "InternalTest" [])) }, { name := "benchmarks", ty := (.slice (.named "testing" "InternalBenchmark" [])) }, { name := "fuzzTargets", ty := (.slice (.named "testing" "InternalFuzzTarget" [])) }, { name := "examples", ty := (.slice (.named "testing" "InternalExample" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2509:6" })
 
 def decl226 : Decl :=
-  (.unsupported "not translated (goose config): RunTests" "testing.go:2539:1")
+  (.func {
+  name := "RunTests"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }, { name := "tests", ty := (.slice (.named "testing" "InternalTest" [])) }]
+  variadic := false
+  results := [{ name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RunTests is an internal function but exported because it is cross-package;\nit is part of the implementation of the \"go test\" command."
+  pos := "testing.go:2539:6" })
 
 def decl227 : Decl :=
-  (.unsupported "not translated (goose config): runTests" "testing.go:2551:1")
+  (.func {
+  name := "runTests"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "modulePath", ty := (.basic .string) }, { name := "importPath", ty := (.basic .string) }, { name := "matchString", ty := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) }, { name := "tests", ty := (.slice (.named "testing" "InternalTest" [])) }, { name := "deadline", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "ran", ty := (.basic .bool) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2551:6" })
 
 def decl228 : Decl :=
-  (.unsupported "not translated (goose config): before" "testing.go:2601:1")
+  (.func {
+  name := "before"
+  recv := (some { name := "m", ty := (.pointer (.named "testing" "M" [])), typeName := "M" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "before runs before all testing."
+  pos := "testing.go:2601:13" })
 
 def decl229 : Decl :=
-  (.unsupported "not translated (goose config): after" "testing.go:2683:1")
+  (.func {
+  name := "after"
+  recv := (some { name := "m", ty := (.pointer (.named "testing" "M" [])), typeName := "M" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "after runs after all testing."
+  pos := "testing.go:2683:13" })
 
 def decl230 : Decl :=
-  (.unsupported "not translated (goose config): writeProfiles" "testing.go:2696:1")
+  (.func {
+  name := "writeProfiles"
+  recv := (some { name := "m", ty := (.pointer (.named "testing" "M" [])), typeName := "M" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2696:13" })
 
 def decl231 : Decl :=
-  (.unsupported "not translated (goose config): toOutputDir" "testing.go:2757:1")
+  (.func {
+  name := "toOutputDir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "toOutputDir returns the file name relocated, if required, to outputDir.\nSimple implementation to avoid pulling in path/filepath."
+  pos := "testing.go:2757:6" })
 
 def decl232 : Decl :=
-  (.unsupported "not translated (goose config): startAlarm" "testing.go:2782:1")
+  (.func {
+  name := "startAlarm"
+  recv := (some { name := "m", ty := (.pointer (.named "testing" "M" [])), typeName := "M" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "startAlarm starts an alarm if requested."
+  pos := "testing.go:2782:13" })
 
 def decl233 : Decl :=
-  (.unsupported "not translated (goose config): runningList" "testing.go:2808:1")
+  (.func {
+  name := "runningList"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "runningList returns the list of running tests."
+  pos := "testing.go:2808:6" })
 
 def decl234 : Decl :=
-  (.unsupported "not translated (goose config): stopAlarm" "testing.go:2819:1")
+  (.func {
+  name := "stopAlarm"
+  recv := (some { name := "m", ty := (.pointer (.named "testing" "M" [])), typeName := "M" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "stopAlarm turns off the alarm."
+  pos := "testing.go:2819:13" })
 
 def decl235 : Decl :=
-  (.unsupported "not translated (goose config): parseCpuList" "testing.go:2825:1")
+  (.func {
+  name := "parseCpuList"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2825:6" })
 
 def decl236 : Decl :=
-  (.unsupported "not translated (goose config): shouldFailFast" "testing.go:2843:1")
+  (.func {
+  name := "shouldFailFast"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "testing.go:2843:6" })
 
 def decl237 : Decl :=
-  (.unsupported "not translated (goose config): isWindowsRetryable" "testing_other.go:13:1")
+  (.func {
+  name := "isWindowsRetryable"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "isWindowsRetryable reports whether err is a Windows error code\nthat may be fixed by retrying a failed filesystem operation."
+  pos := "testing_other.go:13:6" })
 
 def decl238 : Decl :=
-  (.unsupported "type declaration" "testing_other.go:19:1")
+  (.types [{ name := "highPrecisionTime", isAlias := false, typeParams := [], defn := (.struct [(.mk "now" (.named "time" "Time" []) false "")] "struct{now time.Time}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "testing_other.go:19:6" }])
 
 def decl239 : Decl :=
-  (.unsupported "not translated (goose config): highPrecisionTimeNow" "testing_other.go:24:1")
+  (.func {
+  name := "highPrecisionTimeNow"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "testing" "highPrecisionTime" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "highPrecisionTimeNow returns high precision time for benchmarking."
+  pos := "testing_other.go:24:6" })
 
 def decl240 : Decl :=
-  (.unsupported "not translated (goose config): highPrecisionTimeSince" "testing_other.go:29:1")
+  (.func {
+  name := "highPrecisionTimeSince"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.named "testing" "highPrecisionTime" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Duration" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "highPrecisionTimeSince returns duration since b."
+  pos := "testing_other.go:29:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "testing", name := "durationOrCountFlag", typeParams := [], underlying := (.struct [(.mk "d" (.named "time" "Duration" []) false ""), (.mk "n" (.basic .int) false ""), (.mk "allowZero" (.basic .bool) false "")] "struct{d time.Duration; n int; allowZero bool}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "runtime", name := "MemStats", typeParams := [], underlying := (.struct [(.mk "Alloc" (.basic .uint64) false ""), (.mk "TotalAlloc" (.basic .uint64) false ""), (.mk "Sys" (.basic .uint64) false ""), (.mk "Lookups" (.basic .uint64) false ""), (.mk "Mallocs" (.basic .uint64) false ""), (.mk "Frees" (.basic .uint64) false ""), (.mk "HeapAlloc" (.basic .uint64) false ""), (.mk "HeapSys" (.basic .uint64) false ""), (.mk "HeapIdle" (.basic .uint64) false ""), (.mk "HeapInuse" (.basic .uint64) false ""), (.mk "HeapReleased" (.basic .uint64) false ""), (.mk "HeapObjects" (.basic .uint64) false ""), (.mk "StackInuse" (.basic .uint64) false ""), (.mk "StackSys" (.basic .uint64) false ""), (.mk "MSpanInuse" (.basic .uint64) false ""), (.mk "MSpanSys" (.basic .uint64) false ""), (.mk "MCacheInuse" (.basic .uint64) false ""), (.mk "MCacheSys" (.basic .uint64) false ""), (.mk "BuckHashSys" (.basic .uint64) false ""), (.mk "GCSys" (.basic .uint64) false ""), (.mk "OtherSys" (.basic .uint64) false ""), (.mk "NextGC" (.basic .uint64) false ""), (.mk "LastGC" (.basic .uint64) false ""), (.mk "PauseTotalNs" (.basic .uint64) false ""), (.mk "PauseNs" (.array 256 (.basic .uint64)) false ""), (.mk "PauseEnd" (.array 256 (.basic .uint64)) false ""), (.mk "NumGC" (.basic .uint32) false ""), (.mk "NumForcedGC" (.basic .uint32) false ""), (.mk "GCCPUFraction" (.basic .float64) false ""), (.mk "EnableGC" (.basic .bool) false ""), (.mk "DebugGC" (.basic .bool) false ""), (.mk "BySize" (.array 61 (.struct [(.mk "Size" (.basic .uint32) false ""), (.mk "Mallocs" (.basic .uint64) false ""), (.mk "Frees" (.basic .uint64) false "")] "struct{Size uint32; Mallocs uint64; Frees uint64}")) false "")] "struct{Alloc uint64; TotalAlloc uint64; Sys uint64; Lookups uint64; Mallocs uint64; Frees uint64; HeapAlloc uint64; HeapSys uint64; HeapIdle uint64; HeapInuse uint64; HeapReleased uint64; HeapObjects uint64; StackInuse uint64; StackSys uint64; MSpanInuse uint64; MSpanSys uint64; MCacheInuse uint64; MCacheSys uint64; BuckHashSys uint64; GCSys uint64; OtherSys uint64; NextGC uint64; LastGC uint64; PauseTotalNs uint64; PauseNs [256]uint64; PauseEnd [256]uint64; NumGC uint32; NumForcedGC uint32; GCCPUFraction float64; EnableGC bool; DebugGC bool; BySize [61]struct{Size uint32; Mallocs uint64; Frees uint64}}") },
+  { pkg := "testing", name := "B", typeParams := [], underlying := (.struct [(.mk "common" (.named "testing" "common" []) true ""), (.mk "importPath" (.basic .string) false ""), (.mk "bstate" (.pointer (.named "testing" "benchState" [])) false ""), (.mk "N" (.basic .int) false ""), (.mk "previousN" (.basic .int) false ""), (.mk "previousDuration" (.named "time" "Duration" []) false ""), (.mk "benchFunc" (.func [(.pointer (.named "testing" "B" []))] false []) false ""), (.mk "benchTime" (.named "testing" "durationOrCountFlag" []) false ""), (.mk "bytes" (.basic .int64) false ""), (.mk "missingBytes" (.basic .bool) false ""), (.mk "timerOn" (.basic .bool) false ""), (.mk "showAllocResult" (.basic .bool) false ""), (.mk "result" (.named "testing" "BenchmarkResult" []) false ""), (.mk "parallelism" (.basic .int) false ""), (.mk "startAllocs" (.basic .uint64) false ""), (.mk "startBytes" (.basic .uint64) false ""), (.mk "netAllocs" (.basic .uint64) false ""), (.mk "netBytes" (.basic .uint64) false ""), (.mk "extra" (.map (.basic .string) (.basic .float64)) false ""), (.mk "loop" (.struct [(.mk "n" (.basic .uint64) false ""), (.mk "i" (.basic .uint64) false ""), (.mk "done" (.basic .bool) false "")] "struct{n uint64; i uint64; done bool}") false "")] "struct{testing.common; importPath string; bstate *testing.benchState; N int; previousN int; previousDuration time.Duration; benchFunc func(b *testing.B); benchTime testing.durationOrCountFlag; bytes int64; missingBytes bool; timerOn bool; showAllocResult bool; result testing.BenchmarkResult; parallelism int; startAllocs uint64; startBytes uint64; netAllocs uint64; netBytes uint64; extra map[string]float64; loop struct{n uint64; i uint64; done bool}}") },
+  { pkg := "context", name := "Context", typeParams := [], underlying := (.interface [(.mk "Deadline" "" (.func [] false [(.named "time" "Time" []), (.basic .bool)])), (.mk "Done" "" (.func [] false [(.chan .recvOnly (.struct [] "struct{}"))])), (.mk "Err" "" (.func [] false [(.named "" "error" [])])), (.mk "Value" "" (.func [(.alias "" "any" [] (.interface [] []))] false [(.alias "" "any" [] (.interface [] []))]))] []) },
+  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "testing", name := "PB", typeParams := [], underlying := (.struct [(.mk "globalN" (.pointer (.named "sync/atomic" "Uint64" [])) false ""), (.mk "grain" (.basic .uint64) false ""), (.mk "cache" (.basic .uint64) false ""), (.mk "bN" (.basic .uint64) false "")] "struct{globalN *sync/atomic.Uint64; grain uint64; cache uint64; bN uint64}") },
+  { pkg := "testing", name := "BenchmarkResult", typeParams := [], underlying := (.struct [(.mk "N" (.basic .int) false ""), (.mk "T" (.named "time" "Duration" []) false ""), (.mk "Bytes" (.basic .int64) false ""), (.mk "MemAllocs" (.basic .uint64) false ""), (.mk "MemBytes" (.basic .uint64) false ""), (.mk "Extra" (.map (.basic .string) (.basic .float64)) false "")] "struct{N int; T time.Duration; Bytes int64; MemAllocs uint64; MemBytes uint64; Extra map[string]float64}") },
+  { pkg := "testing", name := "common", typeParams := [], underlying := (.struct [(.mk "mu" (.named "sync" "RWMutex" []) false ""), (.mk "output" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "w" (.named "io" "Writer" []) false ""), (.mk "o" (.pointer (.named "testing" "outputWriter" [])) false ""), (.mk "ran" (.basic .bool) false ""), (.mk "failed" (.basic .bool) false ""), (.mk "skipped" (.basic .bool) false ""), (.mk "done" (.basic .bool) false ""), (.mk "helperPCs" (.map (.basic .uintptr) (.struct [] "struct{}")) false ""), (.mk "helperNames" (.map (.basic .string) (.struct [] "struct{}")) false ""), (.mk "cleanups" (.slice (.func [] false [])) false ""), (.mk "cleanupName" (.basic .string) false ""), (.mk "cleanupPc" (.slice (.basic .uintptr)) false ""), (.mk "finished" (.basic .bool) false ""), (.mk "inFuzzFn" (.basic .bool) false ""), (.mk "isSynctest" (.basic .bool) false ""), (.mk "chatty" (.pointer (.named "testing" "chattyPrinter" [])) false ""), (.mk "bench" (.basic .bool) false ""), (.mk "hasSub" (.named "sync/atomic" "Bool" []) false ""), (.mk "cleanupStarted" (.named "sync/atomic" "Bool" []) false ""), (.mk "runner" (.basic .string) false ""), (.mk "isParallel" (.basic .bool) false ""), (.mk "parent" (.pointer (.named "testing" "common" [])) false ""), (.mk "level" (.basic .int) false ""), (.mk "creator" (.slice (.basic .uintptr)) false ""), (.mk "modulePath" (.basic .string) false ""), (.mk "importPath" (.basic .string) false ""), (.mk "name" (.basic .string) false ""), (.mk "start" (.named "testing" "highPrecisionTime" []) false ""), (.mk "duration" (.named "time" "Duration" []) false ""), (.mk "barrier" (.chan .sendRecv (.basic .bool)) false ""), (.mk "signal" (.chan .sendRecv (.basic .bool)) false ""), (.mk "sub" (.slice (.pointer (.named "testing" "T" []))) false ""), (.mk "lastRaceErrors" (.named "sync/atomic" "Int64" []) false ""), (.mk "raceErrorLogged" (.named "sync/atomic" "Bool" []) false ""), (.mk "tempDirMu" (.named "sync" "Mutex" []) false ""), (.mk "tempDir" (.basic .string) false ""), (.mk "tempDirErr" (.named "" "error" []) false ""), (.mk "tempDirSeq" (.basic .int32) false ""), (.mk "artifactDirOnce" (.named "sync" "Once" []) false ""), (.mk "artifactDir" (.basic .string) false ""), (.mk "artifactDirErr" (.named "" "error" []) false ""), (.mk "ctx" (.named "context" "Context" []) false ""), (.mk "cancelCtx" (.named "context" "CancelFunc" []) false "")] "struct{mu sync.RWMutex; output []byte; w io.Writer; o *testing.outputWriter; ran bool; failed bool; skipped bool; done bool; helperPCs map[uintptr]struct{}; helperNames map[string]struct{}; cleanups []func(); cleanupName string; cleanupPc []uintptr; finished bool; inFuzzFn bool; isSynctest bool; chatty *testing.chattyPrinter; bench bool; hasSub sync/atomic.Bool; cleanupStarted sync/atomic.Bool; runner string; isParallel bool; parent *testing.common; level int; creator []uintptr; modulePath string; importPath string; name string; start testing.highPrecisionTime; duration time.Duration; barrier chan bool; signal chan bool; sub []*testing.T; lastRaceErrors sync/atomic.Int64; raceErrorLogged sync/atomic.Bool; tempDirMu sync.Mutex; tempDir string; tempDirErr error; tempDirSeq int32; artifactDirOnce sync.Once; artifactDir string; artifactDirErr error; ctx context.Context; cancelCtx context.CancelFunc}") },
+  { pkg := "runtime", name := "Frame", typeParams := [], underlying := (.struct [(.mk "PC" (.basic .uintptr) false ""), (.mk "Func" (.pointer (.named "runtime" "Func" [])) false ""), (.mk "Function" (.basic .string) false ""), (.mk "File" (.basic .string) false ""), (.mk "Line" (.basic .int) false ""), (.mk "startLine" (.basic .int) false ""), (.mk "Entry" (.basic .uintptr) false ""), (.mk "funcInfo" (.named "runtime" "funcInfo" []) false "")] "struct{PC uintptr; Func *runtime.Func; Function string; File string; Line int; startLine int; Entry uintptr; funcInfo runtime.funcInfo}") },
+  { pkg := "testing", name := "panicHandling", typeParams := [], underlying := (.basic .int) },
+  { pkg := "testing", name := "benchState", typeParams := [], underlying := (.struct [(.mk "match" (.pointer (.named "testing" "matcher" [])) false ""), (.mk "maxLen" (.basic .int) false ""), (.mk "extLen" (.basic .int) false "")] "struct{match *testing.matcher; maxLen int; extLen int}") },
+  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}") },
+  { pkg := "testing", name := "matcher", typeParams := [], underlying := (.struct [(.mk "filter" (.named "testing" "filterMatch" []) false ""), (.mk "skip" (.named "testing" "filterMatch" []) false ""), (.mk "matchFunc" (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) false ""), (.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "subNames" (.map (.basic .string) (.basic .int32)) false "")] "struct{filter testing.filterMatch; skip testing.filterMatch; matchFunc func(pat string, str string) (bool, error); mu sync.Mutex; subNames map[string]int32}") },
+  { pkg := "testing", name := "InternalBenchmark", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "F" (.func [(.pointer (.named "testing" "B" []))] false []) false "")] "struct{Name string; F func(b *testing.B)}") },
+  { pkg := "sync/atomic", name := "Uint64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v uint64}") },
+  { pkg := "testing", name := "discard", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "testing", name := "CoverBlock", typeParams := [], underlying := (.struct [(.mk "Line0" (.basic .uint32) false ""), (.mk "Col0" (.basic .uint16) false ""), (.mk "Line1" (.basic .uint32) false ""), (.mk "Col1" (.basic .uint16) false ""), (.mk "Stmts" (.basic .uint16) false "")] "struct{Line0 uint32; Col0 uint16; Line1 uint32; Col1 uint16; Stmts uint16}") },
+  { pkg := "testing", name := "Cover", typeParams := [], underlying := (.struct [(.mk "Mode" (.basic .string) false ""), (.mk "Counters" (.map (.basic .string) (.slice (.basic .uint32))) false ""), (.mk "Blocks" (.map (.basic .string) (.slice (.named "testing" "CoverBlock" []))) false ""), (.mk "CoveredPackages" (.basic .string) false "")] "struct{Mode string; Counters map[string][]uint32; Blocks map[string][]testing.CoverBlock; CoveredPackages string}") },
+  { pkg := "testing", name := "InternalExample", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "F" (.func [] false []) false ""), (.mk "Output" (.basic .string) false ""), (.mk "Unordered" (.basic .bool) false "")] "struct{Name string; F func(); Output string; Unordered bool}") },
+  { pkg := "testing", name := "F", typeParams := [], underlying := (.struct [(.mk "common" (.named "testing" "common" []) true ""), (.mk "fstate" (.pointer (.named "testing" "fuzzState" [])) false ""), (.mk "tstate" (.pointer (.named "testing" "testState" [])) false ""), (.mk "inFuzzFn" (.basic .bool) false ""), (.mk "corpus" (.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))) false ""), (.mk "result" (.named "testing" "fuzzResult" []) false ""), (.mk "fuzzCalled" (.basic .bool) false "")] "struct{testing.common; fstate *testing.fuzzState; tstate *testing.testState; inFuzzFn bool; corpus []testing.corpusEntry; result testing.fuzzResult; fuzzCalled bool}") },
+  { pkg := "testing", name := "fuzzState", typeParams := [], underlying := (.struct [(.mk "deps" (.named "testing" "testDeps" []) false ""), (.mk "mode" (.named "testing" "fuzzMode" []) false "")] "struct{deps testing.testDeps; mode testing.fuzzMode}") },
+  { pkg := "testing", name := "testState", typeParams := [], underlying := (.struct [(.mk "match" (.pointer (.named "testing" "matcher" [])) false ""), (.mk "deadline" (.named "time" "Time" []) false ""), (.mk "isFuzzing" (.basic .bool) false ""), (.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "startParallel" (.chan .sendRecv (.basic .bool)) false ""), (.mk "running" (.basic .int) false ""), (.mk "numWaiting" (.basic .int) false ""), (.mk "maxParallel" (.basic .int) false "")] "struct{match *testing.matcher; deadline time.Time; isFuzzing bool; mu sync.Mutex; startParallel chan bool; running int; numWaiting int; maxParallel int}") },
+  { pkg := "testing", name := "fuzzResult", typeParams := [], underlying := (.struct [(.mk "N" (.basic .int) false ""), (.mk "T" (.named "time" "Duration" []) false ""), (.mk "Error" (.named "" "error" []) false "")] "struct{N int; T time.Duration; Error error}") },
+  { pkg := "testing", name := "TB", typeParams := [], underlying := (.interface [(.mk "ArtifactDir" "" (.func [] false [(.basic .string)])), (.mk "Attr" "" (.func [(.basic .string), (.basic .string)] false [])), (.mk "Chdir" "" (.func [(.basic .string)] false [])), (.mk "Cleanup" "" (.func [(.func [] false [])] false [])), (.mk "Context" "" (.func [] false [(.named "context" "Context" [])])), (.mk "Error" "" (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Errorf" "" (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Fail" "" (.func [] false [])), (.mk "FailNow" "" (.func [] false [])), (.mk "Failed" "" (.func [] false [(.basic .bool)])), (.mk "Fatal" "" (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Fatalf" "" (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Helper" "" (.func [] false [])), (.mk "Log" "" (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Logf" "" (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Name" "" (.func [] false [(.basic .string)])), (.mk "Output" "" (.func [] false [(.named "io" "Writer" [])])), (.mk "Setenv" "" (.func [(.basic .string), (.basic .string)] false [])), (.mk "Skip" "" (.func [(.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "SkipNow" "" (.func [] false [])), (.mk "Skipf" "" (.func [(.basic .string), (.slice (.alias "" "any" [] (.interface [] [])))] true [])), (.mk "Skipped" "" (.func [] false [(.basic .bool)])), (.mk "TempDir" "" (.func [] false [(.basic .string)])), (.mk "private" "testing" (.func [] false []))] []) },
+  { pkg := "reflect", name := "Type", typeParams := [], underlying := (.interface [(.mk "Align" "" (.func [] false [(.basic .int)])), (.mk "AssignableTo" "" (.func [(.named "reflect" "Type" [])] false [(.basic .bool)])), (.mk "Bits" "" (.func [] false [(.basic .int)])), (.mk "CanSeq" "" (.func [] false [(.basic .bool)])), (.mk "CanSeq2" "" (.func [] false [(.basic .bool)])), (.mk "ChanDir" "" (.func [] false [(.named "reflect" "ChanDir" [])])), (.mk "Comparable" "" (.func [] false [(.basic .bool)])), (.mk "ConvertibleTo" "" (.func [(.named "reflect" "Type" [])] false [(.basic .bool)])), (.mk "Elem" "" (.func [] false [(.named "reflect" "Type" [])])), (.mk "Field" "" (.func [(.basic .int)] false [(.named "reflect" "StructField" [])])), (.mk "FieldAlign" "" (.func [] false [(.basic .int)])), (.mk "FieldByIndex" "" (.func [(.slice (.basic .int))] false [(.named "reflect" "StructField" [])])), (.mk "FieldByName" "" (.func [(.basic .string)] false [(.named "reflect" "StructField" []), (.basic .bool)])), (.mk "FieldByNameFunc" "" (.func [(.func [(.basic .string)] false [(.basic .bool)])] false [(.named "reflect" "StructField" []), (.basic .bool)])), (.mk "Fields" "" (.func [] false [(.named "iter" "Seq" [(.named "reflect" "StructField" [])])])), (.mk "Implements" "" (.func [(.named "reflect" "Type" [])] false [(.basic .bool)])), (.mk "In" "" (.func [(.basic .int)] false [(.named "reflect" "Type" [])])), (.mk "Ins" "" (.func [] false [(.named "iter" "Seq" [(.named "reflect" "Type" [])])])), (.mk "IsVariadic" "" (.func [] false [(.basic .bool)])), (.mk "Key" "" (.func [] false [(.named "reflect" "Type" [])])), (.mk "Kind" "" (.func [] false [(.named "reflect" "Kind" [])])), (.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Method" "" (.func [(.basic .int)] false [(.named "reflect" "Method" [])])), (.mk "MethodByName" "" (.func [(.basic .string)] false [(.named "reflect" "Method" []), (.basic .bool)])), (.mk "Methods" "" (.func [] false [(.named "iter" "Seq" [(.named "reflect" "Method" [])])])), (.mk "Name" "" (.func [] false [(.basic .string)])), (.mk "NumField" "" (.func [] false [(.basic .int)])), (.mk "NumIn" "" (.func [] false [(.basic .int)])), (.mk "NumMethod" "" (.func [] false [(.basic .int)])), (.mk "NumOut" "" (.func [] false [(.basic .int)])), (.mk "Out" "" (.func [(.basic .int)] false [(.named "reflect" "Type" [])])), (.mk "Outs" "" (.func [] false [(.named "iter" "Seq" [(.named "reflect" "Type" [])])])), (.mk "OverflowComplex" "" (.func [(.basic .complex128)] false [(.basic .bool)])), (.mk "OverflowFloat" "" (.func [(.basic .float64)] false [(.basic .bool)])), (.mk "OverflowInt" "" (.func [(.basic .int64)] false [(.basic .bool)])), (.mk "OverflowUint" "" (.func [(.basic .uint64)] false [(.basic .bool)])), (.mk "PkgPath" "" (.func [] false [(.basic .string)])), (.mk "Size" "" (.func [] false [(.basic .uintptr)])), (.mk "String" "" (.func [] false [(.basic .string)])), (.mk "tok" "reflect" (.func [] false [(.alias "" "any" [] (.interface [] []))]))] []) },
+  { pkg := "testing", name := "testDeps", typeParams := [], underlying := (.interface [(.mk "CheckCorpus" "" (.func [(.slice (.alias "" "any" [] (.interface [] []))), (.slice (.named "reflect" "Type" []))] false [(.named "" "error" [])])), (.mk "CoordinateFuzzing" "" (.func [(.named "time" "Duration" []), (.basic .int64), (.named "time" "Duration" []), (.basic .int64), (.basic .int), (.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))), (.slice (.named "reflect" "Type" [])), (.basic .string), (.basic .string)] false [(.named "" "error" [])])), (.mk "ImportPath" "" (.func [] false [(.basic .string)])), (.mk "InitRuntimeCoverage" "" (.func [] false [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .string), (.named "" "error" [])]), (.func [] false [(.basic .float64)])])), (.mk "MatchString" "" (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])), (.mk "ModulePath" "" (.func [] false [(.basic .string)])), (.mk "ReadCorpus" "" (.func [(.basic .string), (.slice (.named "reflect" "Type" []))] false [(.slice (.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))), (.named "" "error" [])])), (.mk "ResetCoverage" "" (.func [] false [])), (.mk "RunFuzzWorker" "" (.func [(.func [(.alias "testing" "corpusEntry" [] (.struct [(.mk "Parent" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Data" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Values" (.slice (.alias "" "any" [] (.interface [] []))) false ""), (.mk "Generation" (.basic .int) false ""), (.mk "IsSeed" (.basic .bool) false "")] "struct{Parent string; Path string; Data []byte; Values []any; Generation int; IsSeed bool}"))] false [(.named "" "error" [])])] false [(.named "" "error" [])])), (.mk "SetPanicOnExit0" "" (.func [(.basic .bool)] false [])), (.mk "SnapshotCoverage" "" (.func [] false [])), (.mk "StartCPUProfile" "" (.func [(.named "io" "Writer" [])] false [(.named "" "error" [])])), (.mk "StartTestLog" "" (.func [(.named "io" "Writer" [])] false [])), (.mk "StopCPUProfile" "" (.func [] false [])), (.mk "StopTestLog" "" (.func [] false [(.named "" "error" [])])), (.mk "WriteProfileTo" "" (.func [(.basic .string), (.named "io" "Writer" []), (.basic .int)] false [(.named "" "error" [])]))] []) },
+  { pkg := "testing", name := "fuzzMode", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "testing", name := "InternalFuzzTarget", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "Fn" (.func [(.pointer (.named "testing" "F" []))] false []) false "")] "struct{Name string; Fn func(f *testing.F)}") },
+  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
+  { pkg := "testing", name := "filterMatch", typeParams := [], underlying := (.interface [(.mk "matches" "testing" (.func [(.slice (.basic .string)), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.basic .bool), (.basic .bool)])), (.mk "verify" "testing" (.func [(.basic .string), (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])])] false [(.named "" "error" [])]))] []) },
+  { pkg := "testing", name := "simpleMatch", typeParams := [], underlying := (.slice (.basic .string)) },
+  { pkg := "testing", name := "alternationMatch", typeParams := [], underlying := (.slice (.named "testing" "filterMatch" [])) },
+  { pkg := "sync/atomic", name := "Int64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .int64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v int64}") },
+  { pkg := "testing", name := "chattyFlag", typeParams := [], underlying := (.struct [(.mk "on" (.basic .bool) false ""), (.mk "json" (.basic .bool) false "")] "struct{on bool; json bool}") },
+  { pkg := "os", name := "File", typeParams := [], underlying := (.struct [(.mk "file" (.pointer (.named "os" "file" [])) true "")] "struct{*os.file}") },
+  { pkg := "sync/atomic", name := "Uint32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "sync", name := "Map", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "m" (.named "internal/sync" "HashTrieMap" [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))]) false "")] "struct{_ sync.noCopy; m internal/sync.HashTrieMap[any, any]}") },
+  { pkg := "testing", name := "chattyPrinter", typeParams := [], underlying := (.struct [(.mk "w" (.named "io" "Writer" []) false ""), (.mk "lastNameMu" (.named "sync" "Mutex" []) false ""), (.mk "lastName" (.basic .string) false ""), (.mk "json" (.basic .bool) false "")] "struct{w io.Writer; lastNameMu sync.Mutex; lastName string; json bool}") },
+  { pkg := "sync", name := "RWMutex", typeParams := [], underlying := (.struct [(.mk "w" (.named "sync" "Mutex" []) false ""), (.mk "writerSem" (.basic .uint32) false ""), (.mk "readerSem" (.basic .uint32) false ""), (.mk "readerCount" (.named "sync/atomic" "Int32" []) false ""), (.mk "readerWait" (.named "sync/atomic" "Int32" []) false "")] "struct{w sync.Mutex; writerSem uint32; readerSem uint32; readerCount sync/atomic.Int32; readerWait sync/atomic.Int32}") },
+  { pkg := "testing", name := "outputWriter", typeParams := [], underlying := (.struct [(.mk "c" (.pointer (.named "testing" "common" [])) false ""), (.mk "partial" (.slice (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{c *testing.common; partial []byte}") },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "testing", name := "highPrecisionTime", typeParams := [], underlying := (.struct [(.mk "now" (.named "time" "Time" []) false "")] "struct{now time.Time}") },
+  { pkg := "testing", name := "T", typeParams := [], underlying := (.struct [(.mk "common" (.named "testing" "common" []) true ""), (.mk "denyParallel" (.basic .bool) false ""), (.mk "tstate" (.pointer (.named "testing" "testState" [])) false "")] "struct{testing.common; denyParallel bool; tstate *testing.testState}") },
+  { pkg := "context", name := "CancelFunc", typeParams := [], underlying := (.func [] false []) },
+  { pkg := "testing", name := "indenter", typeParams := [], underlying := (.struct [(.mk "c" (.pointer (.named "testing" "common" [])) false "")] "struct{c *testing.common}") },
+  { pkg := "testing", name := "matchStringOnly", typeParams := [], underlying := (.func [(.basic .string), (.basic .string)] false [(.basic .bool), (.named "" "error" [])]) },
+  { pkg := "testing", name := "InternalTest", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "F" (.func [(.pointer (.named "testing" "T" []))] false []) false "")] "struct{Name string; F func(*testing.T)}") },
+  { pkg := "time", name := "Timer", typeParams := [], underlying := (.struct [(.mk "C" (.chan .recvOnly (.named "time" "Time" [])) false ""), (.mk "initTimer" (.basic .bool) false "")] "struct{C <-chan time.Time; initTimer bool}") },
+  { pkg := "testing", name := "M", typeParams := [], underlying := (.struct [(.mk "deps" (.named "testing" "testDeps" []) false ""), (.mk "tests" (.slice (.named "testing" "InternalTest" [])) false ""), (.mk "benchmarks" (.slice (.named "testing" "InternalBenchmark" [])) false ""), (.mk "fuzzTargets" (.slice (.named "testing" "InternalFuzzTarget" [])) false ""), (.mk "examples" (.slice (.named "testing" "InternalExample" [])) false ""), (.mk "timer" (.pointer (.named "time" "Timer" [])) false ""), (.mk "afterOnce" (.named "sync" "Once" []) false ""), (.mk "numRun" (.basic .int) false ""), (.mk "exitCode" (.basic .int) false "")] "struct{deps testing.testDeps; tests []testing.InternalTest; benchmarks []testing.InternalBenchmark; fuzzTargets []testing.InternalFuzzTarget; examples []testing.InternalExample; timer *time.Timer; afterOnce sync.Once; numRun int; exitCode int}") },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "runtime", name := "Func", typeParams := [], underlying := (.struct [(.mk "opaque" (.struct [] "struct{}") false "")] "struct{opaque struct{}}") },
+  { pkg := "runtime", name := "funcInfo", typeParams := [], underlying := (.struct [(.mk "_func" (.pointer (.named "runtime" "_func" [])) true ""), (.mk "datap" (.pointer (.named "runtime" "moduledata" [])) false "")] "struct{*runtime._func; datap *runtime.moduledata}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync/atomic", name := "align64", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "reflect", name := "ChanDir", typeParams := [], underlying := (.basic .int) },
+  { pkg := "reflect", name := "StructField", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "PkgPath" (.basic .string) false ""), (.mk "Type" (.named "reflect" "Type" []) false ""), (.mk "Tag" (.named "reflect" "StructTag" []) false ""), (.mk "Offset" (.basic .uintptr) false ""), (.mk "Index" (.slice (.basic .int)) false ""), (.mk "Anonymous" (.basic .bool) false "")] "struct{Name string; PkgPath string; Type reflect.Type; Tag reflect.StructTag; Offset uintptr; Index []int; Anonymous bool}") },
+  { pkg := "iter", name := "Seq", typeParams := ["V"], underlying := (.func [(.func [(.typeParam "V" 0)] false [(.basic .bool)])] false []) },
+  { pkg := "reflect", name := "Kind", typeParams := [], underlying := (.basic .uint) },
+  { pkg := "reflect", name := "Method", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "PkgPath" (.basic .string) false ""), (.mk "Type" (.named "reflect" "Type" []) false ""), (.mk "Func" (.named "reflect" "Value" []) false ""), (.mk "Index" (.basic .int) false "")] "struct{Name string; PkgPath string; Type reflect.Type; Func reflect.Value; Index int}") },
+  { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")] "struct{name string; zone []time.zone; tx []time.zoneTrans; extend string; cacheStart int64; cacheEnd int64; cacheZone *time.zone}") },
+  { pkg := "os", name := "file", typeParams := [], underlying := (.struct [(.mk "pfd" (.named "internal/poll" "FD" []) false ""), (.mk "name" (.basic .string) false ""), (.mk "dirinfo" (.named "sync/atomic" "Pointer" [(.named "os" "dirInfo" [])]) false ""), (.mk "nonblock" (.basic .bool) false ""), (.mk "stdoutOrErr" (.basic .bool) false ""), (.mk "appendMode" (.basic .bool) false ""), (.mk "inRoot" (.basic .bool) false "")] "struct{pfd internal/poll.FD; name string; dirinfo sync/atomic.Pointer[os.dirInfo]; nonblock bool; stdoutOrErr bool; appendMode bool; inRoot bool}") },
+  { pkg := "internal/sync", name := "HashTrieMap", typeParams := ["K", "V"], underlying := (.struct [(.mk "inited" (.named "sync/atomic" "Uint32" []) false ""), (.mk "initMu" (.named "internal/sync" "Mutex" []) false ""), (.mk "root" (.named "sync/atomic" "Pointer" [(.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])]) false ""), (.mk "keyHash" (.named "internal/sync" "hashFunc" []) false ""), (.mk "valEqual" (.named "internal/sync" "equalFunc" []) false ""), (.mk "seed" (.basic .uintptr) false "")] "struct{inited sync/atomic.Uint32; initMu internal/sync.Mutex; root sync/atomic.Pointer[internal/sync.indirect[K, V]]; keyHash internal/sync.hashFunc; valEqual internal/sync.equalFunc; seed uintptr}") },
+  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")] "struct{_ sync/atomic.noCopy; v int32}") },
+  { pkg := "runtime", name := "_func", typeParams := [], underlying := (.struct [(.mk "NotInHeap" (.named "internal/runtime/sys" "NotInHeap" []) true ""), (.mk "entryOff" (.basic .uint32) false ""), (.mk "nameOff" (.basic .int32) false ""), (.mk "args" (.basic .int32) false ""), (.mk "deferreturn" (.basic .uint32) false ""), (.mk "pcsp" (.basic .uint32) false ""), (.mk "pcfile" (.basic .uint32) false ""), (.mk "pcln" (.basic .uint32) false ""), (.mk "npcdata" (.basic .uint32) false ""), (.mk "cuOffset" (.basic .uint32) false ""), (.mk "startLine" (.basic .int32) false ""), (.mk "funcID" (.named "internal/abi" "FuncID" []) false ""), (.mk "flag" (.named "internal/abi" "FuncFlag" []) false ""), (.mk "_" (.array 1 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "nfuncdata" (.basic .uint8) false "")] "struct{internal/runtime/sys.NotInHeap; entryOff uint32; nameOff int32; args int32; deferreturn uint32; pcsp uint32; pcfile uint32; pcln uint32; npcdata uint32; cuOffset uint32; startLine int32; funcID internal/abi.FuncID; flag internal/abi.FuncFlag; _ [1]byte; nfuncdata uint8}") },
+  { pkg := "runtime", name := "moduledata", typeParams := [], underlying := (.struct [(.mk "NotInHeap" (.named "internal/runtime/sys" "NotInHeap" []) true ""), (.mk "pcHeader" (.pointer (.named "runtime" "pcHeader" [])) false ""), (.mk "funcnametab" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "cutab" (.slice (.basic .uint32)) false ""), (.mk "filetab" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "pctab" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "pclntable" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "ftab" (.slice (.named "runtime" "functab" [])) false ""), (.mk "findfunctab" (.basic .uintptr) false ""), (.mk "minpc" (.basic .uintptr) false ""), (.mk "maxpc" (.basic .uintptr) false ""), (.mk "text" (.basic .uintptr) false ""), (.mk "etext" (.basic .uintptr) false ""), (.mk "noptrdata" (.basic .uintptr) false ""), (.mk "enoptrdata" (.basic .uintptr) false ""), (.mk "data" (.basic .uintptr) false ""), (.mk "edata" (.basic .uintptr) false ""), (.mk "bss" (.basic .uintptr) false ""), (.mk "ebss" (.basic .uintptr) false ""), (.mk "noptrbss" (.basic .uintptr) false ""), (.mk "enoptrbss" (.basic .uintptr) false ""), (.mk "covctrs" (.basic .uintptr) false ""), (.mk "ecovctrs" (.basic .uintptr) false ""), (.mk "end" (.basic .uintptr) false ""), (.mk "gcdata" (.basic .uintptr) false ""), (.mk "gcbss" (.basic .uintptr) false ""), (.mk "types" (.basic .uintptr) false ""), (.mk "etypes" (.basic .uintptr) false ""), (.mk "rodata" (.basic .uintptr) false ""), (.mk "gofunc" (.basic .uintptr) false ""), (.mk "epclntab" (.basic .uintptr) false ""), (.mk "textsectmap" (.slice (.named "runtime" "textsect" [])) false ""), (.mk "typelinks" (.slice (.basic .int32)) false ""), (.mk "itablinks" (.slice (.pointer (.alias "runtime" "itab" [] (.named "internal/abi" "ITab" [])))) false ""), (.mk "ptab" (.slice (.named "runtime" "ptabEntry" [])) false ""), (.mk "pluginpath" (.basic .string) false ""), (.mk "pkghashes" (.slice (.named "runtime" "modulehash" [])) false ""), (.mk "inittasks" (.slice (.pointer (.named "runtime" "initTask" []))) false ""), (.mk "modulename" (.basic .string) false ""), (.mk "modulehashes" (.slice (.named "runtime" "modulehash" [])) false ""), (.mk "hasmain" (.basic .uint8) false ""), (.mk "bad" (.basic .bool) false ""), (.mk "gcdatamask" (.named "runtime" "bitvector" []) false ""), (.mk "gcbssmask" (.named "runtime" "bitvector" []) false ""), (.mk "typemap" (.map (.alias "runtime" "typeOff" [] (.named "internal/abi" "TypeOff" [])) (.pointer (.alias "runtime" "_type" [] (.named "internal/abi" "Type" [])))) false ""), (.mk "next" (.pointer (.named "runtime" "moduledata" [])) false "")] "struct{internal/runtime/sys.NotInHeap; pcHeader *runtime.pcHeader; funcnametab []byte; cutab []uint32; filetab []byte; pctab []byte; pclntable []byte; ftab []runtime.functab; findfunctab uintptr; minpc uintptr; maxpc uintptr; text uintptr; etext uintptr; noptrdata uintptr; enoptrdata uintptr; data uintptr; edata uintptr; bss uintptr; ebss uintptr; noptrbss uintptr; enoptrbss uintptr; covctrs uintptr; ecovctrs uintptr; end uintptr; gcdata uintptr; gcbss uintptr; types uintptr; etypes uintptr; rodata uintptr; gofunc uintptr; epclntab uintptr; textsectmap []runtime.textsect; typelinks []int32; itablinks []*runtime.itab; ptab []runtime.ptabEntry; pluginpath string; pkghashes []runtime.modulehash; inittasks []*runtime.initTask; modulename string; modulehashes []runtime.modulehash; hasmain uint8; bad bool; gcdatamask runtime.bitvector; gcbssmask runtime.bitvector; typemap map[runtime.typeOff]*runtime._type; next *runtime.moduledata}") },
+  { pkg := "reflect", name := "StructTag", typeParams := [], underlying := (.basic .string) },
+  { pkg := "reflect", name := "Value", typeParams := [], underlying := (.struct [(.mk "typ_" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "ptr" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "flag" (.named "reflect" "flag" []) true "")] "struct{typ_ any; ptr any; reflect.flag}") },
+  { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")] "struct{name string; offset int; isDST bool}") },
+  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")] "struct{when int64; index uint8; isstd bool; isutc bool}") },
+  { pkg := "internal/poll", name := "FD", typeParams := [], underlying := (.struct [(.mk "fdmu" (.named "internal/poll" "fdMutex" []) false ""), (.mk "Sysfd" (.basic .int) false ""), (.mk "SysFile" (.named "internal/poll" "SysFile" []) true ""), (.mk "pd" (.named "internal/poll" "pollDesc" []) false ""), (.mk "csema" (.basic .uint32) false ""), (.mk "isBlocking" (.basic .uint32) false ""), (.mk "IsStream" (.basic .bool) false ""), (.mk "ZeroReadIsEOF" (.basic .bool) false ""), (.mk "isFile" (.basic .bool) false "")] "struct{fdmu internal/poll.fdMutex; Sysfd int; internal/poll.SysFile; pd internal/poll.pollDesc; csema uint32; isBlocking uint32; IsStream bool; ZeroReadIsEOF bool; isFile bool}") },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
+  { pkg := "os", name := "dirInfo", typeParams := [], underlying := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "buf" (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))) false ""), (.mk "nbuf" (.basic .int) false ""), (.mk "bufp" (.basic .int) false "")] "struct{mu sync.Mutex; buf *[]byte; nbuf int; bufp int}") },
+  { pkg := "internal/sync", name := "indirect", typeParams := ["K", "V"], underlying := (.struct [(.mk "node" (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)]) true ""), (.mk "dead" (.named "sync/atomic" "Bool" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false ""), (.mk "parent" (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) false ""), (.mk "children" (.array 16 (.named "sync/atomic" "Pointer" [(.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])])) false "")] "struct{internal/sync.node[K, V]; dead sync/atomic.Bool; mu internal/sync.Mutex; parent *internal/sync.indirect[K, V]; children [16]sync/atomic.Pointer[internal/sync.node[K, V]]}") },
+  { pkg := "internal/sync", name := "hashFunc", typeParams := [], underlying := (.func [(.basic .unsafePointer), (.basic .uintptr)] false [(.basic .uintptr)]) },
+  { pkg := "internal/sync", name := "equalFunc", typeParams := [], underlying := (.func [(.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]) },
+  { pkg := "internal/runtime/sys", name := "NotInHeap", typeParams := [], underlying := (.struct [(.mk "_" (.named "internal/runtime/sys" "nih" []) false "")] "struct{_ internal/runtime/sys.nih}") },
+  { pkg := "internal/abi", name := "FuncID", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "internal/abi", name := "FuncFlag", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "runtime", name := "pcHeader", typeParams := [], underlying := (.struct [(.mk "magic" (.named "internal/abi" "PCLnTabMagic" []) false ""), (.mk "pad1" (.basic .uint8) false ""), (.mk "pad2" (.basic .uint8) false ""), (.mk "minLC" (.basic .uint8) false ""), (.mk "ptrSize" (.basic .uint8) false ""), (.mk "nfunc" (.basic .int) false ""), (.mk "nfiles" (.basic .uint) false ""), (.mk "_" (.basic .uintptr) false ""), (.mk "funcnameOffset" (.basic .uintptr) false ""), (.mk "cuOffset" (.basic .uintptr) false ""), (.mk "filetabOffset" (.basic .uintptr) false ""), (.mk "pctabOffset" (.basic .uintptr) false ""), (.mk "pclnOffset" (.basic .uintptr) false "")] "struct{magic internal/abi.PCLnTabMagic; pad1 uint8; pad2 uint8; minLC uint8; ptrSize uint8; nfunc int; nfiles uint; _ uintptr; funcnameOffset uintptr; cuOffset uintptr; filetabOffset uintptr; pctabOffset uintptr; pclnOffset uintptr}") },
+  { pkg := "runtime", name := "functab", typeParams := [], underlying := (.struct [(.mk "entryoff" (.basic .uint32) false ""), (.mk "funcoff" (.basic .uint32) false "")] "struct{entryoff uint32; funcoff uint32}") },
+  { pkg := "runtime", name := "textsect", typeParams := [], underlying := (.struct [(.mk "vaddr" (.basic .uintptr) false ""), (.mk "end" (.basic .uintptr) false ""), (.mk "baseaddr" (.basic .uintptr) false "")] "struct{vaddr uintptr; end uintptr; baseaddr uintptr}") },
+  { pkg := "internal/abi", name := "ITab", typeParams := [], underlying := (.struct [(.mk "Inter" (.pointer (.named "internal/abi" "InterfaceType" [])) false ""), (.mk "Type" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Hash" (.basic .uint32) false ""), (.mk "Fun" (.array 1 (.basic .uintptr)) false "")] "struct{Inter *internal/abi.InterfaceType; Type *internal/abi.Type; Hash uint32; Fun [1]uintptr}") },
+  { pkg := "runtime", name := "ptabEntry", typeParams := [], underlying := (.struct [(.mk "name" (.alias "runtime" "nameOff" [] (.named "internal/abi" "NameOff" [])) false ""), (.mk "typ" (.alias "runtime" "typeOff" [] (.named "internal/abi" "TypeOff" [])) false "")] "struct{name runtime.nameOff; typ runtime.typeOff}") },
+  { pkg := "runtime", name := "modulehash", typeParams := [], underlying := (.struct [(.mk "modulename" (.basic .string) false ""), (.mk "linktimehash" (.basic .string) false ""), (.mk "runtimehash" (.pointer (.basic .string)) false "")] "struct{modulename string; linktimehash string; runtimehash *string}") },
+  { pkg := "runtime", name := "initTask", typeParams := [], underlying := (.struct [(.mk "state" (.basic .uint32) false ""), (.mk "nfns" (.basic .uint32) false "")] "struct{state uint32; nfns uint32}") },
+  { pkg := "runtime", name := "bitvector", typeParams := [], underlying := (.struct [(.mk "n" (.basic .int32) false ""), (.mk "bytedata" (.pointer (.basic .uint8)) false "")] "struct{n int32; bytedata *uint8}") },
+  { pkg := "internal/abi", name := "TypeOff", typeParams := [], underlying := (.basic .int32) },
+  { pkg := "internal/abi", name := "Type", typeParams := [], underlying := (.struct [(.mk "Size_" (.basic .uintptr) false ""), (.mk "PtrBytes" (.basic .uintptr) false ""), (.mk "Hash" (.basic .uint32) false ""), (.mk "TFlag" (.named "internal/abi" "TFlag" []) false ""), (.mk "Align_" (.basic .uint8) false ""), (.mk "FieldAlign_" (.basic .uint8) false ""), (.mk "Kind_" (.named "internal/abi" "Kind" []) false ""), (.mk "Equal" (.func [(.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]) false ""), (.mk "GCData" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Str" (.named "internal/abi" "NameOff" []) false ""), (.mk "PtrToThis" (.named "internal/abi" "TypeOff" []) false "")] "struct{Size_ uintptr; PtrBytes uintptr; Hash uint32; TFlag internal/abi.TFlag; Align_ uint8; FieldAlign_ uint8; Kind_ internal/abi.Kind; Equal func(unsafe.Pointer, unsafe.Pointer) bool; GCData *byte; Str internal/abi.NameOff; PtrToThis internal/abi.TypeOff}") },
+  { pkg := "reflect", name := "flag", typeParams := [], underlying := (.basic .uintptr) },
+  { pkg := "internal/poll", name := "fdMutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .uint64) false ""), (.mk "rsema" (.basic .uint32) false ""), (.mk "wsema" (.basic .uint32) false "")] "struct{state uint64; rsema uint32; wsema uint32}") },
+  { pkg := "internal/poll", name := "SysFile", typeParams := [], underlying := (.struct [(.mk "iovecs" (.pointer (.slice (.named "syscall" "Iovec" []))) false "")] "struct{iovecs *[]syscall.Iovec}") },
+  { pkg := "internal/poll", name := "pollDesc", typeParams := [], underlying := (.struct [(.mk "runtimeCtx" (.basic .uintptr) false "")] "struct{runtimeCtx uintptr}") },
+  { pkg := "internal/sync", name := "node", typeParams := ["K", "V"], underlying := (.struct [(.mk "isEntry" (.basic .bool) false "")] "struct{isEntry bool}") },
+  { pkg := "internal/runtime/sys", name := "nih", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/abi", name := "PCLnTabMagic", typeParams := [], underlying := (.basic .uint32) },
+  { pkg := "internal/abi", name := "InterfaceType", typeParams := [], underlying := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "PkgPath" (.named "internal/abi" "Name" []) false ""), (.mk "Methods" (.slice (.named "internal/abi" "Imethod" [])) false "")] "struct{internal/abi.Type; PkgPath internal/abi.Name; Methods []internal/abi.Imethod}") },
+  { pkg := "internal/abi", name := "NameOff", typeParams := [], underlying := (.basic .int32) },
+  { pkg := "internal/abi", name := "TFlag", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "internal/abi", name := "Kind", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "syscall", name := "Iovec", typeParams := [], underlying := (.struct [(.mk "Base" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Len" (.basic .uint64) false "")] "struct{Base *byte; Len uint64}") },
+  { pkg := "internal/abi", name := "Name", typeParams := [], underlying := (.struct [(.mk "Bytes" (.pointer (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Bytes *byte}") },
+  { pkg := "internal/abi", name := "Imethod", typeParams := [], underlying := (.struct [(.mk "Name" (.named "internal/abi" "NameOff" []) false ""), (.mk "Typ" (.named "internal/abi" "TypeOff" []) false "")] "struct{Name internal/abi.NameOff; Typ internal/abi.TypeOff}") }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "benchTime", ty := (.named "testing" "durationOrCountFlag" []), blankName := "_@benchmark.go:35" }], rhs := (.unsupported "not translated (goose config)" { ty := (.named "testing" "durationOrCountFlag" []), mode := .value }) }, { lhs := [{ name := "hideStdoutForTesting", ty := (.basic .bool), blankName := "_@benchmark.go:801" }], rhs := (.unsupported "not translated (goose config)" { ty := (.basic .bool), mode := .constant, val := some (.bool false) }) }, { lhs := [{ name := "minimizeDuration", ty := (.named "testing" "durationOrCountFlag" []), blankName := "_@fuzz.go:33" }], rhs := (.unsupported "not translated (goose config)" { ty := (.named "testing" "durationOrCountFlag" []), mode := .value }) }, { lhs := [{ name := "corpusDir", ty := (.basic .string), blankName := "_@fuzz.go:39" }], rhs := (.unsupported "not translated (goose config)" { ty := (.basic .string), mode := .constant, val := some (.string [116, 101, 115, 116, 100, 97, 116, 97, 47, 102, 117, 122, 122]) }) }, { lhs := [{ name := "_", ty := (.named "testing" "TB" []), blankName := "_@fuzz.go:86" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "testing" "F" [])), mode := .value }) }, { lhs := [{ name := "supportedTypes", ty := (.map (.named "reflect" "Type" []) (.basic .bool)), blankName := "_@fuzz.go:165" }], rhs := (.unsupported "not translated (goose config)" { ty := (.map (.named "reflect" "Type" []) (.basic .bool)), mode := .value }) }, { lhs := [{ name := "testBinary", ty := (.basic .string), blankName := "_@testing.go:706" }], rhs := (.unsupported "not translated (goose config)" { ty := (.basic .string), mode := .constant, val := some (.string [48]) }) }, { lhs := [{ name := "_", ty := (.named "testing" "TB" []), blankName := "_@testing.go:921" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "testing" "T" [])), mode := .value }) }, { lhs := [{ name := "_", ty := (.named "testing" "TB" []), blankName := "_@testing.go:922" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "testing" "B" [])), mode := .value }) }, { lhs := [{ name := "errNilPanicOrGoexit", ty := (.named "" "error" []), blankName := "_@testing.go:1874" }], rhs := (.unsupported "not translated (goose config)" { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "errMain", ty := (.named "" "error" []), blankName := "_@testing.go:2237" }], rhs := (.unsupported "not translated (goose config)" { ty := (.named "" "error" []), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["!*"], imports := ["!*", "context", "io", "sync", "sync/atomic", "time"], trusted := [], skip := [], extraTranslated := ["durationOrCountFlag", "InternalBenchmark", "B", "BenchmarkResult", "benchState", "PB", "discard", "CoverBlock", "Cover", "InternalExample", "InternalFuzzTarget", "F", "fuzzResult", "fuzzCrashError", "fuzzState", "fuzzMode", "matcher", "filterMatch", "simpleMatch", "alternationMatch", "chattyFlag", "chattyPrinter", "common", "indenter", "TB", "T", "outputWriter", "panicHandling", "InternalTest", "testState", "matchStringOnly", "M", "highPrecisionTime"], bootstrap := none }
 
 def pkg : Package where
   path := "testing"
@@ -745,5 +3003,8 @@ def pkg : Package where
   imports := [{ path := "runtime", name := "runtime" }, { path := "context", name := "context" }, { path := "flag", name := "flag" }, { path := "fmt", name := "fmt" }, { path := "internal/sysinfo", name := "sysinfo" }, { path := "io", name := "io" }, { path := "math", name := "math" }, { path := "os", name := "os" }, { path := "slices", name := "slices" }, { path := "strconv", name := "strconv" }, { path := "strings", name := "strings" }, { path := "sync", name := "sync" }, { path := "sync/atomic", name := "atomic" }, { path := "time", name := "time" }, { path := "unicode", name := "unicode" }, { path := "errors", name := "errors" }, { path := "path/filepath", name := "filepath" }, { path := "reflect", name := "reflect" }, { path := "unsafe", name := "unsafe" }, { path := "bytes", name := "bytes" }, { path := "internal/race", name := "race" }, { path := "math/rand", name := "rand" }, { path := "runtime/debug", name := "debug" }, { path := "runtime/trace", name := "trace" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131, decl132, decl133, decl134, decl135, decl136, decl137, decl138, decl139, decl140, decl141, decl142, decl143, decl144, decl145, decl146, decl147, decl148, decl149, decl150, decl151, decl152, decl153, decl154, decl155, decl156, decl157, decl158, decl159, decl160, decl161, decl162, decl163, decl164, decl165, decl166, decl167, decl168, decl169, decl170, decl171, decl172, decl173, decl174, decl175, decl176, decl177, decl178, decl179, decl180, decl181, decl182, decl183, decl184, decl185, decl186, decl187, decl188, decl189, decl190, decl191, decl192, decl193, decl194, decl195, decl196, decl197, decl198, decl199, decl200, decl201, decl202, decl203, decl204, decl205, decl206, decl207, decl208, decl209, decl210, decl211, decl212, decl213, decl214, decl215, decl216, decl217, decl218, decl219, decl220, decl221, decl222, decl223, decl224, decl225, decl226, decl227, decl228, decl229, decl230, decl231, decl232, decl233, decl234, decl235, decl236, decl237, decl238, decl239, decl240]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.testing

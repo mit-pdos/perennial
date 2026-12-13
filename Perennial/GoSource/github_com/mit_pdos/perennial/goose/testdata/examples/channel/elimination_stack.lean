@@ -14,7 +14,7 @@ namespace Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.exampl
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "elimination_stack.go:9:1")
+  (.types [{ name := "LockedStack", isAlias := false, typeParams := [], defn := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "stack" (.slice (.basic .string)) false "")] "struct{mu sync.Mutex; stack []string}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Pop", id := "Pop", index := [1], sig := (.func [] false [(.basic .string), (.basic .bool)]), recvPtr := true, recvName := "LockedStack", origin := "LockedStack.Pop" }, { name := "Push", id := "Push", index := [0], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "LockedStack", origin := "LockedStack.Push" }], pos := "elimination_stack.go:9:6" }])
 
 def decl1 : Decl :=
   (.func {
@@ -27,7 +27,10 @@ def decl1 : Decl :=
   results := [{ name := "_", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])) }]
   body := (some [
 (.ret [(.unary .addr (.compositeLit true [(.kv (.ident "stack" .field { ty := (.slice (.basic .string)), mode := .novalue }) (.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.basic .string)), (.basic .int)] false [(.slice (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.basic .string)), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.slice (.basic .string)), mode := .value }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" []), mode := .value }) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .value })])])
-  pos := "elimination_stack.go:14:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "elimination_stack.go:14:6" })
 
 def decl2 : Decl :=
   (.func {
@@ -42,7 +45,10 @@ def decl2 : Decl :=
 (.expr (.call (.fieldSel (.fieldSel (.ident "s" (.localVar false 0) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.assign [(.fieldSel (.ident "s" (.localVar false 0) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .variable }) "stack" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .string)), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.basic .string)), (.slice (.basic .string))] true [(.slice (.basic .string))]), mode := .builtin }) [(.fieldSel (.ident "s" (.localVar false 0) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .variable }) "stack" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .string)), mode := .variable }), (.ident "value" (.localVar false 1) { ty := (.basic .string), mode := .variable })] false { ty := (.slice (.basic .string)), mode := .value })]),
 (.expr (.call (.fieldSel (.fieldSel (.ident "s" (.localVar false 0) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "elimination_stack.go:18:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "elimination_stack.go:18:23" })
 
 def decl3 : Decl :=
   (.func {
@@ -63,13 +69,16 @@ def decl3 : Decl :=
 (.assign [(.fieldSel (.ident "s" (.localVar false 2) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .variable }) "stack" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .string)), mode := .variable })] [(.slice (.fieldSel (.ident "s" (.localVar false 2) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .variable }) "stack" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.basic .string)), mode := .variable }) none (some (.ident "last" (.localVar false 3) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.basic .string)), mode := .value })]),
 (.expr (.call (.fieldSel (.fieldSel (.ident "s" (.localVar false 2) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "v" (.localVar false 4) { ty := (.basic .string), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
-  pos := "elimination_stack.go:24:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "elimination_stack.go:24:23" })
 
 def decl4 : Decl :=
-  (.unsupported "const declaration" "elimination_stack.go:37:1")
+  (.consts [{ names := [{ name := "timeout", info := { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (10000)) } }], comment := "" }])
 
 def decl5 : Decl :=
-  (.unsupported "type declaration" "elimination_stack.go:40:1")
+  (.types [{ name := "EliminationStack", isAlias := false, typeParams := [], defn := (.struct [(.mk "base" (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])) false ""), (.mk "exchanger" (.chan .sendRecv (.basic .string)) false "")] "struct{base *github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack.LockedStack; exchanger chan string}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Pop", id := "Pop", index := [1], sig := (.func [] false [(.basic .string), (.basic .bool)]), recvPtr := true, recvName := "EliminationStack", origin := "EliminationStack.Pop" }, { name := "Push", id := "Push", index := [0], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "EliminationStack", origin := "EliminationStack.Push" }], pos := "elimination_stack.go:40:6" }])
 
 def decl6 : Decl :=
   (.func {
@@ -82,7 +91,10 @@ def decl6 : Decl :=
   results := [{ name := "_", ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "EliminationStack" [])) }]
   body := (some [
 (.ret [(.unary .addr (.compositeLit true [(.kv (.ident "base" .field { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .novalue }) (.call (.ident "NewLockedStack" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" []) { ty := (.func [] false [(.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" []))]), mode := .value }) [] false { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .value })), (.kv (.ident "exchanger" .field { ty := (.chan .sendRecv (.basic .string)), mode := .novalue }) (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.basic .string))] false [(.chan .sendRecv (.basic .string))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.basic .string)), mode := .typexpr })] false { ty := (.chan .sendRecv (.basic .string)), mode := .value }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "EliminationStack" []), mode := .value }) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "EliminationStack" [])), mode := .value })])])
-  pos := "elimination_stack.go:47:1" })
+  localTypes := []
+  hasBody := true
+  doc := "NewEliminationStack constructs a new elimination stack\nusing a fresh LockedStack and a small default timeout."
+  pos := "elimination_stack.go:47:6" })
 
 def decl7 : Decl :=
   (.func {
@@ -97,7 +109,10 @@ def decl7 : Decl :=
 (.select [(.send (.fieldSel (.ident "s" (.localVar false 5) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "EliminationStack" [])), mode := .variable }) "exchanger" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "EliminationStack" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) (.ident "value" (.localVar false 6) { ty := (.basic .string), mode := .variable }) [
 (.ret [])]), (.recv (.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "After" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false [(.chan .recvOnly (.named "time" "Time" []))]), mode := .value }) [(.ident "timeout" (.const "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" (.named "time" "Duration" []) (.int (10000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (10000)) })] false { ty := (.chan .recvOnly (.named "time" "Time" [])), mode := .value }) { ty := (.named "time" "Time" []), mode := .commaok } none [] [])]),
 (.expr (.call (.fieldSel (.fieldSel (.ident "s" (.localVar false 5) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "EliminationStack" [])), mode := .variable }) "base" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "EliminationStack" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .variable }) "Push" { kind := .methodVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "LockedStack" } { ty := (.func [(.basic .string)] false []), mode := .value }) [(.ident "value" (.localVar false 6) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "elimination_stack.go:55:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Push first tries one-shot elimination; on timeout, falls back to the locked stack."
+  pos := "elimination_stack.go:55:28" })
 
 def decl8 : Decl :=
   (.func {
@@ -112,20 +127,28 @@ def decl8 : Decl :=
 (.select [(.recv (.fieldSel (.ident "s" (.localVar false 8) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "EliminationStack" [])), mode := .variable }) "exchanger" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "EliminationStack" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.basic .string)), mode := .variable }) { ty := (.basic .string), mode := .commaok } (some true) [(.ident "v" (.localVar true 7) { ty := (.basic .string), mode := .novalue })] [
 (.ret [(.ident "v" (.localVar false 7) { ty := (.basic .string), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.recv (.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "After" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false [(.chan .recvOnly (.named "time" "Time" []))]), mode := .value }) [(.ident "timeout" (.const "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" (.named "time" "Duration" []) (.int (10000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (10000)) })] false { ty := (.chan .recvOnly (.named "time" "Time" [])), mode := .value }) { ty := (.named "time" "Time" []), mode := .commaok } none [] [])]),
 (.ret [(.call (.fieldSel (.fieldSel (.ident "s" (.localVar false 8) { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "EliminationStack" [])), mode := .variable }) "base" { kind := .fieldVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "EliminationStack" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), mode := .variable }) "Pop" { kind := .methodVal, recv := (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])), index := [1], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "LockedStack" } { ty := (.func [] false [(.basic .string), (.basic .bool)]), mode := .value }) [] false { ty := (.tuple [(.basic .string), (.basic .bool)]), mode := .value })])])
-  pos := "elimination_stack.go:67:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Pop first tries one-shot elimination; on timeout, falls back to the locked stack."
+  pos := "elimination_stack.go:67:28" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack", name := "LockedStack", typeParams := [], underlying := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "stack" (.slice (.basic .string)) false "")]) },
-  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")]) },
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack", name := "EliminationStack", typeParams := [], underlying := (.struct [(.mk "base" (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])) false ""), (.mk "exchanger" (.chan .sendRecv (.basic .string)) false "")]) },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack", name := "LockedStack", typeParams := [], underlying := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "stack" (.slice (.basic .string)) false "")] "struct{mu sync.Mutex; stack []string}") },
   { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
-  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack", name := "EliminationStack", typeParams := [], underlying := (.struct [(.mk "base" (.pointer (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack" "LockedStack" [])) false ""), (.mk "exchanger" (.chan .sendRecv (.basic .string)) false "")] "struct{base *github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack.LockedStack; exchanger chan string}") },
+  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) },
-  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) },
-  { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")]) },
-  { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")]) },
-  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")]) }]
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")] "struct{name string; zone []time.zone; tx []time.zoneTrans; extend string; cacheStart int64; cacheEnd int64; cacheZone *time.zone}") },
+  { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")] "struct{name string; offset int; isDST bool}") },
+  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")] "struct{when int64; index uint8; isstd bool; isutc bool}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack"
@@ -133,5 +156,8 @@ def pkg : Package where
   imports := [{ path := "sync", name := "sync" }, { path := "time", name := "time" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel.elimination_stack

@@ -14,70 +14,334 @@ namespace Perennial.GoSource.internal.reflectcore
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): TokOf" "core.go:21:1")
+  (.func {
+  name := "TokOf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TokOf is the token of x's dynamic type (x is not nil): tokOf at that type."
+  pos := "core.go:21:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): Box" "core.go:27:1")
+  (.func {
+  name := "Box"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Box is a pointer-any to a new variable holding x's dynamic value (x is\nnot nil): box at x's dynamic type."
+  pos := "core.go:27:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): Load" "core.go:33:1")
+  (.func {
+  name := "Load"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Load is the value *p of a pointer-any p, boxed in any: load at p's\nelement type."
+  pos := "core.go:33:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): Alloc" "core.go:39:1")
+  (.func {
+  name := "Alloc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Alloc is a pointer-any to a new zero variable of t's type (t a token or\npointer-any): alloc at that type."
+  pos := "core.go:39:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): PtrTok" "core.go:45:1")
+  (.func {
+  name := "PtrTok"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "PtrTok is the token of *T for t a token (or pointer-any) of T: ptrTok\nat T."
+  pos := "core.go:45:6" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Store" "core.go:52:1")
+  (.func {
+  name := "Store"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "x", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Store stores x's dynamic value into *p for a pointer-any p (x is nil only\nwhen p's element type is an interface type, which then gets nil): store at\np's element type."
+  pos := "core.go:52:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): AssertOk" "core.go:58:1")
+  (.func {
+  name := "AssertOk"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "x", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AssertOk is whether the type assertion x.(T) succeeds, for t a token (or\npointer-any) of T: assertOk at T."
+  pos := "core.go:58:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): MakeSliceAt" "core.go:64:1")
+  (.func {
+  name := "MakeSliceAt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "n", ty := (.basic .int) }, { name := "c", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MakeSliceAt is make([]T, n, c), boxed in any, for t a token (or\npointer-any) of T: makeSlice at T."
+  pos := "core.go:64:6" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): SliceLen" "core.go:70:1")
+  (.func {
+  name := "SliceLen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "p", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SliceLen is len(*p) for a pointer-any p of type *[]T, t a token (or\npointer-any) of T: sliceLen at T."
+  pos := "core.go:70:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): SliceCap" "core.go:76:1")
+  (.func {
+  name := "SliceCap"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "p", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SliceCap is cap(*p) for a pointer-any p of type *[]T, t a token (or\npointer-any) of T: sliceCap at T."
+  pos := "core.go:76:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): SliceIndex" "core.go:82:1")
+  (.func {
+  name := "SliceIndex"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "p", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SliceIndex is the pointer-any &(*p)[i] for a pointer-any p of type *[]T,\nt a token (or pointer-any) of T: sliceIndex at T."
+  pos := "core.go:82:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): SliceSetLen" "core.go:88:1")
+  (.func {
+  name := "SliceSetLen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "p", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SliceSetLen stores (*p)[:n] into *p for a pointer-any p of type *[]T, t a\ntoken (or pointer-any) of T: sliceSetLen at T."
+  pos := "core.go:88:6" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): SliceGrow" "core.go:95:1")
+  (.func {
+  name := "SliceGrow"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "p", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SliceGrow stores slices.Grow(*p, n) into *p for a pointer-any p of type\n*[]T, t a token (or pointer-any) of T, where len(*p)+n > cap(*p):\nsliceGrow at T."
+  pos := "core.go:95:6" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): ConvertAt" "core.go:101:1")
+  (.func {
+  name := "ConvertAt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "t", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ConvertAt is the conversion U(x) of x's dynamic value to t's type U (t a\ntoken or pointer-any of U), boxed in any."
+  pos := "core.go:101:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): EqNilAt" "core.go:107:1")
+  (.func {
+  name := "EqNilAt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "EqNilAt is x == nil at x's dynamic type, a pointer, slice, map, channel,\nfunction or unsafe.Pointer type."
+  pos := "core.go:107:6" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): TypeKind" "core.go:112:1")
+  (.func {
+  name := "TypeKind"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TypeKind is the reflect.Kind of t's type (t a token or pointer-any)."
+  pos := "core.go:112:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): TypeElem" "core.go:118:1")
+  (.func {
+  name := "TypeElem"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TypeElem is the token of the element type of t's type: of a pointer,\nslice, array, channel or map type (its value type)."
+  pos := "core.go:118:6" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): TypeLen" "core.go:123:1")
+  (.func {
+  name := "TypeLen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TypeLen is the length of t's type, an array type."
+  pos := "core.go:123:6" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): TypeNumField" "core.go:128:1")
+  (.func {
+  name := "TypeNumField"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TypeNumField is the number of fields of t's type, a struct type."
+  pos := "core.go:128:6" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): TypeFieldType" "core.go:134:1")
+  (.func {
+  name := "TypeFieldType"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TypeFieldType is the token of the type of field i of t's type, a struct\ntype."
+  pos := "core.go:134:6" })
 
 def decl20 : Decl :=
-  (.unsupported "not translated (goose config): TypeUnderlying" "core.go:139:1")
+  (.func {
+  name := "TypeUnderlying"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TypeUnderlying is the token of the underlying type of t's type."
+  pos := "core.go:139:6" })
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): TypeIdentByName" "core.go:145:1")
+  (.func {
+  name := "TypeIdentByName"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TypeIdentByName is whether t's type is a defined type without type\narguments, or a pointer to one."
+  pos := "core.go:145:6" })
 
 def decl22 : Decl :=
   (.func {
@@ -85,12 +349,15 @@ def decl22 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "x", ty := (.interface [] []) }]
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
-  results := [{ name := "_", ty := (.interface [] []) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
   body := (some [
 (.ret [(.call (.typeExpr { ty := (.pointer (.typeParam "T" 0)), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.pointer (.typeParam "T" 0)), mode := .value })])])
-  pos := "helpers.go:6:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "helpers.go:6:6" })
 
 def decl23 : Decl :=
   (.func {
@@ -98,14 +365,17 @@ def decl23 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "x", ty := (.interface [] []) }]
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
-  results := [{ name := "_", ty := (.interface [] []) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
   body := (some [
 (.define [(.ident "q" (.localVar true 0) { ty := (.pointer (.typeParam "T" 0)), mode := .novalue })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.typeParam "T" 0)] false [(.pointer (.typeParam "T" 0))]), mode := .builtin }) [(.typeExpr { ty := (.typeParam "T" 0), mode := .typexpr })] false { ty := (.pointer (.typeParam "T" 0)), mode := .value })]),
-(.assign [(.star (.ident "q" (.localVar false 0) { ty := (.pointer (.typeParam "T" 0)), mode := .variable }) { ty := (.typeParam "T" 0), mode := .variable })] [(.typeAssert (.ident "x" (.localVar false 1) { ty := (.interface [] []), mode := .variable }) (.typeParam "T" 0) { ty := (.typeParam "T" 0), mode := .commaok })]),
+(.assign [(.star (.ident "q" (.localVar false 0) { ty := (.pointer (.typeParam "T" 0)), mode := .variable }) { ty := (.typeParam "T" 0), mode := .variable })] [(.typeAssert (.ident "x" (.localVar false 1) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.typeParam "T" 0) { ty := (.typeParam "T" 0), mode := .commaok })]),
 (.ret [(.ident "q" (.localVar false 0) { ty := (.pointer (.typeParam "T" 0)), mode := .variable })])])
-  pos := "helpers.go:10:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "helpers.go:10:6" })
 
 def decl24 : Decl :=
   (.func {
@@ -113,12 +383,15 @@ def decl24 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "p", ty := (.interface [] []) }]
+  params := [{ name := "p", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
-  results := [{ name := "_", ty := (.interface [] []) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
   body := (some [
-(.ret [(.star (.typeAssert (.ident "p" (.localVar false 2) { ty := (.interface [] []), mode := .variable }) (.pointer (.typeParam "T" 0)) { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })])])
-  pos := "helpers.go:16:1" })
+(.ret [(.star (.typeAssert (.ident "p" (.localVar false 2) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.pointer (.typeParam "T" 0)) { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "helpers.go:16:6" })
 
 def decl25 : Decl :=
   (.func {
@@ -126,12 +399,15 @@ def decl25 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "t", ty := (.interface [] []) }]
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
-  results := [{ name := "_", ty := (.interface [] []) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
   body := (some [
 (.ret [(.call (.ident "new" (.builtin "new") { ty := (.func [(.typeParam "T" 0)] false [(.pointer (.typeParam "T" 0))]), mode := .builtin }) [(.typeExpr { ty := (.typeParam "T" 0), mode := .typexpr })] false { ty := (.pointer (.typeParam "T" 0)), mode := .value })])])
-  pos := "helpers.go:20:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "helpers.go:20:6" })
 
 def decl26 : Decl :=
   (.func {
@@ -139,12 +415,15 @@ def decl26 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "t", ty := (.interface [] []) }]
+  params := [{ name := "t", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
-  results := [{ name := "_", ty := (.interface [] []) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
   body := (some [
 (.ret [(.call (.typeExpr { ty := (.pointer (.pointer (.typeParam "T" 0))), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.pointer (.pointer (.typeParam "T" 0))), mode := .value })])])
-  pos := "helpers.go:24:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "helpers.go:24:6" })
 
 def decl27 : Decl :=
   (.func {
@@ -152,16 +431,19 @@ def decl27 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "p", ty := (.interface [] []) }, { name := "x", ty := (.interface [] []) }]
+  params := [{ name := "p", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "x", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
   results := []
   body := (some [
-(.ifS none (.binary .eql (.ident "x" (.localVar false 3) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "x" (.localVar false 3) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.varDecl [(.varSpec [(.ident "zero" (.localVar true 4) { ty := (.typeParam "T" 0), mode := .novalue })] [])]),
-(.assign [(.star (.typeAssert (.ident "p" (.localVar false 5) { ty := (.interface [] []), mode := .variable }) (.pointer (.typeParam "T" 0)) { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })] [(.ident "zero" (.localVar false 4) { ty := (.typeParam "T" 0), mode := .variable })]),
+(.assign [(.star (.typeAssert (.ident "p" (.localVar false 5) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.pointer (.typeParam "T" 0)) { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })] [(.ident "zero" (.localVar false 4) { ty := (.typeParam "T" 0), mode := .variable })]),
 (.ret [])] none),
-(.assign [(.star (.typeAssert (.ident "p" (.localVar false 5) { ty := (.interface [] []), mode := .variable }) (.pointer (.typeParam "T" 0)) { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })] [(.typeAssert (.ident "x" (.localVar false 3) { ty := (.interface [] []), mode := .variable }) (.typeParam "T" 0) { ty := (.typeParam "T" 0), mode := .commaok })])])
-  pos := "helpers.go:28:1" })
+(.assign [(.star (.typeAssert (.ident "p" (.localVar false 5) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.pointer (.typeParam "T" 0)) { ty := (.pointer (.typeParam "T" 0)), mode := .commaok }) { ty := (.typeParam "T" 0), mode := .variable })] [(.typeAssert (.ident "x" (.localVar false 3) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.typeParam "T" 0) { ty := (.typeParam "T" 0), mode := .commaok })])])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "helpers.go:28:6" })
 
 def decl28 : Decl :=
   (.func {
@@ -169,13 +451,16 @@ def decl28 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "x", ty := (.interface [] []) }]
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.define [(.ident "_" (.localVar true 6) { ty := (.typeParam "T" 0), mode := .novalue }), (.ident "ok" (.localVar true 7) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "x" (.localVar false 8) { ty := (.interface [] []), mode := .variable }) (.typeParam "T" 0) { ty := (.tuple [(.typeParam "T" 0), (.basic .bool)]), mode := .commaok })]),
+(.define [(.ident "_" (.localVar true 6) { ty := (.typeParam "T" 0), mode := .novalue }), (.ident "ok" (.localVar true 7) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "x" (.localVar false 8) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.typeParam "T" 0) { ty := (.tuple [(.typeParam "T" 0), (.basic .bool)]), mode := .commaok })]),
 (.ret [(.ident "ok" (.localVar false 7) { ty := (.basic .bool), mode := .variable })])])
-  pos := "helpers.go:37:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "helpers.go:37:6" })
 
 def decl29 : Decl :=
   (.func {
@@ -185,10 +470,13 @@ def decl29 : Decl :=
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
   params := [{ name := "n", ty := (.basic .int) }, { name := "c", ty := (.basic .int) }]
   variadic := false
-  results := [{ name := "_", ty := (.interface [] []) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
   body := (some [
 (.ret [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.typeParam "T" 0)), (.basic .int), (.basic .int)] false [(.slice (.typeParam "T" 0))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.typeParam "T" 0)), mode := .typexpr }), (.ident "n" (.localVar false 9) { ty := (.basic .int), mode := .variable }), (.ident "c" (.localVar false 10) { ty := (.basic .int), mode := .variable })] false { ty := (.slice (.typeParam "T" 0)), mode := .value })])])
-  pos := "helpers.go:43:1" })
+  localTypes := []
+  hasBody := true
+  doc := "makeSlice is make([]T, n, c) in any (MakeSliceAt)."
+  pos := "helpers.go:43:6" })
 
 def decl30 : Decl :=
   (.func {
@@ -196,12 +484,15 @@ def decl30 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "p", ty := (.interface [] []) }]
+  params := [{ name := "p", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.star (.typeAssert (.ident "p" (.localVar false 11) { ty := (.interface [] []), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
-  pos := "helpers.go:48:1" })
+(.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.star (.typeAssert (.ident "p" (.localVar false 11) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "sliceLen is len(*p) for p of type *[]T (SliceLen)."
+  pos := "helpers.go:48:6" })
 
 def decl31 : Decl :=
   (.func {
@@ -209,12 +500,15 @@ def decl31 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "p", ty := (.interface [] []) }]
+  params := [{ name := "p", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.ret [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.star (.typeAssert (.ident "p" (.localVar false 12) { ty := (.interface [] []), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
-  pos := "helpers.go:53:1" })
+(.ret [(.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.star (.typeAssert (.ident "p" (.localVar false 12) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "sliceCap is cap(*p) for p of type *[]T (SliceCap)."
+  pos := "helpers.go:53:6" })
 
 def decl32 : Decl :=
   (.func {
@@ -222,12 +516,15 @@ def decl32 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "p", ty := (.interface [] []) }, { name := "i", ty := (.basic .int) }]
+  params := [{ name := "p", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "i", ty := (.basic .int) }]
   variadic := false
-  results := [{ name := "_", ty := (.interface [] []) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
   body := (some [
-(.ret [(.unary .addr (.index (.paren (.star (.typeAssert (.ident "p" (.localVar false 13) { ty := (.interface [] []), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok }) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) (.ident "i" (.localVar false 14) { ty := (.basic .int), mode := .variable }) { ty := (.typeParam "T" 0), mode := .variable }) { ty := (.pointer (.typeParam "T" 0)), mode := .value })])])
-  pos := "helpers.go:58:1" })
+(.ret [(.unary .addr (.index (.paren (.star (.typeAssert (.ident "p" (.localVar false 13) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok }) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) (.ident "i" (.localVar false 14) { ty := (.basic .int), mode := .variable }) { ty := (.typeParam "T" 0), mode := .variable }) { ty := (.pointer (.typeParam "T" 0)), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "sliceIndex is &(*p)[i], of type *T in any, for p of type *[]T (SliceIndex)."
+  pos := "helpers.go:58:6" })
 
 def decl33 : Decl :=
   (.func {
@@ -235,13 +532,16 @@ def decl33 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "p", ty := (.interface [] []) }, { name := "n", ty := (.basic .int) }]
+  params := [{ name := "p", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "n", ty := (.basic .int) }]
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "q" (.localVar true 15) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .novalue })] [(.typeAssert (.ident "p" (.localVar false 16) { ty := (.interface [] []), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok })]),
+(.define [(.ident "q" (.localVar true 15) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .novalue })] [(.typeAssert (.ident "p" (.localVar false 16) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok })]),
 (.assign [(.star (.ident "q" (.localVar false 15) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] [(.slice (.paren (.star (.ident "q" (.localVar false 15) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) none (some (.ident "n" (.localVar false 17) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.typeParam "T" 0)), mode := .value })])])
-  pos := "helpers.go:63:1" })
+  localTypes := []
+  hasBody := true
+  doc := "sliceSetLen stores (*p)[:n] into *p for p of type *[]T (SliceSetLen)."
+  pos := "helpers.go:63:6" })
 
 def decl34 : Decl :=
   (.func {
@@ -249,17 +549,25 @@ def decl34 : Decl :=
   recv := none
   isInit := false
   typeParams := [{ name := "T", constraint := (.interface [] []) }]
-  params := [{ name := "p", ty := (.interface [] []) }, { name := "n", ty := (.basic .int) }]
+  params := [{ name := "p", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "n", ty := (.basic .int) }]
   variadic := false
   results := []
   body := (some [
-(.define [(.ident "q" (.localVar true 18) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .novalue })] [(.typeAssert (.ident "p" (.localVar false 19) { ty := (.interface [] []), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok })]),
+(.define [(.ident "q" (.localVar true 18) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .novalue })] [(.typeAssert (.ident "p" (.localVar false 19) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.pointer (.slice (.typeParam "T" 0))) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .commaok })]),
 (.define [(.ident "s" (.localVar true 20) { ty := (.slice (.typeParam "T" 0)), mode := .novalue })] [(.star (.ident "q" (.localVar false 18) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })]),
 (.assign [(.star (.ident "q" (.localVar false 18) { ty := (.pointer (.slice (.typeParam "T" 0))), mode := .variable }) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] [(.slice (.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.typeParam "T" 0)), (.slice (.typeParam "T" 0))] true [(.slice (.typeParam "T" 0))]), mode := .builtin }) [(.slice (.ident "s" (.localVar false 20) { ty := (.slice (.typeParam "T" 0)), mode := .variable }) none (some (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 20) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })) none { ty := (.slice (.typeParam "T" 0)), mode := .value }), (.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.typeParam "T" 0)), (.basic .int)] false [(.slice (.typeParam "T" 0))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.typeParam "T" 0)), mode := .typexpr }), (.binary .sub (.ident "n" (.localVar false 21) { ty := (.basic .int), mode := .variable }) (.paren (.binary .sub (.call (.ident "cap" (.builtin "cap") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 20) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 20) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value }) { ty := (.basic .int), mode := .value }) true true { ty := (.basic .int), mode := .value })] false { ty := (.slice (.typeParam "T" 0)), mode := .value })] true { ty := (.slice (.typeParam "T" 0)), mode := .value }) none (some (.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.typeParam "T" 0))] false [(.basic .int)]), mode := .builtin }) [(.ident "s" (.localVar false 20) { ty := (.slice (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .int), mode := .value })) none { ty := (.slice (.typeParam "T" 0)), mode := .value })])])
-  pos := "helpers.go:70:1" })
+  localTypes := []
+  hasBody := true
+  doc := "sliceGrow stores slices.Grow(*p, n) into *p for p of type *[]T, where\nlen(*p)+n > cap(*p) (SliceGrow)."
+  pos := "helpers.go:70:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*", "tokOf", "box", "load", "alloc", "ptrTok", "store", "assertOk", "makeSlice", "sliceLen", "sliceCap", "sliceIndex", "sliceSetLen", "sliceGrow"], imports := ["*"], trusted := ["TokOf", "Box", "Load", "Alloc", "PtrTok", "Store", "AssertOk", "MakeSliceAt", "SliceLen", "SliceCap", "SliceIndex", "SliceSetLen", "SliceGrow", "ConvertAt", "EqNilAt", "TypeKind", "TypeElem", "TypeLen", "TypeNumField", "TypeFieldType", "TypeUnderlying", "TypeIdentByName"], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "internal/reflectcore"
@@ -267,5 +575,8 @@ def pkg : Package where
   imports := []
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.internal.reflectcore

@@ -14,124 +14,592 @@ namespace Perennial.GoSource.sync.atomic
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): SwapInt32" "doc.go:71:1")
+  (.func {
+  name := "SwapInt32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int32)) }, { name := "new", ty := (.basic .int32) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .int32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "SwapInt32 atomically stores new into *addr and returns the previous *addr value.\nConsider using the more ergonomic and less error-prone [Int32.Swap] instead."
+  pos := "doc.go:71:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): SwapUint32" "doc.go:77:1")
+  (.func {
+  name := "SwapUint32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint32)) }, { name := "new", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "SwapUint32 atomically stores new into *addr and returns the previous *addr value.\nConsider using the more ergonomic and less error-prone [Uint32.Swap] instead."
+  pos := "doc.go:77:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): SwapUintptr" "doc.go:83:1")
+  (.func {
+  name := "SwapUintptr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uintptr)) }, { name := "new", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "SwapUintptr atomically stores new into *addr and returns the previous *addr value.\nConsider using the more ergonomic and less error-prone [Uintptr.Swap] instead."
+  pos := "doc.go:83:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): SwapPointer" "doc.go:87:1")
+  (.func {
+  name := "SwapPointer"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .unsafePointer)) }, { name := "new", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .unsafePointer) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "SwapPointer atomically stores new into *addr and returns the previous *addr value.\nConsider using the more ergonomic and less error-prone [Pointer.Swap] instead."
+  pos := "doc.go:87:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndSwapInt32" "doc.go:93:1")
+  (.func {
+  name := "CompareAndSwapInt32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int32)) }, { name := "old", ty := (.basic .int32) }, { name := "new", ty := (.basic .int32) }]
+  variadic := false
+  results := [{ name := "swapped", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "CompareAndSwapInt32 executes the compare-and-swap operation for an int32 value.\nConsider using the more ergonomic and less error-prone [Int32.CompareAndSwap] instead."
+  pos := "doc.go:93:6" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndSwapUint32" "doc.go:99:1")
+  (.func {
+  name := "CompareAndSwapUint32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint32)) }, { name := "old", ty := (.basic .uint32) }, { name := "new", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "swapped", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "CompareAndSwapUint32 executes the compare-and-swap operation for a uint32 value.\nConsider using the more ergonomic and less error-prone [Uint32.CompareAndSwap] instead."
+  pos := "doc.go:99:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndSwapUintptr" "doc.go:105:1")
+  (.func {
+  name := "CompareAndSwapUintptr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uintptr)) }, { name := "old", ty := (.basic .uintptr) }, { name := "new", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "swapped", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "CompareAndSwapUintptr executes the compare-and-swap operation for a uintptr value.\nConsider using the more ergonomic and less error-prone [Uintptr.CompareAndSwap] instead."
+  pos := "doc.go:105:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndSwapPointer" "doc.go:109:1")
+  (.func {
+  name := "CompareAndSwapPointer"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .unsafePointer)) }, { name := "old", ty := (.basic .unsafePointer) }, { name := "new", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := [{ name := "swapped", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "CompareAndSwapPointer executes the compare-and-swap operation for a unsafe.Pointer value.\nConsider using the more ergonomic and less error-prone [Pointer.CompareAndSwap] instead."
+  pos := "doc.go:109:6" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): AddInt32" "doc.go:115:1")
+  (.func {
+  name := "AddInt32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int32)) }, { name := "delta", ty := (.basic .int32) }]
+  variadic := false
+  results := [{ name := "new", ty := (.basic .int32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "AddInt32 atomically adds delta to *addr and returns the new value.\nConsider using the more ergonomic and less error-prone [Int32.Add] instead."
+  pos := "doc.go:115:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): AddUint32" "doc.go:123:1")
+  (.func {
+  name := "AddUint32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint32)) }, { name := "delta", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "new", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "AddUint32 atomically adds delta to *addr and returns the new value.\nTo subtract a signed positive constant value c from x, do AddUint32(&x, ^uint32(c-1)).\nIn particular, to decrement x, do AddUint32(&x, ^uint32(0)).\nConsider using the more ergonomic and less error-prone [Uint32.Add] instead."
+  pos := "doc.go:123:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): AddUintptr" "doc.go:129:1")
+  (.func {
+  name := "AddUintptr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uintptr)) }, { name := "delta", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "new", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "AddUintptr atomically adds delta to *addr and returns the new value.\nConsider using the more ergonomic and less error-prone [Uintptr.Add] instead."
+  pos := "doc.go:129:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): AndInt32" "doc.go:136:1")
+  (.func {
+  name := "AndInt32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int32)) }, { name := "mask", ty := (.basic .int32) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .int32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "AndInt32 atomically performs a bitwise AND operation on *addr using the bitmask provided as mask\nand returns the old value.\nConsider using the more ergonomic and less error-prone [Int32.And] instead."
+  pos := "doc.go:136:6" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): AndUint32" "doc.go:143:1")
+  (.func {
+  name := "AndUint32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint32)) }, { name := "mask", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "AndUint32 atomically performs a bitwise AND operation on *addr using the bitmask provided as mask\nand returns the old value.\nConsider using the more ergonomic and less error-prone [Uint32.And] instead."
+  pos := "doc.go:143:6" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): AndUintptr" "doc.go:150:1")
+  (.func {
+  name := "AndUintptr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uintptr)) }, { name := "mask", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "AndUintptr atomically performs a bitwise AND operation on *addr using the bitmask provided as mask\nand returns the old value.\nConsider using the more ergonomic and less error-prone [Uintptr.And] instead."
+  pos := "doc.go:150:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): OrInt32" "doc.go:157:1")
+  (.func {
+  name := "OrInt32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int32)) }, { name := "mask", ty := (.basic .int32) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .int32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "OrInt32 atomically performs a bitwise OR operation on *addr using the bitmask provided as mask\nand returns the old value.\nConsider using the more ergonomic and less error-prone [Int32.Or] instead."
+  pos := "doc.go:157:6" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): OrUint32" "doc.go:164:1")
+  (.func {
+  name := "OrUint32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint32)) }, { name := "mask", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "OrUint32 atomically performs a bitwise OR operation on *addr using the bitmask provided as mask\nand returns the old value.\nConsider using the more ergonomic and less error-prone [Uint32.Or] instead."
+  pos := "doc.go:164:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): OrUintptr" "doc.go:171:1")
+  (.func {
+  name := "OrUintptr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uintptr)) }, { name := "mask", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "OrUintptr atomically performs a bitwise OR operation on *addr using the bitmask provided as mask\nand returns the old value.\nConsider using the more ergonomic and less error-prone [Uintptr.Or] instead."
+  pos := "doc.go:171:6" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): LoadInt32" "doc.go:177:1")
+  (.func {
+  name := "LoadInt32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int32)) }]
+  variadic := false
+  results := [{ name := "val", ty := (.basic .int32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "LoadInt32 atomically loads *addr.\nConsider using the more ergonomic and less error-prone [Int32.Load] instead."
+  pos := "doc.go:177:6" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): LoadUint32" "doc.go:183:1")
+  (.func {
+  name := "LoadUint32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint32)) }]
+  variadic := false
+  results := [{ name := "val", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "LoadUint32 atomically loads *addr.\nConsider using the more ergonomic and less error-prone [Uint32.Load] instead."
+  pos := "doc.go:183:6" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): LoadUintptr" "doc.go:189:1")
+  (.func {
+  name := "LoadUintptr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uintptr)) }]
+  variadic := false
+  results := [{ name := "val", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "LoadUintptr atomically loads *addr.\nConsider using the more ergonomic and less error-prone [Uintptr.Load] instead."
+  pos := "doc.go:189:6" })
 
 def decl20 : Decl :=
-  (.unsupported "not translated (goose config): LoadPointer" "doc.go:193:1")
+  (.func {
+  name := "LoadPointer"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .unsafePointer)) }]
+  variadic := false
+  results := [{ name := "val", ty := (.basic .unsafePointer) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "LoadPointer atomically loads *addr.\nConsider using the more ergonomic and less error-prone [Pointer.Load] instead."
+  pos := "doc.go:193:6" })
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): StoreInt32" "doc.go:199:1")
+  (.func {
+  name := "StoreInt32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int32)) }, { name := "val", ty := (.basic .int32) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "StoreInt32 atomically stores val into *addr.\nConsider using the more ergonomic and less error-prone [Int32.Store] instead."
+  pos := "doc.go:199:6" })
 
 def decl22 : Decl :=
-  (.unsupported "not translated (goose config): StoreUint32" "doc.go:205:1")
+  (.func {
+  name := "StoreUint32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint32)) }, { name := "val", ty := (.basic .uint32) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "StoreUint32 atomically stores val into *addr.\nConsider using the more ergonomic and less error-prone [Uint32.Store] instead."
+  pos := "doc.go:205:6" })
 
 def decl23 : Decl :=
-  (.unsupported "not translated (goose config): StoreUintptr" "doc.go:211:1")
+  (.func {
+  name := "StoreUintptr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uintptr)) }, { name := "val", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "StoreUintptr atomically stores val into *addr.\nConsider using the more ergonomic and less error-prone [Uintptr.Store] instead."
+  pos := "doc.go:211:6" })
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): StorePointer" "doc.go:215:1")
+  (.func {
+  name := "StorePointer"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .unsafePointer)) }, { name := "val", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "StorePointer atomically stores val into *addr.\nConsider using the more ergonomic and less error-prone [Pointer.Store] instead."
+  pos := "doc.go:215:6" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): SwapInt64" "doc_64.go:14:1")
+  (.func {
+  name := "SwapInt64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int64)) }, { name := "new", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "SwapInt64 atomically stores new into *addr and returns the previous *addr value.\nConsider using the more ergonomic and less error-prone [Int64.Swap] instead\n(particularly if you target 32-bit platforms; see the bugs section)."
+  pos := "doc_64.go:14:6" })
 
 def decl26 : Decl :=
-  (.unsupported "not translated (goose config): SwapUint64" "doc_64.go:21:1")
+  (.func {
+  name := "SwapUint64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint64)) }, { name := "new", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "SwapUint64 atomically stores new into *addr and returns the previous *addr value.\nConsider using the more ergonomic and less error-prone [Uint64.Swap] instead\n(particularly if you target 32-bit platforms; see the bugs section)."
+  pos := "doc_64.go:21:6" })
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndSwapInt64" "doc_64.go:28:1")
+  (.func {
+  name := "CompareAndSwapInt64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int64)) }, { name := "old", ty := (.basic .int64) }, { name := "new", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "swapped", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "CompareAndSwapInt64 executes the compare-and-swap operation for an int64 value.\nConsider using the more ergonomic and less error-prone [Int64.CompareAndSwap] instead\n(particularly if you target 32-bit platforms; see the bugs section)."
+  pos := "doc_64.go:28:6" })
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndSwapUint64" "doc_64.go:35:1")
+  (.func {
+  name := "CompareAndSwapUint64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint64)) }, { name := "old", ty := (.basic .uint64) }, { name := "new", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "swapped", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "CompareAndSwapUint64 executes the compare-and-swap operation for a uint64 value.\nConsider using the more ergonomic and less error-prone [Uint64.CompareAndSwap] instead\n(particularly if you target 32-bit platforms; see the bugs section)."
+  pos := "doc_64.go:35:6" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): AddInt64" "doc_64.go:42:1")
+  (.func {
+  name := "AddInt64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int64)) }, { name := "delta", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "new", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "AddInt64 atomically adds delta to *addr and returns the new value.\nConsider using the more ergonomic and less error-prone [Int64.Add] instead\n(particularly if you target 32-bit platforms; see the bugs section)."
+  pos := "doc_64.go:42:6" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): AddUint64" "doc_64.go:51:1")
+  (.func {
+  name := "AddUint64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint64)) }, { name := "delta", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "new", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "AddUint64 atomically adds delta to *addr and returns the new value.\nTo subtract a signed positive constant value c from x, do AddUint64(&x, ^uint64(c-1)).\nIn particular, to decrement x, do AddUint64(&x, ^uint64(0)).\nConsider using the more ergonomic and less error-prone [Uint64.Add] instead\n(particularly if you target 32-bit platforms; see the bugs section)."
+  pos := "doc_64.go:51:6" })
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): AndInt64" "doc_64.go:58:1")
+  (.func {
+  name := "AndInt64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int64)) }, { name := "mask", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "AndInt64 atomically performs a bitwise AND operation on *addr using the bitmask provided as mask\nand returns the old value.\nConsider using the more ergonomic and less error-prone [Int64.And] instead."
+  pos := "doc_64.go:58:6" })
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): AndUint64" "doc_64.go:65:1")
+  (.func {
+  name := "AndUint64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint64)) }, { name := "mask", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "AndUint64 atomically performs a bitwise AND operation on *addr using the bitmask provided as mask\nand returns the old.\nConsider using the more ergonomic and less error-prone [Uint64.And] instead."
+  pos := "doc_64.go:65:6" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): OrInt64" "doc_64.go:72:1")
+  (.func {
+  name := "OrInt64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int64)) }, { name := "mask", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "OrInt64 atomically performs a bitwise OR operation on *addr using the bitmask provided as mask\nand returns the old value.\nConsider using the more ergonomic and less error-prone [Int64.Or] instead."
+  pos := "doc_64.go:72:6" })
 
 def decl34 : Decl :=
-  (.unsupported "not translated (goose config): OrUint64" "doc_64.go:79:1")
+  (.func {
+  name := "OrUint64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint64)) }, { name := "mask", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "OrUint64 atomically performs a bitwise OR operation on *addr using the bitmask provided as mask\nand returns the old value.\nConsider using the more ergonomic and less error-prone [Uint64.Or] instead."
+  pos := "doc_64.go:79:6" })
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): LoadInt64" "doc_64.go:86:1")
+  (.func {
+  name := "LoadInt64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int64)) }]
+  variadic := false
+  results := [{ name := "val", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "LoadInt64 atomically loads *addr.\nConsider using the more ergonomic and less error-prone [Int64.Load] instead\n(particularly if you target 32-bit platforms; see the bugs section)."
+  pos := "doc_64.go:86:6" })
 
 def decl36 : Decl :=
-  (.unsupported "not translated (goose config): LoadUint64" "doc_64.go:93:1")
+  (.func {
+  name := "LoadUint64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint64)) }]
+  variadic := false
+  results := [{ name := "val", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "LoadUint64 atomically loads *addr.\nConsider using the more ergonomic and less error-prone [Uint64.Load] instead\n(particularly if you target 32-bit platforms; see the bugs section)."
+  pos := "doc_64.go:93:6" })
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): StoreInt64" "doc_64.go:100:1")
+  (.func {
+  name := "StoreInt64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .int64)) }, { name := "val", ty := (.basic .int64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "StoreInt64 atomically stores val into *addr.\nConsider using the more ergonomic and less error-prone [Int64.Store] instead\n(particularly if you target 32-bit platforms; see the bugs section)."
+  pos := "doc_64.go:100:6" })
 
 def decl38 : Decl :=
-  (.unsupported "not translated (goose config): StoreUint64" "doc_64.go:107:1")
+  (.func {
+  name := "StoreUint64"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.pointer (.basic .uint64)) }, { name := "val", ty := (.basic .uint64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "StoreUint64 atomically stores val into *addr.\nConsider using the more ergonomic and less error-prone [Uint64.Store] instead\n(particularly if you target 32-bit platforms; see the bugs section)."
+  pos := "doc_64.go:107:6" })
 
 def decl39 : Decl :=
-  (.unsupported "type declaration" "type.go:13:1")
+  (.types [{ name := "Bool", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "CompareAndSwap", id := "CompareAndSwap", index := [3], sig := (.func [(.basic .bool), (.basic .bool)] false [(.basic .bool)]), recvPtr := true, recvName := "Bool", origin := "Bool.CompareAndSwap" }, { name := "Load", id := "Load", index := [0], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Bool", origin := "Bool.Load" }, { name := "Store", id := "Store", index := [1], sig := (.func [(.basic .bool)] false []), recvPtr := true, recvName := "Bool", origin := "Bool.Store" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.basic .bool)] false [(.basic .bool)]), recvPtr := true, recvName := "Bool", origin := "Bool.Swap" }], pos := "type.go:13:6" }])
 
 def decl40 : Decl :=
   (.func {
@@ -144,7 +612,10 @@ def decl40 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .neq (.call (.ident "LoadUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32))] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 0) { ty := (.pointer (.named "sync/atomic" "Bool" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Bool" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .uint32), mode := .value }) (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "type.go:19:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Load atomically loads and returns the value stored in x."
+  pos := "type.go:19:16" })
 
 def decl41 : Decl :=
   (.func {
@@ -157,7 +628,10 @@ def decl41 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "StoreUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32)] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 1) { ty := (.pointer (.named "sync/atomic" "Bool" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Bool" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.call (.ident "b32" (.func "sync/atomic" []) { ty := (.func [(.basic .bool)] false [(.basic .uint32)]), mode := .value }) [(.ident "val" (.localVar false 2) { ty := (.basic .bool), mode := .variable })] false { ty := (.basic .uint32), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "type.go:22:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Store atomically stores val into x."
+  pos := "type.go:22:16" })
 
 def decl42 : Decl :=
   (.func {
@@ -170,7 +644,10 @@ def decl42 : Decl :=
   results := [{ name := "old", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .neq (.call (.ident "SwapUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32)] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 3) { ty := (.pointer (.named "sync/atomic" "Bool" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Bool" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.call (.ident "b32" (.func "sync/atomic" []) { ty := (.func [(.basic .bool)] false [(.basic .uint32)]), mode := .value }) [(.ident "new" (.localVar false 4) { ty := (.basic .bool), mode := .variable })] false { ty := (.basic .uint32), mode := .value })] false { ty := (.basic .uint32), mode := .value }) (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "type.go:25:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Swap atomically stores new into x and returns the previous value."
+  pos := "type.go:25:16" })
 
 def decl43 : Decl :=
   (.func {
@@ -183,7 +660,10 @@ def decl43 : Decl :=
   results := [{ name := "swapped", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.ident "CompareAndSwapUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32), (.basic .uint32)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 5) { ty := (.pointer (.named "sync/atomic" "Bool" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Bool" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.call (.ident "b32" (.func "sync/atomic" []) { ty := (.func [(.basic .bool)] false [(.basic .uint32)]), mode := .value }) [(.ident "old" (.localVar false 6) { ty := (.basic .bool), mode := .variable })] false { ty := (.basic .uint32), mode := .value }), (.call (.ident "b32" (.func "sync/atomic" []) { ty := (.func [(.basic .bool)] false [(.basic .uint32)]), mode := .value }) [(.ident "new" (.localVar false 7) { ty := (.basic .bool), mode := .variable })] false { ty := (.basic .uint32), mode := .value })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "type.go:28:1" })
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndSwap executes the compare-and-swap operation for the boolean value x."
+  pos := "type.go:28:16" })
 
 def decl44 : Decl :=
   (.func {
@@ -198,16 +678,31 @@ def decl44 : Decl :=
 (.ifS none (.ident "b" (.localVar false 8) { ty := (.basic .bool), mode := .variable }) [
 (.ret [(.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (1)) })])] none),
 (.ret [(.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (0)) })])])
-  pos := "type.go:33:1" })
+  localTypes := []
+  hasBody := true
+  doc := "b32 returns a uint32 0 or 1 representing b."
+  pos := "type.go:33:6" })
 
 def decl45 : Decl :=
-  (.unsupported "var declaration" "type.go:42:1")
+  (.vars [{ names := [{ name := "_", ty := (.pointer (.named "sync/atomic" "Pointer" [(.basic .int)])), blankName := "_@type.go:42" }], hasValues := true, source := "var _ = &Pointer[int]{}", declaresTypes := false }])
 
 def decl46 : Decl :=
-  (.unsupported "type declaration" "type.go:47:1")
+  (.types [{ name := "Pointer", isAlias := false, typeParams := ["T"], defn := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "CompareAndSwap", id := "CompareAndSwap", index := [3], sig := (.func [(.pointer (.typeParam "T" 0)), (.pointer (.typeParam "T" 0))] false [(.basic .bool)]), recvPtr := true, recvName := "Pointer", origin := "Pointer.CompareAndSwap" }, { name := "Load", id := "Load", index := [0], sig := (.func [] false [(.pointer (.typeParam "T" 0))]), recvPtr := true, recvName := "Pointer", origin := "Pointer.Load" }, { name := "Store", id := "Store", index := [1], sig := (.func [(.pointer (.typeParam "T" 0))] false []), recvPtr := true, recvName := "Pointer", origin := "Pointer.Store" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.pointer (.typeParam "T" 0))] false [(.pointer (.typeParam "T" 0))]), recvPtr := true, recvName := "Pointer", origin := "Pointer.Swap" }], pos := "type.go:47:6" }])
 
 def decl47 : Decl :=
-  (.unsupported "not translated (goose config): Load" "type.go:58:1")
+  (.func {
+  name := "Load"
+  recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Pointer" [(.typeParam "T" 0)])), typeName := "Pointer" })
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.typeParam "T" 0)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Load atomically loads and returns the value stored in x."
+  pos := "type.go:58:22" })
 
 def decl48 : Decl :=
   (.func {
@@ -220,10 +715,25 @@ def decl48 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "StorePointer" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .unsafePointer)), (.basic .unsafePointer)] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 9) { ty := (.pointer (.named "sync/atomic" "Pointer" [(.typeParam "T" 0)])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Pointer" [(.typeParam "T" 0)])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .unsafePointer), mode := .variable }) { ty := (.pointer (.basic .unsafePointer)), mode := .value }), (.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.ident "val" (.localVar false 10) { ty := (.pointer (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "type.go:61:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Store atomically stores val into x."
+  pos := "type.go:61:22" })
 
 def decl49 : Decl :=
-  (.unsupported "not translated (goose config): Swap" "type.go:64:1")
+  (.func {
+  name := "Swap"
+  recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Pointer" [(.typeParam "T" 0)])), typeName := "Pointer" })
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "new", ty := (.pointer (.typeParam "T" 0)) }]
+  variadic := false
+  results := [{ name := "old", ty := (.pointer (.typeParam "T" 0)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Swap atomically stores new into x and returns the previous value."
+  pos := "type.go:64:22" })
 
 def decl50 : Decl :=
   (.func {
@@ -236,10 +746,13 @@ def decl50 : Decl :=
   results := [{ name := "swapped", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.ident "CompareAndSwapPointer" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .unsafePointer)), (.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 11) { ty := (.pointer (.named "sync/atomic" "Pointer" [(.typeParam "T" 0)])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Pointer" [(.typeParam "T" 0)])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .unsafePointer), mode := .variable }) { ty := (.pointer (.basic .unsafePointer)), mode := .value }), (.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.ident "old" (.localVar false 12) { ty := (.pointer (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .unsafePointer), mode := .value }), (.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.ident "new" (.localVar false 13) { ty := (.pointer (.typeParam "T" 0)), mode := .variable })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "type.go:67:1" })
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndSwap executes the compare-and-swap operation for x."
+  pos := "type.go:67:22" })
 
 def decl51 : Decl :=
-  (.unsupported "type declaration" "type.go:74:1")
+  (.types [{ name := "Int32", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")] "struct{_ sync/atomic.noCopy; v int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Add", id := "Add", index := [4], sig := (.func [(.basic .int32)] false [(.basic .int32)]), recvPtr := true, recvName := "Int32", origin := "Int32.Add" }, { name := "And", id := "And", index := [5], sig := (.func [(.basic .int32)] false [(.basic .int32)]), recvPtr := true, recvName := "Int32", origin := "Int32.And" }, { name := "CompareAndSwap", id := "CompareAndSwap", index := [3], sig := (.func [(.basic .int32), (.basic .int32)] false [(.basic .bool)]), recvPtr := true, recvName := "Int32", origin := "Int32.CompareAndSwap" }, { name := "Load", id := "Load", index := [0], sig := (.func [] false [(.basic .int32)]), recvPtr := true, recvName := "Int32", origin := "Int32.Load" }, { name := "Or", id := "Or", index := [6], sig := (.func [(.basic .int32)] false [(.basic .int32)]), recvPtr := true, recvName := "Int32", origin := "Int32.Or" }, { name := "Store", id := "Store", index := [1], sig := (.func [(.basic .int32)] false []), recvPtr := true, recvName := "Int32", origin := "Int32.Store" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.basic .int32)] false [(.basic .int32)]), recvPtr := true, recvName := "Int32", origin := "Int32.Swap" }], pos := "type.go:74:6" }])
 
 def decl52 : Decl :=
   (.func {
@@ -252,7 +765,10 @@ def decl52 : Decl :=
   results := [{ name := "_", ty := (.basic .int32) }]
   body := (some [
 (.ret [(.call (.ident "LoadInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32))] false [(.basic .int32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 14) { ty := (.pointer (.named "sync/atomic" "Int32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value })] false { ty := (.basic .int32), mode := .value })])])
-  pos := "type.go:80:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Load atomically loads and returns the value stored in x."
+  pos := "type.go:80:17" })
 
 def decl53 : Decl :=
   (.func {
@@ -265,7 +781,10 @@ def decl53 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "StoreInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32)] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 15) { ty := (.pointer (.named "sync/atomic" "Int32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.ident "val" (.localVar false 16) { ty := (.basic .int32), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "type.go:83:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Store atomically stores val into x."
+  pos := "type.go:83:17" })
 
 def decl54 : Decl :=
   (.func {
@@ -278,7 +797,10 @@ def decl54 : Decl :=
   results := [{ name := "old", ty := (.basic .int32) }]
   body := (some [
 (.ret [(.call (.ident "SwapInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32)] false [(.basic .int32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 17) { ty := (.pointer (.named "sync/atomic" "Int32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.ident "new" (.localVar false 18) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .int32), mode := .value })])])
-  pos := "type.go:86:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Swap atomically stores new into x and returns the previous value."
+  pos := "type.go:86:17" })
 
 def decl55 : Decl :=
   (.func {
@@ -291,7 +813,10 @@ def decl55 : Decl :=
   results := [{ name := "swapped", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.ident "CompareAndSwapInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32), (.basic .int32)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 19) { ty := (.pointer (.named "sync/atomic" "Int32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.ident "old" (.localVar false 20) { ty := (.basic .int32), mode := .variable }), (.ident "new" (.localVar false 21) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "type.go:89:1" })
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndSwap executes the compare-and-swap operation for x."
+  pos := "type.go:89:17" })
 
 def decl56 : Decl :=
   (.func {
@@ -304,7 +829,10 @@ def decl56 : Decl :=
   results := [{ name := "new", ty := (.basic .int32) }]
   body := (some [
 (.ret [(.call (.ident "AddInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32)] false [(.basic .int32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 22) { ty := (.pointer (.named "sync/atomic" "Int32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.ident "delta" (.localVar false 23) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .int32), mode := .value })])])
-  pos := "type.go:94:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Add atomically adds delta to x and returns the new value."
+  pos := "type.go:94:17" })
 
 def decl57 : Decl :=
   (.func {
@@ -317,7 +845,10 @@ def decl57 : Decl :=
   results := [{ name := "old", ty := (.basic .int32) }]
   body := (some [
 (.ret [(.call (.ident "AndInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32)] false [(.basic .int32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 24) { ty := (.pointer (.named "sync/atomic" "Int32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.ident "mask" (.localVar false 25) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .int32), mode := .value })])])
-  pos := "type.go:98:1" })
+  localTypes := []
+  hasBody := true
+  doc := "And atomically performs a bitwise AND operation on x using the bitmask\nprovided as mask and returns the old value."
+  pos := "type.go:98:17" })
 
 def decl58 : Decl :=
   (.func {
@@ -330,10 +861,13 @@ def decl58 : Decl :=
   results := [{ name := "old", ty := (.basic .int32) }]
   body := (some [
 (.ret [(.call (.ident "OrInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32)] false [(.basic .int32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 26) { ty := (.pointer (.named "sync/atomic" "Int32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.ident "mask" (.localVar false 27) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .int32), mode := .value })])])
-  pos := "type.go:102:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Or atomically performs a bitwise OR operation on x using the bitmask\nprovided as mask and returns the old value."
+  pos := "type.go:102:17" })
 
 def decl59 : Decl :=
-  (.unsupported "type declaration" "type.go:107:1")
+  (.types [{ name := "Int64", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .int64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v int64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Add", id := "Add", index := [4], sig := (.func [(.basic .int64)] false [(.basic .int64)]), recvPtr := true, recvName := "Int64", origin := "Int64.Add" }, { name := "And", id := "And", index := [5], sig := (.func [(.basic .int64)] false [(.basic .int64)]), recvPtr := true, recvName := "Int64", origin := "Int64.And" }, { name := "CompareAndSwap", id := "CompareAndSwap", index := [3], sig := (.func [(.basic .int64), (.basic .int64)] false [(.basic .bool)]), recvPtr := true, recvName := "Int64", origin := "Int64.CompareAndSwap" }, { name := "Load", id := "Load", index := [0], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "Int64", origin := "Int64.Load" }, { name := "Or", id := "Or", index := [6], sig := (.func [(.basic .int64)] false [(.basic .int64)]), recvPtr := true, recvName := "Int64", origin := "Int64.Or" }, { name := "Store", id := "Store", index := [1], sig := (.func [(.basic .int64)] false []), recvPtr := true, recvName := "Int64", origin := "Int64.Store" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.basic .int64)] false [(.basic .int64)]), recvPtr := true, recvName := "Int64", origin := "Int64.Swap" }], pos := "type.go:107:6" }])
 
 def decl60 : Decl :=
   (.func {
@@ -346,7 +880,10 @@ def decl60 : Decl :=
   results := [{ name := "_", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.call (.ident "LoadInt64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int64))] false [(.basic .int64)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 28) { ty := (.pointer (.named "sync/atomic" "Int64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) { ty := (.pointer (.basic .int64)), mode := .value })] false { ty := (.basic .int64), mode := .value })])])
-  pos := "type.go:114:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Load atomically loads and returns the value stored in x."
+  pos := "type.go:114:17" })
 
 def decl61 : Decl :=
   (.func {
@@ -359,7 +896,10 @@ def decl61 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "StoreInt64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int64)), (.basic .int64)] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 29) { ty := (.pointer (.named "sync/atomic" "Int64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) { ty := (.pointer (.basic .int64)), mode := .value }), (.ident "val" (.localVar false 30) { ty := (.basic .int64), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "type.go:117:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Store atomically stores val into x."
+  pos := "type.go:117:17" })
 
 def decl62 : Decl :=
   (.func {
@@ -372,7 +912,10 @@ def decl62 : Decl :=
   results := [{ name := "old", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.call (.ident "SwapInt64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int64)), (.basic .int64)] false [(.basic .int64)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 31) { ty := (.pointer (.named "sync/atomic" "Int64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) { ty := (.pointer (.basic .int64)), mode := .value }), (.ident "new" (.localVar false 32) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .int64), mode := .value })])])
-  pos := "type.go:120:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Swap atomically stores new into x and returns the previous value."
+  pos := "type.go:120:17" })
 
 def decl63 : Decl :=
   (.func {
@@ -385,7 +928,10 @@ def decl63 : Decl :=
   results := [{ name := "swapped", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.ident "CompareAndSwapInt64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int64)), (.basic .int64), (.basic .int64)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 33) { ty := (.pointer (.named "sync/atomic" "Int64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) { ty := (.pointer (.basic .int64)), mode := .value }), (.ident "old" (.localVar false 34) { ty := (.basic .int64), mode := .variable }), (.ident "new" (.localVar false 35) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "type.go:123:1" })
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndSwap executes the compare-and-swap operation for x."
+  pos := "type.go:123:17" })
 
 def decl64 : Decl :=
   (.func {
@@ -398,7 +944,10 @@ def decl64 : Decl :=
   results := [{ name := "new", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.call (.ident "AddInt64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int64)), (.basic .int64)] false [(.basic .int64)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 36) { ty := (.pointer (.named "sync/atomic" "Int64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) { ty := (.pointer (.basic .int64)), mode := .value }), (.ident "delta" (.localVar false 37) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .int64), mode := .value })])])
-  pos := "type.go:128:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Add atomically adds delta to x and returns the new value."
+  pos := "type.go:128:17" })
 
 def decl65 : Decl :=
   (.func {
@@ -411,7 +960,10 @@ def decl65 : Decl :=
   results := [{ name := "old", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.call (.ident "AndInt64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int64)), (.basic .int64)] false [(.basic .int64)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 38) { ty := (.pointer (.named "sync/atomic" "Int64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) { ty := (.pointer (.basic .int64)), mode := .value }), (.ident "mask" (.localVar false 39) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .int64), mode := .value })])])
-  pos := "type.go:132:1" })
+  localTypes := []
+  hasBody := true
+  doc := "And atomically performs a bitwise AND operation on x using the bitmask\nprovided as mask and returns the old value."
+  pos := "type.go:132:17" })
 
 def decl66 : Decl :=
   (.func {
@@ -424,10 +976,13 @@ def decl66 : Decl :=
   results := [{ name := "old", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.call (.ident "OrInt64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int64)), (.basic .int64)] false [(.basic .int64)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 40) { ty := (.pointer (.named "sync/atomic" "Int64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Int64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) { ty := (.pointer (.basic .int64)), mode := .value }), (.ident "mask" (.localVar false 41) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .int64), mode := .value })])])
-  pos := "type.go:136:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Or atomically performs a bitwise OR operation on x using the bitmask\nprovided as mask and returns the old value."
+  pos := "type.go:136:17" })
 
 def decl67 : Decl :=
-  (.unsupported "type declaration" "type.go:141:1")
+  (.types [{ name := "Uint32", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Add", id := "Add", index := [4], sig := (.func [(.basic .uint32)] false [(.basic .uint32)]), recvPtr := true, recvName := "Uint32", origin := "Uint32.Add" }, { name := "And", id := "And", index := [5], sig := (.func [(.basic .uint32)] false [(.basic .uint32)]), recvPtr := true, recvName := "Uint32", origin := "Uint32.And" }, { name := "CompareAndSwap", id := "CompareAndSwap", index := [3], sig := (.func [(.basic .uint32), (.basic .uint32)] false [(.basic .bool)]), recvPtr := true, recvName := "Uint32", origin := "Uint32.CompareAndSwap" }, { name := "Load", id := "Load", index := [0], sig := (.func [] false [(.basic .uint32)]), recvPtr := true, recvName := "Uint32", origin := "Uint32.Load" }, { name := "Or", id := "Or", index := [6], sig := (.func [(.basic .uint32)] false [(.basic .uint32)]), recvPtr := true, recvName := "Uint32", origin := "Uint32.Or" }, { name := "Store", id := "Store", index := [1], sig := (.func [(.basic .uint32)] false []), recvPtr := true, recvName := "Uint32", origin := "Uint32.Store" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.basic .uint32)] false [(.basic .uint32)]), recvPtr := true, recvName := "Uint32", origin := "Uint32.Swap" }], pos := "type.go:141:6" }])
 
 def decl68 : Decl :=
   (.func {
@@ -440,7 +995,10 @@ def decl68 : Decl :=
   results := [{ name := "_", ty := (.basic .uint32) }]
   body := (some [
 (.ret [(.call (.ident "LoadUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32))] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 42) { ty := (.pointer (.named "sync/atomic" "Uint32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .uint32), mode := .value })])])
-  pos := "type.go:147:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Load atomically loads and returns the value stored in x."
+  pos := "type.go:147:18" })
 
 def decl69 : Decl :=
   (.func {
@@ -453,7 +1011,10 @@ def decl69 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "StoreUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32)] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 43) { ty := (.pointer (.named "sync/atomic" "Uint32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.ident "val" (.localVar false 44) { ty := (.basic .uint32), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "type.go:150:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Store atomically stores val into x."
+  pos := "type.go:150:18" })
 
 def decl70 : Decl :=
   (.func {
@@ -466,7 +1027,10 @@ def decl70 : Decl :=
   results := [{ name := "old", ty := (.basic .uint32) }]
   body := (some [
 (.ret [(.call (.ident "SwapUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32)] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 45) { ty := (.pointer (.named "sync/atomic" "Uint32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.ident "new" (.localVar false 46) { ty := (.basic .uint32), mode := .variable })] false { ty := (.basic .uint32), mode := .value })])])
-  pos := "type.go:153:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Swap atomically stores new into x and returns the previous value."
+  pos := "type.go:153:18" })
 
 def decl71 : Decl :=
   (.func {
@@ -479,7 +1043,10 @@ def decl71 : Decl :=
   results := [{ name := "swapped", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.ident "CompareAndSwapUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32), (.basic .uint32)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 47) { ty := (.pointer (.named "sync/atomic" "Uint32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.ident "old" (.localVar false 48) { ty := (.basic .uint32), mode := .variable }), (.ident "new" (.localVar false 49) { ty := (.basic .uint32), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "type.go:156:1" })
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndSwap executes the compare-and-swap operation for x."
+  pos := "type.go:156:18" })
 
 def decl72 : Decl :=
   (.func {
@@ -492,7 +1059,10 @@ def decl72 : Decl :=
   results := [{ name := "new", ty := (.basic .uint32) }]
   body := (some [
 (.ret [(.call (.ident "AddUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32)] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 50) { ty := (.pointer (.named "sync/atomic" "Uint32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.ident "delta" (.localVar false 51) { ty := (.basic .uint32), mode := .variable })] false { ty := (.basic .uint32), mode := .value })])])
-  pos := "type.go:161:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Add atomically adds delta to x and returns the new value."
+  pos := "type.go:161:18" })
 
 def decl73 : Decl :=
   (.func {
@@ -505,7 +1075,10 @@ def decl73 : Decl :=
   results := [{ name := "old", ty := (.basic .uint32) }]
   body := (some [
 (.ret [(.call (.ident "AndUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32)] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 52) { ty := (.pointer (.named "sync/atomic" "Uint32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.ident "mask" (.localVar false 53) { ty := (.basic .uint32), mode := .variable })] false { ty := (.basic .uint32), mode := .value })])])
-  pos := "type.go:165:1" })
+  localTypes := []
+  hasBody := true
+  doc := "And atomically performs a bitwise AND operation on x using the bitmask\nprovided as mask and returns the old value."
+  pos := "type.go:165:18" })
 
 def decl74 : Decl :=
   (.func {
@@ -518,10 +1091,13 @@ def decl74 : Decl :=
   results := [{ name := "old", ty := (.basic .uint32) }]
   body := (some [
 (.ret [(.call (.ident "OrUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32)] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 54) { ty := (.pointer (.named "sync/atomic" "Uint32" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint32" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.ident "mask" (.localVar false 55) { ty := (.basic .uint32), mode := .variable })] false { ty := (.basic .uint32), mode := .value })])])
-  pos := "type.go:169:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Or atomically performs a bitwise OR operation on x using the bitmask\nprovided as mask and returns the old value."
+  pos := "type.go:169:18" })
 
 def decl75 : Decl :=
-  (.unsupported "type declaration" "type.go:174:1")
+  (.types [{ name := "Uint64", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Add", id := "Add", index := [4], sig := (.func [(.basic .uint64)] false [(.basic .uint64)]), recvPtr := true, recvName := "Uint64", origin := "Uint64.Add" }, { name := "And", id := "And", index := [5], sig := (.func [(.basic .uint64)] false [(.basic .uint64)]), recvPtr := true, recvName := "Uint64", origin := "Uint64.And" }, { name := "CompareAndSwap", id := "CompareAndSwap", index := [3], sig := (.func [(.basic .uint64), (.basic .uint64)] false [(.basic .bool)]), recvPtr := true, recvName := "Uint64", origin := "Uint64.CompareAndSwap" }, { name := "Load", id := "Load", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := true, recvName := "Uint64", origin := "Uint64.Load" }, { name := "Or", id := "Or", index := [6], sig := (.func [(.basic .uint64)] false [(.basic .uint64)]), recvPtr := true, recvName := "Uint64", origin := "Uint64.Or" }, { name := "Store", id := "Store", index := [1], sig := (.func [(.basic .uint64)] false []), recvPtr := true, recvName := "Uint64", origin := "Uint64.Store" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.basic .uint64)] false [(.basic .uint64)]), recvPtr := true, recvName := "Uint64", origin := "Uint64.Swap" }], pos := "type.go:174:6" }])
 
 def decl76 : Decl :=
   (.func {
@@ -534,7 +1110,10 @@ def decl76 : Decl :=
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.call (.ident "LoadUint64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint64))] false [(.basic .uint64)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 56) { ty := (.pointer (.named "sync/atomic" "Uint64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value })] false { ty := (.basic .uint64), mode := .value })])])
-  pos := "type.go:181:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Load atomically loads and returns the value stored in x."
+  pos := "type.go:181:18" })
 
 def decl77 : Decl :=
   (.func {
@@ -547,7 +1126,10 @@ def decl77 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "StoreUint64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint64)), (.basic .uint64)] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 57) { ty := (.pointer (.named "sync/atomic" "Uint64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value }), (.ident "val" (.localVar false 58) { ty := (.basic .uint64), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "type.go:184:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Store atomically stores val into x."
+  pos := "type.go:184:18" })
 
 def decl78 : Decl :=
   (.func {
@@ -560,7 +1142,10 @@ def decl78 : Decl :=
   results := [{ name := "old", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.call (.ident "SwapUint64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint64)), (.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 59) { ty := (.pointer (.named "sync/atomic" "Uint64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value }), (.ident "new" (.localVar false 60) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })])])
-  pos := "type.go:187:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Swap atomically stores new into x and returns the previous value."
+  pos := "type.go:187:18" })
 
 def decl79 : Decl :=
   (.func {
@@ -573,7 +1158,10 @@ def decl79 : Decl :=
   results := [{ name := "swapped", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.ident "CompareAndSwapUint64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint64)), (.basic .uint64), (.basic .uint64)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 61) { ty := (.pointer (.named "sync/atomic" "Uint64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value }), (.ident "old" (.localVar false 62) { ty := (.basic .uint64), mode := .variable }), (.ident "new" (.localVar false 63) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "type.go:190:1" })
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndSwap executes the compare-and-swap operation for x."
+  pos := "type.go:190:18" })
 
 def decl80 : Decl :=
   (.func {
@@ -586,7 +1174,10 @@ def decl80 : Decl :=
   results := [{ name := "new", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.call (.ident "AddUint64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint64)), (.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 64) { ty := (.pointer (.named "sync/atomic" "Uint64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value }), (.ident "delta" (.localVar false 65) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })])])
-  pos := "type.go:195:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Add atomically adds delta to x and returns the new value."
+  pos := "type.go:195:18" })
 
 def decl81 : Decl :=
   (.func {
@@ -599,7 +1190,10 @@ def decl81 : Decl :=
   results := [{ name := "old", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.call (.ident "AndUint64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint64)), (.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 66) { ty := (.pointer (.named "sync/atomic" "Uint64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value }), (.ident "mask" (.localVar false 67) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })])])
-  pos := "type.go:199:1" })
+  localTypes := []
+  hasBody := true
+  doc := "And atomically performs a bitwise AND operation on x using the bitmask\nprovided as mask and returns the old value."
+  pos := "type.go:199:18" })
 
 def decl82 : Decl :=
   (.func {
@@ -612,81 +1206,271 @@ def decl82 : Decl :=
   results := [{ name := "old", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.call (.ident "OrUint64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint64)), (.basic .uint64)] false [(.basic .uint64)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "x" (.localVar false 68) { ty := (.pointer (.named "sync/atomic" "Uint64" [])), mode := .variable }) "v" { kind := .fieldVal, recv := (.pointer (.named "sync/atomic" "Uint64" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value }), (.ident "mask" (.localVar false 69) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })])])
-  pos := "type.go:203:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Or atomically performs a bitwise OR operation on x using the bitmask\nprovided as mask and returns the old value."
+  pos := "type.go:203:18" })
 
 def decl83 : Decl :=
-  (.unsupported "type declaration" "type.go:208:1")
+  (.types [{ name := "Uintptr", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uintptr) false "")] "struct{_ sync/atomic.noCopy; v uintptr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Add", id := "Add", index := [4], sig := (.func [(.basic .uintptr)] false [(.basic .uintptr)]), recvPtr := true, recvName := "Uintptr", origin := "Uintptr.Add" }, { name := "And", id := "And", index := [5], sig := (.func [(.basic .uintptr)] false [(.basic .uintptr)]), recvPtr := true, recvName := "Uintptr", origin := "Uintptr.And" }, { name := "CompareAndSwap", id := "CompareAndSwap", index := [3], sig := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.basic .bool)]), recvPtr := true, recvName := "Uintptr", origin := "Uintptr.CompareAndSwap" }, { name := "Load", id := "Load", index := [0], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "Uintptr", origin := "Uintptr.Load" }, { name := "Or", id := "Or", index := [6], sig := (.func [(.basic .uintptr)] false [(.basic .uintptr)]), recvPtr := true, recvName := "Uintptr", origin := "Uintptr.Or" }, { name := "Store", id := "Store", index := [1], sig := (.func [(.basic .uintptr)] false []), recvPtr := true, recvName := "Uintptr", origin := "Uintptr.Store" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.basic .uintptr)] false [(.basic .uintptr)]), recvPtr := true, recvName := "Uintptr", origin := "Uintptr.Swap" }], pos := "type.go:208:6" }])
 
 def decl84 : Decl :=
-  (.unsupported "not translated (goose config): Load" "type.go:214:1")
+  (.func {
+  name := "Load"
+  recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Uintptr" [])), typeName := "Uintptr" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Load atomically loads and returns the value stored in x."
+  pos := "type.go:214:19" })
 
 def decl85 : Decl :=
-  (.unsupported "not translated (goose config): Store" "type.go:217:1")
+  (.func {
+  name := "Store"
+  recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Uintptr" [])), typeName := "Uintptr" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "val", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Store atomically stores val into x."
+  pos := "type.go:217:19" })
 
 def decl86 : Decl :=
-  (.unsupported "not translated (goose config): Swap" "type.go:220:1")
+  (.func {
+  name := "Swap"
+  recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Uintptr" [])), typeName := "Uintptr" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "new", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Swap atomically stores new into x and returns the previous value."
+  pos := "type.go:220:19" })
 
 def decl87 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndSwap" "type.go:223:1")
+  (.func {
+  name := "CompareAndSwap"
+  recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Uintptr" [])), typeName := "Uintptr" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "old", ty := (.basic .uintptr) }, { name := "new", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "swapped", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndSwap executes the compare-and-swap operation for x."
+  pos := "type.go:223:19" })
 
 def decl88 : Decl :=
-  (.unsupported "not translated (goose config): Add" "type.go:228:1")
+  (.func {
+  name := "Add"
+  recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Uintptr" [])), typeName := "Uintptr" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "delta", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "new", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Add atomically adds delta to x and returns the new value."
+  pos := "type.go:228:19" })
 
 def decl89 : Decl :=
-  (.unsupported "not translated (goose config): And" "type.go:232:1")
+  (.func {
+  name := "And"
+  recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Uintptr" [])), typeName := "Uintptr" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "mask", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "And atomically performs a bitwise AND operation on x using the bitmask\nprovided as mask and returns the old value."
+  pos := "type.go:232:19" })
 
 def decl90 : Decl :=
-  (.unsupported "not translated (goose config): Or" "type.go:236:1")
+  (.func {
+  name := "Or"
+  recv := (some { name := "x", ty := (.pointer (.named "sync/atomic" "Uintptr" [])), typeName := "Uintptr" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "mask", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "old", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Or atomically performs a bitwise OR operation on x using the bitmask\nprovided as mask and returns the old value."
+  pos := "type.go:236:19" })
 
 def decl91 : Decl :=
-  (.unsupported "type declaration" "type.go:245:1")
+  (.types [{ name := "noCopy", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Lock", id := "Lock", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "noCopy", origin := "noCopy.Lock" }, { name := "Unlock", id := "Unlock", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "noCopy", origin := "noCopy.Unlock" }], pos := "type.go:245:6" }])
 
 def decl92 : Decl :=
-  (.unsupported "not translated (goose config): Lock" "type.go:248:1")
+  (.func {
+  name := "Lock"
+  recv := (some { name := "_", ty := (.pointer (.named "sync/atomic" "noCopy" [])), typeName := "noCopy" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Lock is a no-op used by -copylocks checker from `go vet`."
+  pos := "type.go:248:16" })
 
 def decl93 : Decl :=
-  (.unsupported "not translated (goose config): Unlock" "type.go:249:1")
+  (.func {
+  name := "Unlock"
+  recv := (some { name := "_", ty := (.pointer (.named "sync/atomic" "noCopy" [])), typeName := "noCopy" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:249:16" })
 
 def decl94 : Decl :=
-  (.unsupported "type declaration" "type.go:254:1")
+  (.types [{ name := "align64", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "type.go:254:6" }])
 
 def decl95 : Decl :=
-  (.unsupported "type declaration" "value.go:16:1")
+  (.types [{ name := "Value", isAlias := false, typeParams := [], defn := (.struct [(.mk "v" (.alias "" "any" [] (.interface [] [])) false "")] "struct{v any}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "CompareAndSwap", id := "CompareAndSwap", index := [3], sig := (.func [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]), recvPtr := true, recvName := "Value", origin := "Value.CompareAndSwap" }, { name := "Load", id := "Load", index := [0], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "Value", origin := "Value.Load" }, { name := "Store", id := "Store", index := [1], sig := (.func [(.alias "" "any" [] (.interface [] []))] false []), recvPtr := true, recvName := "Value", origin := "Value.Store" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.alias "" "any" [] (.interface [] []))] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "Value", origin := "Value.Swap" }], pos := "value.go:16:6" }])
 
 def decl96 : Decl :=
-  (.unsupported "type declaration" "value.go:21:1")
+  (.types [{ name := "efaceWords", isAlias := false, typeParams := [], defn := (.struct [(.mk "typ" (.basic .unsafePointer) false ""), (.mk "data" (.basic .unsafePointer) false "")] "struct{typ unsafe.Pointer; data unsafe.Pointer}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "value.go:21:6" }])
 
 def decl97 : Decl :=
-  (.unsupported "not translated (goose config): Load" "value.go:28:1")
+  (.func {
+  name := "Load"
+  recv := (some { name := "v", ty := (.pointer (.named "sync/atomic" "Value" [])), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "val", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Load returns the value set by the most recent Store.\nIt returns nil if there has been no call to Store for this Value."
+  pos := "value.go:28:17" })
 
 def decl98 : Decl :=
-  (.unsupported "var declaration" "value.go:42:1")
+  (.vars [{ names := [{ name := "firstStoreInProgress", ty := (.alias "" "byte" [] (.basic .uint8)), blankName := "_@value.go:42" }], hasValues := false, source := "var firstStoreInProgress byte", declaresTypes := false }])
 
 def decl99 : Decl :=
-  (.unsupported "not translated (goose config): Store" "value.go:47:1")
+  (.func {
+  name := "Store"
+  recv := (some { name := "v", ty := (.pointer (.named "sync/atomic" "Value" [])), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "val", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Store sets the value of the [Value] v to val.\nAll calls to Store for a given Value must use values of the same concrete type.\nStore of an inconsistent type panics, as does Store(nil)."
+  pos := "value.go:47:17" })
 
 def decl100 : Decl :=
-  (.unsupported "not translated (goose config): Swap" "value.go:90:1")
+  (.func {
+  name := "Swap"
+  recv := (some { name := "v", ty := (.pointer (.named "sync/atomic" "Value" [])), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "new", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "old", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Swap stores new into Value and returns the previous value. It returns nil if\nthe Value is empty.\n\nAll calls to Swap for a given Value must use values of the same concrete\ntype. Swap of an inconsistent type panics, as does Swap(nil)."
+  pos := "value.go:90:17" })
 
 def decl101 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndSwap" "value.go:134:1")
+  (.func {
+  name := "CompareAndSwap"
+  recv := (some { name := "v", ty := (.pointer (.named "sync/atomic" "Value" [])), typeName := "Value" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "old", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "new", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "swapped", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndSwap executes the compare-and-swap operation for the [Value].\n\nAll calls to CompareAndSwap for a given Value must use values of the same\nconcrete type. CompareAndSwap of an inconsistent type panics, as does\nCompareAndSwap(old, nil)."
+  pos := "value.go:134:17" })
 
 def decl102 : Decl :=
-  (.unsupported "not translated (goose config): runtime_procPin" "value.go:191:1")
+  (.func {
+  name := "runtime_procPin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Disable/enable preemption, implemented in runtime."
+  pos := "value.go:191:6" })
 
 def decl103 : Decl :=
-  (.unsupported "not translated (goose config): runtime_procUnpin" "value.go:192:1")
+  (.func {
+  name := "runtime_procUnpin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "value.go:192:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")]) },
-  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")]) },
-  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")]) },
-  { pkg := "sync/atomic", name := "Int64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .int64) false "")]) },
-  { pkg := "sync/atomic", name := "Uint32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")]) },
-  { pkg := "sync/atomic", name := "Uint64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")]) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct []) },
-  { pkg := "sync/atomic", name := "align64", typeParams := [], underlying := (.struct []) }]
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
+  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")] "struct{_ sync/atomic.noCopy; v int32}") },
+  { pkg := "sync/atomic", name := "align64", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync/atomic", name := "Int64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .int64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v int64}") },
+  { pkg := "sync/atomic", name := "Uint32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "sync/atomic", name := "Uint64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v uint64}") },
+  { pkg := "sync/atomic", name := "Uintptr", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uintptr) false "")] "struct{_ sync/atomic.noCopy; v uintptr}") },
+  { pkg := "sync/atomic", name := "Value", typeParams := [], underlying := (.struct [(.mk "v" (.alias "" "any" [] (.interface [] [])) false "")] "struct{v any}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "_", ty := (.pointer (.named "sync/atomic" "Pointer" [(.basic .int)])), blankName := "_@type.go:42" }], rhs := (.unary .addr (.compositeLit true [] { ty := (.named "sync/atomic" "Pointer" [(.basic .int)]), mode := .value }) { ty := (.pointer (.named "sync/atomic" "Pointer" [(.basic .int)])), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["Int64*", "Uint64*", "Int32*", "Uint32*", "Bool*", "b32", "align64", "efaceWords", "noCopy", "Pointer", "Pointer*", "!Pointer.Load", "!Pointer.Swap", "_", "Value"], imports := ["!*"], trusted := ["LoadUint64", "StoreUint64", "SwapUint64", "AddUint64", "CompareAndSwapUint64", "LoadInt64", "StoreInt64", "SwapInt64", "AddInt64", "CompareAndSwapInt64", "LoadUint32", "StoreUint32", "SwapUint32", "AddUint32", "CompareAndSwapUint32", "LoadInt32", "StoreInt32", "SwapInt32", "AddInt32", "CompareAndSwapInt32", "LoadPointer", "StorePointer", "SwapPointer", "CompareAndSwapPointer", "Value.*", "Pointer.Load", "Pointer.Swap"], skip := [], extraTranslated := ["Uintptr"], bootstrap := none }
 
 def pkg : Package where
   path := "sync/atomic"
@@ -694,5 +1478,8 @@ def pkg : Package where
   imports := [{ path := "unsafe", name := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.sync.atomic

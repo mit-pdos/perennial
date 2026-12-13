@@ -27,7 +27,10 @@ def decl0 : Decl :=
 (.range (some (.ident "k" (.localVar true 0) { ty := (.typeParam "K" 1), mode := .novalue })) (some (.ident "v" (.localVar true 1) { ty := (.typeParam "V" 2), mode := .novalue })) true (.ident "m" (.localVar false 2) { ty := (.typeParam "Map" 0), mode := .variable }) [
 (.ifS none (.unary .not (.call (.ident "yield" (.localVar false 3) { ty := (.func [(.typeParam "K" 1), (.typeParam "V" 2)] false [(.basic .bool)]), mode := .variable }) [(.ident "k" (.localVar false 0) { ty := (.typeParam "K" 1), mode := .variable }), (.ident "v" (.localVar false 1) { ty := (.typeParam "V" 2), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none)])] { ty := (.func [(.func [(.typeParam "K" 1), (.typeParam "V" 2)] false [(.basic .bool)])] false []), mode := .value })])])
-  pos := "iter.go:12:1" })
+  localTypes := []
+  hasBody := true
+  doc := "All returns an iterator over key-value pairs from m.\nThe iteration order is not specified and is not guaranteed\nto be the same from one call to the next."
+  pos := "iter.go:12:6" })
 
 def decl1 : Decl :=
   (.func {
@@ -43,7 +46,10 @@ def decl1 : Decl :=
 (.range (some (.ident "k" (.localVar true 4) { ty := (.typeParam "K" 1), mode := .novalue })) none true (.ident "m" (.localVar false 5) { ty := (.typeParam "Map" 0), mode := .variable }) [
 (.ifS none (.unary .not (.call (.ident "yield" (.localVar false 6) { ty := (.func [(.typeParam "K" 1)] false [(.basic .bool)]), mode := .variable }) [(.ident "k" (.localVar false 4) { ty := (.typeParam "K" 1), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none)])] { ty := (.func [(.func [(.typeParam "K" 1)] false [(.basic .bool)])] false []), mode := .value })])])
-  pos := "iter.go:25:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Keys returns an iterator over keys in m.\nThe iteration order is not specified and is not guaranteed\nto be the same from one call to the next."
+  pos := "iter.go:25:6" })
 
 def decl2 : Decl :=
   (.func {
@@ -59,7 +65,10 @@ def decl2 : Decl :=
 (.range (some (.ident "_" (.localVar true 7) { ty := (.typeParam "K" 1), mode := .novalue })) (some (.ident "v" (.localVar true 8) { ty := (.typeParam "V" 2), mode := .novalue })) true (.ident "m" (.localVar false 9) { ty := (.typeParam "Map" 0), mode := .variable }) [
 (.ifS none (.unary .not (.call (.ident "yield" (.localVar false 10) { ty := (.func [(.typeParam "V" 2)] false [(.basic .bool)]), mode := .variable }) [(.ident "v" (.localVar false 8) { ty := (.typeParam "V" 2), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none)])] { ty := (.func [(.func [(.typeParam "V" 2)] false [(.basic .bool)])] false []), mode := .value })])])
-  pos := "iter.go:38:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Values returns an iterator over values in m.\nThe iteration order is not specified and is not guaranteed\nto be the same from one call to the next."
+  pos := "iter.go:38:6" })
 
 def decl3 : Decl :=
   (.func {
@@ -73,7 +82,10 @@ def decl3 : Decl :=
   body := (some [
 (.range (some (.ident "k" (.localVar true 11) { ty := (.typeParam "K" 1), mode := .novalue })) (some (.ident "v" (.localVar true 12) { ty := (.typeParam "V" 2), mode := .novalue })) true (.ident "seq" (.localVar false 13) { ty := (.named "iter" "Seq2" [(.typeParam "K" 1), (.typeParam "V" 2)]), mode := .variable }) [
 (.assign [(.index (.ident "m" (.localVar false 14) { ty := (.typeParam "Map" 0), mode := .variable }) (.ident "k" (.localVar false 11) { ty := (.typeParam "K" 1), mode := .variable }) { ty := (.typeParam "V" 2), mode := .mapindex })] [(.ident "v" (.localVar false 12) { ty := (.typeParam "V" 2), mode := .variable })])])])
-  pos := "iter.go:50:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Insert adds the key-value pairs from seq to m.\nIf a key in seq already exists in m, its value will be overwritten."
+  pos := "iter.go:50:6" })
 
 def decl4 : Decl :=
   (.func {
@@ -88,7 +100,10 @@ def decl4 : Decl :=
 (.define [(.ident "m" (.localVar true 15) { ty := (.map (.typeParam "K" 0) (.typeParam "V" 1)), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.map (.typeParam "K" 0) (.typeParam "V" 1))] false [(.map (.typeParam "K" 0) (.typeParam "V" 1))]), mode := .builtin }) [(.typeExpr { ty := (.map (.typeParam "K" 0) (.typeParam "V" 1)), mode := .typexpr })] false { ty := (.map (.typeParam "K" 0) (.typeParam "V" 1)), mode := .value })]),
 (.expr (.call (.ident "Insert" (.func "maps" [(.map (.typeParam "K" 0) (.typeParam "V" 1)), (.typeParam "K" 0), (.typeParam "V" 1)]) { ty := (.func [(.map (.typeParam "K" 0) (.typeParam "V" 1)), (.named "iter" "Seq2" [(.typeParam "K" 0), (.typeParam "V" 1)])] false []), mode := .value }) [(.ident "m" (.localVar false 15) { ty := (.map (.typeParam "K" 0) (.typeParam "V" 1)), mode := .variable }), (.ident "seq" (.localVar false 16) { ty := (.named "iter" "Seq2" [(.typeParam "K" 0), (.typeParam "V" 1)]), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "m" (.localVar false 15) { ty := (.map (.typeParam "K" 0) (.typeParam "V" 1)), mode := .variable })])])
-  pos := "iter.go:58:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Collect collects key-value pairs from seq into a new map\nand returns it."
+  pos := "iter.go:58:6" })
 
 def decl5 : Decl :=
   (.func {
@@ -106,7 +121,10 @@ def decl5 : Decl :=
 (.ifS (some (.define [(.ident "v2" (.localVar true 21) { ty := (.typeParam "V" 3), mode := .novalue }), (.ident "ok" (.localVar true 22) { ty := (.basic .bool), mode := .novalue })] [(.index (.ident "m2" (.localVar false 18) { ty := (.typeParam "M2" 1), mode := .variable }) (.ident "k" (.localVar false 19) { ty := (.typeParam "K" 2), mode := .variable }) { ty := (.tuple [(.typeParam "V" 3), (.basic .bool)]), mode := .mapindex })])) (.binary .lor (.unary .not (.ident "ok" (.localVar false 22) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) (.binary .neq (.ident "v1" (.localVar false 20) { ty := (.typeParam "V" 3), mode := .variable }) (.ident "v2" (.localVar false 21) { ty := (.typeParam "V" 3), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none)]),
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
-  pos := "maps.go:17:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Equal reports whether two maps contain the same key/value pairs.\nValues are compared using ==."
+  pos := "maps.go:17:6" })
 
 def decl6 : Decl :=
   (.func {
@@ -124,10 +142,25 @@ def decl6 : Decl :=
 (.ifS (some (.define [(.ident "v2" (.localVar true 27) { ty := (.typeParam "V2" 4), mode := .novalue }), (.ident "ok" (.localVar true 28) { ty := (.basic .bool), mode := .novalue })] [(.index (.ident "m2" (.localVar false 24) { ty := (.typeParam "M2" 1), mode := .variable }) (.ident "k" (.localVar false 25) { ty := (.typeParam "K" 2), mode := .variable }) { ty := (.tuple [(.typeParam "V2" 4), (.basic .bool)]), mode := .mapindex })])) (.binary .lor (.unary .not (.ident "ok" (.localVar false 28) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) (.unary .not (.call (.ident "eq" (.localVar false 29) { ty := (.func [(.typeParam "V1" 3), (.typeParam "V2" 4)] false [(.basic .bool)]), mode := .variable }) [(.ident "v1" (.localVar false 26) { ty := (.typeParam "V1" 3), mode := .variable }), (.ident "v2" (.localVar false 27) { ty := (.typeParam "V2" 4), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none)]),
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
-  pos := "maps.go:31:1" })
+  localTypes := []
+  hasBody := true
+  doc := "EqualFunc is like Equal, but compares values using eq.\nKeys are still compared with ==."
+  pos := "maps.go:31:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): clone" "maps.go:46:1")
+  (.func {
+  name := "clone"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "m", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "clone is implemented in the runtime package."
+  pos := "maps.go:46:6" })
 
 def decl8 : Decl :=
   (.func {
@@ -141,8 +174,11 @@ def decl8 : Decl :=
   body := (some [
 (.ifS none (.binary .eql (.ident "m" (.localVar false 30) { ty := (.typeParam "M" 0), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
-(.ret [(.typeAssert (.call (.ident "clone" (.func "maps" []) { ty := (.func [(.interface [] [])] false [(.interface [] [])]), mode := .value }) [(.ident "m" (.localVar false 30) { ty := (.typeParam "M" 0), mode := .variable })] false { ty := (.interface [] []), mode := .value }) (.typeParam "M" 0) { ty := (.typeParam "M" 0), mode := .commaok })])])
-  pos := "maps.go:50:1" })
+(.ret [(.typeAssert (.call (.ident "clone" (.func "maps" []) { ty := (.func [(.alias "" "any" [] (.interface [] []))] false [(.alias "" "any" [] (.interface [] []))]), mode := .value }) [(.ident "m" (.localVar false 30) { ty := (.typeParam "M" 0), mode := .variable })] false { ty := (.alias "" "any" [] (.interface [] [])), mode := .value }) (.typeParam "M" 0) { ty := (.typeParam "M" 0), mode := .commaok })])])
+  localTypes := []
+  hasBody := true
+  doc := "Clone returns a copy of m.  This is a shallow clone:\nthe new keys and values are set using ordinary assignment."
+  pos := "maps.go:50:6" })
 
 def decl9 : Decl :=
   (.func {
@@ -156,7 +192,10 @@ def decl9 : Decl :=
   body := (some [
 (.range (some (.ident "k" (.localVar true 31) { ty := (.typeParam "K" 2), mode := .novalue })) (some (.ident "v" (.localVar true 32) { ty := (.typeParam "V" 3), mode := .novalue })) true (.ident "src" (.localVar false 33) { ty := (.typeParam "M2" 1), mode := .variable }) [
 (.assign [(.index (.ident "dst" (.localVar false 34) { ty := (.typeParam "M1" 0), mode := .variable }) (.ident "k" (.localVar false 31) { ty := (.typeParam "K" 2), mode := .variable }) { ty := (.typeParam "V" 3), mode := .mapindex })] [(.ident "v" (.localVar false 32) { ty := (.typeParam "V" 3), mode := .variable })])])])
-  pos := "maps.go:62:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Copy copies all key/value pairs in src adding them to dst.\nWhen a key in src is already present in dst,\nthe value in dst will be overwritten by the value associated\nwith the key in src."
+  pos := "maps.go:62:6" })
 
 def decl10 : Decl :=
   (.func {
@@ -171,12 +210,20 @@ def decl10 : Decl :=
 (.range (some (.ident "k" (.localVar true 35) { ty := (.typeParam "K" 1), mode := .novalue })) (some (.ident "v" (.localVar true 36) { ty := (.typeParam "V" 2), mode := .novalue })) true (.ident "m" (.localVar false 37) { ty := (.typeParam "M" 0), mode := .variable }) [
 (.ifS none (.call (.ident "del" (.localVar false 38) { ty := (.func [(.typeParam "K" 1), (.typeParam "V" 2)] false [(.basic .bool)]), mode := .variable }) [(.ident "k" (.localVar false 35) { ty := (.typeParam "K" 1), mode := .variable }), (.ident "v" (.localVar false 36) { ty := (.typeParam "V" 2), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.ident "delete" (.builtin "delete") { ty := (.func [(.typeParam "M" 0), (.typeParam "K" 1)] false []), mode := .builtin }) [(.ident "m" (.localVar false 37) { ty := (.typeParam "M" 0), mode := .variable }), (.ident "k" (.localVar false 35) { ty := (.typeParam "K" 1), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)])])
-  pos := "maps.go:69:1" })
+  localTypes := []
+  hasBody := true
+  doc := "DeleteFunc deletes any key/value pairs from m for which del returns true."
+  pos := "maps.go:69:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "iter", name := "Seq2", typeParams := ["K", "V"], underlying := (.func [(.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)])] false []) },
   { pkg := "iter", name := "Seq", typeParams := ["V"], underlying := (.func [(.func [(.typeParam "V" 0)] false [(.basic .bool)])] false []) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["*", "!clone"], imports := ["!*", "iter"], trusted := ["clone"], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "maps"
@@ -184,5 +231,8 @@ def pkg : Package where
   imports := [{ path := "iter", name := "iter" }, { path := "unsafe", name := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.maps

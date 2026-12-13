@@ -23,25 +23,52 @@ def decl0 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.expr (.call (.fieldSel (.fieldSel (.ident "panicOnExit0" (.pkgVar "internal/testlog") { ty := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")]), mode := .variable }) "mu" { kind := .fieldVal, recv := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.dfr (.call (.fieldSel (.fieldSel (.ident "panicOnExit0" (.pkgVar "internal/testlog") { ty := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")]), mode := .variable }) "mu" { kind := .fieldVal, recv := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.ret [(.fieldSel (.ident "panicOnExit0" (.pkgVar "internal/testlog") { ty := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")]), mode := .variable }) "val" { kind := .fieldVal, recv := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable })])])
-  pos := "exit.go:17:1" })
+(.expr (.call (.fieldSel (.fieldSel (.ident "panicOnExit0" (.pkgVar "internal/testlog") { ty := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")] "struct{mu sync.Mutex; val bool}"), mode := .variable }) "mu" { kind := .fieldVal, recv := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")] "struct{mu sync.Mutex; val bool}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.dfr (.call (.fieldSel (.fieldSel (.ident "panicOnExit0" (.pkgVar "internal/testlog") { ty := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")] "struct{mu sync.Mutex; val bool}"), mode := .variable }) "mu" { kind := .fieldVal, recv := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")] "struct{mu sync.Mutex; val bool}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.ret [(.fieldSel (.ident "panicOnExit0" (.pkgVar "internal/testlog") { ty := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")] "struct{mu sync.Mutex; val bool}"), mode := .variable }) "val" { kind := .fieldVal, recv := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")] "struct{mu sync.Mutex; val bool}"), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := "PanicOnExit0 reports whether to panic on a call to os.Exit(0).\nThis is in the testlog package because, like other definitions in\npackage testlog, it is a hook between the testing package and the\nos package. This is used to ensure that an early call to os.Exit(0)\ndoes not cause a test to pass."
+  pos := "exit.go:17:6" })
 
 def decl1 : Decl :=
-  (.unsupported "var declaration" "exit.go:26:1")
+  (.vars [{ names := [{ name := "panicOnExit0", ty := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "val" (.basic .bool) false "")] "struct{mu sync.Mutex; val bool}"), blankName := "_@exit.go:26" }], hasValues := false, source := "var panicOnExit0 struct { mu sync.Mutex val bool }", declaresTypes := false }])
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): SetPanicOnExit0" "exit.go:41:1")
+  (.func {
+  name := "SetPanicOnExit0"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.basic .bool) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetPanicOnExit0 sets panicOnExit0 to v.\n\nSetPanicOnExit0 should be an internal detail,\nbut alternate implementations of go test in other\nbuild systems may need to access it using linkname.\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "exit.go:41:6" })
 
 def decl3 : Decl :=
-  (.unsupported "type declaration" "log.go:16:1")
+  (.types [{ name := "Interface", isAlias := false, typeParams := [], defn := (.interface [(.mk "Chdir" "" (.func [(.basic .string)] false [])), (.mk "Getenv" "" (.func [(.basic .string)] false [])), (.mk "Open" "" (.func [(.basic .string)] false [])), (.mk "Stat" "" (.func [(.basic .string)] false []))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Chdir", id := "Chdir", index := [0], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Chdir" }, { name := "Getenv", id := "Getenv", index := [1], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Getenv" }, { name := "Open", id := "Open", index := [2], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Open" }, { name := "Stat", id := "Stat", index := [3], sig := (.func [(.basic .string)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Stat" }], ptrMethodSet := [], pos := "log.go:16:6" }])
 
 def decl4 : Decl :=
-  (.unsupported "var declaration" "log.go:29:1")
+  (.vars [{ names := [{ name := "logger", ty := (.named "sync/atomic" "Pointer" [(.named "internal/testlog" "Interface" [])]), blankName := "_@log.go:29" }], hasValues := false, source := "var logger atomic.Pointer[Interface]", declaresTypes := false }])
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): SetLogger" "log.go:33:1")
+  (.func {
+  name := "SetLogger"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "impl", ty := (.named "internal/testlog" "Interface" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetLogger sets the test logger implementation for the current process.\nIt must be called only once, at process startup."
+  pos := "log.go:33:6" })
 
 def decl6 : Decl :=
   (.func {
@@ -57,7 +84,10 @@ def decl6 : Decl :=
 (.ifS none (.binary .eql (.ident "impl" (.localVar false 0) { ty := (.pointer (.named "internal/testlog" "Interface" [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
 (.ret [(.star (.ident "impl" (.localVar false 0) { ty := (.pointer (.named "internal/testlog" "Interface" [])), mode := .variable }) { ty := (.named "internal/testlog" "Interface" []), mode := .variable })])])
-  pos := "log.go:41:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Logger returns the current test logger implementation.\nIt returns nil if there is no logger."
+  pos := "log.go:41:6" })
 
 def decl7 : Decl :=
   (.func {
@@ -71,22 +101,54 @@ def decl7 : Decl :=
   body := (some [
 (.ifS (some (.define [(.ident "log" (.localVar true 1) { ty := (.named "internal/testlog" "Interface" []), mode := .novalue })] [(.call (.ident "Logger" (.func "internal/testlog" []) { ty := (.func [] false [(.named "internal/testlog" "Interface" [])]), mode := .value }) [] false { ty := (.named "internal/testlog" "Interface" []), mode := .value })])) (.binary .neq (.ident "log" (.localVar false 1) { ty := (.named "internal/testlog" "Interface" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.fieldSel (.ident "log" (.localVar false 1) { ty := (.named "internal/testlog" "Interface" []), mode := .variable }) "Getenv" { kind := .methodVal, recv := (.named "internal/testlog" "Interface" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .string)] false []), mode := .value }) [(.ident "name" (.localVar false 2) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "log.go:50:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Getenv calls Logger().Getenv, if a logger has been set."
+  pos := "log.go:50:6" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): Open" "log.go:57:1")
+  (.func {
+  name := "Open"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Open calls Logger().Open, if a logger has been set."
+  pos := "log.go:57:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): Stat" "log.go:64:1")
+  (.func {
+  name := "Stat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Stat calls Logger().Stat, if a logger has been set."
+  pos := "log.go:64:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")]) },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
   { pkg := "internal/testlog", name := "Interface", typeParams := [], underlying := (.interface [(.mk "Chdir" "" (.func [(.basic .string)] false [])), (.mk "Getenv" "" (.func [(.basic .string)] false [])), (.mk "Open" "" (.func [(.basic .string)] false [])), (.mk "Stat" "" (.func [(.basic .string)] false []))] []) },
-  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")]) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) },
-  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) },
-  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct []) }]
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*", "PanicOnExit0", "panicOnExit0", "Getenv", "Logger", "logger", "Interface"], imports := ["!*", "sync", "sync/atomic"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "internal/testlog"
@@ -94,5 +156,8 @@ def pkg : Package where
   imports := [{ path := "sync", name := "sync" }, { path := "unsafe", name := "unsafe" }, { path := "sync/atomic", name := "atomic" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.internal.testlog

@@ -14,31 +14,87 @@ namespace Perennial.GoSource.iter
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "iter.go:223:1")
+  (.types [{ name := "Seq", isAlias := false, typeParams := ["V"], defn := (.func [(.func [(.typeParam "V" 0)] false [(.basic .bool)])] false []), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "iter.go:223:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "type declaration" "iter.go:229:1")
+  (.types [{ name := "Seq2", isAlias := false, typeParams := ["K", "V"], defn := (.func [(.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)])] false []), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "iter.go:229:6" }])
 
 def decl2 : Decl :=
-  (.unsupported "type declaration" "iter.go:231:1")
+  (.types [{ name := "coro", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "iter.go:231:6" }])
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): newcoro" "iter.go:234:1")
+  (.func {
+  name := "newcoro"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.func [(.pointer (.named "iter" "coro" []))] false []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "iter" "coro" [])) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "iter.go:234:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): coroswitch" "iter.go:237:1")
+  (.func {
+  name := "coroswitch"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.pointer (.named "iter" "coro" [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "iter.go:237:6" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Pull" "iter.go:261:1")
+  (.func {
+  name := "Pull"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "seq", ty := (.named "iter" "Seq" [(.typeParam "V" 0)]) }]
+  variadic := false
+  results := [{ name := "next", ty := (.func [] false [(.typeParam "V" 0), (.basic .bool)]) }, { name := "stop", ty := (.func [] false []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Pull converts the “push-style” iterator sequence seq\ninto a “pull-style” iterator accessed by the two functions\nnext and stop.\n\nNext returns the next value in the sequence\nand a boolean indicating whether the value is valid.\nWhen the sequence is over, next returns the zero V and false.\nIt is valid to call next after reaching the end of the sequence\nor after calling stop. These calls will continue\nto return the zero V and false.\n\nStop ends the iteration. It must be called when the caller is\nno longer interested in next values and next has not yet\nsignaled that the sequence is over (with a false boolean return).\nIt is valid to call stop multiple times and when next has\nalready returned false. Typically, callers should “defer stop()”.\n\nIt is an error to call next or stop from multiple goroutines\nsimultaneously.\n\nIf the iterator panics during a call to next (or stop),\nthen next (or stop) itself panics with the same value."
+  pos := "iter.go:261:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): Pull2" "iter.go:376:1")
+  (.func {
+  name := "Pull2"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "seq", ty := (.named "iter" "Seq2" [(.typeParam "K" 0), (.typeParam "V" 1)]) }]
+  variadic := false
+  results := [{ name := "next", ty := (.func [] false [(.typeParam "K" 0), (.typeParam "V" 1), (.basic .bool)]) }, { name := "stop", ty := (.func [] false []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Pull2 converts the “push-style” iterator sequence seq\ninto a “pull-style” iterator accessed by the two functions\nnext and stop.\n\nNext returns the next pair in the sequence\nand a boolean indicating whether the pair is valid.\nWhen the sequence is over, next returns a pair of zero values and false.\nIt is valid to call next after reaching the end of the sequence\nor after calling stop. These calls will continue\nto return a pair of zero values and false.\n\nStop ends the iteration. It must be called when the caller is\nno longer interested in next values and next has not yet\nsignaled that the sequence is over (with a false boolean return).\nIt is valid to call stop multiple times and when next has\nalready returned false. Typically, callers should “defer stop()”.\n\nIt is an error to call next or stop from multiple goroutines\nsimultaneously.\n\nIf the iterator panics during a call to next (or stop),\nthen next (or stop) itself panics with the same value."
+  pos := "iter.go:376:6" })
 
 def decl7 : Decl :=
-  (.unsupported "var declaration" "iter.go:473:1")
+  (.vars [{ names := [{ name := "goexitPanicValue", ty := (.alias "" "any" [] (.interface [] [])), blankName := "_@iter.go:473" }], hasValues := true, source := "var goexitPanicValue any = new(int)", declaresTypes := false }])
 
 def typeDecls : List TypeDecl := [
+  { pkg := "iter", name := "coro", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "iter", name := "Seq", typeParams := ["V"], underlying := (.func [(.func [(.typeParam "V" 0)] false [(.basic .bool)])] false []) },
+  { pkg := "iter", name := "Seq2", typeParams := ["K", "V"], underlying := (.func [(.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)])] false []) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "goexitPanicValue", ty := (.alias "" "any" [] (.interface [] [])), blankName := "_@iter.go:473" }], rhs := (.call (.ident "new" (.builtin "new") { ty := (.func [(.basic .int)] false [(.pointer (.basic .int))]), mode := .builtin }) [(.typeExpr { ty := (.basic .int), mode := .typexpr })] false { ty := (.pointer (.basic .int)), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["goexitPanicValue"], imports := ["!*"], trusted := [], skip := [], extraTranslated := ["Seq", "Seq2", "coro"], bootstrap := none }
 
 def pkg : Package where
   path := "iter"
@@ -46,5 +102,8 @@ def pkg : Package where
   imports := [{ path := "internal/race", name := "race" }, { path := "runtime", name := "runtime" }, { path := "unsafe", name := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.iter

@@ -14,10 +14,22 @@ namespace Perennial.GoSource.crypto.internal.fips140
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): fatal" "cast.go:17:1")
+  (.func {
+  name := "fatal"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "fatal is [runtime.fatal], pushed via linkname."
+  pos := "cast.go:17:6" })
 
 def decl1 : Decl :=
-  (.unsupported "var declaration" "cast.go:22:1")
+  (.vars [{ names := [{ name := "failfipscast", ty := (.basic .string), blankName := "_@cast.go:22" }], hasValues := true, source := "var failfipscast = godebug.Value(\"#failfipscast\")", declaresTypes := false }])
 
 def decl2 : Decl :=
   (.func {
@@ -34,16 +46,31 @@ def decl2 : Decl :=
 (.ifS none (.unary .not (.ident "Enabled" (.pkgVar "crypto/internal/fips140") { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none),
 (.expr (.call (.ident "stuck" (.func "crypto/internal/fips140" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "cast.go:13:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: CAST is Go's body up to its Enabled check; the rest, which runs the self-test f, ends\nthe process through fatal (go:linkname to the runtime's fatal, no Go body) if it fails, and in\ndebug mode prints with println (which goose does not translate), is stuck: the model is less\ndefined than Go there. With FIPS 140-3 mode off (Enabled false) the model and Go both return\nafter the name check."
+  pos := "cast.go:13:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): PCT" "cast.go:70:1")
+  (.func {
+  name := "PCT"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "f", ty := (.func [] false [(.named "" "error" [])]) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "PCT runs the named Pairwise Consistency Test (if operated in FIPS mode) and\naborts the program (stopping the module input/output and entering the \"error\nstate\") if the test fails.\n\nPCTs are mandatory for every generated (but not imported) key pair, including\nephemeral keys (which effectively doubles the cost of key establishment). See\nImplementation Guidance 10.3.A Additional Comment 1.\n\nThe name must not contain commas, colons, hashes, or equal signs.\n\nIf a package p calls PCT during key generation, an invocation of that\nfunction should be added to fipstest.TestConditionals."
+  pos := "cast.go:70:6" })
 
 def decl4 : Decl :=
-  (.unsupported "var declaration" "fips140.go:13:1")
+  (.vars [{ names := [{ name := "Enabled", ty := (.basic .bool), blankName := "_@fips140.go:13" }], hasValues := false, source := "var Enabled bool", declaresTypes := false }])
 
 def decl5 : Decl :=
-  (.unsupported "var declaration" "fips140.go:15:1")
+  (.vars [{ names := [{ name := "debug", ty := (.basic .bool), blankName := "_@fips140.go:15" }], hasValues := false, source := "var debug bool", declaresTypes := false }])
 
 def decl6 : Decl :=
   (.func {
@@ -61,52 +88,180 @@ def decl6 : Decl :=
 (.assign [(.ident "Enabled" (.pkgVar "crypto/internal/fips140") { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })]),
 (.assign [(.ident "debug" (.pkgVar "crypto/internal/fips140") { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.mk (some [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 102, 102]) }), (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string []) })]) [(true, true), (true, true)] []), (.mk none [] [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.binary .add (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 105, 112, 115, 49, 52, 48, 58, 32, 117, 110, 107, 110, 111, 119, 110, 32, 71, 79, 68, 69, 66, 85, 71, 32, 115, 101, 116, 116, 105, 110, 103, 32, 102, 105, 112, 115, 49, 52, 48, 61]) }) (.ident "v" (.localVar false 1) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .string), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])])])
-  pos := "fips140.go:17:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fips140.go:17:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): Supported" "fips140.go:32:1")
+  (.func {
+  name := "Supported"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Supported returns an error if FIPS 140-3 mode can't be enabled."
+  pos := "fips140.go:32:6" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): Name" "fips140.go:69:1")
+  (.func {
+  name := "Name"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fips140.go:69:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): Version" "fips140.go:75:1")
+  (.func {
+  name := "Version"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Version returns the formal version (such as \"v1.0.0\") if building against a\nfrozen module with GOFIPS140. Otherwise, it returns \"latest\"."
+  pos := "fips140.go:75:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): getIndicator" "indicator.go:20:1")
+  (.func {
+  name := "getIndicator"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint8) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "indicator.go:20:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): setIndicator" "indicator.go:23:1")
+  (.func {
+  name := "setIndicator"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .uint8) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "indicator.go:23:6" })
 
 def decl12 : Decl :=
-  (.unsupported "const declaration" "indicator.go:25:1")
+  (.consts [{ names := [{ name := "indicatorUnset", info := { ty := (.basic .uint8), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "indicatorFalse", info := { ty := (.basic .uint8), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "indicatorTrue", info := { ty := (.basic .uint8), mode := .constant, val := some (.int (2)) } }], comment := "" }])
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): ResetServiceIndicator" "indicator.go:32:1")
+  (.func {
+  name := "ResetServiceIndicator"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ResetServiceIndicator clears the service indicator for the running goroutine."
+  pos := "indicator.go:32:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): ServiceIndicator" "indicator.go:41:1")
+  (.func {
+  name := "ServiceIndicator"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ServiceIndicator returns true if and only if all services invoked by this\ngoroutine since the last ResetServiceIndicator call are approved.\n\nIf ResetServiceIndicator was not called before by this goroutine, its return\nvalue is undefined."
+  pos := "indicator.go:41:6" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): RecordApproved" "indicator.go:52:1")
+  (.func {
+  name := "RecordApproved"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RecordApproved is an internal function that records the use of an approved\nservice. It does not override RecordNonApproved calls in the same span.\n\nIt should be called by exposed functions that perform a whole cryptographic\nalrgorithm (e.g. by Sum, not by New, unless a cryptographic Instantiate\nalgorithm is performed) and should be called after any checks that may cause\nthe function to error out or panic."
+  pos := "indicator.go:52:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): RecordNonApproved" "indicator.go:60:1")
+  (.func {
+  name := "RecordNonApproved"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RecordNonApproved is an internal function that records the use of a\nnon-approved service. It overrides any RecordApproved calls in the same span."
+  pos := "indicator.go:60:6" })
 
 def decl17 : Decl :=
-  (.unsupported "const declaration" "notasan.go:9:1")
+  (.consts [{ names := [{ name := "asanEnabled", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl18 : Decl :=
-  (.unsupported "const declaration" "notboring.go:9:1")
+  (.consts [{ names := [{ name := "boringEnabled", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl19 : Decl :=
-  (.unsupported "const declaration" "purego.go:9:1")
+  (.consts [{ names := [{ name := "puregoEnabled", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl20 : Decl :=
-  (.unsupported "not translated (goose config): stuck" "cast.go:26:1")
+  (.func {
+  name := "stuck"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "stuck is the model's stuck point (internal/gomodel.Stuck, which crypto/internal/fips140 may\nnot import: the go command lets it import only crypto/internal packages). A primitive stub:\nits GooseLang model is internal/gomodel.Stuck's (Perennial/TrustedCode/crypto/internal/fips140.lean)."
+  pos := "cast.go:26:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "failfipscast", ty := (.basic .string), blankName := "_@cast.go:22" }], rhs := (.unsupported "not translated (goose config)" { ty := (.basic .string), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["!*", "Enabled", "debug", "init.0", "CAST"], imports := ["!*", "crypto/internal/fips140deps/godebug", "strings"], trusted := ["stuck"], skip := [("failfipscast", "godebug.Value of a constant undocumented name (\"#failfipscast\"): reads the GODEBUG setting; cannot panic (an undocumented name is not looked up in internal/godebugs); no effect beyond the variable and internal/godebug's own cache; its readers (CAST and PCT, past their Enabled check) are not translated")], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "crypto/internal/fips140"
@@ -114,5 +269,8 @@ def pkg : Package where
   imports := [{ path := "crypto/internal/fips140deps/godebug", name := "godebug" }, { path := "errors", name := "errors" }, { path := "strings", name := "strings" }, { path := "unsafe", name := "unsafe" }, { path := "runtime", name := "runtime" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.crypto.internal.fips140

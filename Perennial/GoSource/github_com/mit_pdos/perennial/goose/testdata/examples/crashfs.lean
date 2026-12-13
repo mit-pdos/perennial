@@ -29,10 +29,18 @@ def decl0 : Decl :=
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 101, 120, 112, 101, 99, 116, 101, 100, 32, 99, 111, 110, 116, 101, 110, 116, 115]) })] false { ty := (.tuple []), mode := .novalue }))] none))),
 (.ifS none (.binary .neq (.call (.selector (.ident "fsext" (.pkgName "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext") { ty := (.unsupported "invalid type"), mode := .novalue }) "Read" (.func "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext" []) { ty := (.func [(.basic .string)] false [(.basic .string)]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102]) })] false { ty := (.basic .string), mode := .value }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [100, 111, 110, 101]) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [119, 114, 105, 116, 101, 32, 108, 111, 115, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "crashfs.go:11:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "crashfs.go:11:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs"
@@ -40,5 +48,8 @@ def pkg : Package where
   imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext", name := "fsext" }]
   decls := [decl0]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.crashfs

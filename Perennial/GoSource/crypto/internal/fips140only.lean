@@ -24,16 +24,50 @@ def decl0 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.selector (.ident "fips140" (.pkgName "crypto/fips140") { ty := (.unsupported "invalid type"), mode := .novalue }) "Enforced" (.func "crypto/fips140" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value })])])
-  pos := "fips140only.go:19:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Enforced reports whether FIPS 140-only mode is enabled and enforced, in which non-approved\ncryptography returns an error or panics."
+  pos := "fips140only.go:19:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): ApprovedHash" "fips140only.go:23:1")
+  (.func {
+  name := "ApprovedHash"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "h", ty := (.named "hash" "Hash" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fips140only.go:23:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): ApprovedRandomReader" "fips140only.go:32:1")
+  (.func {
+  name := "ApprovedRandomReader"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "Reader" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fips140only.go:32:6" })
 
 def typeDecls : List TypeDecl := [
+  { pkg := "hash", name := "Hash", typeParams := [], underlying := (.interface [(.mk "BlockSize" "" (.func [] false [(.basic .int)])), (.mk "Reset" "" (.func [] false [])), (.mk "Size" "" (.func [] false [(.basic .int)])), (.mk "Sum" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8)))])), (.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["Enforced"], imports := ["!*", "crypto/fips140"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "crypto/internal/fips140only"
@@ -41,5 +75,8 @@ def pkg : Package where
   imports := [{ path := "crypto/fips140", name := "fips140" }, { path := "crypto/internal/fips140/drbg", name := "drbg" }, { path := "crypto/internal/fips140/sha256", name := "sha256" }, { path := "crypto/internal/fips140/sha3", name := "sha3" }, { path := "crypto/internal/fips140/sha512", name := "sha512" }, { path := "hash", name := "hash" }, { path := "io", name := "io" }]
   decls := [decl0, decl1, decl2]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.crypto.internal.fips140only

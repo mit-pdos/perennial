@@ -14,64 +14,260 @@ namespace Perennial.GoSource.crypto.ed25519
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "const declaration" "ed25519.go:32:1")
+  (.consts [{ names := [{ name := "PublicKeySize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "PrivateKeySize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "SignatureSize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "" }, { names := [{ name := "SeedSize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }])
 
 def decl1 : Decl :=
-  (.unsupported "type declaration" "ed25519.go:44:1")
+  (.types [{ name := "PublicKey", isAlias := false, typeParams := [], defn := (.slice (.alias "" "byte" [] (.basic .uint8))), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Equal", id := "Equal", index := [0], sig := (.func [(.named "crypto" "PublicKey" [])] false [(.basic .bool)]), recvPtr := false, recvName := "PublicKey", origin := "PublicKey.Equal" }], ptrMethodSet := [{ name := "Equal", id := "Equal", index := [0], sig := (.func [(.named "crypto" "PublicKey" [])] false [(.basic .bool)]), recvPtr := false, recvName := "PublicKey", origin := "PublicKey.Equal" }], pos := "ed25519.go:44:6" }])
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): Equal" "ed25519.go:50:1")
+  (.func {
+  name := "Equal"
+  recv := (some { name := "pub", ty := (.named "crypto/ed25519" "PublicKey" []), typeName := "PublicKey" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "crypto" "PublicKey" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Equal reports whether pub and x have the same value."
+  pos := "ed25519.go:50:22" })
 
 def decl3 : Decl :=
-  (.unsupported "type declaration" "ed25519.go:59:1")
+  (.types [{ name := "PrivateKey", isAlias := false, typeParams := [], defn := (.slice (.alias "" "byte" [] (.basic .uint8))), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Equal", id := "Equal", index := [1], sig := (.func [(.named "crypto" "PrivateKey" [])] false [(.basic .bool)]), recvPtr := false, recvName := "PrivateKey", origin := "PrivateKey.Equal" }, { name := "Public", id := "Public", index := [0], sig := (.func [] false [(.named "crypto" "PublicKey" [])]), recvPtr := false, recvName := "PrivateKey", origin := "PrivateKey.Public" }, { name := "Seed", id := "Seed", index := [2], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "PrivateKey", origin := "PrivateKey.Seed" }, { name := "Sign", id := "Sign", index := [3], sig := (.func [(.named "io" "Reader" []), (.slice (.alias "" "byte" [] (.basic .uint8))), (.named "crypto" "SignerOpts" [])] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "PrivateKey", origin := "PrivateKey.Sign" }], ptrMethodSet := [{ name := "Equal", id := "Equal", index := [1], sig := (.func [(.named "crypto" "PrivateKey" [])] false [(.basic .bool)]), recvPtr := false, recvName := "PrivateKey", origin := "PrivateKey.Equal" }, { name := "Public", id := "Public", index := [0], sig := (.func [] false [(.named "crypto" "PublicKey" [])]), recvPtr := false, recvName := "PrivateKey", origin := "PrivateKey.Public" }, { name := "Seed", id := "Seed", index := [2], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "PrivateKey", origin := "PrivateKey.Seed" }, { name := "Sign", id := "Sign", index := [3], sig := (.func [(.named "io" "Reader" []), (.slice (.alias "" "byte" [] (.basic .uint8))), (.named "crypto" "SignerOpts" [])] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "PrivateKey", origin := "PrivateKey.Sign" }], pos := "ed25519.go:59:6" }])
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): Public" "ed25519.go:62:1")
+  (.func {
+  name := "Public"
+  recv := (some { name := "priv", ty := (.named "crypto/ed25519" "PrivateKey" []), typeName := "PrivateKey" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "crypto" "PublicKey" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Public returns the [PublicKey] corresponding to priv."
+  pos := "ed25519.go:62:24" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Equal" "ed25519.go:69:1")
+  (.func {
+  name := "Equal"
+  recv := (some { name := "priv", ty := (.named "crypto/ed25519" "PrivateKey" []), typeName := "PrivateKey" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "crypto" "PrivateKey" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Equal reports whether priv and x have the same value."
+  pos := "ed25519.go:69:24" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): Seed" "ed25519.go:80:1")
+  (.func {
+  name := "Seed"
+  recv := (some { name := "priv", ty := (.named "crypto/ed25519" "PrivateKey" []), typeName := "PrivateKey" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Seed returns the private key seed corresponding to priv. It is provided for\ninteroperability with RFC 8032. RFC 8032's private keys correspond to seeds\nin this package."
+  pos := "ed25519.go:80:24" })
 
 def decl7 : Decl :=
-  (.unsupported "var declaration" "ed25519.go:86:1")
+  (.vars [{ names := [{ name := "privateKeyCache", ty := (.named "crypto/internal/fips140cache" "Cache" [(.alias "" "byte" [] (.basic .uint8)), (.named "crypto/internal/fips140/ed25519" "PrivateKey" [])]), blankName := "_@ed25519.go:86" }], hasValues := false, source := "var privateKeyCache fips140cache.Cache[byte, ed25519.PrivateKey]", declaresTypes := false }])
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): Sign" "ed25519.go:97:1")
+  (.func {
+  name := "Sign"
+  recv := (some { name := "priv", ty := (.named "crypto/ed25519" "PrivateKey" []), typeName := "PrivateKey" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "rand", ty := (.named "io" "Reader" []) }, { name := "message", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "opts", ty := (.named "crypto" "SignerOpts" []) }]
+  variadic := false
+  results := [{ name := "signature", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sign signs the given message with priv. rand is ignored and can be nil.\n\nIf opts.HashFunc() is [crypto.SHA512], the pre-hashed variant Ed25519ph is used\nand message is expected to be a SHA-512 hash, otherwise opts.HashFunc() must\nbe [crypto.Hash](0) and the message must not be hashed, as Ed25519 performs two\npasses over messages to be signed.\n\nA value of type [Options] can be used as opts, or crypto.Hash(0) or\ncrypto.SHA512 directly to select plain Ed25519 or Ed25519ph, respectively."
+  pos := "ed25519.go:97:24" })
 
 def decl9 : Decl :=
-  (.unsupported "type declaration" "ed25519.go:128:1")
+  (.types [{ name := "Options", isAlias := false, typeParams := [], defn := (.struct [(.mk "Hash" (.named "crypto" "Hash" []) false ""), (.mk "Context" (.basic .string) false "")] "struct{Hash crypto.Hash; Context string}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "HashFunc", id := "HashFunc", index := [0], sig := (.func [] false [(.named "crypto" "Hash" [])]), recvPtr := true, recvName := "Options", origin := "Options.HashFunc" }], pos := "ed25519.go:128:6" }])
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): HashFunc" "ed25519.go:138:1")
+  (.func {
+  name := "HashFunc"
+  recv := (some { name := "o", ty := (.pointer (.named "crypto/ed25519" "Options" [])), typeName := "Options" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "crypto" "Hash" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "HashFunc returns o.Hash."
+  pos := "ed25519.go:138:19" })
 
 def decl11 : Decl :=
-  (.unsupported "var declaration" "ed25519.go:140:1")
+  (.vars [{ names := [{ name := "cryptocustomrand", ty := (.pointer (.named "internal/godebug" "Setting" [])), blankName := "_@ed25519.go:140" }], hasValues := true, source := "var cryptocustomrand = godebug.New(\"cryptocustomrand\")", declaresTypes := false }])
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): GenerateKey" "ed25519.go:151:1")
+  (.func {
+  name := "GenerateKey"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "random", ty := (.named "io" "Reader" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "crypto/ed25519" "PublicKey" []) }, { name := "_", ty := (.named "crypto/ed25519" "PrivateKey" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GenerateKey generates a public/private key pair using entropy from random.\n\nIf random is nil, a secure random source is used. (Before Go 1.26, a custom\n[crypto/rand.Reader] was used if set by the application. That behavior can be\nrestored with GODEBUG=cryptocustomrand=1. This setting will be removed in a\nfuture Go release. Instead, use [testing/cryptotest.SetGlobalRandom].)\n\nThe output of this function is deterministic, and equivalent to reading\n[SeedSize] bytes from random, and passing them to [NewKeyFromSeed]."
+  pos := "ed25519.go:151:6" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): NewKeyFromSeed" "ed25519.go:177:1")
+  (.func {
+  name := "NewKeyFromSeed"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "seed", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "crypto/ed25519" "PrivateKey" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NewKeyFromSeed calculates a private key from a seed. It will panic if\nlen(seed) is not [SeedSize]. This function is provided for interoperability\nwith RFC 8032. RFC 8032's private keys correspond to seeds in this\npackage."
+  pos := "ed25519.go:177:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): newKeyFromSeed" "ed25519.go:184:1")
+  (.func {
+  name := "newKeyFromSeed"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "privateKey", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "seed", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "ed25519.go:184:6" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): Sign" "ed25519.go:195:1")
+  (.func {
+  name := "Sign"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "privateKey", ty := (.named "crypto/ed25519" "PrivateKey" []) }, { name := "message", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sign signs the message with privateKey and returns a signature. It will\npanic if len(privateKey) is not [PrivateKeySize]."
+  pos := "ed25519.go:195:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): sign" "ed25519.go:203:1")
+  (.func {
+  name := "sign"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "signature", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "privateKey", ty := (.named "crypto/ed25519" "PrivateKey" []) }, { name := "message", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "ed25519.go:203:6" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): Verify" "ed25519.go:221:1")
+  (.func {
+  name := "Verify"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "publicKey", ty := (.named "crypto/ed25519" "PublicKey" []) }, { name := "message", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "sig", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Verify reports whether sig is a valid signature of message by publicKey. It\nwill panic if len(publicKey) is not [PublicKeySize].\n\nThe inputs are not considered confidential, and may leak through timing side\nchannels, or if an attacker has control of part of the inputs."
+  pos := "ed25519.go:221:6" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): VerifyWithOptions" "ed25519.go:236:1")
+  (.func {
+  name := "VerifyWithOptions"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "publicKey", ty := (.named "crypto/ed25519" "PublicKey" []) }, { name := "message", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "sig", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "opts", ty := (.pointer (.named "crypto/ed25519" "Options" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "VerifyWithOptions reports whether sig is a valid signature of message by\npublicKey. A valid signature is indicated by returning a nil error. It will\npanic if len(publicKey) is not [PublicKeySize].\n\nIf opts.Hash is [crypto.SHA512], the pre-hashed variant Ed25519ph is used and\nmessage is expected to be a SHA-512 hash, otherwise opts.Hash must be\n[crypto.Hash](0) and the message must not be hashed, as Ed25519 performs two\npasses over messages to be signed.\n\nThe inputs are not considered confidential, and may leak through timing side\nchannels, or if an attacker has control of part of the inputs."
+  pos := "ed25519.go:236:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "crypto", name := "PublicKey", typeParams := [], underlying := (.interface [] []) },
+  { pkg := "crypto/ed25519", name := "PublicKey", typeParams := [], underlying := (.slice (.alias "" "byte" [] (.basic .uint8))) },
+  { pkg := "crypto", name := "PrivateKey", typeParams := [], underlying := (.interface [] []) },
+  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "crypto", name := "SignerOpts", typeParams := [], underlying := (.interface [(.mk "HashFunc" "" (.func [] false [(.named "crypto" "Hash" [])]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "crypto/ed25519", name := "PrivateKey", typeParams := [], underlying := (.slice (.alias "" "byte" [] (.basic .uint8))) },
+  { pkg := "crypto/internal/fips140cache", name := "Cache", typeParams := ["K", "V"], underlying := (.struct [(.mk "m" (.named "sync" "Map" []) false "")] "struct{m sync.Map}") },
+  { pkg := "crypto/internal/fips140/ed25519", name := "PrivateKey", typeParams := [], underlying := (.struct [(.mk "seed" (.array 32 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "pub" (.array 32 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "s" (.named "crypto/internal/fips140/edwards25519" "Scalar" []) false ""), (.mk "prefix" (.array 32 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{seed [32]byte; pub [32]byte; s crypto/internal/fips140/edwards25519.Scalar; prefix [32]byte}") },
+  { pkg := "crypto", name := "Hash", typeParams := [], underlying := (.basic .uint) },
+  { pkg := "crypto/ed25519", name := "Options", typeParams := [], underlying := (.struct [(.mk "Hash" (.named "crypto" "Hash" []) false ""), (.mk "Context" (.basic .string) false "")] "struct{Hash crypto.Hash; Context string}") },
+  { pkg := "internal/godebug", name := "Setting", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "setting" (.pointer (.named "internal/godebug" "setting" [])) true "")] "struct{name string; once sync.Once; *internal/godebug.setting}") },
+  { pkg := "sync", name := "Map", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "m" (.named "internal/sync" "HashTrieMap" [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))]) false "")] "struct{_ sync.noCopy; m internal/sync.HashTrieMap[any, any]}") },
+  { pkg := "crypto/internal/fips140/edwards25519", name := "Scalar", typeParams := [], underlying := (.struct [(.mk "s" (.named "crypto/internal/fips140/edwards25519" "fiatScalarMontgomeryDomainFieldElement" []) false "")] "struct{s crypto/internal/fips140/edwards25519.fiatScalarMontgomeryDomainFieldElement}") },
+  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}") },
+  { pkg := "internal/godebug", name := "setting", typeParams := [], underlying := (.struct [(.mk "value" (.named "sync/atomic" "Pointer" [(.named "internal/godebug" "value" [])]) false ""), (.mk "nonDefaultOnce" (.named "sync" "Once" []) false ""), (.mk "nonDefault" (.named "sync/atomic" "Uint64" []) false ""), (.mk "info" (.pointer (.named "internal/godebugs" "Info" [])) false "")] "struct{value sync/atomic.Pointer[internal/godebug.value]; nonDefaultOnce sync.Once; nonDefault sync/atomic.Uint64; info *internal/godebugs.Info}") },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "HashTrieMap", typeParams := ["K", "V"], underlying := (.struct [(.mk "inited" (.named "sync/atomic" "Uint32" []) false ""), (.mk "initMu" (.named "internal/sync" "Mutex" []) false ""), (.mk "root" (.named "sync/atomic" "Pointer" [(.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])]) false ""), (.mk "keyHash" (.named "internal/sync" "hashFunc" []) false ""), (.mk "valEqual" (.named "internal/sync" "equalFunc" []) false ""), (.mk "seed" (.basic .uintptr) false "")] "struct{inited sync/atomic.Uint32; initMu internal/sync.Mutex; root sync/atomic.Pointer[internal/sync.indirect[K, V]]; keyHash internal/sync.hashFunc; valEqual internal/sync.equalFunc; seed uintptr}") },
+  { pkg := "crypto/internal/fips140/edwards25519", name := "fiatScalarMontgomeryDomainFieldElement", typeParams := [], underlying := (.array 4 (.basic .uint64)) },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
+  { pkg := "internal/godebug", name := "value", typeParams := [], underlying := (.struct [(.mk "text" (.basic .string) false ""), (.mk "bisect" (.pointer (.named "internal/bisect" "Matcher" [])) false "")] "struct{text string; bisect *internal/bisect.Matcher}") },
+  { pkg := "sync/atomic", name := "Uint64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v uint64}") },
+  { pkg := "internal/godebugs", name := "Info", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "Package" (.basic .string) false ""), (.mk "Changed" (.basic .int) false ""), (.mk "Old" (.basic .string) false ""), (.mk "Opaque" (.basic .bool) false ""), (.mk "Immutable" (.basic .bool) false "")] "struct{Name string; Package string; Changed int; Old string; Opaque bool; Immutable bool}") },
+  { pkg := "sync/atomic", name := "Uint32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "internal/sync", name := "indirect", typeParams := ["K", "V"], underlying := (.struct [(.mk "node" (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)]) true ""), (.mk "dead" (.named "sync/atomic" "Bool" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false ""), (.mk "parent" (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) false ""), (.mk "children" (.array 16 (.named "sync/atomic" "Pointer" [(.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])])) false "")] "struct{internal/sync.node[K, V]; dead sync/atomic.Bool; mu internal/sync.Mutex; parent *internal/sync.indirect[K, V]; children [16]sync/atomic.Pointer[internal/sync.node[K, V]]}") },
+  { pkg := "internal/sync", name := "hashFunc", typeParams := [], underlying := (.func [(.basic .unsafePointer), (.basic .uintptr)] false [(.basic .uintptr)]) },
+  { pkg := "internal/sync", name := "equalFunc", typeParams := [], underlying := (.func [(.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]) },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/bisect", name := "Matcher", typeParams := [], underlying := (.struct [(.mk "verbose" (.basic .bool) false ""), (.mk "quiet" (.basic .bool) false ""), (.mk "enable" (.basic .bool) false ""), (.mk "list" (.slice (.named "internal/bisect" "cond" [])) false ""), (.mk "dedup" (.named "sync/atomic" "Pointer" [(.named "internal/bisect" "dedup" [])]) false "")] "struct{verbose bool; quiet bool; enable bool; list []internal/bisect.cond; dedup sync/atomic.Pointer[internal/bisect.dedup]}") },
+  { pkg := "sync/atomic", name := "align64", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "node", typeParams := ["K", "V"], underlying := (.struct [(.mk "isEntry" (.basic .bool) false "")] "struct{isEntry bool}") },
+  { pkg := "internal/bisect", name := "cond", typeParams := [], underlying := (.struct [(.mk "mask" (.basic .uint64) false ""), (.mk "bits" (.basic .uint64) false ""), (.mk "result" (.basic .bool) false "")] "struct{mask uint64; bits uint64; result bool}") },
+  { pkg := "internal/bisect", name := "dedup", typeParams := [], underlying := (.struct [(.mk "recent" (.array 128 (.array 4 (.basic .uint64))) false ""), (.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "m" (.map (.basic .uint64) (.basic .bool)) false "")] "struct{recent [128][4]uint64; mu sync.Mutex; m map[uint64]bool}") }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "cryptocustomrand", ty := (.pointer (.named "internal/godebug" "Setting" [])), blankName := "_@ed25519.go:140" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "internal/godebug" "Setting" [])), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["PublicKey"], imports := ["!*"], trusted := [], skip := [("cryptocustomrand", "`godebug.New(\"cryptocustomrand\")` (ed25519.go): `internal/godebug`'s `New(name)` is\n`return &Setting{name: name}`, an allocation: cannot panic, no effect beyond the variable. Read\nonly by `GenerateKey`, which is not translated.")], extraTranslated := ["PrivateKey"], bootstrap := none }
 
 def pkg : Package where
   path := "crypto/ed25519"
@@ -79,5 +275,8 @@ def pkg : Package where
   imports := [{ path := "crypto", name := "crypto" }, { path := "crypto/internal/fips140/ed25519", name := "ed25519" }, { path := "crypto/internal/fips140cache", name := "fips140cache" }, { path := "crypto/internal/fips140only", name := "fips140only" }, { path := "crypto/internal/rand", name := "rand" }, { path := "crypto/rand", name := "rand" }, { path := "crypto/subtle", name := "subtle" }, { path := "errors", name := "errors" }, { path := "internal/godebug", name := "godebug" }, { path := "io", name := "io" }, { path := "strconv", name := "strconv" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.crypto.ed25519

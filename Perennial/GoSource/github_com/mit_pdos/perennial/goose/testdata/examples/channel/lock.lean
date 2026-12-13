@@ -14,7 +14,7 @@ namespace Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.exampl
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "lock.go:10:1")
+  (.types [{ name := "Lock", isAlias := false, typeParams := [], defn := (.struct [(.mk "ch" (.chan .sendRecv (.struct [] "struct{}")) false "")] "struct{ch chan struct{}}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Lock", id := "Lock", index := [0], sig := (.func [] false []), recvPtr := false, recvName := "Lock", origin := "Lock.Lock" }, { name := "LockWithTimeout", id := "LockWithTimeout", index := [3], sig := (.func [(.named "time" "Duration" [])] false [(.basic .bool)]), recvPtr := false, recvName := "Lock", origin := "Lock.LockWithTimeout" }, { name := "TryLock", id := "TryLock", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Lock", origin := "Lock.TryLock" }, { name := "Unlock", id := "Unlock", index := [1], sig := (.func [] false []), recvPtr := false, recvName := "Lock", origin := "Lock.Unlock" }], ptrMethodSet := [{ name := "Lock", id := "Lock", index := [0], sig := (.func [] false []), recvPtr := false, recvName := "Lock", origin := "Lock.Lock" }, { name := "LockWithTimeout", id := "LockWithTimeout", index := [3], sig := (.func [(.named "time" "Duration" [])] false [(.basic .bool)]), recvPtr := false, recvName := "Lock", origin := "Lock.LockWithTimeout" }, { name := "TryLock", id := "TryLock", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Lock", origin := "Lock.TryLock" }, { name := "Unlock", id := "Unlock", index := [1], sig := (.func [] false []), recvPtr := false, recvName := "Lock", origin := "Lock.Unlock" }], pos := "lock.go:10:6" }])
 
 def decl1 : Decl :=
   (.func {
@@ -26,8 +26,11 @@ def decl1 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []) }]
   body := (some [
-(.ret [(.compositeLit true [(.kv (.ident "ch" .field { ty := (.chan .sendRecv (.struct [])), mode := .novalue }) (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [])), (.basic .int)] false [(.chan .sendRecv (.struct []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.struct [])), mode := .value }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .value })])])
-  pos := "lock.go:15:1" })
+(.ret [(.compositeLit true [(.kv (.ident "ch" .field { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .novalue }) (.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.struct [] "struct{}")), (.basic .int)] false [(.chan .sendRecv (.struct [] "struct{}"))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .value }))] { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "NewLock returns a new Lock backed by a buffered channel of size 1."
+  pos := "lock.go:15:6" })
 
 def decl2 : Decl :=
   (.func {
@@ -39,8 +42,11 @@ def decl2 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.send (.fieldSel (.ident "l" (.localVar false 0) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "ch" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.compositeLit true [] { ty := (.struct []), mode := .value }))])
-  pos := "lock.go:21:1" })
+(.send (.fieldSel (.ident "l" (.localVar false 0) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "ch" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable }) (.compositeLit true [] { ty := (.struct [] "struct{}"), mode := .value }))])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "lock.go:21:15" })
 
 def decl3 : Decl :=
   (.func {
@@ -52,8 +58,11 @@ def decl3 : Decl :=
   variadic := false
   results := []
   body := (some [
-(.expr (.unary .arrow (.fieldSel (.ident "l" (.localVar false 1) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "ch" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.struct [])), mode := .variable }) { ty := (.struct []), mode := .commaok }))])
-  pos := "lock.go:27:1" })
+(.expr (.unary .arrow (.fieldSel (.ident "l" (.localVar false 1) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "ch" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable }) { ty := (.struct [] "struct{}"), mode := .commaok }))])
+  localTypes := []
+  hasBody := true
+  doc := "Unlock releases the lock by receiving from the channel.\nThis will block if the lock is not currently held."
+  pos := "lock.go:27:15" })
 
 def decl4 : Decl :=
   (.func {
@@ -65,10 +74,13 @@ def decl4 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.select [(.send (.fieldSel (.ident "l" (.localVar false 2) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "ch" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.compositeLit true [] { ty := (.struct []), mode := .value }) [
+(.select [(.send (.fieldSel (.ident "l" (.localVar false 2) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "ch" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable }) (.compositeLit true [] { ty := (.struct [] "struct{}"), mode := .value }) [
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.dflt [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])])])
-  pos := "lock.go:33:1" })
+  localTypes := []
+  hasBody := true
+  doc := "TryLock attempts to acquire the lock without blocking.\nReturns true on success, false if already held."
+  pos := "lock.go:33:15" })
 
 def decl5 : Decl :=
   (.func {
@@ -80,19 +92,27 @@ def decl5 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
-(.select [(.send (.fieldSel (.ident "l" (.localVar false 3) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "ch" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.struct [])), mode := .variable }) (.compositeLit true [] { ty := (.struct []), mode := .value }) [
+(.select [(.send (.fieldSel (.ident "l" (.localVar false 3) { ty := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), mode := .variable }) "ch" { kind := .fieldVal, recv := (.named "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" "Lock" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .sendRecv (.struct [] "struct{}")), mode := .variable }) (.compositeLit true [] { ty := (.struct [] "struct{}"), mode := .value }) [
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])]), (.recv (.call (.selector (.ident "time" (.pkgName "time") { ty := (.unsupported "invalid type"), mode := .novalue }) "After" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false [(.chan .recvOnly (.named "time" "Time" []))]), mode := .value }) [(.ident "d" (.localVar false 4) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.chan .recvOnly (.named "time" "Time" [])), mode := .value }) { ty := (.named "time" "Time" []), mode := .commaok } none [] [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])])])
-  pos := "lock.go:44:1" })
+  localTypes := []
+  hasBody := true
+  doc := "LockWithTimeout attempts to acquire the lock, timing out after d.\nReturns true if acquired, false if timed out."
+  pos := "lock.go:44:15" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock", name := "Lock", typeParams := [], underlying := (.struct [(.mk "ch" (.chan .sendRecv (.struct [])) false "")]) },
   { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
-  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")]) },
+  { pkg := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock", name := "Lock", typeParams := [], underlying := (.struct [(.mk "ch" (.chan .sendRecv (.struct [] "struct{}")) false "")] "struct{ch chan struct{}}") },
+  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")]) },
-  { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")]) },
-  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")]) }]
+  { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")] "struct{name string; zone []time.zone; tx []time.zoneTrans; extend string; cacheStart int64; cacheEnd int64; cacheZone *time.zone}") },
+  { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")] "struct{name string; offset int; isDST bool}") },
+  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")] "struct{when int64; index uint8; isstd bool; isutc bool}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock"
@@ -100,5 +120,8 @@ def pkg : Package where
   imports := [{ path := "time", name := "time" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel.lock

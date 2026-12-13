@@ -14,115 +14,451 @@ namespace Perennial.GoSource.internal.sync
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "hashtriemap.go:21:1")
+  (.types [{ name := "HashTrieMap", isAlias := false, typeParams := ["K", "V"], defn := (.struct [(.mk "inited" (.named "sync/atomic" "Uint32" []) false ""), (.mk "initMu" (.named "internal/sync" "Mutex" []) false ""), (.mk "root" (.named "sync/atomic" "Pointer" [(.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])]) false ""), (.mk "keyHash" (.named "internal/sync" "hashFunc" []) false ""), (.mk "valEqual" (.named "internal/sync" "equalFunc" []) false ""), (.mk "seed" (.basic .uintptr) false "")] "struct{inited sync/atomic.Uint32; initMu internal/sync.Mutex; root sync/atomic.Pointer[internal/sync.indirect[K, V]]; keyHash internal/sync.hashFunc; valEqual internal/sync.equalFunc; seed uintptr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "All", id := "All", index := [12], sig := (.func [] false [(.func [(.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)])] false [])]), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.All" }, { name := "Clear", id := "Clear", index := [15], sig := (.func [] false []), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.Clear" }, { name := "CompareAndDelete", id := "CompareAndDelete", index := [10], sig := (.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)]), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.CompareAndDelete" }, { name := "CompareAndSwap", id := "CompareAndSwap", index := [7], sig := (.func [(.typeParam "K" 0), (.typeParam "V" 1), (.typeParam "V" 1)] false [(.basic .bool)]), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.CompareAndSwap" }, { name := "Delete", id := "Delete", index := [9], sig := (.func [(.typeParam "K" 0)] false []), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.Delete" }, { name := "Load", id := "Load", index := [2], sig := (.func [(.typeParam "K" 0)] false [(.typeParam "V" 1), (.basic .bool)]), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.Load" }, { name := "LoadAndDelete", id := "LoadAndDelete", index := [8], sig := (.func [(.typeParam "K" 0)] false [(.typeParam "V" 1), (.basic .bool)]), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.LoadAndDelete" }, { name := "LoadOrStore", id := "LoadOrStore", index := [3], sig := (.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.typeParam "V" 1), (.basic .bool)]), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.LoadOrStore" }, { name := "Range", id := "Range", index := [13], sig := (.func [(.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)])] false []), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.Range" }, { name := "Store", id := "Store", index := [5], sig := (.func [(.typeParam "K" 0), (.typeParam "V" 1)] false []), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.Store" }, { name := "Swap", id := "Swap", index := [6], sig := (.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.typeParam "V" 1), (.basic .bool)]), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.Swap" }, { name := "expand", id := "internal/sync.expand", index := [4], sig := (.func [(.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), (.basic .uintptr), (.basic .uint), (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)]))] false [(.pointer (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)]))]), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.expand" }, { name := "find", id := "internal/sync.find", index := [11], sig := (.func [(.typeParam "K" 0), (.basic .uintptr), (.named "internal/sync" "equalFunc" []), (.typeParam "V" 1)] false [(.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])), (.basic .uint), (.pointer (.named "sync/atomic" "Pointer" [(.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])])), (.pointer (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)]))]), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.find" }, { name := "init", id := "internal/sync.init", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.init" }, { name := "initSlow", id := "internal/sync.initSlow", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.initSlow" }, { name := "iter", id := "internal/sync.iter", index := [14], sig := (.func [(.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])), (.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)])] false [(.basic .bool)]), recvPtr := true, recvName := "HashTrieMap", origin := "HashTrieMap.iter" }], pos := "hashtriemap.go:21:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): init" "hashtriemap.go:30:1")
+  (.func {
+  name := "init"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "hashtriemap.go:30:30" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): initSlow" "hashtriemap.go:37:1")
+  (.func {
+  name := "initSlow"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "hashtriemap.go:37:30" })
 
 def decl3 : Decl :=
-  (.unsupported "type declaration" "hashtriemap.go:58:1")
+  (.types [{ name := "hashFunc", isAlias := false, typeParams := [], defn := (.func [(.basic .unsafePointer), (.basic .uintptr)] false [(.basic .uintptr)]), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "hashtriemap.go:58:6" }])
 
 def decl4 : Decl :=
-  (.unsupported "type declaration" "hashtriemap.go:59:1")
+  (.types [{ name := "equalFunc", isAlias := false, typeParams := [], defn := (.func [(.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "hashtriemap.go:59:6" }])
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Load" "hashtriemap.go:64:1")
+  (.func {
+  name := "Load"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }]
+  variadic := false
+  results := [{ name := "value", ty := (.typeParam "V" 1) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Load returns the value stored in the map for a key, or nil if no\nvalue is present.\nThe ok result indicates whether value was found in the map."
+  pos := "hashtriemap.go:64:30" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): LoadOrStore" "hashtriemap.go:88:1")
+  (.func {
+  name := "LoadOrStore"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "value", ty := (.typeParam "V" 1) }]
+  variadic := false
+  results := [{ name := "result", ty := (.typeParam "V" 1) }, { name := "loaded", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LoadOrStore returns the existing value for the key if present.\nOtherwise, it stores and returns the given value.\nThe loaded result is true if the value was loaded, false if stored."
+  pos := "hashtriemap.go:88:30" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): expand" "hashtriemap.go:167:1")
+  (.func {
+  name := "expand"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "oldEntry", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "newEntry", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "newHash", ty := (.basic .uintptr) }, { name := "hashShift", ty := (.basic .uint) }, { name := "parent", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "expand takes oldEntry and newEntry whose hashes conflict from bit 64 down to hashShift and\nproduces a subtree of indirect nodes to hold the two new entries."
+  pos := "hashtriemap.go:167:30" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): Store" "hashtriemap.go:199:1")
+  (.func {
+  name := "Store"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "new", ty := (.typeParam "V" 1) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Store sets the value for a key."
+  pos := "hashtriemap.go:199:30" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): Swap" "hashtriemap.go:205:1")
+  (.func {
+  name := "Swap"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "new", ty := (.typeParam "V" 1) }]
+  variadic := false
+  results := [{ name := "previous", ty := (.typeParam "V" 1) }, { name := "loaded", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Swap swaps the value for a key and returns the previous value if any.\nThe loaded result reports whether the key was present."
+  pos := "hashtriemap.go:205:30" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndSwap" "hashtriemap.go:280:1")
+  (.func {
+  name := "CompareAndSwap"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "old", ty := (.typeParam "V" 1) }, { name := "new", ty := (.typeParam "V" 1) }]
+  variadic := false
+  results := [{ name := "swapped", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndSwap swaps the old and new values for key\nif the value stored in the map is equal to old.\nThe value type must be of a comparable type, otherwise CompareAndSwap will panic."
+  pos := "hashtriemap.go:280:30" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): LoadAndDelete" "hashtriemap.go:309:1")
+  (.func {
+  name := "LoadAndDelete"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }]
+  variadic := false
+  results := [{ name := "value", ty := (.typeParam "V" 1) }, { name := "loaded", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LoadAndDelete deletes the value for a key, returning the previous value if any.\nThe loaded result reports whether the key was present."
+  pos := "hashtriemap.go:309:30" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): Delete" "hashtriemap.go:359:1")
+  (.func {
+  name := "Delete"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Delete deletes the value for a key."
+  pos := "hashtriemap.go:359:30" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndDelete" "hashtriemap.go:368:1")
+  (.func {
+  name := "CompareAndDelete"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "old", ty := (.typeParam "V" 1) }]
+  variadic := false
+  results := [{ name := "deleted", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndDelete deletes the entry for key if its value is equal to old.\nThe value type must be comparable, otherwise this CompareAndDelete will panic.\n\nIf there is no current value for key in the map, CompareAndDelete returns false\n(even if the old value is the nil interface value)."
+  pos := "hashtriemap.go:368:30" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): find" "hashtriemap.go:426:1")
+  (.func {
+  name := "find"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "hash", ty := (.basic .uintptr) }, { name := "valEqual", ty := (.named "internal/sync" "equalFunc" []) }, { name := "value", ty := (.typeParam "V" 1) }]
+  variadic := false
+  results := [{ name := "i", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "hashShift", ty := (.basic .uint) }, { name := "slot", ty := (.pointer (.named "sync/atomic" "Pointer" [(.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])])) }, { name := "n", ty := (.pointer (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "find searches the tree for a node that contains key (hash must be the hash of key).\nIf valEqual != nil, then it will also enforce that the values are equal as well.\n\nReturns a non-nil node, which will always be an entry, if found.\n\nIf i != nil then i.mu is locked, and it is the caller's responsibility to unlock it."
+  pos := "hashtriemap.go:426:30" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): All" "hashtriemap.go:481:1")
+  (.func {
+  name := "All"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.func [(.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)])] false []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "All returns an iterator over each key and value present in the map.\n\nThe iterator does not necessarily correspond to any consistent snapshot of the\nHashTrieMap's contents: no key will be visited more than once, but if the value\nfor any key is stored or deleted concurrently (including by yield), the iterator\nmay reflect any mapping for that key from any point during iteration. The iterator\ndoes not block other methods on the receiver; even yield itself may call any\nmethod on the HashTrieMap."
+  pos := "hashtriemap.go:481:30" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): Range" "hashtriemap.go:493:1")
+  (.func {
+  name := "Range"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "yield", ty := (.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)]) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Range calls f sequentially for each key and value present in the map.\nIf f returns false, range stops the iteration.\n\nThis exists for compatibility with sync.Map; All should be preferred.\nIt provides the same guarantees as sync.Map, and All."
+  pos := "hashtriemap.go:493:30" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): iter" "hashtriemap.go:498:1")
+  (.func {
+  name := "iter"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "i", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "yield", ty := (.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "hashtriemap.go:498:30" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): Clear" "hashtriemap.go:522:1")
+  (.func {
+  name := "Clear"
+  recv := (some { name := "ht", ty := (.pointer (.named "internal/sync" "HashTrieMap" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "HashTrieMap" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Clear deletes all the entries, resulting in an empty HashTrieMap."
+  pos := "hashtriemap.go:522:30" })
 
 def decl19 : Decl :=
-  (.unsupported "const declaration" "hashtriemap.go:530:1")
+  (.consts [{ names := [{ name := "nChildrenLog2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "nChildren", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "nChildrenMask", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }])
 
 def decl20 : Decl :=
-  (.unsupported "type declaration" "hashtriemap.go:541:1")
+  (.types [{ name := "indirect", isAlias := false, typeParams := ["K", "V"], defn := (.struct [(.mk "node" (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)]) true ""), (.mk "dead" (.named "sync/atomic" "Bool" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false ""), (.mk "parent" (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) false ""), (.mk "children" (.array 16 (.named "sync/atomic" "Pointer" [(.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])])) false "")] "struct{internal/sync.node[K, V]; dead sync/atomic.Bool; mu internal/sync.Mutex; parent *internal/sync.indirect[K, V]; children [16]sync/atomic.Pointer[internal/sync.node[K, V]]}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "empty", id := "internal/sync.empty", index := [0], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "indirect", origin := "indirect.empty" }, { name := "entry", id := "internal/sync.entry", index := [0, 0], sig := (.func [] false [(.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)]))]), recvPtr := true, recvName := "node", origin := "node.entry" }, { name := "indirect", id := "internal/sync.indirect", index := [0, 1], sig := (.func [] false [(.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)]))]), recvPtr := true, recvName := "node", origin := "node.indirect" }], pos := "hashtriemap.go:541:6" }])
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): newIndirectNode" "hashtriemap.go:549:1")
+  (.func {
+  name := "newIndirectNode"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "parent", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "hashtriemap.go:549:6" })
 
 def decl22 : Decl :=
-  (.unsupported "not translated (goose config): empty" "hashtriemap.go:553:1")
+  (.func {
+  name := "empty"
+  recv := (some { name := "i", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "indirect" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "hashtriemap.go:553:26" })
 
 def decl23 : Decl :=
-  (.unsupported "type declaration" "hashtriemap.go:564:1")
+  (.types [{ name := "entry", isAlias := false, typeParams := ["K", "V"], defn := (.struct [(.mk "node" (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)]) true ""), (.mk "overflow" (.named "sync/atomic" "Pointer" [(.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])]) false ""), (.mk "key" (.typeParam "K" 0) false ""), (.mk "value" (.typeParam "V" 1) false "")] "struct{internal/sync.node[K, V]; overflow sync/atomic.Pointer[internal/sync.entry[K, V]]; key K; value V}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "compareAndDelete", id := "internal/sync.compareAndDelete", index := [5], sig := (.func [(.typeParam "K" 0), (.typeParam "V" 1), (.named "internal/sync" "equalFunc" [])] false [(.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), (.basic .bool)]), recvPtr := true, recvName := "entry", origin := "entry.compareAndDelete" }, { name := "compareAndSwap", id := "internal/sync.compareAndSwap", index := [3], sig := (.func [(.typeParam "K" 0), (.typeParam "V" 1), (.typeParam "V" 1), (.named "internal/sync" "equalFunc" [])] false [(.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), (.basic .bool)]), recvPtr := true, recvName := "entry", origin := "entry.compareAndSwap" }, { name := "entry", id := "internal/sync.entry", index := [0, 0], sig := (.func [] false [(.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)]))]), recvPtr := true, recvName := "node", origin := "node.entry" }, { name := "indirect", id := "internal/sync.indirect", index := [0, 1], sig := (.func [] false [(.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)]))]), recvPtr := true, recvName := "node", origin := "node.indirect" }, { name := "loadAndDelete", id := "internal/sync.loadAndDelete", index := [4], sig := (.func [(.typeParam "K" 0)] false [(.typeParam "V" 1), (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), (.basic .bool)]), recvPtr := true, recvName := "entry", origin := "entry.loadAndDelete" }, { name := "lookup", id := "internal/sync.lookup", index := [0], sig := (.func [(.typeParam "K" 0)] false [(.typeParam "V" 1), (.basic .bool)]), recvPtr := true, recvName := "entry", origin := "entry.lookup" }, { name := "lookupWithValue", id := "internal/sync.lookupWithValue", index := [1], sig := (.func [(.typeParam "K" 0), (.typeParam "V" 1), (.named "internal/sync" "equalFunc" [])] false [(.typeParam "V" 1), (.basic .bool)]), recvPtr := true, recvName := "entry", origin := "entry.lookupWithValue" }, { name := "swap", id := "internal/sync.swap", index := [2], sig := (.func [(.typeParam "K" 0), (.typeParam "V" 1)] false [(.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), (.typeParam "V" 1), (.basic .bool)]), recvPtr := true, recvName := "entry", origin := "entry.swap" }], pos := "hashtriemap.go:564:6" }])
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): newEntryNode" "hashtriemap.go:571:1")
+  (.func {
+  name := "newEntryNode"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "value", ty := (.typeParam "V" 1) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "hashtriemap.go:571:6" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): lookup" "hashtriemap.go:579:1")
+  (.func {
+  name := "lookup"
+  recv := (some { name := "e", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }]
+  variadic := false
+  results := [{ name := "_", ty := (.typeParam "V" 1) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "hashtriemap.go:579:23" })
 
 def decl26 : Decl :=
-  (.unsupported "not translated (goose config): lookupWithValue" "hashtriemap.go:589:1")
+  (.func {
+  name := "lookupWithValue"
+  recv := (some { name := "e", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "value", ty := (.typeParam "V" 1) }, { name := "valEqual", ty := (.named "internal/sync" "equalFunc" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.typeParam "V" 1) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "hashtriemap.go:589:23" })
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): swap" "hashtriemap.go:603:1")
+  (.func {
+  name := "swap"
+  recv := (some { name := "head", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "new", ty := (.typeParam "V" 1) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "_", ty := (.typeParam "V" 1) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "swap replaces an entry in the overflow chain if keys compare equal. Returns the new entry chain,\nthe old value, and whether or not anything was swapped.\n\nswap must be called under the mutex of the indirect node which e is a child of."
+  pos := "hashtriemap.go:603:26" })
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): compareAndSwap" "hashtriemap.go:632:1")
+  (.func {
+  name := "compareAndSwap"
+  recv := (some { name := "head", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "old", ty := (.typeParam "V" 1) }, { name := "new", ty := (.typeParam "V" 1) }, { name := "valEqual", ty := (.named "internal/sync" "equalFunc" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "compareAndSwap replaces an entry in the overflow chain if both the key and value compare\nequal. Returns the new entry chain and whether or not anything was swapped.\n\ncompareAndSwap must be called under the mutex of the indirect node which e is a child of."
+  pos := "hashtriemap.go:632:26" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): loadAndDelete" "hashtriemap.go:660:1")
+  (.func {
+  name := "loadAndDelete"
+  recv := (some { name := "head", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }]
+  variadic := false
+  results := [{ name := "_", ty := (.typeParam "V" 1) }, { name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "loadAndDelete deletes an entry in the overflow chain by key. Returns the value for the key, the new\nentry chain and whether or not anything was loaded (and deleted).\n\nloadAndDelete must be called under the mutex of the indirect node which e is a child of."
+  pos := "hashtriemap.go:660:26" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): compareAndDelete" "hashtriemap.go:682:1")
+  (.func {
+  name := "compareAndDelete"
+  recv := (some { name := "head", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "entry" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := [{ name := "key", ty := (.typeParam "K" 0) }, { name := "value", ty := (.typeParam "V" 1) }, { name := "valEqual", ty := (.named "internal/sync" "equalFunc" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "compareAndDelete deletes an entry in the overflow chain if both the key and value compare\nequal. Returns the new entry chain and whether or not anything was deleted.\n\ncompareAndDelete must be called under the mutex of the indirect node which e is a child of."
+  pos := "hashtriemap.go:682:26" })
 
 def decl31 : Decl :=
-  (.unsupported "type declaration" "hashtriemap.go:702:1")
+  (.types [{ name := "node", isAlias := false, typeParams := ["K", "V"], defn := (.struct [(.mk "isEntry" (.basic .bool) false "")] "struct{isEntry bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "entry", id := "internal/sync.entry", index := [0], sig := (.func [] false [(.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)]))]), recvPtr := true, recvName := "node", origin := "node.entry" }, { name := "indirect", id := "internal/sync.indirect", index := [1], sig := (.func [] false [(.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)]))]), recvPtr := true, recvName := "node", origin := "node.indirect" }], pos := "hashtriemap.go:702:6" }])
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): entry" "hashtriemap.go:706:1")
+  (.func {
+  name := "entry"
+  recv := (some { name := "n", ty := (.pointer (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "node" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "hashtriemap.go:706:22" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): indirect" "hashtriemap.go:713:1")
+  (.func {
+  name := "indirect"
+  recv := (some { name := "n", ty := (.pointer (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])), typeName := "node" })
+  isInit := false
+  typeParams := [{ name := "K", constraint := (.interface [] []) }, { name := "V", constraint := (.interface [] []) }]
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "hashtriemap.go:713:22" })
 
 def decl34 : Decl :=
-  (.unsupported "not translated (goose config): runtime_rand" "hashtriemap.go:724:1")
+  (.func {
+  name := "runtime_rand"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Pull in runtime.rand so that we don't need to take a dependency\non math/rand/v2."
+  pos := "hashtriemap.go:724:6" })
 
 def decl35 : Decl :=
-  (.unsupported "type declaration" "mutex.go:20:1")
+  (.types [{ name := "Mutex", isAlias := false, typeParams := [], defn := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Lock", id := "Lock", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "Mutex", origin := "Mutex.Lock" }, { name := "TryLock", id := "TryLock", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Mutex", origin := "Mutex.TryLock" }, { name := "Unlock", id := "Unlock", index := [3], sig := (.func [] false []), recvPtr := true, recvName := "Mutex", origin := "Mutex.Unlock" }, { name := "lockSlow", id := "internal/sync.lockSlow", index := [2], sig := (.func [] false []), recvPtr := true, recvName := "Mutex", origin := "Mutex.lockSlow" }, { name := "unlockSlow", id := "internal/sync.unlockSlow", index := [4], sig := (.func [(.basic .int32)] false []), recvPtr := true, recvName := "Mutex", origin := "Mutex.unlockSlow" }], pos := "mutex.go:20:6" }])
 
 def decl36 : Decl :=
-  (.unsupported "const declaration" "mutex.go:25:1")
+  (.consts [{ names := [{ name := "mutexLocked", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "mutex is locked" }, { names := [{ name := "mutexWoken", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "mutexStarving", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "mutexWaiterShift", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "starvationThresholdNs", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1000000) 1), bits := some (4696837146684686336, 1232348160) } }], comment := "" }])
 
 def decl37 : Decl :=
   (.func {
@@ -135,7 +471,10 @@ def decl37 : Decl :=
   results := []
   body := (some [
 (.forS none (some (.unary .not (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareAndSwapInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32), (.basic .int32)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "m" (.localVar false 0) { ty := (.pointer (.named "internal/sync" "Mutex" [])), mode := .variable }) "state" { kind := .fieldVal, recv := (.pointer (.named "internal/sync" "Mutex" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (0)) }), (.ident "mutexLocked" (.const "internal/sync" (.basic .untypedInt) (.int (1))) { ty := (.basic .int32), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value })) none [])])
-  pos := "mutex.go:30:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's Lock is a compare-and-swap of state from 0 to mutexLocked, and\non failure lockSlow, which spins and parks on the runtime's semaphore\n(runtime_SemacquireMutex, runtime_canSpin, runtime_doSpin,\nruntime_nanotime, all without a Go body) and records waiters, wakeups and\nstarvation in state, read with plain loads that race with the\ncompare-and-swaps. Goose translates lockSlow, but the hooks have no body and\nthe racy reads are outside what the sequentially consistent semantics\nmodels; and the protocol in state is shared with TryLock and Unlock, so\nthey are replaced together. The model keeps state at 0 (unlocked) or\nmutexLocked and spins on the fast path's compare-and-swap until it\nsucceeds: Lock returns exactly when it takes the mutex, as in Go; a\nspinning model goroutine where Go's parks is a schedule with the same\nresults (the model has no fairness and no starvation mode, which only\norder waiters). A goroutine that never gets the mutex spins forever where\nGo's parks forever: spinning for parking is partial correctness, and Go's\ndeadlock detector (a global deadlock becomes the fatal throw \"all\ngoroutines are asleep\") is not modelled (docs/KNOWN_LIMITATIONS.md)."
+  pos := "mutex.go:30:17" })
 
 def decl38 : Decl :=
   (.func {
@@ -150,10 +489,25 @@ def decl38 : Decl :=
 (.ifS none (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
 (.ret [(.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareAndSwapInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32), (.basic .int32)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "m" (.localVar false 1) { ty := (.pointer (.named "internal/sync" "Mutex" [])), mode := .variable }) "state" { kind := .fieldVal, recv := (.pointer (.named "internal/sync" "Mutex" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (0)) }), (.ident "mutexLocked" (.const "internal/sync" (.basic .untypedInt) (.int (1))) { ty := (.basic .int32), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "mutex.go:42:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's TryLock returns false if state is locked or starving, or if its\ncompare-and-swap of state to locked loses to a concurrent change, else\ntrue. The model's state has no starvation bit and no waiters, so where Go\nfails on an unlocked mutex (starvation mode, or a waiter changing state),\nthe model fails by an arbitrary choice (gomodel.Choose); otherwise it is the\ncompare-and-swap of 0 to mutexLocked. It thus returns false in every case\nGo does, and true only when it took the mutex, as in Go."
+  pos := "mutex.go:42:17" })
 
 def decl39 : Decl :=
-  (.unsupported "not translated (goose config): lockSlow" "mutex.go:95:1")
+  (.func {
+  name := "lockSlow"
+  recv := (some { name := "m", ty := (.pointer (.named "internal/sync" "Mutex" [])), typeName := "Mutex" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "mutex.go:95:17" })
 
 def decl40 : Decl :=
   (.func {
@@ -167,28 +521,115 @@ def decl40 : Decl :=
   body := (some [
 (.ifS none (.unary .not (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareAndSwapInt32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int32)), (.basic .int32), (.basic .int32)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "m" (.localVar false 2) { ty := (.pointer (.named "internal/sync" "Mutex" [])), mode := .variable }) "state" { kind := .fieldVal, recv := (.pointer (.named "internal/sync" "Mutex" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int32), mode := .variable }) { ty := (.pointer (.basic .int32)), mode := .value }), (.ident "mutexLocked" (.const "internal/sync" (.basic .untypedInt) (.int (1))) { ty := (.basic .int32), mode := .constant, val := some (.int (1)) }), (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.ident "fatal" (.func "internal/sync" []) { ty := (.func [(.basic .string)] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 121, 110, 99, 58, 32, 117, 110, 108, 111, 99, 107, 32, 111, 102, 32, 117, 110, 108, 111, 99, 107, 101, 100, 32, 109, 117, 116, 101, 120]) })] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "mutex.go:55:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's Unlock subtracts mutexLocked from state and, if waiters remain,\nwakes one (unlockSlow, through runtime_Semrelease); on an unlocked mutex it\ncalls fatal(\"sync: unlock of unlocked mutex\"). The model's state has no\nwaiters (a spinning Lock sees the 0), so Unlock is the compare-and-swap of\nmutexLocked to 0, and fatal where it fails, that is where the mutex is not\nlocked."
+  pos := "mutex.go:55:17" })
 
 def decl41 : Decl :=
-  (.unsupported "not translated (goose config): unlockSlow" "mutex.go:202:1")
+  (.func {
+  name := "unlockSlow"
+  recv := (some { name := "m", ty := (.pointer (.named "internal/sync" "Mutex" [])), typeName := "Mutex" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "new", ty := (.basic .int32) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "mutex.go:202:17" })
 
 def decl42 : Decl :=
-  (.unsupported "not translated (goose config): runtime_SemacquireMutex" "runtime.go:21:1")
+  (.func {
+  name := "runtime_SemacquireMutex"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.pointer (.basic .uint32)) }, { name := "lifo", ty := (.basic .bool) }, { name := "skipframes", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "SemacquireMutex is like Semacquire, but for profiling contended\nMutexes and RWMutexes.\nIf lifo is true, queue waiter at the head of wait queue.\nskipframes is the number of frames to omit during tracing, counting from\nruntime_SemacquireMutex's caller.\nThe different forms of this function just tell the runtime how to present\nthe reason for waiting in a backtrace, and is used to compute some metrics.\nOtherwise they're functionally identical."
+  pos := "runtime.go:21:6" })
 
 def decl43 : Decl :=
-  (.unsupported "not translated (goose config): runtime_Semrelease" "runtime.go:32:1")
+  (.func {
+  name := "runtime_Semrelease"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.pointer (.basic .uint32)) }, { name := "handoff", ty := (.basic .bool) }, { name := "skipframes", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Semrelease atomically increments *s and notifies a waiting goroutine\nif one is blocked in Semacquire.\nIt is intended as a simple wakeup primitive for use by the synchronization\nlibrary and should not be used directly.\nIf handoff is true, pass count directly to the first waiter.\nskipframes is the number of frames to omit during tracing, counting from\nruntime_Semrelease's caller."
+  pos := "runtime.go:32:6" })
 
 def decl44 : Decl :=
-  (.unsupported "not translated (goose config): runtime_canSpin" "runtime.go:38:1")
+  (.func {
+  name := "runtime_canSpin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Active spinning runtime support.\nruntime_canSpin reports whether spinning makes sense at the moment."
+  pos := "runtime.go:38:6" })
 
 def decl45 : Decl :=
-  (.unsupported "not translated (goose config): runtime_doSpin" "runtime.go:43:1")
+  (.func {
+  name := "runtime_doSpin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "runtime_doSpin does active spinning."
+  pos := "runtime.go:43:6" })
 
 def decl46 : Decl :=
-  (.unsupported "not translated (goose config): runtime_nanotime" "runtime.go:46:1")
+  (.func {
+  name := "runtime_nanotime"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "runtime.go:46:6" })
 
 def decl47 : Decl :=
-  (.unsupported "not translated (goose config): throw" "runtime.go:49:1")
+  (.func {
+  name := "throw"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "runtime.go:49:6" })
 
 def decl48 : Decl :=
   (.func {
@@ -201,11 +642,29 @@ def decl48 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "mutex.go:64:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's fatal (a runtime push linkname, no Go body) prints the message\nand ends the program, and recover cannot catch it. The model has no\nbehaviour there (gomodel.Stuck): a verified program never calls it."
+  pos := "mutex.go:64:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) },
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "internal/sync", name := "entry", typeParams := ["K", "V"], underlying := (.struct [(.mk "node" (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)]) true ""), (.mk "overflow" (.named "sync/atomic" "Pointer" [(.named "internal/sync" "entry" [(.typeParam "K" 0), (.typeParam "V" 1)])]) false ""), (.mk "key" (.typeParam "K" 0) false ""), (.mk "value" (.typeParam "V" 1) false "")] "struct{internal/sync.node[K, V]; overflow sync/atomic.Pointer[internal/sync.entry[K, V]]; key K; value V}") },
+  { pkg := "internal/sync", name := "indirect", typeParams := ["K", "V"], underlying := (.struct [(.mk "node" (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)]) true ""), (.mk "dead" (.named "sync/atomic" "Bool" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false ""), (.mk "parent" (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) false ""), (.mk "children" (.array 16 (.named "sync/atomic" "Pointer" [(.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])])) false "")] "struct{internal/sync.node[K, V]; dead sync/atomic.Bool; mu internal/sync.Mutex; parent *internal/sync.indirect[K, V]; children [16]sync/atomic.Pointer[internal/sync.node[K, V]]}") },
+  { pkg := "internal/sync", name := "node", typeParams := ["K", "V"], underlying := (.struct [(.mk "isEntry" (.basic .bool) false "")] "struct{isEntry bool}") },
+  { pkg := "internal/sync", name := "equalFunc", typeParams := [], underlying := (.func [(.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]) },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
+  { pkg := "sync/atomic", name := "Uint32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "internal/sync", name := "hashFunc", typeParams := [], underlying := (.func [(.basic .unsafePointer), (.basic .uintptr)] false [(.basic .uintptr)]) },
+  { pkg := "internal/sync", name := "HashTrieMap", typeParams := ["K", "V"], underlying := (.struct [(.mk "inited" (.named "sync/atomic" "Uint32" []) false ""), (.mk "initMu" (.named "internal/sync" "Mutex" []) false ""), (.mk "root" (.named "sync/atomic" "Pointer" [(.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])]) false ""), (.mk "keyHash" (.named "internal/sync" "hashFunc" []) false ""), (.mk "valEqual" (.named "internal/sync" "equalFunc" []) false ""), (.mk "seed" (.basic .uintptr) false "")] "struct{inited sync/atomic.Uint32; initMu internal/sync.Mutex; root sync/atomic.Pointer[internal/sync.indirect[K, V]]; keyHash internal/sync.hashFunc; valEqual internal/sync.equalFunc; seed uintptr}") },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*", "Mutex", "mutexLocked", "Mutex.Lock", "Mutex.TryLock", "Mutex.Unlock", "fatal"], imports := ["!*", "sync/atomic", "internal/gomodel"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "internal/sync"
@@ -213,5 +672,8 @@ def pkg : Package where
   imports := [{ path := "internal/abi", name := "abi" }, { path := "internal/goarch", name := "goarch" }, { path := "sync/atomic", name := "atomic" }, { path := "unsafe", name := "unsafe" }, { path := "internal/gomodel", name := "gomodel" }, { path := "internal/race", name := "race" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.internal.sync

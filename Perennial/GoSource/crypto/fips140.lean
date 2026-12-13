@@ -14,10 +14,22 @@ namespace Perennial.GoSource.crypto.fips140
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): WithoutEnforcement" "enforcement.go:21:1")
+  (.func {
+  name := "WithoutEnforcement"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [] false []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WithoutEnforcement disables strict FIPS 140-3 enforcement while executing f.\nCalling WithoutEnforcement without strict enforcement enabled\n(GODEBUG=fips140=only is not set or already inside of a call to\nWithoutEnforcement) is a no-op.\n\nWithoutEnforcement is inherited by any goroutines spawned while executing f.\n\nAs this disables enforcement, it should be applied carefully to tightly\nscoped functions."
+  pos := "enforcement.go:21:6" })
 
 def decl1 : Decl :=
-  (.unsupported "var declaration" "enforcement.go:31:1")
+  (.vars [{ names := [{ name := "enabled", ty := (.basic .bool), blankName := "_@enforcement.go:31" }], hasValues := true, source := "var enabled = godebug.New(\"fips140\").Value() == \"only\"", declaresTypes := false }])
 
 def decl2 : Decl :=
   (.func {
@@ -30,25 +42,93 @@ def decl2 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .land (.ident "enabled" (.pkgVar "crypto/fips140") { ty := (.basic .bool), mode := .variable }) (.unary .not (.call (.ident "isBypassed" (.func "crypto/fips140" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "enforcement.go:36:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Enforced indicates if strict FIPS 140-3 enforcement is enabled. Strict\nenforcement is enabled when a program is run with GODEBUG=fips140=only and\nenforcement has not been disabled by a call to [WithoutEnforcement]."
+  pos := "enforcement.go:36:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): setBypass" "enforcement.go:41:1")
+  (.func {
+  name := "setBypass"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "enforcement.go:41:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): isBypassed" "enforcement.go:44:1")
+  (.func {
+  name := "isBypassed"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "enforcement.go:44:6" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): unsetBypass" "enforcement.go:47:1")
+  (.func {
+  name := "unsetBypass"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "enforcement.go:47:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): Enabled" "fips140.go:26:1")
+  (.func {
+  name := "Enabled"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Enabled reports whether the cryptography libraries are operating in FIPS\n140-3 mode.\n\nIt can be controlled at runtime using the GODEBUG setting \"fips140\". If set\nto \"on\", FIPS 140-3 mode is enabled. If set to \"only\", non-approved\ncryptography functions will additionally return errors or panic.\n\nThis can't be changed after the program has started."
+  pos := "fips140.go:26:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): Version" "fips140.go:44:1")
+  (.func {
+  name := "Version"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Version returns the FIPS 140-3 Go Cryptographic Module version (such as\n\"v1.0.0\"), as referenced in the Security Policy for the module, if building\nagainst a frozen module with GOFIPS140. Otherwise, it returns \"latest\". If an\nalias is in use (such as \"inprogress\") the actual resolved version is\nreturned.\n\nThe returned version may not uniquely identify the frozen module which was\nused to build the program, if there are multiple copies of the frozen module\nat the same version. The uniquely identifying version suffix can be found by\nchecking the value of the GOFIPS140 setting in\nruntime/debug.BuildInfo.Settings."
+  pos := "fips140.go:44:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "enabled", ty := (.basic .bool), blankName := "_@enforcement.go:31" }], rhs := (.unsupported "not translated (goose config)" { ty := (.basic .bool), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["Enforced"], imports := ["!*"], trusted := ["enabled", "isBypassed"], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "crypto/fips140"
@@ -56,5 +136,8 @@ def pkg : Package where
   imports := [{ path := "internal/godebug", name := "godebug" }, { path := "unsafe", name := "unsafe" }, { path := "crypto/internal/fips140", name := "fips140" }, { path := "crypto/internal/fips140/check", name := "check" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.crypto.fips140

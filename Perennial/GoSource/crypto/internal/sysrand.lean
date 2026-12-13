@@ -14,16 +14,40 @@ namespace Perennial.GoSource.crypto.internal.sysrand
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "var declaration" "rand.go:17:1")
+  (.vars [{ names := [{ name := "firstUse", ty := (.named "sync/atomic" "Bool" []), blankName := "_@rand.go:17" }], hasValues := false, source := "var firstUse atomic.Bool", declaresTypes := false }])
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): warnBlocked" "rand.go:19:1")
+  (.func {
+  name := "warnBlocked"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rand.go:19:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): fatal" "rand.go:26:1")
+  (.func {
+  name := "fatal"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "fatal is [runtime.fatal], pushed via linkname."
+  pos := "rand.go:26:6" })
 
 def decl3 : Decl :=
-  (.unsupported "var declaration" "rand.go:28:1")
+  (.vars [{ names := [{ name := "testingOnlyFailRead", ty := (.basic .bool), blankName := "_@rand.go:28" }], hasValues := false, source := "var testingOnlyFailRead bool", declaresTypes := false }])
 
 def decl4 : Decl :=
   (.func {
@@ -31,33 +55,80 @@ def decl4 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "b", ty := (.slice (.basic .uint8)) }]
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
   variadic := false
   results := []
   body := (some [
-(.range (some (.ident "i" (.localVar true 0) { ty := (.basic .int), mode := .novalue })) none true (.ident "b" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable }) [
-(.assign [(.index (.ident "b" (.localVar false 1) { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "i" (.localVar false 0) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.call (.typeExpr { ty := (.basic .uint8), mode := .typexpr }) [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uint8), mode := .value })])]),
+(.range (some (.ident "i" (.localVar true 0) { ty := (.basic .int), mode := .novalue })) none true (.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) [
+(.assign [(.index (.ident "b" (.localVar false 1) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (.ident "i" (.localVar false 0) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.call (.typeExpr { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .typexpr }) [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })])]),
 (.ifS none (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Exit" (.func "internal/gomodel" []) { ty := (.func [(.basic .int)] false []), mode := .value }) [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) })] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "rand.go:24:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Read is the operating system's random source. Go's Read starts, on its first call, a\none-minute timer whose function (warnBlocked) only prints to standard error, stopped when Read\nreturns; it then calls read, the getrandom system call on chunks of b (linux: unix.GetRandom,\nthe vDSO's vgetrandom or syscall.Syscall), retrying on EINTR, or on ENOSYS reads /dev/urandom\nthrough os, and if read fails it calls fatal (go:linkname to the runtime's fatal: it writes the\nmessage to standard error and the process exits with status 2; no deferred function runs and\nrecover cannot stop it). Neither system call, nor fatal, has semantics. So Go's Read fills b\nentirely and returns, or writes some of b and ends the process, or blocks; it cannot panic. The\nmodel writes an arbitrary byte to every element of b, then returns or ends the process with\nstatus 2 (gomodel.Exit, modelled as syscall.Exit is: like fatal, it runs no deferred function\nand cannot be recovered; the model's other goroutines keep running, so a model run is one of\nGo's up to the exit), an arbitrary choice: each of Go's outcomes is one of the model's (an\nelement Go leaves unwritten holds its old value, one of the model's bytes), and a Read that\nblocks is a prefix of a model run. Not modelled: the bytes' distribution, standard error."
+  pos := "rand.go:24:6" })
 
 def decl5 : Decl :=
-  (.unsupported "var declaration" "rand.go:58:1")
+  (.vars [{ names := [{ name := "urandomOnce", ty := (.named "sync" "Once" []), blankName := "_@rand.go:58" }], hasValues := false, source := "var urandomOnce sync.Once", declaresTypes := false }])
 
 def decl6 : Decl :=
-  (.unsupported "var declaration" "rand.go:59:1")
+  (.vars [{ names := [{ name := "urandomFile", ty := (.pointer (.named "os" "File" [])), blankName := "_@rand.go:59" }], hasValues := false, source := "var urandomFile *os.File", declaresTypes := false }])
 
 def decl7 : Decl :=
-  (.unsupported "var declaration" "rand.go:60:1")
+  (.vars [{ names := [{ name := "urandomErr", ty := (.named "" "error" []), blankName := "_@rand.go:60" }], hasValues := false, source := "var urandomErr error", declaresTypes := false }])
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): urandomRead" "rand.go:62:1")
+  (.func {
+  name := "urandomRead"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rand.go:62:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): read" "rand_getrandom.go:17:1")
+  (.func {
+  name := "read"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rand_getrandom.go:17:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}") },
+  { pkg := "os", name := "File", typeParams := [], underlying := (.struct [(.mk "file" (.pointer (.named "os" "file" [])) true "")] "struct{*os.file}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "os", name := "file", typeParams := [], underlying := (.struct [(.mk "pfd" (.named "internal/poll" "FD" []) false ""), (.mk "name" (.basic .string) false ""), (.mk "dirinfo" (.named "sync/atomic" "Pointer" [(.named "os" "dirInfo" [])]) false ""), (.mk "nonblock" (.basic .bool) false ""), (.mk "stdoutOrErr" (.basic .bool) false ""), (.mk "appendMode" (.basic .bool) false ""), (.mk "inRoot" (.basic .bool) false "")] "struct{pfd internal/poll.FD; name string; dirinfo sync/atomic.Pointer[os.dirInfo]; nonblock bool; stdoutOrErr bool; appendMode bool; inRoot bool}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "internal/poll", name := "FD", typeParams := [], underlying := (.struct [(.mk "fdmu" (.named "internal/poll" "fdMutex" []) false ""), (.mk "Sysfd" (.basic .int) false ""), (.mk "SysFile" (.named "internal/poll" "SysFile" []) true ""), (.mk "pd" (.named "internal/poll" "pollDesc" []) false ""), (.mk "csema" (.basic .uint32) false ""), (.mk "isBlocking" (.basic .uint32) false ""), (.mk "IsStream" (.basic .bool) false ""), (.mk "ZeroReadIsEOF" (.basic .bool) false ""), (.mk "isFile" (.basic .bool) false "")] "struct{fdmu internal/poll.fdMutex; Sysfd int; internal/poll.SysFile; pd internal/poll.pollDesc; csema uint32; isBlocking uint32; IsStream bool; ZeroReadIsEOF bool; isFile bool}") },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
+  { pkg := "os", name := "dirInfo", typeParams := [], underlying := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "buf" (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))) false ""), (.mk "nbuf" (.basic .int) false ""), (.mk "bufp" (.basic .int) false "")] "struct{mu sync.Mutex; buf *[]byte; nbuf int; bufp int}") },
+  { pkg := "internal/poll", name := "fdMutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .uint64) false ""), (.mk "rsema" (.basic .uint32) false ""), (.mk "wsema" (.basic .uint32) false "")] "struct{state uint64; rsema uint32; wsema uint32}") },
+  { pkg := "internal/poll", name := "SysFile", typeParams := [], underlying := (.struct [(.mk "iovecs" (.pointer (.slice (.named "syscall" "Iovec" []))) false "")] "struct{iovecs *[]syscall.Iovec}") },
+  { pkg := "internal/poll", name := "pollDesc", typeParams := [], underlying := (.struct [(.mk "runtimeCtx" (.basic .uintptr) false "")] "struct{runtimeCtx uintptr}") },
+  { pkg := "syscall", name := "Iovec", typeParams := [], underlying := (.struct [(.mk "Base" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Len" (.basic .uint64) false "")] "struct{Base *byte; Len uint64}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*", "Read"], imports := ["!*", "internal/gomodel"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "crypto/internal/sysrand"
@@ -65,5 +136,8 @@ def pkg : Package where
   imports := [{ path := "internal/gomodel", name := "gomodel" }, { path := "os", name := "os" }, { path := "sync", name := "sync" }, { path := "sync/atomic", name := "atomic" }, { path := "time", name := "time" }, { path := "unsafe", name := "unsafe" }, { path := "errors", name := "errors" }, { path := "internal/syscall/unix", name := "unix" }, { path := "math", name := "math" }, { path := "runtime", name := "runtime" }, { path := "syscall", name := "syscall" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.crypto.internal.sysrand

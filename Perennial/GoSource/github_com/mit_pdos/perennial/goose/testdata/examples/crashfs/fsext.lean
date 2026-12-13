@@ -14,19 +14,63 @@ namespace Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.exampl
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "var declaration" "fsext.go:23:1")
+  (.vars [{ names := [{ name := "mu", ty := (.named "sync" "Mutex" []), blankName := "_@fsext.go:23" }], hasValues := false, source := "var mu sync.Mutex", declaresTypes := false }])
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): Read" "fsext.go:26:1")
+  (.func {
+  name := "Read"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Read returns the entire contents of the file name."
+  pos := "fsext.go:26:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): Write" "fsext.go:39:1")
+  (.func {
+  name := "Write"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "data", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Write replaces the entire contents of the file name by data, creating it if\nneeded, atomically and durably."
+  pos := "fsext.go:39:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): tryWrite" "fsext.go:48:1")
+  (.func {
+  name := "tryWrite"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "data", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "tryWrite makes one attempt at Write. It changes nothing a Read can see\nunless the rename succeeds, and then the file holds data."
+  pos := "fsext.go:48:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*"], imports := ["!*"], trusted := ["Read", "Write"], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/crashfs/fsext"
@@ -34,5 +78,8 @@ def pkg : Package where
   imports := [{ path := "os", name := "os" }, { path := "path/filepath", name := "filepath" }, { path := "sync", name := "sync" }]
   decls := [decl0, decl1, decl2, decl3]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.crashfs.fsext

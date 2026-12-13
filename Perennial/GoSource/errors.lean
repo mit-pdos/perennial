@@ -24,10 +24,13 @@ def decl0 : Decl :=
   results := [{ name := "_", ty := (.named "" "error" []) }]
   body := (some [
 (.ret [(.unary .addr (.compositeLit true [(.val (.ident "text" (.localVar false 0) { ty := (.basic .string), mode := .variable }))] { ty := (.named "errors" "errorString" []), mode := .value }) { ty := (.pointer (.named "errors" "errorString" [])), mode := .value })])])
-  pos := "errors.go:64:1" })
+  localTypes := []
+  hasBody := true
+  doc := "New returns an error that formats as the given text.\nEach call to New returns a distinct error value even if the text is identical."
+  pos := "errors.go:64:6" })
 
 def decl1 : Decl :=
-  (.unsupported "type declaration" "errors.go:69:1")
+  (.types [{ name := "errorString", isAlias := false, typeParams := [], defn := (.struct [(.mk "s" (.basic .string) false "")] "struct{s string}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "errorString", origin := "errorString.Error" }], pos := "errors.go:69:6" }])
 
 def decl2 : Decl :=
   (.func {
@@ -40,10 +43,13 @@ def decl2 : Decl :=
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
 (.ret [(.fieldSel (.ident "e" (.localVar false 1) { ty := (.pointer (.named "errors" "errorString" [])), mode := .variable }) "s" { kind := .fieldVal, recv := (.pointer (.named "errors" "errorString" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .string), mode := .variable })])])
-  pos := "errors.go:73:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "errors.go:73:23" })
 
 def decl3 : Decl :=
-  (.unsupported "var declaration" "errors.go:90:1")
+  (.vars [{ names := [{ name := "ErrUnsupported", ty := (.named "" "error" []), blankName := "_@errors.go:90" }], hasValues := true, source := "var ErrUnsupported = New(\"unsupported operation\")", declaresTypes := false }])
 
 def decl4 : Decl :=
   (.func {
@@ -66,16 +72,43 @@ def decl4 : Decl :=
 (.ifS none (.binary .neq (.ident "err" (.localVar false 8) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.fieldSel (.ident "e" (.localVar false 6) { ty := (.pointer (.named "errors" "joinError" [])), mode := .variable }) "errs" { kind := .fieldVal, recv := (.pointer (.named "errors" "joinError" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "" "error" [])), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.named "" "error" [])), (.slice (.named "" "error" []))] true [(.slice (.named "" "error" []))]), mode := .builtin }) [(.fieldSel (.ident "e" (.localVar false 6) { ty := (.pointer (.named "errors" "joinError" [])), mode := .variable }) "errs" { kind := .fieldVal, recv := (.pointer (.named "errors" "joinError" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.named "" "error" [])), mode := .variable }), (.ident "err" (.localVar false 8) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.slice (.named "" "error" [])), mode := .value })])] none)]),
 (.ret [(.ident "e" (.localVar false 6) { ty := (.pointer (.named "errors" "joinError" [])), mode := .variable })])])
-  pos := "join.go:20:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Join returns an error that wraps the given errors.\nAny nil error values are discarded.\nJoin returns nil if every value in errs is nil.\nThe error formats as the concatenation of the strings obtained\nby calling the Error method of each element of errs, with a newline\nbetween each string.\n\nA non-nil error returned by Join implements the Unwrap() []error method.\nThe errors may be inspected with [Is] and [As]."
+  pos := "join.go:20:6" })
 
 def decl5 : Decl :=
-  (.unsupported "type declaration" "join.go:41:1")
+  (.types [{ name := "joinError", isAlias := false, typeParams := [], defn := (.struct [(.mk "errs" (.slice (.named "" "error" [])) false "")] "struct{errs []error}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "joinError", origin := "joinError.Error" }, { name := "Unwrap", id := "Unwrap", index := [1], sig := (.func [] false [(.slice (.named "" "error" []))]), recvPtr := true, recvName := "joinError", origin := "joinError.Unwrap" }], pos := "join.go:41:6" }])
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): Error" "join.go:45:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "e", ty := (.pointer (.named "errors" "joinError" [])), typeName := "joinError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "join.go:45:21" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): Unwrap" "join.go:61:1")
+  (.func {
+  name := "Unwrap"
+  recv := (some { name := "e", ty := (.pointer (.named "errors" "joinError" [])), typeName := "joinError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.named "" "error" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "join.go:61:21" })
 
 def decl8 : Decl :=
   (.func {
@@ -91,7 +124,10 @@ def decl8 : Decl :=
 (.ifS none (.unary .not (.ident "ok" (.localVar false 10) { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
 (.ret [(.call (.fieldSel (.ident "u" (.localVar false 9) { ty := (.interface [(.mk "Unwrap" "" (.func [] false [(.named "" "error" [])]))] []), mode := .variable }) "Unwrap" { kind := .methodVal, recv := (.interface [(.mk "Unwrap" "" (.func [] false [(.named "" "error" [])]))] []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) [] false { ty := (.named "" "error" []), mode := .value })])])
-  pos := "wrap.go:17:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Unwrap returns the result of calling the Unwrap method on err, if err's\ntype contains an Unwrap method returning error.\nOtherwise, Unwrap returns nil.\n\nUnwrap only calls a method of the form \"Unwrap() error\".\nIn particular Unwrap does not unwrap errors returned by [Join]."
+  pos := "wrap.go:17:6" })
 
 def decl9 : Decl :=
   (.func {
@@ -107,7 +143,10 @@ def decl9 : Decl :=
 (.ret [(.binary .eql (.ident "err" (.localVar false 12) { ty := (.named "" "error" []), mode := .variable }) (.ident "target" (.localVar false 13) { ty := (.named "" "error" []), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])] none),
 (.define [(.ident "isComparable" (.localVar true 14) { ty := (.basic .bool), mode := .novalue })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })]),
 (.ret [(.call (.ident "is" (.func "errors" []) { ty := (.func [(.named "" "error" []), (.named "" "error" []), (.basic .bool)] false [(.basic .bool)]), mode := .value }) [(.ident "err" (.localVar false 12) { ty := (.named "" "error" []), mode := .variable }), (.ident "target" (.localVar false 13) { ty := (.named "" "error" []), mode := .variable }), (.ident "isComparable" (.localVar false 14) { ty := (.basic .bool), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "wrap.go:25:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Is reports whether any error in err's tree matches target. Go's is\n\n\tif err == nil || target == nil {\n\t\treturn err == target\n\t}\n\tisComparable := reflectlite.TypeOf(target).Comparable()\n\treturn is(err, target, isComparable)\n\n(is, which walks the error tree, is the real Go, translated). The model\nreplaces the reflection call by true: the model of internal/reflectlite\ndoes not model Type.Comparable, so the model takes every target to be\ncomparable. For a target whose dynamic type is not comparable (a slice\ntype, say), Go's is skips err == target; the model performs it, and when\nsome error of the tree has target's dynamic type that comparison is stuck\n(CheckComparable has no rule for an uncomparable type); comparing with an\nerror of another dynamic type is false, as Go's skipped comparison would\nhave been. The model is thus less defined than Go there, never different:\nwp_Is only admits nil and pointer targets. A model of Type.Comparable\nwould let goose translate the real Is."
+  pos := "wrap.go:25:6" })
 
 def decl10 : Decl :=
   (.func {
@@ -133,7 +172,10 @@ def decl10 : Decl :=
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none)]),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])]), (.mk none [] [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])])])])
-  pos := "wrap.go:54:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "wrap.go:54:6" })
 
 def decl11 : Decl :=
   (.func {
@@ -141,23 +183,26 @@ def decl11 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "err", ty := (.named "" "error" []) }, { name := "target", ty := (.interface [] []) }]
+  params := [{ name := "err", ty := (.named "" "error" []) }, { name := "target", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ifS none (.binary .eql (.ident "err" (.localVar false 24) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
-(.ifS none (.binary .eql (.ident "target" (.localVar false 25) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "target" (.localVar false 25) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [101, 114, 114, 111, 114, 115, 58, 32, 116, 97, 114, 103, 101, 116, 32, 99, 97, 110, 110, 111, 116, 32, 98, 101, 32, 110, 105, 108]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.define [(.ident "val" (.localVar true 26) { ty := (.named "internal/reflectlite" "Value" []), mode := .novalue })] [(.call (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "ValueOf" (.func "internal/reflectlite" []) { ty := (.func [(.interface [] [])] false [(.named "internal/reflectlite" "Value" [])]), mode := .value }) [(.ident "target" (.localVar false 25) { ty := (.interface [] []), mode := .variable })] false { ty := (.named "internal/reflectlite" "Value" []), mode := .value })]),
+(.define [(.ident "val" (.localVar true 26) { ty := (.named "internal/reflectlite" "Value" []), mode := .novalue })] [(.call (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "ValueOf" (.func "internal/reflectlite" []) { ty := (.func [(.alias "" "any" [] (.interface [] []))] false [(.named "internal/reflectlite" "Value" [])]), mode := .value }) [(.ident "target" (.localVar false 25) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] false { ty := (.named "internal/reflectlite" "Value" []), mode := .value })]),
 (.define [(.ident "typ" (.localVar true 27) { ty := (.named "internal/reflectlite" "Type" []), mode := .novalue })] [(.call (.fieldSel (.ident "val" (.localVar false 26) { ty := (.named "internal/reflectlite" "Value" []), mode := .variable }) "Type" { kind := .methodVal, recv := (.named "internal/reflectlite" "Value" []), index := [8], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.named "internal/reflectlite" "Type" [])]), mode := .value }) [] false { ty := (.named "internal/reflectlite" "Type" []), mode := .value })]),
-(.ifS none (.binary .lor (.binary .neq (.call (.fieldSel (.ident "typ" (.localVar false 27) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable }) "Kind" { kind := .methodVal, recv := (.named "internal/reflectlite" "Type" []), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.named "internal/abi" "Kind" [])]), mode := .value }) [] false { ty := (.named "internal/abi" "Kind" []), mode := .value }) (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "Ptr" (.const "internal/reflectlite" (.named "internal/abi" "Kind" []) (.int (22))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (22)) }) true true { ty := (.basic .bool), mode := .value }) (.call (.fieldSel (.ident "val" (.localVar false 26) { ty := (.named "internal/reflectlite" "Value" []), mode := .variable }) "IsNil" { kind := .methodVal, recv := (.named "internal/reflectlite" "Value" []), index := [4], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.binary .lor (.binary .neq (.call (.fieldSel (.ident "typ" (.localVar false 27) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable }) "Kind" { kind := .methodVal, recv := (.named "internal/reflectlite" "Type" []), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.alias "internal/reflectlite" "Kind" [] (.named "internal/abi" "Kind" []))]), mode := .value }) [] false { ty := (.alias "internal/reflectlite" "Kind" [] (.named "internal/abi" "Kind" [])), mode := .value }) (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "Ptr" (.const "internal/reflectlite" (.named "internal/abi" "Kind" []) (.int (22))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (22)) }) true true { ty := (.basic .bool), mode := .value }) (.call (.fieldSel (.ident "val" (.localVar false 26) { ty := (.named "internal/reflectlite" "Value" []), mode := .variable }) "IsNil" { kind := .methodVal, recv := (.named "internal/reflectlite" "Value" []), index := [4], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [101, 114, 114, 111, 114, 115, 58, 32, 116, 97, 114, 103, 101, 116, 32, 109, 117, 115, 116, 32, 98, 101, 32, 97, 32, 110, 111, 110, 45, 110, 105, 108, 32, 112, 111, 105, 110, 116, 101, 114]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.define [(.ident "targetType" (.localVar true 28) { ty := (.named "internal/reflectlite" "Type" []), mode := .novalue })] [(.call (.fieldSel (.ident "typ" (.localVar false 27) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable }) "Elem" { kind := .methodVal, recv := (.named "internal/reflectlite" "Type" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.named "internal/reflectlite" "Type" [])]), mode := .value }) [] false { ty := (.named "internal/reflectlite" "Type" []), mode := .value })]),
-(.ifS none (.binary .land (.binary .neq (.call (.fieldSel (.ident "targetType" (.localVar false 28) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable }) "Kind" { kind := .methodVal, recv := (.named "internal/reflectlite" "Type" []), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.named "internal/abi" "Kind" [])]), mode := .value }) [] false { ty := (.named "internal/abi" "Kind" []), mode := .value }) (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "Interface" (.const "internal/reflectlite" (.named "internal/abi" "Kind" []) (.int (20))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (20)) }) true true { ty := (.basic .bool), mode := .value }) (.unary .not (.call (.fieldSel (.ident "targetType" (.localVar false 28) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable }) "Implements" { kind := .methodVal, recv := (.named "internal/reflectlite" "Type" []), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.named "internal/reflectlite" "Type" [])] false [(.basic .bool)]), mode := .value }) [(.ident "errorType" (.pkgVar "errors") { ty := (.named "internal/reflectlite" "Type" []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.binary .land (.binary .neq (.call (.fieldSel (.ident "targetType" (.localVar false 28) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable }) "Kind" { kind := .methodVal, recv := (.named "internal/reflectlite" "Type" []), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.alias "internal/reflectlite" "Kind" [] (.named "internal/abi" "Kind" []))]), mode := .value }) [] false { ty := (.alias "internal/reflectlite" "Kind" [] (.named "internal/abi" "Kind" [])), mode := .value }) (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "Interface" (.const "internal/reflectlite" (.named "internal/abi" "Kind" []) (.int (20))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (20)) }) true true { ty := (.basic .bool), mode := .value }) (.unary .not (.call (.fieldSel (.ident "targetType" (.localVar false 28) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable }) "Implements" { kind := .methodVal, recv := (.named "internal/reflectlite" "Type" []), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.named "internal/reflectlite" "Type" [])] false [(.basic .bool)]), mode := .value }) [(.ident "errorType" (.pkgVar "errors") { ty := (.named "internal/reflectlite" "Type" []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [101, 114, 114, 111, 114, 115, 58, 32, 42, 116, 97, 114, 103, 101, 116, 32, 109, 117, 115, 116, 32, 98, 101, 32, 105, 110, 116, 101, 114, 102, 97, 99, 101, 32, 111, 114, 32, 105, 109, 112, 108, 101, 109, 101, 110, 116, 32, 101, 114, 114, 111, 114]) })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ret [(.call (.ident "as" (.func "errors" []) { ty := (.func [(.named "" "error" []), (.interface [] []), (.named "internal/reflectlite" "Value" []), (.named "internal/reflectlite" "Type" [])] false [(.basic .bool)]), mode := .value }) [(.ident "err" (.localVar false 24) { ty := (.named "" "error" []), mode := .variable }), (.ident "target" (.localVar false 25) { ty := (.interface [] []), mode := .variable }), (.ident "val" (.localVar false 26) { ty := (.named "internal/reflectlite" "Value" []), mode := .variable }), (.ident "targetType" (.localVar false 28) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "wrap.go:102:1" })
+(.ret [(.call (.ident "as" (.func "errors" []) { ty := (.func [(.named "" "error" []), (.alias "" "any" [] (.interface [] [])), (.named "internal/reflectlite" "Value" []), (.named "internal/reflectlite" "Type" [])] false [(.basic .bool)]), mode := .value }) [(.ident "err" (.localVar false 24) { ty := (.named "" "error" []), mode := .variable }), (.ident "target" (.localVar false 25) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }), (.ident "val" (.localVar false 26) { ty := (.named "internal/reflectlite" "Value" []), mode := .variable }), (.ident "targetType" (.localVar false 28) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "As finds the first error in err's tree that matches target, and if one is found, sets\ntarget to that error value and returns true. Otherwise, it returns false.\n\nFor most uses, prefer [AsType]. As is equivalent to [AsType] but sets its target\nargument rather than returning the matching error and doesn't require its target\nargument to implement error.\n\nThe tree consists of err itself, followed by the errors obtained by repeatedly\ncalling its Unwrap() error or Unwrap() []error method. When err wraps multiple\nerrors, As examines err followed by a depth-first traversal of its children.\n\nAn error matches target if the error's concrete value is assignable to the value\npointed to by target, or if the error has a method As(any) bool such that\nAs(target) returns true. In the latter case, the As method is responsible for\nsetting target.\n\nAn error type might provide an As method so it can be treated as if it were a\ndifferent error type.\n\nAs panics if target is not a non-nil pointer to either a type that implements\nerror, or to any interface type."
+  pos := "wrap.go:102:6" })
 
 def decl12 : Decl :=
   (.func {
@@ -165,15 +210,15 @@ def decl12 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "err", ty := (.named "" "error" []) }, { name := "target", ty := (.interface [] []) }, { name := "targetVal", ty := (.named "internal/reflectlite" "Value" []) }, { name := "targetType", ty := (.named "internal/reflectlite" "Type" []) }]
+  params := [{ name := "err", ty := (.named "" "error" []) }, { name := "target", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "targetVal", ty := (.named "internal/reflectlite" "Value" []) }, { name := "targetType", ty := (.named "internal/reflectlite" "Type" []) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.forS none none none [
-(.ifS none (.call (.fieldSel (.call (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeOf" (.func "internal/reflectlite" []) { ty := (.func [(.interface [] [])] false [(.named "internal/reflectlite" "Type" [])]), mode := .value }) [(.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.named "internal/reflectlite" "Type" []), mode := .value }) "AssignableTo" { kind := .methodVal, recv := (.named "internal/reflectlite" "Type" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.named "internal/reflectlite" "Type" [])] false [(.basic .bool)]), mode := .value }) [(.ident "targetType" (.localVar false 29) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
-(.expr (.call (.fieldSel (.call (.fieldSel (.ident "targetVal" (.localVar false 31) { ty := (.named "internal/reflectlite" "Value" []), mode := .variable }) "Elem" { kind := .methodVal, recv := (.named "internal/reflectlite" "Value" []), index := [3], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.named "internal/reflectlite" "Value" [])]), mode := .value }) [] false { ty := (.named "internal/reflectlite" "Value" []), mode := .value }) "Set" { kind := .methodVal, recv := (.named "internal/reflectlite" "Value" []), index := [7], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.named "internal/reflectlite" "Value" [])] false []), mode := .value }) [(.call (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "ValueOf" (.func "internal/reflectlite" []) { ty := (.func [(.interface [] [])] false [(.named "internal/reflectlite" "Value" [])]), mode := .value }) [(.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.named "internal/reflectlite" "Value" []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.call (.fieldSel (.call (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeOf" (.func "internal/reflectlite" []) { ty := (.func [(.alias "" "any" [] (.interface [] []))] false [(.named "internal/reflectlite" "Type" [])]), mode := .value }) [(.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.named "internal/reflectlite" "Type" []), mode := .value }) "AssignableTo" { kind := .methodVal, recv := (.named "internal/reflectlite" "Type" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.named "internal/reflectlite" "Type" [])] false [(.basic .bool)]), mode := .value }) [(.ident "targetType" (.localVar false 29) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
+(.expr (.call (.fieldSel (.call (.fieldSel (.ident "targetVal" (.localVar false 31) { ty := (.named "internal/reflectlite" "Value" []), mode := .variable }) "Elem" { kind := .methodVal, recv := (.named "internal/reflectlite" "Value" []), index := [3], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.named "internal/reflectlite" "Value" [])]), mode := .value }) [] false { ty := (.named "internal/reflectlite" "Value" []), mode := .value }) "Set" { kind := .methodVal, recv := (.named "internal/reflectlite" "Value" []), index := [7], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.named "internal/reflectlite" "Value" [])] false []), mode := .value }) [(.call (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "ValueOf" (.func "internal/reflectlite" []) { ty := (.func [(.alias "" "any" [] (.interface [] []))] false [(.named "internal/reflectlite" "Value" [])]), mode := .value }) [(.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable })] false { ty := (.named "internal/reflectlite" "Value" []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none),
-(.ifS (some (.define [(.ident "x" (.localVar true 32) { ty := (.interface [(.mk "As" "" (.func [(.interface [] [])] false [(.basic .bool)]))] []), mode := .novalue }), (.ident "ok" (.localVar true 33) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable }) (.interface [(.mk "As" "" (.func [(.interface [] [])] false [(.basic .bool)]))] []) { ty := (.tuple [(.interface [(.mk "As" "" (.func [(.interface [] [])] false [(.basic .bool)]))] []), (.basic .bool)]), mode := .commaok })])) (.binary .land (.ident "ok" (.localVar false 33) { ty := (.basic .bool), mode := .variable }) (.call (.fieldSel (.ident "x" (.localVar false 32) { ty := (.interface [(.mk "As" "" (.func [(.interface [] [])] false [(.basic .bool)]))] []), mode := .variable }) "As" { kind := .methodVal, recv := (.interface [(.mk "As" "" (.func [(.interface [] [])] false [(.basic .bool)]))] []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.ident "target" (.localVar false 34) { ty := (.interface [] []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
+(.ifS (some (.define [(.ident "x" (.localVar true 32) { ty := (.interface [(.mk "As" "" (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]))] []), mode := .novalue }), (.ident "ok" (.localVar true 33) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable }) (.interface [(.mk "As" "" (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]))] []) { ty := (.tuple [(.interface [(.mk "As" "" (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]))] []), (.basic .bool)]), mode := .commaok })])) (.binary .land (.ident "ok" (.localVar false 33) { ty := (.basic .bool), mode := .variable }) (.call (.fieldSel (.ident "x" (.localVar false 32) { ty := (.interface [(.mk "As" "" (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]))] []), mode := .variable }) "As" { kind := .methodVal, recv := (.interface [(.mk "As" "" (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]))] []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]), mode := .value }) [(.ident "target" (.localVar false 34) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none),
 (.typeSwitch none (some "x") (.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable }) [(.mk (some [(.typeExpr { ty := (.interface [(.mk "Unwrap" "" (.func [] false [(.named "" "error" [])]))] []), mode := .typexpr })]) [] [
 (.assign [(.ident "err" (.localVar false 30) { ty := (.named "" "error" []), mode := .variable })] [(.call (.fieldSel (.ident "x" (.localVar false 35) { ty := (.interface [(.mk "Unwrap" "" (.func [] false [(.named "" "error" [])]))] []), mode := .variable }) "Unwrap" { kind := .methodVal, recv := (.interface [(.mk "Unwrap" "" (.func [] false [(.named "" "error" [])]))] []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) [] false { ty := (.named "" "error" []), mode := .value })]),
@@ -182,14 +227,17 @@ def decl12 : Decl :=
 (.range (some (.ident "_" (.localVar true 36) { ty := (.basic .int), mode := .novalue })) (some (.ident "err" (.localVar true 37) { ty := (.named "" "error" []), mode := .novalue })) true (.call (.fieldSel (.ident "x" (.localVar false 38) { ty := (.interface [(.mk "Unwrap" "" (.func [] false [(.slice (.named "" "error" []))]))] []), mode := .variable }) "Unwrap" { kind := .methodVal, recv := (.interface [(.mk "Unwrap" "" (.func [] false [(.slice (.named "" "error" []))]))] []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.slice (.named "" "error" []))]), mode := .value }) [] false { ty := (.slice (.named "" "error" [])), mode := .value }) [
 (.ifS none (.binary .eql (.ident "err" (.localVar false 37) { ty := (.named "" "error" []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 .cont] none),
-(.ifS none (.call (.ident "as" (.func "errors" []) { ty := (.func [(.named "" "error" []), (.interface [] []), (.named "internal/reflectlite" "Value" []), (.named "internal/reflectlite" "Type" [])] false [(.basic .bool)]), mode := .value }) [(.ident "err" (.localVar false 37) { ty := (.named "" "error" []), mode := .variable }), (.ident "target" (.localVar false 34) { ty := (.interface [] []), mode := .variable }), (.ident "targetVal" (.localVar false 31) { ty := (.named "internal/reflectlite" "Value" []), mode := .variable }), (.ident "targetType" (.localVar false 29) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.call (.ident "as" (.func "errors" []) { ty := (.func [(.named "" "error" []), (.alias "" "any" [] (.interface [] [])), (.named "internal/reflectlite" "Value" []), (.named "internal/reflectlite" "Type" [])] false [(.basic .bool)]), mode := .value }) [(.ident "err" (.localVar false 37) { ty := (.named "" "error" []), mode := .variable }), (.ident "target" (.localVar false 34) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }), (.ident "targetVal" (.localVar false 31) { ty := (.named "internal/reflectlite" "Value" []), mode := .variable }), (.ident "targetType" (.localVar false 29) { ty := (.named "internal/reflectlite" "Type" []), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none)]),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])]), (.mk none [] [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])])])])
-  pos := "wrap.go:121:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "wrap.go:121:6" })
 
 def decl13 : Decl :=
-  (.unsupported "var declaration" "wrap.go:152:1")
+  (.vars [{ names := [{ name := "errorType", ty := (.named "internal/reflectlite" "Type" []), blankName := "_@wrap.go:152" }], hasValues := true, source := "var errorType = reflectlite.TypeOf((*error)(nil)).Elem()", declaresTypes := false }])
 
 def decl14 : Decl :=
   (.func {
@@ -206,7 +254,10 @@ def decl14 : Decl :=
 (.ret [(.ident "zero" (.localVar false 40) { ty := (.typeParam "E" 0), mode := .variable }), (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
 (.varDecl [(.varSpec [(.ident "pe" (.localVar true 41) { ty := (.pointer (.typeParam "E" 0)), mode := .novalue })] [])]),
 (.ret [(.call (.ident "asType" (.func "errors" [(.typeParam "E" 0)]) { ty := (.func [(.named "" "error" []), (.pointer (.pointer (.typeParam "E" 0)))] false [(.typeParam "E" 0), (.basic .bool)]), mode := .value }) [(.ident "err" (.localVar false 39) { ty := (.named "" "error" []), mode := .variable }), (.unary .addr (.ident "pe" (.localVar false 41) { ty := (.pointer (.typeParam "E" 0)), mode := .variable }) { ty := (.pointer (.pointer (.typeParam "E" 0))), mode := .value })] false { ty := (.tuple [(.typeParam "E" 0), (.basic .bool)]), mode := .value })])])
-  pos := "wrap.go:167:1" })
+  localTypes := []
+  hasBody := true
+  doc := "AsType finds the first error in err's tree that matches the type E, and\nif one is found, returns that error value and true. Otherwise, it\nreturns the zero value of E and false.\n\nThe tree consists of err itself, followed by the errors obtained by\nrepeatedly calling its Unwrap() error or Unwrap() []error method. When\nerr wraps multiple errors, AsType examines err followed by a\ndepth-first traversal of its children.\n\nAn error err matches the type E if the type assertion err.(E) holds,\nor if the error has a method As(any) bool such that err.As(target)\nreturns true when target is a non-nil *E. In the latter case, the As\nmethod is responsible for setting target."
+  pos := "wrap.go:167:6" })
 
 def decl15 : Decl :=
   (.func {
@@ -221,10 +272,10 @@ def decl15 : Decl :=
 (.forS none none none [
 (.ifS (some (.define [(.ident "e" (.localVar true 42) { ty := (.typeParam "E" 0), mode := .novalue }), (.ident "ok" (.localVar true 43) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "err" (.localVar false 44) { ty := (.named "" "error" []), mode := .variable }) (.typeParam "E" 0) { ty := (.tuple [(.typeParam "E" 0), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false 43) { ty := (.basic .bool), mode := .variable }) [
 (.ret [(.ident "e" (.localVar false 42) { ty := (.typeParam "E" 0), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none),
-(.ifS (some (.define [(.ident "x" (.localVar true 45) { ty := (.interface [(.mk "As" "" (.func [(.interface [] [])] false [(.basic .bool)]))] []), mode := .novalue }), (.ident "ok" (.localVar true 46) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "err" (.localVar false 44) { ty := (.named "" "error" []), mode := .variable }) (.interface [(.mk "As" "" (.func [(.interface [] [])] false [(.basic .bool)]))] []) { ty := (.tuple [(.interface [(.mk "As" "" (.func [(.interface [] [])] false [(.basic .bool)]))] []), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false 46) { ty := (.basic .bool), mode := .variable }) [
+(.ifS (some (.define [(.ident "x" (.localVar true 45) { ty := (.interface [(.mk "As" "" (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]))] []), mode := .novalue }), (.ident "ok" (.localVar true 46) { ty := (.basic .bool), mode := .novalue })] [(.typeAssert (.ident "err" (.localVar false 44) { ty := (.named "" "error" []), mode := .variable }) (.interface [(.mk "As" "" (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]))] []) { ty := (.tuple [(.interface [(.mk "As" "" (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]))] []), (.basic .bool)]), mode := .commaok })])) (.ident "ok" (.localVar false 46) { ty := (.basic .bool), mode := .variable }) [
 (.ifS none (.binary .eql (.star (.ident "ppe" (.localVar false 47) { ty := (.pointer (.pointer (.typeParam "E" 0))), mode := .variable }) { ty := (.pointer (.typeParam "E" 0)), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.star (.ident "ppe" (.localVar false 47) { ty := (.pointer (.pointer (.typeParam "E" 0))), mode := .variable }) { ty := (.pointer (.typeParam "E" 0)), mode := .variable })] [(.call (.ident "new" (.builtin "new") { ty := (.func [(.typeParam "E" 0)] false [(.pointer (.typeParam "E" 0))]), mode := .builtin }) [(.typeExpr { ty := (.typeParam "E" 0), mode := .typexpr })] false { ty := (.pointer (.typeParam "E" 0)), mode := .value })])] none),
-(.ifS none (.call (.fieldSel (.ident "x" (.localVar false 45) { ty := (.interface [(.mk "As" "" (.func [(.interface [] [])] false [(.basic .bool)]))] []), mode := .variable }) "As" { kind := .methodVal, recv := (.interface [(.mk "As" "" (.func [(.interface [] [])] false [(.basic .bool)]))] []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.interface [] [])] false [(.basic .bool)]), mode := .value }) [(.star (.ident "ppe" (.localVar false 47) { ty := (.pointer (.pointer (.typeParam "E" 0))), mode := .variable }) { ty := (.pointer (.typeParam "E" 0)), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
+(.ifS none (.call (.fieldSel (.ident "x" (.localVar false 45) { ty := (.interface [(.mk "As" "" (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]))] []), mode := .variable }) "As" { kind := .methodVal, recv := (.interface [(.mk "As" "" (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]))] []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]), mode := .value }) [(.star (.ident "ppe" (.localVar false 47) { ty := (.pointer (.pointer (.typeParam "E" 0))), mode := .variable }) { ty := (.pointer (.typeParam "E" 0)), mode := .variable })] false { ty := (.basic .bool), mode := .value }) [
 (.ret [(.star (.star (.ident "ppe" (.localVar false 47) { ty := (.pointer (.pointer (.typeParam "E" 0))), mode := .variable }) { ty := (.pointer (.typeParam "E" 0)), mode := .variable }) { ty := (.typeParam "E" 0), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none)] none),
 (.typeSwitch none (some "x") (.ident "err" (.localVar false 44) { ty := (.named "" "error" []), mode := .variable }) [(.mk (some [(.typeExpr { ty := (.interface [(.mk "Unwrap" "" (.func [] false [(.named "" "error" [])]))] []), mode := .typexpr })]) [] [
 (.assign [(.ident "err" (.localVar false 44) { ty := (.named "" "error" []), mode := .variable })] [(.call (.fieldSel (.ident "x" (.localVar false 48) { ty := (.interface [(.mk "Unwrap" "" (.func [] false [(.named "" "error" [])]))] []), mode := .variable }) "Unwrap" { kind := .methodVal, recv := (.interface [(.mk "Unwrap" "" (.func [] false [(.named "" "error" [])]))] []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) [] false { ty := (.named "" "error" []), mode := .value })]),
@@ -237,16 +288,24 @@ def decl15 : Decl :=
 (.ret [(.ident "x" (.localVar false 52) { ty := (.typeParam "E" 0), mode := .variable }), (.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none)]),
 (.ret [])]), (.mk none [] [
 (.ret [])])])])])
-  pos := "wrap.go:176:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "wrap.go:176:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "errors", name := "errorString", typeParams := [], underlying := (.struct [(.mk "s" (.basic .string) false "")]) },
+  { pkg := "errors", name := "errorString", typeParams := [], underlying := (.struct [(.mk "s" (.basic .string) false "")] "struct{s string}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "errors", name := "joinError", typeParams := [], underlying := (.struct [(.mk "errs" (.slice (.named "" "error" [])) false "")]) },
-  { pkg := "internal/reflectlite", name := "Value", typeParams := [], underlying := (.struct [(.mk "typ_" (.interface [] []) false ""), (.mk "ptr" (.interface [] []) false ""), (.mk "flag" (.named "internal/reflectlite" "flag" []) true "")]) },
-  { pkg := "internal/reflectlite", name := "Type", typeParams := [], underlying := (.interface [(.mk "AssignableTo" "" (.func [(.named "internal/reflectlite" "Type" [])] false [(.basic .bool)])), (.mk "Comparable" "" (.func [] false [(.basic .bool)])), (.mk "Elem" "" (.func [] false [(.named "internal/reflectlite" "Type" [])])), (.mk "Implements" "" (.func [(.named "internal/reflectlite" "Type" [])] false [(.basic .bool)])), (.mk "Kind" "" (.func [] false [(.named "internal/abi" "Kind" [])])), (.mk "Name" "" (.func [] false [(.basic .string)])), (.mk "PkgPath" "" (.func [] false [(.basic .string)])), (.mk "Size" "" (.func [] false [(.basic .uintptr)])), (.mk "String" "" (.func [] false [(.basic .string)])), (.mk "tok" "internal/reflectlite" (.func [] false [(.interface [] [])]))] []) },
+  { pkg := "errors", name := "joinError", typeParams := [], underlying := (.struct [(.mk "errs" (.slice (.named "" "error" [])) false "")] "struct{errs []error}") },
+  { pkg := "internal/reflectlite", name := "Value", typeParams := [], underlying := (.struct [(.mk "typ_" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "ptr" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "flag" (.named "internal/reflectlite" "flag" []) true "")] "struct{typ_ any; ptr any; internal/reflectlite.flag}") },
+  { pkg := "internal/reflectlite", name := "Type", typeParams := [], underlying := (.interface [(.mk "AssignableTo" "" (.func [(.named "internal/reflectlite" "Type" [])] false [(.basic .bool)])), (.mk "Comparable" "" (.func [] false [(.basic .bool)])), (.mk "Elem" "" (.func [] false [(.named "internal/reflectlite" "Type" [])])), (.mk "Implements" "" (.func [(.named "internal/reflectlite" "Type" [])] false [(.basic .bool)])), (.mk "Kind" "" (.func [] false [(.alias "internal/reflectlite" "Kind" [] (.named "internal/abi" "Kind" []))])), (.mk "Name" "" (.func [] false [(.basic .string)])), (.mk "PkgPath" "" (.func [] false [(.basic .string)])), (.mk "Size" "" (.func [] false [(.basic .uintptr)])), (.mk "String" "" (.func [] false [(.basic .string)])), (.mk "tok" "internal/reflectlite" (.func [] false [(.alias "" "any" [] (.interface [] []))]))] []) },
   { pkg := "internal/abi", name := "Kind", typeParams := [], underlying := (.basic .uint8) },
   { pkg := "internal/reflectlite", name := "flag", typeParams := [], underlying := (.basic .uintptr) }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "ErrUnsupported", ty := (.named "" "error" []), blankName := "_@errors.go:90" }], rhs := (.call (.ident "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 115, 117, 112, 112, 111, 114, 116, 101, 100, 32, 111, 112, 101, 114, 97, 116, 105, 111, 110]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "errorType", ty := (.named "internal/reflectlite" "Type" []), blankName := "_@wrap.go:152" }], rhs := (.call (.fieldSel (.call (.selector (.ident "reflectlite" (.pkgName "internal/reflectlite") { ty := (.unsupported "invalid type"), mode := .novalue }) "TypeOf" (.func "internal/reflectlite" []) { ty := (.func [(.alias "" "any" [] (.interface [] []))] false [(.named "internal/reflectlite" "Type" [])]), mode := .value }) [(.call (.typeExpr { ty := (.pointer (.named "" "error" [])), mode := .typexpr }) [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.pointer (.named "" "error" [])), mode := .value })] false { ty := (.named "internal/reflectlite" "Type" []), mode := .value }) "Elem" { kind := .methodVal, recv := (.named "internal/reflectlite" "Type" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.named "internal/reflectlite" "Type" [])]), mode := .value }) [] false { ty := (.named "internal/reflectlite" "Type" []), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["!*", "Is", "Unwrap", "New", "AsType", "asType", "errorString*", "ErrUnsupported", "is", "Join", "As", "as", "errorType"], imports := ["!*", "internal/reflectlite"], trusted := [], skip := [], extraTranslated := ["joinError"], bootstrap := none }
 
 def pkg : Package where
   path := "errors"
@@ -254,5 +313,8 @@ def pkg : Package where
   imports := [{ path := "unsafe", name := "unsafe" }, { path := "internal/reflectlite", name := "reflectlite" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.errors

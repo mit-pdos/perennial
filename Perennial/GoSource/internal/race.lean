@@ -14,52 +14,230 @@ namespace Perennial.GoSource.internal.race
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "const declaration" "norace.go:14:1")
+  (.consts [{ names := [{ name := "Enabled", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): Acquire" "norace.go:16:1")
+  (.func {
+  name := "Acquire"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:16:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): Release" "norace.go:19:1")
+  (.func {
+  name := "Release"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:19:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): ReleaseMerge" "norace.go:22:1")
+  (.func {
+  name := "ReleaseMerge"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:22:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): Disable" "norace.go:25:1")
+  (.func {
+  name := "Disable"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:25:6" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Enable" "norace.go:28:1")
+  (.func {
+  name := "Enable"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:28:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): Read" "norace.go:31:1")
+  (.func {
+  name := "Read"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:31:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): ReadPC" "norace.go:34:1")
+  (.func {
+  name := "ReadPC"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .unsafePointer) }, { name := "callerpc", ty := (.basic .uintptr) }, { name := "pc", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:34:6" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): ReadObjectPC" "norace.go:37:1")
+  (.func {
+  name := "ReadObjectPC"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.pointer (.named "internal/abi" "Type" [])) }, { name := "addr", ty := (.basic .unsafePointer) }, { name := "callerpc", ty := (.basic .uintptr) }, { name := "pc", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:37:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): Write" "norace.go:40:1")
+  (.func {
+  name := "Write"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:40:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): WritePC" "norace.go:43:1")
+  (.func {
+  name := "WritePC"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .unsafePointer) }, { name := "callerpc", ty := (.basic .uintptr) }, { name := "pc", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:43:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): WriteObjectPC" "norace.go:46:1")
+  (.func {
+  name := "WriteObjectPC"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.pointer (.named "internal/abi" "Type" [])) }, { name := "addr", ty := (.basic .unsafePointer) }, { name := "callerpc", ty := (.basic .uintptr) }, { name := "pc", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:46:6" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): ReadRange" "norace.go:49:1")
+  (.func {
+  name := "ReadRange"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .unsafePointer) }, { name := "len", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:49:6" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): WriteRange" "norace.go:52:1")
+  (.func {
+  name := "WriteRange"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "addr", ty := (.basic .unsafePointer) }, { name := "len", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:52:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): Errors" "norace.go:55:1")
+  (.func {
+  name := "Errors"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "norace.go:55:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "internal/abi", name := "Type", typeParams := [], underlying := (.struct [(.mk "Size_" (.basic .uintptr) false ""), (.mk "PtrBytes" (.basic .uintptr) false ""), (.mk "Hash" (.basic .uint32) false ""), (.mk "TFlag" (.named "internal/abi" "TFlag" []) false ""), (.mk "Align_" (.basic .uint8) false ""), (.mk "FieldAlign_" (.basic .uint8) false ""), (.mk "Kind_" (.named "internal/abi" "Kind" []) false ""), (.mk "Equal" (.func [(.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]) false ""), (.mk "GCData" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Str" (.named "internal/abi" "NameOff" []) false ""), (.mk "PtrToThis" (.named "internal/abi" "TypeOff" []) false "")] "struct{Size_ uintptr; PtrBytes uintptr; Hash uint32; TFlag internal/abi.TFlag; Align_ uint8; FieldAlign_ uint8; Kind_ internal/abi.Kind; Equal func(unsafe.Pointer, unsafe.Pointer) bool; GCData *byte; Str internal/abi.NameOff; PtrToThis internal/abi.TypeOff}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "internal/abi", name := "TFlag", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "internal/abi", name := "Kind", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "internal/abi", name := "NameOff", typeParams := [], underlying := (.basic .int32) },
+  { pkg := "internal/abi", name := "TypeOff", typeParams := [], underlying := (.basic .int32) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["Enabled"], imports := ["!*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "internal/race"
@@ -67,5 +245,8 @@ def pkg : Package where
   imports := [{ path := "internal/abi", name := "abi" }, { path := "unsafe", name := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.internal.race

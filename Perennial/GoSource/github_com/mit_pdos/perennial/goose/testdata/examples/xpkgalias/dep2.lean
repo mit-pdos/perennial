@@ -14,13 +14,18 @@ namespace Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.exampl
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "dep2.go:4:1")
+  (.types [{ name := "Y", isAlias := false, typeParams := [], defn := (.struct [(.mk "v" (.basic .uint64) false "")] "struct{v uint64}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep2.go:4:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "type declaration" "dep2.go:6:1")
+  (.types [{ name := "Box", isAlias := false, typeParams := ["T"], defn := (.struct [(.mk "v" (.typeParam "T" 0) false "")] "struct{v T}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dep2.go:6:6" }])
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/xpkgalias/dep2"
@@ -28,5 +33,8 @@ def pkg : Package where
   imports := []
   decls := [decl0, decl1]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.xpkgalias.dep2

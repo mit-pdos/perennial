@@ -14,82 +14,322 @@ namespace Perennial.GoSource.os
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "dir.go:15:1")
+  (.types [{ name := "readdirMode", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dir.go:15:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "const declaration" "dir.go:17:1")
+  (.consts [{ names := [{ name := "readdirName", info := { ty := (.named "os" "readdirMode" []), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "readdirDirEntry", info := { ty := (.named "os" "readdirMode" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "readdirFileInfo", info := { ty := (.named "os" "readdirMode" []), mode := .constant, val := some (.int (2)) } }], comment := "" }])
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): Readdir" "dir.go:40:1")
+  (.func {
+  name := "Readdir"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Readdir reads the contents of the directory associated with file and\nreturns a slice of up to n [FileInfo] values, as would be returned\nby [Lstat], in directory order. Subsequent calls on the same file will yield\nfurther FileInfos.\n\nIf n > 0, Readdir returns at most n FileInfo structures. In this case, if\nReaddir returns an empty slice, it will return a non-nil error\nexplaining why. At the end of a directory, the error is [io.EOF].\n\nIf n <= 0, Readdir returns all the FileInfo from the directory in\na single slice. In this case, if Readdir succeeds (reads all\nthe way to the end of the directory), it returns the slice and a\nnil error. If it encounters an error before the end of the\ndirectory, Readdir returns the FileInfo read until that point\nand a non-nil error.\n\nMost clients are better served by the more efficient ReadDir method."
+  pos := "dir.go:40:16" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): Readdirnames" "dir.go:69:1")
+  (.func {
+  name := "Readdirnames"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "names", ty := (.slice (.basic .string)) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Readdirnames reads the contents of the directory associated with file\nand returns a slice of up to n names of files in the directory,\nin directory order. Subsequent calls on the same file will yield\nfurther names.\n\nIf n > 0, Readdirnames returns at most n names. In this case, if\nReaddirnames returns an empty slice, it will return a non-nil error\nexplaining why. At the end of a directory, the error is [io.EOF].\n\nIf n <= 0, Readdirnames returns all the names from the directory in\na single slice. In this case, if Readdirnames succeeds (reads all\nthe way to the end of the directory), it returns the slice and a\nnil error. If it encounters an error before the end of the\ndirectory, Readdirnames returns the names read until that point and\na non-nil error."
+  pos := "dir.go:69:16" })
 
 def decl4 : Decl :=
-  (.unsupported "type declaration" "dir.go:85:1")
+  (.types [{ name := "DirEntry", isAlias := true, typeParams := [], defn := (.named "io/fs" "DirEntry" []), target := (.named "io/fs" "DirEntry" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "dir.go:85:6" }])
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): ReadDir" "dir.go:97:1")
+  (.func {
+  name := "ReadDir"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadDir reads the contents of the directory associated with the file f\nand returns a slice of [DirEntry] values in directory order.\nSubsequent calls on the same file will yield later DirEntry records in the directory.\n\nIf n > 0, ReadDir returns at most n DirEntry records.\nIn this case, if ReadDir returns an empty slice, it will return an error explaining why.\nAt the end of a directory, the error is [io.EOF].\n\nIf n <= 0, ReadDir returns all the DirEntry records remaining in the directory.\nWhen it succeeds, it returns a nil error (not io.EOF)."
+  pos := "dir.go:97:16" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): ReadDir" "dir.go:114:1")
+  (.func {
+  name := "ReadDir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadDir reads the named directory,\nreturning all its directory entries sorted by filename.\nIf an error occurs reading the directory,\nReadDir returns the entries it was able to read before the error,\nalong with the error."
+  pos := "dir.go:114:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): CopyFS" "dir.go:145:1")
+  (.func {
+  name := "CopyFS"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dir", ty := (.basic .string) }, { name := "fsys", ty := (.named "io/fs" "FS" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CopyFS copies the file system fsys into the directory dir,\ncreating dir if necessary.\n\nFiles are created with mode 0o666 plus any execute permissions\nfrom the source, and directories are created with mode 0o777\n(before umask).\n\nCopyFS will not overwrite existing files. If a file name in fsys\nalready exists in the destination, CopyFS will return an error\nsuch that errors.Is(err, fs.ErrExist) will be true.\n\nSymbolic links in dir are followed.\n\nNew files added to fsys (including if dir is a subdirectory of fsys)\nwhile CopyFS is running are not guaranteed to be copied.\n\nCopying stops at and returns the first error encountered."
+  pos := "dir.go:145:6" })
 
 def decl8 : Decl :=
-  (.unsupported "type declaration" "dir_unix.go:20:1")
+  (.types [{ name := "dirInfo", isAlias := false, typeParams := [], defn := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "buf" (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))) false ""), (.mk "nbuf" (.basic .int) false ""), (.mk "bufp" (.basic .int) false "")] "struct{mu sync.Mutex; buf *[]byte; nbuf int; bufp int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "close", id := "os.close", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "dirInfo", origin := "dirInfo.close" }], pos := "dir_unix.go:20:6" }])
 
 def decl9 : Decl :=
-  (.unsupported "const declaration" "dir_unix.go:27:1")
+  (.consts [{ names := [{ name := "blockSize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8192)) } }], comment := "" }])
 
 def decl10 : Decl :=
-  (.unsupported "var declaration" "dir_unix.go:32:1")
+  (.vars [{ names := [{ name := "dirBufPool", ty := (.named "sync" "Pool" []), blankName := "_@dir_unix.go:32" }], hasValues := true, source := "var dirBufPool = sync.Pool{ New: func() any { buf := make([]byte, blockSize) return &buf }, }", declaresTypes := false }])
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): close" "dir_unix.go:40:1")
+  (.func {
+  name := "close"
+  recv := (some { name := "d", ty := (.pointer (.named "os" "dirInfo" [])), typeName := "dirInfo" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dir_unix.go:40:19" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): readdir" "dir_unix.go:47:1")
+  (.func {
+  name := "readdir"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }, { name := "mode", ty := (.named "os" "readdirMode" []) }]
+  variadic := false
+  results := [{ name := "names", ty := (.slice (.basic .string)) }, { name := "dirents", ty := (.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))) }, { name := "infos", ty := (.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dir_unix.go:47:16" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): readInt" "dir_unix.go:172:1")
+  (.func {
+  name := "readInt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "off", ty := (.basic .uintptr) }, { name := "size", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "u", ty := (.basic .uint64) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "readInt returns the size-bytes unsigned integer in native byte order at offset off."
+  pos := "dir_unix.go:172:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): readIntBE" "dir_unix.go:182:1")
+  (.func {
+  name := "readIntBE"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "size", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dir_unix.go:182:6" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): readIntLE" "dir_unix.go:197:1")
+  (.func {
+  name := "readIntLE"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "size", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dir_unix.go:197:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): direntIno" "dirent_linux.go:12:1")
+  (.func {
+  name := "direntIno"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dirent_linux.go:12:6" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): direntReclen" "dirent_linux.go:16:1")
+  (.func {
+  name := "direntReclen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dirent_linux.go:16:6" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): direntNamlen" "dirent_linux.go:20:1")
+  (.func {
+  name := "direntNamlen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dirent_linux.go:20:6" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): direntType" "dirent_linux.go:28:1")
+  (.func {
+  name := "direntType"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dirent_linux.go:28:6" })
 
 def decl20 : Decl :=
-  (.unsupported "not translated (goose config): isNoFollowErr" "eloop_other.go:15:1")
+  (.func {
+  name := "isNoFollowErr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "isNoFollowErr reports whether err may result from O_NOFOLLOW blocking an open operation."
+  pos := "eloop_other.go:15:6" })
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): Expand" "env.go:16:1")
+  (.func {
+  name := "Expand"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "mapping", ty := (.func [(.basic .string)] false [(.basic .string)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Expand replaces ${var} or $var in the string based on the mapping function.\nFor example, [os.ExpandEnv](s) is equivalent to [os.Expand](s, [os.Getenv])."
+  pos := "env.go:16:6" })
 
 def decl22 : Decl :=
-  (.unsupported "not translated (goose config): ExpandEnv" "env.go:50:1")
+  (.func {
+  name := "ExpandEnv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ExpandEnv replaces ${var} or $var in the string according to the values\nof the current environment variables. References to undefined\nvariables are replaced by the empty string."
+  pos := "env.go:50:6" })
 
 def decl23 : Decl :=
-  (.unsupported "not translated (goose config): isShellSpecialVar" "env.go:56:1")
+  (.func {
+  name := "isShellSpecialVar"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.basic .uint8) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "isShellSpecialVar reports whether the character identifies a special\nshell variable such as $*."
+  pos := "env.go:56:6" })
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): isAlphaNum" "env.go:65:1")
+  (.func {
+  name := "isAlphaNum"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.basic .uint8) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "isAlphaNum reports whether the byte is an ASCII letter, number, or underscore."
+  pos := "env.go:65:6" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): getShellName" "env.go:72:1")
+  (.func {
+  name := "getShellName"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "getShellName returns the name that begins the string and the number of bytes\nconsumed to extract it. If the name is enclosed in {}, it's part of a ${}\nexpansion and two more bytes are needed than the length of the name."
+  pos := "env.go:72:6" })
 
 def decl26 : Decl :=
   (.func {
@@ -104,25 +344,88 @@ def decl26 : Decl :=
 (.expr (.call (.selector (.ident "testlog" (.pkgName "internal/testlog") { ty := (.unsupported "invalid type"), mode := .novalue }) "Getenv" (.func "internal/testlog" []) { ty := (.func [(.basic .string)] false []), mode := .value }) [(.ident "key" (.localVar false 0) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.define [(.ident "v" (.localVar true 1) { ty := (.basic .string), mode := .novalue }), (.ident "_" (.localVar true 2) { ty := (.basic .bool), mode := .novalue })] [(.call (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "Getenv" (.func "syscall" []) { ty := (.func [(.basic .string)] false [(.basic .string), (.basic .bool)]), mode := .value }) [(.ident "key" (.localVar false 0) { ty := (.basic .string), mode := .variable })] false { ty := (.tuple [(.basic .string), (.basic .bool)]), mode := .value })]),
 (.ret [(.ident "v" (.localVar false 1) { ty := (.basic .string), mode := .variable })])])
-  pos := "env.go:101:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Getenv retrieves the value of the environment variable named by the key.\nIt returns the value, which will be empty if the variable is not present.\nTo distinguish between an empty value and an unset value, use [LookupEnv]."
+  pos := "env.go:101:6" })
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): LookupEnv" "env.go:112:1")
+  (.func {
+  name := "LookupEnv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LookupEnv retrieves the value of the environment variable named\nby the key. If the variable is present in the environment the\nvalue (which may be empty) is returned and the boolean is true.\nOtherwise the returned value will be empty and the boolean will\nbe false."
+  pos := "env.go:112:6" })
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): Setenv" "env.go:119:1")
+  (.func {
+  name := "Setenv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.basic .string) }, { name := "value", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Setenv sets the value of the environment variable named by the key.\nIt returns an error, if any."
+  pos := "env.go:119:6" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): Unsetenv" "env.go:128:1")
+  (.func {
+  name := "Unsetenv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Unsetenv unsets a single environment variable."
+  pos := "env.go:128:6" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): Clearenv" "env.go:133:1")
+  (.func {
+  name := "Clearenv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Clearenv deletes all environment variables."
+  pos := "env.go:133:6" })
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): Environ" "env.go:139:1")
+  (.func {
+  name := "Environ"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Environ returns a copy of strings representing the environment,\nin the form \"key=value\"."
+  pos := "env.go:139:6" })
 
 def decl32 : Decl :=
-  (.unsupported "var declaration" "error.go:16:1")
+  (.vars [{ names := [{ name := "ErrInvalid", ty := (.named "" "error" []), blankName := "_@error.go:19" }], hasValues := true, source := "var // ErrInvalid indicates an invalid argument. // Methods on File will return this error when the receiver is nil. ErrInvalid = fs.ErrInvalid // \"invalid argument\"", declaresTypes := false }, { names := [{ name := "ErrPermission", ty := (.named "" "error" []), blankName := "_@error.go:21" }], hasValues := true, source := "var ErrPermission = fs.ErrPermission // \"permission denied\"", declaresTypes := false }, { names := [{ name := "ErrExist", ty := (.named "" "error" []), blankName := "_@error.go:22" }], hasValues := true, source := "var ErrExist = fs.ErrExist // \"file already exists\"", declaresTypes := false }, { names := [{ name := "ErrNotExist", ty := (.named "" "error" []), blankName := "_@error.go:23" }], hasValues := true, source := "var ErrNotExist = fs.ErrNotExist // \"file does not exist\"", declaresTypes := false }, { names := [{ name := "ErrClosed", ty := (.named "" "error" []), blankName := "_@error.go:24" }], hasValues := true, source := "var ErrClosed = fs.ErrClosed // \"file already closed\"", declaresTypes := false }, { names := [{ name := "ErrNoDeadline", ty := (.named "" "error" []), blankName := "_@error.go:26" }], hasValues := true, source := "var ErrNoDeadline = errNoDeadline() // \"file type does not support deadline\"", declaresTypes := false }, { names := [{ name := "ErrDeadlineExceeded", ty := (.named "" "error" []), blankName := "_@error.go:27" }], hasValues := true, source := "var ErrDeadlineExceeded = errDeadlineExceeded() // \"i/o timeout\"", declaresTypes := false }])
 
 def decl33 : Decl :=
   (.func {
@@ -135,7 +438,10 @@ def decl33 : Decl :=
   results := [{ name := "_", ty := (.named "" "error" []) }]
   body := (some [
 (.ret [(.selector (.ident "poll" (.pkgName "internal/poll") { ty := (.unsupported "invalid type"), mode := .novalue }) "ErrNoDeadline" (.pkgVar "internal/poll") { ty := (.named "" "error" []), mode := .variable })])])
-  pos := "error.go:30:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "error.go:30:6" })
 
 def decl34 : Decl :=
   (.func {
@@ -148,637 +454,2668 @@ def decl34 : Decl :=
   results := [{ name := "_", ty := (.named "" "error" []) }]
   body := (some [
 (.ret [(.selector (.ident "poll" (.pkgName "internal/poll") { ty := (.unsupported "invalid type"), mode := .novalue }) "ErrDeadlineExceeded" (.pkgVar "internal/poll") { ty := (.named "" "error" []), mode := .variable })])])
-  pos := "error.go:39:1" })
+  localTypes := []
+  hasBody := true
+  doc := "errDeadlineExceeded returns the value for os.ErrDeadlineExceeded.\nThis error comes from the internal/poll package, which is also\nused by package net. Doing it this way ensures that the net\npackage will return os.ErrDeadlineExceeded for an exceeded deadline,\nas documented by net.Conn.SetDeadline, without requiring any extra\nwork in the net package and without requiring the internal/poll\npackage to import os (which it can't, because that would be circular)."
+  pos := "error.go:39:6" })
 
 def decl35 : Decl :=
-  (.unsupported "type declaration" "error.go:41:1")
+  (.types [{ name := "timeout", isAlias := false, typeParams := [], defn := (.interface [(.mk "Timeout" "" (.func [] false [(.basic .bool)]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Timeout", id := "Timeout", index := [0], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "timeout", origin := "timeout.Timeout" }], ptrMethodSet := [], pos := "error.go:41:6" }])
 
 def decl36 : Decl :=
-  (.unsupported "type declaration" "error.go:46:1")
+  (.types [{ name := "PathError", isAlias := true, typeParams := [], defn := (.named "io/fs" "PathError" []), target := (.named "io/fs" "PathError" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "error.go:46:6" }])
 
 def decl37 : Decl :=
-  (.unsupported "type declaration" "error.go:49:1")
+  (.types [{ name := "SyscallError", isAlias := false, typeParams := [], defn := (.struct [(.mk "Syscall" (.basic .string) false ""), (.mk "Err" (.named "" "error" []) false "")] "struct{Syscall string; Err error}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "SyscallError", origin := "SyscallError.Error" }, { name := "Timeout", id := "Timeout", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "SyscallError", origin := "SyscallError.Timeout" }, { name := "Unwrap", id := "Unwrap", index := [1], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "SyscallError", origin := "SyscallError.Unwrap" }], pos := "error.go:49:6" }])
 
 def decl38 : Decl :=
-  (.unsupported "not translated (goose config): Error" "error.go:54:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "e", ty := (.pointer (.named "os" "SyscallError" [])), typeName := "SyscallError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "error.go:54:24" })
 
 def decl39 : Decl :=
-  (.unsupported "not translated (goose config): Unwrap" "error.go:56:1")
+  (.func {
+  name := "Unwrap"
+  recv := (some { name := "e", ty := (.pointer (.named "os" "SyscallError" [])), typeName := "SyscallError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "error.go:56:24" })
 
 def decl40 : Decl :=
-  (.unsupported "not translated (goose config): Timeout" "error.go:59:1")
+  (.func {
+  name := "Timeout"
+  recv := (some { name := "e", ty := (.pointer (.named "os" "SyscallError" [])), typeName := "SyscallError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Timeout reports whether this error represents a timeout."
+  pos := "error.go:59:24" })
 
 def decl41 : Decl :=
-  (.unsupported "not translated (goose config): NewSyscallError" "error.go:67:1")
+  (.func {
+  name := "NewSyscallError"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "syscall", ty := (.basic .string) }, { name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NewSyscallError returns, as an error, a new [SyscallError]\nwith the given system call name and error details.\nAs a convenience, if err is nil, NewSyscallError returns nil."
+  pos := "error.go:67:6" })
 
 def decl42 : Decl :=
-  (.unsupported "not translated (goose config): IsExist" "error.go:80:1")
+  (.func {
+  name := "IsExist"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsExist returns a boolean indicating whether its argument is known to report\nthat a file or directory already exists. It is satisfied by [ErrExist] as\nwell as some syscall errors.\n\nThis function predates [errors.Is]. It only supports errors returned by\nthe os package. New code should use errors.Is(err, fs.ErrExist)."
+  pos := "error.go:80:6" })
 
 def decl43 : Decl :=
-  (.unsupported "not translated (goose config): IsNotExist" "error.go:90:1")
+  (.func {
+  name := "IsNotExist"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsNotExist returns a boolean indicating whether its argument is known to\nreport that a file or directory does not exist. It is satisfied by\n[ErrNotExist] as well as some syscall errors.\n\nThis function predates [errors.Is]. It only supports errors returned by\nthe os package. New code should use errors.Is(err, fs.ErrNotExist)."
+  pos := "error.go:90:6" })
 
 def decl44 : Decl :=
-  (.unsupported "not translated (goose config): IsPermission" "error.go:100:1")
+  (.func {
+  name := "IsPermission"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsPermission returns a boolean indicating whether its argument is known to\nreport that permission is denied. It is satisfied by [ErrPermission] as well\nas some syscall errors.\n\nThis function predates [errors.Is]. It only supports errors returned by\nthe os package. New code should use errors.Is(err, fs.ErrPermission)."
+  pos := "error.go:100:6" })
 
 def decl45 : Decl :=
-  (.unsupported "not translated (goose config): IsTimeout" "error.go:112:1")
+  (.func {
+  name := "IsTimeout"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsTimeout returns a boolean indicating whether its argument is known\nto report that a timeout occurred.\n\nThis function predates [errors.Is], and the notion of whether an\nerror indicates a timeout can be ambiguous. For example, the Unix\nerror EWOULDBLOCK sometimes indicates a timeout and sometimes does not.\nNew code should use errors.Is with a value appropriate to the call\nreturning the error, such as [os.ErrDeadlineExceeded]."
+  pos := "error.go:112:6" })
 
 def decl46 : Decl :=
-  (.unsupported "not translated (goose config): underlyingErrorIs" "error.go:117:1")
+  (.func {
+  name := "underlyingErrorIs"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "err", ty := (.named "" "error" []) }, { name := "target", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "error.go:117:6" })
 
 def decl47 : Decl :=
-  (.unsupported "not translated (goose config): underlyingError" "error.go:131:1")
+  (.func {
+  name := "underlyingError"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "underlyingError returns the underlying error for known os error types."
+  pos := "error.go:131:6" })
 
 def decl48 : Decl :=
-  (.unsupported "type declaration" "error_errno.go:11:1")
+  (.types [{ name := "syscallErrorType", isAlias := true, typeParams := [], defn := (.named "syscall" "Errno" []), target := (.named "syscall" "Errno" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "error_errno.go:11:6" }])
 
 def decl49 : Decl :=
-  (.unsupported "const declaration" "error_errno.go:13:1")
+  (.consts [{ names := [{ name := "errENOSYS", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (38)) } }], comment := "" }, { names := [{ name := "errERANGE", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (34)) } }], comment := "" }, { names := [{ name := "errENOMEM", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (12)) } }], comment := "" }])
 
 def decl50 : Decl :=
-  (.unsupported "var declaration" "exec.go:17:1")
+  (.vars [{ names := [{ name := "ErrProcessDone", ty := (.named "" "error" []), blankName := "_@exec.go:19" }], hasValues := true, source := "var // ErrProcessDone indicates a [Process] has finished. ErrProcessDone = errors.New(\"os: process already finished\")", declaresTypes := false }, { names := [{ name := "errProcessReleased", ty := (.named "" "error" []), blankName := "_@exec.go:21" }], hasValues := true, source := "var // errProcessReleased indicates a [Process] has been released. errProcessReleased = errors.New(\"os: process already released\")", declaresTypes := false }, { names := [{ name := "ErrNoHandle", ty := (.named "" "error" []), blankName := "_@exec.go:23" }], hasValues := true, source := "var // ErrNoHandle indicates a [Process] does not have a handle. ErrNoHandle = errors.New(\"os: process handle unavailable\")", declaresTypes := false }])
 
 def decl51 : Decl :=
-  (.unsupported "type declaration" "exec.go:27:1")
+  (.types [{ name := "processStatus", isAlias := false, typeParams := [], defn := (.basic .uint32), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "exec.go:27:6" }])
 
 def decl52 : Decl :=
-  (.unsupported "const declaration" "exec.go:29:1")
+  (.consts [{ names := [{ name := "statusOK", info := { ty := (.named "os" "processStatus" []), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "statusDone", info := { ty := (.named "os" "processStatus" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "statusReleased", info := { ty := (.named "os" "processStatus" []), mode := .constant, val := some (.int (2)) } }], comment := "" }])
 
 def decl53 : Decl :=
-  (.unsupported "type declaration" "exec.go:43:1")
+  (.types [{ name := "Process", isAlias := false, typeParams := [], defn := (.struct [(.mk "Pid" (.basic .int) false ""), (.mk "state" (.named "sync/atomic" "Uint32" []) false ""), (.mk "sigMu" (.named "sync" "RWMutex" []) false ""), (.mk "handle" (.pointer (.named "os" "processHandle" [])) false ""), (.mk "cleanup" (.named "runtime" "Cleanup" []) false "")] "struct{Pid int; state sync/atomic.Uint32; sigMu sync.RWMutex; handle *os.processHandle; cleanup runtime.Cleanup}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Kill", id := "Kill", index := [5], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.Kill" }, { name := "Release", id := "Release", index := [3], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.Release" }, { name := "Signal", id := "Signal", index := [7], sig := (.func [(.named "os" "Signal" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.Signal" }, { name := "Wait", id := "Wait", index := [6], sig := (.func [] false [(.pointer (.named "os" "ProcessState" [])), (.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.Wait" }, { name := "WithHandle", id := "WithHandle", index := [8], sig := (.func [(.func [(.basic .uintptr)] false [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.WithHandle" }, { name := "blockUntilWaitable", id := "os.blockUntilWaitable", index := [17], sig := (.func [] false [(.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.blockUntilWaitable" }, { name := "doRelease", id := "os.doRelease", index := [4], sig := (.func [(.named "os" "processStatus" [])] false [(.named "os" "processStatus" [])]), recvPtr := true, recvName := "Process", origin := "Process.doRelease" }, { name := "handleTransientAcquire", id := "os.handleTransientAcquire", index := [0], sig := (.func [] false [(.basic .uintptr), (.named "os" "processStatus" [])]), recvPtr := true, recvName := "Process", origin := "Process.handleTransientAcquire" }, { name := "handleTransientRelease", id := "os.handleTransientRelease", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "Process", origin := "Process.handleTransientRelease" }, { name := "kill", id := "os.kill", index := [9], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.kill" }, { name := "pidSignal", id := "os.pidSignal", index := [14], sig := (.func [(.named "syscall" "Signal" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.pidSignal" }, { name := "pidStatus", id := "os.pidStatus", index := [2], sig := (.func [] false [(.named "os" "processStatus" [])]), recvPtr := true, recvName := "Process", origin := "Process.pidStatus" }, { name := "pidWait", id := "os.pidWait", index := [12], sig := (.func [] false [(.pointer (.named "os" "ProcessState" [])), (.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.pidWait" }, { name := "pidfdSendSignal", id := "os.pidfdSendSignal", index := [16], sig := (.func [(.named "syscall" "Signal" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.pidfdSendSignal" }, { name := "pidfdWait", id := "os.pidfdWait", index := [15], sig := (.func [] false [(.pointer (.named "os" "ProcessState" [])), (.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.pidfdWait" }, { name := "signal", id := "os.signal", index := [13], sig := (.func [(.named "os" "Signal" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.signal" }, { name := "wait", id := "os.wait", index := [11], sig := (.func [] false [(.pointer (.named "os" "ProcessState" [])), (.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.wait" }, { name := "withHandle", id := "os.withHandle", index := [10], sig := (.func [(.func [(.basic .uintptr)] false [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "Process", origin := "Process.withHandle" }], pos := "exec.go:43:6" }])
 
 def decl54 : Decl :=
-  (.unsupported "type declaration" "exec.go:72:1")
+  (.types [{ name := "processHandle", isAlias := false, typeParams := [], defn := (.struct [(.mk "handle" (.basic .uintptr) false ""), (.mk "refs" (.named "sync/atomic" "Int32" []) false "")] "struct{handle uintptr; refs sync/atomic.Int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "acquire", id := "os.acquire", index := [0], sig := (.func [] false [(.basic .uintptr), (.basic .bool)]), recvPtr := true, recvName := "processHandle", origin := "processHandle.acquire" }, { name := "closeHandle", id := "os.closeHandle", index := [2], sig := (.func [] false []), recvPtr := true, recvName := "processHandle", origin := "processHandle.closeHandle" }, { name := "release", id := "os.release", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "processHandle", origin := "processHandle.release" }], pos := "exec.go:72:6" }])
 
 def decl55 : Decl :=
-  (.unsupported "not translated (goose config): acquire" "exec.go:89:1")
+  (.func {
+  name := "acquire"
+  recv := (some { name := "ph", ty := (.pointer (.named "os" "processHandle" [])), typeName := "processHandle" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "acquire adds a reference and returns the handle.\nThe bool result reports whether acquire succeeded;\nit fails if the handle is already closed.\nEvery successful call to acquire should be paired with a call to release."
+  pos := "exec.go:89:26" })
 
 def decl56 : Decl :=
-  (.unsupported "not translated (goose config): release" "exec.go:105:1")
+  (.func {
+  name := "release"
+  recv := (some { name := "ph", ty := (.pointer (.named "os" "processHandle" [])), typeName := "processHandle" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "release releases a reference to the handle."
+  pos := "exec.go:105:26" })
 
 def decl57 : Decl :=
-  (.unsupported "not translated (goose config): newPIDProcess" "exec.go:121:1")
+  (.func {
+  name := "newPIDProcess"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "Process" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "newPIDProcess returns a [Process] for the given PID."
+  pos := "exec.go:121:6" })
 
 def decl58 : Decl :=
-  (.unsupported "not translated (goose config): newHandleProcess" "exec.go:129:1")
+  (.func {
+  name := "newHandleProcess"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "handle", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "Process" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "newHandleProcess returns a [Process] with the given PID and handle."
+  pos := "exec.go:129:6" })
 
 def decl59 : Decl :=
-  (.unsupported "not translated (goose config): newDoneProcess" "exec.go:151:1")
+  (.func {
+  name := "newDoneProcess"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "Process" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "newDoneProcess returns a [Process] for the given PID\nthat is already marked as done. This is used on Unix systems\nif the process is known to not exist."
+  pos := "exec.go:151:6" })
 
 def decl60 : Decl :=
-  (.unsupported "not translated (goose config): handleTransientAcquire" "exec.go:161:1")
+  (.func {
+  name := "handleTransientAcquire"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }, { name := "_", ty := (.named "os" "processStatus" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "handleTransientAcquire returns the process handle or,\nif the process is not ready, the current status."
+  pos := "exec.go:161:19" })
 
 def decl61 : Decl :=
-  (.unsupported "not translated (goose config): handleTransientRelease" "exec.go:187:1")
+  (.func {
+  name := "handleTransientRelease"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "handleTransientRelease releases a handle returned by handleTransientAcquire."
+  pos := "exec.go:187:19" })
 
 def decl62 : Decl :=
-  (.unsupported "not translated (goose config): pidStatus" "exec.go:195:1")
+  (.func {
+  name := "pidStatus"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "os" "processStatus" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pidStatus returns the current process status."
+  pos := "exec.go:195:19" })
 
 def decl63 : Decl :=
-  (.unsupported "type declaration" "exec.go:205:1")
+  (.types [{ name := "ProcAttr", isAlias := false, typeParams := [], defn := (.struct [(.mk "Dir" (.basic .string) false ""), (.mk "Env" (.slice (.basic .string)) false ""), (.mk "Files" (.slice (.pointer (.named "os" "File" []))) false ""), (.mk "Sys" (.pointer (.named "syscall" "SysProcAttr" [])) false "")] "struct{Dir string; Env []string; Files []*os.File; Sys *syscall.SysProcAttr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "exec.go:205:6" }])
 
 def decl64 : Decl :=
-  (.unsupported "type declaration" "exec.go:233:1")
+  (.types [{ name := "Signal", isAlias := false, typeParams := [], defn := (.interface [(.mk "Signal" "" (.func [] false [])), (.mk "String" "" (.func [] false [(.basic .string)]))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Signal", id := "Signal", index := [0], sig := (.func [] false []), recvPtr := false, recvName := "Signal", origin := "Signal.Signal" }, { name := "String", id := "String", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Signal", origin := "Signal.String" }], ptrMethodSet := [], pos := "exec.go:233:6" }])
 
 def decl65 : Decl :=
-  (.unsupported "not translated (goose config): Getpid" "exec.go:239:1")
+  (.func {
+  name := "Getpid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Getpid returns the process id of the caller."
+  pos := "exec.go:239:6" })
 
 def decl66 : Decl :=
-  (.unsupported "not translated (goose config): Getppid" "exec.go:242:1")
+  (.func {
+  name := "Getppid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Getppid returns the process id of the caller's parent."
+  pos := "exec.go:242:6" })
 
 def decl67 : Decl :=
-  (.unsupported "not translated (goose config): FindProcess" "exec.go:253:1")
+  (.func {
+  name := "FindProcess"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "Process" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FindProcess looks for a running process by its pid.\n\nThe [Process] it returns can be used to obtain information\nabout the underlying operating system process.\n\nOn Unix systems, FindProcess always succeeds and returns a Process\nfor the given pid, regardless of whether the process exists. To test whether\nthe process actually exists, see whether p.Signal(syscall.Signal(0)) reports\nan error."
+  pos := "exec.go:253:6" })
 
 def decl68 : Decl :=
-  (.unsupported "not translated (goose config): StartProcess" "exec.go:270:1")
+  (.func {
+  name := "StartProcess"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "argv", ty := (.slice (.basic .string)) }, { name := "attr", ty := (.pointer (.named "os" "ProcAttr" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "Process" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "StartProcess starts a new process with the program, arguments and attributes\nspecified by name, argv and attr. The argv slice will become [os.Args] in the\nnew process, so it normally starts with the program name.\n\nIf the calling goroutine has locked the operating system thread\nwith [runtime.LockOSThread] and modified any inheritable OS-level\nthread state (for example, Linux or Plan 9 name spaces), the new\nprocess will inherit the caller's thread state.\n\nStartProcess is a low-level interface. The [os/exec] package provides\nhigher-level interfaces.\n\nIf there is an error, it will be of type [*PathError]."
+  pos := "exec.go:270:6" })
 
 def decl69 : Decl :=
-  (.unsupported "not translated (goose config): Release" "exec.go:278:1")
+  (.func {
+  name := "Release"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Release releases any resources associated with the [Process] p,\nrendering it unusable in the future.\nRelease only needs to be called if [Process.Wait] is not."
+  pos := "exec.go:278:19" })
 
 def decl70 : Decl :=
-  (.unsupported "not translated (goose config): doRelease" "exec.go:303:1")
+  (.func {
+  name := "doRelease"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "newStatus", ty := (.named "os" "processStatus" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "os" "processStatus" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "doRelease releases a [Process], setting the status to newStatus.\nIf the previous status is not statusOK, this does nothing.\nIt returns the previous status."
+  pos := "exec.go:303:19" })
 
 def decl71 : Decl :=
-  (.unsupported "not translated (goose config): Kill" "exec.go:336:1")
+  (.func {
+  name := "Kill"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Kill causes the [Process] to exit immediately. Kill does not wait until\nthe Process has actually exited. This only kills the Process itself,\nnot any other processes it may have started."
+  pos := "exec.go:336:19" })
 
 def decl72 : Decl :=
-  (.unsupported "not translated (goose config): Wait" "exec.go:345:1")
+  (.func {
+  name := "Wait"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "ProcessState" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Wait waits for the [Process] to exit, and then returns a\nProcessState describing its status and an error, if any.\nWait releases any resources associated with the Process.\nOn most operating systems, the Process must be a child\nof the current process or an error will be returned."
+  pos := "exec.go:345:19" })
 
 def decl73 : Decl :=
-  (.unsupported "not translated (goose config): Signal" "exec.go:351:1")
+  (.func {
+  name := "Signal"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "sig", ty := (.named "os" "Signal" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Signal sends a signal to the [Process].\nSending [Interrupt] on Windows is not implemented."
+  pos := "exec.go:351:19" })
 
 def decl74 : Decl :=
-  (.unsupported "not translated (goose config): WithHandle" "exec.go:363:1")
+  (.func {
+  name := "WithHandle"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [(.basic .uintptr)] false []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WithHandle calls a supplied function f with a valid process handle\nas an argument. The handle is guaranteed to refer to process p\nuntil f returns, even if p terminates. This function cannot be used\nafter [Process.Release] or [Process.Wait].\n\nIf process handles are not supported or a handle is not available,\nit returns [ErrNoHandle]. Currently, process handles are supported\non Linux 5.4 or later (pidfd) and Windows."
+  pos := "exec.go:363:19" })
 
 def decl75 : Decl :=
-  (.unsupported "not translated (goose config): UserTime" "exec.go:368:1")
+  (.func {
+  name := "UserTime"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Duration" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UserTime returns the user CPU time of the exited process and its children."
+  pos := "exec.go:368:24" })
 
 def decl76 : Decl :=
-  (.unsupported "not translated (goose config): SystemTime" "exec.go:373:1")
+  (.func {
+  name := "SystemTime"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Duration" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SystemTime returns the system CPU time of the exited process and its children."
+  pos := "exec.go:373:24" })
 
 def decl77 : Decl :=
-  (.unsupported "not translated (goose config): Exited" "exec.go:380:1")
+  (.func {
+  name := "Exited"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Exited reports whether the program has exited.\nOn Unix systems this reports true if the program exited due to calling exit,\nbut false if the program terminated due to a signal."
+  pos := "exec.go:380:24" })
 
 def decl78 : Decl :=
-  (.unsupported "not translated (goose config): Success" "exec.go:386:1")
+  (.func {
+  name := "Success"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Success reports whether the program exited successfully,\nsuch as with exit status 0 on Unix."
+  pos := "exec.go:386:24" })
 
 def decl79 : Decl :=
-  (.unsupported "not translated (goose config): Sys" "exec.go:393:1")
+  (.func {
+  name := "Sys"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sys returns system-dependent exit information about\nthe process. Convert it to the appropriate underlying\ntype, such as [syscall.WaitStatus] on Unix, to access its contents."
+  pos := "exec.go:393:24" })
 
 def decl80 : Decl :=
-  (.unsupported "not translated (goose config): SysUsage" "exec.go:402:1")
+  (.func {
+  name := "SysUsage"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SysUsage returns system-dependent resource usage information about\nthe exited process. Convert it to the appropriate underlying\ntype, such as [*syscall.Rusage] on Unix, to access its contents.\n(On Unix, *syscall.Rusage matches struct rusage as defined in the\ngetrusage(2) manual page.)"
+  pos := "exec.go:402:24" })
 
 def decl81 : Decl :=
-  (.unsupported "not translated (goose config): closeHandle" "exec_linux.go:11:1")
+  (.func {
+  name := "closeHandle"
+  recv := (some { name := "ph", ty := (.pointer (.named "os" "processHandle" [])), typeName := "processHandle" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_linux.go:11:26" })
 
 def decl82 : Decl :=
-  (.unsupported "var declaration" "exec_posix.go:21:1")
+  (.vars [{ names := [{ name := "Interrupt", ty := (.named "os" "Signal" []), blankName := "_@exec_posix.go:22" }], hasValues := true, source := "var Interrupt Signal = syscall.SIGINT", declaresTypes := false }, { names := [{ name := "Kill", ty := (.named "os" "Signal" []), blankName := "_@exec_posix.go:23" }], hasValues := true, source := "var Kill Signal = syscall.SIGKILL", declaresTypes := false }])
 
 def decl83 : Decl :=
-  (.unsupported "not translated (goose config): startProcess" "exec_posix.go:26:1")
+  (.func {
+  name := "startProcess"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "argv", ty := (.slice (.basic .string)) }, { name := "attr", ty := (.pointer (.named "os" "ProcAttr" [])) }]
+  variadic := false
+  results := [{ name := "p", ty := (.pointer (.named "os" "Process" [])) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_posix.go:26:6" })
 
 def decl84 : Decl :=
-  (.unsupported "not translated (goose config): kill" "exec_posix.go:76:1")
+  (.func {
+  name := "kill"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_posix.go:76:19" })
 
 def decl85 : Decl :=
-  (.unsupported "not translated (goose config): withHandle" "exec_posix.go:80:1")
+  (.func {
+  name := "withHandle"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [(.basic .uintptr)] false []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_posix.go:80:19" })
 
 def decl86 : Decl :=
-  (.unsupported "type declaration" "exec_posix.go:98:1")
+  (.types [{ name := "ProcessState", isAlias := false, typeParams := [], defn := (.struct [(.mk "pid" (.basic .int) false ""), (.mk "status" (.named "syscall" "WaitStatus" []) false ""), (.mk "rusage" (.pointer (.named "syscall" "Rusage" [])) false "")] "struct{pid int; status syscall.WaitStatus; rusage *syscall.Rusage}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "ExitCode", id := "ExitCode", index := [12], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.ExitCode" }, { name := "Exited", id := "Exited", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.Exited" }, { name := "Pid", id := "Pid", index := [6], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.Pid" }, { name := "String", id := "String", index := [11], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.String" }, { name := "Success", id := "Success", index := [3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.Success" }, { name := "Sys", id := "Sys", index := [4], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.Sys" }, { name := "SysUsage", id := "SysUsage", index := [5], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.SysUsage" }, { name := "SystemTime", id := "SystemTime", index := [1], sig := (.func [] false [(.named "time" "Duration" [])]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.SystemTime" }, { name := "UserTime", id := "UserTime", index := [0], sig := (.func [] false [(.named "time" "Duration" [])]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.UserTime" }, { name := "exited", id := "os.exited", index := [7], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.exited" }, { name := "success", id := "os.success", index := [8], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.success" }, { name := "sys", id := "os.sys", index := [9], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.sys" }, { name := "sysUsage", id := "os.sysUsage", index := [10], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.sysUsage" }, { name := "systemTime", id := "os.systemTime", index := [14], sig := (.func [] false [(.named "time" "Duration" [])]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.systemTime" }, { name := "userTime", id := "os.userTime", index := [13], sig := (.func [] false [(.named "time" "Duration" [])]), recvPtr := true, recvName := "ProcessState", origin := "ProcessState.userTime" }], pos := "exec_posix.go:98:6" }])
 
 def decl87 : Decl :=
-  (.unsupported "not translated (goose config): Pid" "exec_posix.go:105:1")
+  (.func {
+  name := "Pid"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Pid returns the process id of the exited process."
+  pos := "exec_posix.go:105:24" })
 
 def decl88 : Decl :=
-  (.unsupported "not translated (goose config): exited" "exec_posix.go:109:1")
+  (.func {
+  name := "exited"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_posix.go:109:24" })
 
 def decl89 : Decl :=
-  (.unsupported "not translated (goose config): success" "exec_posix.go:113:1")
+  (.func {
+  name := "success"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_posix.go:113:24" })
 
 def decl90 : Decl :=
-  (.unsupported "not translated (goose config): sys" "exec_posix.go:117:1")
+  (.func {
+  name := "sys"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_posix.go:117:24" })
 
 def decl91 : Decl :=
-  (.unsupported "not translated (goose config): sysUsage" "exec_posix.go:121:1")
+  (.func {
+  name := "sysUsage"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_posix.go:121:24" })
 
 def decl92 : Decl :=
-  (.unsupported "not translated (goose config): String" "exec_posix.go:125:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_posix.go:125:24" })
 
 def decl93 : Decl :=
-  (.unsupported "not translated (goose config): ExitCode" "exec_posix.go:157:1")
+  (.func {
+  name := "ExitCode"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ExitCode returns the exit code of the exited process, or -1\nif the process hasn't exited or was terminated by a signal."
+  pos := "exec_posix.go:157:24" })
 
 def decl94 : Decl :=
-  (.unsupported "const declaration" "exec_unix.go:15:1")
+  (.consts [{ names := [{ name := "pidUnset", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "pidReleased", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-1)) } }], comment := "" }])
 
 def decl95 : Decl :=
-  (.unsupported "not translated (goose config): wait" "exec_unix.go:21:1")
+  (.func {
+  name := "wait"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "ps", ty := (.pointer (.named "os" "ProcessState" [])) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_unix.go:21:19" })
 
 def decl96 : Decl :=
-  (.unsupported "not translated (goose config): pidWait" "exec_unix.go:32:1")
+  (.func {
+  name := "pidWait"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "ProcessState" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_unix.go:32:19" })
 
 def decl97 : Decl :=
-  (.unsupported "not translated (goose config): signal" "exec_unix.go:77:1")
+  (.func {
+  name := "signal"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "sig", ty := (.named "os" "Signal" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_unix.go:77:19" })
 
 def decl98 : Decl :=
-  (.unsupported "not translated (goose config): pidSignal" "exec_unix.go:93:1")
+  (.func {
+  name := "pidSignal"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.named "syscall" "Signal" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_unix.go:93:19" })
 
 def decl99 : Decl :=
-  (.unsupported "not translated (goose config): convertESRCH" "exec_unix.go:114:1")
+  (.func {
+  name := "convertESRCH"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_unix.go:114:6" })
 
 def decl100 : Decl :=
-  (.unsupported "not translated (goose config): findProcess" "exec_unix.go:121:1")
+  (.func {
+  name := "findProcess"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "p", ty := (.pointer (.named "os" "Process" [])) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_unix.go:121:6" })
 
 def decl101 : Decl :=
-  (.unsupported "not translated (goose config): userTime" "exec_unix.go:137:1")
+  (.func {
+  name := "userTime"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Duration" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_unix.go:137:24" })
 
 def decl102 : Decl :=
-  (.unsupported "not translated (goose config): systemTime" "exec_unix.go:141:1")
+  (.func {
+  name := "systemTime"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "ProcessState" [])), typeName := "ProcessState" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Duration" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exec_unix.go:141:24" })
 
 def decl103 : Decl :=
-  (.unsupported "not translated (goose config): Executable" "executable.go:18:1")
+  (.func {
+  name := "Executable"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Executable returns the path name for the executable that started\nthe current process. There is no guarantee that the path is still\npointing to the correct executable. If a symlink was used to start\nthe process, depending on the operating system, the result might\nbe the symlink or the path it pointed to. If a stable result is\nneeded, [path/filepath.EvalSymlinks] might help.\n\nExecutable returns an absolute path unless an error occurred.\n\nThe main use case is finding resources located relative to an\nexecutable."
+  pos := "executable.go:18:6" })
 
 def decl104 : Decl :=
-  (.unsupported "not translated (goose config): executable" "executable_procfs.go:15:1")
+  (.func {
+  name := "executable"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "executable_procfs.go:15:6" })
 
 def decl105 : Decl :=
-  (.unsupported "not translated (goose config): Name" "file.go:63:1")
+  (.func {
+  name := "Name"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Name returns the name of the file as presented to Open.\n\nIt is safe to call Name after [Close]."
+  pos := "file.go:63:16" })
 
 def decl106 : Decl :=
-  (.unsupported "var declaration" "file.go:71:1")
+  (.vars [{ names := [{ name := "Stdin", ty := (.pointer (.named "os" "File" [])), blankName := "_@file.go:72" }], hasValues := true, source := "var Stdin = NewFile(uintptr(syscall.Stdin), \"/dev/stdin\")", declaresTypes := false }, { names := [{ name := "Stdout", ty := (.pointer (.named "os" "File" [])), blankName := "_@file.go:73" }], hasValues := true, source := "var Stdout = NewFile(uintptr(syscall.Stdout), \"/dev/stdout\")", declaresTypes := false }, { names := [{ name := "Stderr", ty := (.pointer (.named "os" "File" [])), blankName := "_@file.go:74" }], hasValues := true, source := "var Stderr = NewFile(uintptr(syscall.Stderr), \"/dev/stderr\")", declaresTypes := false }])
 
 def decl107 : Decl :=
-  (.unsupported "const declaration" "file.go:79:1")
+  (.consts [{ names := [{ name := "O_RDONLY", info := { ty := (.basic .int), mode := .constant, val := some (.int (0)) } }], comment := "open the file read-only." }, { names := [{ name := "O_WRONLY", info := { ty := (.basic .int), mode := .constant, val := some (.int (1)) } }], comment := "open the file write-only." }, { names := [{ name := "O_RDWR", info := { ty := (.basic .int), mode := .constant, val := some (.int (2)) } }], comment := "open the file read-write." }, { names := [{ name := "O_APPEND", info := { ty := (.basic .int), mode := .constant, val := some (.int (1024)) } }], comment := "append data to the file when writing." }, { names := [{ name := "O_CREATE", info := { ty := (.basic .int), mode := .constant, val := some (.int (64)) } }], comment := "create a new file if none exists." }, { names := [{ name := "O_EXCL", info := { ty := (.basic .int), mode := .constant, val := some (.int (128)) } }], comment := "used with O_CREATE, file must not exist." }, { names := [{ name := "O_SYNC", info := { ty := (.basic .int), mode := .constant, val := some (.int (1052672)) } }], comment := "open for synchronous I/O." }, { names := [{ name := "O_TRUNC", info := { ty := (.basic .int), mode := .constant, val := some (.int (512)) } }], comment := "truncate regular writable file when opened." }])
 
 def decl108 : Decl :=
-  (.unsupported "const declaration" "file.go:95:1")
+  (.consts [{ names := [{ name := "SEEK_SET", info := { ty := (.basic .int), mode := .constant, val := some (.int (0)) } }], comment := "seek relative to the origin of the file" }, { names := [{ name := "SEEK_CUR", info := { ty := (.basic .int), mode := .constant, val := some (.int (1)) } }], comment := "seek relative to the current offset" }, { names := [{ name := "SEEK_END", info := { ty := (.basic .int), mode := .constant, val := some (.int (2)) } }], comment := "seek relative to the end" }])
 
 def decl109 : Decl :=
-  (.unsupported "type declaration" "file.go:103:1")
+  (.types [{ name := "LinkError", isAlias := false, typeParams := [], defn := (.struct [(.mk "Op" (.basic .string) false ""), (.mk "Old" (.basic .string) false ""), (.mk "New" (.basic .string) false ""), (.mk "Err" (.named "" "error" []) false "")] "struct{Op string; Old string; New string; Err error}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "LinkError", origin := "LinkError.Error" }, { name := "Unwrap", id := "Unwrap", index := [1], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "LinkError", origin := "LinkError.Unwrap" }], pos := "file.go:103:6" }])
 
 def decl110 : Decl :=
-  (.unsupported "not translated (goose config): Error" "file.go:110:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "e", ty := (.pointer (.named "os" "LinkError" [])), typeName := "LinkError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file.go:110:21" })
 
 def decl111 : Decl :=
-  (.unsupported "not translated (goose config): Unwrap" "file.go:114:1")
+  (.func {
+  name := "Unwrap"
+  recv := (some { name := "e", ty := (.pointer (.named "os" "LinkError" [])), typeName := "LinkError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file.go:114:21" })
 
 def decl112 : Decl :=
-  (.unsupported "not translated (goose config): NewFile" "file.go:133:1")
+  (.func {
+  name := "NewFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .uintptr) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NewFile returns a new [File] with the given file descriptor and name.\nThe returned value will be nil if fd is not a valid file descriptor.\n\nNewFile's behavior differs on some platforms:\n\n  - On Unix, if fd is in non-blocking mode, NewFile will attempt to return a pollable file.\n  - On Windows, if fd is opened for asynchronous I/O (that is, [syscall.FILE_FLAG_OVERLAPPED]\n    has been specified in the [syscall.CreateFile] call), NewFile will attempt to return a pollable\n    file by associating fd with the Go runtime I/O completion port.\n    The I/O operations will be performed synchronously if the association fails.\n\nOnly pollable files support [File.SetDeadline], [File.SetReadDeadline], and [File.SetWriteDeadline].\n\nAfter passing it to NewFile, fd may become invalid under the same conditions described\nin the comments of [File.Fd], and the same constraints apply."
+  pos := "file.go:133:6" })
 
 def decl113 : Decl :=
-  (.unsupported "not translated (goose config): Read" "file.go:140:1")
+  (.func {
+  name := "Read"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Read reads up to len(b) bytes from the File and stores them in b.\nIt returns the number of bytes read and any error encountered.\nAt end of file, Read returns 0, io.EOF."
+  pos := "file.go:140:16" })
 
 def decl114 : Decl :=
-  (.unsupported "not translated (goose config): ReadAt" "file.go:152:1")
+  (.func {
+  name := "ReadAt"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "off", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadAt reads len(b) bytes from the File starting at byte offset off.\nIt returns the number of bytes read and the error, if any.\nReadAt always returns a non-nil error when n < len(b).\nAt end of file, that error is io.EOF."
+  pos := "file.go:152:16" })
 
 def decl115 : Decl :=
-  (.unsupported "not translated (goose config): ReadFrom" "file.go:175:1")
+  (.func {
+  name := "ReadFrom"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "Reader" []) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadFrom implements io.ReaderFrom."
+  pos := "file.go:175:16" })
 
 def decl116 : Decl :=
-  (.unsupported "type declaration" "file.go:188:1")
+  (.types [{ name := "noReadFrom", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "ReadFrom", id := "ReadFrom", index := [0], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.named "" "error" [])]), recvPtr := false, recvName := "noReadFrom", origin := "noReadFrom.ReadFrom" }], ptrMethodSet := [{ name := "ReadFrom", id := "ReadFrom", index := [0], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.named "" "error" [])]), recvPtr := false, recvName := "noReadFrom", origin := "noReadFrom.ReadFrom" }], pos := "file.go:188:6" }])
 
 def decl117 : Decl :=
-  (.unsupported "not translated (goose config): ReadFrom" "file.go:192:1")
+  (.func {
+  name := "ReadFrom"
+  recv := (some { name := "_", ty := (.named "os" "noReadFrom" []), typeName := "noReadFrom" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.named "io" "Reader" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadFrom hides another ReadFrom method.\nIt should never be called."
+  pos := "file.go:192:19" })
 
 def decl118 : Decl :=
-  (.unsupported "type declaration" "file.go:199:1")
+  (.types [{ name := "fileWithoutReadFrom", isAlias := false, typeParams := [], defn := (.struct [(.mk "noReadFrom" (.named "os" "noReadFrom" []) true ""), (.mk "File" (.pointer (.named "os" "File" [])) true "")] "struct{os.noReadFrom; *os.File}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Chdir", id := "Chdir", index := [1, 29], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chdir" }, { name := "Chmod", id := "Chmod", index := [1, 14], sig := (.func [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chmod" }, { name := "Chown", id := "Chown", index := [1, 26], sig := (.func [(.basic .int), (.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chown" }, { name := "Close", id := "Close", index := [1, 20], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Close" }, { name := "Fd", id := "Fd", index := [1, 19], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "File", origin := "File.Fd" }, { name := "Name", id := "Name", index := [1, 4], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "File", origin := "File.Name" }, { name := "Read", id := "Read", index := [1, 5], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Read" }, { name := "ReadAt", id := "ReadAt", index := [1, 6], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadAt" }, { name := "ReadDir", id := "ReadDir", index := [1, 2], sig := (.func [(.basic .int)] false [(.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadDir" }, { name := "Readdir", id := "Readdir", index := [1, 0], sig := (.func [(.basic .int)] false [(.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Readdir" }, { name := "Readdirnames", id := "Readdirnames", index := [1, 1], sig := (.func [(.basic .int)] false [(.slice (.basic .string)), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Readdirnames" }, { name := "Seek", id := "Seek", index := [1, 11], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Seek" }, { name := "SetDeadline", id := "SetDeadline", index := [1, 15], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetDeadline" }, { name := "SetReadDeadline", id := "SetReadDeadline", index := [1, 16], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetReadDeadline" }, { name := "SetWriteDeadline", id := "SetWriteDeadline", index := [1, 17], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetWriteDeadline" }, { name := "Stat", id := "Stat", index := [1, 36], sig := (.func [] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Stat" }, { name := "Sync", id := "Sync", index := [1, 28], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Sync" }, { name := "SyscallConn", id := "SyscallConn", index := [1, 18], sig := (.func [] false [(.named "syscall" "RawConn" []), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SyscallConn" }, { name := "Truncate", id := "Truncate", index := [1, 27], sig := (.func [(.basic .int64)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Truncate" }, { name := "Write", id := "Write", index := [1, 8], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Write" }, { name := "WriteAt", id := "WriteAt", index := [1, 9], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteAt" }, { name := "WriteString", id := "WriteString", index := [1, 12], sig := (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteString" }, { name := "WriteTo", id := "WriteTo", index := [1, 10], sig := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteTo" }, { name := "checkValid", id := "os.checkValid", index := [1, 33], sig := (.func [(.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.checkValid" }, { name := "chmod", id := "os.chmod", index := [1, 25], sig := (.func [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.chmod" }, { name := "close", id := "os.close", index := [1, 0, 0], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "file", origin := "file.close" }, { name := "copyFileRange", id := "os.copyFileRange", index := [1, 42], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.copyFileRange" }, { name := "fd", id := "os.fd", index := [1, 34], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "File", origin := "File.fd" }, { name := "lstatat", id := "os.lstatat", index := [1, 37], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.lstatat" }, { name := "lstatatNolog", id := "os.lstatatNolog", index := [1, 38], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.lstatatNolog" }, { name := "pread", id := "os.pread", index := [1, 22], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.pread" }, { name := "pwrite", id := "os.pwrite", index := [1, 24], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.pwrite" }, { name := "read", id := "os.read", index := [1, 21], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.read" }, { name := "readFrom", id := "os.readFrom", index := [1, 40], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.readFrom" }, { name := "readdir", id := "os.readdir", index := [1, 3], sig := (.func [(.basic .int), (.named "os" "readdirMode" [])] false [(.slice (.basic .string)), (.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.readdir" }, { name := "seek", id := "os.seek", index := [1, 35], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.seek" }, { name := "setDeadline", id := "os.setDeadline", index := [1, 30], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setDeadline" }, { name := "setReadDeadline", id := "os.setReadDeadline", index := [1, 31], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setReadDeadline" }, { name := "setWriteDeadline", id := "os.setWriteDeadline", index := [1, 32], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setWriteDeadline" }, { name := "spliceToFile", id := "os.spliceToFile", index := [1, 41], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.spliceToFile" }, { name := "wrapErr", id := "os.wrapErr", index := [1, 13], sig := (.func [(.basic .string), (.named "" "error" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.wrapErr" }, { name := "write", id := "os.write", index := [1, 23], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.write" }, { name := "writeTo", id := "os.writeTo", index := [1, 39], sig := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.writeTo" }], ptrMethodSet := [{ name := "Chdir", id := "Chdir", index := [1, 29], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chdir" }, { name := "Chmod", id := "Chmod", index := [1, 14], sig := (.func [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chmod" }, { name := "Chown", id := "Chown", index := [1, 26], sig := (.func [(.basic .int), (.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chown" }, { name := "Close", id := "Close", index := [1, 20], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Close" }, { name := "Fd", id := "Fd", index := [1, 19], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "File", origin := "File.Fd" }, { name := "Name", id := "Name", index := [1, 4], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "File", origin := "File.Name" }, { name := "Read", id := "Read", index := [1, 5], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Read" }, { name := "ReadAt", id := "ReadAt", index := [1, 6], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadAt" }, { name := "ReadDir", id := "ReadDir", index := [1, 2], sig := (.func [(.basic .int)] false [(.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadDir" }, { name := "Readdir", id := "Readdir", index := [1, 0], sig := (.func [(.basic .int)] false [(.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Readdir" }, { name := "Readdirnames", id := "Readdirnames", index := [1, 1], sig := (.func [(.basic .int)] false [(.slice (.basic .string)), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Readdirnames" }, { name := "Seek", id := "Seek", index := [1, 11], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Seek" }, { name := "SetDeadline", id := "SetDeadline", index := [1, 15], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetDeadline" }, { name := "SetReadDeadline", id := "SetReadDeadline", index := [1, 16], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetReadDeadline" }, { name := "SetWriteDeadline", id := "SetWriteDeadline", index := [1, 17], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetWriteDeadline" }, { name := "Stat", id := "Stat", index := [1, 36], sig := (.func [] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Stat" }, { name := "Sync", id := "Sync", index := [1, 28], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Sync" }, { name := "SyscallConn", id := "SyscallConn", index := [1, 18], sig := (.func [] false [(.named "syscall" "RawConn" []), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SyscallConn" }, { name := "Truncate", id := "Truncate", index := [1, 27], sig := (.func [(.basic .int64)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Truncate" }, { name := "Write", id := "Write", index := [1, 8], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Write" }, { name := "WriteAt", id := "WriteAt", index := [1, 9], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteAt" }, { name := "WriteString", id := "WriteString", index := [1, 12], sig := (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteString" }, { name := "WriteTo", id := "WriteTo", index := [1, 10], sig := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteTo" }, { name := "checkValid", id := "os.checkValid", index := [1, 33], sig := (.func [(.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.checkValid" }, { name := "chmod", id := "os.chmod", index := [1, 25], sig := (.func [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.chmod" }, { name := "close", id := "os.close", index := [1, 0, 0], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "file", origin := "file.close" }, { name := "copyFileRange", id := "os.copyFileRange", index := [1, 42], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.copyFileRange" }, { name := "fd", id := "os.fd", index := [1, 34], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "File", origin := "File.fd" }, { name := "lstatat", id := "os.lstatat", index := [1, 37], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.lstatat" }, { name := "lstatatNolog", id := "os.lstatatNolog", index := [1, 38], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.lstatatNolog" }, { name := "pread", id := "os.pread", index := [1, 22], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.pread" }, { name := "pwrite", id := "os.pwrite", index := [1, 24], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.pwrite" }, { name := "read", id := "os.read", index := [1, 21], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.read" }, { name := "readFrom", id := "os.readFrom", index := [1, 40], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.readFrom" }, { name := "readdir", id := "os.readdir", index := [1, 3], sig := (.func [(.basic .int), (.named "os" "readdirMode" [])] false [(.slice (.basic .string)), (.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.readdir" }, { name := "seek", id := "os.seek", index := [1, 35], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.seek" }, { name := "setDeadline", id := "os.setDeadline", index := [1, 30], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setDeadline" }, { name := "setReadDeadline", id := "os.setReadDeadline", index := [1, 31], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setReadDeadline" }, { name := "setWriteDeadline", id := "os.setWriteDeadline", index := [1, 32], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setWriteDeadline" }, { name := "spliceToFile", id := "os.spliceToFile", index := [1, 41], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.spliceToFile" }, { name := "wrapErr", id := "os.wrapErr", index := [1, 13], sig := (.func [(.basic .string), (.named "" "error" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.wrapErr" }, { name := "write", id := "os.write", index := [1, 23], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.write" }, { name := "writeTo", id := "os.writeTo", index := [1, 39], sig := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.writeTo" }], pos := "file.go:199:6" }])
 
 def decl119 : Decl :=
-  (.unsupported "not translated (goose config): genericReadFrom" "file.go:204:1")
+  (.func {
+  name := "genericReadFrom"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.pointer (.named "os" "File" [])) }, { name := "r", ty := (.named "io" "Reader" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file.go:204:6" })
 
 def decl120 : Decl :=
-  (.unsupported "not translated (goose config): Write" "file.go:211:1")
+  (.func {
+  name := "Write"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Write writes len(b) bytes from b to the File.\nIt returns the number of bytes written and an error, if any.\nWrite returns a non-nil error when n != len(b)."
+  pos := "file.go:211:16" })
 
 def decl121 : Decl :=
-  (.unsupported "var declaration" "file.go:232:1")
+  (.vars [{ names := [{ name := "errWriteAtInAppendMode", ty := (.named "" "error" []), blankName := "_@file.go:232" }], hasValues := true, source := "var errWriteAtInAppendMode = errors.New(\"os: invalid use of WriteAt on file opened with O_APPEND\")", declaresTypes := false }])
 
 def decl122 : Decl :=
-  (.unsupported "not translated (goose config): WriteAt" "file.go:239:1")
+  (.func {
+  name := "WriteAt"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "off", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteAt writes len(b) bytes to the File starting at byte offset off.\nIt returns the number of bytes written and an error, if any.\nWriteAt returns a non-nil error when n != len(b).\n\nIf file was opened with the [O_APPEND] flag, WriteAt returns an error."
+  pos := "file.go:239:16" })
 
 def decl123 : Decl :=
-  (.unsupported "not translated (goose config): WriteTo" "file.go:265:1")
+  (.func {
+  name := "WriteTo"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteTo implements io.WriterTo."
+  pos := "file.go:265:16" })
 
 def decl124 : Decl :=
-  (.unsupported "type declaration" "file.go:278:1")
+  (.types [{ name := "noWriteTo", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "WriteTo", id := "WriteTo", index := [0], sig := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.named "" "error" [])]), recvPtr := false, recvName := "noWriteTo", origin := "noWriteTo.WriteTo" }], ptrMethodSet := [{ name := "WriteTo", id := "WriteTo", index := [0], sig := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.named "" "error" [])]), recvPtr := false, recvName := "noWriteTo", origin := "noWriteTo.WriteTo" }], pos := "file.go:278:6" }])
 
 def decl125 : Decl :=
-  (.unsupported "not translated (goose config): WriteTo" "file.go:282:1")
+  (.func {
+  name := "WriteTo"
+  recv := (some { name := "_", ty := (.named "os" "noWriteTo" []), typeName := "noWriteTo" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.named "io" "Writer" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteTo hides another WriteTo method.\nIt should never be called."
+  pos := "file.go:282:18" })
 
 def decl126 : Decl :=
-  (.unsupported "type declaration" "file.go:289:1")
+  (.types [{ name := "fileWithoutWriteTo", isAlias := false, typeParams := [], defn := (.struct [(.mk "noWriteTo" (.named "os" "noWriteTo" []) true ""), (.mk "File" (.pointer (.named "os" "File" [])) true "")] "struct{os.noWriteTo; *os.File}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Chdir", id := "Chdir", index := [1, 29], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chdir" }, { name := "Chmod", id := "Chmod", index := [1, 14], sig := (.func [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chmod" }, { name := "Chown", id := "Chown", index := [1, 26], sig := (.func [(.basic .int), (.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chown" }, { name := "Close", id := "Close", index := [1, 20], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Close" }, { name := "Fd", id := "Fd", index := [1, 19], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "File", origin := "File.Fd" }, { name := "Name", id := "Name", index := [1, 4], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "File", origin := "File.Name" }, { name := "Read", id := "Read", index := [1, 5], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Read" }, { name := "ReadAt", id := "ReadAt", index := [1, 6], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadAt" }, { name := "ReadDir", id := "ReadDir", index := [1, 2], sig := (.func [(.basic .int)] false [(.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadDir" }, { name := "ReadFrom", id := "ReadFrom", index := [1, 7], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadFrom" }, { name := "Readdir", id := "Readdir", index := [1, 0], sig := (.func [(.basic .int)] false [(.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Readdir" }, { name := "Readdirnames", id := "Readdirnames", index := [1, 1], sig := (.func [(.basic .int)] false [(.slice (.basic .string)), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Readdirnames" }, { name := "Seek", id := "Seek", index := [1, 11], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Seek" }, { name := "SetDeadline", id := "SetDeadline", index := [1, 15], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetDeadline" }, { name := "SetReadDeadline", id := "SetReadDeadline", index := [1, 16], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetReadDeadline" }, { name := "SetWriteDeadline", id := "SetWriteDeadline", index := [1, 17], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetWriteDeadline" }, { name := "Stat", id := "Stat", index := [1, 36], sig := (.func [] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Stat" }, { name := "Sync", id := "Sync", index := [1, 28], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Sync" }, { name := "SyscallConn", id := "SyscallConn", index := [1, 18], sig := (.func [] false [(.named "syscall" "RawConn" []), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SyscallConn" }, { name := "Truncate", id := "Truncate", index := [1, 27], sig := (.func [(.basic .int64)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Truncate" }, { name := "Write", id := "Write", index := [1, 8], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Write" }, { name := "WriteAt", id := "WriteAt", index := [1, 9], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteAt" }, { name := "WriteString", id := "WriteString", index := [1, 12], sig := (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteString" }, { name := "checkValid", id := "os.checkValid", index := [1, 33], sig := (.func [(.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.checkValid" }, { name := "chmod", id := "os.chmod", index := [1, 25], sig := (.func [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.chmod" }, { name := "close", id := "os.close", index := [1, 0, 0], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "file", origin := "file.close" }, { name := "copyFileRange", id := "os.copyFileRange", index := [1, 42], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.copyFileRange" }, { name := "fd", id := "os.fd", index := [1, 34], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "File", origin := "File.fd" }, { name := "lstatat", id := "os.lstatat", index := [1, 37], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.lstatat" }, { name := "lstatatNolog", id := "os.lstatatNolog", index := [1, 38], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.lstatatNolog" }, { name := "pread", id := "os.pread", index := [1, 22], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.pread" }, { name := "pwrite", id := "os.pwrite", index := [1, 24], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.pwrite" }, { name := "read", id := "os.read", index := [1, 21], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.read" }, { name := "readFrom", id := "os.readFrom", index := [1, 40], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.readFrom" }, { name := "readdir", id := "os.readdir", index := [1, 3], sig := (.func [(.basic .int), (.named "os" "readdirMode" [])] false [(.slice (.basic .string)), (.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.readdir" }, { name := "seek", id := "os.seek", index := [1, 35], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.seek" }, { name := "setDeadline", id := "os.setDeadline", index := [1, 30], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setDeadline" }, { name := "setReadDeadline", id := "os.setReadDeadline", index := [1, 31], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setReadDeadline" }, { name := "setWriteDeadline", id := "os.setWriteDeadline", index := [1, 32], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setWriteDeadline" }, { name := "spliceToFile", id := "os.spliceToFile", index := [1, 41], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.spliceToFile" }, { name := "wrapErr", id := "os.wrapErr", index := [1, 13], sig := (.func [(.basic .string), (.named "" "error" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.wrapErr" }, { name := "write", id := "os.write", index := [1, 23], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.write" }, { name := "writeTo", id := "os.writeTo", index := [1, 39], sig := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.writeTo" }], ptrMethodSet := [{ name := "Chdir", id := "Chdir", index := [1, 29], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chdir" }, { name := "Chmod", id := "Chmod", index := [1, 14], sig := (.func [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chmod" }, { name := "Chown", id := "Chown", index := [1, 26], sig := (.func [(.basic .int), (.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chown" }, { name := "Close", id := "Close", index := [1, 20], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Close" }, { name := "Fd", id := "Fd", index := [1, 19], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "File", origin := "File.Fd" }, { name := "Name", id := "Name", index := [1, 4], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "File", origin := "File.Name" }, { name := "Read", id := "Read", index := [1, 5], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Read" }, { name := "ReadAt", id := "ReadAt", index := [1, 6], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadAt" }, { name := "ReadDir", id := "ReadDir", index := [1, 2], sig := (.func [(.basic .int)] false [(.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadDir" }, { name := "ReadFrom", id := "ReadFrom", index := [1, 7], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadFrom" }, { name := "Readdir", id := "Readdir", index := [1, 0], sig := (.func [(.basic .int)] false [(.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Readdir" }, { name := "Readdirnames", id := "Readdirnames", index := [1, 1], sig := (.func [(.basic .int)] false [(.slice (.basic .string)), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Readdirnames" }, { name := "Seek", id := "Seek", index := [1, 11], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Seek" }, { name := "SetDeadline", id := "SetDeadline", index := [1, 15], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetDeadline" }, { name := "SetReadDeadline", id := "SetReadDeadline", index := [1, 16], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetReadDeadline" }, { name := "SetWriteDeadline", id := "SetWriteDeadline", index := [1, 17], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetWriteDeadline" }, { name := "Stat", id := "Stat", index := [1, 36], sig := (.func [] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Stat" }, { name := "Sync", id := "Sync", index := [1, 28], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Sync" }, { name := "SyscallConn", id := "SyscallConn", index := [1, 18], sig := (.func [] false [(.named "syscall" "RawConn" []), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SyscallConn" }, { name := "Truncate", id := "Truncate", index := [1, 27], sig := (.func [(.basic .int64)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Truncate" }, { name := "Write", id := "Write", index := [1, 8], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Write" }, { name := "WriteAt", id := "WriteAt", index := [1, 9], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteAt" }, { name := "WriteString", id := "WriteString", index := [1, 12], sig := (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteString" }, { name := "checkValid", id := "os.checkValid", index := [1, 33], sig := (.func [(.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.checkValid" }, { name := "chmod", id := "os.chmod", index := [1, 25], sig := (.func [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.chmod" }, { name := "close", id := "os.close", index := [1, 0, 0], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "file", origin := "file.close" }, { name := "copyFileRange", id := "os.copyFileRange", index := [1, 42], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.copyFileRange" }, { name := "fd", id := "os.fd", index := [1, 34], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "File", origin := "File.fd" }, { name := "lstatat", id := "os.lstatat", index := [1, 37], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.lstatat" }, { name := "lstatatNolog", id := "os.lstatatNolog", index := [1, 38], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.lstatatNolog" }, { name := "pread", id := "os.pread", index := [1, 22], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.pread" }, { name := "pwrite", id := "os.pwrite", index := [1, 24], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.pwrite" }, { name := "read", id := "os.read", index := [1, 21], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.read" }, { name := "readFrom", id := "os.readFrom", index := [1, 40], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.readFrom" }, { name := "readdir", id := "os.readdir", index := [1, 3], sig := (.func [(.basic .int), (.named "os" "readdirMode" [])] false [(.slice (.basic .string)), (.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.readdir" }, { name := "seek", id := "os.seek", index := [1, 35], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.seek" }, { name := "setDeadline", id := "os.setDeadline", index := [1, 30], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setDeadline" }, { name := "setReadDeadline", id := "os.setReadDeadline", index := [1, 31], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setReadDeadline" }, { name := "setWriteDeadline", id := "os.setWriteDeadline", index := [1, 32], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setWriteDeadline" }, { name := "spliceToFile", id := "os.spliceToFile", index := [1, 41], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.spliceToFile" }, { name := "wrapErr", id := "os.wrapErr", index := [1, 13], sig := (.func [(.basic .string), (.named "" "error" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.wrapErr" }, { name := "write", id := "os.write", index := [1, 23], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.write" }, { name := "writeTo", id := "os.writeTo", index := [1, 39], sig := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.writeTo" }], pos := "file.go:289:6" }])
 
 def decl127 : Decl :=
-  (.unsupported "not translated (goose config): genericWriteTo" "file.go:294:1")
+  (.func {
+  name := "genericWriteTo"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.pointer (.named "os" "File" [])) }, { name := "w", ty := (.named "io" "Writer" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file.go:294:6" })
 
 def decl128 : Decl :=
-  (.unsupported "not translated (goose config): Seek" "file.go:303:1")
+  (.func {
+  name := "Seek"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "offset", ty := (.basic .int64) }, { name := "whence", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "ret", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Seek sets the offset for the next Read or Write on file to offset, interpreted\naccording to whence: 0 means relative to the origin of the file, 1 means\nrelative to the current offset, and 2 means relative to the end.\nIt returns the new offset and an error, if any.\nThe behavior of Seek on a file opened with [O_APPEND] is not specified."
+  pos := "file.go:303:16" })
 
 def decl129 : Decl :=
-  (.unsupported "not translated (goose config): WriteString" "file.go:319:1")
+  (.func {
+  name := "WriteString"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteString is like Write, but writes the contents of string s rather than\na slice of bytes."
+  pos := "file.go:319:16" })
 
 def decl130 : Decl :=
-  (.unsupported "not translated (goose config): Mkdir" "file.go:327:1")
+  (.func {
+  name := "Mkdir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Mkdir creates a new directory with the specified name and permission\nbits (before umask).\nIf there is an error, it will be of type [*PathError]."
+  pos := "file.go:327:6" })
 
 def decl131 : Decl :=
-  (.unsupported "not translated (goose config): setStickyBit" "file.go:351:1")
+  (.func {
+  name := "setStickyBit"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "setStickyBit adds ModeSticky to the permission bits of path, non atomic."
+  pos := "file.go:351:6" })
 
 def decl132 : Decl :=
-  (.unsupported "not translated (goose config): Chdir" "file.go:361:1")
+  (.func {
+  name := "Chdir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dir", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chdir changes the current working directory to the named directory.\nIf there is an error, it will be of type [*PathError]."
+  pos := "file.go:361:6" })
 
 def decl133 : Decl :=
-  (.unsupported "not translated (goose config): Open" "file.go:389:1")
+  (.func {
+  name := "Open"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Open opens the named file for reading. If successful, methods on\nthe returned file can be used for reading; the associated file\ndescriptor has mode [O_RDONLY].\nIf there is an error, it will be of type [*PathError]."
+  pos := "file.go:389:6" })
 
 def decl134 : Decl :=
-  (.unsupported "not translated (goose config): Create" "file.go:399:1")
+  (.func {
+  name := "Create"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Create creates or truncates the named file. If the file already exists,\nit is truncated. If the file does not exist, it is created with mode 0o666\n(before umask). If successful, methods on the returned File can\nbe used for I/O; the associated file descriptor has mode [O_RDWR].\nThe directory containing the file must already exist.\nIf there is an error, it will be of type [*PathError]."
+  pos := "file.go:399:6" })
 
 def decl135 : Decl :=
-  (.unsupported "not translated (goose config): OpenFile" "file.go:410:1")
+  (.func {
+  name := "OpenFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "flag", ty := (.basic .int) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "OpenFile is the generalized open call; most users will use Open\nor Create instead. It opens the named file with specified flag\n([O_RDONLY] etc.). If the file does not exist, and the [O_CREATE] flag\nis passed, it is created with mode perm (before umask);\nthe containing directory must exist. If successful,\nmethods on the returned File can be used for I/O.\nIf there is an error, it will be of type [*PathError]."
+  pos := "file.go:410:6" })
 
 def decl136 : Decl :=
-  (.unsupported "var declaration" "file.go:421:1")
+  (.vars [{ names := [{ name := "errPathEscapes", ty := (.named "" "error" []), blankName := "_@file.go:421" }], hasValues := true, source := "var errPathEscapes = errors.New(\"path escapes from parent\")", declaresTypes := false }])
 
 def decl137 : Decl :=
-  (.unsupported "not translated (goose config): openDir" "file.go:426:1")
+  (.func {
+  name := "openDir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "openDir opens a file which is assumed to be a directory. As such, it skips\nthe syscalls that make the file descriptor non-blocking as these take time\nand will fail on file descriptors for directories."
+  pos := "file.go:426:6" })
 
 def decl138 : Decl :=
-  (.unsupported "not translated (goose config): Rename" "file.go:437:1")
+  (.func {
+  name := "Rename"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldpath", ty := (.basic .string) }, { name := "newpath", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Rename renames (moves) oldpath to newpath.\nIf newpath already exists and is not a directory, Rename replaces it.\nIf newpath already exists and is a directory, Rename returns an error.\nOS-specific restrictions may apply when oldpath and newpath are in different directories.\nEven within the same directory, on non-Unix platforms Rename is not an atomic operation.\nIf there is an error, it will be of type *LinkError."
+  pos := "file.go:437:6" })
 
 def decl139 : Decl :=
-  (.unsupported "not translated (goose config): Readlink" "file.go:446:1")
+  (.func {
+  name := "Readlink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Readlink returns the destination of the named symbolic link.\nIf there is an error, it will be of type [*PathError].\n\nIf the link destination is relative, Readlink returns the relative path\nwithout resolving it to an absolute one."
+  pos := "file.go:446:6" })
 
 def decl140 : Decl :=
-  (.unsupported "not translated (goose config): fixCount" "file.go:452:1")
+  (.func {
+  name := "fixCount"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Many functions in package syscall return a count of -1 instead of 0.\nUsing fixCount(call()) instead of call() corrects the count."
+  pos := "file.go:452:6" })
 
 def decl141 : Decl :=
-  (.unsupported "var declaration" "file.go:461:1")
+  (.vars [{ names := [{ name := "checkWrapErr", ty := (.basic .bool), blankName := "_@file.go:461" }], hasValues := true, source := "var checkWrapErr = false", declaresTypes := false }])
 
 def decl142 : Decl :=
-  (.unsupported "not translated (goose config): wrapErr" "file.go:466:1")
+  (.func {
+  name := "wrapErr"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "op", ty := (.basic .string) }, { name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "wrapErr wraps an error that occurred during an operation on an open file.\nIt passes io.EOF through unchanged, otherwise converts\npoll.ErrFileClosing to ErrClosed and wraps the error in a PathError."
+  pos := "file.go:466:16" })
 
 def decl143 : Decl :=
-  (.unsupported "not translated (goose config): TempDir" "file.go:487:1")
+  (.func {
+  name := "TempDir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TempDir returns the default directory to use for temporary files.\n\nOn Unix systems, it returns $TMPDIR if non-empty, else /tmp.\nOn Windows, it uses GetTempPath, returning the first non-empty\nvalue from %TMP%, %TEMP%, %USERPROFILE%, or the Windows directory.\nOn Plan 9, it returns /tmp.\n\nThe directory is neither guaranteed to exist nor have accessible\npermissions."
+  pos := "file.go:487:6" })
 
 def decl144 : Decl :=
-  (.unsupported "not translated (goose config): UserCacheDir" "file.go:504:1")
+  (.func {
+  name := "UserCacheDir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UserCacheDir returns the default root directory to use for user-specific\ncached data. Users should create their own application-specific subdirectory\nwithin this one and use that.\n\nOn Unix systems, it returns $XDG_CACHE_HOME as specified by\nhttps://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html if\nnon-empty, else $HOME/.cache.\nOn Darwin, it returns $HOME/Library/Caches.\nOn Windows, it returns %LocalAppData%.\nOn Plan 9, it returns $home/lib/cache.\n\nIf the location cannot be determined (for example, $HOME is not defined) or\nthe path in $XDG_CACHE_HOME is relative, then it will return an error."
+  pos := "file.go:504:6" })
 
 def decl145 : Decl :=
-  (.unsupported "not translated (goose config): UserConfigDir" "file.go:557:1")
+  (.func {
+  name := "UserConfigDir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UserConfigDir returns the default root directory to use for user-specific\nconfiguration data. Users should create their own application-specific\nsubdirectory within this one and use that.\n\nOn Unix systems, it returns $XDG_CONFIG_HOME as specified by\nhttps://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html if\nnon-empty, else $HOME/.config.\nOn Darwin, it returns $HOME/Library/Application Support.\nOn Windows, it returns %AppData%.\nOn Plan 9, it returns $home/lib.\n\nIf the location cannot be determined (for example, $HOME is not defined) or\nthe path in $XDG_CONFIG_HOME is relative, then it will return an error."
+  pos := "file.go:557:6" })
 
 def decl146 : Decl :=
-  (.unsupported "not translated (goose config): UserHomeDir" "file.go:605:1")
+  (.func {
+  name := "UserHomeDir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UserHomeDir returns the current user's home directory.\n\nOn Unix, including macOS, it returns the $HOME environment variable.\nOn Windows, it returns %USERPROFILE%.\nOn Plan 9, it returns the $home environment variable.\n\nIf the expected variable is not set in the environment, UserHomeDir\nreturns either a platform-specific default value or a non-nil error."
+  pos := "file.go:605:6" })
 
 def decl147 : Decl :=
-  (.unsupported "not translated (goose config): Chmod" "file.go:644:1")
+  (.func {
+  name := "Chmod"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "mode", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chmod changes the mode of the named file to mode.\nIf the file is a symbolic link, it changes the mode of the link's target.\nIf there is an error, it will be of type [*PathError].\n\nA different subset of the mode bits are used, depending on the\noperating system.\n\nOn Unix, the mode's permission bits, [ModeSetuid], [ModeSetgid], and\n[ModeSticky] are used.\n\nOn Windows, only the 0o200 bit (owner writable) of mode is used; it\ncontrols whether the file's read-only attribute is set or cleared.\nThe other bits are currently unused. For compatibility with Go 1.12\nand earlier, use a non-zero mode. Use mode 0o400 for a read-only\nfile and 0o600 for a readable+writable file.\n\nOn Plan 9, the mode's permission bits, [ModeAppend], [ModeExclusive],\nand [ModeTemporary] are used."
+  pos := "file.go:644:6" })
 
 def decl148 : Decl :=
-  (.unsupported "not translated (goose config): Chmod" "file.go:648:1")
+  (.func {
+  name := "Chmod"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "mode", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chmod changes the mode of the file to mode.\nIf there is an error, it will be of type [*PathError]."
+  pos := "file.go:648:16" })
 
 def decl149 : Decl :=
-  (.unsupported "not translated (goose config): SetDeadline" "file.go:674:1")
+  (.func {
+  name := "SetDeadline"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetDeadline sets the read and write deadlines for a File.\nIt is equivalent to calling both SetReadDeadline and SetWriteDeadline.\n\nOnly some kinds of files support setting a deadline. Calls to SetDeadline\nfor files that do not support deadlines will return ErrNoDeadline.\nOn most systems ordinary files do not support deadlines, but pipes do.\n\nA deadline is an absolute time after which I/O operations fail with an\nerror instead of blocking. The deadline applies to all future and pending\nI/O, not just the immediately following call to Read or Write.\nAfter a deadline has been exceeded, the connection can be refreshed\nby setting a deadline in the future.\n\nIf the deadline is exceeded a call to Read or Write or to other I/O\nmethods will return an error that wraps ErrDeadlineExceeded.\nThis can be tested using errors.Is(err, os.ErrDeadlineExceeded).\nThat error implements the Timeout method, and calling the Timeout\nmethod will return true, but there are other possible errors for which\nthe Timeout will return true even if the deadline has not been exceeded.\n\nAn idle timeout can be implemented by repeatedly extending\nthe deadline after successful Read or Write calls.\n\nA zero value for t means I/O operations will not time out."
+  pos := "file.go:674:16" })
 
 def decl150 : Decl :=
-  (.unsupported "not translated (goose config): SetReadDeadline" "file.go:682:1")
+  (.func {
+  name := "SetReadDeadline"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetReadDeadline sets the deadline for future Read calls and any\ncurrently-blocked Read call.\nA zero value for t means Read will not time out.\nNot all files support setting deadlines; see SetDeadline."
+  pos := "file.go:682:16" })
 
 def decl151 : Decl :=
-  (.unsupported "not translated (goose config): SetWriteDeadline" "file.go:692:1")
+  (.func {
+  name := "SetWriteDeadline"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SetWriteDeadline sets the deadline for any future Write calls and any\ncurrently-blocked Write call.\nEven if Write times out, it may return n > 0, indicating that\nsome of the data was successfully written.\nA zero value for t means Write will not time out.\nNot all files support setting deadlines; see SetDeadline."
+  pos := "file.go:692:16" })
 
 def decl152 : Decl :=
-  (.unsupported "not translated (goose config): SyscallConn" "file.go:698:1")
+  (.func {
+  name := "SyscallConn"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "syscall" "RawConn" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SyscallConn returns a raw file.\nThis implements the syscall.Conn interface."
+  pos := "file.go:698:16" })
 
 def decl153 : Decl :=
-  (.unsupported "not translated (goose config): Fd" "file.go:722:1")
+  (.func {
+  name := "Fd"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Fd returns the system file descriptor or handle referencing the open file.\nIf f is closed, the descriptor becomes invalid.\nIf f is garbage collected, a finalizer may close the descriptor,\nmaking it invalid; see [runtime.SetFinalizer] for more information on when\na finalizer might be run.\n\nDo not close the returned descriptor; that could cause a later\nclose of f to close an unrelated descriptor.\n\nFd's behavior differs on some platforms:\n\n  - On Unix and Windows, [File.SetDeadline] methods will stop working.\n  - On Windows, the file descriptor will be disassociated from the\n    Go runtime I/O completion port if there are no concurrent I/O\n    operations on the file.\n\nFor most uses prefer the f.SyscallConn method."
+  pos := "file.go:722:16" })
 
 def decl154 : Decl :=
-  (.unsupported "not translated (goose config): DirFS" "file.go:743:1")
+  (.func {
+  name := "DirFS"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dir", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "io/fs" "FS" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "DirFS returns a file system (an fs.FS) for the tree of files rooted at the directory dir.\n\nNote that DirFS(\"/prefix\") only guarantees that the Open calls it makes to the\noperating system will begin with \"/prefix\": DirFS(\"/prefix\").Open(\"file\") is the\nsame as os.Open(\"/prefix/file\"). So if /prefix/file is a symbolic link pointing outside\nthe /prefix tree, then using DirFS does not stop the access any more than using\nos.Open does. Additionally, the root of the fs.FS returned for a relative path,\nDirFS(\"prefix\"), will be affected by later calls to Chdir. DirFS is therefore not\na general substitute for a chroot-style security mechanism when the directory tree\ncontains arbitrary content.\n\nUse [Root.FS] to obtain a fs.FS that prevents escapes from the tree via symbolic links.\n\nThe directory dir must not be \"\".\n\nThe result implements [io/fs.StatFS], [io/fs.ReadFileFS], [io/fs.ReadDirFS], and\n[io/fs.ReadLinkFS]."
+  pos := "file.go:743:6" })
 
 def decl155 : Decl :=
-  (.unsupported "var declaration" "file.go:747:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "io/fs" "StatFS" []), blankName := "_@file.go:747" }], hasValues := true, source := "var _ fs.StatFS = dirFS(\"\")", declaresTypes := false }])
 
 def decl156 : Decl :=
-  (.unsupported "var declaration" "file.go:748:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "io/fs" "ReadFileFS" []), blankName := "_@file.go:748" }], hasValues := true, source := "var _ fs.ReadFileFS = dirFS(\"\")", declaresTypes := false }])
 
 def decl157 : Decl :=
-  (.unsupported "var declaration" "file.go:749:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "io/fs" "ReadDirFS" []), blankName := "_@file.go:749" }], hasValues := true, source := "var _ fs.ReadDirFS = dirFS(\"\")", declaresTypes := false }])
 
 def decl158 : Decl :=
-  (.unsupported "var declaration" "file.go:750:1")
+  (.vars [{ names := [{ name := "_", ty := (.named "io/fs" "ReadLinkFS" []), blankName := "_@file.go:750" }], hasValues := true, source := "var _ fs.ReadLinkFS = dirFS(\"\")", declaresTypes := false }])
 
 def decl159 : Decl :=
-  (.unsupported "type declaration" "file.go:752:1")
+  (.types [{ name := "dirFS", isAlias := false, typeParams := [], defn := (.basic .string), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Lstat", id := "Lstat", index := [4], sig := (.func [(.basic .string)] false [(.named "io/fs" "FileInfo" []), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.Lstat" }, { name := "Open", id := "Open", index := [0], sig := (.func [(.basic .string)] false [(.named "io/fs" "File" []), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.Open" }, { name := "ReadDir", id := "ReadDir", index := [2], sig := (.func [(.basic .string)] false [(.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.ReadDir" }, { name := "ReadFile", id := "ReadFile", index := [1], sig := (.func [(.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.ReadFile" }, { name := "ReadLink", id := "ReadLink", index := [5], sig := (.func [(.basic .string)] false [(.basic .string), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.ReadLink" }, { name := "Stat", id := "Stat", index := [3], sig := (.func [(.basic .string)] false [(.named "io/fs" "FileInfo" []), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.Stat" }, { name := "join", id := "os.join", index := [6], sig := (.func [(.basic .string)] false [(.basic .string), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.join" }], ptrMethodSet := [{ name := "Lstat", id := "Lstat", index := [4], sig := (.func [(.basic .string)] false [(.named "io/fs" "FileInfo" []), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.Lstat" }, { name := "Open", id := "Open", index := [0], sig := (.func [(.basic .string)] false [(.named "io/fs" "File" []), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.Open" }, { name := "ReadDir", id := "ReadDir", index := [2], sig := (.func [(.basic .string)] false [(.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.ReadDir" }, { name := "ReadFile", id := "ReadFile", index := [1], sig := (.func [(.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.ReadFile" }, { name := "ReadLink", id := "ReadLink", index := [5], sig := (.func [(.basic .string)] false [(.basic .string), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.ReadLink" }, { name := "Stat", id := "Stat", index := [3], sig := (.func [(.basic .string)] false [(.named "io/fs" "FileInfo" []), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.Stat" }, { name := "join", id := "os.join", index := [6], sig := (.func [(.basic .string)] false [(.basic .string), (.named "" "error" [])]), recvPtr := false, recvName := "dirFS", origin := "dirFS.join" }], pos := "file.go:752:6" }])
 
 def decl160 : Decl :=
-  (.unsupported "not translated (goose config): Open" "file.go:754:1")
+  (.func {
+  name := "Open"
+  recv := (some { name := "dir", ty := (.named "os" "dirFS" []), typeName := "dirFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "io/fs" "File" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file.go:754:18" })
 
 def decl161 : Decl :=
-  (.unsupported "not translated (goose config): ReadFile" "file.go:775:1")
+  (.func {
+  name := "ReadFile"
+  recv := (some { name := "dir", ty := (.named "os" "dirFS" []), typeName := "dirFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "The ReadFile method calls the [ReadFile] function for the file\nwith the given name in the directory. The function provides\nrobust handling for small files and special file systems.\nThrough this method, dirFS implements [io/fs.ReadFileFS]."
+  pos := "file.go:775:18" })
 
 def decl162 : Decl :=
-  (.unsupported "not translated (goose config): ReadDir" "file.go:793:1")
+  (.func {
+  name := "ReadDir"
+  recv := (some { name := "dir", ty := (.named "os" "dirFS" []), typeName := "dirFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadDir reads the named directory, returning all its directory entries sorted\nby filename. Through this method, dirFS implements [io/fs.ReadDirFS]."
+  pos := "file.go:793:18" })
 
 def decl163 : Decl :=
-  (.unsupported "not translated (goose config): Stat" "file.go:809:1")
+  (.func {
+  name := "Stat"
+  recv := (some { name := "dir", ty := (.named "os" "dirFS" []), typeName := "dirFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "io/fs" "FileInfo" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file.go:809:18" })
 
 def decl164 : Decl :=
-  (.unsupported "not translated (goose config): Lstat" "file.go:823:1")
+  (.func {
+  name := "Lstat"
+  recv := (some { name := "dir", ty := (.named "os" "dirFS" []), typeName := "dirFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "io/fs" "FileInfo" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file.go:823:18" })
 
 def decl165 : Decl :=
-  (.unsupported "not translated (goose config): ReadLink" "file.go:837:1")
+  (.func {
+  name := "ReadLink"
+  recv := (some { name := "dir", ty := (.named "os" "dirFS" []), typeName := "dirFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file.go:837:18" })
 
 def decl166 : Decl :=
-  (.unsupported "not translated (goose config): join" "file.go:846:1")
+  (.func {
+  name := "join"
+  recv := (some { name := "dir", ty := (.named "os" "dirFS" []), typeName := "dirFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "join returns the path for name in dir."
+  pos := "file.go:846:18" })
 
 def decl167 : Decl :=
-  (.unsupported "not translated (goose config): ReadFile" "file.go:864:1")
+  (.func {
+  name := "ReadFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadFile reads the named file and returns the contents.\nA successful call returns err == nil, not err == EOF.\nBecause ReadFile reads the whole file, it does not treat an EOF from Read\nas an error to be reported."
+  pos := "file.go:864:6" })
 
 def decl168 : Decl :=
-  (.unsupported "not translated (goose config): statOrZero" "file.go:874:1")
+  (.func {
+  name := "statOrZero"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.pointer (.named "os" "File" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file.go:874:6" })
 
 def decl169 : Decl :=
-  (.unsupported "not translated (goose config): readFileContents" "file.go:886:1")
+  (.func {
+  name := "readFileContents"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "statSize", ty := (.basic .int64) }, { name := "read", ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "readFileContents reads the contents of a file using the provided read function\n(*os.File.Read, except in tests) one or more times, until an error is seen.\n\nThe provided size is the stat size of the file, which might be 0 for a\n/proc-like file that doesn't report a size."
+  pos := "file.go:886:6" })
 
 def decl170 : Decl :=
-  (.unsupported "not translated (goose config): WriteFile" "file.go:932:1")
+  (.func {
+  name := "WriteFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteFile writes data to the named file, creating it if necessary.\nIf the file does not exist, WriteFile creates it with permissions perm (before umask);\notherwise WriteFile truncates it before writing, without changing permissions.\nSince WriteFile requires multiple system calls to complete, a failure mid-operation\ncan leave the file in a partially written state."
+  pos := "file.go:932:6" })
 
 def decl171 : Decl :=
-  (.unsupported "not translated (goose config): open" "file_open_unix.go:14:1")
+  (.func {
+  name := "open"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "flag", ty := (.basic .int) }, { name := "perm", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "internal/poll" "SysFile" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_open_unix.go:14:6" })
 
 def decl172 : Decl :=
-  (.unsupported "not translated (goose config): Close" "file_posix.go:20:1")
+  (.func {
+  name := "Close"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Close closes the [File], rendering it unusable for I/O.\nOn files that support [File.SetDeadline], any pending I/O operations will\nbe canceled and return immediately with an [ErrClosed] error.\nClose will return an error if it has already been called."
+  pos := "file_posix.go:20:16" })
 
 def decl173 : Decl :=
-  (.unsupported "not translated (goose config): read" "file_posix.go:29:1")
+  (.func {
+  name := "read"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "read reads up to len(b) bytes from the File.\nIt returns the number of bytes read and an error, if any."
+  pos := "file_posix.go:29:16" })
 
 def decl174 : Decl :=
-  (.unsupported "not translated (goose config): pread" "file_posix.go:38:1")
+  (.func {
+  name := "pread"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "off", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pread reads len(b) bytes from the File starting at byte offset off.\nIt returns the number of bytes read and the error, if any.\nEOF is signaled by a zero count with err set to nil."
+  pos := "file_posix.go:38:16" })
 
 def decl175 : Decl :=
-  (.unsupported "not translated (goose config): write" "file_posix.go:46:1")
+  (.func {
+  name := "write"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "write writes len(b) bytes to the File.\nIt returns the number of bytes written and an error, if any."
+  pos := "file_posix.go:46:16" })
 
 def decl176 : Decl :=
-  (.unsupported "not translated (goose config): pwrite" "file_posix.go:54:1")
+  (.func {
+  name := "pwrite"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "off", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pwrite writes len(b) bytes to the File starting at byte offset off.\nIt returns the number of bytes written and an error, if any."
+  pos := "file_posix.go:54:16" })
 
 def decl177 : Decl :=
-  (.unsupported "not translated (goose config): syscallMode" "file_posix.go:61:1")
+  (.func {
+  name := "syscallMode"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "o", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "syscallMode returns the syscall-specific mode bits from Go's portable mode bits."
+  pos := "file_posix.go:61:6" })
 
 def decl178 : Decl :=
-  (.unsupported "not translated (goose config): chmod" "file_posix.go:77:1")
+  (.func {
+  name := "chmod"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "mode", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "See docs in file.go:Chmod."
+  pos := "file_posix.go:77:6" })
 
 def decl179 : Decl :=
-  (.unsupported "not translated (goose config): chmod" "file_posix.go:89:1")
+  (.func {
+  name := "chmod"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "mode", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "See docs in file.go:(*File).Chmod."
+  pos := "file_posix.go:89:16" })
 
 def decl180 : Decl :=
-  (.unsupported "not translated (goose config): Chown" "file_posix.go:106:1")
+  (.func {
+  name := "Chown"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chown changes the numeric uid and gid of the named file.\nIf the file is a symbolic link, it changes the uid and gid of the link's target.\nA uid or gid of -1 means to not change that value.\nIf there is an error, it will be of type [*PathError].\n\nOn Windows or Plan 9, Chown always returns the [syscall.EWINDOWS] or\n[syscall.EPLAN9] error, wrapped in [*PathError]."
+  pos := "file_posix.go:106:6" })
 
 def decl181 : Decl :=
-  (.unsupported "not translated (goose config): Lchown" "file_posix.go:122:1")
+  (.func {
+  name := "Lchown"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Lchown changes the numeric uid and gid of the named file.\nIf the file is a symbolic link, it changes the uid and gid of the link itself.\nIf there is an error, it will be of type [*PathError].\n\nOn Windows, it always returns the [syscall.EWINDOWS] error, wrapped\nin [*PathError]."
+  pos := "file_posix.go:122:6" })
 
 def decl182 : Decl :=
-  (.unsupported "not translated (goose config): Chown" "file_posix.go:137:1")
+  (.func {
+  name := "Chown"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chown changes the numeric uid and gid of the named file.\nIf there is an error, it will be of type [*PathError].\n\nOn Windows, it always returns the [syscall.EWINDOWS] error, wrapped\nin [*PathError]."
+  pos := "file_posix.go:137:16" })
 
 def decl183 : Decl :=
-  (.unsupported "not translated (goose config): Truncate" "file_posix.go:150:1")
+  (.func {
+  name := "Truncate"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "size", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Truncate changes the size of the file.\nIt does not change the I/O offset.\nIf there is an error, it will be of type [*PathError]."
+  pos := "file_posix.go:150:16" })
 
 def decl184 : Decl :=
-  (.unsupported "not translated (goose config): Sync" "file_posix.go:163:1")
+  (.func {
+  name := "Sync"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sync commits the current contents of the file to stable storage.\nTypically, this means flushing the file system's in-memory copy\nof recently written data to disk."
+  pos := "file_posix.go:163:16" })
 
 def decl185 : Decl :=
-  (.unsupported "not translated (goose config): Chtimes" "file_posix.go:180:1")
+  (.func {
+  name := "Chtimes"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "atime", ty := (.named "time" "Time" []) }, { name := "mtime", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chtimes changes the access and modification times of the named\nfile, similar to the Unix utime() or utimes() functions.\nA zero [time.Time] value will leave the corresponding file time unchanged.\n\nThe underlying filesystem may truncate or round the values to a\nless precise time unit.\nIf there is an error, it will be of type [*PathError]."
+  pos := "file_posix.go:180:6" })
 
 def decl186 : Decl :=
-  (.unsupported "not translated (goose config): chtimesUtimes" "file_posix.go:188:1")
+  (.func {
+  name := "chtimesUtimes"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "atime", ty := (.named "time" "Time" []) }, { name := "mtime", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.array 2 (.named "syscall" "Timespec" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_posix.go:188:6" })
 
 def decl187 : Decl :=
-  (.unsupported "not translated (goose config): Chdir" "file_posix.go:205:1")
+  (.func {
+  name := "Chdir"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chdir changes the current working directory to the file,\nwhich must be a directory.\nIf there is an error, it will be of type [*PathError]."
+  pos := "file_posix.go:205:16" })
 
 def decl188 : Decl :=
-  (.unsupported "not translated (goose config): setDeadline" "file_posix.go:222:1")
+  (.func {
+  name := "setDeadline"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "setDeadline sets the read and write deadline."
+  pos := "file_posix.go:222:16" })
 
 def decl189 : Decl :=
-  (.unsupported "not translated (goose config): setReadDeadline" "file_posix.go:230:1")
+  (.func {
+  name := "setReadDeadline"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "setReadDeadline sets the read deadline."
+  pos := "file_posix.go:230:16" })
 
 def decl190 : Decl :=
-  (.unsupported "not translated (goose config): setWriteDeadline" "file_posix.go:238:1")
+  (.func {
+  name := "setWriteDeadline"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "setWriteDeadline sets the write deadline."
+  pos := "file_posix.go:238:16" })
 
 def decl191 : Decl :=
-  (.unsupported "not translated (goose config): checkValid" "file_posix.go:247:1")
+  (.func {
+  name := "checkValid"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "op", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "checkValid checks whether f is valid for use.\nIf not, it returns an appropriate error, perhaps incorporating the operation name op."
+  pos := "file_posix.go:247:16" })
 
 def decl192 : Decl :=
-  (.unsupported "not translated (goose config): ignoringEINTR" "file_posix.go:261:1")
+  (.func {
+  name := "ignoringEINTR"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fn", ty := (.func [] false [(.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ignoringEINTR makes a function call and repeats it if it returns an\nEINTR error. This appears to be required even though we install all\nsignal handlers with SA_RESTART: see #22838, #38033, #38836, #40846.\nAlso #20400 and #36644 are issues in which a signal handler is\ninstalled without setting SA_RESTART. None of these are the common case,\nbut there are enough of them that it seems that we can't avoid\nan EINTR loop."
+  pos := "file_posix.go:261:6" })
 
 def decl193 : Decl :=
-  (.unsupported "not translated (goose config): ignoringEINTR2" "file_posix.go:271:1")
+  (.func {
+  name := "ignoringEINTR2"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "fn", ty := (.func [] false [(.typeParam "T" 0), (.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.typeParam "T" 0) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ignoringEINTR2 is ignoringEINTR, but returning an additional value."
+  pos := "file_posix.go:271:6" })
 
 def decl194 : Decl :=
-  (.unsupported "const declaration" "file_unix.go:19:1")
+  (.consts [{ names := [{ name := "_UTIME_OMIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741822)) } }], comment := "" }])
 
 def decl195 : Decl :=
-  (.unsupported "not translated (goose config): fixLongPath" "file_unix.go:22:1")
+  (.func {
+  name := "fixLongPath"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "fixLongPath is a noop on non-Windows platforms."
+  pos := "file_unix.go:22:6" })
 
 def decl196 : Decl :=
-  (.unsupported "not translated (goose config): rename" "file_unix.go:26:1")
+  (.func {
+  name := "rename"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldname", ty := (.basic .string) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_unix.go:26:6" })
 
 def decl197 : Decl :=
-  (.unsupported "type declaration" "file_unix.go:59:1")
+  (.types [{ name := "file", isAlias := false, typeParams := [], defn := (.struct [(.mk "pfd" (.named "internal/poll" "FD" []) false ""), (.mk "name" (.basic .string) false ""), (.mk "dirinfo" (.named "sync/atomic" "Pointer" [(.named "os" "dirInfo" [])]) false ""), (.mk "nonblock" (.basic .bool) false ""), (.mk "stdoutOrErr" (.basic .bool) false ""), (.mk "appendMode" (.basic .bool) false ""), (.mk "inRoot" (.basic .bool) false "")] "struct{pfd internal/poll.FD; name string; dirinfo sync/atomic.Pointer[os.dirInfo]; nonblock bool; stdoutOrErr bool; appendMode bool; inRoot bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "close", id := "os.close", index := [0], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "file", origin := "file.close" }], pos := "file_unix.go:59:6" }])
 
 def decl198 : Decl :=
-  (.unsupported "not translated (goose config): fd" "file_unix.go:70:1")
+  (.func {
+  name := "fd"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "fd is the Unix implementation of Fd."
+  pos := "file_unix.go:70:16" })
 
 def decl199 : Decl :=
-  (.unsupported "not translated (goose config): newFileFromNewFile" "file_unix.go:88:1")
+  (.func {
+  name := "newFileFromNewFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .uintptr) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "newFileFromNewFile is called by [NewFile]."
+  pos := "file_unix.go:88:6" })
 
 def decl200 : Decl :=
-  (.unsupported "not translated (goose config): net_newUnixFile" "file_unix.go:113:1")
+  (.func {
+  name := "net_newUnixFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "net_newUnixFile is a hidden entry point called by net.conn.File.\nThis is used so that a nonblocking network connection will become\nblocking if code calls the Fd method. We don't want that for direct\ncalls to NewFile: passing a nonblocking descriptor to NewFile should\nremain nonblocking if you get it back using Fd. But for net.conn.File\nthe call to NewFile is hidden from the user. Historically in that case\nthe Fd method has returned a blocking descriptor, and we want to\nretain that behavior because existing code expects it and depends on it."
+  pos := "file_unix.go:113:6" })
 
 def decl201 : Decl :=
-  (.unsupported "type declaration" "file_unix.go:122:1")
+  (.types [{ name := "newFileKind", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "file_unix.go:122:6" }])
 
 def decl202 : Decl :=
-  (.unsupported "const declaration" "file_unix.go:124:1")
+  (.consts [{ names := [{ name := "kindNewFile", info := { ty := (.named "os" "newFileKind" []), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "kindOpenFile", info := { ty := (.named "os" "newFileKind" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "kindPipe", info := { ty := (.named "os" "newFileKind" []), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "kindSock", info := { ty := (.named "os" "newFileKind" []), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "kindNoPoll", info := { ty := (.named "os" "newFileKind" []), mode := .constant, val := some (.int (4)) } }], comment := "" }])
 
 def decl203 : Decl :=
-  (.unsupported "not translated (goose config): newFile" "file_unix.go:144:1")
+  (.func {
+  name := "newFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }, { name := "kind", ty := (.named "os" "newFileKind" []) }, { name := "nonBlocking", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "newFile is like NewFile, but if called from OpenFile or Pipe\n(as passed in the kind parameter) it tries to add the file to\nthe runtime poller."
+  pos := "file_unix.go:144:6" })
 
 def decl204 : Decl :=
-  (.unsupported "not translated (goose config): sigpipe" "file_unix.go:229:1")
+  (.func {
+  name := "sigpipe"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "file_unix.go:229:6" })
 
 def decl205 : Decl :=
-  (.unsupported "not translated (goose config): epipecheck" "file_unix.go:234:1")
+  (.func {
+  name := "epipecheck"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "file", ty := (.pointer (.named "os" "File" [])) }, { name := "e", ty := (.named "" "error" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "epipecheck raises SIGPIPE if we get an EPIPE error on standard\noutput or standard error. See the SIGPIPE docs in os/signal, and\nissue 11845."
+  pos := "file_unix.go:234:6" })
 
 def decl206 : Decl :=
-  (.unsupported "const declaration" "file_unix.go:242:1")
+  (.consts [{ names := [{ name := "DevNull", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [47, 100, 101, 118, 47, 110, 117, 108, 108]) } }], comment := "" }])
 
 def decl207 : Decl :=
-  (.unsupported "not translated (goose config): openFileNolog" "file_unix.go:246:1")
+  (.func {
+  name := "openFileNolog"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "flag", ty := (.basic .int) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "openFileNolog is the Unix implementation of OpenFile.\nChanges here should be reflected in openDirAt and openDirNolog, if relevant."
+  pos := "file_unix.go:246:6" })
 
 def decl208 : Decl :=
-  (.unsupported "not translated (goose config): openDirNolog" "file_unix.go:284:1")
+  (.func {
+  name := "openDirNolog"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_unix.go:284:6" })
 
 def decl209 : Decl :=
-  (.unsupported "not translated (goose config): close" "file_unix.go:307:1")
+  (.func {
+  name := "close"
+  recv := (some { name := "file", ty := (.pointer (.named "os" "file" [])), typeName := "file" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_unix.go:307:19" })
 
 def decl210 : Decl :=
-  (.unsupported "not translated (goose config): seek" "file_unix.go:331:1")
+  (.func {
+  name := "seek"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "offset", ty := (.basic .int64) }, { name := "whence", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "ret", ty := (.basic .int64) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "seek sets the offset for the next Read or Write on file to offset, interpreted\naccording to whence: 0 means relative to the origin of the file, 1 means\nrelative to the current offset, and 2 means relative to the end.\nIt returns the new offset and an error, if any."
+  pos := "file_unix.go:331:16" })
 
 def decl211 : Decl :=
-  (.unsupported "not translated (goose config): Truncate" "file_unix.go:345:1")
+  (.func {
+  name := "Truncate"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "size", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Truncate changes the size of the named file.\nIf the file is a symbolic link, it changes the size of the link's target.\nIf there is an error, it will be of type [*PathError]."
+  pos := "file_unix.go:345:6" })
 
 def decl212 : Decl :=
-  (.unsupported "not translated (goose config): Remove" "file_unix.go:357:1")
+  (.func {
+  name := "Remove"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Remove removes the named file or (empty) directory.\nIf there is an error, it will be of type [*PathError]."
+  pos := "file_unix.go:357:6" })
 
 def decl213 : Decl :=
-  (.unsupported "not translated (goose config): tempDir" "file_unix.go:390:1")
+  (.func {
+  name := "tempDir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_unix.go:390:6" })
 
 def decl214 : Decl :=
-  (.unsupported "not translated (goose config): Link" "file_unix.go:404:1")
+  (.func {
+  name := "Link"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldname", ty := (.basic .string) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Link creates newname as a hard link to the oldname file.\nIf there is an error, it will be of type *LinkError."
+  pos := "file_unix.go:404:6" })
 
 def decl215 : Decl :=
-  (.unsupported "not translated (goose config): Symlink" "file_unix.go:418:1")
+  (.func {
+  name := "Symlink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldname", ty := (.basic .string) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Symlink creates newname as a symbolic link to oldname.\nOn Windows, a symlink to a non-existent oldname creates a file symlink;\nif oldname is later created as a directory the symlink will not work.\nIf there is an error, it will be of type *LinkError."
+  pos := "file_unix.go:418:6" })
 
 def decl216 : Decl :=
-  (.unsupported "not translated (goose config): readlink" "file_unix.go:428:1")
+  (.func {
+  name := "readlink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_unix.go:428:6" })
 
 def decl217 : Decl :=
-  (.unsupported "type declaration" "file_unix.go:447:1")
+  (.types [{ name := "unixDirent", isAlias := false, typeParams := [], defn := (.struct [(.mk "parent" (.basic .string) false ""), (.mk "name" (.basic .string) false ""), (.mk "typ" (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) false ""), (.mk "info" (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) false "")] "struct{parent string; name string; typ os.FileMode; info os.FileInfo}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Info", id := "Info", index := [3], sig := (.func [] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "unixDirent", origin := "unixDirent.Info" }, { name := "IsDir", id := "IsDir", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "unixDirent", origin := "unixDirent.IsDir" }, { name := "Name", id := "Name", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "unixDirent", origin := "unixDirent.Name" }, { name := "String", id := "String", index := [4], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "unixDirent", origin := "unixDirent.String" }, { name := "Type", id := "Type", index := [2], sig := (.func [] false [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))]), recvPtr := true, recvName := "unixDirent", origin := "unixDirent.Type" }], pos := "file_unix.go:447:6" }])
 
 def decl218 : Decl :=
-  (.unsupported "not translated (goose config): Name" "file_unix.go:454:1")
+  (.func {
+  name := "Name"
+  recv := (some { name := "d", ty := (.pointer (.named "os" "unixDirent" [])), typeName := "unixDirent" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_unix.go:454:22" })
 
 def decl219 : Decl :=
-  (.unsupported "not translated (goose config): IsDir" "file_unix.go:455:1")
+  (.func {
+  name := "IsDir"
+  recv := (some { name := "d", ty := (.pointer (.named "os" "unixDirent" [])), typeName := "unixDirent" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_unix.go:455:22" })
 
 def decl220 : Decl :=
-  (.unsupported "not translated (goose config): Type" "file_unix.go:456:1")
+  (.func {
+  name := "Type"
+  recv := (some { name := "d", ty := (.pointer (.named "os" "unixDirent" [])), typeName := "unixDirent" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_unix.go:456:22" })
 
 def decl221 : Decl :=
-  (.unsupported "not translated (goose config): Info" "file_unix.go:458:1")
+  (.func {
+  name := "Info"
+  recv := (some { name := "d", ty := (.pointer (.named "os" "unixDirent" [])), typeName := "unixDirent" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_unix.go:458:22" })
 
 def decl222 : Decl :=
-  (.unsupported "not translated (goose config): String" "file_unix.go:465:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "d", ty := (.pointer (.named "os" "unixDirent" [])), typeName := "unixDirent" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_unix.go:465:22" })
 
 def decl223 : Decl :=
-  (.unsupported "not translated (goose config): newUnixDirent" "file_unix.go:469:1")
+  (.func {
+  name := "newUnixDirent"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.pointer (.named "os" "File" [])) }, { name := "name", ty := (.basic .string) }, { name := "typ", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "file_unix.go:469:6" })
 
 def decl224 : Decl :=
-  (.unsupported "var declaration" "getwd.go:13:1")
+  (.vars [{ names := [{ name := "getwdCache", ty := (.struct [(.mk "Mutex" (.named "sync" "Mutex" []) true ""), (.mk "dir" (.basic .string) false "")] "struct{sync.Mutex; dir string}"), blankName := "_@getwd.go:13" }], hasValues := false, source := "var getwdCache struct { sync.Mutex dir string }", declaresTypes := false }])
 
 def decl225 : Decl :=
-  (.unsupported "not translated (goose config): Getwd" "getwd.go:26:1")
+  (.func {
+  name := "Getwd"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "dir", ty := (.basic .string) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Getwd returns an absolute path name corresponding to the\ncurrent directory. If the current directory can be\nreached via multiple paths (due to symbolic links),\nGetwd may return any one of them.\n\nOn Unix platforms, if the environment variable PWD\nprovides an absolute name, and it is a name of the\ncurrent directory, it is returned."
+  pos := "getwd.go:26:6" })
 
 def decl226 : Decl :=
-  (.unsupported "not translated (goose config): MkdirAll" "path.go:19:1")
+  (.func {
+  name := "MkdirAll"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MkdirAll creates a directory named path,\nalong with any necessary parents, and returns nil,\nor else returns an error.\nThe permission bits perm (before umask) are used for all\ndirectories that MkdirAll creates.\nIf path is already a directory, MkdirAll does nothing\nand returns nil."
+  pos := "path.go:19:6" })
 
 def decl227 : Decl :=
-  (.unsupported "not translated (goose config): RemoveAll" "path.go:73:1")
+  (.func {
+  name := "RemoveAll"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RemoveAll removes path and any children it contains.\nIt removes everything it can but returns the first error\nit encounters. If the path does not exist, RemoveAll\nreturns nil (no error).\nIf there is an error, it will be of type [*PathError]."
+  pos := "path.go:73:6" })
 
 def decl228 : Decl :=
-  (.unsupported "not translated (goose config): endsWithDot" "path.go:78:1")
+  (.func {
+  name := "endsWithDot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "endsWithDot reports whether the final component of path is \".\"."
+  pos := "path.go:78:6" })
 
 def decl229 : Decl :=
-  (.unsupported "const declaration" "path_unix.go:9:1")
+  (.consts [{ names := [{ name := "PathSeparator", info := { ty := (.basic .untypedRune), mode := .constant, val := some (.int (47)) } }], comment := "OS-specific path separator" }, { names := [{ name := "PathListSeparator", info := { ty := (.basic .untypedRune), mode := .constant, val := some (.int (58)) } }], comment := "OS-specific path list separator" }])
 
 def decl230 : Decl :=
-  (.unsupported "not translated (goose config): IsPathSeparator" "path_unix.go:15:1")
+  (.func {
+  name := "IsPathSeparator"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.basic .uint8) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsPathSeparator reports whether c is a directory separator character."
+  pos := "path_unix.go:15:6" })
 
 def decl231 : Decl :=
-  (.unsupported "not translated (goose config): splitPath" "path_unix.go:20:1")
+  (.func {
+  name := "splitPath"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "splitPath returns the base name and parent directory."
+  pos := "path_unix.go:20:6" })
 
 def decl232 : Decl :=
-  (.unsupported "not translated (goose config): ensurePidfd" "pidfd_linux.go:29:1")
+  (.func {
+  name := "ensurePidfd"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "sysAttr", ty := (.pointer (.named "syscall" "SysProcAttr" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "syscall" "SysProcAttr" [])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ensurePidfd initializes the PidFD field in sysAttr if it is not already set.\nIt returns the original or modified SysProcAttr struct and a flag indicating\nwhether the PidFD should be duplicated before using."
+  pos := "pidfd_linux.go:29:6" })
 
 def decl233 : Decl :=
-  (.unsupported "not translated (goose config): getPidfd" "pidfd_linux.go:52:1")
+  (.func {
+  name := "getPidfd"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "sysAttr", ty := (.pointer (.named "syscall" "SysProcAttr" [])) }, { name := "needDup", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "getPidfd returns the value of sysAttr.PidFD (or its duplicate if needDup is\nset) and a flag indicating whether the value can be used."
+  pos := "pidfd_linux.go:52:6" })
 
 def decl234 : Decl :=
-  (.unsupported "not translated (goose config): pidfdFind" "pidfd_linux.go:69:1")
+  (.func {
+  name := "pidfdFind"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pidfdFind returns the process handle for pid."
+  pos := "pidfd_linux.go:69:6" })
 
 def decl235 : Decl :=
-  (.unsupported "not translated (goose config): pidfdWait" "pidfd_linux.go:83:1")
+  (.func {
+  name := "pidfdWait"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "ProcessState" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pidfdWait waits for the process to complete,\nand updates the process status to done."
+  pos := "pidfd_linux.go:83:19" })
 
 def decl236 : Decl :=
-  (.unsupported "not translated (goose config): pidfdSendSignal" "pidfd_linux.go:126:1")
+  (.func {
+  name := "pidfdSendSignal"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.named "syscall" "Signal" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pidfdSendSignal sends a signal to the process."
+  pos := "pidfd_linux.go:126:19" })
 
 def decl237 : Decl :=
-  (.unsupported "not translated (goose config): pidfdWorks" "pidfd_linux.go:140:1")
+  (.func {
+  name := "pidfdWorks"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pidfdWorks returns whether we can use pidfd on this system."
+  pos := "pidfd_linux.go:140:6" })
 
 def decl238 : Decl :=
-  (.unsupported "var declaration" "pidfd_linux.go:145:1")
+  (.vars [{ names := [{ name := "checkPidfdOnce", ty := (.func [] false [(.named "" "error" [])]), blankName := "_@pidfd_linux.go:145" }], hasValues := true, source := "var checkPidfdOnce = sync.OnceValue(checkPidfd)", declaresTypes := false }])
 
 def decl239 : Decl :=
-  (.unsupported "not translated (goose config): checkPidfd" "pidfd_linux.go:154:1")
+  (.func {
+  name := "checkPidfd"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "checkPidfd checks whether all required pidfd-related syscalls work. This\nconsists of pidfd_open and pidfd_send_signal syscalls, waitid syscall with\nidtype of P_PIDFD, and clone(CLONE_PIDFD).\n\nReasons for non-working pidfd syscalls include an older kernel and an\nexecution environment in which the above system calls are restricted by\nseccomp or a similar technology."
+  pos := "pidfd_linux.go:154:6" })
 
 def decl240 : Decl :=
-  (.unsupported "not translated (goose config): checkClonePidfd" "pidfd_linux.go:202:1")
+  (.func {
+  name := "checkClonePidfd"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Provided by syscall."
+  pos := "pidfd_linux.go:202:6" })
 
 def decl241 : Decl :=
-  (.unsupported "not translated (goose config): ignoreSIGSYS" "pidfd_linux.go:207:1")
+  (.func {
+  name := "ignoreSIGSYS"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Provided by runtime."
+  pos := "pidfd_linux.go:207:6" })
 
 def decl242 : Decl :=
-  (.unsupported "not translated (goose config): restoreSIGSYS" "pidfd_linux.go:210:1")
+  (.func {
+  name := "restoreSIGSYS"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "pidfd_linux.go:210:6" })
 
 def decl243 : Decl :=
-  (.unsupported "not translated (goose config): Pipe" "pipe2_unix.go:13:1")
+  (.func {
+  name := "Pipe"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "r", ty := (.pointer (.named "os" "File" [])) }, { name := "w", ty := (.pointer (.named "os" "File" [])) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Pipe returns a connected pair of Files; reads from r return bytes written to w.\nIt returns the files and an error, if any."
+  pos := "pipe2_unix.go:13:6" })
 
 def decl244 : Decl :=
-  (.unsupported "var declaration" "proc.go:16:1")
+  (.vars [{ names := [{ name := "Args", ty := (.slice (.basic .string)), blankName := "_@proc.go:16" }], hasValues := false, source := "var Args []string", declaresTypes := false }])
 
 def decl245 : Decl :=
   (.func {
@@ -793,25 +3130,100 @@ def decl245 : Decl :=
 (.ifS none (.binary .eql (.selector (.ident "runtime" (.pkgName "runtime") { ty := (.unsupported "invalid type"), mode := .novalue }) "GOOS" (.const "runtime" (.basic .string) (.string [108, 105, 110, 117, 120])) { ty := (.basic .string), mode := .constant, val := some (.string [108, 105, 110, 117, 120]) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [119, 105, 110, 100, 111, 119, 115]) }) true true { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
 (.ret [])] none),
 (.assign [(.ident "Args" (.pkgVar "os") { ty := (.slice (.basic .string)), mode := .variable })] [(.call (.ident "runtime_args" (.func "os" []) { ty := (.func [] false [(.slice (.basic .string))]), mode := .value }) [] false { ty := (.slice (.basic .string)), mode := .value })])])
-  pos := "proc.go:18:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "proc.go:18:6" })
 
 def decl246 : Decl :=
-  (.unsupported "not translated (goose config): runtime_args" "proc.go:26:1")
+  (.func {
+  name := "runtime_args"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "proc.go:26:6" })
 
 def decl247 : Decl :=
-  (.unsupported "not translated (goose config): Getuid" "proc.go:31:1")
+  (.func {
+  name := "Getuid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Getuid returns the numeric user id of the caller.\n\nOn Windows, it returns -1."
+  pos := "proc.go:31:6" })
 
 def decl248 : Decl :=
-  (.unsupported "not translated (goose config): Geteuid" "proc.go:36:1")
+  (.func {
+  name := "Geteuid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Geteuid returns the numeric effective user id of the caller.\n\nOn Windows, it returns -1."
+  pos := "proc.go:36:6" })
 
 def decl249 : Decl :=
-  (.unsupported "not translated (goose config): Getgid" "proc.go:41:1")
+  (.func {
+  name := "Getgid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Getgid returns the numeric group id of the caller.\n\nOn Windows, it returns -1."
+  pos := "proc.go:41:6" })
 
 def decl250 : Decl :=
-  (.unsupported "not translated (goose config): Getegid" "proc.go:46:1")
+  (.func {
+  name := "Getegid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Getegid returns the numeric effective group id of the caller.\n\nOn Windows, it returns -1."
+  pos := "proc.go:46:6" })
 
 def decl251 : Decl :=
-  (.unsupported "not translated (goose config): Getgroups" "proc.go:52:1")
+  (.func {
+  name := "Getgroups"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .int)) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Getgroups returns a list of the numeric ids of groups that the caller belongs to.\n\nOn Windows, it returns [syscall.EWINDOWS]. See the [os/user] package\nfor a possible alternative."
+  pos := "proc.go:52:6" })
 
 def decl252 : Decl :=
   (.func {
@@ -827,433 +3239,1987 @@ def decl252 : Decl :=
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 101, 120, 112, 101, 99, 116, 101, 100, 32, 99, 97, 108, 108, 32, 116, 111, 32, 111, 115, 46, 69, 120, 105, 116, 40, 48, 41, 32, 100, 117, 114, 105, 110, 103, 32, 116, 101, 115, 116]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.expr (.call (.ident "runtime_beforeExit" (.func "os" []) { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "code" (.localVar false 3) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "Exit" (.func "syscall" []) { ty := (.func [(.basic .int)] false []), mode := .value }) [(.ident "code" (.localVar false 3) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "proc.go:62:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Exit causes the current program to exit with the given status code.\nConventionally, code zero indicates success, non-zero an error.\nThe program terminates immediately; deferred functions are not run.\n\nFor portability, the status code should be in the range [0, 125]."
+  pos := "proc.go:62:6" })
 
 def decl253 : Decl :=
-  (.unsupported "not translated (goose config): runtime_beforeExit" "proc.go:80:1")
+  (.func {
+  name := "runtime_beforeExit"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "exitCode", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "proc.go:80:6" })
 
 def decl254 : Decl :=
-  (.unsupported "type declaration" "rawconn.go:14:1")
+  (.types [{ name := "rawConn", isAlias := false, typeParams := [], defn := (.struct [(.mk "file" (.pointer (.named "os" "File" [])) false "")] "struct{file *os.File}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Control", id := "Control", index := [0], sig := (.func [(.func [(.basic .uintptr)] false [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "rawConn", origin := "rawConn.Control" }, { name := "Read", id := "Read", index := [1], sig := (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])]), recvPtr := true, recvName := "rawConn", origin := "rawConn.Read" }, { name := "Write", id := "Write", index := [2], sig := (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])]), recvPtr := true, recvName := "rawConn", origin := "rawConn.Write" }], pos := "rawconn.go:14:6" }])
 
 def decl255 : Decl :=
-  (.unsupported "not translated (goose config): Control" "rawconn.go:18:1")
+  (.func {
+  name := "Control"
+  recv := (some { name := "c", ty := (.pointer (.named "os" "rawConn" [])), typeName := "rawConn" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [(.basic .uintptr)] false []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rawconn.go:18:19" })
 
 def decl256 : Decl :=
-  (.unsupported "not translated (goose config): Read" "rawconn.go:27:1")
+  (.func {
+  name := "Read"
+  recv := (some { name := "c", ty := (.pointer (.named "os" "rawConn" [])), typeName := "rawConn" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [(.basic .uintptr)] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rawconn.go:27:19" })
 
 def decl257 : Decl :=
-  (.unsupported "not translated (goose config): Write" "rawconn.go:36:1")
+  (.func {
+  name := "Write"
+  recv := (some { name := "c", ty := (.pointer (.named "os" "rawConn" [])), typeName := "rawConn" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [(.basic .uintptr)] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rawconn.go:36:19" })
 
 def decl258 : Decl :=
-  (.unsupported "not translated (goose config): newRawConn" "rawconn.go:45:1")
+  (.func {
+  name := "newRawConn"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "file", ty := (.pointer (.named "os" "File" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "rawConn" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rawconn.go:45:6" })
 
 def decl259 : Decl :=
-  (.unsupported "not translated (goose config): removeAll" "removeall_at.go:15:1")
+  (.func {
+  name := "removeAll"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "removeall_at.go:15:6" })
 
 def decl260 : Decl :=
-  (.unsupported "not translated (goose config): removeAllFrom" "removeall_at.go:66:1")
+  (.func {
+  name := "removeAllFrom"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parentFd", ty := (.alias "os" "sysfdType" [] (.basic .int)) }, { name := "base", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "removeall_at.go:66:6" })
 
 def decl261 : Decl :=
-  (.unsupported "not translated (goose config): openDirAt" "removeall_at.go:175:1")
+  (.func {
+  name := "openDirAt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.alias "os" "sysfdType" [] (.basic .int)) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "openDirAt opens a directory name relative to the directory referred to by\nthe file descriptor dirfd. If name is anything but a directory (this\nincludes a symlink to one), it should return an error. Other than that this\nshould act like openFileNolog.\n\nThis acts like openFileNolog rather than OpenFile because\nwe are going to (try to) remove the file.\nThe contents of this file are not relevant for test caching."
+  pos := "removeall_at.go:175:6" })
 
 def decl262 : Decl :=
-  (.unsupported "not translated (goose config): newDirFile" "removeall_unix.go:9:1")
+  (.func {
+  name := "newDirFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "removeall_unix.go:9:6" })
 
 def decl263 : Decl :=
-  (.unsupported "not translated (goose config): OpenInRoot" "root.go:25:1")
+  (.func {
+  name := "OpenInRoot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dir", ty := (.basic .string) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "OpenInRoot opens the file name in the directory dir.\nIt is equivalent to OpenRoot(dir) followed by opening the file in the root.\n\nOpenInRoot returns an error if any component of the name\nreferences a location outside of dir.\n\nSee [Root] for details and limitations."
+  pos := "root.go:25:6" })
 
 def decl264 : Decl :=
-  (.unsupported "type declaration" "root.go:68:1")
+  (.types [{ name := "Root", isAlias := false, typeParams := [], defn := (.struct [(.mk "root" (.pointer (.named "os" "root" [])) false "")] "struct{root *os.root}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Chmod", id := "Chmod", index := [6], sig := (.func [(.basic .string), (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Chmod" }, { name := "Chown", id := "Chown", index := [9], sig := (.func [(.basic .string), (.basic .int), (.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Chown" }, { name := "Chtimes", id := "Chtimes", index := [11], sig := (.func [(.basic .string), (.named "time" "Time" []), (.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Chtimes" }, { name := "Close", id := "Close", index := [1], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Close" }, { name := "Create", id := "Create", index := [3], sig := (.func [(.basic .string)] false [(.pointer (.named "os" "File" [])), (.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Create" }, { name := "FS", id := "FS", index := [24], sig := (.func [] false [(.named "io/fs" "FS" [])]), recvPtr := true, recvName := "Root", origin := "Root.FS" }, { name := "Lchown", id := "Lchown", index := [10], sig := (.func [(.basic .string), (.basic .int), (.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Lchown" }, { name := "Link", id := "Link", index := [18], sig := (.func [(.basic .string), (.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Link" }, { name := "Lstat", id := "Lstat", index := [15], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Lstat" }, { name := "Mkdir", id := "Mkdir", index := [7], sig := (.func [(.basic .string), (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Mkdir" }, { name := "MkdirAll", id := "MkdirAll", index := [8], sig := (.func [(.basic .string), (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.MkdirAll" }, { name := "Name", id := "Name", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Root", origin := "Root.Name" }, { name := "Open", id := "Open", index := [2], sig := (.func [(.basic .string)] false [(.pointer (.named "os" "File" [])), (.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Open" }, { name := "OpenFile", id := "OpenFile", index := [4], sig := (.func [(.basic .string), (.basic .int), (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.pointer (.named "os" "File" [])), (.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.OpenFile" }, { name := "OpenRoot", id := "OpenRoot", index := [5], sig := (.func [(.basic .string)] false [(.pointer (.named "os" "Root" [])), (.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.OpenRoot" }, { name := "ReadFile", id := "ReadFile", index := [20], sig := (.func [(.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.ReadFile" }, { name := "Readlink", id := "Readlink", index := [16], sig := (.func [(.basic .string)] false [(.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Readlink" }, { name := "Remove", id := "Remove", index := [12], sig := (.func [(.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Remove" }, { name := "RemoveAll", id := "RemoveAll", index := [13], sig := (.func [(.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.RemoveAll" }, { name := "Rename", id := "Rename", index := [17], sig := (.func [(.basic .string), (.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Rename" }, { name := "Stat", id := "Stat", index := [14], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Stat" }, { name := "Symlink", id := "Symlink", index := [19], sig := (.func [(.basic .string), (.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.Symlink" }, { name := "WriteFile", id := "WriteFile", index := [21], sig := (.func [(.basic .string), (.slice (.alias "" "byte" [] (.basic .uint8))), (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Root", origin := "Root.WriteFile" }, { name := "logOpen", id := "os.logOpen", index := [22], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "Root", origin := "Root.logOpen" }, { name := "logStat", id := "os.logStat", index := [23], sig := (.func [(.basic .string)] false []), recvPtr := true, recvName := "Root", origin := "Root.logStat" }], pos := "root.go:68:6" }])
 
 def decl265 : Decl :=
-  (.unsupported "const declaration" "root.go:72:1")
+  (.consts [{ names := [{ name := "rootMaxSymlinks", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }])
 
 def decl266 : Decl :=
-  (.unsupported "not translated (goose config): OpenRoot" "root.go:82:1")
+  (.func {
+  name := "OpenRoot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "Root" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "OpenRoot opens the named directory.\nIt follows symbolic links in the directory name.\nIf there is an error, it will be of type [*PathError]."
+  pos := "root.go:82:6" })
 
 def decl267 : Decl :=
-  (.unsupported "not translated (goose config): Name" "root.go:90:1")
+  (.func {
+  name := "Name"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Name returns the name of the directory presented to OpenRoot.\n\nIt is safe to call Name after [Close]."
+  pos := "root.go:90:16" })
 
 def decl268 : Decl :=
-  (.unsupported "not translated (goose config): Close" "root.go:96:1")
+  (.func {
+  name := "Close"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Close closes the Root.\nAfter Close is called, methods on Root return errors."
+  pos := "root.go:96:16" })
 
 def decl269 : Decl :=
-  (.unsupported "not translated (goose config): Open" "root.go:102:1")
+  (.func {
+  name := "Open"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Open opens the named file in the root for reading.\nSee [Open] for more details."
+  pos := "root.go:102:16" })
 
 def decl270 : Decl :=
-  (.unsupported "not translated (goose config): Create" "root.go:108:1")
+  (.func {
+  name := "Create"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Create creates or truncates the named file in the root.\nSee [Create] for more details."
+  pos := "root.go:108:16" })
 
 def decl271 : Decl :=
-  (.unsupported "not translated (goose config): OpenFile" "root.go:117:1")
+  (.func {
+  name := "OpenFile"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "flag", ty := (.basic .int) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "OpenFile opens the named file in the root.\nSee [OpenFile] for more details.\n\nIf perm contains bits other than the nine least-significant bits (0o777),\nOpenFile returns an error."
+  pos := "root.go:117:16" })
 
 def decl272 : Decl :=
-  (.unsupported "not translated (goose config): OpenRoot" "root.go:132:1")
+  (.func {
+  name := "OpenRoot"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "Root" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "OpenRoot opens the named directory in the root.\nIf there is an error, it will be of type [*PathError]."
+  pos := "root.go:132:16" })
 
 def decl273 : Decl :=
-  (.unsupported "not translated (goose config): Chmod" "root.go:139:1")
+  (.func {
+  name := "Chmod"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "mode", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chmod changes the mode of the named file in the root to mode.\nSee [Chmod] for more details."
+  pos := "root.go:139:16" })
 
 def decl274 : Decl :=
-  (.unsupported "not translated (goose config): Mkdir" "root.go:149:1")
+  (.func {
+  name := "Mkdir"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Mkdir creates a new directory in the root\nwith the specified name and permission bits (before umask).\nSee [Mkdir] for more details.\n\nIf perm contains bits other than the nine least-significant bits (0o777),\nMkdir returns an error."
+  pos := "root.go:149:16" })
 
 def decl275 : Decl :=
-  (.unsupported "not translated (goose config): MkdirAll" "root.go:161:1")
+  (.func {
+  name := "MkdirAll"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MkdirAll creates a new directory in the root, along with any necessary parents.\nSee [MkdirAll] for more details.\n\nIf perm contains bits other than the nine least-significant bits (0o777),\nMkdirAll returns an error."
+  pos := "root.go:161:16" })
 
 def decl276 : Decl :=
-  (.unsupported "not translated (goose config): Chown" "root.go:170:1")
+  (.func {
+  name := "Chown"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chown changes the numeric uid and gid of the named file in the root.\nSee [Chown] for more details."
+  pos := "root.go:170:16" })
 
 def decl277 : Decl :=
-  (.unsupported "not translated (goose config): Lchown" "root.go:176:1")
+  (.func {
+  name := "Lchown"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Lchown changes the numeric uid and gid of the named file in the root.\nSee [Lchown] for more details."
+  pos := "root.go:176:16" })
 
 def decl278 : Decl :=
-  (.unsupported "not translated (goose config): Chtimes" "root.go:182:1")
+  (.func {
+  name := "Chtimes"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "atime", ty := (.named "time" "Time" []) }, { name := "mtime", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Chtimes changes the access and modification times of the named file in the root.\nSee [Chtimes] for more details."
+  pos := "root.go:182:16" })
 
 def decl279 : Decl :=
-  (.unsupported "not translated (goose config): Remove" "root.go:188:1")
+  (.func {
+  name := "Remove"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Remove removes the named file or (empty) directory in the root.\nSee [Remove] for more details."
+  pos := "root.go:188:16" })
 
 def decl280 : Decl :=
-  (.unsupported "not translated (goose config): RemoveAll" "root.go:194:1")
+  (.func {
+  name := "RemoveAll"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RemoveAll removes the named file or directory and any children that it contains.\nSee [RemoveAll] for more details."
+  pos := "root.go:194:16" })
 
 def decl281 : Decl :=
-  (.unsupported "not translated (goose config): Stat" "root.go:200:1")
+  (.func {
+  name := "Stat"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Stat returns a [FileInfo] describing the named file in the root.\nSee [Stat] for more details."
+  pos := "root.go:200:16" })
 
 def decl282 : Decl :=
-  (.unsupported "not translated (goose config): Lstat" "root.go:209:1")
+  (.func {
+  name := "Lstat"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Lstat returns a [FileInfo] describing the named file in the root.\nIf the file is a symbolic link, the returned FileInfo\ndescribes the symbolic link.\nSee [Lstat] for more details."
+  pos := "root.go:209:16" })
 
 def decl283 : Decl :=
-  (.unsupported "not translated (goose config): Readlink" "root.go:216:1")
+  (.func {
+  name := "Readlink"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Readlink returns the destination of the named symbolic link in the root.\nSee [Readlink] for more details."
+  pos := "root.go:216:16" })
 
 def decl284 : Decl :=
-  (.unsupported "not translated (goose config): Rename" "root.go:223:1")
+  (.func {
+  name := "Rename"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldname", ty := (.basic .string) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Rename renames (moves) oldname to newname.\nBoth paths are relative to the root.\nSee [Rename] for more details."
+  pos := "root.go:223:16" })
 
 def decl285 : Decl :=
-  (.unsupported "not translated (goose config): Link" "root.go:235:1")
+  (.func {
+  name := "Link"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldname", ty := (.basic .string) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Link creates newname as a hard link to the oldname file.\nBoth paths are relative to the root.\nSee [Link] for more details.\n\nIf oldname is a symbolic link, Link creates new link to oldname and not its target.\nThis behavior may differ from that of [Link] on some platforms.\n\nWhen GOOS=js, Link returns an error if oldname is a symbolic link."
+  pos := "root.go:235:16" })
 
 def decl286 : Decl :=
-  (.unsupported "not translated (goose config): Symlink" "root.go:247:1")
+  (.func {
+  name := "Symlink"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldname", ty := (.basic .string) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Symlink creates newname as a symbolic link to oldname.\nSee [Symlink] for more details.\n\nSymlink does not validate oldname,\nwhich may reference a location outside the root.\n\nOn Windows, a directory link is created if oldname references\na directory within the root. Otherwise a file link is created."
+  pos := "root.go:247:16" })
 
 def decl287 : Decl :=
-  (.unsupported "not translated (goose config): ReadFile" "root.go:253:1")
+  (.func {
+  name := "ReadFile"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadFile reads the named file in the root and returns its contents.\nSee [ReadFile] for more details."
+  pos := "root.go:253:16" })
 
 def decl288 : Decl :=
-  (.unsupported "not translated (goose config): WriteFile" "root.go:264:1")
+  (.func {
+  name := "WriteFile"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WriteFile writes data to the named file in the root, creating it if necessary.\nSee [WriteFile] for more details."
+  pos := "root.go:264:16" })
 
 def decl289 : Decl :=
-  (.unsupported "not translated (goose config): logOpen" "root.go:276:1")
+  (.func {
+  name := "logOpen"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root.go:276:16" })
 
 def decl290 : Decl :=
-  (.unsupported "not translated (goose config): logStat" "root.go:284:1")
+  (.func {
+  name := "logStat"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root.go:284:16" })
 
 def decl291 : Decl :=
-  (.unsupported "not translated (goose config): splitPathInRoot" "root.go:301:1")
+  (.func {
+  name := "splitPathInRoot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "prefix", ty := (.slice (.basic .string)) }, { name := "suffix", ty := (.slice (.basic .string)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.basic .string)) }, { name := "endsInSlash", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "splitPathInRoot splits a path into components\nand joins it with the given prefix and suffix.\n\nThe path is relative to a Root, and must not be\nabsolute, volume-relative, or \"\".\n\n\".\" components are removed, except in the last component.\n\nendsInSlash reports whether the path ends in one or more slashes."
+  pos := "root.go:301:6" })
 
 def decl292 : Decl :=
-  (.unsupported "not translated (goose config): FS" "root.go:359:1")
+  (.func {
+  name := "FS"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "Root" [])), typeName := "Root" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "io/fs" "FS" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FS returns a file system (an fs.FS) for the tree of files in the root.\n\nThe result implements [io/fs.StatFS], [io/fs.ReadFileFS],\n[io/fs.ReadDirFS], and [io/fs.ReadLinkFS]."
+  pos := "root.go:359:16" })
 
 def decl293 : Decl :=
-  (.unsupported "type declaration" "root.go:363:1")
+  (.types [{ name := "rootFS", isAlias := false, typeParams := [], defn := (.named "os" "Root" []), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Lstat", id := "Lstat", index := [5], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "rootFS", origin := "rootFS.Lstat" }, { name := "Open", id := "Open", index := [0], sig := (.func [(.basic .string)] false [(.named "io/fs" "File" []), (.named "" "error" [])]), recvPtr := true, recvName := "rootFS", origin := "rootFS.Open" }, { name := "ReadDir", id := "ReadDir", index := [1], sig := (.func [(.basic .string)] false [(.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.named "" "error" [])]), recvPtr := true, recvName := "rootFS", origin := "rootFS.ReadDir" }, { name := "ReadFile", id := "ReadFile", index := [2], sig := (.func [(.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := true, recvName := "rootFS", origin := "rootFS.ReadFile" }, { name := "ReadLink", id := "ReadLink", index := [3], sig := (.func [(.basic .string)] false [(.basic .string), (.named "" "error" [])]), recvPtr := true, recvName := "rootFS", origin := "rootFS.ReadLink" }, { name := "Stat", id := "Stat", index := [4], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "rootFS", origin := "rootFS.Stat" }], pos := "root.go:363:6" }])
 
 def decl294 : Decl :=
-  (.unsupported "not translated (goose config): Open" "root.go:365:1")
+  (.func {
+  name := "Open"
+  recv := (some { name := "rfs", ty := (.pointer (.named "os" "rootFS" [])), typeName := "rootFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "io/fs" "File" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root.go:365:20" })
 
 def decl295 : Decl :=
-  (.unsupported "not translated (goose config): ReadDir" "root.go:377:1")
+  (.func {
+  name := "ReadDir"
+  recv := (some { name := "rfs", ty := (.pointer (.named "os" "rootFS" [])), typeName := "rootFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root.go:377:20" })
 
 def decl296 : Decl :=
-  (.unsupported "not translated (goose config): ReadFile" "root.go:401:1")
+  (.func {
+  name := "ReadFile"
+  recv := (some { name := "rfs", ty := (.pointer (.named "os" "rootFS" [])), typeName := "rootFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root.go:401:20" })
 
 def decl297 : Decl :=
-  (.unsupported "not translated (goose config): ReadLink" "root.go:414:1")
+  (.func {
+  name := "ReadLink"
+  recv := (some { name := "rfs", ty := (.pointer (.named "os" "rootFS" [])), typeName := "rootFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root.go:414:20" })
 
 def decl298 : Decl :=
-  (.unsupported "not translated (goose config): Stat" "root.go:422:1")
+  (.func {
+  name := "Stat"
+  recv := (some { name := "rfs", ty := (.pointer (.named "os" "rootFS" [])), typeName := "rootFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root.go:422:20" })
 
 def decl299 : Decl :=
-  (.unsupported "not translated (goose config): Lstat" "root.go:430:1")
+  (.func {
+  name := "Lstat"
+  recv := (some { name := "rfs", ty := (.pointer (.named "os" "rootFS" [])), typeName := "rootFS" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root.go:430:20" })
 
 def decl300 : Decl :=
-  (.unsupported "not translated (goose config): isValidRootFSPath" "root.go:439:1")
+  (.func {
+  name := "isValidRootFSPath"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "isValidRootFSPath reports whether name is a valid filename to pass a Root.FS method."
+  pos := "root.go:439:6" })
 
 def decl301 : Decl :=
-  (.unsupported "not translated (goose config): rootCleanPath" "root_nonwindows.go:9:1")
+  (.func {
+  name := "rootCleanPath"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "prefix", ty := (.slice (.basic .string)) }, { name := "suffix", ty := (.slice (.basic .string)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_nonwindows.go:9:6" })
 
 def decl302 : Decl :=
-  (.unsupported "type declaration" "root_openat.go:20:1")
+  (.types [{ name := "root", isAlias := false, typeParams := [], defn := (.struct [(.mk "name" (.basic .string) false ""), (.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "fd" (.alias "os" "sysfdType" [] (.basic .int)) false ""), (.mk "refs" (.basic .int) false ""), (.mk "closed" (.basic .bool) false "")] "struct{name string; mu sync.Mutex; fd os.sysfdType; refs int; closed bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Close", id := "Close", index := [0], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "root", origin := "root.Close" }, { name := "Name", id := "Name", index := [3], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "root", origin := "root.Name" }, { name := "decref", id := "os.decref", index := [2], sig := (.func [] false []), recvPtr := true, recvName := "root", origin := "root.decref" }, { name := "incref", id := "os.incref", index := [1], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "root", origin := "root.incref" }], pos := "root_openat.go:20:6" }])
 
 def decl303 : Decl :=
-  (.unsupported "not translated (goose config): Close" "root_openat.go:32:1")
+  (.func {
+  name := "Close"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "root" [])), typeName := "root" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:32:16" })
 
 def decl304 : Decl :=
-  (.unsupported "not translated (goose config): incref" "root_openat.go:43:1")
+  (.func {
+  name := "incref"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "root" [])), typeName := "root" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:43:16" })
 
 def decl305 : Decl :=
-  (.unsupported "not translated (goose config): decref" "root_openat.go:53:1")
+  (.func {
+  name := "decref"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "root" [])), typeName := "root" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:53:16" })
 
 def decl306 : Decl :=
-  (.unsupported "not translated (goose config): Name" "root_openat.go:65:1")
+  (.func {
+  name := "Name"
+  recv := (some { name := "r", ty := (.pointer (.named "os" "root" [])), typeName := "root" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:65:16" })
 
 def decl307 : Decl :=
-  (.unsupported "not translated (goose config): rootChmod" "root_openat.go:69:1")
+  (.func {
+  name := "rootChmod"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }, { name := "mode", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:69:6" })
 
 def decl308 : Decl :=
-  (.unsupported "not translated (goose config): rootChown" "root_openat.go:79:1")
+  (.func {
+  name := "rootChown"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:79:6" })
 
 def decl309 : Decl :=
-  (.unsupported "not translated (goose config): rootLchown" "root_openat.go:89:1")
+  (.func {
+  name := "rootLchown"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:89:6" })
 
 def decl310 : Decl :=
-  (.unsupported "not translated (goose config): rootChtimes" "root_openat.go:99:1")
+  (.func {
+  name := "rootChtimes"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }, { name := "atime", ty := (.named "time" "Time" []) }, { name := "mtime", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:99:6" })
 
 def decl311 : Decl :=
-  (.unsupported "not translated (goose config): rootMkdir" "root_openat.go:109:1")
+  (.func {
+  name := "rootMkdir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:109:6" })
 
 def decl312 : Decl :=
-  (.unsupported "not translated (goose config): rootMkdirAll" "root_openat.go:128:1")
+  (.func {
+  name := "rootMkdirAll"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "fullname", ty := (.basic .string) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:128:6" })
 
 def decl313 : Decl :=
-  (.unsupported "not translated (goose config): rootReadlink" "root_openat.go:200:1")
+  (.func {
+  name := "rootReadlink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:200:6" })
 
 def decl314 : Decl :=
-  (.unsupported "not translated (goose config): rootRemove" "root_openat.go:210:1")
+  (.func {
+  name := "rootRemove"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:210:6" })
 
 def decl315 : Decl :=
-  (.unsupported "not translated (goose config): rootRemoveAll" "root_openat.go:220:1")
+  (.func {
+  name := "rootRemoveAll"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:220:6" })
 
 def decl316 : Decl :=
-  (.unsupported "not translated (goose config): rootRename" "root_openat.go:242:1")
+  (.func {
+  name := "rootRename"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "oldname", ty := (.basic .string) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:242:6" })
 
 def decl317 : Decl :=
-  (.unsupported "not translated (goose config): rootLink" "root_openat.go:277:1")
+  (.func {
+  name := "rootLink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "oldname", ty := (.basic .string) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:277:6" })
 
 def decl318 : Decl :=
-  (.unsupported "const declaration" "root_openat.go:296:1")
+  (.consts [{ names := [{ name := "doInRootNoHandleTerminalSlash", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "doInRootCreatingDirectory", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "doInRootAlwaysResolveTerminalSlash", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }])
 
 def decl319 : Decl :=
-  (.unsupported "not translated (goose config): doInRoot" "root_openat.go:340:1")
+  (.func {
+  name := "doInRoot"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }, { name := "flags", ty := (.basic .uint) }, { name := "openDirFunc", ty := (.func [(.alias "os" "sysfdType" [] (.basic .int)), (.basic .string)] false [(.alias "os" "sysfdType" [] (.basic .int)), (.named "" "error" [])]) }, { name := "f", ty := (.func [(.alias "os" "sysfdType" [] (.basic .int)), (.basic .string), (.basic .bool)] false [(.typeParam "T" 0), (.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "ret", ty := (.typeParam "T" 0) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "doInRoot performs an operation on a path in a Root.\n\nIt calls f with the FD or handle for the directory containing the last\npath element, the name of the last path element (not including slashes),\nand a boolean indicating whether the original path ended in one or more slashes.\n\nFor example, given the path a/b/c it calls f with the FD for a/b and the name \"c\".\n\nIt applies special handling for paths ending in a slash: When a path ends in a slash\n(for example \"a/b/\"), doInRoot will check the final component (\"b\") before calling f.\nIf the final component is a symlink, doInRoot will resolve it.\nIf the final component is neither a symlink nor a directory, doInRoot will return ENOTDIR.\nThis behavior may be disabled by passing the doInRootNoHandleTerminalSlash flag.\n\nIf openDirFunc is non-nil, it is called to open intermediate path elements.\nFor example, given the path a/b/c openDirFunc will be called to open a and a/b in turn.\n\nf or openDirFunc may return errSymlink to indicate that the path element is a symlink\nwhich should be followed. Note that this can result in f being called multiple times\nwith different names. For example, given the path \"link\" which is a symlink to \"target\",\nf is called with the path \"link\", returns errSymlink(\"target\"), and is called again with\nthe path \"target\".\n\nIf f or openDirFunc return a *PathError, doInRoot will set PathError.Path to the\nfull path which caused the error."
+  pos := "root_openat.go:340:6" })
 
 def decl320 : Decl :=
-  (.unsupported "not translated (goose config): modeAt" "root_openat.go:502:1")
+  (.func {
+  name := "modeAt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.alias "os" "sysfdType" [] (.basic .int)) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:502:6" })
 
 def decl321 : Decl :=
-  (.unsupported "type declaration" "root_openat.go:512:1")
+  (.types [{ name := "errSymlink", isAlias := false, typeParams := [], defn := (.basic .string), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "errSymlink", origin := "errSymlink.Error" }], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "errSymlink", origin := "errSymlink.Error" }], pos := "root_openat.go:512:6" }])
 
 def decl322 : Decl :=
-  (.unsupported "not translated (goose config): Error" "root_openat.go:514:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "_", ty := (.named "os" "errSymlink" []), typeName := "errSymlink" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_openat.go:514:19" })
 
 def decl323 : Decl :=
-  (.unsupported "type declaration" "root_unix.go:20:1")
+  (.types [{ name := "sysfdType", isAlias := true, typeParams := [], defn := (.basic .int), target := (.basic .int), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "root_unix.go:20:6" }])
 
 def decl324 : Decl :=
-  (.unsupported "not translated (goose config): openRootNolog" "root_unix.go:23:1")
+  (.func {
+  name := "openRootNolog"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "Root" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "openRootNolog is OpenRoot."
+  pos := "root_unix.go:23:6" })
 
 def decl325 : Decl :=
-  (.unsupported "not translated (goose config): newRoot" "root_unix.go:38:1")
+  (.func {
+  name := "newRoot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "Root" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "newRoot returns a new Root.\nIf fd is not a directory, it closes it and returns an error."
+  pos := "root_unix.go:38:6" })
 
 def decl326 : Decl :=
-  (.unsupported "not translated (goose config): openRootInRoot" "root_unix.go:64:1")
+  (.func {
+  name := "openRootInRoot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "Root" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "openRootInRoot is Root.OpenRoot."
+  pos := "root_unix.go:64:6" })
 
 def decl327 : Decl :=
-  (.unsupported "not translated (goose config): rootOpenFileNolog" "root_unix.go:82:1")
+  (.func {
+  name := "rootOpenFileNolog"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "root", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }, { name := "flag", ty := (.basic .int) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "rootOpenFileNolog is Root.OpenFile."
+  pos := "root_unix.go:82:6" })
 
 def decl328 : Decl :=
-  (.unsupported "not translated (goose config): rootOpenDir" "root_unix.go:112:1")
+  (.func {
+  name := "rootOpenDir"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:112:6" })
 
 def decl329 : Decl :=
-  (.unsupported "not translated (goose config): rootStat" "root_unix.go:132:1")
+  (.func {
+  name := "rootStat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "name", ty := (.basic .string) }, { name := "lstat", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:132:6" })
 
 def decl330 : Decl :=
-  (.unsupported "not translated (goose config): rootSymlink" "root_unix.go:149:1")
+  (.func {
+  name := "rootSymlink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.pointer (.named "os" "Root" [])) }, { name := "oldname", ty := (.basic .string) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:149:6" })
 
 def decl331 : Decl :=
-  (.unsupported "not translated (goose config): afterResolvingSymlink" "root_unix.go:170:1")
+  (.func {
+  name := "afterResolvingSymlink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }, { name := "f", ty := (.func [] false [(.named "" "error" [])]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "On systems which use fchmodat, fchownat, etc., we have a race condition:\nWhen \"name\" is a symlink, Root.Chmod(\"name\") should act on the target of that link.\nHowever, fchmodat doesn't allow us to chmod a file only if it is not a symlink;\nthe AT_SYMLINK_NOFOLLOW parameter causes the operation to act on the symlink itself.\n\nWe do the best we can by first checking to see if the target of the operation is a symlink,\nand only attempting the fchmodat if it is not. If the target is replaced between the check\nand the fchmodat, we will chmod the symlink rather than following it.\n\nThis race condition is unfortunate, but does not permit escaping a root:\nWe may act on the wrong file, but that file will be contained within the root."
+  pos := "root_unix.go:170:6" })
 
 def decl332 : Decl :=
-  (.unsupported "not translated (goose config): chmodat" "root_unix.go:177:1")
+  (.func {
+  name := "chmodat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }, { name := "mode", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:177:6" })
 
 def decl333 : Decl :=
-  (.unsupported "not translated (goose config): chownat" "root_unix.go:185:1")
+  (.func {
+  name := "chownat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:185:6" })
 
 def decl334 : Decl :=
-  (.unsupported "not translated (goose config): lchownat" "root_unix.go:193:1")
+  (.func {
+  name := "lchownat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:193:6" })
 
 def decl335 : Decl :=
-  (.unsupported "not translated (goose config): chtimesat" "root_unix.go:199:1")
+  (.func {
+  name := "chtimesat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }, { name := "atime", ty := (.named "time" "Time" []) }, { name := "mtime", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:199:6" })
 
 def decl336 : Decl :=
-  (.unsupported "not translated (goose config): mkdirat" "root_unix.go:208:1")
+  (.func {
+  name := "mkdirat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }, { name := "perm", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:208:6" })
 
 def decl337 : Decl :=
-  (.unsupported "not translated (goose config): removeat" "root_unix.go:214:1")
+  (.func {
+  name := "removeat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:214:6" })
 
 def decl338 : Decl :=
-  (.unsupported "not translated (goose config): removefileat" "root_unix.go:236:1")
+  (.func {
+  name := "removefileat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:236:6" })
 
 def decl339 : Decl :=
-  (.unsupported "not translated (goose config): removedirat" "root_unix.go:242:1")
+  (.func {
+  name := "removedirat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:242:6" })
 
 def decl340 : Decl :=
-  (.unsupported "not translated (goose config): renameat" "root_unix.go:248:1")
+  (.func {
+  name := "renameat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldfd", ty := (.basic .int) }, { name := "oldname", ty := (.basic .string) }, { name := "newfd", ty := (.basic .int) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:248:6" })
 
 def decl341 : Decl :=
-  (.unsupported "not translated (goose config): linkat" "root_unix.go:252:1")
+  (.func {
+  name := "linkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldfd", ty := (.basic .int) }, { name := "oldname", ty := (.basic .string) }, { name := "newfd", ty := (.basic .int) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:252:6" })
 
 def decl342 : Decl :=
-  (.unsupported "not translated (goose config): symlinkat" "root_unix.go:256:1")
+  (.func {
+  name := "symlinkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldname", ty := (.basic .string) }, { name := "newfd", ty := (.basic .int) }, { name := "newname", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:256:6" })
 
 def decl343 : Decl :=
-  (.unsupported "not translated (goose config): lstatat" "root_unix.go:260:1")
+  (.func {
+  name := "lstatat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:260:6" })
 
 def decl344 : Decl :=
-  (.unsupported "not translated (goose config): lstatatWithName" "root_unix.go:264:1")
+  (.func {
+  name := "lstatatWithName"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.basic .int) }, { name := "origName", ty := (.basic .string) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:264:6" })
 
 def decl345 : Decl :=
-  (.unsupported "not translated (goose config): checkSymlink" "root_unix.go:277:1")
+  (.func {
+  name := "checkSymlink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "parent", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }, { name := "origError", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "checkSymlink resolves the symlink name in parent,\nand returns errSymlink with the link contents.\n\nIf name is not a symlink, return origError."
+  pos := "root_unix.go:277:6" })
 
 def decl346 : Decl :=
-  (.unsupported "not translated (goose config): readlinkat" "root_unix.go:285:1")
+  (.func {
+  name := "readlinkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:285:6" })
 
 def decl347 : Decl :=
-  (.unsupported "not translated (goose config): isLink" "root_unix.go:309:1")
+  (.func {
+  name := "isLink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fi", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "root_unix.go:309:6" })
 
 def decl348 : Decl :=
-  (.unsupported "not translated (goose config): isDirectoryLink" "root_unix.go:316:1")
+  (.func {
+  name := "isDirectoryLink"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fi", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "isDirectoryLink always returns false, because Unix systems don't have separate\nsymlink types for files and directories.\n(See the Windows version of this function for more details.)"
+  pos := "root_unix.go:316:6" })
 
 def decl349 : Decl :=
-  (.unsupported "not translated (goose config): Stat" "stat.go:11:1")
+  (.func {
+  name := "Stat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Stat returns a [FileInfo] describing the named file.\nIf there is an error, it will be of type [*PathError]."
+  pos := "stat.go:11:6" })
 
 def decl350 : Decl :=
-  (.unsupported "not translated (goose config): Lstat" "stat.go:24:1")
+  (.func {
+  name := "Lstat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Lstat returns a [FileInfo] describing the named file.\nIf the file is a symbolic link, the returned FileInfo\ndescribes the symbolic link. Lstat makes no attempt to follow the link.\nIf there is an error, it will be of type [*PathError].\n\nOn Windows, if the file is a reparse point that is a surrogate for another\nnamed entity (such as a symbolic link or mounted folder), the returned\nFileInfo describes the reparse point, and makes no attempt to resolve it."
+  pos := "stat.go:24:6" })
 
 def decl351 : Decl :=
-  (.unsupported "var declaration" "stat.go:30:1")
+  (.vars [{ names := [{ name := "stathook", ty := (.func [(.pointer (.named "os" "File" [])), (.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), blankName := "_@stat.go:30" }], hasValues := false, source := "var stathook func(f *File, name string) (FileInfo, error)", declaresTypes := false }])
 
 def decl352 : Decl :=
-  (.unsupported "not translated (goose config): fillFileStatFromSys" "stat_linux.go:13:1")
+  (.func {
+  name := "fillFileStatFromSys"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fs", ty := (.pointer (.named "os" "fileStat" [])) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stat_linux.go:13:6" })
 
 def decl353 : Decl :=
-  (.unsupported "not translated (goose config): atime" "stat_linux.go:46:1")
+  (.func {
+  name := "atime"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fi", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "For testing."
+  pos := "stat_linux.go:46:6" })
 
 def decl354 : Decl :=
-  (.unsupported "not translated (goose config): Stat" "stat_unix.go:15:1")
+  (.func {
+  name := "Stat"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Stat returns the [FileInfo] structure describing file.\nIf there is an error, it will be of type [*PathError]."
+  pos := "stat_unix.go:15:16" })
 
 def decl355 : Decl :=
-  (.unsupported "not translated (goose config): statNolog" "stat_unix.go:29:1")
+  (.func {
+  name := "statNolog"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "statNolog stats a file with no test logging."
+  pos := "stat_unix.go:29:6" })
 
 def decl356 : Decl :=
-  (.unsupported "not translated (goose config): lstatNolog" "stat_unix.go:42:1")
+  (.func {
+  name := "lstatNolog"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "lstatNolog lstats a file with no test logging."
+  pos := "stat_unix.go:42:6" })
 
 def decl357 : Decl :=
-  (.unsupported "not translated (goose config): lstatat" "statat.go:13:1")
+  (.func {
+  name := "lstatat"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "statat.go:13:16" })
 
 def decl358 : Decl :=
-  (.unsupported "not translated (goose config): lstatatNolog" "statat_unix.go:13:1")
+  (.func {
+  name := "lstatatNolog"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "statat_unix.go:13:16" })
 
 def decl359 : Decl :=
-  (.unsupported "const declaration" "sticky_notbsd.go:9:1")
+  (.consts [{ names := [{ name := "supportsCreateWithStickyBit", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl360 : Decl :=
-  (.unsupported "not translated (goose config): Hostname" "sys.go:8:1")
+  (.func {
+  name := "Hostname"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "name", ty := (.basic .string) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Hostname returns the host name reported by the kernel."
+  pos := "sys.go:8:6" })
 
 def decl361 : Decl :=
-  (.unsupported "not translated (goose config): hostname" "sys_linux.go:12:1")
+  (.func {
+  name := "hostname"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "name", ty := (.basic .string) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sys_linux.go:12:6" })
 
 def decl362 : Decl :=
-  (.unsupported "const declaration" "sys_unix.go:14:1")
+  (.consts [{ names := [{ name := "supportsCloseOnExec", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl363 : Decl :=
-  (.unsupported "not translated (goose config): runtime_rand" "tempfile.go:20:1")
+  (.func {
+  name := "runtime_rand"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "random number source provided by runtime.\nWe generate random temporary file names so that there's a good\nchance the file doesn't exist yet - keeps the number of tries in\nTempFile to a minimum."
+  pos := "tempfile.go:20:6" })
 
 def decl364 : Decl :=
-  (.unsupported "not translated (goose config): nextRandom" "tempfile.go:22:1")
+  (.func {
+  name := "nextRandom"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "tempfile.go:22:6" })
 
 def decl365 : Decl :=
-  (.unsupported "not translated (goose config): CreateTemp" "tempfile.go:35:1")
+  (.func {
+  name := "CreateTemp"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dir", ty := (.basic .string) }, { name := "pattern", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "os" "File" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CreateTemp creates a new temporary file in the directory dir,\nopens the file for reading and writing, and returns the resulting file.\nThe filename is generated by taking pattern and adding a random string to the end.\nIf pattern includes a \"*\", the random string replaces the last \"*\".\nThe file is created with mode 0o600 (before umask).\nIf dir is the empty string, CreateTemp uses the default directory for temporary files, as returned by [TempDir].\nMultiple programs or goroutines calling CreateTemp simultaneously will not choose the same file.\nThe caller can use the file's Name method to find the pathname of the file.\nIt is the caller's responsibility to remove the file when it is no longer needed."
+  pos := "tempfile.go:35:6" })
 
 def decl366 : Decl :=
-  (.unsupported "var declaration" "tempfile.go:60:1")
+  (.vars [{ names := [{ name := "errPatternHasSeparator", ty := (.named "" "error" []), blankName := "_@tempfile.go:60" }], hasValues := true, source := "var errPatternHasSeparator = errors.New(\"pattern contains path separator\")", declaresTypes := false }])
 
 def decl367 : Decl :=
-  (.unsupported "not translated (goose config): prefixAndSuffix" "tempfile.go:64:1")
+  (.func {
+  name := "prefixAndSuffix"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pattern", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "prefix", ty := (.basic .string) }, { name := "suffix", ty := (.basic .string) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "prefixAndSuffix splits pattern by the last wildcard \"*\", if applicable,\nreturning prefix as the part before \"*\" and suffix as the part after \"*\"."
+  pos := "tempfile.go:64:6" })
 
 def decl368 : Decl :=
-  (.unsupported "not translated (goose config): MkdirTemp" "tempfile.go:86:1")
+  (.func {
+  name := "MkdirTemp"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dir", ty := (.basic .string) }, { name := "pattern", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MkdirTemp creates a new temporary directory in the directory dir\nand returns the pathname of the new directory.\nThe new directory's name is generated by adding a random string to the end of pattern.\nIf pattern includes a \"*\", the random string replaces the last \"*\" instead.\nThe directory is created with mode 0o700 (before umask).\nIf dir is the empty string, MkdirTemp uses the default directory for temporary files, as returned by TempDir.\nMultiple programs or goroutines calling MkdirTemp simultaneously will not choose the same directory.\nIt is the caller's responsibility to remove the directory when it is no longer needed."
+  pos := "tempfile.go:86:6" })
 
 def decl369 : Decl :=
-  (.unsupported "not translated (goose config): joinPath" "tempfile.go:119:1")
+  (.func {
+  name := "joinPath"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dir", ty := (.basic .string) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "tempfile.go:119:6" })
 
 def decl370 : Decl :=
-  (.unsupported "not translated (goose config): Getpagesize" "types.go:13:1")
+  (.func {
+  name := "Getpagesize"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Getpagesize returns the underlying system's memory page size."
+  pos := "types.go:13:6" })
 
 def decl371 : Decl :=
-  (.unsupported "type declaration" "types.go:18:1")
+  (.types [{ name := "File", isAlias := false, typeParams := [], defn := (.struct [(.mk "file" (.pointer (.named "os" "file" [])) true "")] "struct{*os.file}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "close", id := "os.close", index := [0, 0], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "file", origin := "file.close" }], ptrMethodSet := [{ name := "Chdir", id := "Chdir", index := [29], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chdir" }, { name := "Chmod", id := "Chmod", index := [14], sig := (.func [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chmod" }, { name := "Chown", id := "Chown", index := [26], sig := (.func [(.basic .int), (.basic .int)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Chown" }, { name := "Close", id := "Close", index := [20], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Close" }, { name := "Fd", id := "Fd", index := [19], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "File", origin := "File.Fd" }, { name := "Name", id := "Name", index := [4], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "File", origin := "File.Name" }, { name := "Read", id := "Read", index := [5], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Read" }, { name := "ReadAt", id := "ReadAt", index := [6], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadAt" }, { name := "ReadDir", id := "ReadDir", index := [2], sig := (.func [(.basic .int)] false [(.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadDir" }, { name := "ReadFrom", id := "ReadFrom", index := [7], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.ReadFrom" }, { name := "Readdir", id := "Readdir", index := [0], sig := (.func [(.basic .int)] false [(.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Readdir" }, { name := "Readdirnames", id := "Readdirnames", index := [1], sig := (.func [(.basic .int)] false [(.slice (.basic .string)), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Readdirnames" }, { name := "Seek", id := "Seek", index := [11], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Seek" }, { name := "SetDeadline", id := "SetDeadline", index := [15], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetDeadline" }, { name := "SetReadDeadline", id := "SetReadDeadline", index := [16], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetReadDeadline" }, { name := "SetWriteDeadline", id := "SetWriteDeadline", index := [17], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SetWriteDeadline" }, { name := "Stat", id := "Stat", index := [36], sig := (.func [] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Stat" }, { name := "Sync", id := "Sync", index := [28], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Sync" }, { name := "SyscallConn", id := "SyscallConn", index := [18], sig := (.func [] false [(.named "syscall" "RawConn" []), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.SyscallConn" }, { name := "Truncate", id := "Truncate", index := [27], sig := (.func [(.basic .int64)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Truncate" }, { name := "Write", id := "Write", index := [8], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.Write" }, { name := "WriteAt", id := "WriteAt", index := [9], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteAt" }, { name := "WriteString", id := "WriteString", index := [12], sig := (.func [(.basic .string)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteString" }, { name := "WriteTo", id := "WriteTo", index := [10], sig := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.WriteTo" }, { name := "checkValid", id := "os.checkValid", index := [33], sig := (.func [(.basic .string)] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.checkValid" }, { name := "chmod", id := "os.chmod", index := [25], sig := (.func [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.chmod" }, { name := "close", id := "os.close", index := [0, 0], sig := (.func [] false [(.named "" "error" [])]), recvPtr := true, recvName := "file", origin := "file.close" }, { name := "copyFileRange", id := "os.copyFileRange", index := [42], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.copyFileRange" }, { name := "fd", id := "os.fd", index := [34], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "File", origin := "File.fd" }, { name := "lstatat", id := "os.lstatat", index := [37], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.lstatat" }, { name := "lstatatNolog", id := "os.lstatatNolog", index := [38], sig := (.func [(.basic .string)] false [(.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.lstatatNolog" }, { name := "pread", id := "os.pread", index := [22], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.pread" }, { name := "pwrite", id := "os.pwrite", index := [24], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int64)] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.pwrite" }, { name := "read", id := "os.read", index := [21], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.read" }, { name := "readFrom", id := "os.readFrom", index := [40], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.readFrom" }, { name := "readdir", id := "os.readdir", index := [3], sig := (.func [(.basic .int), (.named "os" "readdirMode" [])] false [(.slice (.basic .string)), (.slice (.alias "os" "DirEntry" [] (.named "io/fs" "DirEntry" []))), (.slice (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" []))), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.readdir" }, { name := "seek", id := "os.seek", index := [35], sig := (.func [(.basic .int64), (.basic .int)] false [(.basic .int64), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.seek" }, { name := "setDeadline", id := "os.setDeadline", index := [30], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setDeadline" }, { name := "setReadDeadline", id := "os.setReadDeadline", index := [31], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setReadDeadline" }, { name := "setWriteDeadline", id := "os.setWriteDeadline", index := [32], sig := (.func [(.named "time" "Time" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.setWriteDeadline" }, { name := "spliceToFile", id := "os.spliceToFile", index := [41], sig := (.func [(.named "io" "Reader" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.spliceToFile" }, { name := "wrapErr", id := "os.wrapErr", index := [13], sig := (.func [(.basic .string), (.named "" "error" [])] false [(.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.wrapErr" }, { name := "write", id := "os.write", index := [23], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.write" }, { name := "writeTo", id := "os.writeTo", index := [39], sig := (.func [(.named "io" "Writer" [])] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), recvPtr := true, recvName := "File", origin := "File.writeTo" }], pos := "types.go:18:6" }])
 
 def decl372 : Decl :=
-  (.unsupported "type declaration" "types.go:23:1")
+  (.types [{ name := "FileInfo", isAlias := true, typeParams := [], defn := (.named "io/fs" "FileInfo" []), target := (.named "io/fs" "FileInfo" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "types.go:23:6" }])
 
 def decl373 : Decl :=
-  (.unsupported "type declaration" "types.go:30:1")
+  (.types [{ name := "FileMode", isAlias := true, typeParams := [], defn := (.named "io/fs" "FileMode" []), target := (.named "io/fs" "FileMode" []), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "types.go:30:6" }])
 
 def decl374 : Decl :=
-  (.unsupported "const declaration" "types.go:37:1")
+  (.consts [{ names := [{ name := "ModeDir", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (2147483648)) } }], comment := "d: is a directory" }, { names := [{ name := "ModeAppend", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (1073741824)) } }], comment := "a: append-only" }, { names := [{ name := "ModeExclusive", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (536870912)) } }], comment := "l: exclusive use" }, { names := [{ name := "ModeTemporary", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (268435456)) } }], comment := "T: temporary file; Plan 9 only" }, { names := [{ name := "ModeSymlink", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (134217728)) } }], comment := "L: symbolic link" }, { names := [{ name := "ModeDevice", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (67108864)) } }], comment := "D: device file" }, { names := [{ name := "ModeNamedPipe", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (33554432)) } }], comment := "p: named pipe (FIFO)" }, { names := [{ name := "ModeSocket", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (16777216)) } }], comment := "S: Unix domain socket" }, { names := [{ name := "ModeSetuid", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (8388608)) } }], comment := "u: setuid" }, { names := [{ name := "ModeSetgid", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (4194304)) } }], comment := "g: setgid" }, { names := [{ name := "ModeCharDevice", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (2097152)) } }], comment := "c: Unix character device, when ModeDevice is set" }, { names := [{ name := "ModeSticky", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (1048576)) } }], comment := "t: sticky" }, { names := [{ name := "ModeIrregular", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (524288)) } }], comment := "?: non-regular file; nothing else is known about this file" }, { names := [{ name := "ModeType", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (2401763328)) } }], comment := "" }, { names := [{ name := "ModePerm", info := { ty := (.named "io/fs" "FileMode" []), mode := .constant, val := some (.int (511)) } }], comment := "Unix permission bits, 0o777" }])
 
 def decl375 : Decl :=
-  (.unsupported "not translated (goose config): Name" "types.go:60:1")
+  (.func {
+  name := "Name"
+  recv := (some { name := "fs", ty := (.pointer (.named "os" "fileStat" [])), typeName := "fileStat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "types.go:60:21" })
 
 def decl376 : Decl :=
-  (.unsupported "not translated (goose config): IsDir" "types.go:61:1")
+  (.func {
+  name := "IsDir"
+  recv := (some { name := "fs", ty := (.pointer (.named "os" "fileStat" [])), typeName := "fileStat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "types.go:61:21" })
 
 def decl377 : Decl :=
-  (.unsupported "not translated (goose config): SameFile" "types.go:69:1")
+  (.func {
+  name := "SameFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fi1", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }, { name := "fi2", ty := (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SameFile reports whether fi1 and fi2 describe the same file.\nFor example, on Unix this means that the device and inode fields\nof the two underlying structures are identical; on other systems\nthe decision may be based on the path names.\nSameFile only applies to results returned by this package's [Stat].\nIt returns false in other cases."
+  pos := "types.go:69:6" })
 
 def decl378 : Decl :=
-  (.unsupported "type declaration" "types_unix.go:15:1")
+  (.types [{ name := "fileStat", isAlias := false, typeParams := [], defn := (.struct [(.mk "name" (.basic .string) false ""), (.mk "size" (.basic .int64) false ""), (.mk "mode" (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) false ""), (.mk "modTime" (.named "time" "Time" []) false ""), (.mk "sys" (.named "syscall" "Stat_t" []) false "")] "struct{name string; size int64; mode os.FileMode; modTime time.Time; sys syscall.Stat_t}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "IsDir", id := "IsDir", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "fileStat", origin := "fileStat.IsDir" }, { name := "ModTime", id := "ModTime", index := [4], sig := (.func [] false [(.named "time" "Time" [])]), recvPtr := true, recvName := "fileStat", origin := "fileStat.ModTime" }, { name := "Mode", id := "Mode", index := [3], sig := (.func [] false [(.alias "os" "FileMode" [] (.named "io/fs" "FileMode" []))]), recvPtr := true, recvName := "fileStat", origin := "fileStat.Mode" }, { name := "Name", id := "Name", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "fileStat", origin := "fileStat.Name" }, { name := "Size", id := "Size", index := [2], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "fileStat", origin := "fileStat.Size" }, { name := "Sys", id := "Sys", index := [5], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "fileStat", origin := "fileStat.Sys" }], pos := "types_unix.go:15:6" }])
 
 def decl379 : Decl :=
-  (.unsupported "not translated (goose config): Size" "types_unix.go:23:1")
+  (.func {
+  name := "Size"
+  recv := (some { name := "fs", ty := (.pointer (.named "os" "fileStat" [])), typeName := "fileStat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "types_unix.go:23:21" })
 
 def decl380 : Decl :=
-  (.unsupported "not translated (goose config): Mode" "types_unix.go:24:1")
+  (.func {
+  name := "Mode"
+  recv := (some { name := "fs", ty := (.pointer (.named "os" "fileStat" [])), typeName := "fileStat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "types_unix.go:24:21" })
 
 def decl381 : Decl :=
-  (.unsupported "not translated (goose config): ModTime" "types_unix.go:25:1")
+  (.func {
+  name := "ModTime"
+  recv := (some { name := "fs", ty := (.pointer (.named "os" "fileStat" [])), typeName := "fileStat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "types_unix.go:25:21" })
 
 def decl382 : Decl :=
-  (.unsupported "not translated (goose config): Sys" "types_unix.go:26:1")
+  (.func {
+  name := "Sys"
+  recv := (some { name := "fs", ty := (.pointer (.named "os" "fileStat" [])), typeName := "fileStat" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "types_unix.go:26:21" })
 
 def decl383 : Decl :=
-  (.unsupported "not translated (goose config): sameFile" "types_unix.go:28:1")
+  (.func {
+  name := "sameFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fs1", ty := (.pointer (.named "os" "fileStat" [])) }, { name := "fs2", ty := (.pointer (.named "os" "fileStat" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "types_unix.go:28:6" })
 
 def decl384 : Decl :=
-  (.unsupported "not translated (goose config): blockUntilWaitable" "wait_waitid.go:21:1")
+  (.func {
+  name := "blockUntilWaitable"
+  recv := (some { name := "p", ty := (.pointer (.named "os" "Process" [])), typeName := "Process" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "blockUntilWaitable attempts to block until a call to p.Wait will\nsucceed immediately, and reports whether it has done so.\nIt does not actually call p.Wait."
+  pos := "wait_waitid.go:21:19" })
 
 def decl385 : Decl :=
-  (.unsupported "var declaration" "zero_copy_linux.go:13:1")
+  (.vars [{ names := [{ name := "pollCopyFileRange", ty := (.func [(.pointer (.named "internal/poll" "FD" [])), (.pointer (.named "internal/poll" "FD" [])), (.basic .int64)] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), blankName := "_@zero_copy_linux.go:14" }], hasValues := true, source := "var pollCopyFileRange = poll.CopyFileRange", declaresTypes := false }, { names := [{ name := "pollSplice", ty := (.func [(.pointer (.named "internal/poll" "FD" [])), (.pointer (.named "internal/poll" "FD" [])), (.basic .int64)] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), blankName := "_@zero_copy_linux.go:15" }], hasValues := true, source := "var pollSplice = poll.Splice", declaresTypes := false }])
 
 def decl386 : Decl :=
-  (.unsupported "not translated (goose config): writeTo" "zero_copy_linux.go:18:1")
+  (.func {
+  name := "writeTo"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "w", ty := (.named "io" "Writer" []) }]
+  variadic := false
+  results := [{ name := "written", ty := (.basic .int64) }, { name := "handled", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zero_copy_linux.go:18:16" })
 
 def decl387 : Decl :=
-  (.unsupported "not translated (goose config): readFrom" "zero_copy_linux.go:42:1")
+  (.func {
+  name := "readFrom"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "Reader" []) }]
+  variadic := false
+  results := [{ name := "written", ty := (.basic .int64) }, { name := "handled", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zero_copy_linux.go:42:16" })
 
 def decl388 : Decl :=
-  (.unsupported "not translated (goose config): spliceToFile" "zero_copy_linux.go:59:1")
+  (.func {
+  name := "spliceToFile"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "Reader" []) }]
+  variadic := false
+  results := [{ name := "written", ty := (.basic .int64) }, { name := "handled", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zero_copy_linux.go:59:16" })
 
 def decl389 : Decl :=
-  (.unsupported "not translated (goose config): copyFileRange" "zero_copy_linux.go:89:1")
+  (.func {
+  name := "copyFileRange"
+  recv := (some { name := "f", ty := (.pointer (.named "os" "File" [])), typeName := "File" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "Reader" []) }]
+  variadic := false
+  results := [{ name := "written", ty := (.basic .int64) }, { name := "handled", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zero_copy_linux.go:89:16" })
 
 def decl390 : Decl :=
-  (.unsupported "not translated (goose config): getPollFDAndNetwork" "zero_copy_linux.go:124:1")
+  (.func {
+  name := "getPollFDAndNetwork"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/poll" "FD" [])) }, { name := "_", ty := (.named "internal/poll" "String" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "getPollFDAndNetwork tries to get the poll.FD and network type from the given interface\nby expecting the underlying type of i to be the implementation of syscall.Conn\nthat contains a *net.rawConn."
+  pos := "zero_copy_linux.go:124:6" })
 
 def decl391 : Decl :=
-  (.unsupported "not translated (goose config): isUnixOrTCP" "zero_copy_linux.go:143:1")
+  (.func {
+  name := "isUnixOrTCP"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "network", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zero_copy_linux.go:143:6" })
 
 def decl392 : Decl :=
-  (.unsupported "not translated (goose config): wrapSyscallError" "zero_copy_posix.go:16:1")
+  (.func {
+  name := "wrapSyscallError"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "err", ty := (.named "" "error" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "wrapSyscallError takes an error and a syscall name. If the error is\na syscall.Errno, it wraps it in an os.SyscallError using the syscall name."
+  pos := "zero_copy_posix.go:16:6" })
 
 def decl393 : Decl :=
-  (.unsupported "not translated (goose config): tryLimitedReader" "zero_copy_posix.go:26:1")
+  (.func {
+  name := "tryLimitedReader"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "r", ty := (.named "io" "Reader" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "io" "LimitedReader" [])) }, { name := "_", ty := (.named "io" "Reader" []) }, { name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "tryLimitedReader tries to assert the io.Reader to io.LimitedReader, it returns the io.LimitedReader,\nthe underlying io.Reader and the remaining amount of bytes if the assertion succeeds,\notherwise it just returns the original io.Reader and the theoretical unlimited remaining amount of bytes."
+  pos := "zero_copy_posix.go:26:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "os", name := "readdirMode", typeParams := [], underlying := (.basic .int) },
+  { pkg := "os", name := "File", typeParams := [], underlying := (.struct [(.mk "file" (.pointer (.named "os" "file" [])) true "")] "struct{*os.file}") },
+  { pkg := "io/fs", name := "FileInfo", typeParams := [], underlying := (.interface [(.mk "IsDir" "" (.func [] false [(.basic .bool)])), (.mk "ModTime" "" (.func [] false [(.named "time" "Time" [])])), (.mk "Mode" "" (.func [] false [(.named "io/fs" "FileMode" [])])), (.mk "Name" "" (.func [] false [(.basic .string)])), (.mk "Size" "" (.func [] false [(.basic .int64)])), (.mk "Sys" "" (.func [] false [(.alias "" "any" [] (.interface [] []))]))] []) },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "io/fs", name := "DirEntry", typeParams := [], underlying := (.interface [(.mk "Info" "" (.func [] false [(.named "io/fs" "FileInfo" []), (.named "" "error" [])])), (.mk "IsDir" "" (.func [] false [(.basic .bool)])), (.mk "Name" "" (.func [] false [(.basic .string)])), (.mk "Type" "" (.func [] false [(.named "io/fs" "FileMode" [])]))] []) },
+  { pkg := "io/fs", name := "FS", typeParams := [], underlying := (.interface [(.mk "Open" "" (.func [(.basic .string)] false [(.named "io/fs" "File" []), (.named "" "error" [])]))] []) },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "sync", name := "Pool", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "local" (.basic .unsafePointer) false ""), (.mk "localSize" (.basic .uintptr) false ""), (.mk "victim" (.basic .unsafePointer) false ""), (.mk "victimSize" (.basic .uintptr) false ""), (.mk "New" (.func [] false [(.alias "" "any" [] (.interface [] []))]) false "")] "struct{noCopy sync.noCopy; local unsafe.Pointer; localSize uintptr; victim unsafe.Pointer; victimSize uintptr; New func() any}") },
+  { pkg := "os", name := "dirInfo", typeParams := [], underlying := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "buf" (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))) false ""), (.mk "nbuf" (.basic .int) false ""), (.mk "bufp" (.basic .int) false "")] "struct{mu sync.Mutex; buf *[]byte; nbuf int; bufp int}") },
+  { pkg := "io/fs", name := "FileMode", typeParams := [], underlying := (.basic .uint32) },
+  { pkg := "io/fs", name := "PathError", typeParams := [], underlying := (.struct [(.mk "Op" (.basic .string) false ""), (.mk "Path" (.basic .string) false ""), (.mk "Err" (.named "" "error" []) false "")] "struct{Op string; Path string; Err error}") },
+  { pkg := "os", name := "SyscallError", typeParams := [], underlying := (.struct [(.mk "Syscall" (.basic .string) false ""), (.mk "Err" (.named "" "error" []) false "")] "struct{Syscall string; Err error}") },
+  { pkg := "syscall", name := "Errno", typeParams := [], underlying := (.basic .uintptr) },
+  { pkg := "os", name := "processStatus", typeParams := [], underlying := (.basic .uint32) },
+  { pkg := "os", name := "Signal", typeParams := [], underlying := (.interface [(.mk "Signal" "" (.func [] false [])), (.mk "String" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "os", name := "ProcessState", typeParams := [], underlying := (.struct [(.mk "pid" (.basic .int) false ""), (.mk "status" (.named "syscall" "WaitStatus" []) false ""), (.mk "rusage" (.pointer (.named "syscall" "Rusage" [])) false "")] "struct{pid int; status syscall.WaitStatus; rusage *syscall.Rusage}") },
+  { pkg := "syscall", name := "Signal", typeParams := [], underlying := (.basic .int) },
+  { pkg := "sync/atomic", name := "Uint32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "sync", name := "RWMutex", typeParams := [], underlying := (.struct [(.mk "w" (.named "sync" "Mutex" []) false ""), (.mk "writerSem" (.basic .uint32) false ""), (.mk "readerSem" (.basic .uint32) false ""), (.mk "readerCount" (.named "sync/atomic" "Int32" []) false ""), (.mk "readerWait" (.named "sync/atomic" "Int32" []) false "")] "struct{w sync.Mutex; writerSem uint32; readerSem uint32; readerCount sync/atomic.Int32; readerWait sync/atomic.Int32}") },
+  { pkg := "os", name := "processHandle", typeParams := [], underlying := (.struct [(.mk "handle" (.basic .uintptr) false ""), (.mk "refs" (.named "sync/atomic" "Int32" []) false "")] "struct{handle uintptr; refs sync/atomic.Int32}") },
+  { pkg := "runtime", name := "Cleanup", typeParams := [], underlying := (.struct [(.mk "id" (.basic .uint64) false ""), (.mk "ptr" (.basic .uintptr) false "")] "struct{id uint64; ptr uintptr}") },
+  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")] "struct{_ sync/atomic.noCopy; v int32}") },
+  { pkg := "os", name := "Process", typeParams := [], underlying := (.struct [(.mk "Pid" (.basic .int) false ""), (.mk "state" (.named "sync/atomic" "Uint32" []) false ""), (.mk "sigMu" (.named "sync" "RWMutex" []) false ""), (.mk "handle" (.pointer (.named "os" "processHandle" [])) false ""), (.mk "cleanup" (.named "runtime" "Cleanup" []) false "")] "struct{Pid int; state sync/atomic.Uint32; sigMu sync.RWMutex; handle *os.processHandle; cleanup runtime.Cleanup}") },
+  { pkg := "syscall", name := "SysProcAttr", typeParams := [], underlying := (.struct [(.mk "Chroot" (.basic .string) false ""), (.mk "Credential" (.pointer (.named "syscall" "Credential" [])) false ""), (.mk "Ptrace" (.basic .bool) false ""), (.mk "Setsid" (.basic .bool) false ""), (.mk "Setpgid" (.basic .bool) false ""), (.mk "Setctty" (.basic .bool) false ""), (.mk "Noctty" (.basic .bool) false ""), (.mk "Ctty" (.basic .int) false ""), (.mk "Foreground" (.basic .bool) false ""), (.mk "Pgid" (.basic .int) false ""), (.mk "Pdeathsig" (.named "syscall" "Signal" []) false ""), (.mk "Cloneflags" (.basic .uintptr) false ""), (.mk "Unshareflags" (.basic .uintptr) false ""), (.mk "UidMappings" (.slice (.named "syscall" "SysProcIDMap" [])) false ""), (.mk "GidMappings" (.slice (.named "syscall" "SysProcIDMap" [])) false ""), (.mk "GidMappingsEnableSetgroups" (.basic .bool) false ""), (.mk "AmbientCaps" (.slice (.basic .uintptr)) false ""), (.mk "UseCgroupFD" (.basic .bool) false ""), (.mk "CgroupFD" (.basic .int) false ""), (.mk "PidFD" (.pointer (.basic .int)) false "")] "struct{Chroot string; Credential *syscall.Credential; Ptrace bool; Setsid bool; Setpgid bool; Setctty bool; Noctty bool; Ctty int; Foreground bool; Pgid int; Pdeathsig syscall.Signal; Cloneflags uintptr; Unshareflags uintptr; UidMappings []syscall.SysProcIDMap; GidMappings []syscall.SysProcIDMap; GidMappingsEnableSetgroups bool; AmbientCaps []uintptr; UseCgroupFD bool; CgroupFD int; PidFD *int}") },
+  { pkg := "os", name := "ProcAttr", typeParams := [], underlying := (.struct [(.mk "Dir" (.basic .string) false ""), (.mk "Env" (.slice (.basic .string)) false ""), (.mk "Files" (.slice (.pointer (.named "os" "File" []))) false ""), (.mk "Sys" (.pointer (.named "syscall" "SysProcAttr" [])) false "")] "struct{Dir string; Env []string; Files []*os.File; Sys *syscall.SysProcAttr}") },
+  { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
+  { pkg := "syscall", name := "WaitStatus", typeParams := [], underlying := (.basic .uint32) },
+  { pkg := "syscall", name := "Rusage", typeParams := [], underlying := (.struct [(.mk "Utime" (.named "syscall" "Timeval" []) false ""), (.mk "Stime" (.named "syscall" "Timeval" []) false ""), (.mk "Maxrss" (.basic .int64) false ""), (.mk "Ixrss" (.basic .int64) false ""), (.mk "Idrss" (.basic .int64) false ""), (.mk "Isrss" (.basic .int64) false ""), (.mk "Minflt" (.basic .int64) false ""), (.mk "Majflt" (.basic .int64) false ""), (.mk "Nswap" (.basic .int64) false ""), (.mk "Inblock" (.basic .int64) false ""), (.mk "Oublock" (.basic .int64) false ""), (.mk "Msgsnd" (.basic .int64) false ""), (.mk "Msgrcv" (.basic .int64) false ""), (.mk "Nsignals" (.basic .int64) false ""), (.mk "Nvcsw" (.basic .int64) false ""), (.mk "Nivcsw" (.basic .int64) false "")] "struct{Utime syscall.Timeval; Stime syscall.Timeval; Maxrss int64; Ixrss int64; Idrss int64; Isrss int64; Minflt int64; Majflt int64; Nswap int64; Inblock int64; Oublock int64; Msgsnd int64; Msgrcv int64; Nsignals int64; Nvcsw int64; Nivcsw int64}") },
+  { pkg := "os", name := "LinkError", typeParams := [], underlying := (.struct [(.mk "Op" (.basic .string) false ""), (.mk "Old" (.basic .string) false ""), (.mk "New" (.basic .string) false ""), (.mk "Err" (.named "" "error" []) false "")] "struct{Op string; Old string; New string; Err error}") },
+  { pkg := "io", name := "Reader", typeParams := [], underlying := (.interface [(.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "os", name := "noReadFrom", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
+  { pkg := "syscall", name := "RawConn", typeParams := [], underlying := (.interface [(.mk "Control" "" (.func [(.func [(.basic .uintptr)] false [])] false [(.named "" "error" [])])), (.mk "Read" "" (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])])), (.mk "Write" "" (.func [(.func [(.basic .uintptr)] false [(.basic .bool)])] false [(.named "" "error" [])]))] []) },
+  { pkg := "io", name := "Writer", typeParams := [], underlying := (.interface [(.mk "Write" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])]))] []) },
+  { pkg := "os", name := "noWriteTo", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "io/fs", name := "StatFS", typeParams := [], underlying := (.interface [(.mk "Open" "" (.func [(.basic .string)] false [(.named "io/fs" "File" []), (.named "" "error" [])])), (.mk "Stat" "" (.func [(.basic .string)] false [(.named "io/fs" "FileInfo" []), (.named "" "error" [])]))] []) },
+  { pkg := "io/fs", name := "ReadFileFS", typeParams := [], underlying := (.interface [(.mk "Open" "" (.func [(.basic .string)] false [(.named "io/fs" "File" []), (.named "" "error" [])])), (.mk "ReadFile" "" (.func [(.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]))] []) },
+  { pkg := "io/fs", name := "ReadDirFS", typeParams := [], underlying := (.interface [(.mk "Open" "" (.func [(.basic .string)] false [(.named "io/fs" "File" []), (.named "" "error" [])])), (.mk "ReadDir" "" (.func [(.basic .string)] false [(.slice (.named "io/fs" "DirEntry" [])), (.named "" "error" [])]))] []) },
+  { pkg := "io/fs", name := "ReadLinkFS", typeParams := [], underlying := (.interface [(.mk "Lstat" "" (.func [(.basic .string)] false [(.named "io/fs" "FileInfo" []), (.named "" "error" [])])), (.mk "Open" "" (.func [(.basic .string)] false [(.named "io/fs" "File" []), (.named "" "error" [])])), (.mk "ReadLink" "" (.func [(.basic .string)] false [(.basic .string), (.named "" "error" [])]))] []) },
+  { pkg := "io/fs", name := "File", typeParams := [], underlying := (.interface [(.mk "Close" "" (.func [] false [(.named "" "error" [])])), (.mk "Read" "" (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int), (.named "" "error" [])])), (.mk "Stat" "" (.func [] false [(.named "io/fs" "FileInfo" []), (.named "" "error" [])]))] []) },
+  { pkg := "os", name := "dirFS", typeParams := [], underlying := (.basic .string) },
+  { pkg := "internal/poll", name := "SysFile", typeParams := [], underlying := (.struct [(.mk "iovecs" (.pointer (.slice (.named "syscall" "Iovec" []))) false "")] "struct{iovecs *[]syscall.Iovec}") },
+  { pkg := "syscall", name := "Timespec", typeParams := [], underlying := (.struct [(.mk "Sec" (.basic .int64) false ""), (.mk "Nsec" (.basic .int64) false "")] "struct{Sec int64; Nsec int64}") },
+  { pkg := "internal/poll", name := "FD", typeParams := [], underlying := (.struct [(.mk "fdmu" (.named "internal/poll" "fdMutex" []) false ""), (.mk "Sysfd" (.basic .int) false ""), (.mk "SysFile" (.named "internal/poll" "SysFile" []) true ""), (.mk "pd" (.named "internal/poll" "pollDesc" []) false ""), (.mk "csema" (.basic .uint32) false ""), (.mk "isBlocking" (.basic .uint32) false ""), (.mk "IsStream" (.basic .bool) false ""), (.mk "ZeroReadIsEOF" (.basic .bool) false ""), (.mk "isFile" (.basic .bool) false "")] "struct{fdmu internal/poll.fdMutex; Sysfd int; internal/poll.SysFile; pd internal/poll.pollDesc; csema uint32; isBlocking uint32; IsStream bool; ZeroReadIsEOF bool; isFile bool}") },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
+  { pkg := "os", name := "newFileKind", typeParams := [], underlying := (.basic .int) },
+  { pkg := "os", name := "file", typeParams := [], underlying := (.struct [(.mk "pfd" (.named "internal/poll" "FD" []) false ""), (.mk "name" (.basic .string) false ""), (.mk "dirinfo" (.named "sync/atomic" "Pointer" [(.named "os" "dirInfo" [])]) false ""), (.mk "nonblock" (.basic .bool) false ""), (.mk "stdoutOrErr" (.basic .bool) false ""), (.mk "appendMode" (.basic .bool) false ""), (.mk "inRoot" (.basic .bool) false "")] "struct{pfd internal/poll.FD; name string; dirinfo sync/atomic.Pointer[os.dirInfo]; nonblock bool; stdoutOrErr bool; appendMode bool; inRoot bool}") },
+  { pkg := "os", name := "unixDirent", typeParams := [], underlying := (.struct [(.mk "parent" (.basic .string) false ""), (.mk "name" (.basic .string) false ""), (.mk "typ" (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) false ""), (.mk "info" (.alias "os" "FileInfo" [] (.named "io/fs" "FileInfo" [])) false "")] "struct{parent string; name string; typ os.FileMode; info os.FileInfo}") },
+  { pkg := "os", name := "rawConn", typeParams := [], underlying := (.struct [(.mk "file" (.pointer (.named "os" "File" [])) false "")] "struct{file *os.File}") },
+  { pkg := "os", name := "Root", typeParams := [], underlying := (.struct [(.mk "root" (.pointer (.named "os" "root" [])) false "")] "struct{root *os.root}") },
+  { pkg := "os", name := "root", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "fd" (.alias "os" "sysfdType" [] (.basic .int)) false ""), (.mk "refs" (.basic .int) false ""), (.mk "closed" (.basic .bool) false "")] "struct{name string; mu sync.Mutex; fd os.sysfdType; refs int; closed bool}") },
+  { pkg := "os", name := "rootFS", typeParams := [], underlying := (.struct [(.mk "root" (.pointer (.named "os" "root" [])) false "")] "struct{root *os.root}") },
+  { pkg := "os", name := "errSymlink", typeParams := [], underlying := (.basic .string) },
+  { pkg := "os", name := "fileStat", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "size" (.basic .int64) false ""), (.mk "mode" (.alias "os" "FileMode" [] (.named "io/fs" "FileMode" [])) false ""), (.mk "modTime" (.named "time" "Time" []) false ""), (.mk "sys" (.named "syscall" "Stat_t" []) false "")] "struct{name string; size int64; mode os.FileMode; modTime time.Time; sys syscall.Stat_t}") },
+  { pkg := "syscall", name := "Stat_t", typeParams := [], underlying := (.struct [(.mk "Dev" (.basic .uint64) false ""), (.mk "Ino" (.basic .uint64) false ""), (.mk "Nlink" (.basic .uint64) false ""), (.mk "Mode" (.basic .uint32) false ""), (.mk "Uid" (.basic .uint32) false ""), (.mk "Gid" (.basic .uint32) false ""), (.mk "X__pad0" (.basic .int32) false ""), (.mk "Rdev" (.basic .uint64) false ""), (.mk "Size" (.basic .int64) false ""), (.mk "Blksize" (.basic .int64) false ""), (.mk "Blocks" (.basic .int64) false ""), (.mk "Atim" (.named "syscall" "Timespec" []) false ""), (.mk "Mtim" (.named "syscall" "Timespec" []) false ""), (.mk "Ctim" (.named "syscall" "Timespec" []) false ""), (.mk "X__unused" (.array 3 (.basic .int64)) false "")] "struct{Dev uint64; Ino uint64; Nlink uint64; Mode uint32; Uid uint32; Gid uint32; X__pad0 int32; Rdev uint64; Size int64; Blksize int64; Blocks int64; Atim syscall.Timespec; Mtim syscall.Timespec; Ctim syscall.Timespec; X__unused [3]int64}") },
+  { pkg := "internal/poll", name := "String", typeParams := [], underlying := (.basic .string) },
+  { pkg := "io", name := "LimitedReader", typeParams := [], underlying := (.struct [(.mk "R" (.named "io" "Reader" []) false ""), (.mk "N" (.basic .int64) false "")] "struct{R io.Reader; N int64}") },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "syscall", name := "Credential", typeParams := [], underlying := (.struct [(.mk "Uid" (.basic .uint32) false ""), (.mk "Gid" (.basic .uint32) false ""), (.mk "Groups" (.slice (.basic .uint32)) false ""), (.mk "NoSetGroups" (.basic .bool) false "")] "struct{Uid uint32; Gid uint32; Groups []uint32; NoSetGroups bool}") },
+  { pkg := "syscall", name := "SysProcIDMap", typeParams := [], underlying := (.struct [(.mk "ContainerID" (.basic .int) false ""), (.mk "HostID" (.basic .int) false ""), (.mk "Size" (.basic .int) false "")] "struct{ContainerID int; HostID int; Size int}") },
+  { pkg := "syscall", name := "Timeval", typeParams := [], underlying := (.struct [(.mk "Sec" (.basic .int64) false ""), (.mk "Usec" (.basic .int64) false "")] "struct{Sec int64; Usec int64}") },
+  { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")] "struct{name string; zone []time.zone; tx []time.zoneTrans; extend string; cacheStart int64; cacheEnd int64; cacheZone *time.zone}") },
+  { pkg := "syscall", name := "Iovec", typeParams := [], underlying := (.struct [(.mk "Base" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Len" (.basic .uint64) false "")] "struct{Base *byte; Len uint64}") },
+  { pkg := "internal/poll", name := "fdMutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .uint64) false ""), (.mk "rsema" (.basic .uint32) false ""), (.mk "wsema" (.basic .uint32) false "")] "struct{state uint64; rsema uint32; wsema uint32}") },
+  { pkg := "internal/poll", name := "pollDesc", typeParams := [], underlying := (.struct [(.mk "runtimeCtx" (.basic .uintptr) false "")] "struct{runtimeCtx uintptr}") },
+  { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")] "struct{name string; offset int; isDST bool}") },
+  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")] "struct{when int64; index uint8; isstd bool; isutc bool}") }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "dirBufPool", ty := (.named "sync" "Pool" []), blankName := "_@dir_unix.go:32" }], rhs := (.compositeLit true [(.kv (.ident "New" .field { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .novalue }) (.funcLit [] [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }] [
+(.define [(.ident "buf" (.localVar true 4) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [(.call (.ident "make" (.builtin "make") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), mode := .builtin }) [(.typeExpr { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .typexpr }), (.ident "blockSize" (.const "os" (.basic .untypedInt) (.int (8192))) { ty := (.basic .int), mode := .constant, val := some (.int (8192)) })] false { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })]),
+(.ret [(.unary .addr (.ident "buf" (.localVar false 4) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) { ty := (.pointer (.slice (.alias "" "byte" [] (.basic .uint8)))), mode := .value })])] { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .value }))] { ty := (.named "sync" "Pool" []), mode := .value }) }, { lhs := [{ name := "ErrInvalid", ty := (.named "" "error" []), blankName := "_@error.go:19" }], rhs := (.selector (.ident "fs" (.pkgName "io/fs") { ty := (.unsupported "invalid type"), mode := .novalue }) "ErrInvalid" (.pkgVar "io/fs") { ty := (.named "" "error" []), mode := .variable }) }, { lhs := [{ name := "ErrPermission", ty := (.named "" "error" []), blankName := "_@error.go:21" }], rhs := (.selector (.ident "fs" (.pkgName "io/fs") { ty := (.unsupported "invalid type"), mode := .novalue }) "ErrPermission" (.pkgVar "io/fs") { ty := (.named "" "error" []), mode := .variable }) }, { lhs := [{ name := "ErrExist", ty := (.named "" "error" []), blankName := "_@error.go:22" }], rhs := (.selector (.ident "fs" (.pkgName "io/fs") { ty := (.unsupported "invalid type"), mode := .novalue }) "ErrExist" (.pkgVar "io/fs") { ty := (.named "" "error" []), mode := .variable }) }, { lhs := [{ name := "ErrNotExist", ty := (.named "" "error" []), blankName := "_@error.go:23" }], rhs := (.selector (.ident "fs" (.pkgName "io/fs") { ty := (.unsupported "invalid type"), mode := .novalue }) "ErrNotExist" (.pkgVar "io/fs") { ty := (.named "" "error" []), mode := .variable }) }, { lhs := [{ name := "ErrClosed", ty := (.named "" "error" []), blankName := "_@error.go:24" }], rhs := (.selector (.ident "fs" (.pkgName "io/fs") { ty := (.unsupported "invalid type"), mode := .novalue }) "ErrClosed" (.pkgVar "io/fs") { ty := (.named "" "error" []), mode := .variable }) }, { lhs := [{ name := "ErrNoDeadline", ty := (.named "" "error" []), blankName := "_@error.go:26" }], rhs := (.call (.ident "errNoDeadline" (.func "os" []) { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) [] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "ErrDeadlineExceeded", ty := (.named "" "error" []), blankName := "_@error.go:27" }], rhs := (.call (.ident "errDeadlineExceeded" (.func "os" []) { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) [] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "ErrProcessDone", ty := (.named "" "error" []), blankName := "_@exec.go:19" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 115, 58, 32, 112, 114, 111, 99, 101, 115, 115, 32, 97, 108, 114, 101, 97, 100, 121, 32, 102, 105, 110, 105, 115, 104, 101, 100]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "errProcessReleased", ty := (.named "" "error" []), blankName := "_@exec.go:21" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 115, 58, 32, 112, 114, 111, 99, 101, 115, 115, 32, 97, 108, 114, 101, 97, 100, 121, 32, 114, 101, 108, 101, 97, 115, 101, 100]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "ErrNoHandle", ty := (.named "" "error" []), blankName := "_@exec.go:23" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 115, 58, 32, 112, 114, 111, 99, 101, 115, 115, 32, 104, 97, 110, 100, 108, 101, 32, 117, 110, 97, 118, 97, 105, 108, 97, 98, 108, 101]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "Interrupt", ty := (.named "os" "Signal" []), blankName := "_@exec_posix.go:22" }], rhs := (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "SIGINT" (.const "syscall" (.named "syscall" "Signal" []) (.int (2))) { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (2)) }) }, { lhs := [{ name := "Kill", ty := (.named "os" "Signal" []), blankName := "_@exec_posix.go:23" }], rhs := (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "SIGKILL" (.const "syscall" (.named "syscall" "Signal" []) (.int (9))) { ty := (.named "syscall" "Signal" []), mode := .constant, val := some (.int (9)) }) }, { lhs := [{ name := "Stdin", ty := (.pointer (.named "os" "File" [])), blankName := "_@file.go:72" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "os" "File" [])), mode := .value }) }, { lhs := [{ name := "Stdout", ty := (.pointer (.named "os" "File" [])), blankName := "_@file.go:73" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "os" "File" [])), mode := .value }) }, { lhs := [{ name := "Stderr", ty := (.pointer (.named "os" "File" [])), blankName := "_@file.go:74" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "os" "File" [])), mode := .value }) }, { lhs := [{ name := "errWriteAtInAppendMode", ty := (.named "" "error" []), blankName := "_@file.go:232" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [111, 115, 58, 32, 105, 110, 118, 97, 108, 105, 100, 32, 117, 115, 101, 32, 111, 102, 32, 87, 114, 105, 116, 101, 65, 116, 32, 111, 110, 32, 102, 105, 108, 101, 32, 111, 112, 101, 110, 101, 100, 32, 119, 105, 116, 104, 32, 79, 95, 65, 80, 80, 69, 78, 68]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "errPathEscapes", ty := (.named "" "error" []), blankName := "_@file.go:421" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 97, 116, 104, 32, 101, 115, 99, 97, 112, 101, 115, 32, 102, 114, 111, 109, 32, 112, 97, 114, 101, 110, 116]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "checkWrapErr", ty := (.basic .bool), blankName := "_@file.go:461" }], rhs := (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }) }, { lhs := [{ name := "_", ty := (.named "io/fs" "StatFS" []), blankName := "_@file.go:747" }], rhs := (.call (.typeExpr { ty := (.named "os" "dirFS" []), mode := .typexpr }) [(.basicLit { ty := (.named "os" "dirFS" []), mode := .constant, val := some (.string []) })] false { ty := (.named "os" "dirFS" []), mode := .constant, val := some (.string []) }) }, { lhs := [{ name := "_", ty := (.named "io/fs" "ReadFileFS" []), blankName := "_@file.go:748" }], rhs := (.call (.typeExpr { ty := (.named "os" "dirFS" []), mode := .typexpr }) [(.basicLit { ty := (.named "os" "dirFS" []), mode := .constant, val := some (.string []) })] false { ty := (.named "os" "dirFS" []), mode := .constant, val := some (.string []) }) }, { lhs := [{ name := "_", ty := (.named "io/fs" "ReadDirFS" []), blankName := "_@file.go:749" }], rhs := (.call (.typeExpr { ty := (.named "os" "dirFS" []), mode := .typexpr }) [(.basicLit { ty := (.named "os" "dirFS" []), mode := .constant, val := some (.string []) })] false { ty := (.named "os" "dirFS" []), mode := .constant, val := some (.string []) }) }, { lhs := [{ name := "_", ty := (.named "io/fs" "ReadLinkFS" []), blankName := "_@file.go:750" }], rhs := (.call (.typeExpr { ty := (.named "os" "dirFS" []), mode := .typexpr }) [(.basicLit { ty := (.named "os" "dirFS" []), mode := .constant, val := some (.string []) })] false { ty := (.named "os" "dirFS" []), mode := .constant, val := some (.string []) }) }, { lhs := [{ name := "checkPidfdOnce", ty := (.func [] false [(.named "" "error" [])]), blankName := "_@pidfd_linux.go:145" }], rhs := (.call (.selector (.ident "sync" (.pkgName "sync") { ty := (.unsupported "invalid type"), mode := .novalue }) "OnceValue" (.func "sync" [(.named "" "error" [])]) { ty := (.func [(.func [] false [(.named "" "error" [])])] false [(.func [] false [(.named "" "error" [])])]), mode := .value }) [(.ident "checkPidfd" (.func "os" []) { ty := (.func [] false [(.named "" "error" [])]), mode := .value })] false { ty := (.func [] false [(.named "" "error" [])]), mode := .value }) }, { lhs := [{ name := "errPatternHasSeparator", ty := (.named "" "error" []), blankName := "_@tempfile.go:60" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 97, 116, 116, 101, 114, 110, 32, 99, 111, 110, 116, 97, 105, 110, 115, 32, 112, 97, 116, 104, 32, 115, 101, 112, 97, 114, 97, 116, 111, 114]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "pollCopyFileRange", ty := (.func [(.pointer (.named "internal/poll" "FD" [])), (.pointer (.named "internal/poll" "FD" [])), (.basic .int64)] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), blankName := "_@zero_copy_linux.go:14" }], rhs := (.selector (.ident "poll" (.pkgName "internal/poll") { ty := (.unsupported "invalid type"), mode := .novalue }) "CopyFileRange" (.func "internal/poll" []) { ty := (.func [(.pointer (.named "internal/poll" "FD" [])), (.pointer (.named "internal/poll" "FD" [])), (.basic .int64)] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), mode := .value }) }, { lhs := [{ name := "pollSplice", ty := (.func [(.pointer (.named "internal/poll" "FD" [])), (.pointer (.named "internal/poll" "FD" [])), (.basic .int64)] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), blankName := "_@zero_copy_linux.go:15" }], rhs := (.selector (.ident "poll" (.pkgName "internal/poll") { ty := (.unsupported "invalid type"), mode := .novalue }) "Splice" (.func "internal/poll" []) { ty := (.func [(.pointer (.named "internal/poll" "FD" [])), (.pointer (.named "internal/poll" "FD" [])), (.basic .int64)] false [(.basic .int64), (.basic .bool), (.named "" "error" [])]), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["!*", "ErrProcessDone", "errProcessReleased", "ErrNoHandle", "errWriteAtInAppendMode", "errPathEscapes", "errPatternHasSeparator", "checkWrapErr", "dirBufPool", "ErrInvalid", "ErrPermission", "ErrExist", "ErrNotExist", "ErrClosed", "_", "lstat", "checkPidfdOnce", "Interrupt", "Kill", "ErrNoDeadline", "ErrDeadlineExceeded", "errNoDeadline", "errDeadlineExceeded", "pollCopyFileRange", "pollSplice", "Args", "init.0", "Exit", "Getenv"], imports := ["!*", "errors", "sync", "io/fs", "syscall", "internal/poll", "internal/testlog"], trusted := ["runtime_args", "Stdout", "Stderr", "runtime_beforeExit"], skip := [("Stdin", "`NewFile(uintptr(syscall.Stdin), \"/dev/stdin\")` (file.go): `newFileFromNewFile` reads the\ndescriptor's flags (`unix.Fcntl(fd, syscall.F_GETFL, 0)`, a system call whose error it ignores)\nand wraps the descriptor in a new `*File` (`newFile`: `pfd.Init`, the runtime poller's\n`runtime_pollOpen` if the descriptor is non-blocking) with a finalizer: cannot panic, no effect\nbeyond the new `File` and the variable (the descriptor is the process's, open before `main`). Not translated by the user's decision (fix-semantics Case 33). Not read by\ntranslated code.")], extraTranslated := ["readdirMode", "dirInfo", "timeout", "SyscallError", "processStatus", "ProcAttr", "Signal", "ProcessState", "LinkError", "noReadFrom", "fileWithoutReadFrom", "noWriteTo", "fileWithoutWriteTo", "dirFS", "newFileKind", "unixDirent", "rawConn", "Root", "rootFS", "root", "errSymlink", "File"], bootstrap := none }
 
 def pkg : Package where
   path := "os"
@@ -1261,5 +5227,8 @@ def pkg : Package where
   imports := [{ path := "internal/bytealg", name := "bytealg" }, { path := "internal/filepathlite", name := "filepathlite" }, { path := "io", name := "io" }, { path := "io/fs", name := "fs" }, { path := "slices", name := "slices" }, { path := "internal/byteorder", name := "byteorder" }, { path := "internal/goarch", name := "goarch" }, { path := "runtime", name := "runtime" }, { path := "sync", name := "sync" }, { path := "syscall", name := "syscall" }, { path := "unsafe", name := "unsafe" }, { path := "internal/testlog", name := "testlog" }, { path := "internal/poll", name := "poll" }, { path := "errors", name := "errors" }, { path := "sync/atomic", name := "atomic" }, { path := "time", name := "time" }, { path := "internal/strconv", name := "strconv" }, { path := "internal/syscall/execenv", name := "execenv" }, { path := "internal/stringslite", name := "stringslite" }, { path := "internal/syscall/unix", name := "unix" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131, decl132, decl133, decl134, decl135, decl136, decl137, decl138, decl139, decl140, decl141, decl142, decl143, decl144, decl145, decl146, decl147, decl148, decl149, decl150, decl151, decl152, decl153, decl154, decl155, decl156, decl157, decl158, decl159, decl160, decl161, decl162, decl163, decl164, decl165, decl166, decl167, decl168, decl169, decl170, decl171, decl172, decl173, decl174, decl175, decl176, decl177, decl178, decl179, decl180, decl181, decl182, decl183, decl184, decl185, decl186, decl187, decl188, decl189, decl190, decl191, decl192, decl193, decl194, decl195, decl196, decl197, decl198, decl199, decl200, decl201, decl202, decl203, decl204, decl205, decl206, decl207, decl208, decl209, decl210, decl211, decl212, decl213, decl214, decl215, decl216, decl217, decl218, decl219, decl220, decl221, decl222, decl223, decl224, decl225, decl226, decl227, decl228, decl229, decl230, decl231, decl232, decl233, decl234, decl235, decl236, decl237, decl238, decl239, decl240, decl241, decl242, decl243, decl244, decl245, decl246, decl247, decl248, decl249, decl250, decl251, decl252, decl253, decl254, decl255, decl256, decl257, decl258, decl259, decl260, decl261, decl262, decl263, decl264, decl265, decl266, decl267, decl268, decl269, decl270, decl271, decl272, decl273, decl274, decl275, decl276, decl277, decl278, decl279, decl280, decl281, decl282, decl283, decl284, decl285, decl286, decl287, decl288, decl289, decl290, decl291, decl292, decl293, decl294, decl295, decl296, decl297, decl298, decl299, decl300, decl301, decl302, decl303, decl304, decl305, decl306, decl307, decl308, decl309, decl310, decl311, decl312, decl313, decl314, decl315, decl316, decl317, decl318, decl319, decl320, decl321, decl322, decl323, decl324, decl325, decl326, decl327, decl328, decl329, decl330, decl331, decl332, decl333, decl334, decl335, decl336, decl337, decl338, decl339, decl340, decl341, decl342, decl343, decl344, decl345, decl346, decl347, decl348, decl349, decl350, decl351, decl352, decl353, decl354, decl355, decl356, decl357, decl358, decl359, decl360, decl361, decl362, decl363, decl364, decl365, decl366, decl367, decl368, decl369, decl370, decl371, decl372, decl373, decl374, decl375, decl376, decl377, decl378, decl379, decl380, decl381, decl382, decl383, decl384, decl385, decl386, decl387, decl388, decl389, decl390, decl391, decl392, decl393]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.os

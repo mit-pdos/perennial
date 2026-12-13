@@ -24,58 +24,253 @@ def decl0 : Decl :=
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.binary .andNot (.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "x" (.localVar false 0) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.paren (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (63)) }) true true { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "abs.go:13:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Abs returns the absolute value of x.\n\nSpecial cases are:\n\n\tAbs(±Inf) = +Inf\n\tAbs(NaN) = NaN"
+  pos := "abs.go:13:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): Acosh" "acosh.go:43:1")
+  (.func {
+  name := "Acosh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Acosh returns the inverse hyperbolic cosine of x.\n\nSpecial cases are:\n\n\tAcosh(+Inf) = +Inf\n\tAcosh(x) = NaN if x < 1\n\tAcosh(NaN) = NaN"
+  pos := "acosh.go:43:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): acosh" "acosh.go:50:1")
+  (.func {
+  name := "acosh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "acosh.go:50:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): Asin" "asin.go:20:1")
+  (.func {
+  name := "Asin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Asin returns the arcsine, in radians, of x.\n\nSpecial cases are:\n\n\tAsin(±0) = ±0\n\tAsin(x) = NaN if x < -1 or x > 1"
+  pos := "asin.go:20:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): asin" "asin.go:27:1")
+  (.func {
+  name := "asin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "asin.go:27:6" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Acos" "asin.go:58:1")
+  (.func {
+  name := "Acos"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Acos returns the arccosine, in radians, of x.\n\nSpecial case is:\n\n\tAcos(x) = NaN if x < -1 or x > 1"
+  pos := "asin.go:58:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): acos" "asin.go:65:1")
+  (.func {
+  name := "acos"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "asin.go:65:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): Asinh" "asinh.go:40:1")
+  (.func {
+  name := "Asinh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Asinh returns the inverse hyperbolic sine of x.\n\nSpecial cases are:\n\n\tAsinh(±0) = ±0\n\tAsinh(±Inf) = ±Inf\n\tAsinh(NaN) = NaN"
+  pos := "asinh.go:40:6" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): asinh" "asinh.go:47:1")
+  (.func {
+  name := "asinh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "asinh.go:47:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): xatan" "atan.go:55:1")
+  (.func {
+  name := "xatan"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "xatan evaluates a series valid in the range [0, 0.66]."
+  pos := "atan.go:55:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): satan" "atan.go:76:1")
+  (.func {
+  name := "satan"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "satan reduces its argument (known to be positive)\nto the range [0, 0.66] and calls xatan."
+  pos := "atan.go:76:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): Atan" "atan.go:96:1")
+  (.func {
+  name := "Atan"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Atan returns the arctangent, in radians, of x.\n\nSpecial cases are:\n\n\tAtan(±0) = ±0\n\tAtan(±Inf) = ±Pi/2"
+  pos := "atan.go:96:6" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): atan" "atan.go:103:1")
+  (.func {
+  name := "atan"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "atan.go:103:6" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): Atan2" "atan2.go:30:1")
+  (.func {
+  name := "Atan2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "y", ty := (.basic .float64) }, { name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Atan2 returns the arc tangent of y/x, using\nthe signs of the two to determine the quadrant\nof the return value.\n\nSpecial cases are (in order):\n\n\tAtan2(y, NaN) = NaN\n\tAtan2(NaN, x) = NaN\n\tAtan2(+0, x>=0) = +0\n\tAtan2(-0, x>=0) = -0\n\tAtan2(+0, x<=-0) = +Pi\n\tAtan2(-0, x<=-0) = -Pi\n\tAtan2(y>0, 0) = +Pi/2\n\tAtan2(y<0, 0) = -Pi/2\n\tAtan2(+Inf, +Inf) = +Pi/4\n\tAtan2(-Inf, +Inf) = -Pi/4\n\tAtan2(+Inf, -Inf) = 3Pi/4\n\tAtan2(-Inf, -Inf) = -3Pi/4\n\tAtan2(y, +Inf) = 0\n\tAtan2(y>0, -Inf) = +Pi\n\tAtan2(y<0, -Inf) = -Pi\n\tAtan2(+Inf, x) = +Pi/2\n\tAtan2(-Inf, x) = -Pi/2"
+  pos := "atan2.go:30:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): atan2" "atan2.go:37:1")
+  (.func {
+  name := "atan2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "y", ty := (.basic .float64) }, { name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "atan2.go:37:6" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): Atanh" "atanh.go:48:1")
+  (.func {
+  name := "Atanh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Atanh returns the inverse hyperbolic tangent of x.\n\nSpecial cases are:\n\n\tAtanh(1) = +Inf\n\tAtanh(±0) = ±0\n\tAtanh(-1) = -Inf\n\tAtanh(x) = NaN if x < -1 or x > 1\n\tAtanh(NaN) = NaN"
+  pos := "atanh.go:48:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): atanh" "atanh.go:55:1")
+  (.func {
+  name := "atanh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "atanh.go:55:6" })
 
 def decl17 : Decl :=
-  (.unsupported "const declaration" "bits.go:7:1")
+  (.consts [{ names := [{ name := "uvnan", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9221120237041090561)) } }], comment := "" }, { names := [{ name := "uvinf", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9218868437227405312)) } }], comment := "" }, { names := [{ name := "uvneginf", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18442240474082181120)) } }], comment := "" }, { names := [{ name := "uvone", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4607182418800017408)) } }], comment := "" }, { names := [{ name := "mask", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2047)) } }], comment := "" }, { names := [{ name := "shift", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) } }], comment := "" }, { names := [{ name := "bias", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1023)) } }], comment := "" }, { names := [{ name := "signMask", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775808)) } }], comment := "" }, { names := [{ name := "fracMask", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4503599627370495)) } }], comment := "" }])
 
 def decl18 : Decl :=
   (.func {
@@ -92,7 +287,10 @@ def decl18 : Decl :=
 (.assign [(.ident "v" (.localVar false 1) { ty := (.basic .uint64), mode := .variable })] [(.ident "uvinf" (.const "math" (.basic .untypedInt) (.int (9218868437227405312))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9218868437227405312)) })])] (some (.block [
 (.assign [(.ident "v" (.localVar false 1) { ty := (.basic .uint64), mode := .variable })] [(.ident "uvneginf" (.const "math" (.basic .untypedInt) (.int (18442240474082181120))) { ty := (.basic .uint64), mode := .constant, val := some (.int (18442240474082181120)) })])]))),
 (.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "v" (.localVar false 1) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "bits.go:20:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Inf returns positive infinity if sign >= 0, negative infinity if sign < 0."
+  pos := "bits.go:20:6" })
 
 def decl19 : Decl :=
   (.func {
@@ -105,7 +303,10 @@ def decl19 : Decl :=
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "uvnan" (.const "math" (.basic .untypedInt) (.int (9221120237041090561))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9221120237041090561)) })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "bits.go:31:1" })
+  localTypes := []
+  hasBody := true
+  doc := "NaN returns an IEEE 754 “not-a-number” value."
+  pos := "bits.go:31:6" })
 
 def decl20 : Decl :=
   (.func {
@@ -118,7 +319,10 @@ def decl20 : Decl :=
   results := [{ name := "is", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .neq (.ident "f" (.localVar false 3) { ty := (.basic .float64), mode := .variable }) (.ident "f" (.localVar false 3) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "bits.go:34:1" })
+  localTypes := []
+  hasBody := true
+  doc := "IsNaN reports whether f is an IEEE 754 “not-a-number” value."
+  pos := "bits.go:34:6" })
 
 def decl21 : Decl :=
   (.func {
@@ -134,7 +338,10 @@ def decl21 : Decl :=
 (.assign [(.ident "f" (.localVar false 5) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "f" (.localVar false 5) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] (some (.ifS none (.binary .lss (.ident "sign" (.localVar false 4) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.ident "f" (.localVar false 5) { ty := (.basic .float64), mode := .variable })] [(.unary .neg (.ident "f" (.localVar false 5) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })])] none))),
 (.ret [(.binary .gtr (.ident "f" (.localVar false 5) { ty := (.basic .float64), mode := .variable }) (.ident "MaxFloat64" (.const "math" (.basic .untypedFloat) (.float (179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368) 1)) { ty := (.basic .float64), mode := .constant, val := some (.float (179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368) 1), bits := some (9218868437227405311, 2139095040) }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "bits.go:46:1" })
+  localTypes := []
+  hasBody := true
+  doc := "IsInf reports whether f is an infinity, according to sign.\nIf sign > 0, IsInf reports whether f is positive infinity.\nIf sign < 0, IsInf reports whether f is negative infinity.\nIf sign == 0, IsInf reports whether f is either infinity."
+  pos := "bits.go:46:6" })
 
 def decl22 : Decl :=
   (.func {
@@ -150,22 +357,49 @@ def decl22 : Decl :=
 (.ifS none (.binary .lss (.call (.ident "Abs" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 6) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) (.ident "SmallestNormal" (.const "math" (.basic .untypedFloat) (.float (11125369292536007) 500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)) { ty := (.basic .float64), mode := .constant, val := some (.float (1) 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304), bits := some (4503599627370496, 0) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.binary .mul (.ident "x" (.localVar false 6) { ty := (.basic .float64), mode := .variable }) (.paren (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) true true { ty := (.basic .float64), mode := .constant, val := some (.int (4503599627370496)), bits := some (4841369599423283200, 1501560832) }) { ty := (.basic .float64), mode := .constant, val := some (.float (4503599627370496) 1), bits := some (4841369599423283200, 1501560832) }) true true { ty := (.basic .float64), mode := .value }), (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-52)) })])] none),
 (.ret [(.ident "x" (.localVar false 6) { ty := (.basic .float64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])])
-  pos := "bits.go:61:1" })
+  localTypes := []
+  hasBody := true
+  doc := "normalize returns a normal number y and exponent exp\nsatisfying x == y × 2**exp. It assumes x is finite and non-zero."
+  pos := "bits.go:61:6" })
 
 def decl23 : Decl :=
-  (.unsupported "not translated (goose config): Cbrt" "cbrt.go:26:1")
+  (.func {
+  name := "Cbrt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Cbrt returns the cube root of x.\n\nSpecial cases are:\n\n\tCbrt(±0) = ±0\n\tCbrt(±Inf) = ±Inf\n\tCbrt(NaN) = NaN"
+  pos := "cbrt.go:26:6" })
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): cbrt" "cbrt.go:33:1")
+  (.func {
+  name := "cbrt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "cbrt.go:33:6" })
 
 def decl25 : Decl :=
-  (.unsupported "const declaration" "const.go:11:1")
+  (.consts [{ names := [{ name := "E", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (271828182845904523536028747135266249775724709369995957496696763) 100000000000000000000000000000000000000000000000000000000000000), bits := some (4613303445314885481, 1076754516) } }], comment := "https://oeis.org/A001113" }, { names := [{ name := "Pi", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (314159265358979323846264338327950288419716939937510582097494459) 100000000000000000000000000000000000000000000000000000000000000), bits := some (4614256656552045848, 1078530011) } }], comment := "https://oeis.org/A000796" }, { names := [{ name := "Phi", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (80901699437494742410229341718281905886015458990288143106772431) 50000000000000000000000000000000000000000000000000000000000000), bits := some (4609965796441453736, 1070537661) } }], comment := "https://oeis.org/A001622" }, { names := [{ name := "Sqrt2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (70710678118654752440084436210484903928483593768847403658833987) 50000000000000000000000000000000000000000000000000000000000000), bits := some (4609047870845172685, 1068827891) } }], comment := "https://oeis.org/A002193" }, { names := [{ name := "SqrtE", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (164872127070012814684865078781416357165377610071014801157507931) 100000000000000000000000000000000000000000000000000000000000000), bits := some (4610103999673009820, 1070795084) } }], comment := "https://oeis.org/A019774" }, { names := [{ name := "SqrtPi", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (177245385090551602729816748334114518279754945612238712821380779) 100000000000000000000000000000000000000000000000000000000000000), bits := some (4610661241675116395, 1071833029) } }], comment := "https://oeis.org/A002161" }, { names := [{ name := "SqrtPhi", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (63600982475703448212621123086874574585780402092004812430832019) 50000000000000000000000000000000000000000000000000000000000000), bits := some (4608407486392206422, 1067635082) } }], comment := "https://oeis.org/A139339" }, { names := [{ name := "Ln2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (693147180559945309417232121458176568075500134360255254120680009) 1000000000000000000000000000000000000000000000000000000000000000), bits := some (4604418534313441775, 1060205080) } }], comment := "https://oeis.org/A002162" }, { names := [{ name := "Log2E", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1000000000000000000000000000000000000000000000000000000000000000) 693147180559945309417232121458176568075500134360255254120680009), bits := some (4609176140021203710, 1069066811) } }], comment := "" }, { names := [{ name := "Ln10", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (23025850929940456840179914546843642076011014886287729760333279) 10000000000000000000000000000000000000000000000000000000000000), bits := some (4612367379483415830, 1075010958) } }], comment := "https://oeis.org/A002392" }, { names := [{ name := "Log10E", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (10000000000000000000000000000000000000000000000000000000000000) 23025850929940456840179914546843642076011014886287729760333279), bits := some (4601495173785380110, 1054759897) } }], comment := "" }])
 
 def decl26 : Decl :=
-  (.unsupported "const declaration" "const.go:30:1")
+  (.consts [{ names := [{ name := "MaxFloat32", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (340282346638528859811704183484516925440) 1), bits := some (5183643170566569984, 2139095039) } }], comment := "3.40282346638528859811704183484516925440e+38" }, { names := [{ name := "SmallestNonzeroFloat32", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1) 713623846352979940529142984724747568191373312), bits := some (3936146074321813504, 1) } }], comment := "1.401298464324817070923729583289916131280e-45" }, { names := [{ name := "MaxFloat64", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368) 1), bits := some (9218868437227405311, 2139095040) } }], comment := "1.79769313486231570814527423731704356798070e+308" }, { names := [{ name := "SmallestNonzeroFloat64", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1) 202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784), bits := some (1, 0) } }], comment := "4.9406564584124654417656879286822137236505980e-324" }])
 
 def decl27 : Decl :=
-  (.unsupported "const declaration" "const.go:39:1")
+  (.consts [{ names := [{ name := "intSize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) } }], comment := "32 or 64" }, { names := [{ name := "MaxInt", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775807)) } }], comment := "MaxInt32 or MaxInt64 depending on intSize." }, { names := [{ name := "MinInt", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-9223372036854775808)) } }], comment := "MinInt32 or MinInt64 depending on intSize." }, { names := [{ name := "MaxInt8", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (127)) } }], comment := "127" }, { names := [{ name := "MinInt8", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-128)) } }], comment := "-128" }, { names := [{ name := "MaxInt16", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32767)) } }], comment := "32767" }, { names := [{ name := "MinInt16", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-32768)) } }], comment := "-32768" }, { names := [{ name := "MaxInt32", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147483647)) } }], comment := "2147483647" }, { names := [{ name := "MinInt32", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-2147483648)) } }], comment := "-2147483648" }, { names := [{ name := "MaxInt64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775807)) } }], comment := "9223372036854775807" }, { names := [{ name := "MinInt64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-9223372036854775808)) } }], comment := "-9223372036854775808" }, { names := [{ name := "MaxUint", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18446744073709551615)) } }], comment := "MaxUint32 or MaxUint64 depending on intSize." }, { names := [{ name := "MaxUint8", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (255)) } }], comment := "255" }, { names := [{ name := "MaxUint16", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65535)) } }], comment := "65535" }, { names := [{ name := "MaxUint32", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4294967295)) } }], comment := "4294967295" }, { names := [{ name := "MaxUint64", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (18446744073709551615)) } }], comment := "18446744073709551615" }])
 
 def decl28 : Decl :=
   (.func {
@@ -179,58 +413,217 @@ def decl28 : Decl :=
   body := (some [
 (.constDecl [(.ident "signBit" (.const "math" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775808)) })]),
 (.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.binary .or (.binary .andNot (.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "f" (.localVar false 7) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.ident "signBit" (.const "math" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) true true { ty := (.basic .uint64), mode := .value }) (.binary .and (.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "sign" (.localVar false 8) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.ident "signBit" (.const "math" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) true true { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "copysign.go:9:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Copysign returns a value with the magnitude of f\nand the sign of sign."
+  pos := "copysign.go:9:6" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): Dim" "dim.go:14:1")
+  (.func {
+  name := "Dim"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Dim returns the maximum of x-y or 0.\n\nSpecial cases are:\n\n\tDim(+Inf, +Inf) = NaN\n\tDim(-Inf, -Inf) = NaN\n\tDim(x, NaN) = Dim(NaN, x) = NaN"
+  pos := "dim.go:14:6" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): Max" "dim.go:40:1")
+  (.func {
+  name := "Max"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Max returns the larger of x or y.\n\nSpecial cases are:\n\n\tMax(x, +Inf) = Max(+Inf, x) = +Inf\n\tMax(x, NaN) = Max(NaN, x) = NaN\n\tMax(+0, ±0) = Max(±0, +0) = +0\n\tMax(-0, -0) = -0\n\nNote that this differs from the built-in function max when called\nwith NaN and +Inf."
+  pos := "dim.go:40:6" })
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): max" "dim.go:47:1")
+  (.func {
+  name := "max"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dim.go:47:6" })
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): Min" "dim.go:76:1")
+  (.func {
+  name := "Min"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Min returns the smaller of x or y.\n\nSpecial cases are:\n\n\tMin(x, -Inf) = Min(-Inf, x) = -Inf\n\tMin(x, NaN) = Min(NaN, x) = NaN\n\tMin(-0, ±0) = Min(±0, -0) = -0\n\nNote that this differs from the built-in function min when called\nwith NaN and -Inf."
+  pos := "dim.go:76:6" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): min" "dim.go:83:1")
+  (.func {
+  name := "min"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "dim.go:83:6" })
 
 def decl34 : Decl :=
-  (.unsupported "const declaration" "dim_asm.go:9:1")
+  (.consts [{ names := [{ name := "haveArchMax", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): archMax" "dim_asm.go:11:1")
+  (.func {
+  name := "archMax"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "dim_asm.go:11:6" })
 
 def decl36 : Decl :=
-  (.unsupported "const declaration" "dim_asm.go:13:1")
+  (.consts [{ names := [{ name := "haveArchMin", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): archMin" "dim_asm.go:15:1")
+  (.func {
+  name := "archMin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "dim_asm.go:15:6" })
 
 def decl38 : Decl :=
-  (.unsupported "const declaration" "erf.go:119:1")
+  (.consts [{ names := [{ name := "erx", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (845062911510467529297) 1000000000000000000000), bits := some (4605786869572042752, 1062753803) } }], comment := "0x3FEB0AC160000000" }, { names := [{ name := "efx", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (32094791773878146579) 250000000000000000000), bits := some (4593793367243283305, 1040414164) } }], comment := "0x3FC06EBA8214DB69" }, { names := [{ name := "efx8", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (102703333676410069053) 100000000000000000000), bits := some (4607304166125394793, 1065579988) } }], comment := "0x3FF06EBA8214DB69" }, { names := [{ name := "pp0", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (128379167095512558561) 1000000000000000000000), bits := some (4593793367243283304, 1040414164) } }], comment := "0x3FC06EBA8214DB68" }, { names := [{ name := "pp1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-32504210724700149937) 100000000000000000000), bits := some (13822899094824990995, 3198577643) } }], comment := "0xBFD4CD7D691CB913" }, { names := [{ name := "pp2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-142408747877992552383) 5000000000000000000000), bits := some (13807238563656833359, 3169407631) } }], comment := "0xBF9D2A51DBD7194F" }, { names := [{ name := "pp3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-577027029648944159157) 100000000000000000000000), bits := some (13796674727720675556, 3149730953) } }], comment := "0xBF77A291236668E4" }, { names := [{ name := "pp4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-59407541641625406521) 2500000000000000000000000), bits := some (13761006866576447148, 3083294385) } }], comment := "0xBEF8EAD6120016AC" }, { names := [{ name := "qq1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (397917223959155352819) 1000000000000000000000), bits := some (4600839859364092937, 1053539278) } }], comment := "0x3FD97779CDDADC09" }, { names := [{ name := "qq2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (130044499977534588897) 2000000000000000000000), bits := some (4589349767556288186, 1032137315) } }], comment := "0x3FB0A54C5536CEBA" }, { names := [{ name := "qq3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (63516328523447070347) 12500000000000000000000), bits := some (4572508369437551375, 1000767766) } }], comment := "0x3F74D022C4D36B0F" }, { names := [{ name := "qq4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (66247369002160822263) 500000000000000000000000), bits := some (4549020217062988304, 957017673) } }], comment := "0x3F215DC9221C1A10" }, { names := [{ name := "qq5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-2475142674234605077) 625000000000000000000000), bits := some (13749661475056804128, 3062161946) } }], comment := "0xBED09C4342A26120" }, { names := [{ name := "pa0", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-236211856075265944077) 100000000000000000000000), bits := some (13790965133951333688, 3139096006) } }], comment := "0xBF6359B8BEF77538" }, { names := [{ name := "pa1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (207428059341874165833) 500000000000000000000), bits := some (4601145003363971917, 1054107653) } }], comment := "0x3FDA8D00AD92B34D" }, { names := [{ name := "pa2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-372207876035701323847) 1000000000000000000000), bits := some (13823748757779956721, 3200160264) } }], comment := "0xBFD7D240FBB8C3F1" }, { names := [{ name := "pa3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (159173309950580876837) 500000000000000000000), bits := some (4599406442792952036, 1050869332) } }], comment := "0x3FD45FCA805120E4" }, { names := [{ name := "pa4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-27723673570599169369) 250000000000000000000), bits := some (13816027262379501804, 3185777858) } }], comment := "0xBFBC63983D3E28EC" }, { names := [{ name := "pa5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (354783043256182359371) 10000000000000000000000), bits := some (4585273783536293355, 1024545203) } }], comment := "0x3FA22A36599795EB" }, { names := [{ name := "pa6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-2166375594868790843) 1000000000000000000000), bits := some (13790513781401847615, 3138255296) } }], comment := "0xBF61BF380A96073F" }, { names := [{ name := "qa1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (53210440200422114143) 500000000000000000000), bits := some (4592332853260247843, 1037693745) } }], comment := "0x3FBB3E6618EEE323" }, { names := [{ name := "qa2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (540397917702171048937) 1000000000000000000000), bits := some (4603042691266866995, 1057642373) } }], comment := "0x3FE14AF092EB6F33" }, { names := [{ name := "qa3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (179571636035490665717) 2500000000000000000000), bits := some (4589840220683233703, 1033050855) } }], comment := "0x3FB2635CD99FE9A7" }, { names := [{ name := "qa4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (985712654755950329) 7812500000000000000), bits := some (4593713817558660383, 1040265991) } }], comment := "0x3FC02660E763351F" }, { names := [{ name := "qa5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (68185419560145253681) 5000000000000000000000), bits := some (4579014865432206620, 1012887059) } }], comment := "0x3F8BEDC26B51DD1C" }, { names := [{ name := "qa6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (11984499846799107417) 1000000000000000000000), bits := some (4578062215578719517, 1011112611) } }], comment := "0x3F888B545735151D" }, { names := [{ name := "ra0", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-197298880696942964541) 20000000000000000000000), bits := some (13800212411695588405, 3156320403) } }], comment := "0xBF843412600D6435" }, { names := [{ name := "ra1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-173464643176795441093) 250000000000000000000), bits := some (13827796978819036000, 3207700663) } }], comment := "0xBFE63416E4BA7360" }, { names := [{ name := "ra2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-52793131126616454907) 5000000000000000000), bits := some (13845505633051272998, 3240685602) } }], comment := "0xC0251E0441B0E726" }, { names := [{ name := "ra3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-155938331125815015099) 2500000000000000000), bits := some (13857347401788662669, 3262742615) } }], comment := "0xC04F300AE4CBA38D" }, { names := [{ name := "ra4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-32479333892514694071) 200000000000000000), bits := some (13863289878263374438, 3273811340) } }], comment := "0xC0644CB184282266" }, { names := [{ name := "ra5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-92302546453355517997) 500000000000000000), bits := some (13864071267697339314, 3275266791) } }], comment := "0xC067135CEBCCABB2" }, { names := [{ name := "ra6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-406437177531532967123) 5000000000000000000), bits := some (13858792548545647346, 3265434411) } }], comment := "0xC054526557E4D2F2" }, { names := [{ name := "ra7", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-61339558401057159287) 6250000000000000000), bits := some (13845086631156695644, 3239905150) } }], comment := "0xC023A0EFC69AC25C" }, { names := [{ name := "sa1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (49128179168598142823) 2500000000000000000), bits := some (4626224558917056135, 1100821966) } }], comment := "0x4033A6B9BD707687" }, { names := [{ name := "sa2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (688288770717595213) 5000000000000000), bits := some (4639047418206938913, 1124706403) } }], comment := "0x4061350C526AE721" }, { names := [{ name := "sa3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (434565877475229228821) 1000000000000000000), bits := some (4646352579956710001, 1138313327) } }], comment := "0x407B290DD58A1A71" }, { names := [{ name := "sa4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (40336704483329242521) 62500000000000000), bits := some (4648888102296496232, 1143036105) } }], comment := "0x40842B1921EC2868" }, { names := [{ name := "sa5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (214504070013783916693) 500000000000000000), bits := some (4646254807205544724, 1138131211) } }], comment := "0x407AD02157700314" }, { names := [{ name := "sa6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (54317502770889717567) 500000000000000000), bits := some (4637344925850578476, 1121535263) } }], comment := "0x405B28A3EE48AE2C" }, { names := [{ name := "sa7", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (131404995406385634027) 20000000000000000000), bits := some (4619083462031723155, 1087520636) } }], comment := "0x401A47EF8E484A93" }, { names := [{ name := "sa8", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-302122076074290493719) 5000000000000000000000), bits := some (13812240933853633122, 3178725271) } }], comment := "0xBFAEEFF2EE749A62" }, { names := [{ name := "rb0", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-986494292470009928597) 100000000000000000000000), bits := some (13800212411055632202, 3156320402) } }], comment := "0xBF84341239E86F4A" }, { names := [{ name := "rb1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-399641618840261503287) 500000000000000000000), bits := some (13828746559782815198, 3209469396) } }], comment := "0xBFE993BA70C285DE" }, { names := [{ name := "rb2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-177579549177547519889) 10000000000000000000), bits := some (13849063674483808602, 3247312971) } }], comment := "0xC031C209555F995A" }, { names := [{ name := "rb3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-80318192427910958031) 500000000000000000), bits := some (13863227943754788248, 3273695978) } }], comment := "0xC064145D43C5ED98" }, { names := [{ name := "rb4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-318783221684194813861) 500000000000000000), bits := some (13872191346417463848, 3290391617) } }], comment := "0xC083EC881375F228" }, { names := [{ name := "rb5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-51254756580553862477) 50000000000000000), bits := some (13875595268368259474, 3296731915) } }], comment := "0xC09004616A2E5992" }, { names := [{ name := "rb6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-483519191608651397019) 1000000000000000000), bits := some (13870585812621211711, 3287401077) } }], comment := "0xC07E384E9BDC383F" }, { names := [{ name := "sb1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (75845151858706145731) 2500000000000000000), bits := some (4629232622623347088, 1106424921) } }], comment := "0x403E568B261D5190" }, { names := [{ name := "sb2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (162896256498286959413) 500000000000000000), bits := some (4644439018692124426, 1134749041) } }], comment := "0x40745CAE221B9F0A" }, { names := [{ name := "sb3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (76836479304221847997) 50000000000000000), bits := some (4654473423640940824, 1153439577) } }], comment := "0x409802EB189D5118" }, { names := [{ name := "sb4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (79996455487714888477) 25000000000000000), bits := some (4659254977712890986, 1162345915) } }], comment := "0x40A8FFB7688C246A" }, { names := [{ name := "sb5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (255305040643316442583) 100000000000000000), bits := some (4657832632290065382, 1159696590) } }], comment := "0x40A3F219CEDF3BE6" }, { names := [{ name := "sb6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (94905708241391073443) 200000000000000000), bits := some (4647055610571908963, 1139622823) } }], comment := "0x407DA874E79FE763" }, { names := [{ name := "sb7", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (-112204762232929091681) 5000000000000000000), bits := some (13850381821104172386, 3249768210) } }], comment := "0xC03670E242712D62" }])
 
 def decl39 : Decl :=
-  (.unsupported "not translated (goose config): Erf" "erf.go:189:1")
+  (.func {
+  name := "Erf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Erf returns the error function of x.\n\nSpecial cases are:\n\n\tErf(+Inf) = 1\n\tErf(-Inf) = -1\n\tErf(NaN) = NaN"
+  pos := "erf.go:189:6" })
 
 def decl40 : Decl :=
-  (.unsupported "not translated (goose config): erf" "erf.go:196:1")
+  (.func {
+  name := "erf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "erf.go:196:6" })
 
 def decl41 : Decl :=
-  (.unsupported "not translated (goose config): Erfc" "erf.go:274:1")
+  (.func {
+  name := "Erfc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Erfc returns the complementary error function of x.\n\nSpecial cases are:\n\n\tErfc(+Inf) = 0\n\tErfc(-Inf) = 2\n\tErfc(NaN) = NaN"
+  pos := "erf.go:274:6" })
 
 def decl42 : Decl :=
-  (.unsupported "not translated (goose config): erfc" "erf.go:281:1")
+  (.func {
+  name := "erfc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "erf.go:281:6" })
 
 def decl43 : Decl :=
-  (.unsupported "const declaration" "erfinv.go:15:1")
+  (.consts [{ names := [{ name := "a0", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (5987661557835456282289) 5000000000000000000000), bits := some (4608072025244784593, 1067010237) } }], comment := "" }, { names := [{ name := "a1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (9414537622476795602457) 200000000000000000000), bits := some (4631821709204570019, 1111247471) } }], comment := "" }, { names := [{ name := "a2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (13941253306877919647693) 20000000000000000000), bits := some (4649342643865654530, 1143882755) } }], comment := "" }, { names := [{ name := "a3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (6068608611730485849331) 1250000000000000000), bits := some (4662060019287508254, 1167570712) } }], comment := "" }, { names := [{ name := "a4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (4058965628791893846063) 250000000000000000), bits := some (4670151374139662981, 1182642035) } }], comment := "" }, { names := [{ name := "a5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (5945510345528596432813) 250000000000000000), bits := some (4672266371713805051, 1186581525) } }], comment := "" }, { names := [{ name := "a6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (5909746673531147202139) 500000000000000000), bits := some (4667723449513221393, 1178119673) } }], comment := "" }, { names := [{ name := "a7", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (443547034812727574151) 500000000000000000), bits := some (4651014177774855940, 1146996229) } }], comment := "" }, { names := [{ name := "b0", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) } }], comment := "" }, { names := [{ name := "b1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (10578332675400227813) 250000000000000000), bits := some (4631151889196391093, 1109999834) } }], comment := "" }, { names := [{ name := "b2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (6871870074920579083) 10000000000000000), bits := some (4649255776660534263, 1143720952) } }], comment := "" }, { names := [{ name := "b3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (53941960214247511077) 10000000000000000), bits := some (4662652995949152415, 1168675217) } }], comment := "" }, { names := [{ name := "b4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (21213794301586595867) 1000000000000000), bits := some (4671560417331794534, 1185266583) } }], comment := "" }, { names := [{ name := "b5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (3930789580009271061) 100000000000000), bits := some (4675635249645155518, 1192856549) } }], comment := "" }, { names := [{ name := "b6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (14364542867860971337) 500000000000000), bits := some (4673626204911283830, 1189114412) } }], comment := "" }, { names := [{ name := "b7", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (5226495278852854561) 1000000000000000), bits := some (4662468607032707945, 1168331766) } }], comment := "" }, { names := [{ name := "c0", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (71171855537484178867) 50000000000000000000), bits := some (4609089410014204522, 1068905264) } }], comment := "" }, { names := [{ name := "c1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (46303378461565452959) 10000000000000000000), bits := some (4616899315377025435, 1083452346) } }], comment := "" }, { names := [{ name := "c2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (11538994442921382811) 2000000000000000000), bits := some (4618181894811559274, 1085841337) } }], comment := "" }, { names := [{ name := "c3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (45598104059540057563) 12500000000000000000), bits := some (4615396642978071236, 1080653401) } }], comment := "" }, { names := [{ name := "c4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (63522912622618419129) 50000000000000000000), bits := some (4608400454484981170, 1067621984) } }], comment := "" }, { names := [{ name := "c5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (24178072517745061177) 100000000000000000000), bits := some (4597879088961051703, 1048024414) } }], comment := "" }, { names := [{ name := "c6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (227238449892691845833) 10000000000000000000000), bits := some (4582206923797294183, 1018832731) } }], comment := "" }, { names := [{ name := "c7", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (19363625356958535191) 25000000000000000000000), bits := some (4560283140097551593, 977996502) } }], comment := "" }, { names := [{ name := "d0", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (14142135623730950488016887) 10000000000000000000000000), bits := some (4609047870845172685, 1068827891) } }], comment := "" }, { names := [{ name := "d1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (5807302889083989234626659) 2000000000000000000000000), bits := some (4613720860581843973, 1077532013) } }], comment := "" }, { names := [{ name := "d2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (948306465040981294638849) 400000000000000000000000), bits := some (4612520909603256903, 1075296930) } }], comment := "" }, { names := [{ name := "d3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (97547832001787427186894837) 100000000000000000000000000), bits := some (4606961547142357408, 1064941810) } }], comment := "" }, { names := [{ name := "d4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (10472532605256374564144221) 50000000000000000000000000), bits := some (4596714275320720701, 1045854779) } }], comment := "" }, { names := [{ name := "d5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (21494160384252876777097297) 1000000000000000000000000000), bits := some (4581852491341042364, 1018172549) } }], comment := "" }, { names := [{ name := "d6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (38720729532578854582788609) 50000000000000000000000000000), bits := some (4560281937151919550, 977994261) } }], comment := "" }, { names := [{ name := "d7", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (3714962504960088976374469) 2500000000000000000000000000000000), bits := some (4474756612897366418, 818690931) } }], comment := "" }, { names := [{ name := "e0", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (16644761608752759443) 2500000000000000000), bits := some (4619182152645272870, 1087704462) } }], comment := "" }, { names := [{ name := "e1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (54637849111641143699) 10000000000000000000), bits := some (4617837693349875715, 1085200211) } }], comment := "" }, { names := [{ name := "e2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (8924132699586456679) 5000000000000000000), bits := some (4610716963312739397, 1071936818) } }], comment := "" }, { names := [{ name := "e3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (29656057182850489123) 100000000000000000000), bits := some (4599013980241024463, 1050138314) } }], comment := "" }, { names := [{ name := "e4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (26532189526576123093) 1000000000000000000000), bits := some (4583304604375797479, 1020877321) } }], comment := "" }, { names := [{ name := "e5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (6213304736940392193) 5000000000000000000000), bits := some (4563373585015657285, 983752904) } }], comment := "" }, { names := [{ name := "e6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (54231111374869751563) 2000000000000000000000000), bits := some (4538624324593639466, 937653814) } }], comment := "" }, { names := [{ name := "e7", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (40206687985845762653) 200000000000000000000000000), bits := some (4506690856372387731, 878173095) } }], comment := "" }, { names := [{ name := "f0", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1414213562373095048801689) 1000000000000000000000000), bits := some (4609047870845172685, 1068827891) } }], comment := "" }, { names := [{ name := "f1", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (4241454208297582294056013) 5000000000000000000000000), bits := some (4605815944182075621, 1062807959) } }], comment := "" }, { names := [{ name := "f2", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (242060118368832388272089) 1250000000000000000000000), bits := some (4596144928187413067, 1044794288) } }], comment := "" }, { names := [{ name := "f3", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (2103693768272068968719679) 100000000000000000000000000), bits := some (4581720705869794640, 1017927080) } }], comment := "" }, { names := [{ name := "f4", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (222560199415771968942311) 200000000000000000000000000), bits := some (4562774711698462586, 982637416) } }], comment := "" }, { names := [{ name := "f5", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (130554420254029681256901) 5000000000000000000000000000), bits := some (4538327797864695322, 937101490) } }], comment := "" }, { names := [{ name := "f6", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (2010321207683943062279931) 10000000000000000000000000000000), bits := some (4506690806535900448, 878173002) } }], comment := "" }, { names := [{ name := "f7", info := { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1445512302936482730769111) 500000000000000000000000000000000000000), bits := some (4389332055585311498, 659575294) } }], comment := "" }])
 
 def decl44 : Decl :=
-  (.unsupported "not translated (goose config): Erfinv" "erfinv.go:77:1")
+  (.func {
+  name := "Erfinv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Erfinv returns the inverse error function of x.\n\nSpecial cases are:\n\n\tErfinv(1) = +Inf\n\tErfinv(-1) = -Inf\n\tErfinv(x) = NaN if x < -1 or x > 1\n\tErfinv(NaN) = NaN"
+  pos := "erfinv.go:77:6" })
 
 def decl45 : Decl :=
-  (.unsupported "not translated (goose config): Erfcinv" "erfinv.go:127:1")
+  (.func {
+  name := "Erfcinv"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Erfcinv returns the inverse of [Erfc](x).\n\nSpecial cases are:\n\n\tErfcinv(0) = +Inf\n\tErfcinv(2) = -Inf\n\tErfcinv(x) = NaN if x < 0 or x > 2\n\tErfcinv(NaN) = NaN"
+  pos := "erfinv.go:127:6" })
 
 def decl46 : Decl :=
   (.func {
@@ -245,31 +638,94 @@ def decl46 : Decl :=
 (.ifS none (.ident "haveArchExp" (.const "math" (.basic .untypedBool) (.bool true)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) }) [
 (.ret [(.call (.ident "archExp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 9) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
 (.ret [(.call (.ident "exp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 9) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "exp.go:16:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Exp returns e**x, the base-e exponential of x.\n\nSpecial cases are:\n\n\tExp(+Inf) = +Inf\n\tExp(NaN) = NaN\n\nVery large values overflow to 0 or +Inf.\nVery small values underflow to 1."
+  pos := "exp.go:16:6" })
 
 def decl47 : Decl :=
-  (.unsupported "not translated (goose config): exp" "exp.go:99:1")
+  (.func {
+  name := "exp"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exp.go:99:6" })
 
 def decl48 : Decl :=
-  (.unsupported "not translated (goose config): Exp2" "exp.go:140:1")
+  (.func {
+  name := "Exp2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Exp2 returns 2**x, the base-2 exponential of x.\n\nSpecial cases are the same as [Exp]."
+  pos := "exp.go:140:6" })
 
 def decl49 : Decl :=
-  (.unsupported "not translated (goose config): exp2" "exp.go:147:1")
+  (.func {
+  name := "exp2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exp.go:147:6" })
 
 def decl50 : Decl :=
-  (.unsupported "not translated (goose config): expmulti" "exp.go:184:1")
+  (.func {
+  name := "expmulti"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "hi", ty := (.basic .float64) }, { name := "lo", ty := (.basic .float64) }, { name := "k", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "exp1 returns e**r × 2**k where r = hi - lo and |r| ≤ ln(2)/2."
+  pos := "exp.go:184:6" })
 
 def decl51 : Decl :=
-  (.unsupported "const declaration" "exp2_noasm.go:9:1")
+  (.consts [{ names := [{ name := "haveArchExp2", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl52 : Decl :=
-  (.unsupported "not translated (goose config): archExp2" "exp2_noasm.go:11:1")
+  (.func {
+  name := "archExp2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "exp2_noasm.go:11:6" })
 
 def decl53 : Decl :=
-  (.unsupported "var declaration" "exp_amd64.go:11:1")
+  (.vars [{ names := [{ name := "useFMA", ty := (.basic .bool), blankName := "_@exp_amd64.go:11" }], hasValues := true, source := "var useFMA = cpu.X86.HasAVX && cpu.X86.HasFMA", declaresTypes := false }])
 
 def decl54 : Decl :=
-  (.unsupported "const declaration" "exp_asm.go:9:1")
+  (.consts [{ names := [{ name := "haveArchExp", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl55 : Decl :=
   (.func {
@@ -282,13 +738,40 @@ def decl55 : Decl :=
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "arch.go:51:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: archExp (exp_amd64.s) is Exp on amd64, an algorithm of its own (with\nan FMA variant chosen by useFMA) whose results may differ in the last bit\nfrom Go's portable exp; it returns a float64 and cannot panic (register\narithmetic, local jumps, no call). The model returns some float64."
+  pos := "arch.go:51:6" })
 
 def decl56 : Decl :=
-  (.unsupported "not translated (goose config): Expm1" "expm1.go:126:1")
+  (.func {
+  name := "Expm1"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Expm1 returns e**x - 1, the base-e exponential of x minus 1.\nIt is more accurate than [Exp](x) - 1 when x is near zero.\n\nSpecial cases are:\n\n\tExpm1(+Inf) = +Inf\n\tExpm1(-Inf) = -1\n\tExpm1(NaN) = NaN\n\nVery large values overflow to -1 or +Inf."
+  pos := "expm1.go:126:6" })
 
 def decl57 : Decl :=
-  (.unsupported "not translated (goose config): expm1" "expm1.go:133:1")
+  (.func {
+  name := "expm1"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "expm1.go:133:6" })
 
 def decl58 : Decl :=
   (.func {
@@ -303,7 +786,10 @@ def decl58 : Decl :=
 (.ifS none (.ident "haveArchFloor" (.const "math" (.basic .untypedBool) (.bool true)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) }) [
 (.ret [(.call (.ident "archFloor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 10) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
 (.ret [(.call (.ident "floor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 10) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "floor.go:14:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Floor returns the greatest integer value less than or equal to x.\n\nSpecial cases are:\n\n\tFloor(±0) = ±0\n\tFloor(±Inf) = ±Inf\n\tFloor(NaN) = NaN"
+  pos := "floor.go:14:6" })
 
 def decl59 : Decl :=
   (.func {
@@ -324,7 +810,10 @@ def decl59 : Decl :=
 (.ret [(.unary .neg (.ident "d" (.localVar false 12) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })])] none),
 (.define [(.ident "d" (.localVar true 14) { ty := (.basic .float64), mode := .novalue }), (.ident "_" (.localVar true 15) { ty := (.basic .float64), mode := .novalue })] [(.call (.ident "Modf" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 11) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .float64)]), mode := .value })]),
 (.ret [(.ident "d" (.localVar false 14) { ty := (.basic .float64), mode := .variable })])])
-  pos := "floor.go:21:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "floor.go:21:6" })
 
 def decl60 : Decl :=
   (.func {
@@ -339,7 +828,10 @@ def decl60 : Decl :=
 (.ifS none (.ident "haveArchCeil" (.const "math" (.basic .untypedBool) (.bool true)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) }) [
 (.ret [(.call (.ident "archCeil" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 16) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
 (.ret [(.call (.ident "ceil" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 16) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "floor.go:43:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Ceil returns the least integer value greater than or equal to x.\n\nSpecial cases are:\n\n\tCeil(±0) = ±0\n\tCeil(±Inf) = ±Inf\n\tCeil(NaN) = NaN"
+  pos := "floor.go:43:6" })
 
 def decl61 : Decl :=
   (.func {
@@ -352,7 +844,10 @@ def decl61 : Decl :=
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ret [(.unary .neg (.call (.ident "Floor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.unary .neg (.ident "x" (.localVar false 17) { ty := (.basic .float64), mode := .variable }) { ty := (.basic .float64), mode := .value })] false { ty := (.basic .float64), mode := .value }) { ty := (.basic .float64), mode := .value })])])
-  pos := "floor.go:50:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "floor.go:50:6" })
 
 def decl62 : Decl :=
   (.func {
@@ -367,7 +862,10 @@ def decl62 : Decl :=
 (.ifS none (.ident "haveArchTrunc" (.const "math" (.basic .untypedBool) (.bool true)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) }) [
 (.ret [(.call (.ident "archTrunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 18) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
 (.ret [(.call (.ident "trunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 18) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "floor.go:61:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Trunc returns the integer value of x.\n\nSpecial cases are:\n\n\tTrunc(±0) = ±0\n\tTrunc(±Inf) = ±Inf\n\tTrunc(NaN) = NaN"
+  pos := "floor.go:61:6" })
 
 def decl63 : Decl :=
   (.func {
@@ -386,16 +884,43 @@ def decl63 : Decl :=
 (.ifS none (.binary .lss (.ident "e" (.localVar false 21) { ty := (.basic .uint), mode := .variable }) (.binary .sub (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) }) true true { ty := (.basic .uint), mode := .constant, val := some (.int (52)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assignOp .andNot (.ident "b" (.localVar false 20) { ty := (.basic .uint64), mode := .variable }) (.binary .sub (.binary .shl (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) (.paren (.binary .sub (.binary .sub (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (64)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (12)) }) true true { ty := (.basic .uint), mode := .constant, val := some (.int (52)) }) (.ident "e" (.localVar false 21) { ty := (.basic .uint), mode := .variable }) true true { ty := (.basic .uint), mode := .value }) { ty := (.basic .uint), mode := .value }) false false { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value }) true true)] none),
 (.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "b" (.localVar false 20) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "floor.go:68:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "floor.go:68:6" })
 
 def decl64 : Decl :=
-  (.unsupported "not translated (goose config): Round" "floor.go:90:1")
+  (.func {
+  name := "Round"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Round returns the nearest integer, rounding half away from zero.\n\nSpecial cases are:\n\n\tRound(±0) = ±0\n\tRound(±Inf) = ±Inf\n\tRound(NaN) = NaN"
+  pos := "floor.go:90:6" })
 
 def decl65 : Decl :=
-  (.unsupported "not translated (goose config): RoundToEven" "floor.go:128:1")
+  (.func {
+  name := "RoundToEven"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "RoundToEven returns the nearest integer, rounding ties to even.\n\nSpecial cases are:\n\n\tRoundToEven(±0) = ±0\n\tRoundToEven(±Inf) = ±Inf\n\tRoundToEven(NaN) = NaN"
+  pos := "floor.go:128:6" })
 
 def decl66 : Decl :=
-  (.unsupported "const declaration" "floor_asm.go:9:1")
+  (.consts [{ names := [{ name := "haveArchFloor", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl67 : Decl :=
   (.func {
@@ -410,10 +935,13 @@ def decl67 : Decl :=
 (.ifS none (.binary .neq (.ident "x" (.localVar false 22) { ty := (.basic .float64), mode := .variable }) (.ident "x" (.localVar false 22) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.call (.ident "chooseNaN" (.func "math" []) { ty := (.func [] false [(.basic .float64)]), mode := .value }) [] false { ty := (.basic .float64), mode := .value })])] none),
 (.ret [(.call (.ident "floor" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 22) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "arch.go:20:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: archFloor (floor_amd64.s) is Floor on amd64; gc also compiles a\ndirect call of Floor to ROUNDSD under SSE4.1 (makeRoundAMD64,\ncmd/compile/internal/ssagen/intrinsics.go). On a non-NaN input both return\nthe exact IEEE floor, which Go's portable floor (floor.go) computes: the\nmodel returns it. On a NaN they return a NaN, but not always the input's\nbits (ROUNDSD quiets a signaling NaN, the assembly returns it unchanged), so\nthe model returns some NaN (chooseNaN). Measured on 2.2 million inputs\n(random bit patterns, NaN payloads, ±Inf, ±0, subnormals, values near 2^52):\nno other difference."
+  pos := "arch.go:20:6" })
 
 def decl68 : Decl :=
-  (.unsupported "const declaration" "floor_asm.go:13:1")
+  (.consts [{ names := [{ name := "haveArchCeil", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl69 : Decl :=
   (.func {
@@ -428,10 +956,13 @@ def decl69 : Decl :=
 (.ifS none (.binary .neq (.ident "x" (.localVar false 23) { ty := (.basic .float64), mode := .variable }) (.ident "x" (.localVar false 23) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.call (.ident "chooseNaN" (.func "math" []) { ty := (.func [] false [(.basic .float64)]), mode := .value }) [] false { ty := (.basic .float64), mode := .value })])] none),
 (.ret [(.call (.ident "ceil" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 23) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "arch.go:30:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: archCeil (floor_amd64.s) is Ceil on amd64 (and ROUNDSD, as for\narchFloor): on a non-NaN input the exact IEEE ceiling, Go's portable ceil\n(floor.go); on a NaN some NaN."
+  pos := "arch.go:30:6" })
 
 def decl70 : Decl :=
-  (.unsupported "const declaration" "floor_asm.go:17:1")
+  (.consts [{ names := [{ name := "haveArchTrunc", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl71 : Decl :=
   (.func {
@@ -446,31 +977,130 @@ def decl71 : Decl :=
 (.ifS none (.binary .neq (.ident "x" (.localVar false 24) { ty := (.basic .float64), mode := .variable }) (.ident "x" (.localVar false 24) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.call (.ident "chooseNaN" (.func "math" []) { ty := (.func [] false [(.basic .float64)]), mode := .value }) [] false { ty := (.basic .float64), mode := .value })])] none),
 (.ret [(.call (.ident "trunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 24) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "arch.go:40:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: archTrunc (floor_amd64.s) is Trunc on amd64 (and ROUNDSD, as for\narchFloor): on a non-NaN input the exact IEEE truncation, Go's portable\ntrunc (floor.go); on a NaN some NaN."
+  pos := "arch.go:40:6" })
 
 def decl72 : Decl :=
-  (.unsupported "not translated (goose config): zero" "fma.go:9:1")
+  (.func {
+  name := "zero"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fma.go:9:6" })
 
 def decl73 : Decl :=
-  (.unsupported "not translated (goose config): nonzero" "fma.go:18:1")
+  (.func {
+  name := "nonzero"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fma.go:18:6" })
 
 def decl74 : Decl :=
-  (.unsupported "not translated (goose config): shl" "fma.go:27:1")
+  (.func {
+  name := "shl"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "u1", ty := (.basic .uint64) }, { name := "u2", ty := (.basic .uint64) }, { name := "n", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uint64) }, { name := "r2", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fma.go:27:6" })
 
 def decl75 : Decl :=
-  (.unsupported "not translated (goose config): shr" "fma.go:33:1")
+  (.func {
+  name := "shr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "u1", ty := (.basic .uint64) }, { name := "u2", ty := (.basic .uint64) }, { name := "n", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uint64) }, { name := "r2", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fma.go:33:6" })
 
 def decl76 : Decl :=
-  (.unsupported "not translated (goose config): shrcompress" "fma.go:43:1")
+  (.func {
+  name := "shrcompress"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "u1", ty := (.basic .uint64) }, { name := "u2", ty := (.basic .uint64) }, { name := "n", ty := (.basic .uint) }]
+  variadic := false
+  results := [{ name := "r1", ty := (.basic .uint64) }, { name := "r2", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "shrcompress compresses the bottom n+1 bits of the two-word\nvalue into a single bit. the result is equal to the value\nshifted to the right by n, except the result's 0th bit is\nset to the bitwise OR of the bottom n+1 bits."
+  pos := "fma.go:43:6" })
 
 def decl77 : Decl :=
-  (.unsupported "not translated (goose config): lz" "fma.go:65:1")
+  (.func {
+  name := "lz"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "u1", ty := (.basic .uint64) }, { name := "u2", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "l", ty := (.basic .int32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fma.go:65:6" })
 
 def decl78 : Decl :=
-  (.unsupported "not translated (goose config): split" "fma.go:76:1")
+  (.func {
+  name := "split"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "sign", ty := (.basic .uint32) }, { name := "exp", ty := (.basic .int32) }, { name := "mantissa", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "split splits b into sign, biased exponent, and mantissa.\nIt adds the implicit 1 bit to the mantissa for normal values,\nand normalizes subnormal values."
+  pos := "fma.go:76:6" })
 
 def decl79 : Decl :=
-  (.unsupported "not translated (goose config): FMA" "fma.go:95:1")
+  (.func {
+  name := "FMA"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }, { name := "z", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FMA returns x * y + z, computed with only one rounding.\n(That is, FMA returns the fused multiply-add of x, y, and z.)"
+  pos := "fma.go:95:6" })
 
 def decl80 : Decl :=
   (.func {
@@ -485,7 +1115,10 @@ def decl80 : Decl :=
 (.ifS none (.ident "haveArchFrexp" (.const "math" (.basic .untypedBool) (.bool false)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
 (.ret [(.call (.ident "archFrexp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "f" (.localVar false 25) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })])] none),
 (.ret [(.call (.ident "frexp" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .int)]), mode := .value }) [(.ident "f" (.localVar false 25) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .int)]), mode := .value })])])
-  pos := "frexp.go:17:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Frexp breaks f into a normalized fraction\nand an integral power of two.\nIt returns frac and exp satisfying f == frac × 2**exp,\nwith the absolute value of frac in the interval [½, 1).\n\nSpecial cases are:\n\n\tFrexp(±0) = ±0, 0\n\tFrexp(±Inf) = ±Inf, 0\n\tFrexp(NaN) = NaN, 0"
+  pos := "frexp.go:17:6" })
 
 def decl81 : Decl :=
   (.func {
@@ -507,163 +1140,358 @@ def decl81 : Decl :=
 (.assignOp .or (.ident "x" (.localVar false 28) { ty := (.basic .uint64), mode := .variable }) (.binary .shl (.paren (.binary .add (.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-1)) }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1023)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1022)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1022)) }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) true true { ty := (.basic .uint64), mode := .constant, val := some (.int (4602678819172646912)) }) true true),
 (.assign [(.ident "frac" (.localVar false 29) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 28) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })]),
 (.ret [])])
-  pos := "frexp.go:24:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "frexp.go:24:6" })
 
 def decl82 : Decl :=
-  (.unsupported "var declaration" "gamma.go:66:1")
+  (.vars [{ names := [{ name := "_gamP", ty := (.array 7 (.basic .float64)), blankName := "_@gamma.go:66" }], hasValues := true, source := "var _gamP = [...]float64{ 1.60119522476751861407e-04, 1.19135147006586384913e-03, 1.04213797561761569935e-02, 4.76367800457137231464e-02, 2.07448227648435975150e-01, 4.94214826801497100753e-01, 9.99999999999999996796e-01, }", declaresTypes := false }])
 
 def decl83 : Decl :=
-  (.unsupported "var declaration" "gamma.go:75:1")
+  (.vars [{ names := [{ name := "_gamQ", ty := (.array 8 (.basic .float64)), blankName := "_@gamma.go:75" }], hasValues := true, source := "var _gamQ = [...]float64{ -2.31581873324120129819e-05, 5.39605580493303397842e-04, -4.45641913851797240494e-03, 1.18139785222060435552e-02, 3.58236398605498653373e-02, -2.34591795718243348568e-01, 7.14304917030273074085e-02, 1.00000000000000000320e+00, }", declaresTypes := false }])
 
 def decl84 : Decl :=
-  (.unsupported "var declaration" "gamma.go:85:1")
+  (.vars [{ names := [{ name := "_gamS", ty := (.array 5 (.basic .float64)), blankName := "_@gamma.go:85" }], hasValues := true, source := "var _gamS = [...]float64{ 7.87311395793093628397e-04, -2.29549961613378126380e-04, -2.68132617805781232825e-03, 3.47222221605458667310e-03, 8.33333333333482257126e-02, }", declaresTypes := false }])
 
 def decl85 : Decl :=
-  (.unsupported "not translated (goose config): stirling" "gamma.go:100:1")
+  (.func {
+  name := "stirling"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }, { name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Gamma function computed by Stirling's formula.\nThe pair of results must be multiplied together to get the actual answer.\nThe multiplication is left to the caller so that, if careful, the caller can avoid\ninfinity for 172 <= x <= 180.\nThe polynomial is valid for 33 <= x <= 172; larger values are only used\nin reciprocal and produce denormalized floats. The lower precision there\nmasks any imprecision in the polynomial."
+  pos := "gamma.go:100:6" })
 
 def decl86 : Decl :=
-  (.unsupported "not translated (goose config): Gamma" "gamma.go:131:1")
+  (.func {
+  name := "Gamma"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Gamma returns the Gamma function of x.\n\nSpecial cases are:\n\n\tGamma(+Inf) = +Inf\n\tGamma(+0) = +Inf\n\tGamma(-0) = -Inf\n\tGamma(x) = NaN for integer x < 0\n\tGamma(-Inf) = NaN\n\tGamma(NaN) = NaN"
+  pos := "gamma.go:131:6" })
 
 def decl87 : Decl :=
-  (.unsupported "not translated (goose config): isNegInt" "gamma.go:216:1")
+  (.func {
+  name := "isNegInt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "gamma.go:216:6" })
 
 def decl88 : Decl :=
-  (.unsupported "not translated (goose config): Hypot" "hypot.go:20:1")
+  (.func {
+  name := "Hypot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.basic .float64) }, { name := "q", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Hypot returns [Sqrt](p*p + q*q), taking care to avoid\nunnecessary overflow and underflow.\n\nSpecial cases are:\n\n\tHypot(±Inf, q) = +Inf\n\tHypot(p, ±Inf) = +Inf\n\tHypot(NaN, q) = NaN\n\tHypot(p, NaN) = NaN"
+  pos := "hypot.go:20:6" })
 
 def decl89 : Decl :=
-  (.unsupported "not translated (goose config): hypot" "hypot.go:27:1")
+  (.func {
+  name := "hypot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.basic .float64) }, { name := "q", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "hypot.go:27:6" })
 
 def decl90 : Decl :=
-  (.unsupported "const declaration" "hypot_asm.go:9:1")
+  (.consts [{ names := [{ name := "haveArchHypot", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl91 : Decl :=
-  (.unsupported "not translated (goose config): archHypot" "hypot_asm.go:11:1")
+  (.func {
+  name := "archHypot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.basic .float64) }, { name := "q", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "hypot_asm.go:11:6" })
 
 def decl92 : Decl :=
-  (.unsupported "not translated (goose config): J0" "j0.go:77:1")
+  (.func {
+  name := "J0"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "J0 returns the order-zero Bessel function of the first kind.\n\nSpecial cases are:\n\n\tJ0(±Inf) = 0\n\tJ0(0) = 1\n\tJ0(NaN) = NaN"
+  pos := "j0.go:77:6" })
 
 def decl93 : Decl :=
-  (.unsupported "not translated (goose config): Y0" "j0.go:156:1")
+  (.func {
+  name := "Y0"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Y0 returns the order-zero Bessel function of the second kind.\n\nSpecial cases are:\n\n\tY0(+Inf) = 0\n\tY0(0) = -Inf\n\tY0(x < 0) = NaN\n\tY0(NaN) = NaN"
+  pos := "j0.go:156:6" })
 
 def decl94 : Decl :=
-  (.unsupported "var declaration" "j0.go:240:1")
+  (.vars [{ names := [{ name := "p0R8", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:240" }], hasValues := true, source := "var p0R8 = [6]float64{ 0.00000000000000000000e+00, -7.03124999999900357484e-02, -8.08167041275349795626e+00, -2.57063105679704847262e+02, -2.48521641009428822144e+03, -5.25304380490729545272e+03, }", declaresTypes := false }])
 
 def decl95 : Decl :=
-  (.unsupported "var declaration" "j0.go:248:1")
+  (.vars [{ names := [{ name := "p0S8", ty := (.array 5 (.basic .float64)), blankName := "_@j0.go:248" }], hasValues := true, source := "var p0S8 = [5]float64{ 1.16534364619668181717e+02, 3.83374475364121826715e+03, 4.05978572648472545552e+04, 1.16752972564375915681e+05, 4.76277284146730962675e+04, }", declaresTypes := false }])
 
 def decl96 : Decl :=
-  (.unsupported "var declaration" "j0.go:257:1")
+  (.vars [{ names := [{ name := "p0R5", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:257" }], hasValues := true, source := "var p0R5 = [6]float64{ -1.14125464691894502584e-11, -7.03124940873599280078e-02, -4.15961064470587782438e+00, -6.76747652265167261021e+01, -3.31231299649172967747e+02, -3.46433388365604912451e+02, }", declaresTypes := false }])
 
 def decl97 : Decl :=
-  (.unsupported "var declaration" "j0.go:265:1")
+  (.vars [{ names := [{ name := "p0S5", ty := (.array 5 (.basic .float64)), blankName := "_@j0.go:265" }], hasValues := true, source := "var p0S5 = [5]float64{ 6.07539382692300335975e+01, 1.05125230595704579173e+03, 5.97897094333855784498e+03, 9.62544514357774460223e+03, 2.40605815922939109441e+03, }", declaresTypes := false }])
 
 def decl98 : Decl :=
-  (.unsupported "var declaration" "j0.go:274:1")
+  (.vars [{ names := [{ name := "p0R3", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:274" }], hasValues := true, source := "var p0R3 = [6]float64{ -2.54704601771951915620e-09, -7.03119616381481654654e-02, -2.40903221549529611423e+00, -2.19659774734883086467e+01, -5.80791704701737572236e+01, -3.14479470594888503854e+01, }", declaresTypes := false }])
 
 def decl99 : Decl :=
-  (.unsupported "var declaration" "j0.go:282:1")
+  (.vars [{ names := [{ name := "p0S3", ty := (.array 5 (.basic .float64)), blankName := "_@j0.go:282" }], hasValues := true, source := "var p0S3 = [5]float64{ 3.58560338055209726349e+01, 3.61513983050303863820e+02, 1.19360783792111533330e+03, 1.12799679856907414432e+03, 1.73580930813335754692e+02, }", declaresTypes := false }])
 
 def decl100 : Decl :=
-  (.unsupported "var declaration" "j0.go:291:1")
+  (.vars [{ names := [{ name := "p0R2", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:291" }], hasValues := true, source := "var p0R2 = [6]float64{ -8.87534333032526411254e-08, -7.03030995483624743247e-02, -1.45073846780952986357e+00, -7.63569613823527770791e+00, -1.11931668860356747786e+01, -3.23364579351335335033e+00, }", declaresTypes := false }])
 
 def decl101 : Decl :=
-  (.unsupported "var declaration" "j0.go:299:1")
+  (.vars [{ names := [{ name := "p0S2", ty := (.array 5 (.basic .float64)), blankName := "_@j0.go:299" }], hasValues := true, source := "var p0S2 = [5]float64{ 2.22202997532088808441e+01, 1.36206794218215208048e+02, 2.70470278658083486789e+02, 1.53875394208320329881e+02, 1.46576176948256193810e+01, }", declaresTypes := false }])
 
 def decl102 : Decl :=
-  (.unsupported "not translated (goose config): pzero" "j0.go:307:1")
+  (.func {
+  name := "pzero"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "j0.go:307:6" })
 
 def decl103 : Decl :=
-  (.unsupported "var declaration" "j0.go:339:1")
+  (.vars [{ names := [{ name := "q0R8", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:339" }], hasValues := true, source := "var q0R8 = [6]float64{ 0.00000000000000000000e+00, 7.32421874999935051953e-02, 1.17682064682252693899e+01, 5.57673380256401856059e+02, 8.85919720756468632317e+03, 3.70146267776887834771e+04, }", declaresTypes := false }])
 
 def decl104 : Decl :=
-  (.unsupported "var declaration" "j0.go:347:1")
+  (.vars [{ names := [{ name := "q0S8", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:347" }], hasValues := true, source := "var q0S8 = [6]float64{ 1.63776026895689824414e+02, 8.09834494656449805916e+03, 1.42538291419120476348e+05, 8.03309257119514397345e+05, 8.40501579819060512818e+05, -3.43899293537866615225e+05, }", declaresTypes := false }])
 
 def decl105 : Decl :=
-  (.unsupported "var declaration" "j0.go:357:1")
+  (.vars [{ names := [{ name := "q0R5", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:357" }], hasValues := true, source := "var q0R5 = [6]float64{ 1.84085963594515531381e-11, 7.32421766612684765896e-02, 5.83563508962056953777e+00, 1.35111577286449829671e+02, 1.02724376596164097464e+03, 1.98997785864605384631e+03, }", declaresTypes := false }])
 
 def decl106 : Decl :=
-  (.unsupported "var declaration" "j0.go:365:1")
+  (.vars [{ names := [{ name := "q0S5", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:365" }], hasValues := true, source := "var q0S5 = [6]float64{ 8.27766102236537761883e+01, 2.07781416421392987104e+03, 1.88472887785718085070e+04, 5.67511122894947329769e+04, 3.59767538425114471465e+04, -5.35434275601944773371e+03, }", declaresTypes := false }])
 
 def decl107 : Decl :=
-  (.unsupported "var declaration" "j0.go:375:1")
+  (.vars [{ names := [{ name := "q0R3", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:375" }], hasValues := true, source := "var q0R3 = [6]float64{ 4.37741014089738620906e-09, 7.32411180042911447163e-02, 3.34423137516170720929e+00, 4.26218440745412650017e+01, 1.70808091340565596283e+02, 1.66733948696651168575e+02, }", declaresTypes := false }])
 
 def decl108 : Decl :=
-  (.unsupported "var declaration" "j0.go:383:1")
+  (.vars [{ names := [{ name := "q0S3", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:383" }], hasValues := true, source := "var q0S3 = [6]float64{ 4.87588729724587182091e+01, 7.09689221056606015736e+02, 3.70414822620111362994e+03, 6.46042516752568917582e+03, 2.51633368920368957333e+03, -1.49247451836156386662e+02, }", declaresTypes := false }])
 
 def decl109 : Decl :=
-  (.unsupported "var declaration" "j0.go:393:1")
+  (.vars [{ names := [{ name := "q0R2", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:393" }], hasValues := true, source := "var q0R2 = [6]float64{ 1.50444444886983272379e-07, 7.32234265963079278272e-02, 1.99819174093815998816e+00, 1.44956029347885735348e+01, 3.16662317504781540833e+01, 1.62527075710929267416e+01, }", declaresTypes := false }])
 
 def decl110 : Decl :=
-  (.unsupported "var declaration" "j0.go:401:1")
+  (.vars [{ names := [{ name := "q0S2", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:401" }], hasValues := true, source := "var q0S2 = [6]float64{ 3.03655848355219184498e+01, 2.69348118608049844624e+02, 8.44783757595320139444e+02, 8.82935845112488550512e+02, 2.12666388511798828631e+02, -5.31095493882666946917e+00, }", declaresTypes := false }])
 
 def decl111 : Decl :=
-  (.unsupported "not translated (goose config): qzero" "j0.go:410:1")
+  (.func {
+  name := "qzero"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "j0.go:410:6" })
 
 def decl112 : Decl :=
-  (.unsupported "not translated (goose config): J1" "j1.go:75:1")
+  (.func {
+  name := "J1"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "J1 returns the order-one Bessel function of the first kind.\n\nSpecial cases are:\n\n\tJ1(±Inf) = 0\n\tJ1(NaN) = NaN"
+  pos := "j1.go:75:6" })
 
 def decl113 : Decl :=
-  (.unsupported "not translated (goose config): Y1" "j1.go:156:1")
+  (.func {
+  name := "Y1"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Y1 returns the order-one Bessel function of the second kind.\n\nSpecial cases are:\n\n\tY1(+Inf) = 0\n\tY1(0) = -Inf\n\tY1(x < 0) = NaN\n\tY1(NaN) = NaN"
+  pos := "j1.go:156:6" })
 
 def decl114 : Decl :=
-  (.unsupported "var declaration" "j1.go:235:1")
+  (.vars [{ names := [{ name := "p1R8", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:235" }], hasValues := true, source := "var p1R8 = [6]float64{ 0.00000000000000000000e+00, 1.17187499999988647970e-01, 1.32394806593073575129e+01, 4.12051854307378562225e+02, 3.87474538913960532227e+03, 7.91447954031891731574e+03, }", declaresTypes := false }])
 
 def decl115 : Decl :=
-  (.unsupported "var declaration" "j1.go:243:1")
+  (.vars [{ names := [{ name := "p1S8", ty := (.array 5 (.basic .float64)), blankName := "_@j1.go:243" }], hasValues := true, source := "var p1S8 = [5]float64{ 1.14207370375678408436e+02, 3.65093083420853463394e+03, 3.69562060269033463555e+04, 9.76027935934950801311e+04, 3.08042720627888811578e+04, }", declaresTypes := false }])
 
 def decl116 : Decl :=
-  (.unsupported "var declaration" "j1.go:252:1")
+  (.vars [{ names := [{ name := "p1R5", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:252" }], hasValues := true, source := "var p1R5 = [6]float64{ 1.31990519556243522749e-11, 1.17187493190614097638e-01, 6.80275127868432871736e+00, 1.08308182990189109773e+02, 5.17636139533199752805e+02, 5.28715201363337541807e+02, }", declaresTypes := false }])
 
 def decl117 : Decl :=
-  (.unsupported "var declaration" "j1.go:260:1")
+  (.vars [{ names := [{ name := "p1S5", ty := (.array 5 (.basic .float64)), blankName := "_@j1.go:260" }], hasValues := true, source := "var p1S5 = [5]float64{ 5.92805987221131331921e+01, 9.91401418733614377743e+02, 5.35326695291487976647e+03, 7.84469031749551231769e+03, 1.50404688810361062679e+03, }", declaresTypes := false }])
 
 def decl118 : Decl :=
-  (.unsupported "var declaration" "j1.go:269:1")
+  (.vars [{ names := [{ name := "p1R3", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:269" }], hasValues := true, source := "var p1R3 = [6]float64{ 3.02503916137373618024e-09, 1.17186865567253592491e-01, 3.93297750033315640650e+00, 3.51194035591636932736e+01, 9.10550110750781271918e+01, 4.85590685197364919645e+01, }", declaresTypes := false }])
 
 def decl119 : Decl :=
-  (.unsupported "var declaration" "j1.go:277:1")
+  (.vars [{ names := [{ name := "p1S3", ty := (.array 5 (.basic .float64)), blankName := "_@j1.go:277" }], hasValues := true, source := "var p1S3 = [5]float64{ 3.47913095001251519989e+01, 3.36762458747825746741e+02, 1.04687139975775130551e+03, 8.90811346398256432622e+02, 1.03787932439639277504e+02, }", declaresTypes := false }])
 
 def decl120 : Decl :=
-  (.unsupported "var declaration" "j1.go:286:1")
+  (.vars [{ names := [{ name := "p1R2", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:286" }], hasValues := true, source := "var p1R2 = [6]float64{ 1.07710830106873743082e-07, 1.17176219462683348094e-01, 2.36851496667608785174e+00, 1.22426109148261232917e+01, 1.76939711271687727390e+01, 5.07352312588818499250e+00, }", declaresTypes := false }])
 
 def decl121 : Decl :=
-  (.unsupported "var declaration" "j1.go:294:1")
+  (.vars [{ names := [{ name := "p1S2", ty := (.array 5 (.basic .float64)), blankName := "_@j1.go:294" }], hasValues := true, source := "var p1S2 = [5]float64{ 2.14364859363821409488e+01, 1.25290227168402751090e+02, 2.32276469057162813669e+02, 1.17679373287147100768e+02, 8.36463893371618283368e+00, }", declaresTypes := false }])
 
 def decl122 : Decl :=
-  (.unsupported "not translated (goose config): pone" "j1.go:302:1")
+  (.func {
+  name := "pone"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "j1.go:302:6" })
 
 def decl123 : Decl :=
-  (.unsupported "var declaration" "j1.go:334:1")
+  (.vars [{ names := [{ name := "q1R8", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:334" }], hasValues := true, source := "var q1R8 = [6]float64{ 0.00000000000000000000e+00, -1.02539062499992714161e-01, -1.62717534544589987888e+01, -7.59601722513950107896e+02, -1.18498066702429587167e+04, -4.84385124285750353010e+04, }", declaresTypes := false }])
 
 def decl124 : Decl :=
-  (.unsupported "var declaration" "j1.go:342:1")
+  (.vars [{ names := [{ name := "q1S8", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:342" }], hasValues := true, source := "var q1S8 = [6]float64{ 1.61395369700722909556e+02, 7.82538599923348465381e+03, 1.33875336287249578163e+05, 7.19657723683240939863e+05, 6.66601232617776375264e+05, -2.94490264303834643215e+05, }", declaresTypes := false }])
 
 def decl125 : Decl :=
-  (.unsupported "var declaration" "j1.go:352:1")
+  (.vars [{ names := [{ name := "q1R5", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:352" }], hasValues := true, source := "var q1R5 = [6]float64{ -2.08979931141764104297e-11, -1.02539050241375426231e-01, -8.05644828123936029840e+00, -1.83669607474888380239e+02, -1.37319376065508163265e+03, -2.61244440453215656817e+03, }", declaresTypes := false }])
 
 def decl126 : Decl :=
-  (.unsupported "var declaration" "j1.go:360:1")
+  (.vars [{ names := [{ name := "q1S5", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:360" }], hasValues := true, source := "var q1S5 = [6]float64{ 8.12765501384335777857e+01, 1.99179873460485964642e+03, 1.74684851924908907677e+04, 4.98514270910352279316e+04, 2.79480751638918118260e+04, -4.71918354795128470869e+03, }", declaresTypes := false }])
 
 def decl127 : Decl :=
-  (.unsupported "var declaration" "j1.go:370:1")
+  (.vars [{ names := [{ name := "q1R3", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:370" }], hasValues := true, source := "var q1R3 = [6]float64{ -5.07831226461766561369e-09, -1.02537829820837089745e-01, -4.61011581139473403113e+00, -5.78472216562783643212e+01, -2.28244540737631695038e+02, -2.19210128478909325622e+02, }", declaresTypes := false }])
 
 def decl128 : Decl :=
-  (.unsupported "var declaration" "j1.go:378:1")
+  (.vars [{ names := [{ name := "q1S3", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:378" }], hasValues := true, source := "var q1S3 = [6]float64{ 4.76651550323729509273e+01, 6.73865112676699709482e+02, 3.38015286679526343505e+03, 5.54772909720722782367e+03, 1.90311919338810798763e+03, -1.35201191444307340817e+02, }", declaresTypes := false }])
 
 def decl129 : Decl :=
-  (.unsupported "var declaration" "j1.go:388:1")
+  (.vars [{ names := [{ name := "q1R2", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:388" }], hasValues := true, source := "var q1R2 = [6]float64{ -1.78381727510958865572e-07, -1.02517042607985553460e-01, -2.75220568278187460720e+00, -1.96636162643703720221e+01, -4.23253133372830490089e+01, -2.13719211703704061733e+01, }", declaresTypes := false }])
 
 def decl130 : Decl :=
-  (.unsupported "var declaration" "j1.go:396:1")
+  (.vars [{ names := [{ name := "q1S2", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:396" }], hasValues := true, source := "var q1S2 = [6]float64{ 2.95333629060523854548e+01, 2.52981549982190529136e+02, 7.57502834868645436472e+02, 7.39393205320467245656e+02, 1.55949003336666123687e+02, -4.95949898822628210127e+00, }", declaresTypes := false }])
 
 def decl131 : Decl :=
-  (.unsupported "not translated (goose config): qone" "j1.go:405:1")
+  (.func {
+  name := "qone"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "j1.go:405:6" })
 
 def decl132 : Decl :=
-  (.unsupported "not translated (goose config): Jn" "jn.go:54:1")
+  (.func {
+  name := "Jn"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }, { name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Jn returns the order-n Bessel function of the first kind.\n\nSpecial cases are:\n\n\tJn(n, ±Inf) = 0\n\tJn(n, NaN) = NaN"
+  pos := "jn.go:54:6" })
 
 def decl133 : Decl :=
-  (.unsupported "not translated (goose config): Yn" "jn.go:235:1")
+  (.func {
+  name := "Yn"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }, { name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Yn returns the order-n Bessel function of the second kind.\n\nSpecial cases are:\n\n\tYn(n, +Inf) = 0\n\tYn(n ≥ 0, 0) = -Inf\n\tYn(n < 0, 0) = +Inf if n is odd, -Inf if n is even\n\tYn(n, x < 0) = NaN\n\tYn(n, NaN) = NaN"
+  pos := "jn.go:235:6" })
 
 def decl134 : Decl :=
   (.func {
@@ -678,7 +1506,10 @@ def decl134 : Decl :=
 (.ifS none (.ident "haveArchLdexp" (.const "math" (.basic .untypedBool) (.bool false)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
 (.ret [(.call (.ident "archLdexp" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .float64)]), mode := .value }) [(.ident "frac" (.localVar false 30) { ty := (.basic .float64), mode := .variable }), (.ident "exp" (.localVar false 31) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
 (.ret [(.call (.ident "ldexp" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .float64)]), mode := .value }) [(.ident "frac" (.localVar false 30) { ty := (.basic .float64), mode := .variable }), (.ident "exp" (.localVar false 31) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "ldexp.go:15:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Ldexp is the inverse of [Frexp].\nIt returns frac × 2**exp.\n\nSpecial cases are:\n\n\tLdexp(±0, exp) = ±0\n\tLdexp(±Inf, exp) = ±Inf\n\tLdexp(NaN, exp) = NaN"
+  pos := "ldexp.go:15:6" })
 
 def decl135 : Decl :=
   (.func {
@@ -710,34 +1541,61 @@ def decl135 : Decl :=
 (.assignOp .andNot (.ident "x" (.localVar false 35) { ty := (.basic .uint64), mode := .variable }) (.binary .shl (.ident "mask" (.const "math" (.basic .untypedInt) (.int (2047))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2047)) }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) true true { ty := (.basic .uint64), mode := .constant, val := some (.int (9218868437227405312)) }) true true),
 (.assignOp .or (.ident "x" (.localVar false 35) { ty := (.basic .uint64), mode := .variable }) (.binary .shl (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.binary .add (.ident "exp" (.localVar false 34) { ty := (.basic .int), mode := .variable }) (.ident "bias" (.const "math" (.basic .untypedInt) (.int (1023))) { ty := (.basic .int), mode := .constant, val := some (.int (1023)) }) true true { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value }) (.ident "shift" (.const "math" (.basic .untypedInt) (.int (52))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) false true { ty := (.basic .uint64), mode := .value }) true true),
 (.ret [(.binary .mul (.ident "m" (.localVar false 36) { ty := (.basic .float64), mode := .variable }) (.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 35) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value }) true true { ty := (.basic .float64), mode := .value })])])
-  pos := "ldexp.go:22:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "ldexp.go:22:6" })
 
 def decl136 : Decl :=
-  (.unsupported "var declaration" "lgamma.go:91:1")
+  (.vars [{ names := [{ name := "_lgamA", ty := (.array 12 (.basic .float64)), blankName := "_@lgamma.go:91" }], hasValues := true, source := "var _lgamA = [...]float64{ 7.72156649015328655494e-02, 3.22467033424113591611e-01, 6.73523010531292681824e-02, 2.05808084325167332806e-02, 7.38555086081402883957e-03, 2.89051383673415629091e-03, 1.19270763183362067845e-03, 5.10069792153511336608e-04, 2.20862790713908385557e-04, 1.08011567247583939954e-04, 2.52144565451257326939e-05, 4.48640949618915160150e-05, }", declaresTypes := false }])
 
 def decl137 : Decl :=
-  (.unsupported "var declaration" "lgamma.go:105:1")
+  (.vars [{ names := [{ name := "_lgamR", ty := (.array 7 (.basic .float64)), blankName := "_@lgamma.go:105" }], hasValues := true, source := "var _lgamR = [...]float64{ 1.0, 1.39200533467621045958e+00, 7.21935547567138069525e-01, 1.71933865632803078993e-01, 1.86459191715652901344e-02, 7.77942496381893596434e-04, 7.32668430744625636189e-06, }", declaresTypes := false }])
 
 def decl138 : Decl :=
-  (.unsupported "var declaration" "lgamma.go:114:1")
+  (.vars [{ names := [{ name := "_lgamS", ty := (.array 7 (.basic .float64)), blankName := "_@lgamma.go:114" }], hasValues := true, source := "var _lgamS = [...]float64{ -7.72156649015328655494e-02, 2.14982415960608852501e-01, 3.25778796408930981787e-01, 1.46350472652464452805e-01, 2.66422703033638609560e-02, 1.84028451407337715652e-03, 3.19475326584100867617e-05, }", declaresTypes := false }])
 
 def decl139 : Decl :=
-  (.unsupported "var declaration" "lgamma.go:123:1")
+  (.vars [{ names := [{ name := "_lgamT", ty := (.array 15 (.basic .float64)), blankName := "_@lgamma.go:123" }], hasValues := true, source := "var _lgamT = [...]float64{ 4.83836122723810047042e-01, -1.47587722994593911752e-01, 6.46249402391333854778e-02, -3.27885410759859649565e-02, 1.79706750811820387126e-02, -1.03142241298341437450e-02, 6.10053870246291332635e-03, -3.68452016781138256760e-03, 2.25964780900612472250e-03, -1.40346469989232843813e-03, 8.81081882437654011382e-04, -5.38595305356740546715e-04, 3.15632070903625950361e-04, -3.12754168375120860518e-04, 3.35529192635519073543e-04, }", declaresTypes := false }])
 
 def decl140 : Decl :=
-  (.unsupported "var declaration" "lgamma.go:140:1")
+  (.vars [{ names := [{ name := "_lgamU", ty := (.array 6 (.basic .float64)), blankName := "_@lgamma.go:140" }], hasValues := true, source := "var _lgamU = [...]float64{ -7.72156649015328655494e-02, 6.32827064025093366517e-01, 1.45492250137234768737e+00, 9.77717527963372745603e-01, 2.28963728064692451092e-01, 1.33810918536787660377e-02, }", declaresTypes := false }])
 
 def decl141 : Decl :=
-  (.unsupported "var declaration" "lgamma.go:148:1")
+  (.vars [{ names := [{ name := "_lgamV", ty := (.array 6 (.basic .float64)), blankName := "_@lgamma.go:148" }], hasValues := true, source := "var _lgamV = [...]float64{ 1.0, 2.45597793713041134822e+00, 2.12848976379893395361e+00, 7.69285150456672783825e-01, 1.04222645593369134254e-01, 3.21709242282423911810e-03, }", declaresTypes := false }])
 
 def decl142 : Decl :=
-  (.unsupported "var declaration" "lgamma.go:156:1")
+  (.vars [{ names := [{ name := "_lgamW", ty := (.array 7 (.basic .float64)), blankName := "_@lgamma.go:156" }], hasValues := true, source := "var _lgamW = [...]float64{ 4.18938533204672725052e-01, 8.33333333333329678849e-02, -2.77777777728775536470e-03, 7.93650558643019558500e-04, -5.95187557450339963135e-04, 8.36339918996282139126e-04, -1.63092934096575273989e-03, }", declaresTypes := false }])
 
 def decl143 : Decl :=
-  (.unsupported "not translated (goose config): Lgamma" "lgamma.go:175:1")
+  (.func {
+  name := "Lgamma"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "lgamma", ty := (.basic .float64) }, { name := "sign", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Lgamma returns the natural logarithm and sign (-1 or +1) of [Gamma](x).\n\nSpecial cases are:\n\n\tLgamma(+Inf) = +Inf\n\tLgamma(0) = +Inf\n\tLgamma(-integer) = +Inf\n\tLgamma(-Inf) = -Inf\n\tLgamma(NaN) = NaN"
+  pos := "lgamma.go:175:6" })
 
 def decl144 : Decl :=
-  (.unsupported "not translated (goose config): sinPi" "lgamma.go:325:1")
+  (.func {
+  name := "sinPi"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "sinPi(x) is a helper function for negative x"
+  pos := "lgamma.go:325:6" })
 
 def decl145 : Decl :=
   (.func {
@@ -752,31 +1610,118 @@ def decl145 : Decl :=
 (.ifS none (.ident "haveArchLog" (.const "math" (.basic .untypedBool) (.bool true)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) }) [
 (.ret [(.call (.ident "archLog" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 37) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
 (.ret [(.call (.ident "log" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 37) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "log.go:81:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Log returns the natural logarithm of x.\n\nSpecial cases are:\n\n\tLog(+Inf) = +Inf\n\tLog(0) = -Inf\n\tLog(x < 0) = NaN\n\tLog(NaN) = NaN"
+  pos := "log.go:81:6" })
 
 def decl146 : Decl :=
-  (.unsupported "not translated (goose config): log" "log.go:88:1")
+  (.func {
+  name := "log"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "log.go:88:6" })
 
 def decl147 : Decl :=
-  (.unsupported "not translated (goose config): Log10" "log10.go:9:1")
+  (.func {
+  name := "Log10"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Log10 returns the decimal logarithm of x.\nThe special cases are the same as for [Log]."
+  pos := "log10.go:9:6" })
 
 def decl148 : Decl :=
-  (.unsupported "not translated (goose config): log10" "log10.go:16:1")
+  (.func {
+  name := "log10"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "log10.go:16:6" })
 
 def decl149 : Decl :=
-  (.unsupported "not translated (goose config): Log2" "log10.go:22:1")
+  (.func {
+  name := "Log2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Log2 returns the binary logarithm of x.\nThe special cases are the same as for [Log]."
+  pos := "log10.go:22:6" })
 
 def decl150 : Decl :=
-  (.unsupported "not translated (goose config): log2" "log10.go:29:1")
+  (.func {
+  name := "log2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "log10.go:29:6" })
 
 def decl151 : Decl :=
-  (.unsupported "not translated (goose config): Log1p" "log1p.go:96:1")
+  (.func {
+  name := "Log1p"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Log1p returns the natural logarithm of 1 plus its argument x.\nIt is more accurate than [Log](1 + x) when x is near zero.\n\nSpecial cases are:\n\n\tLog1p(+Inf) = +Inf\n\tLog1p(±0) = ±0\n\tLog1p(-1) = -Inf\n\tLog1p(x < -1) = NaN\n\tLog1p(NaN) = NaN"
+  pos := "log1p.go:96:6" })
 
 def decl152 : Decl :=
-  (.unsupported "not translated (goose config): log1p" "log1p.go:103:1")
+  (.func {
+  name := "log1p"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "log1p.go:103:6" })
 
 def decl153 : Decl :=
-  (.unsupported "const declaration" "log_asm.go:9:1")
+  (.consts [{ names := [{ name := "haveArchLog", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool true) } }], comment := "" }])
 
 def decl154 : Decl :=
   (.func {
@@ -789,22 +1734,85 @@ def decl154 : Decl :=
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "arch.go:57:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: archLog (log_amd64.s) is Log on amd64, as archExp for exp: the model\nreturns some float64."
+  pos := "arch.go:57:6" })
 
 def decl155 : Decl :=
-  (.unsupported "not translated (goose config): Logb" "logb.go:14:1")
+  (.func {
+  name := "Logb"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Logb returns the binary exponent of x.\n\nSpecial cases are:\n\n\tLogb(±Inf) = +Inf\n\tLogb(0) = -Inf\n\tLogb(NaN) = NaN"
+  pos := "logb.go:14:6" })
 
 def decl156 : Decl :=
-  (.unsupported "not translated (goose config): Ilogb" "logb.go:34:1")
+  (.func {
+  name := "Ilogb"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Ilogb returns the binary exponent of x as an integer.\n\nSpecial cases are:\n\n\tIlogb(±Inf) = MaxInt32\n\tIlogb(0) = MinInt32\n\tIlogb(NaN) = MaxInt32"
+  pos := "logb.go:34:6" })
 
 def decl157 : Decl :=
-  (.unsupported "not translated (goose config): ilogb" "logb.go:49:1")
+  (.func {
+  name := "ilogb"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ilogb returns the binary exponent of x. It assumes x is finite and\nnon-zero."
+  pos := "logb.go:49:6" })
 
 def decl158 : Decl :=
-  (.unsupported "not translated (goose config): Mod" "mod.go:22:1")
+  (.func {
+  name := "Mod"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Mod returns the floating-point remainder of x/y.\nThe magnitude of the result is less than y and its\nsign agrees with that of x.\n\nSpecial cases are:\n\n\tMod(±Inf, y) = NaN\n\tMod(NaN, y) = NaN\n\tMod(x, 0) = NaN\n\tMod(x, ±Inf) = x\n\tMod(x, NaN) = NaN"
+  pos := "mod.go:22:6" })
 
 def decl159 : Decl :=
-  (.unsupported "not translated (goose config): mod" "mod.go:29:1")
+  (.func {
+  name := "mod"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "mod.go:29:6" })
 
 def decl160 : Decl :=
   (.func {
@@ -819,13 +1827,40 @@ def decl160 : Decl :=
 (.assign [(.ident "integer" (.localVar false 38) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Trunc" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "f" (.localVar false 39) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })]),
 (.assign [(.ident "fractional" (.localVar false 40) { ty := (.basic .float64), mode := .variable })] [(.call (.ident "Copysign" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.binary .sub (.ident "f" (.localVar false 39) { ty := (.basic .float64), mode := .variable }) (.ident "integer" (.localVar false 38) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .float64), mode := .value }), (.ident "f" (.localVar false 39) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })]),
 (.ret [])])
-  pos := "modf.go:14:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Modf returns integer and fractional floating-point numbers\nthat sum to f. Both values have the same sign as f.\n\nSpecial cases are:\n\n\tModf(±Inf) = ±Inf, NaN\n\tModf(NaN) = NaN, NaN"
+  pos := "modf.go:14:6" })
 
 def decl161 : Decl :=
-  (.unsupported "not translated (goose config): Nextafter32" "nextafter.go:14:1")
+  (.func {
+  name := "Nextafter32"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float32) }, { name := "y", ty := (.basic .float32) }]
+  variadic := false
+  results := [{ name := "r", ty := (.basic .float32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Nextafter32 returns the next representable float32 value after x towards y.\n\nSpecial cases are:\n\n\tNextafter32(x, x)   = x\n\tNextafter32(NaN, y) = NaN\n\tNextafter32(x, NaN) = NaN"
+  pos := "nextafter.go:14:6" })
 
 def decl162 : Decl :=
-  (.unsupported "not translated (goose config): Nextafter" "nextafter.go:37:1")
+  (.func {
+  name := "Nextafter"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "r", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Nextafter returns the next representable float64 value after x towards y.\n\nSpecial cases are:\n\n\tNextafter(x, x)   = x\n\tNextafter(NaN, y) = NaN\n\tNextafter(x, NaN) = NaN"
+  pos := "nextafter.go:37:6" })
 
 def decl163 : Decl :=
   (.func {
@@ -841,7 +1876,10 @@ def decl163 : Decl :=
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none),
 (.define [(.ident "xi" (.localVar true 42) { ty := (.basic .float64), mode := .novalue }), (.ident "xf" (.localVar true 43) { ty := (.basic .float64), mode := .novalue })] [(.call (.ident "Modf" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64), (.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 41) { ty := (.basic .float64), mode := .variable })] false { ty := (.tuple [(.basic .float64), (.basic .float64)]), mode := .value })]),
 (.ret [(.binary .land (.binary .eql (.ident "xf" (.localVar false 43) { ty := (.basic .float64), mode := .variable }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) }) true true { ty := (.basic .bool), mode := .value }) (.binary .eql (.binary .and (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "xi" (.localVar false 42) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "pow.go:7:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "pow.go:7:6" })
 
 def decl164 : Decl :=
   (.func {
@@ -856,7 +1894,10 @@ def decl164 : Decl :=
 (.ifS none (.ident "haveArchPow" (.const "math" (.basic .untypedBool) (.bool false)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
 (.ret [(.call (.ident "archPow" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 44) { ty := (.basic .float64), mode := .variable }), (.ident "y" (.localVar false 45) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])] none),
 (.ret [(.call (.ident "pow" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 44) { ty := (.basic .float64), mode := .variable }), (.ident "y" (.localVar false 45) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "pow.go:48:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Pow returns x**y, the base-x exponential of y.\n\nSpecial cases are (in order):\n\n\tPow(x, ±0) = 1 for any x\n\tPow(1, y) = 1 for any y\n\tPow(x, 1) = x for any x\n\tPow(NaN, y) = NaN\n\tPow(x, NaN) = NaN\n\tPow(±0, y) = ±Inf for y an odd integer < 0\n\tPow(±0, -Inf) = +Inf\n\tPow(±0, +Inf) = +0\n\tPow(±0, y) = +Inf for finite y < 0 and not an odd integer\n\tPow(±0, y) = ±0 for y an odd integer > 0\n\tPow(±0, y) = +0 for finite y > 0 and not an odd integer\n\tPow(-1, ±Inf) = 1\n\tPow(x, +Inf) = +Inf for |x| > 1\n\tPow(x, -Inf) = +0 for |x| > 1\n\tPow(x, +Inf) = +0 for |x| < 1\n\tPow(x, -Inf) = +Inf for |x| < 1\n\tPow(+Inf, y) = +Inf for y > 0\n\tPow(+Inf, y) = +0 for y < 0\n\tPow(-Inf, y) = Pow(-0, -y)\n\tPow(x, y) = NaN for finite x < 0 and finite non-integer y"
+  pos := "pow.go:48:6" })
 
 def decl165 : Decl :=
   (.func {
@@ -922,25 +1963,64 @@ def decl165 : Decl :=
 (.assign [(.ident "a1" (.localVar false 50) { ty := (.basic .float64), mode := .variable })] [(.binary .quo (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }) (.ident "a1" (.localVar false 50) { ty := (.basic .float64), mode := .variable }) true true { ty := (.basic .float64), mode := .value })]),
 (.assign [(.ident "ae" (.localVar false 51) { ty := (.basic .int), mode := .variable })] [(.unary .neg (.ident "ae" (.localVar false 51) { ty := (.basic .int), mode := .variable }) { ty := (.basic .int), mode := .value })])] none),
 (.ret [(.call (.ident "Ldexp" (.func "math" []) { ty := (.func [(.basic .float64), (.basic .int)] false [(.basic .float64)]), mode := .value }) [(.ident "a1" (.localVar false 50) { ty := (.basic .float64), mode := .variable }), (.ident "ae" (.localVar false 51) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "pow.go:55:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "pow.go:55:6" })
 
 def decl166 : Decl :=
-  (.unsupported "var declaration" "pow10.go:8:1")
+  (.vars [{ names := [{ name := "pow10tab", ty := (.array 32 (.basic .float64)), blankName := "_@pow10.go:8" }], hasValues := true, source := "var pow10tab = [...]float64{ 1e00, 1e01, 1e02, 1e03, 1e04, 1e05, 1e06, 1e07, 1e08, 1e09, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15, 1e16, 1e17, 1e18, 1e19, 1e20, 1e21, 1e22, 1e23, 1e24, 1e25, 1e26, 1e27, 1e28, 1e29, 1e30, 1e31, }", declaresTypes := false }])
 
 def decl167 : Decl :=
-  (.unsupported "var declaration" "pow10.go:16:1")
+  (.vars [{ names := [{ name := "pow10postab32", ty := (.array 10 (.basic .float64)), blankName := "_@pow10.go:16" }], hasValues := true, source := "var pow10postab32 = [...]float64{ 1e00, 1e32, 1e64, 1e96, 1e128, 1e160, 1e192, 1e224, 1e256, 1e288, }", declaresTypes := false }])
 
 def decl168 : Decl :=
-  (.unsupported "var declaration" "pow10.go:21:1")
+  (.vars [{ names := [{ name := "pow10negtab32", ty := (.array 11 (.basic .float64)), blankName := "_@pow10.go:21" }], hasValues := true, source := "var pow10negtab32 = [...]float64{ 1e-00, 1e-32, 1e-64, 1e-96, 1e-128, 1e-160, 1e-192, 1e-224, 1e-256, 1e-288, 1e-320, }", declaresTypes := false }])
 
 def decl169 : Decl :=
-  (.unsupported "not translated (goose config): Pow10" "pow10.go:31:1")
+  (.func {
+  name := "Pow10"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Pow10 returns 10**n, the base-10 exponential of n.\n\nSpecial cases are:\n\n\tPow10(n) =    0 for n < -323\n\tPow10(n) = +Inf for n > 308"
+  pos := "pow10.go:31:6" })
 
 def decl170 : Decl :=
-  (.unsupported "not translated (goose config): Remainder" "remainder.go:38:1")
+  (.func {
+  name := "Remainder"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Remainder returns the IEEE 754 floating-point remainder of x/y.\n\nSpecial cases are:\n\n\tRemainder(±Inf, y) = NaN\n\tRemainder(NaN, y) = NaN\n\tRemainder(x, 0) = NaN\n\tRemainder(x, ±Inf) = x\n\tRemainder(x, NaN) = NaN"
+  pos := "remainder.go:38:6" })
 
 def decl171 : Decl :=
-  (.unsupported "not translated (goose config): remainder" "remainder.go:45:1")
+  (.func {
+  name := "remainder"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "remainder.go:45:6" })
 
 def decl172 : Decl :=
   (.func {
@@ -953,40 +2033,151 @@ def decl172 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .lss (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.call (.ident "Float64bits" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .uint64)]), mode := .value }) [(.ident "x" (.localVar false 55) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "signbit.go:8:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Signbit reports whether x is negative or negative zero."
+  pos := "signbit.go:8:6" })
 
 def decl173 : Decl :=
-  (.unsupported "var declaration" "sin.go:93:1")
+  (.vars [{ names := [{ name := "_sin", ty := (.array 6 (.basic .float64)), blankName := "_@sin.go:93" }], hasValues := true, source := "var _sin = [...]float64{ 1.58962301576546568060e-10, -2.50507477628578072866e-8, 2.75573136213857245213e-6, -1.98412698295895385996e-4, 8.33333333332211858878e-3, -1.66666666666666307295e-1, }", declaresTypes := false }])
 
 def decl174 : Decl :=
-  (.unsupported "var declaration" "sin.go:103:1")
+  (.vars [{ names := [{ name := "_cos", ty := (.array 6 (.basic .float64)), blankName := "_@sin.go:103" }], hasValues := true, source := "var _cos = [...]float64{ -1.13585365213876817300e-11, 2.08757008419747316778e-9, -2.75573141792967388112e-7, 2.48015872888517045348e-5, -1.38888888888730564116e-3, 4.16666666666665929218e-2, }", declaresTypes := false }])
 
 def decl175 : Decl :=
-  (.unsupported "not translated (goose config): Cos" "sin.go:118:1")
+  (.func {
+  name := "Cos"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Cos returns the cosine of the radian argument x.\n\nSpecial cases are:\n\n\tCos(±Inf) = NaN\n\tCos(NaN) = NaN"
+  pos := "sin.go:118:6" })
 
 def decl176 : Decl :=
-  (.unsupported "not translated (goose config): cos" "sin.go:125:1")
+  (.func {
+  name := "cos"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sin.go:125:6" })
 
 def decl177 : Decl :=
-  (.unsupported "not translated (goose config): Sin" "sin.go:185:1")
+  (.func {
+  name := "Sin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sin returns the sine of the radian argument x.\n\nSpecial cases are:\n\n\tSin(±0) = ±0\n\tSin(±Inf) = NaN\n\tSin(NaN) = NaN"
+  pos := "sin.go:185:6" })
 
 def decl178 : Decl :=
-  (.unsupported "not translated (goose config): sin" "sin.go:192:1")
+  (.func {
+  name := "sin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sin.go:192:6" })
 
 def decl179 : Decl :=
-  (.unsupported "not translated (goose config): Sincos" "sincos.go:16:1")
+  (.func {
+  name := "Sincos"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "sin", ty := (.basic .float64) }, { name := "cos", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sincos returns Sin(x), Cos(x).\n\nSpecial cases are:\n\n\tSincos(±0) = ±0, 1\n\tSincos(±Inf) = NaN, NaN\n\tSincos(NaN) = NaN, NaN"
+  pos := "sincos.go:16:6" })
 
 def decl180 : Decl :=
-  (.unsupported "not translated (goose config): Sinh" "sinh.go:26:1")
+  (.func {
+  name := "Sinh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sinh returns the hyperbolic sine of x.\n\nSpecial cases are:\n\n\tSinh(±0) = ±0\n\tSinh(±Inf) = ±Inf\n\tSinh(NaN) = NaN"
+  pos := "sinh.go:26:6" })
 
 def decl181 : Decl :=
-  (.unsupported "not translated (goose config): sinh" "sinh.go:33:1")
+  (.func {
+  name := "sinh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sinh.go:33:6" })
 
 def decl182 : Decl :=
-  (.unsupported "not translated (goose config): Cosh" "sinh.go:79:1")
+  (.func {
+  name := "Cosh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Cosh returns the hyperbolic cosine of x.\n\nSpecial cases are:\n\n\tCosh(±0) = 1\n\tCosh(±Inf) = +Inf\n\tCosh(NaN) = NaN"
+  pos := "sinh.go:79:6" })
 
 def decl183 : Decl :=
-  (.unsupported "not translated (goose config): cosh" "sinh.go:86:1")
+  (.func {
+  name := "cosh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sinh.go:86:6" })
 
 def decl184 : Decl :=
   (.func {
@@ -999,199 +2190,598 @@ def decl184 : Decl :=
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ret [(.call (.ident "sqrt" (.func "math" []) { ty := (.func [(.basic .float64)] false [(.basic .float64)]), mode := .value }) [(.ident "x" (.localVar false 56) { ty := (.basic .float64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "sqrt.go:93:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Sqrt returns the square root of x.\n\nSpecial cases are:\n\n\tSqrt(+Inf) = +Inf\n\tSqrt(±0) = ±0\n\tSqrt(x < 0) = NaN\n\tSqrt(NaN) = NaN"
+  pos := "sqrt.go:93:6" })
 
 def decl185 : Decl :=
-  (.unsupported "not translated (goose config): sqrt" "sqrt.go:100:1")
+  (.func {
+  name := "sqrt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sqrt.go:100:6" })
 
 def decl186 : Decl :=
-  (.unsupported "const declaration" "stubs.go:12:1")
+  (.consts [{ names := [{ name := "haveArchAcos", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl187 : Decl :=
-  (.unsupported "not translated (goose config): archAcos" "stubs.go:14:1")
+  (.func {
+  name := "archAcos"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:14:6" })
 
 def decl188 : Decl :=
-  (.unsupported "const declaration" "stubs.go:18:1")
+  (.consts [{ names := [{ name := "haveArchAcosh", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl189 : Decl :=
-  (.unsupported "not translated (goose config): archAcosh" "stubs.go:20:1")
+  (.func {
+  name := "archAcosh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:20:6" })
 
 def decl190 : Decl :=
-  (.unsupported "const declaration" "stubs.go:24:1")
+  (.consts [{ names := [{ name := "haveArchAsin", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl191 : Decl :=
-  (.unsupported "not translated (goose config): archAsin" "stubs.go:26:1")
+  (.func {
+  name := "archAsin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:26:6" })
 
 def decl192 : Decl :=
-  (.unsupported "const declaration" "stubs.go:30:1")
+  (.consts [{ names := [{ name := "haveArchAsinh", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl193 : Decl :=
-  (.unsupported "not translated (goose config): archAsinh" "stubs.go:32:1")
+  (.func {
+  name := "archAsinh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:32:6" })
 
 def decl194 : Decl :=
-  (.unsupported "const declaration" "stubs.go:36:1")
+  (.consts [{ names := [{ name := "haveArchAtan", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl195 : Decl :=
-  (.unsupported "not translated (goose config): archAtan" "stubs.go:38:1")
+  (.func {
+  name := "archAtan"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:38:6" })
 
 def decl196 : Decl :=
-  (.unsupported "const declaration" "stubs.go:42:1")
+  (.consts [{ names := [{ name := "haveArchAtan2", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl197 : Decl :=
-  (.unsupported "not translated (goose config): archAtan2" "stubs.go:44:1")
+  (.func {
+  name := "archAtan2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "y", ty := (.basic .float64) }, { name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:44:6" })
 
 def decl198 : Decl :=
-  (.unsupported "const declaration" "stubs.go:48:1")
+  (.consts [{ names := [{ name := "haveArchAtanh", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl199 : Decl :=
-  (.unsupported "not translated (goose config): archAtanh" "stubs.go:50:1")
+  (.func {
+  name := "archAtanh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:50:6" })
 
 def decl200 : Decl :=
-  (.unsupported "const declaration" "stubs.go:54:1")
+  (.consts [{ names := [{ name := "haveArchCbrt", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl201 : Decl :=
-  (.unsupported "not translated (goose config): archCbrt" "stubs.go:56:1")
+  (.func {
+  name := "archCbrt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:56:6" })
 
 def decl202 : Decl :=
-  (.unsupported "const declaration" "stubs.go:60:1")
+  (.consts [{ names := [{ name := "haveArchCos", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl203 : Decl :=
-  (.unsupported "not translated (goose config): archCos" "stubs.go:62:1")
+  (.func {
+  name := "archCos"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:62:6" })
 
 def decl204 : Decl :=
-  (.unsupported "const declaration" "stubs.go:66:1")
+  (.consts [{ names := [{ name := "haveArchCosh", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl205 : Decl :=
-  (.unsupported "not translated (goose config): archCosh" "stubs.go:68:1")
+  (.func {
+  name := "archCosh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:68:6" })
 
 def decl206 : Decl :=
-  (.unsupported "const declaration" "stubs.go:72:1")
+  (.consts [{ names := [{ name := "haveArchErf", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl207 : Decl :=
-  (.unsupported "not translated (goose config): archErf" "stubs.go:74:1")
+  (.func {
+  name := "archErf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:74:6" })
 
 def decl208 : Decl :=
-  (.unsupported "const declaration" "stubs.go:78:1")
+  (.consts [{ names := [{ name := "haveArchErfc", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl209 : Decl :=
-  (.unsupported "not translated (goose config): archErfc" "stubs.go:80:1")
+  (.func {
+  name := "archErfc"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:80:6" })
 
 def decl210 : Decl :=
-  (.unsupported "const declaration" "stubs.go:84:1")
+  (.consts [{ names := [{ name := "haveArchExpm1", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl211 : Decl :=
-  (.unsupported "not translated (goose config): archExpm1" "stubs.go:86:1")
+  (.func {
+  name := "archExpm1"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:86:6" })
 
 def decl212 : Decl :=
-  (.unsupported "const declaration" "stubs.go:90:1")
+  (.consts [{ names := [{ name := "haveArchFrexp", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl213 : Decl :=
-  (.unsupported "not translated (goose config): archFrexp" "stubs.go:92:1")
+  (.func {
+  name := "archFrexp"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }, { name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:92:6" })
 
 def decl214 : Decl :=
-  (.unsupported "const declaration" "stubs.go:96:1")
+  (.consts [{ names := [{ name := "haveArchLdexp", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl215 : Decl :=
-  (.unsupported "not translated (goose config): archLdexp" "stubs.go:98:1")
+  (.func {
+  name := "archLdexp"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "frac", ty := (.basic .float64) }, { name := "exp", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:98:6" })
 
 def decl216 : Decl :=
-  (.unsupported "const declaration" "stubs.go:102:1")
+  (.consts [{ names := [{ name := "haveArchLog10", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl217 : Decl :=
-  (.unsupported "not translated (goose config): archLog10" "stubs.go:104:1")
+  (.func {
+  name := "archLog10"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:104:6" })
 
 def decl218 : Decl :=
-  (.unsupported "const declaration" "stubs.go:108:1")
+  (.consts [{ names := [{ name := "haveArchLog2", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl219 : Decl :=
-  (.unsupported "not translated (goose config): archLog2" "stubs.go:110:1")
+  (.func {
+  name := "archLog2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:110:6" })
 
 def decl220 : Decl :=
-  (.unsupported "const declaration" "stubs.go:114:1")
+  (.consts [{ names := [{ name := "haveArchLog1p", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl221 : Decl :=
-  (.unsupported "not translated (goose config): archLog1p" "stubs.go:116:1")
+  (.func {
+  name := "archLog1p"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:116:6" })
 
 def decl222 : Decl :=
-  (.unsupported "const declaration" "stubs.go:120:1")
+  (.consts [{ names := [{ name := "haveArchMod", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl223 : Decl :=
-  (.unsupported "not translated (goose config): archMod" "stubs.go:122:1")
+  (.func {
+  name := "archMod"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:122:6" })
 
 def decl224 : Decl :=
-  (.unsupported "const declaration" "stubs.go:126:1")
+  (.consts [{ names := [{ name := "haveArchPow", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl225 : Decl :=
-  (.unsupported "not translated (goose config): archPow" "stubs.go:128:1")
+  (.func {
+  name := "archPow"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:128:6" })
 
 def decl226 : Decl :=
-  (.unsupported "const declaration" "stubs.go:132:1")
+  (.consts [{ names := [{ name := "haveArchRemainder", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl227 : Decl :=
-  (.unsupported "not translated (goose config): archRemainder" "stubs.go:134:1")
+  (.func {
+  name := "archRemainder"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }, { name := "y", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:134:6" })
 
 def decl228 : Decl :=
-  (.unsupported "const declaration" "stubs.go:138:1")
+  (.consts [{ names := [{ name := "haveArchSin", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl229 : Decl :=
-  (.unsupported "not translated (goose config): archSin" "stubs.go:140:1")
+  (.func {
+  name := "archSin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:140:6" })
 
 def decl230 : Decl :=
-  (.unsupported "const declaration" "stubs.go:144:1")
+  (.consts [{ names := [{ name := "haveArchSinh", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl231 : Decl :=
-  (.unsupported "not translated (goose config): archSinh" "stubs.go:146:1")
+  (.func {
+  name := "archSinh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:146:6" })
 
 def decl232 : Decl :=
-  (.unsupported "const declaration" "stubs.go:150:1")
+  (.consts [{ names := [{ name := "haveArchTan", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl233 : Decl :=
-  (.unsupported "not translated (goose config): archTan" "stubs.go:152:1")
+  (.func {
+  name := "archTan"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:152:6" })
 
 def decl234 : Decl :=
-  (.unsupported "const declaration" "stubs.go:156:1")
+  (.consts [{ names := [{ name := "haveArchTanh", info := { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) } }], comment := "" }])
 
 def decl235 : Decl :=
-  (.unsupported "not translated (goose config): archTanh" "stubs.go:158:1")
+  (.func {
+  name := "archTanh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "stubs.go:158:6" })
 
 def decl236 : Decl :=
-  (.unsupported "var declaration" "tan.go:63:1")
+  (.vars [{ names := [{ name := "_tanP", ty := (.array 3 (.basic .float64)), blankName := "_@tan.go:63" }], hasValues := true, source := "var _tanP = [...]float64{ -1.30936939181383777646e4, 1.15351664838587416140e6, -1.79565251976484877988e7, }", declaresTypes := false }])
 
 def decl237 : Decl :=
-  (.unsupported "var declaration" "tan.go:68:1")
+  (.vars [{ names := [{ name := "_tanQ", ty := (.array 5 (.basic .float64)), blankName := "_@tan.go:68" }], hasValues := true, source := "var _tanQ = [...]float64{ 1.00000000000000000000e0, 1.36812963470692954678e4, -1.32089234440210967447e6, 2.50083801823357915839e7, -5.38695755929454629881e7, }", declaresTypes := false }])
 
 def decl238 : Decl :=
-  (.unsupported "not translated (goose config): Tan" "tan.go:83:1")
+  (.func {
+  name := "Tan"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Tan returns the tangent of the radian argument x.\n\nSpecial cases are:\n\n\tTan(±0) = ±0\n\tTan(±Inf) = NaN\n\tTan(NaN) = NaN"
+  pos := "tan.go:83:6" })
 
 def decl239 : Decl :=
-  (.unsupported "not translated (goose config): tan" "tan.go:90:1")
+  (.func {
+  name := "tan"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "tan.go:90:6" })
 
 def decl240 : Decl :=
-  (.unsupported "var declaration" "tanh.go:57:1")
+  (.vars [{ names := [{ name := "tanhP", ty := (.array 3 (.basic .float64)), blankName := "_@tanh.go:57" }], hasValues := true, source := "var tanhP = [...]float64{ -9.64399179425052238628e-1, -9.92877231001918586564e1, -1.61468768441708447952e3, }", declaresTypes := false }])
 
 def decl241 : Decl :=
-  (.unsupported "var declaration" "tanh.go:62:1")
+  (.vars [{ names := [{ name := "tanhQ", ty := (.array 3 (.basic .float64)), blankName := "_@tanh.go:62" }], hasValues := true, source := "var tanhQ = [...]float64{ 1.12811678491632931402e2, 2.23548839060100448583e3, 4.84406305325125486048e3, }", declaresTypes := false }])
 
 def decl242 : Decl :=
-  (.unsupported "not translated (goose config): Tanh" "tanh.go:75:1")
+  (.func {
+  name := "Tanh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Tanh returns the hyperbolic tangent of x.\n\nSpecial cases are:\n\n\tTanh(±0) = ±0\n\tTanh(±Inf) = ±1\n\tTanh(NaN) = NaN"
+  pos := "tanh.go:75:6" })
 
 def decl243 : Decl :=
-  (.unsupported "not translated (goose config): tanh" "tanh.go:82:1")
+  (.func {
+  name := "tanh"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "tanh.go:82:6" })
 
 def decl244 : Decl :=
-  (.unsupported "const declaration" "trig_reduce.go:22:1")
+  (.consts [{ names := [{ name := "reduceThreshold", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (536870912)) } }], comment := "" }])
 
 def decl245 : Decl :=
-  (.unsupported "not translated (goose config): trigReduce" "trig_reduce.go:31:1")
+  (.func {
+  name := "trigReduce"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "j", ty := (.basic .uint64) }, { name := "z", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "trigReduce implements Payne-Hanek range reduction by Pi/4\nfor x > 0. It returns the integer part mod 8 (j) and\nthe fractional part (z) of x / (Pi/4).\nThe implementation is based on:\n\"ARGUMENT REDUCTION FOR HUGE ARGUMENTS: Good to the Last Bit\"\nK. C. Ng et al, March 24, 1992\nThe simulated multi-precision calculation of x*B uses 64-bit integer arithmetic."
+  pos := "trig_reduce.go:31:6" })
 
 def decl246 : Decl :=
-  (.unsupported "var declaration" "trig_reduce.go:81:1")
+  (.vars [{ names := [{ name := "mPi4", ty := (.array 20 (.basic .uint64)), blankName := "_@trig_reduce.go:81" }], hasValues := true, source := "var mPi4 = [...]uint64{ 0x0000000000000001, 0x45f306dc9c882a53, 0xf84eafa3ea69bb81, 0xb6c52b3278872083, 0xfca2c757bd778ac3, 0x6e48dc74849ba5c0, 0x0c925dd413a32439, 0xfc3bd63962534e7d, 0xd1046bea5d768909, 0xd338e04d68befc82, 0x7323ac7306a673e9, 0x3908bf177bf25076, 0x3ff12fffbc0b301f, 0xde5e2316b414da3e, 0xda6cfd9e4f96136e, 0x9e8c7ecd3cbfd45a, 0xea4f758fd7cbe2f6, 0x7a0e73ef14a525d4, 0xd7f6bf623f1aba10, 0xac06608df8f6d757, }", declaresTypes := false }])
 
 def decl247 : Decl :=
-  (.unsupported "not translated (goose config): Float32bits" "unsafe.go:24:1")
+  (.func {
+  name := "Float32bits"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.basic .float32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Float32bits returns the IEEE 754 binary representation of f,\nwith the sign bit of f and the result in the same bit position.\nFloat32bits(Float32frombits(x)) == x."
+  pos := "unsafe.go:24:6" })
 
 def decl248 : Decl :=
-  (.unsupported "not translated (goose config): Float32frombits" "unsafe.go:30:1")
+  (.func {
+  name := "Float32frombits"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Float32frombits returns the floating-point number corresponding\nto the IEEE 754 binary representation b, with the sign bit of b\nand the result in the same bit position.\nFloat32frombits(Float32bits(x)) == x."
+  pos := "unsafe.go:30:6" })
 
 def decl249 : Decl :=
   (.func {
@@ -1204,7 +2794,10 @@ def decl249 : Decl :=
   results := [{ name := "_", ty := (.basic .uint64) }]
   body := (some [
 (.ret [(.star (.call (.typeExpr { ty := (.pointer (.basic .uint64)), mode := .typexpr }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.ident "f" (.localVar false 57) { ty := (.basic .float64), mode := .variable }) { ty := (.pointer (.basic .float64)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.pointer (.basic .uint64)), mode := .value }) { ty := (.basic .uint64), mode := .variable })])])
-  pos := "unsafe.go:35:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Float64bits returns the IEEE 754 binary representation of f,\nwith the sign bit of f and the result in the same bit position,\nand Float64bits(Float64frombits(x)) == x."
+  pos := "unsafe.go:35:6" })
 
 def decl250 : Decl :=
   (.func {
@@ -1217,7 +2810,10 @@ def decl250 : Decl :=
   results := [{ name := "_", ty := (.basic .float64) }]
   body := (some [
 (.ret [(.star (.call (.typeExpr { ty := (.pointer (.basic .float64)), mode := .typexpr }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.ident "b" (.localVar false 58) { ty := (.basic .uint64), mode := .variable }) { ty := (.pointer (.basic .uint64)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.pointer (.basic .float64)), mode := .value }) { ty := (.basic .float64), mode := .variable })])])
-  pos := "unsafe.go:41:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Float64frombits returns the floating-point number corresponding\nto the IEEE 754 binary representation b, with the sign bit of b\nand the result in the same bit position.\nFloat64frombits(Float64bits(x)) == x."
+  pos := "unsafe.go:41:6" })
 
 def decl251 : Decl :=
   (.func {
@@ -1233,10 +2829,18 @@ def decl251 : Decl :=
 (.ifS none (.binary .eql (.binary .and (.ident "b" (.localVar false 59) { ty := (.basic .uint64), mode := .variable }) (.paren (.binary .sub (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (52)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4503599627370496)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .constant, val := some (.int (4503599627370495)) }) { ty := (.basic .uint64), mode := .constant, val := some (.int (4503599627370495)) }) true true { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assignOp .or (.ident "b" (.localVar false 59) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true)] none),
 (.ret [(.call (.ident "Float64frombits" (.func "math" []) { ty := (.func [(.basic .uint64)] false [(.basic .float64)]), mode := .value }) [(.ident "b" (.localVar false 59) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .float64), mode := .value })])])
-  pos := "arch.go:63:1" })
+  localTypes := []
+  hasBody := true
+  doc := "chooseNaN is some NaN: the exponent all ones and a nonzero fraction, any\nsign and payload (in Go, 0x7FF0000000000001)."
+  pos := "arch.go:63:6" })
 
 def typeDecls : List TypeDecl := [
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "useFMA", ty := (.basic .bool), blankName := "_@exp_amd64.go:11" }], rhs := (.unsupported "not translated (goose config)" { ty := (.basic .bool), mode := .value }) }, { lhs := [{ name := "_gamP", ty := (.array 7 (.basic .float64)), blankName := "_@gamma.go:66" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5907367704666451) 36893488147419103232), bits := some (4550039391721496915, 958916034) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5494138917535659) 4611686018427387904), bits := some (4563136961816477611, 983312159) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (375469775892811) 36028797018963968), bits := some (4577161138195338416, 1009434223) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6865183515616211) 144115188075855872), bits := some (4587026004551410643, 1027808969) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7474110085889329) 36028797018963968), bits := some (4596642130376424753, 1045720399) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4451491419648393) 9007199254740992), bits := some (4602574602757202706, 1056770490) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }))] { ty := (.array 7 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_gamQ", ty := (.array 8 (.basic .float64)), blankName := "_@gamma.go:75" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (231581873324120129819) 10000000000000000000000000), bits := some (4537456315613631407, 935478228) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6835090478912431) 295147905179352825856), bits := some (13760828352468407215, 3082961876) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4976983022052723) 9223372036854775808), bits := some (4558116206293624179, 973960273) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (222820956925898620247) 50000000000000000000000), bits := some (4571787923612021834, 999425831) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-2568950729169445) 576460752303423488), bits := some (13795159960466797642, 3146909479) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6810294946607383) 576460752303423488), bits := some (4577963916727660823, 1010929515) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5162730596064871) 144115188075855872), bits := some (4585323551631859303, 1024637903) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (29323974464780418571) 125000000000000000000), bits := some (4597620080480782274, 1047541973) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-4226030095123425) 18014398509481984), bits := some (13820992117335558082, 3195025621) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5147109373066321) 72057594037927936), bits := some (4589811530036231249, 1032997414) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) }))] { ty := (.array 8 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_gamS", ty := (.array 5 (.basic .float64)), blankName := "_@gamma.go:85" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7261665912255123) 9223372036854775808), bits := some (4560400889183826579, 978215827) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (11477498080668906319) 50000000000000000000000), bits := some (4552600922804854140, 963687257) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-2117224697005919) 9223372036854775808), bits := some (13775972959659629948, 3111170905) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (10725304712231249313) 4000000000000000000000), bits := some (4568329139749408727, 992983344) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6182717223096279) 2305843009213693952), bits := some (13791701176604184535, 3140466992) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8006399323325949) 2305843009213693952), bits := some (4570152821849638397, 996380217) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3002399751580867) 36028797018963968), bits := some (4590669220166326662, 1034594987) }))] { ty := (.array 5 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p0R8", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:240" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (175781249999975089371) 2500000000000000000000), bits := some (4589730970243956018, 1032847360) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-2533274790395545) 36028797018963968), bits := some (13813103007098731826, 3180331008) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (404083520637674897813) 50000000000000000000), bits := some (4620739194037184377, 1090604678) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-4549575982425977) 562949953421312), bits := some (13844111230891960185, 3238088326) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (128531552839852423631) 500000000000000000), bits := some (4643229918171883619, 1132496916) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-4522301980272739) 17592186044416), bits := some (13866601955026659427, 3279980564) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1941575320386162673) 781250000000000), bits := some (4657683463754599164, 1159418742) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1366262170219199) 549755813888), bits := some (13881055500609374972, 3306902390) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (65663047561341193159) 12500000000000000), bits := some (4662497797445805117, 1168386138) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5775782744712253) 1099511627776), bits := some (13885869834300580925, 3315869786) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p0S8", ty := (.array 5 (.basic .float64)), blankName := "_@j0.go:248" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8200376891828049) 70368744177664), bits := some (4637900793828697937, 1122570648) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1053811733638439) 274877906944), bits := some (4660648908942829880, 1164942315) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5579727015686239) 137438953472), bits := some (4675812540598890591, 1193186779) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8023203181996477) 68719476736), bits := some (4682759616392571325, 1206126716) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1636476287390327) 34359738368), bits := some (4676778718732765660, 1194986426) }))] { ty := (.array 5 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p0R5", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:257" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (14265683086486812823) 1250000000000000000000000000000), bits := some (4443109657072145868, 759743882) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1766006028051827) 154742504910672534362390528), bits := some (13666481693926921676, 2907227530) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (351562470436799640039) 5000000000000000000000), bits := some (4589730969817906118, 1032847359) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-2533274577370595) 36028797018963968), bits := some (13813103006672681926, 3180331007) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (207980532235293891219) 50000000000000000000), bits := some (4616369323664763839, 1082465160) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-4683305237375935) 1125899906842624), bits := some (13839741360519539647, 3229948808) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (676747652265167261021) 10000000000000000000), bits := some (4634462605178378115, 1116166523) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-4762188241508227) 70368744177664), bits := some (13857834642033153923, 3263650171) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (331231299649172967747) 1000000000000000000), bits := some (4644534698838772835, 1134927259) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5827082647161955) 17592186044416), bits := some (13867906735693548643, 3282410907) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (346433388365604912451) 1000000000000000000), bits := some (4644802136811736023, 1135425401) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6094520620125143) 17592186044416), bits := some (13868174173666511831, 3282909049) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p0S5", ty := (.array 5 (.basic .float64)), blankName := "_@j0.go:265" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4275178339853039) 70368744177664), bits := some (4633747173989205470, 1114833928) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1155864134126105) 1099511627776), bits := some (4652338271982856292, 1149462547) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (205435877322987) 34359738368), bits := some (4663295962775428448, 1169872836) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (661455553617735) 68719476736), bits := some (4666517258757405240, 1175872968) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1322744461589017) 549755813888), bits := some (4657509392920078436, 1159094510) }))] { ty := (.array 5 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p0R3", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:274" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (12735230088597595781) 5000000000000000000000000000), bits := some (4478232809368038022, 825165851) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-3079189694567747) 1208925819614629174706176), bits := some (13701604846222813830, 2972649499) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (351559808190740827327) 5000000000000000000000), bits := some (4589730931450896971, 1032847288) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5066510787732043) 72057594037927936), bits := some (13813102968305672779, 3180330936) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (240903221549529611423) 100000000000000000000), bits := some (4612607077094031476, 1075457429) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1356164573503517) 562949953421312), bits := some (13835979113948807284, 3222941077) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (219659774734883086467) 10000000000000000000), bits := some (4626876090679905812, 1102035538) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1545718249444229) 70368744177664), bits := some (13850248127534681620, 3249519186) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (145197926175434393059) 2500000000000000000), bits := some (4633370733887232581, 1114132754) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-8173916577733189) 140737488355328), bits := some (13856742770742008389, 3261616402) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (157239735297444251927) 5000000000000000000), bits := some (4629545027848296463, 1107006821) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-8851810166167567) 281474976710656), bits := some (13852917064703072271, 3254490469) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p0S3", ty := (.array 5 (.basic .float64)), blankName := "_@j0.go:282" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5046288140172755) 140737488355328), bits := some (4630243105449672147, 1108307092) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3179910623739399) 8796093022208), bits := some (4645067437439089678, 1135919562) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2624771393597675) 2199023255552), bits := some (4652964358233547222, 1150628723) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2480491192241599) 2199023255552), bits := some (4652675797830835070, 1150091238) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6107336057262209) 35184372088832), bits := some (4640311352621502593, 1127060664) }))] { ty := (.array 5 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p0R2", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:291" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (443767166516263205627) 5000000000000000000000000000), bits := some (4501298447934489197, 868128951) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6706019818734189) 75557863725914323419136), bits := some (13724670484789265005, 3015612599) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (703030995483624743247) 10000000000000000000000), bits := some (4589730292870028866, 1032846098) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-2532936103431969) 36028797018963968), bits := some (13813102329724804674, 3180329746) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (145073846780952986357) 100000000000000000000), bits := some (4609212364395685955, 1069134284) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6533545223039043) 4503599627370496), bits := some (13832584401250461763, 3216617932) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (763569613823527770791) 100000000000000000000), bits := some (4620283047998105587, 1089755039) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-8597029570717683) 1125899906842624), bits := some (13843655084852881395, 3237238687) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (55965834430178373893) 5000000000000000000), bits := some (4622490810831889155, 1093867318) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6301192777130755) 562949953421312), bits := some (13845862847686664963, 3241350966) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (323364579351335335033) 100000000000000000000), bits := some (4614463941795374863, 1078916109) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-7281522995357455) 2251799813685248), bits := some (13837835978650150671, 3226399757) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p0S2", ty := (.array 5 (.basic .float64)), blankName := "_@j0.go:299" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6254458355538265) 281474976710656), bits := some (4626947676037667161, 1102168877) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4792350528800655) 35184372088832), bits := some (4638996367093041039, 1124611312) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4758163461638043) 17592186044416), bits := some (4643465779653248923, 1132936242) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5414009125141247) 35184372088832), bits := some (4639618025689381631, 1125769242) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8251505198569481) 562949953421312), bits := some (4624441123253327881, 1097500058) }))] { ty := (.array 5 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q0R8", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:339" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1319413953331083) 18014398509481984), bits := some (4589942076476489260, 1033240576) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3312455641569899) 281474976710656), bits := some (4622814529337898198, 1094470291) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4905346928744485) 8796093022208), bits := some (4648116562747725861, 1141599001) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4870395171239021) 549755813888), bits := some (4666096009499702381, 1175088330) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2543625783741107) 68719476736), bits := some (4675320065150686566, 1192269472) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q0S8", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:347" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1440589167382127) 8796093022208), bits := some (4639966373233768892, 1126418090) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8904224434488675) 1099511627776), bits := some (4665626239135581539, 1174213314) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4897578400582719) 34359738368), bits := some (4684137591238528063, 1208693395) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6900373975804739) 8589934592), bits := some (4695147586068491075, 1229201108) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7219853595118397) 8589934592), bits := some (4695467065687804733, 1229796185) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (13755971741514664609) 40000000000000), bits := some (4689651757340766405, 1218964329) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5908144875450565) 17179869184), bits := some (13913023794195542213, 3366447977) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q0R5", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:357" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5697184625102041) 309485009821345068724781056), bits := some (4446246417212411097, 765586553) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1319413758077971) 18014398509481984), bits := some (4589942075695476812, 1033240575) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6570341003771347) 1125899906842624), bits := some (4618256359431159251, 1085980038) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4753816008755433) 35184372088832), bits := some (4638957832572995817, 1124539536) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4517865860940929) 4398046511104), bits := some (4652232681307292801, 1149265869) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4376007589196243) 2199023255552), bits := some (4656466830624744358, 1157152587) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q0S5", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:365" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5824886108722499) 70368744177664), bits := some (4635525303045592387, 1118145952) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2284580833910887) 1099511627776), bits := some (4656787576741544142, 1157750023) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5180703291022957) 274877906944), bits := some (4670909917246856813, 1184054932) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3899906740720057) 68719476736), bits := some (4678032627064644466, 1197322013) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (154518981169829) 4294967296), bits := some (4675177420980638880, 1192003777) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (535434275601944773371) 100000000000000000), bits := some (4662609176820434441, 1168593598) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5887162119341577) 1099511627776), bits := some (13885981213675210249, 3316077246) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q0R3", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:375" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2645982071186881) 604462909807314587353088), bits := some (4481869993748646786, 831940635) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2638789374018593) 36028797018963968), bits := some (4589941999411202114, 1033240432) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7530539587509493) 2251799813685248), bits := some (4614712958387526901, 1079379939) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5998491284123357) 140737488355328), bits := some (4631195308593622749, 1110080709) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6009775441509663) 35184372088832), bits := some (4640213792005750047, 1126878943) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (183325915336975) 1099511627776), bits := some (4640070445855023584, 1126611940) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q0S3", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:383" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3431100658590163) 70368744177664), bits := some (4632059018626679718, 1111689494) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6242492405272243) 8796093022208), bits := some (4649453708224253619, 1144089628) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8145508091427939) 2199023255552), bits := some (4660363923165150307, 1164411487) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (887914074008901) 137438953472), bits := some (4663825327293164072, 1170858855) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (86460567207623) 34359738368), bits := some (4657751891375010240, 1159546199) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (74623725918078193331) 500000000000000000), bits := some (4639455194442953743, 1125465945) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5251177878713359) 35184372088832), bits := some (13862827231297729551, 3272949593) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q0R2", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:393" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5683630432545755) 37778931862957161709568), bits := some (4504779658175671259, 874613211) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1319075986935693) 18014398509481984), bits := some (4589940724610907700, 1033238058) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2249763894975975) 1125899906842624), bits := some (4611677874752550812, 1073726655) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8160298996953061) 562949953421312), bits := some (4624349917051711461, 1097330173) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4456625922240037) 140737488355328), bits := some (4629606469526608970, 1107121265) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1143682621264621) 70368744177664), bits := some (4625267948167187380, 1099040140) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q0S2", ty := (.array 6 (.basic .float64)), blankName := "_@j0.go:401" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8547152284383981) 281474976710656), bits := some (4629240369966512877, 1106439352) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (74037847082285) 274877906944), bits := some (4643446038404877120, 1132899471) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3715398257729425) 4398046511104), bits := some (4650642012334440226, 1146303017) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1941596456562821) 2199023255552), bits := some (4650977601645232660, 1146928101) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7482533344187237) 35184372088832), bits := some (4641686549908427621, 1129622168) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (531095493882666946917) 100000000000000000000), bits := some (4617665622098258225, 1084879704) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5979603670870321) 1125899906842624), bits := some (13841037658953034033, 3232363352) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p1R8", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:235" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4222124650659431) 36028797018963968), bits := some (4593108669964483790, 1039138816) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3726582510239719) 281474976710656), bits := some (4623642783075237838, 1096013034) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (453055805057625) 1099511627776), bits := some (4645956509072532880, 1137575587) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2130163805015219) 549755813888), bits := some (4660739070293783244, 1165110253) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8702062282375901) 1099511627776), bits := some (4665424076983468765, 1173836758) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p1S8", ty := (.array 5 (.basic .float64)), blankName := "_@j1.go:243" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2009157307292459) 17592186044416), bits := some (4637737046166039724, 1122265644) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8028481808836431) 2199023255552), bits := some (4660246896882558799, 1164193509) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5079222280633215) 137438953472), bits := some (4675312035863837567, 1192254517) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6707212903716795) 68719476736), bits := some (4681443626114291643, 1203675494) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8467413829552941) 274877906944), bits := some (4674196627785386797, 1190176907) }))] { ty := (.array 5 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p1R5", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:252" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8169817448237693) 618970019642690137449562112), bits := some (4444215450408176253, 761803583) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8444248810651715) 72057594037927936), bits := some (4593108669473816643, 1039138815) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7659217030944227) 1125899906842624), bits := some (4619345235458332131, 1088008227) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7621510821184237) 70368744177664), bits := some (4637321927758054125, 1121492426) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4553175634990665) 8796093022208), bits := some (4647764391453972041, 1140943031) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4650628093447351) 8796093022208), bits := some (4647861843912428727, 1141124550) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p1S5", ty := (.array 5 (.basic .float64)), blankName := "_@j1.go:260" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8343002572350269) 140737488355328), bits := some (4633539819881849661, 1114447701) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8720459101529857) 8796093022208), bits := some (4651931674920511233, 1148705201) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5885979261318907) 1099511627776), bits := some (4662607993962411771, 1168591395) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8625328220388117) 1099511627776), bits := some (4665347342921480981, 1173693830) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6614868168760913) 4398046511104), bits := some (4654329683615112785, 1153171840) }))] { ty := (.array 5 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p1R3", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:269" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7314095895060189) 2417851639229258349412352), bits := some (4479388525873962717, 827318541) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8444203585622395) 72057594037927936), bits := some (4593108624248787323, 1039138731) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4428139001239237) 1125899906842624), bits := some (4616038696802495882, 1081849319) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4942616649453865) 140737488355328), bits := some (4630139433958953257, 1108113989) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6407426780436535) 70368744177664), bits := some (4636107843717306423, 1119231018) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6834081340341989) 140737488355328), bits := some (4632030898649841381, 1111637116) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p1S3", ty := (.array 5 (.basic .float64)), blankName := "_@j1.go:277" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1224110378910119) 35184372088832), bits := some (4630093258825139868, 1108027981) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5924387827066719) 17592186044416), bits := some (4644632004018677599, 1135108504) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4604189107279139) 4398046511104), bits := some (4652319004553631011, 1149426659) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7835659468157417) 8796093022208), bits := some (4651046875287138793, 1147057133) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7303426466573651) 70368744177664), bits := some (4637003843403443539, 1120899948) }))] { ty := (.array 5 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p1R2", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:286" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2034600055755069) 18889465931478580854784), bits := some (4502730828338775284, 870796968) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8443436452941187) 72057594037927936), bits := some (4593107857116106115, 1039137302) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (83334711885499) 35184372088832), bits := some (4612515840360689344, 1075287488) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1722994311064153) 140737488355328), bits := some (4623081595299015012, 1094967740) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2490205055469425) 140737488355328), bits := some (4625673627793067746, 1099795777) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2856139607400703) 562949953421312), bits := some (4617398297642189310, 1084381773) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "p1S2", ty := (.array 5 (.basic .float64)), blankName := "_@j1.go:294" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1508458594925367) 70368744177664), bits := some (4626727052061830364, 1101757932) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8816515943574741) 70368744177664), bits := some (4638516932880444629, 1123718297) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8172501714787289) 35184372088832), bits := some (4642376518279027673, 1130907335) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8280949713831081) 70368744177664), bits := some (4637981366650700969, 1122720727) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2354436549060809) 281474976710656), bits := some (4620898491152880018, 1090901392) }))] { ty := (.array 5 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q1R8", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:334" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (0) 1), bits := some (0, 0) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (102539062499992714161) 1000000000000000000000), bits := some (4592053138801819123, 1037172736) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-7388718138654195) 72057594037927936), bits := some (13815425175656594931, 3184656384) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (10169845909036874243) 625000000000000000), bits := some (4625273309106764279, 1099050125) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-4580091424635383) 281474976710656), bits := some (13848645345961540087, 3246533773) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (94950215314243763487) 125000000000000000), bits := some (4649892743230043510, 1144907395) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-3340763705531067) 4398046511104), bits := some (13873264780084819318, 3292391043) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (118498066702429587167) 10000000000000000), bits := some (4667740114438878229, 1178150714) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6514500110414869) 549755813888), bits := some (13891112151293654037, 3325634362) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (48438512428575035301) 1000000000000000), bits := some (4676890152039128170, 1195193987) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-3328669227961909) 68719476736), bits := some (13900262188893903978, 3342677635) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q1S8", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:342" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5678594740964837) 35184372088832), bits := some (4639882611305205221, 1126262071) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8604102897992729) 1099511627776), bits := some (4665326117599085593, 1173654295) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (574990191094739) 4294967296), bits := some (4683839934366703256, 1208138966) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6181812775066649) 8589934592), bits := some (4694429024867752985, 1227862684) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1431515246783319) 2147483648), bits := some (4693973273079819612, 1227013780) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (58898052860766928643) 200000000000000), bits := some (4688802916682017304, 1217383240) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-632413027087683) 2147483648), bits := some (13912174953536793112, 3364866888) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q1R5", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:352" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (208979931141764104297) 10000000000000000000000000000000), bits := some (4447016848191496344, 767021593) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-808451950523411) 38685626227668133590597632), bits := some (13670388885046272152, 2914505241) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (102539050241375426231) 1000000000000000000000), bits := some (4592053137918492655, 1037172734) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-7388717255327727) 72057594037927936), bits := some (13815425174773268463, 3184656382) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (10070560351549200373) 1250000000000000000), bits := some (4620724995239423307, 1090578230) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-4535377184664907) 562949953421312), bits := some (13844097032094199115, 3238061878) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (183669607474888380239) 1000000000000000000), bits := some (4640666316375046576, 1127721835) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-403893738175387) 2199023255552), bits := some (13864038353229822384, 3275205483) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (27463875213101632653) 20000000000000000), bits := some (4653754185474470735, 1152099891) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6039370028118863) 4398046511104), bits := some (13877126222329246543, 3299583539) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (261244440453215656817) 100000000000000000), bits := some (4657963241073125277, 1159939868) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5744825999402909) 2199023255552), bits := some (13881335277927901085, 3307423516) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q1S5", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:360" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2859664382167257) 35184372088832), bits := some (4635419745701204402, 1117949336) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8760023475550265) 4398046511104), bits := some (4656474838921902137, 1157167503) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4801700647194153) 274877906944), bits := some (4670530914603028009, 1183348984) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6851527968477591) 137438953472), bits := some (4677084341551681943, 1195555693) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7682308404164171) 274877906944), bits := some (4673411522359998027, 1188714534) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (471918354795128470869) 100000000000000000), bits := some (4661910811885674500, 1167292792) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1297199296145409) 274877906944), bits := some (13885282848740450308, 3314776440) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q1R3", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:370" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (507831226461766561369) 100000000000000000000000000000), bits := some (4482717332423034959, 833518927) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6139302816761935) 1208925819614629174706176), bits := some (13706089369277810767, 2981002575) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (20507565964167417949) 200000000000000000000), bits := some (4592053049977924948, 1037172571) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1847157328690005) 18014398509481984), bits := some (13815425086832700756, 3184656219) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (461011581139473403113) 100000000000000000000), bits := some (4616876547389970943, 1083409938) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5190528962583039) 1125899906842624), bits := some (13840248584244746751, 3230893586) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (144618054140695910803) 2500000000000000000), bits := some (4633338089993737946, 1114071950) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-4070636342119277) 70368744177664), bits := some (13856710126848513754, 3261555598) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (114122270368815847519) 500000000000000000), bits := some (4642234657412797791, 1130643098) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-8030640848557407) 35184372088832), bits := some (13865606694267573599, 3278126746) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (109605064239454662811) 500000000000000000), bits := some (4641916787290282998, 1130051019) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-3856385363021307) 17592186044416), bits := some (13865288824145058806, 3277534667) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q1S3", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:378" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1677068550330873) 35184372088832), bits := some (4631905091510822884, 1111402782) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2963690107762463) 4398046511104), bits := some (4649138596034506302, 1143502686) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3716517380701773) 1099511627776), bits := some (4659651449835125914, 1163084402) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3049896325065299) 549755813888), bits := some (4662821807351223462, 1168989653) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8370006728695627) 4398046511104), bits := some (4656084822175047499, 1156441040) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (135201191444307340817) 1000000000000000000), bits := some (4638960985590870303, 1124545409) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-4756969026629919) 35184372088832), bits := some (13862333022445646111, 3272029057) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q1R2", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:388" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (44595431877739716393) 250000000000000000000000000), bits := some (4505835098872358610, 876579122) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-3369535564616553) 18889465931478580854784), bits := some (13729207135727134418, 3024062770) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (5125852130399277673) 50000000000000000000), bits := some (4592051552101380112, 1037169781) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-461695714888449) 4503599627370496), bits := some (13815423588956155920, 3184653429) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (3440257103477343259) 1250000000000000000), bits := some (4613379835043729114, 1076896803) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-3098708121855853) 1125899906842624), bits := some (13836751871898504922, 3224380451) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (196636162643703720221) 10000000000000000000), bits := some (4626228033612189823, 1100828438) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5534815930060927) 281474976710656), bits := some (13849600070466965631, 3248312086) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (423253133372830490089) 10000000000000000000), bits := some (4631153575602440874, 1110002975) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-2978379146470741) 70368744177664), bits := some (13854525612457216682, 3257486623) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (213719211703704061733) 10000000000000000000), bits := some (4626708878695820882, 1101724082) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-3007830506845993) 140737488355328), bits := some (13850080915550596690, 3249207730) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "q1S2", ty := (.array 6 (.basic .float64)), blankName := "_@j1.go:396" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8312902636168447) 281474976710656), bits := some (4629006120318297343, 1106003028) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4450498493091421) 17592186044416), bits := some (4643105013550423226, 1132264263) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6663065400090871) 8796093022208), bits := some (4649874281219072247, 1144873006) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6503771413987369) 8796093022208), bits := some (4649714987232968745, 1144576298) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1371741940069941) 8796093022208), bits := some (4639690984324520148, 1125905138) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (495949898822628210127) 100000000000000000000), bits := some (4617269917876217963, 1084142647) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5583899448830059) 1125899906842624), bits := some (13840641954730993771, 3231626295) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_lgamA", ty := (.array 12 (.basic .float64)), blankName := "_@lgamma.go:91" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (695496879355417) 9007199254740992), bits := some (4590228395698008264, 1033773887) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5809049646272429) 18014398509481984), bits := some (4599480669564178349, 1051007590) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4853244766806695) 72057594037927936), bits := some (4589517665429971623, 1032450049) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5932014156010619) 288230376151711744), bits := some (4581589235564434555, 1017682197) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1064370051350013) 144115188075855872), bits := some (4575164982564483048, 1005716094) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6665071123468907) 2305843009213693952), bits := some (4568811493649781355, 993881798) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5500393109798749) 4611686018427387904), bits := some (4563143216008740701, 983323809) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4594300251751) 9007199254740992), bits := some (4557843786729364480, 973452852) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8148398751409485) 36893488147419103232), bits := some (4552280422768239949, 963090279) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7969846952065799) 73786976294838206464), bits := some (4547598271341525767, 954369093) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3720997014764841) 147573952589676412928), bits := some (4538063219164248658, 936608674) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6620771822884919) 147573952589676412928), bits := some (4541745596584974391, 943467637) }))] { ty := (.array 12 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_lgamR", ty := (.array 7 (.basic .float64)), blankName := "_@lgamma.go:105" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1567258676636381) 1125899906842624), bits := some (4608947853879192436, 1068641595) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1625654331504439) 2251799813685248), bits := some (4604677836871294172, 1060688069) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6194570345570087) 36028797018963968), bits := some (4595362590636105511, 1043337070) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5374320296514677) 288230376151711744), bits := some (4581031541704938613, 1016643412) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7175253067409755) 9223372036854775808), bits := some (4560314476338981211, 978054870) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (135153470328325) 18446744073709551616), bits := some (4530263847980990784, 922081213) }))] { ty := (.array 7 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_lgamS", ty := (.array 7 (.basic .float64)), blankName := "_@lgamma.go:114" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (386078324507664327747) 5000000000000000000000), bits := some (4590228395698008264, 1033773887) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-695496879355417) 9007199254740992), bits := some (13813600432552784072, 3181257535) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (968194728411407) 4503599627370496), bits := some (4596913578117826680, 1046226010) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5868709064449881) 18014398509481984), bits := some (4599540328982355801, 1051118714) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5272831472825079) 36028797018963968), bits := some (4594440851763360503, 1041620198) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7679111591074145) 288230376151711744), bits := some (4583336332999498081, 1020936420) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8486814363480633) 4611686018427387904), bits := some (4566129637262422585, 988886452) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4714623669889349) 147573952589676412928), bits := some (4539839448431978821, 939917159) }))] { ty := (.array 7 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_lgamT", ty := (.array 15 (.basic .float64)), blankName := "_@lgamma.go:123" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4358008364014673) 9007199254740992), bits := some (4602387636645935266, 1056422238) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (18448465374324238969) 125000000000000000000), bits := some (4594485428404798729, 1041703228) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5317408114263305) 36028797018963968), bits := some (13817857465259574537, 3189186876) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4656717708476827) 72057594037927936), bits := some (4589321138371641755, 1032083989) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (65577082151971929913) 2000000000000000000000), bits := some (4584886147799693075, 1023823175) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-4725326763898643) 144115188075855872), bits := some (13808258184654468883, 3171306823) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1294923609587323) 72057594037927936), bits := some (4580836915846773228, 1016280893) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (2062844825966828749) 200000000000000000000), bits := some (4577099367182363754, 1009319166) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-2972872700655157) 288230376151711744), bits := some (13800471404037139562, 3156802814) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1758360564938961) 288230376151711744), bits := some (4573683464413438788, 1002956551) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (9211300419528456419) 2500000000000000000000), bits := some (4570642347597567191, 997292030) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-8495925071254743) 2305843009213693952), bits := some (13794014384452342999, 3144775678) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5210393103681813) 2305843009213693952), bits := some (4567356815629994261, 991172249) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (140346469989232843813) 100000000000000000000000), bits := some (4564115161432791793, 985134198) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6472338533849841) 4611686018427387904), bits := some (13787487198287567601, 3132617846) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (8126545996654825) 9223372036854775808), bits := some (4561265769268226281, 979826791) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (107719061071348109343) 200000000000000000000000), bits := some (4558106888150180076, 973942917) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1241916219652155) 2305843009213693952), bits := some (13781478925004955884, 3121426565) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5822384033414135) 18446744073709551616), bits := some (4554458007677615095, 967146347) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (156377084187560430259) 500000000000000000000000), bits := some (4554404919746202680, 967047463) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-721162012750215) 2305843009213693952), bits := some (13777776956600978488, 3114531111) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1547355286451453) 4611686018427387904), bits := some (4554825044790006772, 967830007) }))] { ty := (.array 15 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_lgamU", ty := (.array 6 (.basic .float64)), blankName := "_@lgamma.go:140" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (386078324507664327747) 5000000000000000000000), bits := some (4590228395698008264, 1033773887) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-695496879355417) 9007199254740992), bits := some (13813600432552784072, 3181257535) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5699999459466751) 9007199254740992), bits := some (4603875219004743167, 1059193076) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6552388435033455) 4503599627370496), bits := some (4609231207607680367, 1069169383) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (550406036826181) 562949953421312), bits := some (4606981716134495312, 1064979378) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2062321920787017) 9007199254740992), bits := some (4597417307973683492, 1047164280) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7713674276612873) 576460752303423488), bits := some (4578867296057666313, 1012612190) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_lgamV", ty := (.array 6 (.basic .float64)), blankName := "_@lgamma.go:148" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1382592665311335) 562949953421312), bits := some (4612712789461262748, 1075654334) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4792932853553397) 2251799813685248), bits := some (4611975351653570805, 1074280749) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6929104633876655) 9007199254740992), bits := some (4605104324179153071, 1061482463) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (938754135715729) 9007199254740992), bits := some (4592174453748890760, 1037398703) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7418110073163617) 2305843009213693952), bits := some (4569564532599476065, 995284443) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_lgamW", ty := (.array 7 (.basic .float64)), blankName := "_@lgamma.go:156" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7546925688126825) 18014398509481984), bits := some (4601218545606032745, 1054244637) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6004799503160635) 72057594037927936), bits := some (4590669220166325563, 1034594987) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (27777777772877553647) 10000000000000000000000), bits := some (4568551541995220572, 993397601) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1601279867227031) 576460752303423488), bits := some (13791923578849996380, 3140881249) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3660067184811099) 4611686018427387904), bits := some (4560459357641193654, 978324733) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (119037511490067992627) 200000000000000000000000), bits := some (4558628859545642817, 974915164) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-5489636274071361) 9223372036854775808), bits := some (13782000896400418625, 3122398812) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7713874222175697) 9223372036854775808), bits := some (4560853097493747153, 979058130) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (163092934096575273989) 100000000000000000000000), bits := some (4565164156937716708, 987088104) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-1880333509693689) 1152921504606846976), bits := some (13788536193792492516, 3134571752) }))] { ty := (.array 7 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "pow10tab", ty := (.array 32 (.basic .float64)), blankName := "_@pow10.go:8" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10) 1), bits := some (4621819117588971520, 1092616192) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (100) 1), bits := some (4636737291354636288, 1120403456) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000) 1), bits := some (4652007308841189376, 1148846080) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10000) 1), bits := some (4666723172467343360, 1176256512) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (100000) 1), bits := some (4681608360884174848, 1203982336) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000) 1), bits := some (4696837146684686336, 1232348160) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10000000) 1), bits := some (4711630319722168320, 1259902592) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (100000000) 1), bits := some (4726483295884279808, 1287568416) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000000) 1), bits := some (4741671816366391296, 1315859240) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10000000000) 1), bits := some (4756540486875873280, 1343554297) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (100000000000) 1), bits := some (4771362005757984768, 1371161527) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000000000) 1), bits := some (4786511204640096256, 1399379109) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10000000000000) 1), bits := some (4801453603149578240, 1427211495) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (100000000000000) 1), bits := some (4816244402031689728, 1454761505) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000000000000) 1), bits := some (4831355200913801216, 1482907561) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10000000000000000) 1), bits := some (4846369599423283200, 1510874058) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (100000000000000000) 1), bits := some (4861130398305394688, 1538368188) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000000000000000) 1), bits := some (4876203697187506176, 1566444395) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10000000000000000000) 1), bits := some (4891288408196988160, 1594541859) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (100000000000000000000) 1), bits := some (4906019910204099648, 1621981420) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000000000000000000) 1), bits := some (4921056587992461136, 1649989415) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10000000000000000000000) 1), bits := some (4936209963552724370, 1678214776) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (99999999999999991611392) 1), bits := some (4950912855330343670, 1705601046) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (999999999999999983222784) 1), bits := some (4965913770331839924, 1733542428) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10000000000000000905969664) 1), bits := some (4981134201117475473, 1761892689) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (100000000000000004764729344) 1), bits := some (4995809153217856309, 1789226918) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000000000000013287555072) 1), bits := some (5010775143622804482, 1817103247) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (9999999999999999583119736832) 1), bits := some (5026061058026967681, 1845575481) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (99999999999999991433150857216) 1), bits := some (5040708725286295329, 1872858888) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000000000000019884624838656) 1), bits := some (5055640609639927018, 1900671690) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (9999999999999999635896294965248) 1), bits := some (5070927765361438756, 1929146236) }))] { ty := (.array 32 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "pow10postab32", ty := (.array 10 (.basic .float64)), blankName := "_@pow10.go:16" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (100000000000000005366162204393472) 1), bits := some (5085611494797045271, 1956496814) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10000000000000000213204190094543968723012578712679649467743338496) 1), bits := some (5564284217833028085, 2139095040) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000000000000049861653971908893017010268485438462151574892930611988399099305815384459015356416) 1), bits := some (6043257259031049059, 2139095040) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (100000000000000007517448691651820862747142906435240821348290910235776592524241520466454110109775803542826595503885252632667750400) 1), bits := some (6521906365687930162, 2139095040) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10000000000000000065284077450682265568456642148886267118448844545520511777838181142510337509988867035816342470187175785193750117648543530356184548650438281396224) 1), bits := some (7000496887210966211, 2139095040) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000000000000040900880208761398001286019738266296957960021713442094663491997727554362004538245197373563261847757813447631532786297905940174312186739777303375354598782943738754654264509857792) 1), bits := some (7479368607221621995, 2139095040) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (99999999999999996954903517948319502092964807244749211214842475260109694882873713352688654575305085714037182409224841134505892881183378706080253249519082903930108094789640533388351546084948006950326015738792668900564521713664) 1), bits := some (7958223736346011545, 2139095040) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (10000000000000000301276599001405425028904865397746951288321079799032741333776462328211123562691457635682438430171727828179669341366863773446884995019955719986278664561744213800260397056562295560224215930269510378288141352402853119916429412464176397346144256) 1), bits := some (8436737289693151036, 2139095040) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000000000000007630473539575035660514778335511710750780086664439969510636494954611131549135839186513983455555395220895687860544809584999829725260594873271087399626486606146442550988840016917394626449536395208620267012778077787723395914064607119962069483324573977857832138825282954985472) 1), bits := some (8915514139102383430, 2139095040) }))] { ty := (.array 10 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "pow10negtab32", ty := (.array 11 (.basic .float64)), blankName := "_@pow10.go:21" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7307508186654515) 730750818665451459101842416358141509827966271488), bits := some (4128101167230658355, 172994847) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5928554968950589) 59285549689505892056868344324448208820874232148807968788202283012051522375647232), bits := some (3649340653511681853, 0) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2404907604760405) 2404907604760405225358828131112281116032698930082119547604265954848982041717359046106827774346003151904701415424), bits := some (3170840353250979498, 0) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7804371375789981) 780437137578998057845399307448291576437149535666242787714789239906342934704941405030076525765872992789956732780351655723861993919822071326572544), bits := some (2691949749288605597, 0) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1582914569427869) 15829145694278690179872161345257420162248406342477557754500035589945422406818039498900249667919554879334250971265032917718487362195632077437922953926521162746662833417516744704), bits := some (2213095475689254516, 0) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2568425733177917) 2568425733177916751582514591250062824975751856847252861083144972201529372215371495172688738416791235950675277761805770367685269653410060480042878305982363696267199058168185838960773319279454451792623658074112), bits := some (1734519108376626298, 0) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4167509020549909) 416750902054990892129990736920078612321547395144744260024766113235252327363602004470089512554472143171433119412089577527868050103382460317522709753270676877880947348719625909903942392869488376545560313508492912623855671752342278830697742336), bits := some (1255832114822727210, 0) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6762169998536515) 67621699985365151533099492469314125634412457732623554832378970755414259527260782012725408753620120050518322559136912470896940487616343748768068989243256265844273495551872650773597634262582584454787101812251032115730947621472199902571314803042180668990660938354910463787008), bits := some (776877706278891331, 0) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5486124068793689) 5486124068793688683255936251187209270074392635932332070112001988456197381759672947165175699536362793613284725337872111744958183862744647903224103718245670299614498700710006264535590197791934024641512541262359795191593953928908168990292758500391456212260452596575509589842140073806143686060649302051520512), bits := some (298220099847875929, 0) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (253) 25300281663413827294061918339864663381194581220517764794612669753428792445999418361495047962679640561898384733039601488923726092173224184608376674992592313740189678034570795170558363467761652042654970959809093133570250935428086587327262919456144944542601257064044846194041676826903812816523290938580750782913463467636686848), bits := some (2024, 0) }))] { ty := (.array 11 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_sin", ty := (.array 6 (.basic .float64)), blankName := "_@sin.go:93" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6149556183080141) 38685626227668133590597632), bits := some (4460209587652500685, 791594985) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (125253738814289036433) 5000000000000000000000000000), bits := some (4493156352803807069, 852963117) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-7571123942793053) 302231454903657293676544), bits := some (13716528389658582877, 3000446765) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6506786710177953) 2361183241434822606848), bits := some (4523617212962785441, 909700891) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (49603174573973846499) 250000000000000000000000), bits := some (4551452160549707523, 961547521) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-7320136532877059) 36893488147419103232), bits := some (13774824197404483331, 3109031169) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (300239975157629) 36028797018963968), bits := some (4575957461383575504, 1007192201) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (33333333333333261459) 200000000000000000000), bits := some (4595172819793696072, 1042983595) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-750599937895081) 4503599627370496), bits := some (13818544856648471880, 3190467243) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_cos", ty := (.array 6 (.basic .float64)), blankName := "_@sin.go:103" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (1135853652138768173) 100000000000000000000000000000), bits := some (4443076226533694107, 759681613) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-7030593573755547) 618970019642690137449562112), bits := some (13666448263388469915, 2907165261) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (5047434750082821) 2417851639229258349412352), bits := some (4477121864728985349, 823096556) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (17223321362060461757) 62500000000000000000000000), bits := some (4508805056844024774, 882111100) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-2602714736764387) 9444732965739290427392), bits := some (13732177093698800582, 3029594748) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (7320136533427445) 295147905179352825856), bits := some (4537941361668146421, 936381697) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (34722222222182641029) 25000000000000000000000), bits := some (4564047942368972689, 985008993) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6405119470030737) 4611686018427387904), bits := some (13787419979223748497, 3132492641) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6004799503160651) 144115188075855872), bits := some (4586165620538955083, 1026206379) }))] { ty := (.array 6 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_tanP", ty := (.array 3 (.basic .float64)), blankName := "_@tan.go:63" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (65468469590691888823) 5000000000000000), bits := some (4668423948685229880, 1179424455) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-899791794595815) 68719476736), bits := some (13891795985540005688, 3326908103) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (4954316280208861) 4294967296), bits := some (4697705128000265693, 1233964901) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (44891312994121219497) 2500000000000), bits := some (4715585378259145078, 1267269463) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-2410084014803131) 134217728), bits := some (13938957415113920886, 3414753111) }))] { ty := (.array 3 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "_tanQ", ty := (.array 5 (.basic .float64)), blankName := "_@tan.go:68" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1) 1), bits := some (4607182418800017408, 1065353216) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3760686104163001) 274877906944), bits := some (4668746986536789362, 1180026159) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (132089234440210967447) 100000000000000), bits := some (4698424001140800662, 1235303907) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-2836594710371915) 2147483648), bits := some (13921796037995576470, 3382787555) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (6713135938066671) 268435456), bits := some (4717478346167605487, 1270795390) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (538695755929454629881) 10000000000000), bits := some (4722499061901318705, 1280147202) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-7230252044409393) 134217728), bits := some (13945871098756094513, 3427630850) }))] { ty := (.array 5 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "tanhP", ty := (.array 3 (.basic .float64)), blankName := "_@tanh.go:57" }], rhs := (.compositeLit true [(.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (241099794856263059657) 250000000000000000000), bits := some (4606861755115466571, 1064755933) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-8686535570190155) 9007199254740992), bits := some (13830233791970242379, 3212239581) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (248219307750479646641) 2500000000000000000), bits := some (4636687169323690029, 1120310096) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-6986752386820141) 70368744177664), bits := some (13860059206178465837, 3267793744) })), (.val (.unary .neg (.basicLit { ty := (.basic .untypedFloat), mode := .constant, val := some (.float (10091798027606777997) 6250000000000000), bits := some (4654816286983325027, 1154078210) }) { ty := (.basic .float64), mode := .constant, val := some (.float (-7101471536973155) 4398046511104), bits := some (13878188323838100835, 3301561858) }))] { ty := (.array 3 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "tanhQ", ty := (.array 3 (.basic .float64)), blankName := "_@tanh.go:62" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (3969208072015299) 35184372088832), bits := some (4637638833080900486, 1122082708) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (2457945479224061) 1099511627776), bits := some (4657134306032170490, 1158395856) })), (.val (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1331525913182467) 274877906944), bits := some (4662048118353822732, 1167548545) }))] { ty := (.array 3 (.basic .float64)), mode := .value }) }, { lhs := [{ name := "mPi4", ty := (.array 20 (.basic .uint64)), blankName := "_@trig_reduce.go:81" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (5040379952546458195)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (17892431488136887169)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (13169980181085364355)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (18204331823439776451)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (7946843935494350272)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (905889640498799673)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (18175356263134875261)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (15061281708168349961)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (15220161563773041794)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (8296664548579374057)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (4109744767560208502)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (4607516669194743839)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (16023283104648321598)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (15739233654134936430)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (11424645774684705882)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (16883842788696515318)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (8795094592981902804)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (15561835991111744016)) })), (.val (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (12395701187267450711)) }))] { ty := (.array 20 (.basic .uint64)), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["MaxUint64", "MaxInt64", "MaxInt", "MinInt", "Sqrt", "Float64bits", "Float64frombits", "IsNaN", "IsInf", "Abs", "NaN", "uvnan", "mask", "shift", "bias", "MaxFloat64", "Ceil", "haveArchCeil", "Trunc", "haveArchTrunc", "Floor", "haveArchFloor", "floor", "ceil", "trunc", "Modf", "Copysign", "archFloor", "archCeil", "archTrunc", "archExp", "archLog", "chooseNaN", "Pow", "pow", "haveArchPow", "isOddInt", "Signbit", "Inf", "uvinf", "uvneginf", "Exp", "haveArchExp", "Log", "haveArchLog", "Frexp", "haveArchFrexp", "frexp", "Ldexp", "haveArchLdexp", "ldexp", "normalize", "_gamP", "_gamQ", "_gamS", "p0R8", "p0S8", "p0R5", "p0S5", "p0R3", "p0S3", "p0R2", "p0S2", "q0R8", "q0S8", "q0R5", "q0S5", "q0R3", "q0S3", "q0R2", "q0S2", "p1R8", "p1S8", "p1R5", "p1S5", "p1R3", "p1S3", "p1R2", "p1S2", "q1R8", "q1S8", "q1R5", "q1S5", "q1R3", "q1S3", "q1R2", "q1S2", "_lgamA", "_lgamR", "_lgamS", "_lgamT", "_lgamU", "_lgamV", "_lgamW", "pow10tab", "pow10postab32", "pow10negtab32", "_sin", "_cos", "_tanP", "_tanQ", "tanhP", "tanhQ", "mPi4"], imports := ["!*", "internal/gomodel"], trusted := ["useFMA", "sqrt"], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "math"
@@ -1244,5 +2848,8 @@ def pkg : Package where
   imports := [{ path := "internal/cpu", name := "cpu" }, { path := "internal/gomodel", name := "gomodel" }, { path := "math/bits", name := "bits" }, { path := "unsafe", name := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131, decl132, decl133, decl134, decl135, decl136, decl137, decl138, decl139, decl140, decl141, decl142, decl143, decl144, decl145, decl146, decl147, decl148, decl149, decl150, decl151, decl152, decl153, decl154, decl155, decl156, decl157, decl158, decl159, decl160, decl161, decl162, decl163, decl164, decl165, decl166, decl167, decl168, decl169, decl170, decl171, decl172, decl173, decl174, decl175, decl176, decl177, decl178, decl179, decl180, decl181, decl182, decl183, decl184, decl185, decl186, decl187, decl188, decl189, decl190, decl191, decl192, decl193, decl194, decl195, decl196, decl197, decl198, decl199, decl200, decl201, decl202, decl203, decl204, decl205, decl206, decl207, decl208, decl209, decl210, decl211, decl212, decl213, decl214, decl215, decl216, decl217, decl218, decl219, decl220, decl221, decl222, decl223, decl224, decl225, decl226, decl227, decl228, decl229, decl230, decl231, decl232, decl233, decl234, decl235, decl236, decl237, decl238, decl239, decl240, decl241, decl242, decl243, decl244, decl245, decl246, decl247, decl248, decl249, decl250, decl251]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.math

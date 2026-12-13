@@ -14,61 +14,248 @@ namespace Perennial.GoSource.internal.synctest
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): Run" "synctest.go:16:1")
+  (.func {
+  name := "Run"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [] false []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "synctest.go:16:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): Wait" "synctest.go:19:1")
+  (.func {
+  name := "Wait"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "synctest.go:19:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): IsInBubble" "synctest.go:24:1")
+  (.func {
+  name := "IsInBubble"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "IsInBubble reports whether the current goroutine is in a bubble."
+  pos := "synctest.go:24:6" })
 
 def decl3 : Decl :=
-  (.unsupported "type declaration" "synctest.go:27:1")
+  (.types [{ name := "Association", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "synctest.go:27:6" }])
 
 def decl4 : Decl :=
-  (.unsupported "const declaration" "synctest.go:29:1")
+  (.consts [{ names := [{ name := "Unbubbled", info := { ty := (.named "internal/synctest" "Association" []), mode := .constant, val := some (.int (0)) } }], comment := "not associated with any bubble" }, { names := [{ name := "CurrentBubble", info := { ty := (.named "internal/synctest" "Association" []), mode := .constant, val := some (.int (1)) } }], comment := "associated with the current bubble" }, { names := [{ name := "OtherBubble", info := { ty := (.named "internal/synctest" "Association" []), mode := .constant, val := some (.int (2)) } }], comment := "associated with a different bubble" }])
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Associate" "synctest.go:37:1")
+  (.func {
+  name := "Associate"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "p", ty := (.pointer (.typeParam "T" 0)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "internal/synctest" "Association" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Associate attempts to associate p with the current bubble.\nIt returns the new association status of p."
+  pos := "synctest.go:37:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): associate" "synctest.go:44:1")
+  (.func {
+  name := "associate"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "synctest.go:44:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): Disassociate" "synctest.go:47:1")
+  (.func {
+  name := "Disassociate"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "p", ty := (.pointer (.typeParam "T" 0)) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Disassociate disassociates p from any bubble."
+  pos := "synctest.go:47:6" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): disassociate" "synctest.go:52:1")
+  (.func {
+  name := "disassociate"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "synctest.go:52:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): IsAssociated" "synctest.go:55:1")
+  (.func {
+  name := "IsAssociated"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "p", ty := (.pointer (.typeParam "T" 0)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsAssociated reports whether p is associated with the current bubble."
+  pos := "synctest.go:55:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): isAssociated" "synctest.go:60:1")
+  (.func {
+  name := "isAssociated"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "synctest.go:60:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): acquire" "synctest.go:63:1")
+  (.func {
+  name := "acquire"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "synctest.go:63:6" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): release" "synctest.go:66:1")
+  (.func {
+  name := "release"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "synctest.go:66:6" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): inBubble" "synctest.go:69:1")
+  (.func {
+  name := "inBubble"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "_", ty := (.func [] false []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "synctest.go:69:6" })
 
 def decl14 : Decl :=
-  (.unsupported "type declaration" "synctest.go:74:1")
+  (.types [{ name := "Bubble", isAlias := false, typeParams := [], defn := (.struct [(.mk "b" (.alias "" "any" [] (.interface [] [])) false "")] "struct{b any}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Release", id := "Release", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "Bubble", origin := "Bubble.Release" }, { name := "Run", id := "Run", index := [1], sig := (.func [(.func [] false [])] false []), recvPtr := true, recvName := "Bubble", origin := "Bubble.Run" }], pos := "synctest.go:74:6" }])
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): Acquire" "synctest.go:80:1")
+  (.func {
+  name := "Acquire"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/synctest" "Bubble" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Acquire returns a reference to the current goroutine's bubble.\nThe bubble will not become idle until Release is called."
+  pos := "synctest.go:80:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): Release" "synctest.go:89:1")
+  (.func {
+  name := "Release"
+  recv := (some { name := "b", ty := (.pointer (.named "internal/synctest" "Bubble" [])), typeName := "Bubble" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Release releases the reference to the bubble,\nallowing it to become idle again."
+  pos := "synctest.go:89:18" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): Run" "synctest.go:99:1")
+  (.func {
+  name := "Run"
+  recv := (some { name := "b", ty := (.pointer (.named "internal/synctest" "Bubble" [])), typeName := "Bubble" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [] false []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Run executes f in the bubble.\nThe current goroutine must not be part of a bubble."
+  pos := "synctest.go:99:18" })
 
 def typeDecls : List TypeDecl := [
+  { pkg := "internal/synctest", name := "Association", typeParams := [], underlying := (.basic .int) },
+  { pkg := "internal/synctest", name := "Bubble", typeParams := [], underlying := (.struct [(.mk "b" (.alias "" "any" [] (.interface [] [])) false "")] "struct{b any}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*"], imports := ["!*"], trusted := ["Run", "IsInBubble"], skip := [], extraTranslated := ["Association", "Bubble"], bootstrap := none }
 
 def pkg : Package where
   path := "internal/synctest"
@@ -76,5 +263,8 @@ def pkg : Package where
   imports := [{ path := "internal/abi", name := "abi" }, { path := "unsafe", name := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.internal.synctest

@@ -30,7 +30,10 @@ def decl0 : Decl :=
 (.assign [(.ident "i" (.localVar false 0) { ty := (.basic .int), mode := .variable })] [(.binary .add (.ident "h" (.localVar false 3) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })])] (some (.block [
 (.assign [(.ident "j" (.localVar false 1) { ty := (.basic .int), mode := .variable })] [(.ident "h" (.localVar false 3) { ty := (.basic .int), mode := .variable })])])))]),
 (.ret [(.ident "i" (.localVar false 0) { ty := (.basic .int), mode := .variable })])])
-  pos := "search.go:58:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Search uses binary search to find and return the smallest index i\nin [0, n) at which f(i) is true, assuming that on the range [0, n),\nf(i) == true implies f(i+1) == true. That is, Search requires that\nf is false for some (possibly empty) prefix of the input range [0, n)\nand then true for the (possibly empty) remainder; Search returns\nthe first true index. If there is no such index, Search returns n.\n(Note that the \"not found\" return value is not -1 as in, for instance,\nstrings.Index.)\nSearch calls f(i) only for i in the range [0, n).\n\nA common use of Search is to find the index i for a value x in\na sorted, indexable data structure such as an array or slice.\nIn this case, the argument f, typically a closure, captures the value\nto be searched for, and how the data structure is indexed and\nordered.\n\nFor instance, given a slice data sorted in ascending order,\nthe call Search(len(data), func(i int) bool { return data[i] >= 23 })\nreturns the smallest index i such that data[i] >= 23. If the caller\nwants to find whether 23 is in the slice, it must test data[i] == 23\nseparately.\n\nSearching data sorted in descending order would use the <=\noperator instead of the >= operator.\n\nTo complete the example above, the following code tries to find the value\nx in an integer slice data sorted in ascending order:\n\n\tx := 23\n\ti := sort.Search(len(data), func(i int) bool { return data[i] >= x })\n\tif i < len(data) && data[i] == x {\n\t\t// x is present at data[i]\n\t} else {\n\t\t// x is not present in data,\n\t\t// but i is the index where it would be inserted.\n\t}\n\nAs a more whimsical example, this program guesses your number:\n\n\tfunc GuessingGame() {\n\t\tvar s string\n\t\tfmt.Printf(\"Pick an integer from 0 to 100.\\n\")\n\t\tanswer := sort.Search(100, func(i int) bool {\n\t\t\tfmt.Printf(\"Is your number <= %d? \", i)\n\t\t\tfmt.Scanf(\"%s\", &s)\n\t\t\treturn s != \"\" && s[0] == 'y'\n\t\t})\n\t\tfmt.Printf(\"Your number is %d.\\n\", answer)\n\t}"
+  pos := "search.go:58:6" })
 
 def decl1 : Decl :=
   (.func {
@@ -49,7 +52,10 @@ def decl1 : Decl :=
 (.assign [(.ident "i" (.localVar false 5) { ty := (.basic .int), mode := .variable })] [(.binary .add (.ident "h" (.localVar false 8) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })])] (some (.block [
 (.assign [(.ident "j" (.localVar false 6) { ty := (.basic .int), mode := .variable })] [(.ident "h" (.localVar false 8) { ty := (.basic .int), mode := .variable })])])))]),
 (.ret [(.ident "i" (.localVar false 5) { ty := (.basic .int), mode := .variable }), (.binary .land (.binary .lss (.ident "i" (.localVar false 5) { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 7) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.binary .eql (.call (.ident "cmp" (.localVar false 9) { ty := (.func [(.basic .int)] false [(.basic .int)]), mode := .variable }) [(.ident "i" (.localVar false 5) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .int), mode := .value }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "search.go:99:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Find uses binary search to find and return the smallest index i in [0, n)\nat which cmp(i) <= 0. If there is no such index i, Find returns i = n.\nThe found result is true if i < n and cmp(i) == 0.\nFind calls cmp(i) only for i in the range [0, n).\n\nTo permit binary search, Find requires that cmp(i) > 0 for a leading\nprefix of the range, cmp(i) == 0 in the middle, and cmp(i) < 0 for\nthe final suffix of the range. (Each subrange could be empty.)\nThe usual way to establish this condition is to interpret cmp(i)\nas a comparison of a desired target value t against entry i in an\nunderlying indexed data structure x, returning <0, 0, and >0\nwhen t < x[i], t == x[i], and t > x[i], respectively.\n\nFor example, to look for a particular string in a sorted, random-access\nlist of strings:\n\n\ti, found := sort.Find(x.Len(), func(i int) int {\n\t    return strings.Compare(target, x.At(i))\n\t})\n\tif found {\n\t    fmt.Printf(\"found %s at entry %d\\n\", target, i)\n\t} else {\n\t    fmt.Printf(\"%s not found, would insert at %d\", target, i)\n\t}"
+  pos := "search.go:99:6" })
 
 def decl2 : Decl :=
   (.func {
@@ -63,10 +69,25 @@ def decl2 : Decl :=
   body := (some [
 (.ret [(.call (.ident "Search" (.func "sort" []) { ty := (.func [(.basic .int), (.func [(.basic .int)] false [(.basic .bool)])] false [(.basic .int)]), mode := .value }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .int))] false [(.basic .int)]), mode := .builtin }) [(.ident "a" (.localVar false 10) { ty := (.slice (.basic .int)), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.funcLit [{ name := "i", ty := (.basic .int) }] [{ name := "_", ty := (.basic .bool) }] [
 (.ret [(.binary .geq (.index (.ident "a" (.localVar false 10) { ty := (.slice (.basic .int)), mode := .variable }) (.ident "i" (.localVar false 11) { ty := (.basic .int), mode := .variable }) { ty := (.basic .int), mode := .variable }) (.ident "x" (.localVar false 12) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])] { ty := (.func [(.basic .int)] false [(.basic .bool)]), mode := .value })] false { ty := (.basic .int), mode := .value })])])
-  pos := "search.go:123:1" })
+  localTypes := []
+  hasBody := true
+  doc := "SearchInts searches for x in a sorted slice of ints and returns the index\nas specified by [Search]. The return value is the index to insert x if x is\nnot present (it could be len(a)).\nThe slice must be sorted in ascending order."
+  pos := "search.go:123:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): SearchFloat64s" "search.go:131:1")
+  (.func {
+  name := "SearchFloat64s"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "a", ty := (.slice (.basic .float64)) }, { name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SearchFloat64s searches for x in a sorted slice of float64s and returns the index\nas specified by [Search]. The return value is the index to insert x if x is not\npresent (it could be len(a)).\nThe slice must be sorted in ascending order."
+  pos := "search.go:131:6" })
 
 def decl4 : Decl :=
   (.func {
@@ -80,28 +101,103 @@ def decl4 : Decl :=
   body := (some [
 (.ret [(.call (.ident "Search" (.func "sort" []) { ty := (.func [(.basic .int), (.func [(.basic .int)] false [(.basic .bool)])] false [(.basic .int)]), mode := .value }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .string))] false [(.basic .int)]), mode := .builtin }) [(.ident "a" (.localVar false 13) { ty := (.slice (.basic .string)), mode := .variable })] false { ty := (.basic .int), mode := .value }), (.funcLit [{ name := "i", ty := (.basic .int) }] [{ name := "_", ty := (.basic .bool) }] [
 (.ret [(.binary .geq (.index (.ident "a" (.localVar false 13) { ty := (.slice (.basic .string)), mode := .variable }) (.ident "i" (.localVar false 14) { ty := (.basic .int), mode := .variable }) { ty := (.basic .string), mode := .variable }) (.ident "x" (.localVar false 15) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])] { ty := (.func [(.basic .int)] false [(.basic .bool)]), mode := .value })] false { ty := (.basic .int), mode := .value })])])
-  pos := "search.go:139:1" })
+  localTypes := []
+  hasBody := true
+  doc := "SearchStrings searches for x in a sorted slice of strings and returns the index\nas specified by Search. The return value is the index to insert x if x is not\npresent (it could be len(a)).\nThe slice must be sorted in ascending order."
+  pos := "search.go:139:6" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Search" "search.go:144:1")
+  (.func {
+  name := "Search"
+  recv := (some { name := "p", ty := (.named "sort" "IntSlice" []), typeName := "IntSlice" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Search returns the result of applying [SearchInts] to the receiver and x."
+  pos := "search.go:144:19" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): Search" "search.go:147:1")
+  (.func {
+  name := "Search"
+  recv := (some { name := "p", ty := (.named "sort" "Float64Slice" []), typeName := "Float64Slice" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Search returns the result of applying [SearchFloat64s] to the receiver and x."
+  pos := "search.go:147:23" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): Search" "search.go:150:1")
+  (.func {
+  name := "Search"
+  recv := (some { name := "p", ty := (.named "sort" "StringSlice" []), typeName := "StringSlice" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Search returns the result of applying [SearchStrings] to the receiver and x."
+  pos := "search.go:150:22" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): Slice" "slice.go:24:1")
+  (.func {
+  name := "Slice"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "less", ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Slice sorts the slice x given the provided less function.\nIt panics if x is not a slice.\n\nThe sort is not guaranteed to be stable: equal elements\nmay be reversed from their original order.\nFor a stable sort, use [SliceStable].\n\nThe less function must satisfy the same requirements as\nthe Interface type's Less method.\n\nNote: in many situations, the newer [slices.SortFunc] function is more\nergonomic and runs faster."
+  pos := "slice.go:24:6" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): SliceStable" "slice.go:41:1")
+  (.func {
+  name := "SliceStable"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "less", ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SliceStable sorts the slice x using the provided less\nfunction, keeping equal elements in their original order.\nIt panics if x is not a slice.\n\nThe less function must satisfy the same requirements as\nthe Interface type's Less method.\n\nNote: in many situations, the newer [slices.SortStableFunc] function is more\nergonomic and runs faster."
+  pos := "slice.go:41:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): SliceIsSorted" "slice.go:52:1")
+  (.func {
+  name := "SliceIsSorted"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "less", ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "SliceIsSorted reports whether the slice x is sorted according to the provided less function.\nIt panics if x is not a slice.\n\nNote: in many situations, the newer [slices.IsSortedFunc] function is more\nergonomic and runs faster."
+  pos := "slice.go:52:6" })
 
 def decl11 : Decl :=
-  (.unsupported "type declaration" "sort.go:17:1")
+  (.types [{ name := "Interface", isAlias := false, typeParams := [], defn := (.interface [(.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Less" "" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)])), (.mk "Swap" "" (.func [(.basic .int), (.basic .int)] false []))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Len", id := "Len", index := [0], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Interface", origin := "Interface.Len" }, { name := "Less", id := "Less", index := [1], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), recvPtr := false, recvName := "Interface", origin := "Interface.Less" }, { name := "Swap", id := "Swap", index := [2], sig := (.func [(.basic .int), (.basic .int)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Swap" }], ptrMethodSet := [], pos := "sort.go:17:6" }])
 
 def decl12 : Decl :=
   (.func {
@@ -118,16 +214,19 @@ def decl12 : Decl :=
 (.ret [])] none),
 (.define [(.ident "limit" (.localVar true 18) { ty := (.basic .int), mode := .novalue })] [(.call (.selector (.ident "bits" (.pkgName "math/bits") { ty := (.unsupported "invalid type"), mode := .novalue }) "Len" (.func "math/bits" []) { ty := (.func [(.basic .uint)] false [(.basic .int)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.ident "n" (.localVar false 16) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .uint), mode := .value })] false { ty := (.basic .int), mode := .value })]),
 (.expr (.call (.ident "pdqsort" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int), (.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "data" (.localVar false 17) { ty := (.named "sort" "Interface" []), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }), (.ident "n" (.localVar false 16) { ty := (.basic .int), mode := .variable }), (.ident "limit" (.localVar false 18) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "sort.go:50:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Sort sorts data in ascending order as determined by the Less method.\nIt makes one call to data.Len to determine n and O(n*log(n)) calls to\ndata.Less and data.Swap. The sort is not guaranteed to be stable.\n\nNote: in many situations, the newer [slices.SortFunc] function is more\nergonomic and runs faster."
+  pos := "sort.go:50:6" })
 
 def decl13 : Decl :=
-  (.unsupported "type declaration" "sort.go:59:1")
+  (.types [{ name := "sortedHint", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "sort.go:59:6" }])
 
 def decl14 : Decl :=
-  (.unsupported "const declaration" "sort.go:61:1")
+  (.consts [{ names := [{ name := "unknownHint", info := { ty := (.named "sort" "sortedHint" []), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "increasingHint", info := { ty := (.named "sort" "sortedHint" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "decreasingHint", info := { ty := (.named "sort" "sortedHint" []), mode := .constant, val := some (.int (2)) } }], comment := "" }])
 
 def decl15 : Decl :=
-  (.unsupported "type declaration" "sort.go:68:1")
+  (.types [{ name := "xorshift", isAlias := false, typeParams := [], defn := (.basic .uint64), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Next", id := "Next", index := [0], sig := (.func [] false [(.basic .uint64)]), recvPtr := true, recvName := "xorshift", origin := "xorshift.Next" }], pos := "sort.go:68:6" }])
 
 def decl16 : Decl :=
   (.func {
@@ -143,7 +242,10 @@ def decl16 : Decl :=
 (.assignOp .xor (.star (.ident "r" (.localVar false 19) { ty := (.pointer (.named "sort" "xorshift" [])), mode := .variable }) { ty := (.named "sort" "xorshift" []), mode := .variable }) (.binary .shr (.star (.ident "r" (.localVar false 19) { ty := (.pointer (.named "sort" "xorshift" [])), mode := .variable }) { ty := (.named "sort" "xorshift" []), mode := .variable }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) }) false true { ty := (.named "sort" "xorshift" []), mode := .value }) true true),
 (.assignOp .xor (.star (.ident "r" (.localVar false 19) { ty := (.pointer (.named "sort" "xorshift" [])), mode := .variable }) { ty := (.named "sort" "xorshift" []), mode := .variable }) (.binary .shl (.star (.ident "r" (.localVar false 19) { ty := (.pointer (.named "sort" "xorshift" [])), mode := .variable }) { ty := (.named "sort" "xorshift" []), mode := .variable }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (17)) }) false true { ty := (.named "sort" "xorshift" []), mode := .value }) true true),
 (.ret [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.star (.ident "r" (.localVar false 19) { ty := (.pointer (.named "sort" "xorshift" [])), mode := .variable }) { ty := (.named "sort" "xorshift" []), mode := .variable })] false { ty := (.basic .uint64), mode := .value })])])
-  pos := "sort.go:70:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sort.go:70:20" })
 
 def decl17 : Decl :=
   (.func {
@@ -157,13 +259,16 @@ def decl17 : Decl :=
   body := (some [
 (.define [(.ident "shift" (.localVar true 20) { ty := (.basic .uint), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.call (.selector (.ident "bits" (.pkgName "math/bits") { ty := (.unsupported "invalid type"), mode := .novalue }) "Len" (.func "math/bits" []) { ty := (.func [(.basic .uint)] false [(.basic .int)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.ident "length" (.localVar false 21) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .uint), mode := .value })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint), mode := .value })]),
 (.ret [(.call (.typeExpr { ty := (.basic .uint), mode := .typexpr }) [(.binary .shl (.basicLit { ty := (.basic .uint), mode := .constant, val := some (.int (1)) }) (.ident "shift" (.localVar false 20) { ty := (.basic .uint), mode := .variable }) true true { ty := (.basic .uint), mode := .value })] false { ty := (.basic .uint), mode := .value })])])
-  pos := "sort.go:77:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sort.go:77:6" })
 
 def decl18 : Decl :=
-  (.unsupported "type declaration" "sort.go:85:1")
+  (.types [{ name := "lessSwap", isAlias := false, typeParams := [], defn := (.struct [(.mk "Less" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) false ""), (.mk "Swap" (.func [(.basic .int), (.basic .int)] false []) false "")] "struct{Less func(i int, j int) bool; Swap func(i int, j int)}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "sort.go:85:6" }])
 
 def decl19 : Decl :=
-  (.unsupported "type declaration" "sort.go:90:1")
+  (.types [{ name := "reverse", isAlias := false, typeParams := [], defn := (.struct [(.mk "Interface" (.named "sort" "Interface" []) true "")] "struct{sort.Interface}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Len", id := "Len", index := [0, 0], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Interface", origin := "Interface.Len" }, { name := "Less", id := "Less", index := [0], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), recvPtr := false, recvName := "reverse", origin := "reverse.Less" }, { name := "Swap", id := "Swap", index := [0, 2], sig := (.func [(.basic .int), (.basic .int)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Swap" }], ptrMethodSet := [{ name := "Len", id := "Len", index := [0, 0], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Interface", origin := "Interface.Len" }, { name := "Less", id := "Less", index := [0], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), recvPtr := false, recvName := "reverse", origin := "reverse.Less" }, { name := "Swap", id := "Swap", index := [0, 2], sig := (.func [(.basic .int), (.basic .int)] false []), recvPtr := false, recvName := "Interface", origin := "Interface.Swap" }], pos := "sort.go:90:6" }])
 
 def decl20 : Decl :=
   (.func {
@@ -176,7 +281,10 @@ def decl20 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.fieldSel (.fieldSel (.ident "r" (.localVar false 24) { ty := (.named "sort" "reverse" []), mode := .variable }) "Interface" { kind := .fieldVal, recv := (.named "sort" "reverse" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sort" "Interface" []), mode := .variable }) "Less" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.ident "j" (.localVar false 22) { ty := (.basic .int), mode := .variable }), (.ident "i" (.localVar false 23) { ty := (.basic .int), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "sort.go:97:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Less returns the opposite of the embedded implementation's Less method."
+  pos := "sort.go:97:18" })
 
 def decl21 : Decl :=
   (.func {
@@ -189,7 +297,10 @@ def decl21 : Decl :=
   results := [{ name := "_", ty := (.named "sort" "Interface" []) }]
   body := (some [
 (.ret [(.unary .addr (.compositeLit true [(.val (.ident "data" (.localVar false 25) { ty := (.named "sort" "Interface" []), mode := .variable }))] { ty := (.named "sort" "reverse" []), mode := .value }) { ty := (.pointer (.named "sort" "reverse" [])), mode := .value })])])
-  pos := "sort.go:102:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Reverse returns the reverse order for data."
+  pos := "sort.go:102:6" })
 
 def decl22 : Decl :=
   (.func {
@@ -206,43 +317,154 @@ def decl22 : Decl :=
 (.ifS none (.call (.fieldSel (.ident "data" (.localVar false 27) { ty := (.named "sort" "Interface" []), mode := .variable }) "Less" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.ident "i" (.localVar false 28) { ty := (.basic .int), mode := .variable }), (.binary .sub (.ident "i" (.localVar false 28) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })] false { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])] none)]),
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
-  pos := "sort.go:110:1" })
+  localTypes := []
+  hasBody := true
+  doc := "IsSorted reports whether data is sorted.\n\nNote: in many situations, the newer [slices.IsSortedFunc] function is more\nergonomic and runs faster."
+  pos := "sort.go:110:6" })
 
 def decl23 : Decl :=
-  (.unsupported "type declaration" "sort.go:123:1")
+  (.types [{ name := "IntSlice", isAlias := false, typeParams := [], defn := (.slice (.basic .int)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Len", id := "Len", index := [1], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "IntSlice", origin := "IntSlice.Len" }, { name := "Less", id := "Less", index := [2], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), recvPtr := false, recvName := "IntSlice", origin := "IntSlice.Less" }, { name := "Search", id := "Search", index := [0], sig := (.func [(.basic .int)] false [(.basic .int)]), recvPtr := false, recvName := "IntSlice", origin := "IntSlice.Search" }, { name := "Sort", id := "Sort", index := [4], sig := (.func [] false []), recvPtr := false, recvName := "IntSlice", origin := "IntSlice.Sort" }, { name := "Swap", id := "Swap", index := [3], sig := (.func [(.basic .int), (.basic .int)] false []), recvPtr := false, recvName := "IntSlice", origin := "IntSlice.Swap" }], ptrMethodSet := [{ name := "Len", id := "Len", index := [1], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "IntSlice", origin := "IntSlice.Len" }, { name := "Less", id := "Less", index := [2], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), recvPtr := false, recvName := "IntSlice", origin := "IntSlice.Less" }, { name := "Search", id := "Search", index := [0], sig := (.func [(.basic .int)] false [(.basic .int)]), recvPtr := false, recvName := "IntSlice", origin := "IntSlice.Search" }, { name := "Sort", id := "Sort", index := [4], sig := (.func [] false []), recvPtr := false, recvName := "IntSlice", origin := "IntSlice.Sort" }, { name := "Swap", id := "Swap", index := [3], sig := (.func [(.basic .int), (.basic .int)] false []), recvPtr := false, recvName := "IntSlice", origin := "IntSlice.Swap" }], pos := "sort.go:123:6" }])
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): Len" "sort.go:125:1")
+  (.func {
+  name := "Len"
+  recv := (some { name := "x", ty := (.named "sort" "IntSlice" []), typeName := "IntSlice" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sort.go:125:19" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): Less" "sort.go:126:1")
+  (.func {
+  name := "Less"
+  recv := (some { name := "x", ty := (.named "sort" "IntSlice" []), typeName := "IntSlice" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }, { name := "j", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sort.go:126:19" })
 
 def decl26 : Decl :=
-  (.unsupported "not translated (goose config): Swap" "sort.go:127:1")
+  (.func {
+  name := "Swap"
+  recv := (some { name := "x", ty := (.named "sort" "IntSlice" []), typeName := "IntSlice" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }, { name := "j", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sort.go:127:19" })
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): Sort" "sort.go:130:1")
+  (.func {
+  name := "Sort"
+  recv := (some { name := "x", ty := (.named "sort" "IntSlice" []), typeName := "IntSlice" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sort is a convenience method: x.Sort() calls Sort(x)."
+  pos := "sort.go:130:19" })
 
 def decl28 : Decl :=
-  (.unsupported "type declaration" "sort.go:134:1")
+  (.types [{ name := "Float64Slice", isAlias := false, typeParams := [], defn := (.slice (.basic .float64)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Len", id := "Len", index := [1], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Float64Slice", origin := "Float64Slice.Len" }, { name := "Less", id := "Less", index := [2], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), recvPtr := false, recvName := "Float64Slice", origin := "Float64Slice.Less" }, { name := "Search", id := "Search", index := [0], sig := (.func [(.basic .float64)] false [(.basic .int)]), recvPtr := false, recvName := "Float64Slice", origin := "Float64Slice.Search" }, { name := "Sort", id := "Sort", index := [4], sig := (.func [] false []), recvPtr := false, recvName := "Float64Slice", origin := "Float64Slice.Sort" }, { name := "Swap", id := "Swap", index := [3], sig := (.func [(.basic .int), (.basic .int)] false []), recvPtr := false, recvName := "Float64Slice", origin := "Float64Slice.Swap" }], ptrMethodSet := [{ name := "Len", id := "Len", index := [1], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Float64Slice", origin := "Float64Slice.Len" }, { name := "Less", id := "Less", index := [2], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), recvPtr := false, recvName := "Float64Slice", origin := "Float64Slice.Less" }, { name := "Search", id := "Search", index := [0], sig := (.func [(.basic .float64)] false [(.basic .int)]), recvPtr := false, recvName := "Float64Slice", origin := "Float64Slice.Search" }, { name := "Sort", id := "Sort", index := [4], sig := (.func [] false []), recvPtr := false, recvName := "Float64Slice", origin := "Float64Slice.Sort" }, { name := "Swap", id := "Swap", index := [3], sig := (.func [(.basic .int), (.basic .int)] false []), recvPtr := false, recvName := "Float64Slice", origin := "Float64Slice.Swap" }], pos := "sort.go:134:6" }])
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): Len" "sort.go:136:1")
+  (.func {
+  name := "Len"
+  recv := (some { name := "x", ty := (.named "sort" "Float64Slice" []), typeName := "Float64Slice" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sort.go:136:23" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): Less" "sort.go:144:1")
+  (.func {
+  name := "Less"
+  recv := (some { name := "x", ty := (.named "sort" "Float64Slice" []), typeName := "Float64Slice" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }, { name := "j", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Less reports whether x[i] should be ordered before x[j], as required by the sort Interface.\nNote that floating-point comparison by itself is not a transitive relation: it does not\nreport a consistent ordering for not-a-number (NaN) values.\nThis implementation of Less places NaN values before any others, by using:\n\n\tx[i] < x[j] || (math.IsNaN(x[i]) && !math.IsNaN(x[j]))"
+  pos := "sort.go:144:23" })
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): Swap" "sort.go:145:1")
+  (.func {
+  name := "Swap"
+  recv := (some { name := "x", ty := (.named "sort" "Float64Slice" []), typeName := "Float64Slice" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }, { name := "j", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sort.go:145:23" })
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): isNaN" "sort.go:148:1")
+  (.func {
+  name := "isNaN"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.basic .float64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "isNaN is a copy of math.IsNaN to avoid a dependency on the math package."
+  pos := "sort.go:148:6" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): Sort" "sort.go:153:1")
+  (.func {
+  name := "Sort"
+  recv := (some { name := "x", ty := (.named "sort" "Float64Slice" []), typeName := "Float64Slice" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Sort is a convenience method: x.Sort() calls Sort(x)."
+  pos := "sort.go:153:23" })
 
 def decl34 : Decl :=
-  (.unsupported "type declaration" "sort.go:156:1")
+  (.types [{ name := "StringSlice", isAlias := false, typeParams := [], defn := (.slice (.basic .string)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Len", id := "Len", index := [1], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "StringSlice", origin := "StringSlice.Len" }, { name := "Less", id := "Less", index := [2], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), recvPtr := false, recvName := "StringSlice", origin := "StringSlice.Less" }, { name := "Search", id := "Search", index := [0], sig := (.func [(.basic .string)] false [(.basic .int)]), recvPtr := false, recvName := "StringSlice", origin := "StringSlice.Search" }, { name := "Sort", id := "Sort", index := [4], sig := (.func [] false []), recvPtr := false, recvName := "StringSlice", origin := "StringSlice.Sort" }, { name := "Swap", id := "Swap", index := [3], sig := (.func [(.basic .int), (.basic .int)] false []), recvPtr := false, recvName := "StringSlice", origin := "StringSlice.Swap" }], ptrMethodSet := [{ name := "Len", id := "Len", index := [1], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "StringSlice", origin := "StringSlice.Len" }, { name := "Less", id := "Less", index := [2], sig := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), recvPtr := false, recvName := "StringSlice", origin := "StringSlice.Less" }, { name := "Search", id := "Search", index := [0], sig := (.func [(.basic .string)] false [(.basic .int)]), recvPtr := false, recvName := "StringSlice", origin := "StringSlice.Search" }, { name := "Sort", id := "Sort", index := [4], sig := (.func [] false []), recvPtr := false, recvName := "StringSlice", origin := "StringSlice.Sort" }, { name := "Swap", id := "Swap", index := [3], sig := (.func [(.basic .int), (.basic .int)] false []), recvPtr := false, recvName := "StringSlice", origin := "StringSlice.Swap" }], pos := "sort.go:156:6" }])
 
 def decl35 : Decl :=
   (.func {
@@ -255,7 +477,10 @@ def decl35 : Decl :=
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
 (.ret [(.call (.ident "len" (.builtin "len") { ty := (.func [(.named "sort" "StringSlice" [])] false [(.basic .int)]), mode := .builtin }) [(.ident "x" (.localVar false 29) { ty := (.named "sort" "StringSlice" []), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
-  pos := "sort.go:158:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sort.go:158:22" })
 
 def decl36 : Decl :=
   (.func {
@@ -268,7 +493,10 @@ def decl36 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .lss (.index (.ident "x" (.localVar false 30) { ty := (.named "sort" "StringSlice" []), mode := .variable }) (.ident "i" (.localVar false 31) { ty := (.basic .int), mode := .variable }) { ty := (.basic .string), mode := .variable }) (.index (.ident "x" (.localVar false 30) { ty := (.named "sort" "StringSlice" []), mode := .variable }) (.ident "j" (.localVar false 32) { ty := (.basic .int), mode := .variable }) { ty := (.basic .string), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "sort.go:159:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sort.go:159:22" })
 
 def decl37 : Decl :=
   (.func {
@@ -281,7 +509,10 @@ def decl37 : Decl :=
   results := []
   body := (some [
 (.assign [(.index (.ident "x" (.localVar false 33) { ty := (.named "sort" "StringSlice" []), mode := .variable }) (.ident "i" (.localVar false 34) { ty := (.basic .int), mode := .variable }) { ty := (.basic .string), mode := .variable }), (.index (.ident "x" (.localVar false 33) { ty := (.named "sort" "StringSlice" []), mode := .variable }) (.ident "j" (.localVar false 35) { ty := (.basic .int), mode := .variable }) { ty := (.basic .string), mode := .variable })] [(.index (.ident "x" (.localVar false 33) { ty := (.named "sort" "StringSlice" []), mode := .variable }) (.ident "j" (.localVar false 35) { ty := (.basic .int), mode := .variable }) { ty := (.basic .string), mode := .variable }), (.index (.ident "x" (.localVar false 33) { ty := (.named "sort" "StringSlice" []), mode := .variable }) (.ident "i" (.localVar false 34) { ty := (.basic .int), mode := .variable }) { ty := (.basic .string), mode := .variable })])])
-  pos := "sort.go:160:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sort.go:160:22" })
 
 def decl38 : Decl :=
   (.func {
@@ -294,7 +525,10 @@ def decl38 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "Sort" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" [])] false []), mode := .value }) [(.ident "x" (.localVar false 36) { ty := (.named "sort" "StringSlice" []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "sort.go:163:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Sort is a convenience method: x.Sort() calls Sort(x)."
+  pos := "sort.go:163:22" })
 
 def decl39 : Decl :=
   (.func {
@@ -307,10 +541,25 @@ def decl39 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.selector (.ident "slices" (.pkgName "slices") { ty := (.unsupported "invalid type"), mode := .novalue }) "Sort" (.func "slices" [(.slice (.basic .int)), (.basic .int)]) { ty := (.func [(.slice (.basic .int))] false []), mode := .value }) [(.ident "x" (.localVar false 37) { ty := (.slice (.basic .int)), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "sort.go:170:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Ints sorts a slice of ints in increasing order.\n\nNote: as of Go 1.22, this function simply calls [slices.Sort]."
+  pos := "sort.go:170:6" })
 
 def decl40 : Decl :=
-  (.unsupported "not translated (goose config): Float64s" "sort.go:176:1")
+  (.func {
+  name := "Float64s"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.slice (.basic .float64)) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Float64s sorts a slice of float64s in increasing order.\nNot-a-number (NaN) values are ordered before other values.\n\nNote: as of Go 1.22, this function simply calls [slices.Sort]."
+  pos := "sort.go:176:6" })
 
 def decl41 : Decl :=
   (.func {
@@ -323,16 +572,55 @@ def decl41 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.selector (.ident "slices" (.pkgName "slices") { ty := (.unsupported "invalid type"), mode := .novalue }) "Sort" (.func "slices" [(.slice (.basic .string)), (.basic .string)]) { ty := (.func [(.slice (.basic .string))] false []), mode := .value }) [(.ident "x" (.localVar false 38) { ty := (.slice (.basic .string)), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "sort.go:181:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Strings sorts a slice of strings in increasing order.\n\nNote: as of Go 1.22, this function simply calls [slices.Sort]."
+  pos := "sort.go:181:6" })
 
 def decl42 : Decl :=
-  (.unsupported "not translated (goose config): IntsAreSorted" "sort.go:186:1")
+  (.func {
+  name := "IntsAreSorted"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.slice (.basic .int)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IntsAreSorted reports whether the slice x is sorted in increasing order.\n\nNote: as of Go 1.22, this function simply calls [slices.IsSorted]."
+  pos := "sort.go:186:6" })
 
 def decl43 : Decl :=
-  (.unsupported "not translated (goose config): Float64sAreSorted" "sort.go:192:1")
+  (.func {
+  name := "Float64sAreSorted"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.slice (.basic .float64)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Float64sAreSorted reports whether the slice x is sorted in increasing order,\nwith not-a-number (NaN) values before any other values.\n\nNote: as of Go 1.22, this function simply calls [slices.IsSorted]."
+  pos := "sort.go:192:6" })
 
 def decl44 : Decl :=
-  (.unsupported "not translated (goose config): StringsAreSorted" "sort.go:197:1")
+  (.func {
+  name := "StringsAreSorted"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.slice (.basic .string)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "StringsAreSorted reports whether the slice x is sorted in increasing order.\n\nNote: as of Go 1.22, this function simply calls [slices.IsSorted]."
+  pos := "sort.go:197:6" })
 
 def decl45 : Decl :=
   (.func {
@@ -345,58 +633,265 @@ def decl45 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "stable" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int)] false []), mode := .value }) [(.ident "data" (.localVar false 39) { ty := (.named "sort" "Interface" []), mode := .variable }), (.call (.fieldSel (.ident "data" (.localVar false 39) { ty := (.named "sort" "Interface" []), mode := .variable }) "Len" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [] false [(.basic .int)]), mode := .value }) [] false { ty := (.basic .int), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "sort.go:233:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Stable sorts data in ascending order as determined by the Less method,\nwhile keeping the original order of equal elements.\n\nIt makes one call to data.Len to determine n, O(n*log(n)) calls to\ndata.Less and O(n*log(n)*log(n)) calls to data.Swap.\n\nNote: in many situations, the newer slices.SortStableFunc function is more\nergonomic and runs faster."
+  pos := "sort.go:233:6" })
 
 def decl46 : Decl :=
-  (.unsupported "not translated (goose config): insertionSort_func" "zsortfunc.go:10:1")
+  (.func {
+  name := "insertionSort_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "insertionSort_func sorts data[a:b] using insertion sort."
+  pos := "zsortfunc.go:10:6" })
 
 def decl47 : Decl :=
-  (.unsupported "not translated (goose config): siftDown_func" "zsortfunc.go:20:1")
+  (.func {
+  name := "siftDown_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "lo", ty := (.basic .int) }, { name := "hi", ty := (.basic .int) }, { name := "first", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "siftDown_func implements the heap property on data[lo:hi].\nfirst is an offset into the array where the root of the heap lies."
+  pos := "zsortfunc.go:20:6" })
 
 def decl48 : Decl :=
-  (.unsupported "not translated (goose config): heapSort_func" "zsortfunc.go:38:1")
+  (.func {
+  name := "heapSort_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsortfunc.go:38:6" })
 
 def decl49 : Decl :=
-  (.unsupported "not translated (goose config): pdqsort_func" "zsortfunc.go:61:1")
+  (.func {
+  name := "pdqsort_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "limit", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pdqsort_func sorts data[a:b].\nThe algorithm based on pattern-defeating quicksort(pdqsort), but without the optimizations from BlockQuicksort.\npdqsort paper: https://arxiv.org/pdf/2106.05123.pdf\nC++ implementation: https://github.com/orlp/pdqsort\nRust implementation: https://docs.rs/pdqsort/latest/pdqsort/\nlimit is the number of allowed bad (very unbalanced) pivots before falling back to heapsort."
+  pos := "zsortfunc.go:61:6" })
 
 def decl50 : Decl :=
-  (.unsupported "not translated (goose config): partition_func" "zsortfunc.go:135:1")
+  (.func {
+  name := "partition_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "pivot", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "newpivot", ty := (.basic .int) }, { name := "alreadyPartitioned", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "partition_func does one quicksort partition.\nLet p = data[pivot]\nMoves elements in data[a:b] around, so that data[i]<p and data[j]>=p for i<newpivot and j>newpivot.\nOn return, data[newpivot] = p"
+  pos := "zsortfunc.go:135:6" })
 
 def decl51 : Decl :=
-  (.unsupported "not translated (goose config): partitionEqual_func" "zsortfunc.go:173:1")
+  (.func {
+  name := "partitionEqual_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "pivot", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "newpivot", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "partitionEqual_func partitions data[a:b] into elements equal to data[pivot] followed by elements greater than data[pivot].\nIt assumed that data[a:b] does not contain elements smaller than the data[pivot]."
+  pos := "zsortfunc.go:173:6" })
 
 def decl52 : Decl :=
-  (.unsupported "not translated (goose config): partialInsertionSort_func" "zsortfunc.go:195:1")
+  (.func {
+  name := "partialInsertionSort_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "partialInsertionSort_func partially sorts a slice, returns true if the slice is sorted at the end."
+  pos := "zsortfunc.go:195:6" })
 
 def decl53 : Decl :=
-  (.unsupported "not translated (goose config): breakPatterns_func" "zsortfunc.go:240:1")
+  (.func {
+  name := "breakPatterns_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "breakPatterns_func scatters some elements around in an attempt to break some patterns\nthat might cause imbalanced partitions in quicksort."
+  pos := "zsortfunc.go:240:6" })
 
 def decl54 : Decl :=
-  (.unsupported "not translated (goose config): choosePivot_func" "zsortfunc.go:261:1")
+  (.func {
+  name := "choosePivot_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "pivot", ty := (.basic .int) }, { name := "hint", ty := (.named "sort" "sortedHint" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "choosePivot_func chooses a pivot in data[a:b].\n\n[0,8): chooses a static pivot.\n[8,shortestNinther): uses the simple median-of-three method.\n[shortestNinther,∞): uses the Tukey ninther method."
+  pos := "zsortfunc.go:261:6" })
 
 def decl55 : Decl :=
-  (.unsupported "not translated (goose config): order2_func" "zsortfunc.go:298:1")
+  (.func {
+  name := "order2_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "swaps", ty := (.pointer (.basic .int)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "order2_func returns x,y where data[x] <= data[y], where x,y=a,b or x,y=b,a."
+  pos := "zsortfunc.go:298:6" })
 
 def decl56 : Decl :=
-  (.unsupported "not translated (goose config): median_func" "zsortfunc.go:307:1")
+  (.func {
+  name := "median_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "c", ty := (.basic .int) }, { name := "swaps", ty := (.pointer (.basic .int)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "median_func returns x where data[x] is the median of data[a],data[b],data[c], where x is a, b, or c."
+  pos := "zsortfunc.go:307:6" })
 
 def decl57 : Decl :=
-  (.unsupported "not translated (goose config): medianAdjacent_func" "zsortfunc.go:315:1")
+  (.func {
+  name := "medianAdjacent_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "swaps", ty := (.pointer (.basic .int)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "medianAdjacent_func finds the median of data[a - 1], data[a], data[a + 1] and stores the index into a."
+  pos := "zsortfunc.go:315:6" })
 
 def decl58 : Decl :=
-  (.unsupported "not translated (goose config): reverseRange_func" "zsortfunc.go:319:1")
+  (.func {
+  name := "reverseRange_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsortfunc.go:319:6" })
 
 def decl59 : Decl :=
-  (.unsupported "not translated (goose config): swapRange_func" "zsortfunc.go:329:1")
+  (.func {
+  name := "swapRange_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsortfunc.go:329:6" })
 
 def decl60 : Decl :=
-  (.unsupported "not translated (goose config): stable_func" "zsortfunc.go:335:1")
+  (.func {
+  name := "stable_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsortfunc.go:335:6" })
 
 def decl61 : Decl :=
-  (.unsupported "not translated (goose config): symMerge_func" "zsortfunc.go:378:1")
+  (.func {
+  name := "symMerge_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "m", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "symMerge_func merges the two sorted subsequences data[a:m] and data[m:b] using\nthe SymMerge algorithm from Pok-Son Kim and Arne Kutzner, \"Stable Minimum\nStorage Merging by Symmetric Comparisons\", in Susanne Albers and Tomasz\nRadzik, editors, Algorithms - ESA 2004, volume 3221 of Lecture Notes in\nComputer Science, pages 714-723. Springer, 2004.\n\nLet M = m-a and N = b-n. Wolog M < N.\nThe recursion depth is bound by ceil(log(N+M)).\nThe algorithm needs O(M*log(N/M + 1)) calls to data.Less.\nThe algorithm needs O((M+N)*log(M)) calls to data.Swap.\n\nThe paper gives O((M+N)*log(M)) as the number of assignments assuming a\nrotation algorithm which uses O(M+N+gcd(M+N)) assignments. The argumentation\nin the paper carries through for Swap operations, especially as the block\nswapping rotate uses only O(M+N) Swaps.\n\nsymMerge assumes non-degenerate arguments: a < m && m < b.\nHaving the caller check this condition eliminates many leaf recursion calls,\nwhich improves performance."
+  pos := "zsortfunc.go:378:6" })
 
 def decl62 : Decl :=
-  (.unsupported "not translated (goose config): rotate_func" "zsortfunc.go:464:1")
+  (.func {
+  name := "rotate_func"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.named "sort" "lessSwap" []) }, { name := "a", ty := (.basic .int) }, { name := "m", ty := (.basic .int) }, { name := "b", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "rotate_func rotates two consecutive blocks u = data[a:m] and v = data[m:b] in data:\nData of the form 'x u v y' is changed to 'x v u y'.\nrotate performs at most b-a many calls to data.Swap,\nand it assumes non-degenerate arguments: a < m && m < b."
+  pos := "zsortfunc.go:464:6" })
 
 def decl63 : Decl :=
   (.func {
@@ -411,7 +906,10 @@ def decl63 : Decl :=
 (.forS (some (.define [(.ident "i" (.localVar true 40) { ty := (.basic .int), mode := .novalue })] [(.binary .add (.ident "a" (.localVar false 42) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })])) (some (.binary .lss (.ident "i" (.localVar false 40) { ty := (.basic .int), mode := .variable }) (.ident "b" (.localVar false 41) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 40) { ty := (.basic .int), mode := .variable }) true)) [
 (.forS (some (.define [(.ident "j" (.localVar true 43) { ty := (.basic .int), mode := .novalue })] [(.ident "i" (.localVar false 40) { ty := (.basic .int), mode := .variable })])) (some (.binary .land (.binary .gtr (.ident "j" (.localVar false 43) { ty := (.basic .int), mode := .variable }) (.ident "a" (.localVar false 42) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.call (.fieldSel (.ident "data" (.localVar false 44) { ty := (.named "sort" "Interface" []), mode := .variable }) "Less" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]), mode := .value }) [(.ident "j" (.localVar false 43) { ty := (.basic .int), mode := .variable }), (.binary .sub (.ident "j" (.localVar false 43) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })) (some (.incDec (.ident "j" (.localVar false 43) { ty := (.basic .int), mode := .variable }) false)) [
 (.expr (.call (.fieldSel (.ident "data" (.localVar false 44) { ty := (.named "sort" "Interface" []), mode := .variable }) "Swap" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "j" (.localVar false 43) { ty := (.basic .int), mode := .variable }), (.binary .sub (.ident "j" (.localVar false 43) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])])])
-  pos := "zsortinterface.go:10:1" })
+  localTypes := []
+  hasBody := true
+  doc := "insertionSort sorts data[a:b] using insertion sort."
+  pos := "zsortinterface.go:10:6" })
 
 def decl64 : Decl :=
   (.func {
@@ -434,7 +932,10 @@ def decl64 : Decl :=
 (.ret [])] none),
 (.expr (.call (.fieldSel (.ident "data" (.localVar false 50) { ty := (.named "sort" "Interface" []), mode := .variable }) "Swap" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .int), (.basic .int)] false []), mode := .value }) [(.binary .add (.ident "first" (.localVar false 49) { ty := (.basic .int), mode := .variable }) (.ident "root" (.localVar false 45) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }), (.binary .add (.ident "first" (.localVar false 49) { ty := (.basic .int), mode := .variable }) (.ident "child" (.localVar false 47) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.assign [(.ident "root" (.localVar false 45) { ty := (.basic .int), mode := .variable })] [(.ident "child" (.localVar false 47) { ty := (.basic .int), mode := .variable })])])])
-  pos := "zsortinterface.go:20:1" })
+  localTypes := []
+  hasBody := true
+  doc := "siftDown implements the heap property on data[lo:hi].\nfirst is an offset into the array where the root of the heap lies."
+  pos := "zsortinterface.go:20:6" })
 
 def decl65 : Decl :=
   (.func {
@@ -454,7 +955,10 @@ def decl65 : Decl :=
 (.forS (some (.define [(.ident "i" (.localVar true 58) { ty := (.basic .int), mode := .novalue })] [(.binary .sub (.ident "hi" (.localVar false 54) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })])) (some (.binary .geq (.ident "i" (.localVar false 58) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 58) { ty := (.basic .int), mode := .variable }) false)) [
 (.expr (.call (.fieldSel (.ident "data" (.localVar false 57) { ty := (.named "sort" "Interface" []), mode := .variable }) "Swap" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "first" (.localVar false 51) { ty := (.basic .int), mode := .variable }), (.binary .add (.ident "first" (.localVar false 51) { ty := (.basic .int), mode := .variable }) (.ident "i" (.localVar false 58) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.ident "siftDown" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int), (.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "data" (.localVar false 57) { ty := (.named "sort" "Interface" []), mode := .variable }), (.ident "lo" (.localVar false 53) { ty := (.basic .int), mode := .variable }), (.ident "i" (.localVar false 58) { ty := (.basic .int), mode := .variable }), (.ident "first" (.localVar false 51) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])])
-  pos := "zsortinterface.go:38:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsortinterface.go:38:6" })
 
 def decl66 : Decl :=
   (.func {
@@ -502,7 +1006,10 @@ def decl66 : Decl :=
 (.assign [(.ident "wasBalanced" (.localVar false 59) { ty := (.basic .bool), mode := .variable })] [(.binary .geq (.ident "rightLen" (.localVar false 72) { ty := (.basic .int), mode := .variable }) (.ident "balanceThreshold" (.localVar false 73) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .bool), mode := .value })]),
 (.expr (.call (.ident "pdqsort" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int), (.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "data" (.localVar false 64) { ty := (.named "sort" "Interface" []), mode := .variable }), (.binary .add (.ident "mid" (.localVar false 69) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value }), (.ident "b" (.localVar false 62) { ty := (.basic .int), mode := .variable }), (.ident "limit" (.localVar false 65) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.assign [(.ident "b" (.localVar false 62) { ty := (.basic .int), mode := .variable })] [(.ident "mid" (.localVar false 69) { ty := (.basic .int), mode := .variable })])])))])])
-  pos := "zsortinterface.go:61:1" })
+  localTypes := []
+  hasBody := true
+  doc := "pdqsort sorts data[a:b].\nThe algorithm based on pattern-defeating quicksort(pdqsort), but without the optimizations from BlockQuicksort.\npdqsort paper: https://arxiv.org/pdf/2106.05123.pdf\nC++ implementation: https://github.com/orlp/pdqsort\nRust implementation: https://docs.rs/pdqsort/latest/pdqsort/\nlimit is the number of allowed bad (very unbalanced) pivots before falling back to heapsort."
+  pos := "zsortinterface.go:61:6" })
 
 def decl67 : Decl :=
   (.func {
@@ -538,7 +1045,10 @@ def decl67 : Decl :=
 (.incDec (.ident "j" (.localVar false 78) { ty := (.basic .int), mode := .variable }) false)]),
 (.expr (.call (.fieldSel (.ident "data" (.localVar false 76) { ty := (.named "sort" "Interface" []), mode := .variable }) "Swap" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "j" (.localVar false 78) { ty := (.basic .int), mode := .variable }), (.ident "a" (.localVar false 74) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "j" (.localVar false 78) { ty := (.basic .int), mode := .variable }), (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])
-  pos := "zsortinterface.go:135:1" })
+  localTypes := []
+  hasBody := true
+  doc := "partition does one quicksort partition.\nLet p = data[pivot]\nMoves elements in data[a:b] around, so that data[i]<p and data[j]>=p for i<newpivot and j>newpivot.\nOn return, data[newpivot] = p"
+  pos := "zsortinterface.go:135:6" })
 
 def decl68 : Decl :=
   (.func {
@@ -563,7 +1073,10 @@ def decl68 : Decl :=
 (.incDec (.ident "i" (.localVar false 83) { ty := (.basic .int), mode := .variable }) true),
 (.incDec (.ident "j" (.localVar false 84) { ty := (.basic .int), mode := .variable }) false)]),
 (.ret [(.ident "i" (.localVar false 83) { ty := (.basic .int), mode := .variable })])])
-  pos := "zsortinterface.go:173:1" })
+  localTypes := []
+  hasBody := true
+  doc := "partitionEqual partitions data[a:b] into elements equal to data[pivot] followed by elements greater than data[pivot].\nIt assumed that data[a:b] does not contain elements smaller than the data[pivot]."
+  pos := "zsortinterface.go:173:6" })
 
 def decl69 : Decl :=
   (.func {
@@ -596,7 +1109,10 @@ def decl69 : Decl :=
 .brk] none),
 (.expr (.call (.fieldSel (.ident "data" (.localVar false 90) { ty := (.named "sort" "Interface" []), mode := .variable }) "Swap" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "j" (.localVar false 92) { ty := (.basic .int), mode := .variable }), (.binary .sub (.ident "j" (.localVar false 92) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])] none)]),
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])
-  pos := "zsortinterface.go:195:1" })
+  localTypes := []
+  hasBody := true
+  doc := "partialInsertionSort partially sorts a slice, returns true if the slice is sorted at the end."
+  pos := "zsortinterface.go:195:6" })
 
 def decl70 : Decl :=
   (.func {
@@ -617,7 +1133,10 @@ def decl70 : Decl :=
 (.ifS none (.binary .geq (.ident "other" (.localVar false 99) { ty := (.basic .int), mode := .variable }) (.ident "length" (.localVar false 93) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assignOp .sub (.ident "other" (.localVar false 99) { ty := (.basic .int), mode := .variable }) (.ident "length" (.localVar false 93) { ty := (.basic .int), mode := .variable }) true true)] none),
 (.expr (.call (.fieldSel (.ident "data" (.localVar false 100) { ty := (.named "sort" "Interface" []), mode := .variable }) "Swap" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "idx" (.localVar false 98) { ty := (.basic .int), mode := .variable }), (.binary .add (.ident "a" (.localVar false 95) { ty := (.basic .int), mode := .variable }) (.ident "other" (.localVar false 99) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])] none)])
-  pos := "zsortinterface.go:240:1" })
+  localTypes := []
+  hasBody := true
+  doc := "breakPatterns scatters some elements around in an attempt to break some patterns\nthat might cause imbalanced partitions in quicksort."
+  pos := "zsortinterface.go:240:6" })
 
 def decl71 : Decl :=
   (.func {
@@ -642,7 +1161,10 @@ def decl71 : Decl :=
 (.ret [(.ident "j" (.localVar false 106) { ty := (.basic .int), mode := .variable }), (.ident "increasingHint" (.const "sort" (.named "sort" "sortedHint" []) (.int (1))) { ty := (.named "sort" "sortedHint" []), mode := .constant, val := some (.int (1)) })])]), (.mk (some [(.ident "maxSwaps" (.const "sort" (.basic .untypedInt) (.int (12))) { ty := (.basic .int), mode := .constant, val := some (.int (12)) })]) [(true, true)] [
 (.ret [(.ident "j" (.localVar false 106) { ty := (.basic .int), mode := .variable }), (.ident "decreasingHint" (.const "sort" (.named "sort" "sortedHint" []) (.int (2))) { ty := (.named "sort" "sortedHint" []), mode := .constant, val := some (.int (2)) })])]), (.mk none [] [
 (.ret [(.ident "j" (.localVar false 106) { ty := (.basic .int), mode := .variable }), (.ident "unknownHint" (.const "sort" (.named "sort" "sortedHint" []) (.int (0))) { ty := (.named "sort" "sortedHint" []), mode := .constant, val := some (.int (0)) })])])])])
-  pos := "zsortinterface.go:261:1" })
+  localTypes := []
+  hasBody := true
+  doc := "choosePivot chooses a pivot in data[a:b].\n\n[0,8): chooses a static pivot.\n[8,shortestNinther): uses the simple median-of-three method.\n[shortestNinther,∞): uses the Tukey ninther method."
+  pos := "zsortinterface.go:261:6" })
 
 def decl72 : Decl :=
   (.func {
@@ -658,7 +1180,10 @@ def decl72 : Decl :=
 (.incDec (.star (.ident "swaps" (.localVar false 112) { ty := (.pointer (.basic .int)), mode := .variable }) { ty := (.basic .int), mode := .variable }) true),
 (.ret [(.ident "b" (.localVar false 109) { ty := (.basic .int), mode := .variable }), (.ident "a" (.localVar false 110) { ty := (.basic .int), mode := .variable })])] none),
 (.ret [(.ident "a" (.localVar false 110) { ty := (.basic .int), mode := .variable }), (.ident "b" (.localVar false 109) { ty := (.basic .int), mode := .variable })])])
-  pos := "zsortinterface.go:298:1" })
+  localTypes := []
+  hasBody := true
+  doc := "order2 returns x,y where data[x] <= data[y], where x,y=a,b or x,y=b,a."
+  pos := "zsortinterface.go:298:6" })
 
 def decl73 : Decl :=
   (.func {
@@ -674,7 +1199,10 @@ def decl73 : Decl :=
 (.assign [(.ident "b" (.localVar false 114) { ty := (.basic .int), mode := .variable }), (.ident "c" (.localVar false 117) { ty := (.basic .int), mode := .variable })] [(.call (.ident "order2" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int), (.basic .int), (.pointer (.basic .int))] false [(.basic .int), (.basic .int)]), mode := .value }) [(.ident "data" (.localVar false 115) { ty := (.named "sort" "Interface" []), mode := .variable }), (.ident "b" (.localVar false 114) { ty := (.basic .int), mode := .variable }), (.ident "c" (.localVar false 117) { ty := (.basic .int), mode := .variable }), (.ident "swaps" (.localVar false 116) { ty := (.pointer (.basic .int)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.basic .int)]), mode := .value })]),
 (.assign [(.ident "a" (.localVar false 113) { ty := (.basic .int), mode := .variable }), (.ident "b" (.localVar false 114) { ty := (.basic .int), mode := .variable })] [(.call (.ident "order2" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int), (.basic .int), (.pointer (.basic .int))] false [(.basic .int), (.basic .int)]), mode := .value }) [(.ident "data" (.localVar false 115) { ty := (.named "sort" "Interface" []), mode := .variable }), (.ident "a" (.localVar false 113) { ty := (.basic .int), mode := .variable }), (.ident "b" (.localVar false 114) { ty := (.basic .int), mode := .variable }), (.ident "swaps" (.localVar false 116) { ty := (.pointer (.basic .int)), mode := .variable })] false { ty := (.tuple [(.basic .int), (.basic .int)]), mode := .value })]),
 (.ret [(.ident "b" (.localVar false 114) { ty := (.basic .int), mode := .variable })])])
-  pos := "zsortinterface.go:307:1" })
+  localTypes := []
+  hasBody := true
+  doc := "median returns x where data[x] is the median of data[a],data[b],data[c], where x is a, b, or c."
+  pos := "zsortinterface.go:307:6" })
 
 def decl74 : Decl :=
   (.func {
@@ -687,7 +1215,10 @@ def decl74 : Decl :=
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
 (.ret [(.call (.ident "median" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int), (.basic .int), (.basic .int), (.pointer (.basic .int))] false [(.basic .int)]), mode := .value }) [(.ident "data" (.localVar false 118) { ty := (.named "sort" "Interface" []), mode := .variable }), (.binary .sub (.ident "a" (.localVar false 119) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value }), (.ident "a" (.localVar false 119) { ty := (.basic .int), mode := .variable }), (.binary .add (.ident "a" (.localVar false 119) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int), mode := .value }), (.ident "swaps" (.localVar false 120) { ty := (.pointer (.basic .int)), mode := .variable })] false { ty := (.basic .int), mode := .value })])])
-  pos := "zsortinterface.go:315:1" })
+  localTypes := []
+  hasBody := true
+  doc := "medianAdjacent finds the median of data[a - 1], data[a], data[a + 1] and stores the index into a."
+  pos := "zsortinterface.go:315:6" })
 
 def decl75 : Decl :=
   (.func {
@@ -705,7 +1236,10 @@ def decl75 : Decl :=
 (.expr (.call (.fieldSel (.ident "data" (.localVar false 125) { ty := (.named "sort" "Interface" []), mode := .variable }) "Swap" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "i" (.localVar false 121) { ty := (.basic .int), mode := .variable }), (.ident "j" (.localVar false 123) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.incDec (.ident "i" (.localVar false 121) { ty := (.basic .int), mode := .variable }) true),
 (.incDec (.ident "j" (.localVar false 123) { ty := (.basic .int), mode := .variable }) false)])])
-  pos := "zsortinterface.go:319:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsortinterface.go:319:6" })
 
 def decl76 : Decl :=
   (.func {
@@ -719,7 +1253,10 @@ def decl76 : Decl :=
   body := (some [
 (.forS (some (.define [(.ident "i" (.localVar true 126) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false 126) { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 127) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 126) { ty := (.basic .int), mode := .variable }) true)) [
 (.expr (.call (.fieldSel (.ident "data" (.localVar false 130) { ty := (.named "sort" "Interface" []), mode := .variable }) "Swap" { kind := .methodVal, recv := (.named "sort" "Interface" []), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Interface" } { ty := (.func [(.basic .int), (.basic .int)] false []), mode := .value }) [(.binary .add (.ident "a" (.localVar false 128) { ty := (.basic .int), mode := .variable }) (.ident "i" (.localVar false 126) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }), (.binary .add (.ident "b" (.localVar false 129) { ty := (.basic .int), mode := .variable }) (.ident "i" (.localVar false 126) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])])
-  pos := "zsortinterface.go:329:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsortinterface.go:329:6" })
 
 def decl77 : Decl :=
   (.func {
@@ -747,7 +1284,10 @@ def decl77 : Decl :=
 (.ifS (some (.define [(.ident "m" (.localVar true 136) { ty := (.basic .int), mode := .novalue })] [(.binary .add (.ident "a" (.localVar false 132) { ty := (.basic .int), mode := .variable }) (.ident "blockSize" (.localVar false 131) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value })])) (.binary .lss (.ident "m" (.localVar false 136) { ty := (.basic .int), mode := .variable }) (.ident "n" (.localVar false 134) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "symMerge" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int), (.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "data" (.localVar false 135) { ty := (.named "sort" "Interface" []), mode := .variable }), (.ident "a" (.localVar false 132) { ty := (.basic .int), mode := .variable }), (.ident "m" (.localVar false 136) { ty := (.basic .int), mode := .variable }), (.ident "n" (.localVar false 134) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.assignOp .mul (.ident "blockSize" (.localVar false 131) { ty := (.basic .int), mode := .variable }) (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (2)) }) true true)])])
-  pos := "zsortinterface.go:335:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zsortinterface.go:335:6" })
 
 def decl78 : Decl :=
   (.func {
@@ -802,7 +1342,10 @@ def decl78 : Decl :=
 (.expr (.call (.ident "symMerge" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int), (.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "data" (.localVar false 143) { ty := (.named "sort" "Interface" []), mode := .variable }), (.ident "a" (.localVar false 138) { ty := (.basic .int), mode := .variable }), (.ident "start" (.localVar false 151) { ty := (.basic .int), mode := .variable }), (.ident "mid" (.localVar false 149) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ifS none (.binary .land (.binary .lss (.ident "mid" (.localVar false 149) { ty := (.basic .int), mode := .variable }) (.ident "end" (.localVar false 155) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.ident "end" (.localVar false 155) { ty := (.basic .int), mode := .variable }) (.ident "b" (.localVar false 141) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "symMerge" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int), (.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "data" (.localVar false 143) { ty := (.named "sort" "Interface" []), mode := .variable }), (.ident "mid" (.localVar false 149) { ty := (.basic .int), mode := .variable }), (.ident "end" (.localVar false 155) { ty := (.basic .int), mode := .variable }), (.ident "b" (.localVar false 141) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "zsortinterface.go:378:1" })
+  localTypes := []
+  hasBody := true
+  doc := "symMerge merges the two sorted subsequences data[a:m] and data[m:b] using\nthe SymMerge algorithm from Pok-Son Kim and Arne Kutzner, \"Stable Minimum\nStorage Merging by Symmetric Comparisons\", in Susanne Albers and Tomasz\nRadzik, editors, Algorithms - ESA 2004, volume 3221 of Lecture Notes in\nComputer Science, pages 714-723. Springer, 2004.\n\nLet M = m-a and N = b-n. Wolog M < N.\nThe recursion depth is bound by ceil(log(N+M)).\nThe algorithm needs O(M*log(N/M + 1)) calls to data.Less.\nThe algorithm needs O((M+N)*log(M)) calls to data.Swap.\n\nThe paper gives O((M+N)*log(M)) as the number of assignments assuming a\nrotation algorithm which uses O(M+N+gcd(M+N)) assignments. The argumentation\nin the paper carries through for Swap operations, especially as the block\nswapping rotate uses only O(M+N) Swaps.\n\nsymMerge assumes non-degenerate arguments: a < m && m < b.\nHaving the caller check this condition eliminates many leaf recursion calls,\nwhich improves performance."
+  pos := "zsortinterface.go:378:6" })
 
 def decl79 : Decl :=
   (.func {
@@ -823,15 +1366,26 @@ def decl79 : Decl :=
 (.expr (.call (.ident "swapRange" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int), (.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "data" (.localVar false 161) { ty := (.named "sort" "Interface" []), mode := .variable }), (.binary .sub (.ident "m" (.localVar false 157) { ty := (.basic .int), mode := .variable }) (.ident "i" (.localVar false 156) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }), (.binary .sub (.binary .add (.ident "m" (.localVar false 157) { ty := (.basic .int), mode := .variable }) (.ident "j" (.localVar false 159) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }) (.ident "i" (.localVar false 156) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }), (.ident "i" (.localVar false 156) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.assignOp .sub (.ident "j" (.localVar false 159) { ty := (.basic .int), mode := .variable }) (.ident "i" (.localVar false 156) { ty := (.basic .int), mode := .variable }) true true)])))]),
 (.expr (.call (.ident "swapRange" (.func "sort" []) { ty := (.func [(.named "sort" "Interface" []), (.basic .int), (.basic .int), (.basic .int)] false []), mode := .value }) [(.ident "data" (.localVar false 161) { ty := (.named "sort" "Interface" []), mode := .variable }), (.binary .sub (.ident "m" (.localVar false 157) { ty := (.basic .int), mode := .variable }) (.ident "i" (.localVar false 156) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .int), mode := .value }), (.ident "m" (.localVar false 157) { ty := (.basic .int), mode := .variable }), (.ident "i" (.localVar false 156) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "zsortinterface.go:464:1" })
+  localTypes := []
+  hasBody := true
+  doc := "rotate rotates two consecutive blocks u = data[a:m] and v = data[m:b] in data:\nData of the form 'x u v y' is changed to 'x v u y'.\nrotate performs at most b-a many calls to data.Swap,\nand it assumes non-degenerate arguments: a < m && m < b."
+  pos := "zsortinterface.go:464:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "sort", name := "Interface", typeParams := [], underlying := (.interface [(.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Less" "" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)])), (.mk "Swap" "" (.func [(.basic .int), (.basic .int)] false []))] []) },
-  { pkg := "sort", name := "xorshift", typeParams := [], underlying := (.basic .uint64) },
-  { pkg := "sort", name := "reverse", typeParams := [], underlying := (.struct [(.mk "Interface" (.named "sort" "Interface" []) true "")]) },
+  { pkg := "sort", name := "IntSlice", typeParams := [], underlying := (.slice (.basic .int)) },
+  { pkg := "sort", name := "Float64Slice", typeParams := [], underlying := (.slice (.basic .float64)) },
   { pkg := "sort", name := "StringSlice", typeParams := [], underlying := (.slice (.basic .string)) },
+  { pkg := "sort", name := "Interface", typeParams := [], underlying := (.interface [(.mk "Len" "" (.func [] false [(.basic .int)])), (.mk "Less" "" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)])), (.mk "Swap" "" (.func [(.basic .int), (.basic .int)] false []))] []) },
   { pkg := "sort", name := "sortedHint", typeParams := [], underlying := (.basic .int) },
+  { pkg := "sort", name := "xorshift", typeParams := [], underlying := (.basic .uint64) },
+  { pkg := "sort", name := "reverse", typeParams := [], underlying := (.struct [(.mk "Interface" (.named "sort" "Interface" []) true "")] "struct{sort.Interface}") },
+  { pkg := "sort", name := "lessSwap", typeParams := [], underlying := (.struct [(.mk "Less" (.func [(.basic .int), (.basic .int)] false [(.basic .bool)]) false ""), (.mk "Swap" (.func [(.basic .int), (.basic .int)] false []) false "")] "struct{Less func(i int, j int) bool; Swap func(i int, j int)}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["Search", "SearchInts", "Find", "*Hint", "xorshift", "xorshift.*", "Sort", "Reverse", "reverse", "reverse.*", "IsSorted", "Stable", "nextPowerOfTwo", "insertionSort", "siftDown", "heapSort", "pdqsort", "partition", "partitionEqual", "partialInsertionSort", "breakPatterns", "choosePivot", "order2", "median", "medianAdjacent", "reverseRange", "swapRange", "stable", "symMerge", "rotate", "SearchStrings", "Strings", "Ints", "StringSlice.Len", "StringSlice.Less", "StringSlice.Swap", "StringSlice.Sort"], imports := ["!*", "math/bits", "slices"], trusted := [], skip := [], extraTranslated := ["Interface", "lessSwap", "IntSlice", "Float64Slice", "StringSlice"], bootstrap := none }
 
 def pkg : Package where
   path := "sort"
@@ -839,5 +1393,8 @@ def pkg : Package where
   imports := [{ path := "internal/reflectlite", name := "reflectlite" }, { path := "math/bits", name := "bits" }, { path := "slices", name := "slices" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.sort

@@ -28,7 +28,10 @@ def decl0 : Decl :=
 (.ifS none (.binary .eql (.index (.ident "s" (.localVar false 1) { ty := (.slice (.basic .int)), mode := .variable }) (.ident "i" (.localVar false 3) { ty := (.basic .int), mode := .variable }) { ty := (.basic .int), mode := .variable }) (.ident "x" (.localVar false 4) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.index (.ident "s" (.localVar false 1) { ty := (.slice (.basic .int)), mode := .variable }) (.ident "i" (.localVar false 3) { ty := (.basic .int), mode := .variable }) { ty := (.basic .int), mode := .variable })] [(.ident "y" (.localVar false 5) { ty := (.basic .int), mode := .variable })])] none)]),
 (.expr (.call (.fieldSel (.ident "wg" (.localVar false 6) { ty := (.pointer (.named "sync" "WaitGroup" [])), mode := .variable }) "Done" { kind := .methodVal, recv := (.pointer (.named "sync" "WaitGroup" [])), index := [1], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])])
-  pos := "parallel_search_replace.go:13:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "parallel_search_replace.go:13:6" })
 
 def decl1 : Decl :=
   (.func {
@@ -57,15 +60,23 @@ def decl1 : Decl :=
 (.send (.ident "c" (.localVar false 10) { ty := (.chan .sendRecv (.slice (.basic .int))), mode := .variable }) (.ident "section" (.localVar false 17) { ty := (.slice (.basic .int)), mode := .variable })),
 (.assign [(.ident "offset" (.localVar false 15) { ty := (.basic .int), mode := .variable })] [(.ident "nextOffset" (.localVar false 16) { ty := (.basic .int), mode := .variable })])]),
 (.expr (.call (.fieldSel (.ident "wg" (.localVar false 11) { ty := (.named "sync" "WaitGroup" []), mode := .variable }) "Wait" { kind := .methodVal, recv := (.named "sync" "WaitGroup" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "parallel_search_replace.go:24:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "parallel_search_replace.go:24:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "sync", name := "WaitGroup", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "state" (.named "sync/atomic" "Uint64" []) false ""), (.mk "sema" (.basic .uint32) false "")]) },
+  { pkg := "sync", name := "WaitGroup", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "state" (.named "sync/atomic" "Uint64" []) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{noCopy sync.noCopy; state sync/atomic.Uint64; sema uint32}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) },
-  { pkg := "sync/atomic", name := "Uint64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")]) },
-  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct []) },
-  { pkg := "sync/atomic", name := "align64", typeParams := [], underlying := (.struct []) }]
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync/atomic", name := "Uint64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v uint64}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync/atomic", name := "align64", typeParams := [], underlying := (.struct [] "struct{}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["*"], imports := ["*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/parallel_search_replace"
@@ -73,5 +84,8 @@ def pkg : Package where
   imports := [{ path := "sync", name := "sync" }]
   decls := [decl0, decl1]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.github_com.mit_pdos.perennial.goose.testdata.examples.channel.parallel_search_replace

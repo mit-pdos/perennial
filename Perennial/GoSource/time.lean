@@ -14,172 +14,664 @@ namespace Perennial.GoSource.time
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "const declaration" "format.go:109:1")
+  (.consts [{ names := [{ name := "Layout", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [48, 49, 47, 48, 50, 32, 48, 51, 58, 48, 52, 58, 48, 53, 80, 77, 32, 39, 48, 54, 32, 45, 48, 55, 48, 48]) } }], comment := "The reference time, in numerical order." }, { names := [{ name := "ANSIC", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [77, 111, 110, 32, 74, 97, 110, 32, 95, 50, 32, 49, 53, 58, 48, 52, 58, 48, 53, 32, 50, 48, 48, 54]) } }], comment := "" }, { names := [{ name := "UnixDate", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [77, 111, 110, 32, 74, 97, 110, 32, 95, 50, 32, 49, 53, 58, 48, 52, 58, 48, 53, 32, 77, 83, 84, 32, 50, 48, 48, 54]) } }], comment := "" }, { names := [{ name := "RubyDate", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [77, 111, 110, 32, 74, 97, 110, 32, 48, 50, 32, 49, 53, 58, 48, 52, 58, 48, 53, 32, 45, 48, 55, 48, 48, 32, 50, 48, 48, 54]) } }], comment := "" }, { names := [{ name := "RFC822", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [48, 50, 32, 74, 97, 110, 32, 48, 54, 32, 49, 53, 58, 48, 52, 32, 77, 83, 84]) } }], comment := "" }, { names := [{ name := "RFC822Z", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [48, 50, 32, 74, 97, 110, 32, 48, 54, 32, 49, 53, 58, 48, 52, 32, 45, 48, 55, 48, 48]) } }], comment := "RFC822 with numeric zone" }, { names := [{ name := "RFC850", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [77, 111, 110, 100, 97, 121, 44, 32, 48, 50, 45, 74, 97, 110, 45, 48, 54, 32, 49, 53, 58, 48, 52, 58, 48, 53, 32, 77, 83, 84]) } }], comment := "" }, { names := [{ name := "RFC1123", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [77, 111, 110, 44, 32, 48, 50, 32, 74, 97, 110, 32, 50, 48, 48, 54, 32, 49, 53, 58, 48, 52, 58, 48, 53, 32, 77, 83, 84]) } }], comment := "" }, { names := [{ name := "RFC1123Z", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [77, 111, 110, 44, 32, 48, 50, 32, 74, 97, 110, 32, 50, 48, 48, 54, 32, 49, 53, 58, 48, 52, 58, 48, 53, 32, 45, 48, 55, 48, 48]) } }], comment := "RFC1123 with numeric zone" }, { names := [{ name := "RFC3339", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [50, 48, 48, 54, 45, 48, 49, 45, 48, 50, 84, 49, 53, 58, 48, 52, 58, 48, 53, 90, 48, 55, 58, 48, 48]) } }], comment := "" }, { names := [{ name := "RFC3339Nano", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [50, 48, 48, 54, 45, 48, 49, 45, 48, 50, 84, 49, 53, 58, 48, 52, 58, 48, 53, 46, 57, 57, 57, 57, 57, 57, 57, 57, 57, 90, 48, 55, 58, 48, 48]) } }], comment := "" }, { names := [{ name := "Kitchen", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [51, 58, 48, 52, 80, 77]) } }], comment := "" }, { names := [{ name := "Stamp", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [74, 97, 110, 32, 95, 50, 32, 49, 53, 58, 48, 52, 58, 48, 53]) } }], comment := "" }, { names := [{ name := "StampMilli", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [74, 97, 110, 32, 95, 50, 32, 49, 53, 58, 48, 52, 58, 48, 53, 46, 48, 48, 48]) } }], comment := "" }, { names := [{ name := "StampMicro", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [74, 97, 110, 32, 95, 50, 32, 49, 53, 58, 48, 52, 58, 48, 53, 46, 48, 48, 48, 48, 48, 48]) } }], comment := "" }, { names := [{ name := "StampNano", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [74, 97, 110, 32, 95, 50, 32, 49, 53, 58, 48, 52, 58, 48, 53, 46, 48, 48, 48, 48, 48, 48, 48, 48, 48]) } }], comment := "" }, { names := [{ name := "DateTime", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [50, 48, 48, 54, 45, 48, 49, 45, 48, 50, 32, 49, 53, 58, 48, 52, 58, 48, 53]) } }], comment := "" }, { names := [{ name := "DateOnly", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [50, 48, 48, 54, 45, 48, 49, 45, 48, 50]) } }], comment := "" }, { names := [{ name := "TimeOnly", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [49, 53, 58, 48, 52, 58, 48, 53]) } }], comment := "" }])
 
 def decl1 : Decl :=
-  (.unsupported "const declaration" "format.go:132:1")
+  (.consts [{ names := [{ name := "_", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "stdLongMonth", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (257)) } }], comment := "\"January\"" }, { names := [{ name := "stdMonth", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (258)) } }], comment := "\"Jan\"" }, { names := [{ name := "stdNumMonth", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (259)) } }], comment := "\"1\"" }, { names := [{ name := "stdZeroMonth", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (260)) } }], comment := "\"01\"" }, { names := [{ name := "stdLongWeekDay", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (261)) } }], comment := "\"Monday\"" }, { names := [{ name := "stdWeekDay", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (262)) } }], comment := "\"Mon\"" }, { names := [{ name := "stdDay", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (263)) } }], comment := "\"2\"" }, { names := [{ name := "stdUnderDay", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (264)) } }], comment := "\"_2\"" }, { names := [{ name := "stdZeroDay", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (265)) } }], comment := "\"02\"" }, { names := [{ name := "stdUnderYearDay", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (522)) } }], comment := "\"__2\"" }, { names := [{ name := "stdZeroYearDay", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (523)) } }], comment := "\"002\"" }, { names := [{ name := "stdHour", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1036)) } }], comment := "\"15\"" }, { names := [{ name := "stdHour12", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1037)) } }], comment := "\"3\"" }, { names := [{ name := "stdZeroHour12", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1038)) } }], comment := "\"03\"" }, { names := [{ name := "stdMinute", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1039)) } }], comment := "\"4\"" }, { names := [{ name := "stdZeroMinute", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1040)) } }], comment := "\"04\"" }, { names := [{ name := "stdSecond", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1041)) } }], comment := "\"5\"" }, { names := [{ name := "stdZeroSecond", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1042)) } }], comment := "\"05\"" }, { names := [{ name := "stdLongYear", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (275)) } }], comment := "\"2006\"" }, { names := [{ name := "stdYear", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (276)) } }], comment := "\"06\"" }, { names := [{ name := "stdPM", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1045)) } }], comment := "\"PM\"" }, { names := [{ name := "stdpm", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1046)) } }], comment := "\"pm\"" }, { names := [{ name := "stdTZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (23)) } }], comment := "\"MST\"" }, { names := [{ name := "stdISO8601TZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (24)) } }], comment := "\"Z0700\"  // prints Z for UTC" }, { names := [{ name := "stdISO8601SecondsTZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (25)) } }], comment := "\"Z070000\"" }, { names := [{ name := "stdISO8601ShortTZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (26)) } }], comment := "\"Z07\"" }, { names := [{ name := "stdISO8601ColonTZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (27)) } }], comment := "\"Z07:00\" // prints Z for UTC" }, { names := [{ name := "stdISO8601ColonSecondsTZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (28)) } }], comment := "\"Z07:00:00\"" }, { names := [{ name := "stdNumTZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (29)) } }], comment := "\"-0700\"  // always numeric" }, { names := [{ name := "stdNumSecondsTz", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (30)) } }], comment := "\"-070000\"" }, { names := [{ name := "stdNumShortTZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (31)) } }], comment := "\"-07\"    // always numeric" }, { names := [{ name := "stdNumColonTZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "\"-07:00\" // always numeric" }, { names := [{ name := "stdNumColonSecondsTZ", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33)) } }], comment := "\"-07:00:00\"" }, { names := [{ name := "stdFracSecond0", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (34)) } }], comment := "\".0\", \".00\", ... , trailing zeros included" }, { names := [{ name := "stdFracSecond9", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (35)) } }], comment := "\".9\", \".99\", ..., trailing zeros omitted" }, { names := [{ name := "stdNeedDate", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "need month, day, year" }, { names := [{ name := "stdNeedYday", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "need yday" }, { names := [{ name := "stdNeedClock", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "need hour, minute, second" }, { names := [{ name := "stdArgShift", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "extra argument in high bits, above low stdArgShift" }, { names := [{ name := "stdSeparatorShift", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (28)) } }], comment := "extra argument in high 4 bits for fractional second separators" }, { names := [{ name := "stdMask", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65535)) } }], comment := "mask out argument" }])
 
 def decl2 : Decl :=
-  (.unsupported "var declaration" "format.go:179:1")
+  (.vars [{ names := [{ name := "std0x", ty := (.array 6 (.basic .int)), blankName := "_@format.go:179" }], hasValues := true, source := "var std0x = [...]int{stdZeroMonth, stdZeroDay, stdZeroHour12, stdZeroMinute, stdZeroSecond, stdYear}", declaresTypes := false }])
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): startsWithLowerCase" "format.go:183:1")
+  (.func {
+  name := "startsWithLowerCase"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "str", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "startsWithLowerCase reports whether the string has a lower-case letter at the beginning.\nIts purpose is to prevent matching strings like \"Month\" when looking for \"Mon\"."
+  pos := "format.go:183:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): nextStdChunk" "format.go:203:1")
+  (.func {
+  name := "nextStdChunk"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "layout", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "prefix", ty := (.basic .string) }, { name := "std", ty := (.basic .int) }, { name := "suffix", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "nextStdChunk finds the first occurrence of a std string in\nlayout and returns the text before, the std string, and the text after.\n\nnextStdChunk should be an internal detail,\nbut widely used packages access it using linkname.\nNotable members of the hall of shame include:\n  - github.com/searKing/golang/go\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "format.go:203:6" })
 
 def decl5 : Decl :=
-  (.unsupported "var declaration" "format.go:338:1")
+  (.vars [{ names := [{ name := "longDayNames", ty := (.slice (.basic .string)), blankName := "_@format.go:338" }], hasValues := true, source := "var longDayNames = []string{ \"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", }", declaresTypes := false }])
 
 def decl6 : Decl :=
-  (.unsupported "var declaration" "format.go:348:1")
+  (.vars [{ names := [{ name := "shortDayNames", ty := (.slice (.basic .string)), blankName := "_@format.go:348" }], hasValues := true, source := "var shortDayNames = []string{ \"Sun\", \"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", }", declaresTypes := false }])
 
 def decl7 : Decl :=
-  (.unsupported "var declaration" "format.go:358:1")
+  (.vars [{ names := [{ name := "shortMonthNames", ty := (.slice (.basic .string)), blankName := "_@format.go:358" }], hasValues := true, source := "var shortMonthNames = []string{ \"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\", }", declaresTypes := false }])
 
 def decl8 : Decl :=
-  (.unsupported "var declaration" "format.go:373:1")
+  (.vars [{ names := [{ name := "longMonthNames", ty := (.slice (.basic .string)), blankName := "_@format.go:373" }], hasValues := true, source := "var longMonthNames = []string{ \"January\", \"February\", \"March\", \"April\", \"May\", \"June\", \"July\", \"August\", \"September\", \"October\", \"November\", \"December\", }", declaresTypes := false }])
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): match" "format.go:390:1")
+  (.func {
+  name := "match"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s1", ty := (.basic .string) }, { name := "s2", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "match reports whether s1 and s2 match ignoring case.\nIt is assumed s1 and s2 are the same length."
+  pos := "format.go:390:6" })
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): lookup" "format.go:406:1")
+  (.func {
+  name := "lookup"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "tab", ty := (.slice (.basic .string)) }, { name := "val", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format.go:406:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): appendInt" "format.go:418:1")
+  (.func {
+  name := "appendInt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "x", ty := (.basic .int) }, { name := "width", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "appendInt appends the decimal form of x to b and returns the result.\nIf the decimal form (excluding sign) is shorter than width, the result is padded with leading 0's.\nDuplicates functionality in strconv, but avoids dependency."
+  pos := "format.go:418:6" })
 
 def decl12 : Decl :=
-  (.unsupported "var declaration" "format.go:468:1")
+  (.vars [{ names := [{ name := "errAtoi", ty := (.named "" "error" []), blankName := "_@format.go:468" }], hasValues := true, source := "var errAtoi = errors.New(\"time: invalid number\")", declaresTypes := false }])
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): atoi" "format.go:471:1")
+  (.func {
+  name := "atoi"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "bytes", constraint := (.interface [] [(.union [(.mk false (.slice (.alias "" "byte" [] (.basic .uint8)))), (.mk false (.basic .string))])]) }]
+  params := [{ name := "s", ty := (.typeParam "bytes" 0) }]
+  variadic := false
+  results := [{ name := "x", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Duplicates functionality in strconv, but avoids dependency."
+  pos := "format.go:471:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): stdFracSecond" "format.go:491:1")
+  (.func {
+  name := "stdFracSecond"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "code", ty := (.basic .int) }, { name := "n", ty := (.basic .int) }, { name := "c", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "The \"std\" value passed to appendNano contains two packed fields: the number of\ndigits after the decimal and the separator character (period or comma).\nThese functions pack and unpack that variable."
+  pos := "format.go:491:6" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): digitsLen" "format.go:499:1")
+  (.func {
+  name := "digitsLen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "std", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format.go:499:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): separator" "format.go:503:1")
+  (.func {
+  name := "separator"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "std", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "byte" [] (.basic .uint8)) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format.go:503:6" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): appendNano" "format.go:512:1")
+  (.func {
+  name := "appendNano"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "nanosec", ty := (.basic .int) }, { name := "std", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "appendNano appends a fractional second, as nanoseconds, to b\nand returns the result. The nanosec must be within [0, 999999999]."
+  pos := "format.go:512:6" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): String" "format.go:546:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "String returns the time formatted using the format string\n\n\t\"2006-01-02 15:04:05.999999999 -0700 MST\"\n\nIf the time has a monotonic clock reading, the returned string\nincludes a final field \"m=±<value>\", where value is the monotonic\nclock reading formatted as a decimal number of seconds.\n\nThe returned string is meant for debugging; for a stable serialized\nrepresentation, use t.MarshalText, t.MarshalBinary, or t.Format\nwith an explicit format string."
+  pos := "format.go:546:15" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): GoString" "format.go:577:1")
+  (.func {
+  name := "GoString"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GoString implements [fmt.GoStringer] and formats t to be printed in Go source\ncode."
+  pos := "format.go:577:15" })
 
 def decl20 : Decl :=
-  (.unsupported "not translated (goose config): Format" "format.go:639:1")
+  (.func {
+  name := "Format"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "layout", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Format returns a textual representation of the time value formatted according\nto the layout defined by the argument. See the documentation for the\nconstant called [Layout] to see how to represent the layout format.\n\nThe executable example for [Time.Format] demonstrates the working\nof the layout string in detail and is a good reference."
+  pos := "format.go:639:15" })
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): AppendFormat" "format.go:655:1")
+  (.func {
+  name := "AppendFormat"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "layout", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AppendFormat is like [Time.Format] but appends the textual\nrepresentation to b and returns the extended buffer."
+  pos := "format.go:655:15" })
 
 def decl22 : Decl :=
-  (.unsupported "not translated (goose config): appendFormat" "format.go:667:1")
+  (.func {
+  name := "appendFormat"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "layout", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format.go:667:15" })
 
 def decl23 : Decl :=
-  (.unsupported "var declaration" "format.go:838:1")
+  (.vars [{ names := [{ name := "errBad", ty := (.named "" "error" []), blankName := "_@format.go:838" }], hasValues := true, source := "var errBad = errors.New(\"bad value for field\") // placeholder not passed to user", declaresTypes := false }])
 
 def decl24 : Decl :=
-  (.unsupported "type declaration" "format.go:841:1")
+  (.types [{ name := "ParseError", isAlias := false, typeParams := [], defn := (.struct [(.mk "Layout" (.basic .string) false ""), (.mk "Value" (.basic .string) false ""), (.mk "LayoutElem" (.basic .string) false ""), (.mk "ValueElem" (.basic .string) false ""), (.mk "Message" (.basic .string) false "")] "struct{Layout string; Value string; LayoutElem string; ValueElem string; Message string}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "ParseError", origin := "ParseError.Error" }], pos := "format.go:841:6" }])
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): newParseError" "format.go:851:1")
+  (.func {
+  name := "newParseError"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "layout", ty := (.basic .string) }, { name := "value", ty := (.basic .string) }, { name := "layoutElem", ty := (.basic .string) }, { name := "valueElem", ty := (.basic .string) }, { name := "message", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "time" "ParseError" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "newParseError creates a new ParseError.\nThe provided value and valueElem are cloned to avoid escaping their values."
+  pos := "format.go:851:6" })
 
 def decl26 : Decl :=
-  (.unsupported "const declaration" "format.go:859:1")
+  (.consts [{ names := [{ name := "lowerhex", info := { ty := (.basic .untypedString), mode := .constant, val := some (.string [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102]) } }], comment := "" }, { names := [{ name := "runeSelf", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "runeError", info := { ty := (.basic .untypedRune), mode := .constant, val := some (.int (65533)) } }], comment := "" }])
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): quote" "format.go:865:1")
+  (.func {
+  name := "quote"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format.go:865:6" })
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): Error" "format.go:902:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "e", ty := (.pointer (.named "time" "ParseError" [])), typeName := "ParseError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Error returns the string representation of a ParseError."
+  pos := "format.go:902:22" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): isDigit" "format.go:915:1")
+  (.func {
+  name := "isDigit"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "bytes", constraint := (.interface [] [(.union [(.mk false (.slice (.alias "" "byte" [] (.basic .uint8)))), (.mk false (.basic .string))])]) }]
+  params := [{ name := "s", ty := (.typeParam "bytes" 0) }, { name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "isDigit reports whether s[i] is in range and is a decimal digit."
+  pos := "format.go:915:6" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): getnum" "format.go:926:1")
+  (.func {
+  name := "getnum"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "fixed", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "getnum parses s[0:1] or s[0:2] (fixed forces s[0:2])\nas a decimal integer and returns the integer and the\nremainder of the string."
+  pos := "format.go:926:6" })
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): getnum3" "format.go:942:1")
+  (.func {
+  name := "getnum3"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "fixed", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "getnum3 parses s[0:1], s[0:2], or s[0:3] (fixed forces s[0:3])\nas a decimal integer and returns the integer and the remainder\nof the string."
+  pos := "format.go:942:6" })
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): cutspace" "format.go:953:1")
+  (.func {
+  name := "cutspace"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format.go:953:6" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): skip" "format.go:962:1")
+  (.func {
+  name := "skip"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "value", ty := (.basic .string) }, { name := "prefix", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "skip removes the given prefix from value,\ntreating runs of space characters as equivalent."
+  pos := "format.go:962:6" })
 
 def decl34 : Decl :=
-  (.unsupported "not translated (goose config): Parse" "format.go:1023:1")
+  (.func {
+  name := "Parse"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "layout", ty := (.basic .string) }, { name := "value", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Parse parses a formatted string and returns the time value it represents.\nSee the documentation for the constant called [Layout] to see how to\nrepresent the format. The second argument must be parseable using\nthe format string (layout) provided as the first argument.\n\nThe example for [Time.Format] demonstrates the working of the layout string\nin detail and is a good reference.\n\nWhen parsing (only), the input may contain a fractional second\nfield immediately after the seconds field, even if the layout does not\nsignify its presence. In that case either a comma or a decimal point\nfollowed by a maximal series of digits is parsed as a fractional second.\nFractional seconds are truncated to nanosecond precision.\n\nElements omitted from the layout are assumed to be zero or, when\nzero is impossible, one, so parsing \"3:04pm\" returns the time\ncorresponding to Jan 1, year 0, 15:04:00 UTC (note that because the year is\n0, this time is before the zero Time).\nYears must be in the range 0000..9999. The day of the week is checked\nfor syntax but it is otherwise ignored.\n\nFor layouts specifying the two-digit year 06, a value NN >= 69 will be treated\nas 19NN and a value NN < 69 will be treated as 20NN.\n\nThe remainder of this comment describes the handling of time zones.\n\nIn the absence of a time zone indicator, Parse returns a time in UTC.\n\nWhen parsing a time with a zone offset like -0700, if the offset corresponds\nto a time zone used by the current location ([Local]), then Parse uses that\nlocation and zone in the returned time. Otherwise it records the time as\nbeing in a fabricated location with time fixed at the given zone offset.\n\nWhen parsing a time with a zone abbreviation like MST, if the zone abbreviation\nhas a defined offset in the current location, then that offset is used.\nThe zone abbreviation \"UTC\" is recognized as UTC regardless of location.\nIf the zone abbreviation is unknown, Parse records the time as being\nin a fabricated location with the given zone abbreviation and a zero offset.\nThis choice means that such a time can be parsed and reformatted with the\nsame layout losslessly, but the exact instant used in the representation will\ndiffer by the actual zone offset. To avoid such problems, prefer time layouts\nthat use a numeric zone offset, or use [ParseInLocation]."
+  pos := "format.go:1023:6" })
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): ParseInLocation" "format.go:1038:1")
+  (.func {
+  name := "ParseInLocation"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "layout", ty := (.basic .string) }, { name := "value", ty := (.basic .string) }, { name := "loc", ty := (.pointer (.named "time" "Location" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ParseInLocation is like Parse but differs in two important ways.\nFirst, in the absence of time zone information, Parse interprets a time as UTC;\nParseInLocation interprets the time as in the given location.\nSecond, when given a zone offset or abbreviation, Parse tries to match it\nagainst the Local location; ParseInLocation uses the given location."
+  pos := "format.go:1038:6" })
 
 def decl36 : Decl :=
-  (.unsupported "not translated (goose config): parse" "format.go:1048:1")
+  (.func {
+  name := "parse"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "layout", ty := (.basic .string) }, { name := "value", ty := (.basic .string) }, { name := "defaultLocation", ty := (.pointer (.named "time" "Location" [])) }, { name := "local", ty := (.pointer (.named "time" "Location" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format.go:1048:6" })
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): parseTimeZone" "format.go:1443:1")
+  (.func {
+  name := "parseTimeZone"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "value", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "length", ty := (.basic .int) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "parseTimeZone parses a time zone string and returns its length. Time zones\nare human-generated and unpredictable. We can't do precise error checking.\nOn the other hand, for a correct parse there must be a time zone at the\nbeginning of the string, so it's almost always true that there's one\nthere. We look at the beginning of the string for a run of upper-case letters.\nIf there are more than 5, it's an error.\nIf there are 4 or 5 and the last is a T, it's a time zone.\nIf there are 3, it's a time zone.\nOtherwise, other than special cases, it's not a time zone.\nGMT is special because it can have an hour offset."
+  pos := "format.go:1443:6" })
 
 def decl38 : Decl :=
-  (.unsupported "not translated (goose config): parseGMT" "format.go:1493:1")
+  (.func {
+  name := "parseGMT"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "value", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "parseGMT parses a GMT time zone. The input string is known to start \"GMT\".\nThe function checks whether that is followed by a sign and a number in the\nrange -23 through +23 excluding zero."
+  pos := "format.go:1493:6" })
 
 def decl39 : Decl :=
-  (.unsupported "not translated (goose config): parseSignedOffset" "format.go:1505:1")
+  (.func {
+  name := "parseSignedOffset"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "value", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "parseSignedOffset parses a signed timezone offset (e.g. \"+03\" or \"-04\").\nThe function checks for a signed number in the range -23 through +23 excluding zero.\nReturns length of the found offset string or 0 otherwise."
+  pos := "format.go:1505:6" })
 
 def decl40 : Decl :=
-  (.unsupported "not translated (goose config): commaOrPeriod" "format.go:1522:1")
+  (.func {
+  name := "commaOrPeriod"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.alias "" "byte" [] (.basic .uint8)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format.go:1522:6" })
 
 def decl41 : Decl :=
-  (.unsupported "not translated (goose config): parseNanoseconds" "format.go:1526:1")
+  (.func {
+  name := "parseNanoseconds"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "bytes", constraint := (.interface [] [(.union [(.mk false (.slice (.alias "" "byte" [] (.basic .uint8)))), (.mk false (.basic .string))])]) }]
+  params := [{ name := "value", ty := (.typeParam "bytes" 0) }, { name := "nbytes", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "ns", ty := (.basic .int) }, { name := "rangeErrString", ty := (.basic .string) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format.go:1526:6" })
 
 def decl42 : Decl :=
-  (.unsupported "var declaration" "format.go:1551:1")
+  (.vars [{ names := [{ name := "errLeadingInt", ty := (.named "" "error" []), blankName := "_@format.go:1551" }], hasValues := true, source := "var errLeadingInt = errors.New(\"time: bad [0-9]*\") // never printed", declaresTypes := false }])
 
 def decl43 : Decl :=
-  (.unsupported "not translated (goose config): leadingInt" "format.go:1554:1")
+  (.func {
+  name := "leadingInt"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "bytes", constraint := (.interface [] [(.union [(.mk false (.slice (.alias "" "byte" [] (.basic .uint8)))), (.mk false (.basic .string))])]) }]
+  params := [{ name := "s", ty := (.typeParam "bytes" 0) }]
+  variadic := false
+  results := [{ name := "x", ty := (.basic .uint64) }, { name := "rem", ty := (.typeParam "bytes" 0) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "leadingInt consumes the leading [0-9]* from s."
+  pos := "format.go:1554:6" })
 
 def decl44 : Decl :=
-  (.unsupported "not translated (goose config): leadingFraction" "format.go:1577:1")
+  (.func {
+  name := "leadingFraction"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "x", ty := (.basic .uint64) }, { name := "scale", ty := (.basic .float64) }, { name := "rem", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "leadingFraction consumes the leading [0-9]* from s.\nIt is used only for fractions, so does not return an error on overflow,\nit just stops accumulating precision."
+  pos := "format.go:1577:6" })
 
 def decl45 : Decl :=
-  (.unsupported "type declaration" "format.go:1606:1")
+  (.types [{ name := "parseDurationError", isAlias := false, typeParams := [], defn := (.struct [(.mk "message" (.basic .string) false ""), (.mk "value" (.basic .string) false "")] "struct{message string; value string}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "parseDurationError", origin := "parseDurationError.Error" }], pos := "format.go:1606:6" }])
 
 def decl46 : Decl :=
-  (.unsupported "not translated (goose config): Error" "format.go:1611:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "e", ty := (.pointer (.named "time" "parseDurationError" [])), typeName := "parseDurationError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format.go:1611:30" })
 
 def decl47 : Decl :=
-  (.unsupported "var declaration" "format.go:1615:1")
+  (.vars [{ names := [{ name := "unitMap", ty := (.map (.basic .string) (.basic .uint64)), blankName := "_@format.go:1615" }], hasValues := true, source := "var unitMap = map[string]uint64{ \"ns\": uint64(Nanosecond), \"us\": uint64(Microsecond), \"µs\": uint64(Microsecond), \"μs\": uint64(Microsecond), \"ms\": uint64(Millisecond), \"s\": uint64(Second), \"m\": uint64(Minute), \"h\": uint64(Hour), }", declaresTypes := false }])
 
 def decl48 : Decl :=
-  (.unsupported "not translated (goose config): ParseDuration" "format.go:1631:1")
+  (.func {
+  name := "ParseDuration"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Duration" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ParseDuration parses a duration string.\nA duration string is a possibly signed sequence of\ndecimal numbers, each with optional fraction and a unit suffix,\nsuch as \"300ms\", \"-1.5h\" or \"2h45m\".\nValid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\"."
+  pos := "format.go:1631:6" })
 
 def decl49 : Decl :=
-  (.unsupported "not translated (goose config): appendFormatRFC3339" "format_rfc3339.go:18:1")
+  (.func {
+  name := "appendFormatRFC3339"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "nanos", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format_rfc3339.go:18:15" })
 
 def decl50 : Decl :=
-  (.unsupported "not translated (goose config): appendStrictRFC3339" "format_rfc3339.go:62:1")
+  (.func {
+  name := "appendStrictRFC3339"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format_rfc3339.go:62:15" })
 
 def decl51 : Decl :=
-  (.unsupported "not translated (goose config): parseRFC3339" "format_rfc3339.go:82:1")
+  (.func {
+  name := "parseRFC3339"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "bytes", constraint := (.interface [] [(.union [(.mk false (.slice (.alias "" "byte" [] (.basic .uint8)))), (.mk false (.basic .string))])]) }]
+  params := [{ name := "s", ty := (.typeParam "bytes" 0) }, { name := "local", ty := (.pointer (.named "time" "Location" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format_rfc3339.go:82:6" })
 
 def decl52 : Decl :=
-  (.unsupported "not translated (goose config): parseStrictRFC3339" "format_rfc3339.go:155:1")
+  (.func {
+  name := "parseStrictRFC3339"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "format_rfc3339.go:155:6" })
 
 def decl53 : Decl :=
-  (.unsupported "not translated (goose config): Sleep" "sleep.go:14:1")
+  (.func {
+  name := "Sleep"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "d", ty := (.named "time" "Duration" []) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Sleep pauses the current goroutine for at least the duration d.\nA negative or zero duration causes Sleep to return immediately."
+  pos := "sleep.go:14:6" })
 
 def decl54 : Decl :=
-  (.unsupported "var declaration" "sleep.go:16:1")
+  (.vars [{ names := [{ name := "asynctimerchan", ty := (.pointer (.named "internal/godebug" "Setting" [])), blankName := "_@sleep.go:16" }], hasValues := true, source := "var asynctimerchan = godebug.New(\"asynctimerchan\")", declaresTypes := false }])
 
 def decl55 : Decl :=
-  (.unsupported "not translated (goose config): syncTimer" "sleep.go:22:1")
+  (.func {
+  name := "syncTimer"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.chan .sendRecv (.named "time" "Time" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .unsafePointer) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "syncTimer returns c as an unsafe.Pointer, for passing to newTimer.\nIf the GODEBUG asynctimerchan has disabled the async timer chan\ncode, then syncTimer always returns nil, to disable the special\nchannel code paths in the runtime."
+  pos := "sleep.go:22:6" })
 
 def decl56 : Decl :=
   (.func {
@@ -197,7 +689,10 @@ def decl56 : Decl :=
 (.ifS none (.binary .lss (.ident "t" (.localVar false 1) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.ident "t" (.localVar false 1) { ty := (.basic .int64), mode := .variable })] [(.binary .sub (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (63)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775808)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int64), mode := .constant, val := some (.int (9223372036854775807)) })])] none),
 (.ret [(.ident "t" (.localVar false 1) { ty := (.basic .int64), mode := .variable })])])
-  pos := "sleep.go:52:1" })
+  localTypes := []
+  hasBody := true
+  doc := "when is a helper function for setting the 'when' field of a runtimeTimer.\nIt returns what the time will be, in nanoseconds, Duration d in the future.\nIf d is negative, it is ignored. If the returned value would be less than\nzero because of an overflow, MaxInt64 is returned."
+  pos := "sleep.go:52:6" })
 
 def decl57 : Decl :=
   (.func {
@@ -205,16 +700,19 @@ def decl57 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "when", ty := (.basic .int64) }, { name := "period", ty := (.basic .int64) }, { name := "f", ty := (.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []) }, { name := "arg", ty := (.interface [] []) }, { name := "cp", ty := (.basic .unsafePointer) }]
+  params := [{ name := "when", ty := (.basic .int64) }, { name := "period", ty := (.basic .int64) }, { name := "f", ty := (.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []) }, { name := "arg", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "cp", ty := (.basic .unsafePointer) }]
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "time" "Timer" [])) }]
   body := (some [
-(.define [(.ident "fire" (.localVar true 2) { ty := (.func [] false []), mode := .novalue })] [(.call (.ident "timerFunc" (.func "time" []) { ty := (.func [(.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []), (.interface [] [])] false [(.func [] false [])]), mode := .value }) [(.ident "f" (.localVar false 3) { ty := (.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []), mode := .variable }), (.ident "arg" (.localVar false 4) { ty := (.interface [] []), mode := .variable })] false { ty := (.func [] false []), mode := .value })]),
+(.define [(.ident "fire" (.localVar true 2) { ty := (.func [] false []), mode := .novalue })] [(.call (.ident "timerFunc" (.func "time" []) { ty := (.func [(.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []), (.alias "" "any" [] (.interface [] []))] false [(.func [] false [])]), mode := .value }) [(.ident "f" (.localVar false 3) { ty := (.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []), mode := .variable }), (.ident "arg" (.localVar false 4) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] false { ty := (.func [] false []), mode := .value })]),
 (.expr (.call (.ident "checkWhen" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int64)] false []), mode := .value }) [(.ident "when" (.localVar false 5) { ty := (.basic .int64), mode := .variable }), (.ident "period" (.localVar false 6) { ty := (.basic .int64), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.define [(.ident "t" (.localVar true 7) { ty := (.pointer (.named "time" "Timer" [])), mode := .novalue })] [(.call (.ident "newRuntimeTimer" (.func "time" []) { ty := (.func [(.func [] false [])] false [(.pointer (.named "time" "Timer" []))]), mode := .value }) [(.ident "fire" (.localVar false 2) { ty := (.func [] false []), mode := .variable })] false { ty := (.pointer (.named "time" "Timer" [])), mode := .value })]),
 (.expr (.call (.ident "startTimer" (.func "time" []) { ty := (.func [(.func [] false []), (.basic .int64), (.basic .int64)] false []), mode := .value }) [(.ident "fire" (.localVar false 2) { ty := (.func [] false []), mode := .variable }), (.ident "when" (.localVar false 5) { ty := (.basic .int64), mode := .variable }), (.ident "period" (.localVar false 6) { ty := (.basic .int64), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "t" (.localVar false 7) { ty := (.pointer (.named "time" "Timer" [])), mode := .variable })])])
-  pos := "sleep.go:36:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: the runtime's newTimer (runtime/time.go) allocates a timer\n(runtime.timeTimer: the Timer's fields, then the runtime's state), sets\ninitTimer, and arms it: once the runtime clock reaches when it calls\nf(arg, seq, delay) from the timer goroutine, and again every period if\nperiod != 0. The arming (timer.modify) throws if when <= 0 or period < 0;\nthe model is stuck there (startTimer). Its channel argument cp only makes the\ntimer's channel synchronous; NewTimer's and NewTicker's models pass nil and\nchoose the channel's kind themselves (makeTimerChan), and AfterFunc passes\nnil. The model calls f with arbitrary seq and delay, so it covers the\nruntime's."
+  pos := "sleep.go:36:6" })
 
 def decl58 : Decl :=
   (.func {
@@ -227,7 +725,10 @@ def decl58 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.ident "stopTimerAt" (.func "time" []) { ty := (.func [(.basic .unsafePointer)] false [(.basic .bool)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.ident "t" (.localVar false 8) { ty := (.pointer (.named "time" "Timer" [])), mode := .variable })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "sleep.go:50:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: the runtime's stopTimer stops the runtime's timer t and reports\nwhether it stopped it before it fired. The model loads t's runtime state\n(stuck if t is not one of the runtime's timers: a Timer the program\nallocated, or a copy, where Go reads memory that is not a timer) and returns\nan arbitrary bool; it does not stop the timer, whose firings may still\nhappen (each one is a schedule of Go's in which Stop came later)."
+  pos := "sleep.go:50:6" })
 
 def decl59 : Decl :=
   (.func {
@@ -240,10 +741,13 @@ def decl59 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.ident "resetTimerAt" (.func "time" []) { ty := (.func [(.basic .unsafePointer), (.basic .int64), (.basic .int64)] false [(.basic .bool)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.ident "t" (.localVar false 9) { ty := (.pointer (.named "time" "Timer" [])), mode := .variable })] false { ty := (.basic .unsafePointer), mode := .value }), (.ident "when" (.localVar false 10) { ty := (.basic .int64), mode := .variable }), (.ident "period" (.localVar false 11) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "sleep.go:59:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: the runtime's resetTimer re-arms t (when, period: the arming throws\nas newTimer's does) and reports whether it was armed. The model loads t's\nruntime state as stopTimer does, is stuck where Go throws, starts one more\nfiring goroutine with the state's call (startTimer) and returns an arbitrary\nbool. The earlier firings may still happen (as if Reset came later)."
+  pos := "sleep.go:59:6" })
 
 def decl60 : Decl :=
-  (.unsupported "type declaration" "sleep.go:89:1")
+  (.types [{ name := "Timer", isAlias := false, typeParams := [], defn := (.struct [(.mk "C" (.chan .recvOnly (.named "time" "Time" [])) false ""), (.mk "initTimer" (.basic .bool) false "")] "struct{C <-chan time.Time; initTimer bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Reset", id := "Reset", index := [1], sig := (.func [(.named "time" "Duration" [])] false [(.basic .bool)]), recvPtr := true, recvName := "Timer", origin := "Timer.Reset" }, { name := "Stop", id := "Stop", index := [0], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Timer", origin := "Timer.Stop" }], pos := "sleep.go:89:6" }])
 
 def decl61 : Decl :=
   (.func {
@@ -258,7 +762,10 @@ def decl61 : Decl :=
 (.ifS none (.unary .not (.fieldSel (.ident "t" (.localVar false 12) { ty := (.pointer (.named "time" "Timer" [])), mode := .variable }) "initTimer" { kind := .fieldVal, recv := (.pointer (.named "time" "Timer" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 105, 109, 101, 58, 32, 83, 116, 111, 112, 32, 99, 97, 108, 108, 101, 100, 32, 111, 110, 32, 117, 110, 105, 110, 105, 116, 105, 97, 108, 105, 122, 101, 100, 32, 84, 105, 109, 101, 114]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ret [(.call (.ident "stopTimer" (.func "time" []) { ty := (.func [(.pointer (.named "time" "Timer" []))] false [(.basic .bool)]), mode := .value }) [(.ident "t" (.localVar false 12) { ty := (.pointer (.named "time" "Timer" [])), mode := .variable })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "sleep.go:113:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Stop prevents the [Timer] from firing.\nIt returns true if the call stops the timer, false if the timer has already\nexpired or been stopped.\n\nFor a func-based timer created with [AfterFunc](d, f),\nif t.Stop returns false, then the timer has already expired\nand the function f has been started in its own goroutine;\nStop does not wait for f to complete before returning.\nIf the caller needs to know whether f is completed,\nit must coordinate with f explicitly.\n\nFor a chan-based timer created with NewTimer(d), as of Go 1.23,\nany receive from t.C after Stop has returned is guaranteed to block\nrather than receive a stale time value from before the Stop;\nif the program has not received from t.C already and the timer is\nrunning, Stop is guaranteed to return true.\nBefore Go 1.23, the only safe way to use Stop was insert an extra\n<-t.C if Stop returned false to drain a potential stale value.\nSee the [NewTimer] documentation for more details."
+  pos := "sleep.go:113:17" })
 
 def decl62 : Decl :=
   (.func {
@@ -271,10 +778,13 @@ def decl62 : Decl :=
   results := [{ name := "_", ty := (.pointer (.named "time" "Timer" [])) }]
   body := (some [
 (.define [(.ident "c" (.localVar true 13) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .novalue })] [(.call (.ident "makeTimerChan" (.func "time" []) { ty := (.func [] false [(.chan .sendRecv (.named "time" "Time" []))]), mode := .value }) [] false { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .value })]),
-(.define [(.ident "t" (.localVar true 14) { ty := (.pointer (.named "time" "Timer" [])), mode := .novalue })] [(.call (.ident "newTimer" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int64), (.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []), (.interface [] []), (.basic .unsafePointer)] false [(.pointer (.named "time" "Timer" []))]), mode := .value }) [(.call (.ident "when" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false [(.basic .int64)]), mode := .value }) [(.ident "d" (.localVar false 15) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value }), (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }), (.ident "sendTimes" (.func "time" []) { ty := (.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []), mode := .value }), (.ident "c" (.localVar false 13) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.pointer (.named "time" "Timer" [])), mode := .value })]),
+(.define [(.ident "t" (.localVar true 14) { ty := (.pointer (.named "time" "Timer" [])), mode := .novalue })] [(.call (.ident "newTimer" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int64), (.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []), (.alias "" "any" [] (.interface [] [])), (.basic .unsafePointer)] false [(.pointer (.named "time" "Timer" []))]), mode := .value }) [(.call (.ident "when" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false [(.basic .int64)]), mode := .value }) [(.ident "d" (.localVar false 15) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value }), (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }), (.ident "sendTimes" (.func "time" []) { ty := (.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []), mode := .value }), (.ident "c" (.localVar false 13) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.pointer (.named "time" "Timer" [])), mode := .value })]),
 (.assign [(.fieldSel (.ident "t" (.localVar false 14) { ty := (.pointer (.named "time" "Timer" [])), mode := .variable }) "C" { kind := .fieldVal, recv := (.pointer (.named "time" "Timer" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .recvOnly (.named "time" "Time" [])), mode := .variable })] [(.ident "c" (.localVar false 13) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .variable })]),
 (.ret [(.ident "t" (.localVar false 14) { ty := (.pointer (.named "time" "Timer" [])), mode := .variable })])])
-  pos := "sleep.go:79:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's NewTimer is\n\n\tc := make(chan Time, 1)\n\tt := newTimer(when(d), 0, sendTime, c, syncTimer(c))\n\tt.C = c\n\treturn t\n\nsyncTimer(c) is non-nil unless GODEBUG asynctimerchan=1, and then the\nruntime makes c synchronous: cap(c) and len(c) are 0, and a receive after a\nfiring gets a value made at the receive. GooseLang cannot change a channel's\nkind after make, so the model makes c either way (makeTimerChan), and fires\nsendTimes in place of sendTime: sendTime's non-blocking send would drop the\nvalue on an unbuffered c, where the runtime delivers it at the next receive.\nsendTimes sends blocking, so a receive gets the value whenever it comes (or\na later one: the model also allows values after Stop or Reset, which Go's\nsynchronous channels never deliver)."
+  pos := "sleep.go:79:6" })
 
 def decl63 : Decl :=
   (.func {
@@ -290,10 +800,25 @@ def decl63 : Decl :=
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 105, 109, 101, 58, 32, 82, 101, 115, 101, 116, 32, 99, 97, 108, 108, 101, 100, 32, 111, 110, 32, 117, 110, 105, 110, 105, 116, 105, 97, 108, 105, 122, 101, 100, 32, 84, 105, 109, 101, 114]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.define [(.ident "w" (.localVar true 17) { ty := (.basic .int64), mode := .novalue })] [(.call (.ident "when" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false [(.basic .int64)]), mode := .value }) [(.ident "d" (.localVar false 18) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value })]),
 (.ret [(.call (.ident "resetTimer" (.func "time" []) { ty := (.func [(.pointer (.named "time" "Timer" [])), (.basic .int64), (.basic .int64)] false [(.basic .bool)]), mode := .value }) [(.ident "t" (.localVar false 16) { ty := (.pointer (.named "time" "Timer" [])), mode := .variable }), (.ident "w" (.localVar false 17) { ty := (.basic .int64), mode := .variable }), (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) })] false { ty := (.basic .bool), mode := .value })])])
-  pos := "sleep.go:171:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Reset changes the timer to expire after duration d.\nIt returns true if the timer had been active, false if the timer had\nexpired or been stopped.\n\nFor a func-based timer created with [AfterFunc](d, f), Reset either reschedules\nwhen f will run, in which case Reset returns true, or schedules f\nto run again, in which case it returns false.\nWhen Reset returns false, Reset neither waits for the prior f to\ncomplete before returning nor does it guarantee that the subsequent\ngoroutine running f does not run concurrently with the prior\none. If the caller needs to know whether the prior execution of\nf is completed, it must coordinate with f explicitly.\n\nFor a chan-based timer created with NewTimer, as of Go 1.23,\nany receive from t.C after Reset has returned is guaranteed not\nto receive a time value corresponding to the previous timer settings;\nif the program has not received from t.C already and the timer is\nrunning, Reset is guaranteed to return true.\nBefore Go 1.23, the only safe way to use Reset was to call [Timer.Stop]\nand explicitly drain the timer first.\nSee the [NewTimer] documentation for more details."
+  pos := "sleep.go:171:17" })
 
 def decl64 : Decl :=
-  (.unsupported "not translated (goose config): sendTime" "sleep.go:180:1")
+  (.func {
+  name := "sendTime"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "c", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "seq", ty := (.basic .uintptr) }, { name := "delta", ty := (.basic .int64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "sendTime does a non-blocking send of the current time on c."
+  pos := "sleep.go:180:6" })
 
 def decl65 : Decl :=
   (.func {
@@ -310,9 +835,12 @@ def decl65 : Decl :=
 (.expr (.call (.ident "checkWhen" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int64)] false []), mode := .value }) [(.ident "w" (.localVar false 20) { ty := (.basic .int64), mode := .variable }), (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) })] false { ty := (.tuple []), mode := .novalue })),
 (.go (.call (.funcLit [] [] [
 (.expr (.call (.ident "runtimeClockWaitUntil" (.func "time" []) { ty := (.func [(.basic .int64)] false [(.basic .int64)]), mode := .value }) [(.ident "w" (.localVar false 20) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .int64), mode := .value })),
-(.expr (.call (.ident "sendTimes" (.func "time" []) { ty := (.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []), mode := .value }) [(.ident "c" (.localVar false 19) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .variable }), (.basicLit { ty := (.basic .uintptr), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.ident "sendTimes" (.func "time" []) { ty := (.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []), mode := .value }) [(.ident "c" (.localVar false 19) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .variable }), (.basicLit { ty := (.basic .uintptr), mode := .constant, val := some (.int (0)) }), (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "c" (.localVar false 19) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .variable })])])
-  pos := "sleep.go:96:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's After(d) is NewTimer(d).C: a timer that is never stopped or\nreset, whose channel delivers one value once the runtime clock reaches\nwhen(d). The model is NewTimer's (makeTimerChan, a firing that sends\nblocking, sendTimes), over the model's runtime clock (runtimeClock), which\nthe proofs can speak of: when(d) is computed (whenAt) from a reading of that\nclock, and the firing goroutine waits until the clock reaches it\n(runtimeClockWaitUntil). The model's claim on the clock: the readings of\nGo's runtime clock form a non-decreasing sequence of positive int64s\n(runtimeNano), and the model's clock has every such sequence; Go's timer\nfires only once the clock has reached when."
+  pos := "sleep.go:96:6" })
 
 def decl66 : Decl :=
   (.func {
@@ -324,8 +852,11 @@ def decl66 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.pointer (.named "time" "Timer" [])) }]
   body := (some [
-(.ret [(.call (.ident "newTimer" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int64), (.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []), (.interface [] []), (.basic .unsafePointer)] false [(.pointer (.named "time" "Timer" []))]), mode := .value }) [(.call (.ident "when" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false [(.basic .int64)]), mode := .value }) [(.ident "d" (.localVar false 22) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value }), (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }), (.ident "goFunc" (.func "time" []) { ty := (.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []), mode := .value }), (.ident "f" (.localVar false 23) { ty := (.func [] false []), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.pointer (.named "time" "Timer" [])), mode := .value })])])
-  pos := "sleep.go:210:1" })
+(.ret [(.call (.ident "newTimer" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int64), (.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []), (.alias "" "any" [] (.interface [] [])), (.basic .unsafePointer)] false [(.pointer (.named "time" "Timer" []))]), mode := .value }) [(.call (.ident "when" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false [(.basic .int64)]), mode := .value }) [(.ident "d" (.localVar false 22) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value }), (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }), (.ident "goFunc" (.func "time" []) { ty := (.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []), mode := .value }), (.ident "f" (.localVar false 23) { ty := (.func [] false []), mode := .variable }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })] false { ty := (.pointer (.named "time" "Timer" [])), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "AfterFunc waits for the duration to elapse and then calls f\nin its own goroutine. It returns a [Timer] that can\nbe used to cancel the call using its Stop method.\nThe returned Timer's C field is not used and will be nil."
+  pos := "sleep.go:210:6" })
 
 def decl67 : Decl :=
   (.func {
@@ -333,30 +864,93 @@ def decl67 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "arg", ty := (.interface [] []) }, { name := "seq", ty := (.basic .uintptr) }, { name := "delta", ty := (.basic .int64) }]
+  params := [{ name := "arg", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "seq", ty := (.basic .uintptr) }, { name := "delta", ty := (.basic .int64) }]
   variadic := false
   results := []
   body := (some [
-(.go (.call (.typeAssert (.ident "arg" (.localVar false 24) { ty := (.interface [] []), mode := .variable }) (.func [] false []) { ty := (.func [] false []), mode := .commaok }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "sleep.go:214:1" })
+(.go (.call (.typeAssert (.ident "arg" (.localVar false 24) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.func [] false []) { ty := (.func [] false []), mode := .commaok }) [] false { ty := (.tuple []), mode := .novalue }))])
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sleep.go:214:6" })
 
 def decl68 : Decl :=
-  (.unsupported "not translated (goose config): interrupt" "sys_unix.go:16:1")
+  (.func {
+  name := "interrupt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "for testing: whatever interrupts a sleep"
+  pos := "sys_unix.go:16:6" })
 
 def decl69 : Decl :=
-  (.unsupported "not translated (goose config): open" "sys_unix.go:27:1")
+  (.func {
+  name := "open"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sys_unix.go:27:6" })
 
 def decl70 : Decl :=
-  (.unsupported "not translated (goose config): read" "sys_unix.go:35:1")
+  (.func {
+  name := "read"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .uintptr) }, { name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sys_unix.go:35:6" })
 
 def decl71 : Decl :=
-  (.unsupported "not translated (goose config): closefd" "sys_unix.go:39:1")
+  (.func {
+  name := "closefd"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sys_unix.go:39:6" })
 
 def decl72 : Decl :=
-  (.unsupported "not translated (goose config): preadn" "sys_unix.go:43:1")
+  (.func {
+  name := "preadn"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .uintptr) }, { name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "off", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "sys_unix.go:43:6" })
 
 def decl73 : Decl :=
-  (.unsupported "type declaration" "tick.go:16:1")
+  (.types [{ name := "Ticker", isAlias := false, typeParams := [], defn := (.struct [(.mk "C" (.chan .recvOnly (.named "time" "Time" [])) false ""), (.mk "initTicker" (.basic .bool) false "")] "struct{C <-chan time.Time; initTicker bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Reset", id := "Reset", index := [1], sig := (.func [(.named "time" "Duration" [])] false []), recvPtr := true, recvName := "Ticker", origin := "Ticker.Reset" }, { name := "Stop", id := "Stop", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "Ticker", origin := "Ticker.Stop" }], pos := "tick.go:16:6" }])
 
 def decl74 : Decl :=
   (.func {
@@ -372,13 +966,16 @@ def decl74 : Decl :=
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 111, 110, 45, 112, 111, 115, 105, 116, 105, 118, 101, 32, 105, 110, 116, 101, 114, 118, 97, 108, 32, 102, 111, 114, 32, 78, 101, 119, 84, 105, 99, 107, 101, 114]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.define [(.ident "c" (.localVar true 26) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .novalue })] [(.call (.ident "makeTimerChan" (.func "time" []) { ty := (.func [] false [(.chan .sendRecv (.named "time" "Time" []))]), mode := .value }) [] false { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .value })]),
 (.define [(.ident "w" (.localVar true 27) { ty := (.basic .int64), mode := .novalue })] [(.call (.ident "when" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false [(.basic .int64)]), mode := .value }) [(.ident "d" (.localVar false 25) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value })]),
-(.define [(.ident "fire" (.localVar true 28) { ty := (.func [] false []), mode := .novalue })] [(.call (.ident "timerFunc" (.func "time" []) { ty := (.func [(.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []), (.interface [] [])] false [(.func [] false [])]), mode := .value }) [(.ident "sendTimes" (.func "time" []) { ty := (.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []), mode := .value }), (.ident "c" (.localVar false 26) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .variable })] false { ty := (.func [] false []), mode := .value })]),
+(.define [(.ident "fire" (.localVar true 28) { ty := (.func [] false []), mode := .novalue })] [(.call (.ident "timerFunc" (.func "time" []) { ty := (.func [(.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []), (.alias "" "any" [] (.interface [] []))] false [(.func [] false [])]), mode := .value }) [(.ident "sendTimes" (.func "time" []) { ty := (.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []), mode := .value }), (.ident "c" (.localVar false 26) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .variable })] false { ty := (.func [] false []), mode := .value })]),
 (.expr (.call (.ident "checkWhen" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int64)] false []), mode := .value }) [(.ident "w" (.localVar false 27) { ty := (.basic .int64), mode := .variable }), (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "d" (.localVar false 25) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.define [(.ident "t" (.localVar true 29) { ty := (.pointer (.named "time" "Ticker" [])), mode := .novalue })] [(.call (.ident "newRuntimeTicker" (.func "time" []) { ty := (.func [(.func [] false [])] false [(.pointer (.named "time" "Ticker" []))]), mode := .value }) [(.ident "fire" (.localVar false 28) { ty := (.func [] false []), mode := .variable })] false { ty := (.pointer (.named "time" "Ticker" [])), mode := .value })]),
 (.expr (.call (.ident "startTimer" (.func "time" []) { ty := (.func [(.func [] false []), (.basic .int64), (.basic .int64)] false []), mode := .value }) [(.ident "fire" (.localVar false 28) { ty := (.func [] false []), mode := .variable }), (.ident "w" (.localVar false 27) { ty := (.basic .int64), mode := .variable }), (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "d" (.localVar false 25) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.assign [(.fieldSel (.ident "t" (.localVar false 29) { ty := (.pointer (.named "time" "Ticker" [])), mode := .variable }) "C" { kind := .fieldVal, recv := (.pointer (.named "time" "Ticker" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.chan .recvOnly (.named "time" "Time" [])), mode := .variable })] [(.ident "c" (.localVar false 26) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .variable })]),
 (.ret [(.ident "t" (.localVar false 29) { ty := (.pointer (.named "time" "Ticker" [])), mode := .variable })])])
-  pos := "tick.go:25:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's NewTicker is\n\n\tif d <= 0 {\n\t\tpanic(\"non-positive interval for NewTicker\")\n\t}\n\tc := make(chan Time, 1)\n\tt := (*Ticker)(unsafe.Pointer(newTimer(when(d), int64(d), sendTime, c, syncTimer(c))))\n\tt.C = c\n\treturn t\n\nThe model keeps the panic and is NewTimer's model otherwise (the channel,\nsendTimes), with the runtime's timer allocated as a Ticker\n(newRuntimeTicker) in place of the conversion, and armed with period d."
+  pos := "tick.go:25:6" })
 
 def decl75 : Decl :=
   (.func {
@@ -393,7 +990,10 @@ def decl75 : Decl :=
 (.ifS none (.unary .not (.fieldSel (.ident "t" (.localVar false 30) { ty := (.pointer (.named "time" "Ticker" [])), mode := .variable }) "initTicker" { kind := .fieldVal, recv := (.pointer (.named "time" "Ticker" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none),
 (.expr (.call (.ident "stopTimerAt" (.func "time" []) { ty := (.func [(.basic .unsafePointer)] false [(.basic .bool)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.ident "t" (.localVar false 30) { ty := (.pointer (.named "time" "Ticker" [])), mode := .variable })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.basic .bool), mode := .value }))])
-  pos := "tick.go:48:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's Stop is\n\n\tif !t.initTicker {\n\t\treturn\n\t}\n\tstopTimer((*Timer)(unsafe.Pointer(t)))\n\nThe model is the same with stopTimer's model at t's address (stopTimerAt)\nin place of the conversion, which is the identity on the address."
+  pos := "tick.go:48:18" })
 
 def decl76 : Decl :=
   (.func {
@@ -410,16 +1010,31 @@ def decl76 : Decl :=
 (.ifS none (.unary .not (.fieldSel (.ident "t" (.localVar false 32) { ty := (.pointer (.named "time" "Ticker" [])), mode := .variable }) "initTicker" { kind := .fieldVal, recv := (.pointer (.named "time" "Ticker" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 105, 109, 101, 58, 32, 82, 101, 115, 101, 116, 32, 99, 97, 108, 108, 101, 100, 32, 111, 110, 32, 117, 110, 105, 110, 105, 116, 105, 97, 108, 105, 122, 101, 100, 32, 84, 105, 99, 107, 101, 114]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.expr (.call (.ident "resetTimerAt" (.func "time" []) { ty := (.func [(.basic .unsafePointer), (.basic .int64), (.basic .int64)] false [(.basic .bool)]), mode := .value }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.ident "t" (.localVar false 32) { ty := (.pointer (.named "time" "Ticker" [])), mode := .variable })] false { ty := (.basic .unsafePointer), mode := .value }), (.call (.ident "when" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false [(.basic .int64)]), mode := .value }) [(.ident "d" (.localVar false 31) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value }), (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "d" (.localVar false 31) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value })] false { ty := (.basic .bool), mode := .value }))])
-  pos := "tick.go:67:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's Reset is\n\n\tif d <= 0 {\n\t\tpanic(\"non-positive interval for Ticker.Reset\")\n\t}\n\tif !t.initTicker {\n\t\tpanic(\"time: Reset called on uninitialized Ticker\")\n\t}\n\tresetTimer((*Timer)(unsafe.Pointer(t)), when(d), int64(d))\n\nThe model is the same with resetTimer's model at t's address\n(resetTimerAt) in place of the conversion."
+  pos := "tick.go:67:18" })
 
 def decl77 : Decl :=
-  (.unsupported "not translated (goose config): Tick" "tick.go:86:1")
+  (.func {
+  name := "Tick"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "d", ty := (.named "time" "Duration" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.chan .recvOnly (.named "time" "Time" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Tick is a convenience wrapper for [NewTicker] providing access to the ticking\nchannel only. Unlike NewTicker, Tick will return nil if d <= 0.\n\nBefore Go 1.23, this documentation warned that the underlying\n[Ticker] would never be recovered by the garbage collector, and that\nif efficiency was a concern, code should use NewTicker instead and\ncall [Ticker.Stop] when the ticker is no longer needed.\nAs of Go 1.23, the garbage collector can recover unreferenced\ntickers, even if they haven't been stopped.\nThe Stop method is no longer necessary to help the garbage collector.\nThere is no longer any reason to prefer NewTicker when Tick will do."
+  pos := "tick.go:86:6" })
 
 def decl78 : Decl :=
-  (.unsupported "type declaration" "time.go:140:1")
+  (.types [{ name := "Time", isAlias := false, typeParams := [], defn := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Add", id := "Add", index := [34], sig := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.Add" }, { name := "AddDate", id := "AddDate", index := [36], sig := (.func [(.basic .int), (.basic .int), (.basic .int)] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.AddDate" }, { name := "After", id := "After", index := [16], sig := (.func [(.named "time" "Time" [])] false [(.basic .bool)]), recvPtr := false, recvName := "Time", origin := "Time.After" }, { name := "AppendBinary", id := "AppendBinary", index := [47], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.AppendBinary" }, { name := "AppendFormat", id := "AppendFormat", index := [3], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Time", origin := "Time.AppendFormat" }, { name := "AppendText", id := "AppendText", index := [55], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.AppendText" }, { name := "Before", id := "Before", index := [17], sig := (.func [(.named "time" "Time" [])] false [(.basic .bool)]), recvPtr := false, recvName := "Time", origin := "Time.Before" }, { name := "Clock", id := "Clock", index := [28], sig := (.func [] false [(.basic .int), (.basic .int), (.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Clock" }, { name := "Compare", id := "Compare", index := [18], sig := (.func [(.named "time" "Time" [])] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Compare" }, { name := "Date", id := "Date", index := [22], sig := (.func [] false [(.basic .int), (.named "time" "Month" []), (.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Date" }, { name := "Day", id := "Day", index := [25], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Day" }, { name := "Equal", id := "Equal", index := [19], sig := (.func [(.named "time" "Time" [])] false [(.basic .bool)]), recvPtr := false, recvName := "Time", origin := "Time.Equal" }, { name := "Format", id := "Format", index := [2], sig := (.func [(.basic .string)] false [(.basic .string)]), recvPtr := false, recvName := "Time", origin := "Time.Format" }, { name := "GoString", id := "GoString", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Time", origin := "Time.GoString" }, { name := "GobEncode", id := "GobEncode", index := [50], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.GobEncode" }, { name := "Hour", id := "Hour", index := [29], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Hour" }, { name := "ISOWeek", id := "ISOWeek", index := [27], sig := (.func [] false [(.basic .int), (.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.ISOWeek" }, { name := "In", id := "In", index := [39], sig := (.func [(.pointer (.named "time" "Location" []))] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.In" }, { name := "IsDST", id := "IsDST", index := [58], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Time", origin := "Time.IsDST" }, { name := "IsZero", id := "IsZero", index := [15], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Time", origin := "Time.IsZero" }, { name := "Local", id := "Local", index := [38], sig := (.func [] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.Local" }, { name := "Location", id := "Location", index := [40], sig := (.func [] false [(.pointer (.named "time" "Location" []))]), recvPtr := false, recvName := "Time", origin := "Time.Location" }, { name := "MarshalBinary", id := "MarshalBinary", index := [48], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.MarshalBinary" }, { name := "MarshalJSON", id := "MarshalJSON", index := [52], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.MarshalJSON" }, { name := "MarshalText", id := "MarshalText", index := [56], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.MarshalText" }, { name := "Minute", id := "Minute", index := [30], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Minute" }, { name := "Month", id := "Month", index := [24], sig := (.func [] false [(.named "time" "Month" [])]), recvPtr := false, recvName := "Time", origin := "Time.Month" }, { name := "Nanosecond", id := "Nanosecond", index := [32], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Nanosecond" }, { name := "Round", id := "Round", index := [60], sig := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.Round" }, { name := "Second", id := "Second", index := [31], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Second" }, { name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Time", origin := "Time.String" }, { name := "Sub", id := "Sub", index := [35], sig := (.func [(.named "time" "Time" [])] false [(.named "time" "Duration" [])]), recvPtr := false, recvName := "Time", origin := "Time.Sub" }, { name := "Truncate", id := "Truncate", index := [59], sig := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.Truncate" }, { name := "UTC", id := "UTC", index := [37], sig := (.func [] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.UTC" }, { name := "Unix", id := "Unix", index := [43], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Time", origin := "Time.Unix" }, { name := "UnixMicro", id := "UnixMicro", index := [45], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Time", origin := "Time.UnixMicro" }, { name := "UnixMilli", id := "UnixMilli", index := [44], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Time", origin := "Time.UnixMilli" }, { name := "UnixNano", id := "UnixNano", index := [46], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Time", origin := "Time.UnixNano" }, { name := "Weekday", id := "Weekday", index := [26], sig := (.func [] false [(.named "time" "Weekday" [])]), recvPtr := false, recvName := "Time", origin := "Time.Weekday" }, { name := "Year", id := "Year", index := [23], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Year" }, { name := "YearDay", id := "YearDay", index := [33], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.YearDay" }, { name := "Zone", id := "Zone", index := [41], sig := (.func [] false [(.basic .string), (.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Zone" }, { name := "ZoneBounds", id := "ZoneBounds", index := [42], sig := (.func [] false [(.named "time" "Time" []), (.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.ZoneBounds" }, { name := "absSec", id := "time.absSec", index := [20], sig := (.func [] false [(.named "time" "absSeconds" [])]), recvPtr := false, recvName := "Time", origin := "Time.absSec" }, { name := "appendFormat", id := "time.appendFormat", index := [4], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Time", origin := "Time.appendFormat" }, { name := "appendFormatRFC3339", id := "time.appendFormatRFC3339", index := [5], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .bool)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Time", origin := "Time.appendFormatRFC3339" }, { name := "appendStrictRFC3339", id := "time.appendStrictRFC3339", index := [6], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.appendStrictRFC3339" }, { name := "appendTo", id := "time.appendTo", index := [54], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.appendTo" }, { name := "locabs", id := "time.locabs", index := [21], sig := (.func [] false [(.basic .string), (.basic .int), (.named "time" "absSeconds" [])]), recvPtr := false, recvName := "Time", origin := "Time.locabs" }], ptrMethodSet := [{ name := "Add", id := "Add", index := [34], sig := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.Add" }, { name := "AddDate", id := "AddDate", index := [36], sig := (.func [(.basic .int), (.basic .int), (.basic .int)] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.AddDate" }, { name := "After", id := "After", index := [16], sig := (.func [(.named "time" "Time" [])] false [(.basic .bool)]), recvPtr := false, recvName := "Time", origin := "Time.After" }, { name := "AppendBinary", id := "AppendBinary", index := [47], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.AppendBinary" }, { name := "AppendFormat", id := "AppendFormat", index := [3], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Time", origin := "Time.AppendFormat" }, { name := "AppendText", id := "AppendText", index := [55], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.AppendText" }, { name := "Before", id := "Before", index := [17], sig := (.func [(.named "time" "Time" [])] false [(.basic .bool)]), recvPtr := false, recvName := "Time", origin := "Time.Before" }, { name := "Clock", id := "Clock", index := [28], sig := (.func [] false [(.basic .int), (.basic .int), (.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Clock" }, { name := "Compare", id := "Compare", index := [18], sig := (.func [(.named "time" "Time" [])] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Compare" }, { name := "Date", id := "Date", index := [22], sig := (.func [] false [(.basic .int), (.named "time" "Month" []), (.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Date" }, { name := "Day", id := "Day", index := [25], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Day" }, { name := "Equal", id := "Equal", index := [19], sig := (.func [(.named "time" "Time" [])] false [(.basic .bool)]), recvPtr := false, recvName := "Time", origin := "Time.Equal" }, { name := "Format", id := "Format", index := [2], sig := (.func [(.basic .string)] false [(.basic .string)]), recvPtr := false, recvName := "Time", origin := "Time.Format" }, { name := "GoString", id := "GoString", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Time", origin := "Time.GoString" }, { name := "GobDecode", id := "GobDecode", index := [51], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Time", origin := "Time.GobDecode" }, { name := "GobEncode", id := "GobEncode", index := [50], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.GobEncode" }, { name := "Hour", id := "Hour", index := [29], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Hour" }, { name := "ISOWeek", id := "ISOWeek", index := [27], sig := (.func [] false [(.basic .int), (.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.ISOWeek" }, { name := "In", id := "In", index := [39], sig := (.func [(.pointer (.named "time" "Location" []))] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.In" }, { name := "IsDST", id := "IsDST", index := [58], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Time", origin := "Time.IsDST" }, { name := "IsZero", id := "IsZero", index := [15], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Time", origin := "Time.IsZero" }, { name := "Local", id := "Local", index := [38], sig := (.func [] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.Local" }, { name := "Location", id := "Location", index := [40], sig := (.func [] false [(.pointer (.named "time" "Location" []))]), recvPtr := false, recvName := "Time", origin := "Time.Location" }, { name := "MarshalBinary", id := "MarshalBinary", index := [48], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.MarshalBinary" }, { name := "MarshalJSON", id := "MarshalJSON", index := [52], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.MarshalJSON" }, { name := "MarshalText", id := "MarshalText", index := [56], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.MarshalText" }, { name := "Minute", id := "Minute", index := [30], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Minute" }, { name := "Month", id := "Month", index := [24], sig := (.func [] false [(.named "time" "Month" [])]), recvPtr := false, recvName := "Time", origin := "Time.Month" }, { name := "Nanosecond", id := "Nanosecond", index := [32], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Nanosecond" }, { name := "Round", id := "Round", index := [60], sig := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.Round" }, { name := "Second", id := "Second", index := [31], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Second" }, { name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Time", origin := "Time.String" }, { name := "Sub", id := "Sub", index := [35], sig := (.func [(.named "time" "Time" [])] false [(.named "time" "Duration" [])]), recvPtr := false, recvName := "Time", origin := "Time.Sub" }, { name := "Truncate", id := "Truncate", index := [59], sig := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.Truncate" }, { name := "UTC", id := "UTC", index := [37], sig := (.func [] false [(.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.UTC" }, { name := "Unix", id := "Unix", index := [43], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Time", origin := "Time.Unix" }, { name := "UnixMicro", id := "UnixMicro", index := [45], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Time", origin := "Time.UnixMicro" }, { name := "UnixMilli", id := "UnixMilli", index := [44], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Time", origin := "Time.UnixMilli" }, { name := "UnixNano", id := "UnixNano", index := [46], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Time", origin := "Time.UnixNano" }, { name := "UnmarshalBinary", id := "UnmarshalBinary", index := [49], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Time", origin := "Time.UnmarshalBinary" }, { name := "UnmarshalJSON", id := "UnmarshalJSON", index := [53], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Time", origin := "Time.UnmarshalJSON" }, { name := "UnmarshalText", id := "UnmarshalText", index := [57], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.named "" "error" [])]), recvPtr := true, recvName := "Time", origin := "Time.UnmarshalText" }, { name := "Weekday", id := "Weekday", index := [26], sig := (.func [] false [(.named "time" "Weekday" [])]), recvPtr := false, recvName := "Time", origin := "Time.Weekday" }, { name := "Year", id := "Year", index := [23], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Year" }, { name := "YearDay", id := "YearDay", index := [33], sig := (.func [] false [(.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.YearDay" }, { name := "Zone", id := "Zone", index := [41], sig := (.func [] false [(.basic .string), (.basic .int)]), recvPtr := false, recvName := "Time", origin := "Time.Zone" }, { name := "ZoneBounds", id := "ZoneBounds", index := [42], sig := (.func [] false [(.named "time" "Time" []), (.named "time" "Time" [])]), recvPtr := false, recvName := "Time", origin := "Time.ZoneBounds" }, { name := "absSec", id := "time.absSec", index := [20], sig := (.func [] false [(.named "time" "absSeconds" [])]), recvPtr := false, recvName := "Time", origin := "Time.absSec" }, { name := "addSec", id := "time.addSec", index := [10], sig := (.func [(.basic .int64)] false []), recvPtr := true, recvName := "Time", origin := "Time.addSec" }, { name := "appendFormat", id := "time.appendFormat", index := [4], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Time", origin := "Time.appendFormat" }, { name := "appendFormatRFC3339", id := "time.appendFormatRFC3339", index := [5], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .bool)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Time", origin := "Time.appendFormatRFC3339" }, { name := "appendStrictRFC3339", id := "time.appendStrictRFC3339", index := [6], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.appendStrictRFC3339" }, { name := "appendTo", id := "time.appendTo", index := [54], sig := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), recvPtr := false, recvName := "Time", origin := "Time.appendTo" }, { name := "locabs", id := "time.locabs", index := [21], sig := (.func [] false [(.basic .string), (.basic .int), (.named "time" "absSeconds" [])]), recvPtr := false, recvName := "Time", origin := "Time.locabs" }, { name := "mono", id := "time.mono", index := [14], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "Time", origin := "Time.mono" }, { name := "nsec", id := "time.nsec", index := [7], sig := (.func [] false [(.basic .int32)]), recvPtr := true, recvName := "Time", origin := "Time.nsec" }, { name := "sec", id := "time.sec", index := [8], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "Time", origin := "Time.sec" }, { name := "setLoc", id := "time.setLoc", index := [11], sig := (.func [(.pointer (.named "time" "Location" []))] false []), recvPtr := true, recvName := "Time", origin := "Time.setLoc" }, { name := "setMono", id := "time.setMono", index := [13], sig := (.func [(.basic .int64)] false []), recvPtr := true, recvName := "Time", origin := "Time.setMono" }, { name := "stripMono", id := "time.stripMono", index := [12], sig := (.func [] false []), recvPtr := true, recvName := "Time", origin := "Time.stripMono" }, { name := "unixSec", id := "time.unixSec", index := [9], sig := (.func [] false [(.basic .int64)]), recvPtr := true, recvName := "Time", origin := "Time.unixSec" }], pos := "time.go:140:6" }])
 
 def decl79 : Decl :=
-  (.unsupported "const declaration" "time.go:163:1")
+  (.consts [{ names := [{ name := "hasMonotonic", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775808)) } }], comment := "" }, { names := [{ name := "maxWall", info := { ty := (.basic .int64), mode := .constant, val := some (.int (68043243391)) } }], comment := "year 2157" }, { names := [{ name := "minWall", info := { ty := (.basic .int64), mode := .constant, val := some (.int (59453308800)) } }], comment := "year 1885" }, { names := [{ name := "nsecMask", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741823)) } }], comment := "" }, { names := [{ name := "nsecShift", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (30)) } }], comment := "" }])
 
 def decl80 : Decl :=
   (.func {
@@ -432,7 +1047,10 @@ def decl80 : Decl :=
   results := [{ name := "_", ty := (.basic .int32) }]
   body := (some [
 (.ret [(.call (.typeExpr { ty := (.basic .int32), mode := .typexpr }) [(.binary .and (.fieldSel (.ident "t" (.localVar false 33) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "wall" { kind := .fieldVal, recv := (.pointer (.named "time" "Time" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.ident "nsecMask" (.const "time" (.basic .untypedInt) (.int (1073741823))) { ty := (.basic .uint64), mode := .constant, val := some (.int (1073741823)) }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int32), mode := .value })])])
-  pos := "time.go:176:1" })
+  localTypes := []
+  hasBody := true
+  doc := "nsec returns the time's nanoseconds."
+  pos := "time.go:176:16" })
 
 def decl81 : Decl :=
   (.func {
@@ -447,7 +1065,10 @@ def decl81 : Decl :=
 (.ifS none (.binary .neq (.binary .and (.fieldSel (.ident "t" (.localVar false 34) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "wall" { kind := .fieldVal, recv := (.pointer (.named "time" "Time" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.ident "hasMonotonic" (.const "time" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) true true { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.binary .add (.ident "wallToInternal" (.const "time" (.basic .int64) (.int (59453308800))) { ty := (.basic .int64), mode := .constant, val := some (.int (59453308800)) }) (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.binary .shr (.binary .shl (.fieldSel (.ident "t" (.localVar false 34) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "wall" { kind := .fieldVal, recv := (.pointer (.named "time" "Time" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) false true { ty := (.basic .uint64), mode := .value }) (.paren (.binary .add (.ident "nsecShift" (.const "time" (.basic .untypedInt) (.int (30))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (30)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (31)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (31)) }) false true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int64), mode := .value }) true true { ty := (.basic .int64), mode := .value })])] none),
 (.ret [(.fieldSel (.ident "t" (.localVar false 34) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "ext" { kind := .fieldVal, recv := (.pointer (.named "time" "Time" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable })])])
-  pos := "time.go:181:1" })
+  localTypes := []
+  hasBody := true
+  doc := "sec returns the time's seconds since Jan 1 year 1."
+  pos := "time.go:181:16" })
 
 def decl82 : Decl :=
   (.func {
@@ -460,7 +1081,10 @@ def decl82 : Decl :=
   results := [{ name := "_", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.binary .add (.call (.fieldSel (.ident "t" (.localVar false 35) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "sec" { kind := .methodVal, recv := (.pointer (.named "time" "Time" [])), index := [8], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Time" } { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value }) (.ident "internalToUnix" (.const "time" (.basic .int64) (.int (-62135596800))) { ty := (.basic .int64), mode := .constant, val := some (.int (-62135596800)) }) true true { ty := (.basic .int64), mode := .value })])])
-  pos := "time.go:189:1" })
+  localTypes := []
+  hasBody := true
+  doc := "unixSec returns the time's seconds since Jan 1 1970 (Unix time)."
+  pos := "time.go:189:16" })
 
 def decl83 : Decl :=
   (.func {
@@ -484,7 +1108,10 @@ def decl83 : Decl :=
 (.assign [(.fieldSel (.ident "t" (.localVar false 36) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "ext" { kind := .fieldVal, recv := (.pointer (.named "time" "Time" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable })] [(.ident "sum" (.localVar false 40) { ty := (.basic .int64), mode := .variable })])] (some (.ifS none (.binary .gtr (.ident "d" (.localVar false 39) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.fieldSel (.ident "t" (.localVar false 36) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "ext" { kind := .fieldVal, recv := (.pointer (.named "time" "Time" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable })] [(.binary .sub (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (63)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775808)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int64), mode := .constant, val := some (.int (9223372036854775807)) })])] (some (.block [
 (.assign [(.fieldSel (.ident "t" (.localVar false 36) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "ext" { kind := .fieldVal, recv := (.pointer (.named "time" "Time" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable })] [(.unary .neg (.paren (.binary .sub (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (63)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775808)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775807)) }) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775807)) }) { ty := (.basic .int64), mode := .constant, val := some (.int (-9223372036854775807)) })])])))))])
-  pos := "time.go:192:1" })
+  localTypes := []
+  hasBody := true
+  doc := "addSec adds d seconds to the time."
+  pos := "time.go:192:16" })
 
 def decl84 : Decl :=
   (.func {
@@ -500,7 +1127,10 @@ def decl84 : Decl :=
 (.assign [(.ident "loc" (.localVar false 41) { ty := (.pointer (.named "time" "Location" [])), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })])] none),
 (.expr (.call (.fieldSel (.ident "t" (.localVar false 42) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "stripMono" { kind := .methodVal, recv := (.pointer (.named "time" "Time" [])), index := [12], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Time" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.assign [(.fieldSel (.ident "t" (.localVar false 42) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "loc" { kind := .fieldVal, recv := (.pointer (.named "time" "Time" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.pointer (.named "time" "Location" [])), mode := .variable })] [(.ident "loc" (.localVar false 41) { ty := (.pointer (.named "time" "Location" [])), mode := .variable })])])
-  pos := "time.go:217:1" })
+  localTypes := []
+  hasBody := true
+  doc := "setLoc sets the location associated with the time."
+  pos := "time.go:217:16" })
 
 def decl85 : Decl :=
   (.func {
@@ -515,13 +1145,40 @@ def decl85 : Decl :=
 (.ifS none (.binary .neq (.binary .and (.fieldSel (.ident "t" (.localVar false 43) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "wall" { kind := .fieldVal, recv := (.pointer (.named "time" "Time" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.ident "hasMonotonic" (.const "time" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) true true { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.fieldSel (.ident "t" (.localVar false 43) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "ext" { kind := .fieldVal, recv := (.pointer (.named "time" "Time" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable })] [(.call (.fieldSel (.ident "t" (.localVar false 43) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "sec" { kind := .methodVal, recv := (.pointer (.named "time" "Time" [])), index := [8], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Time" } { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value })]),
 (.assignOp .and (.fieldSel (.ident "t" (.localVar false 43) { ty := (.pointer (.named "time" "Time" [])), mode := .variable }) "wall" { kind := .fieldVal, recv := (.pointer (.named "time" "Time" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.ident "nsecMask" (.const "time" (.basic .untypedInt) (.int (1073741823))) { ty := (.basic .uint64), mode := .constant, val := some (.int (1073741823)) }) true true)] none)])
-  pos := "time.go:226:1" })
+  localTypes := []
+  hasBody := true
+  doc := "stripMono strips the monotonic clock reading in t."
+  pos := "time.go:226:16" })
 
 def decl86 : Decl :=
-  (.unsupported "not translated (goose config): setMono" "time.go:237:1")
+  (.func {
+  name := "setMono"
+  recv := (some { name := "t", ty := (.pointer (.named "time" "Time" [])), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "m", ty := (.basic .int64) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "setMono sets the monotonic clock reading in t.\nIf t cannot hold a monotonic clock reading,\nbecause its wall time is too large,\nsetMono is a no-op."
+  pos := "time.go:237:16" })
 
 def decl87 : Decl :=
-  (.unsupported "not translated (goose config): mono" "time.go:253:1")
+  (.func {
+  name := "mono"
+  recv := (some { name := "t", ty := (.pointer (.named "time" "Time" [])), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "mono returns t's monotonic clock reading.\nIt returns 0 for a missing reading.\nThis function is used only for testing,\nso it's OK that technically 0 is a valid\nmonotonic clock reading as well."
+  pos := "time.go:253:16" })
 
 def decl88 : Decl :=
   (.func {
@@ -534,7 +1191,10 @@ def decl88 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.binary .land (.binary .eql (.fieldSel (.ident "t" (.localVar false 44) { ty := (.named "time" "Time" []), mode := .variable }) "wall" { kind := .fieldVal, recv := (.named "time" "Time" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value }) (.binary .eql (.fieldSel (.ident "t" (.localVar false 44) { ty := (.named "time" "Time" []), mode := .variable }) "ext" { kind := .fieldVal, recv := (.named "time" "Time" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "time.go:262:1" })
+  localTypes := []
+  hasBody := true
+  doc := "IsZero reports whether t represents the zero time instant,\nJanuary 1, year 1, 00:00:00 UTC."
+  pos := "time.go:262:15" })
 
 def decl89 : Decl :=
   (.func {
@@ -551,7 +1211,10 @@ def decl89 : Decl :=
 (.define [(.ident "ts" (.localVar true 47) { ty := (.basic .int64), mode := .novalue })] [(.call (.fieldSel (.ident "t" (.localVar false 45) { ty := (.named "time" "Time" []), mode := .variable }) "sec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [8], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value })]),
 (.define [(.ident "us" (.localVar true 48) { ty := (.basic .int64), mode := .novalue })] [(.call (.fieldSel (.ident "u" (.localVar false 46) { ty := (.named "time" "Time" []), mode := .variable }) "sec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [8], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value })]),
 (.ret [(.binary .lor (.binary .gtr (.ident "ts" (.localVar false 47) { ty := (.basic .int64), mode := .variable }) (.ident "us" (.localVar false 48) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.binary .land (.binary .eql (.ident "ts" (.localVar false 47) { ty := (.basic .int64), mode := .variable }) (.ident "us" (.localVar false 48) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.binary .gtr (.call (.fieldSel (.ident "t" (.localVar false 45) { ty := (.named "time" "Time" []), mode := .variable }) "nsec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [7], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int32)]), mode := .value }) [] false { ty := (.basic .int32), mode := .value }) (.call (.fieldSel (.ident "u" (.localVar false 46) { ty := (.named "time" "Time" []), mode := .variable }) "nsec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [7], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int32)]), mode := .value }) [] false { ty := (.basic .int32), mode := .value }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "time.go:271:1" })
+  localTypes := []
+  hasBody := true
+  doc := "After reports whether the time instant t is after u."
+  pos := "time.go:271:15" })
 
 def decl90 : Decl :=
   (.func {
@@ -568,10 +1231,25 @@ def decl90 : Decl :=
 (.define [(.ident "ts" (.localVar true 51) { ty := (.basic .int64), mode := .novalue })] [(.call (.fieldSel (.ident "t" (.localVar false 49) { ty := (.named "time" "Time" []), mode := .variable }) "sec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [8], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value })]),
 (.define [(.ident "us" (.localVar true 52) { ty := (.basic .int64), mode := .novalue })] [(.call (.fieldSel (.ident "u" (.localVar false 50) { ty := (.named "time" "Time" []), mode := .variable }) "sec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [8], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value })]),
 (.ret [(.binary .lor (.binary .lss (.ident "ts" (.localVar false 51) { ty := (.basic .int64), mode := .variable }) (.ident "us" (.localVar false 52) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.binary .land (.binary .eql (.ident "ts" (.localVar false 51) { ty := (.basic .int64), mode := .variable }) (.ident "us" (.localVar false 52) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.binary .lss (.call (.fieldSel (.ident "t" (.localVar false 49) { ty := (.named "time" "Time" []), mode := .variable }) "nsec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [7], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int32)]), mode := .value }) [] false { ty := (.basic .int32), mode := .value }) (.call (.fieldSel (.ident "u" (.localVar false 50) { ty := (.named "time" "Time" []), mode := .variable }) "nsec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [7], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int32)]), mode := .value }) [] false { ty := (.basic .int32), mode := .value }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "time.go:281:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Before reports whether the time instant t is before u."
+  pos := "time.go:281:15" })
 
 def decl91 : Decl :=
-  (.unsupported "not translated (goose config): Compare" "time.go:292:1")
+  (.func {
+  name := "Compare"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "u", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Compare compares the time instant t with u. If t is before u, it returns -1;\nif t is after u, it returns +1; if they're the same, it returns 0."
+  pos := "time.go:292:15" })
 
 def decl92 : Decl :=
   (.func {
@@ -586,142 +1264,493 @@ def decl92 : Decl :=
 (.ifS none (.binary .neq (.binary .and (.binary .and (.fieldSel (.ident "t" (.localVar false 53) { ty := (.named "time" "Time" []), mode := .variable }) "wall" { kind := .fieldVal, recv := (.named "time" "Time" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.fieldSel (.ident "u" (.localVar false 54) { ty := (.named "time" "Time" []), mode := .variable }) "wall" { kind := .fieldVal, recv := (.named "time" "Time" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value }) (.ident "hasMonotonic" (.const "time" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) true true { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.binary .eql (.fieldSel (.ident "t" (.localVar false 53) { ty := (.named "time" "Time" []), mode := .variable }) "ext" { kind := .fieldVal, recv := (.named "time" "Time" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) (.fieldSel (.ident "u" (.localVar false 54) { ty := (.named "time" "Time" []), mode := .variable }) "ext" { kind := .fieldVal, recv := (.named "time" "Time" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .bool), mode := .value })])] none),
 (.ret [(.binary .land (.binary .eql (.call (.fieldSel (.ident "t" (.localVar false 53) { ty := (.named "time" "Time" []), mode := .variable }) "sec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [8], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value }) (.call (.fieldSel (.ident "u" (.localVar false 54) { ty := (.named "time" "Time" []), mode := .variable }) "sec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [8], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value }) true true { ty := (.basic .bool), mode := .value }) (.binary .eql (.call (.fieldSel (.ident "t" (.localVar false 53) { ty := (.named "time" "Time" []), mode := .variable }) "nsec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [7], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int32)]), mode := .value }) [] false { ty := (.basic .int32), mode := .value }) (.call (.fieldSel (.ident "u" (.localVar false 54) { ty := (.named "time" "Time" []), mode := .variable }) "nsec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [7], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int32)]), mode := .value }) [] false { ty := (.basic .int32), mode := .value }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })])])
-  pos := "time.go:316:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Equal reports whether t and u represent the same time instant.\nTwo times can be equal even if they are in different locations.\nFor example, 6:00 +0200 and 4:00 UTC are Equal.\nSee the documentation on the Time type for the pitfalls of using == with\nTime values; most code should use Equal instead."
+  pos := "time.go:316:15" })
 
 def decl93 : Decl :=
-  (.unsupported "type declaration" "time.go:324:1")
+  (.types [{ name := "Month", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Month", origin := "Month.String" }], ptrMethodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Month", origin := "Month.String" }], pos := "time.go:324:6" }])
 
 def decl94 : Decl :=
-  (.unsupported "const declaration" "time.go:326:1")
+  (.consts [{ names := [{ name := "January", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "February", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "March", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "April", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "May", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "June", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "July", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "August", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "September", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "October", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "November", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "December", info := { ty := (.named "time" "Month" []), mode := .constant, val := some (.int (12)) } }], comment := "" }])
 
 def decl95 : Decl :=
-  (.unsupported "not translated (goose config): String" "time.go:342:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "m", ty := (.named "time" "Month" []), typeName := "Month" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "String returns the English name of the month (\"January\", \"February\", ...)."
+  pos := "time.go:342:16" })
 
 def decl96 : Decl :=
-  (.unsupported "type declaration" "time.go:352:1")
+  (.types [{ name := "Weekday", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Weekday", origin := "Weekday.String" }], ptrMethodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Weekday", origin := "Weekday.String" }], pos := "time.go:352:6" }])
 
 def decl97 : Decl :=
-  (.unsupported "const declaration" "time.go:354:1")
+  (.consts [{ names := [{ name := "Sunday", info := { ty := (.named "time" "Weekday" []), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "Monday", info := { ty := (.named "time" "Weekday" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "Tuesday", info := { ty := (.named "time" "Weekday" []), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "Wednesday", info := { ty := (.named "time" "Weekday" []), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "Thursday", info := { ty := (.named "time" "Weekday" []), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "Friday", info := { ty := (.named "time" "Weekday" []), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "Saturday", info := { ty := (.named "time" "Weekday" []), mode := .constant, val := some (.int (6)) } }], comment := "" }])
 
 def decl98 : Decl :=
-  (.unsupported "not translated (goose config): String" "time.go:365:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "d", ty := (.named "time" "Weekday" []), typeName := "Weekday" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "String returns the English name of the day (\"Sunday\", \"Monday\", ...)."
+  pos := "time.go:365:18" })
 
 def decl99 : Decl :=
-  (.unsupported "const declaration" "time.go:535:1")
+  (.consts [{ names := [{ name := "secondsPerMinute", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (60)) } }], comment := "" }, { names := [{ name := "secondsPerHour", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3600)) } }], comment := "" }, { names := [{ name := "secondsPerDay", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (86400)) } }], comment := "" }, { names := [{ name := "secondsPerWeek", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (604800)) } }], comment := "" }, { names := [{ name := "daysPer400Years", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (146097)) } }], comment := "" }, { names := [{ name := "marchThruDecember", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (306)) } }], comment := "" }, { names := [{ name := "absoluteYears", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (292277022400)) } }], comment := "" }, { names := [{ name := "internalYear", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "absoluteToInternal", info := { ty := (.basic .int64), mode := .constant, val := some (.int (-9223371966606163200)) } }], comment := "" }, { names := [{ name := "internalToAbsolute", info := { ty := (.basic .int64), mode := .constant, val := some (.int (9223371966606163200)) } }], comment := "" }, { names := [{ name := "unixToInternal", info := { ty := (.basic .int64), mode := .constant, val := some (.int (62135596800)) } }], comment := "" }, { names := [{ name := "internalToUnix", info := { ty := (.basic .int64), mode := .constant, val := some (.int (-62135596800)) } }], comment := "" }, { names := [{ name := "absoluteToUnix", info := { ty := (.basic .int64), mode := .constant, val := some (.int (-9223372028741760000)) } }], comment := "" }, { names := [{ name := "unixToAbsolute", info := { ty := (.basic .int64), mode := .constant, val := some (.int (9223372028741760000)) } }], comment := "" }, { names := [{ name := "wallToInternal", info := { ty := (.basic .int64), mode := .constant, val := some (.int (59453308800)) } }], comment := "" }])
 
 def decl100 : Decl :=
-  (.unsupported "type declaration" "time.go:570:1")
+  (.types [{ name := "absSeconds", isAlias := false, typeParams := [], defn := (.basic .uint64), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "clock", id := "time.clock", index := [1], sig := (.func [] false [(.basic .int), (.basic .int), (.basic .int)]), recvPtr := false, recvName := "absSeconds", origin := "absSeconds.clock" }, { name := "days", id := "time.days", index := [0], sig := (.func [] false [(.named "time" "absDays" [])]), recvPtr := false, recvName := "absSeconds", origin := "absSeconds.days" }], ptrMethodSet := [{ name := "clock", id := "time.clock", index := [1], sig := (.func [] false [(.basic .int), (.basic .int), (.basic .int)]), recvPtr := false, recvName := "absSeconds", origin := "absSeconds.clock" }, { name := "days", id := "time.days", index := [0], sig := (.func [] false [(.named "time" "absDays" [])]), recvPtr := false, recvName := "absSeconds", origin := "absSeconds.days" }], pos := "time.go:570:6" }])
 
 def decl101 : Decl :=
-  (.unsupported "type declaration" "time.go:573:1")
+  (.types [{ name := "absDays", isAlias := false, typeParams := [], defn := (.basic .uint64), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "date", id := "time.date", index := [1], sig := (.func [] false [(.basic .int), (.named "time" "Month" []), (.basic .int)]), recvPtr := false, recvName := "absDays", origin := "absDays.date" }, { name := "split", id := "time.split", index := [0], sig := (.func [] false [(.named "time" "absCentury" []), (.named "time" "absCyear" []), (.named "time" "absYday" [])]), recvPtr := false, recvName := "absDays", origin := "absDays.split" }, { name := "weekday", id := "time.weekday", index := [3], sig := (.func [] false [(.named "time" "Weekday" [])]), recvPtr := false, recvName := "absDays", origin := "absDays.weekday" }, { name := "yearYday", id := "time.yearYday", index := [2], sig := (.func [] false [(.basic .int), (.basic .int)]), recvPtr := false, recvName := "absDays", origin := "absDays.yearYday" }], ptrMethodSet := [{ name := "date", id := "time.date", index := [1], sig := (.func [] false [(.basic .int), (.named "time" "Month" []), (.basic .int)]), recvPtr := false, recvName := "absDays", origin := "absDays.date" }, { name := "split", id := "time.split", index := [0], sig := (.func [] false [(.named "time" "absCentury" []), (.named "time" "absCyear" []), (.named "time" "absYday" [])]), recvPtr := false, recvName := "absDays", origin := "absDays.split" }, { name := "weekday", id := "time.weekday", index := [3], sig := (.func [] false [(.named "time" "Weekday" [])]), recvPtr := false, recvName := "absDays", origin := "absDays.weekday" }, { name := "yearYday", id := "time.yearYday", index := [2], sig := (.func [] false [(.basic .int), (.basic .int)]), recvPtr := false, recvName := "absDays", origin := "absDays.yearYday" }], pos := "time.go:573:6" }])
 
 def decl102 : Decl :=
-  (.unsupported "type declaration" "time.go:576:1")
+  (.types [{ name := "absCentury", isAlias := false, typeParams := [], defn := (.basic .uint64), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "leap", id := "time.leap", index := [0], sig := (.func [(.named "time" "absCyear" [])] false [(.named "time" "absLeap" [])]), recvPtr := false, recvName := "absCentury", origin := "absCentury.leap" }, { name := "year", id := "time.year", index := [1], sig := (.func [(.named "time" "absCyear" []), (.named "time" "absJanFeb" [])] false [(.basic .int)]), recvPtr := false, recvName := "absCentury", origin := "absCentury.year" }], ptrMethodSet := [{ name := "leap", id := "time.leap", index := [0], sig := (.func [(.named "time" "absCyear" [])] false [(.named "time" "absLeap" [])]), recvPtr := false, recvName := "absCentury", origin := "absCentury.leap" }, { name := "year", id := "time.year", index := [1], sig := (.func [(.named "time" "absCyear" []), (.named "time" "absJanFeb" [])] false [(.basic .int)]), recvPtr := false, recvName := "absCentury", origin := "absCentury.year" }], pos := "time.go:576:6" }])
 
 def decl103 : Decl :=
-  (.unsupported "type declaration" "time.go:579:1")
+  (.types [{ name := "absCyear", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "time.go:579:6" }])
 
 def decl104 : Decl :=
-  (.unsupported "type declaration" "time.go:583:1")
+  (.types [{ name := "absYday", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "janFeb", id := "time.janFeb", index := [1], sig := (.func [] false [(.named "time" "absJanFeb" [])]), recvPtr := false, recvName := "absYday", origin := "absYday.janFeb" }, { name := "split", id := "time.split", index := [0], sig := (.func [] false [(.named "time" "absMonth" []), (.basic .int)]), recvPtr := false, recvName := "absYday", origin := "absYday.split" }, { name := "yday", id := "time.yday", index := [2], sig := (.func [(.named "time" "absJanFeb" []), (.named "time" "absLeap" [])] false [(.basic .int)]), recvPtr := false, recvName := "absYday", origin := "absYday.yday" }], ptrMethodSet := [{ name := "janFeb", id := "time.janFeb", index := [1], sig := (.func [] false [(.named "time" "absJanFeb" [])]), recvPtr := false, recvName := "absYday", origin := "absYday.janFeb" }, { name := "split", id := "time.split", index := [0], sig := (.func [] false [(.named "time" "absMonth" []), (.basic .int)]), recvPtr := false, recvName := "absYday", origin := "absYday.split" }, { name := "yday", id := "time.yday", index := [2], sig := (.func [(.named "time" "absJanFeb" []), (.named "time" "absLeap" [])] false [(.basic .int)]), recvPtr := false, recvName := "absYday", origin := "absYday.yday" }], pos := "time.go:583:6" }])
 
 def decl105 : Decl :=
-  (.unsupported "type declaration" "time.go:587:1")
+  (.types [{ name := "absMonth", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "month", id := "time.month", index := [0], sig := (.func [(.named "time" "absJanFeb" [])] false [(.named "time" "Month" [])]), recvPtr := false, recvName := "absMonth", origin := "absMonth.month" }], ptrMethodSet := [{ name := "month", id := "time.month", index := [0], sig := (.func [(.named "time" "absJanFeb" [])] false [(.named "time" "Month" [])]), recvPtr := false, recvName := "absMonth", origin := "absMonth.month" }], pos := "time.go:587:6" }])
 
 def decl106 : Decl :=
-  (.unsupported "type declaration" "time.go:590:1")
+  (.types [{ name := "absLeap", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "time.go:590:6" }])
 
 def decl107 : Decl :=
-  (.unsupported "type declaration" "time.go:594:1")
+  (.types [{ name := "absJanFeb", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "time.go:594:6" }])
 
 def decl108 : Decl :=
-  (.unsupported "not translated (goose config): dateToAbsDays" "time.go:599:1")
+  (.func {
+  name := "dateToAbsDays"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "year", ty := (.basic .int64) }, { name := "month", ty := (.named "time" "Month" []) }, { name := "day", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "absDays" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "dateToAbsDays takes a standard year/month/day and returns the\nnumber of days from the absolute epoch to that day.\nThe days argument can be out of range and in particular can be negative."
+  pos := "time.go:599:6" })
 
 def decl109 : Decl :=
-  (.unsupported "not translated (goose config): days" "time.go:638:1")
+  (.func {
+  name := "days"
+  recv := (some { name := "abs", ty := (.named "time" "absSeconds" []), typeName := "absSeconds" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "absDays" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "days converts absolute seconds to absolute days."
+  pos := "time.go:638:23" })
 
 def decl110 : Decl :=
-  (.unsupported "not translated (goose config): split" "time.go:643:1")
+  (.func {
+  name := "split"
+  recv := (some { name := "days", ty := (.named "time" "absDays" []), typeName := "absDays" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "century", ty := (.named "time" "absCentury" []) }, { name := "cyear", ty := (.named "time" "absCyear" []) }, { name := "ayday", ty := (.named "time" "absYday" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "split splits days into century, cyear, ayday."
+  pos := "time.go:643:21" })
 
 def decl111 : Decl :=
-  (.unsupported "not translated (goose config): split" "time.go:681:1")
+  (.func {
+  name := "split"
+  recv := (some { name := "ayday", ty := (.named "time" "absYday" []), typeName := "absYday" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "m", ty := (.named "time" "absMonth" []) }, { name := "mday", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "split splits ayday into absolute month and standard (1-based) day-in-month."
+  pos := "time.go:681:22" })
 
 def decl112 : Decl :=
-  (.unsupported "not translated (goose config): janFeb" "time.go:701:1")
+  (.func {
+  name := "janFeb"
+  recv := (some { name := "ayday", ty := (.named "time" "absYday" []), typeName := "absYday" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "absJanFeb" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "janFeb returns 1 if the March 1-based ayday is in January or February, 0 otherwise."
+  pos := "time.go:701:22" })
 
 def decl113 : Decl :=
-  (.unsupported "not translated (goose config): month" "time.go:711:1")
+  (.func {
+  name := "month"
+  recv := (some { name := "m", ty := (.named "time" "absMonth" []), typeName := "absMonth" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "janFeb", ty := (.named "time" "absJanFeb" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Month" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "month returns the standard Month for (m, janFeb)"
+  pos := "time.go:711:19" })
 
 def decl114 : Decl :=
-  (.unsupported "not translated (goose config): leap" "time.go:717:1")
+  (.func {
+  name := "leap"
+  recv := (some { name := "century", ty := (.named "time" "absCentury" []), typeName := "absCentury" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "cyear", ty := (.named "time" "absCyear" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "absLeap" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "leap returns 1 if (century, cyear) is a leap year, 0 otherwise."
+  pos := "time.go:717:27" })
 
 def decl115 : Decl :=
-  (.unsupported "not translated (goose config): year" "time.go:735:1")
+  (.func {
+  name := "year"
+  recv := (some { name := "century", ty := (.named "time" "absCentury" []), typeName := "absCentury" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "cyear", ty := (.named "time" "absCyear" []) }, { name := "janFeb", ty := (.named "time" "absJanFeb" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "year returns the standard year for (century, cyear, janFeb)."
+  pos := "time.go:735:27" })
 
 def decl116 : Decl :=
-  (.unsupported "not translated (goose config): yday" "time.go:741:1")
+  (.func {
+  name := "yday"
+  recv := (some { name := "ayday", ty := (.named "time" "absYday" []), typeName := "absYday" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "janFeb", ty := (.named "time" "absJanFeb" []) }, { name := "leap", ty := (.named "time" "absLeap" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "yday returns the standard 1-based yday for (ayday, janFeb, leap)."
+  pos := "time.go:741:22" })
 
 def decl117 : Decl :=
-  (.unsupported "not translated (goose config): date" "time.go:747:1")
+  (.func {
+  name := "date"
+  recv := (some { name := "days", ty := (.named "time" "absDays" []), typeName := "absDays" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "year", ty := (.basic .int) }, { name := "month", ty := (.named "time" "Month" []) }, { name := "day", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "date converts days into standard year, month, day."
+  pos := "time.go:747:21" })
 
 def decl118 : Decl :=
-  (.unsupported "not translated (goose config): yearYday" "time.go:757:1")
+  (.func {
+  name := "yearYday"
+  recv := (some { name := "days", ty := (.named "time" "absDays" []), typeName := "absDays" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "year", ty := (.basic .int) }, { name := "yday", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "yearYday converts days into the standard year and 1-based yday."
+  pos := "time.go:757:21" })
 
 def decl119 : Decl :=
-  (.unsupported "not translated (goose config): absSec" "time.go:769:1")
+  (.func {
+  name := "absSec"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "absSeconds" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "absSec returns the time t as an absolute seconds, adjusted by the zone offset.\nIt is called when computing a presentation property like Month or Hour.\nWe'd rather call it abs, but there are linknames to abs that make that problematic.\nSee timeAbs below."
+  pos := "time.go:769:15" })
 
 def decl120 : Decl :=
-  (.unsupported "not translated (goose config): locabs" "time.go:789:1")
+  (.func {
+  name := "locabs"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "name", ty := (.basic .string) }, { name := "offset", ty := (.basic .int) }, { name := "abs", ty := (.named "time" "absSeconds" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "locabs is a combination of the Zone and abs methods,\nextracting both return values from a single zone lookup."
+  pos := "time.go:789:15" })
 
 def decl121 : Decl :=
-  (.unsupported "not translated (goose config): Date" "time.go:812:1")
+  (.func {
+  name := "Date"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "year", ty := (.basic .int) }, { name := "month", ty := (.named "time" "Month" []) }, { name := "day", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Date returns the year, month, and day in which t occurs."
+  pos := "time.go:812:15" })
 
 def decl122 : Decl :=
-  (.unsupported "not translated (goose config): Year" "time.go:817:1")
+  (.func {
+  name := "Year"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Year returns the year in which t occurs."
+  pos := "time.go:817:15" })
 
 def decl123 : Decl :=
-  (.unsupported "not translated (goose config): Month" "time.go:824:1")
+  (.func {
+  name := "Month"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Month" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Month returns the month of the year specified by t."
+  pos := "time.go:824:15" })
 
 def decl124 : Decl :=
-  (.unsupported "not translated (goose config): Day" "time.go:831:1")
+  (.func {
+  name := "Day"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Day returns the day of the month specified by t."
+  pos := "time.go:831:15" })
 
 def decl125 : Decl :=
-  (.unsupported "not translated (goose config): Weekday" "time.go:838:1")
+  (.func {
+  name := "Weekday"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Weekday" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Weekday returns the day of the week specified by t."
+  pos := "time.go:838:15" })
 
 def decl126 : Decl :=
-  (.unsupported "not translated (goose config): weekday" "time.go:843:1")
+  (.func {
+  name := "weekday"
+  recv := (some { name := "days", ty := (.named "time" "absDays" []), typeName := "absDays" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Weekday" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "weekday returns the day of the week specified by days."
+  pos := "time.go:843:21" })
 
 def decl127 : Decl :=
-  (.unsupported "not translated (goose config): ISOWeek" "time.go:852:1")
+  (.func {
+  name := "ISOWeek"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "year", ty := (.basic .int) }, { name := "week", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ISOWeek returns the ISO 8601 year and week number in which t occurs.\nWeek ranges from 1 to 53. Jan 01 to Jan 03 of year n might belong to\nweek 52 or 53 of year n-1, and Dec 29 to Dec 31 might belong to week 1\nof year n+1."
+  pos := "time.go:852:15" })
 
 def decl128 : Decl :=
-  (.unsupported "not translated (goose config): Clock" "time.go:870:1")
+  (.func {
+  name := "Clock"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "hour", ty := (.basic .int) }, { name := "min", ty := (.basic .int) }, { name := "sec", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Clock returns the hour, minute, and second within the day specified by t."
+  pos := "time.go:870:15" })
 
 def decl129 : Decl :=
-  (.unsupported "not translated (goose config): clock" "time.go:875:1")
+  (.func {
+  name := "clock"
+  recv := (some { name := "abs", ty := (.named "time" "absSeconds" []), typeName := "absSeconds" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "hour", ty := (.basic .int) }, { name := "min", ty := (.basic .int) }, { name := "sec", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "clock returns the hour, minute, and second within the day specified by abs."
+  pos := "time.go:875:23" })
 
 def decl130 : Decl :=
-  (.unsupported "not translated (goose config): Hour" "time.go:885:1")
+  (.func {
+  name := "Hour"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Hour returns the hour within the day specified by t, in the range [0, 23]."
+  pos := "time.go:885:15" })
 
 def decl131 : Decl :=
-  (.unsupported "not translated (goose config): Minute" "time.go:890:1")
+  (.func {
+  name := "Minute"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Minute returns the minute offset within the hour specified by t, in the range [0, 59]."
+  pos := "time.go:890:15" })
 
 def decl132 : Decl :=
-  (.unsupported "not translated (goose config): Second" "time.go:895:1")
+  (.func {
+  name := "Second"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Second returns the second offset within the minute specified by t, in the range [0, 59]."
+  pos := "time.go:895:15" })
 
 def decl133 : Decl :=
-  (.unsupported "not translated (goose config): Nanosecond" "time.go:901:1")
+  (.func {
+  name := "Nanosecond"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Nanosecond returns the nanosecond offset within the second specified by t,\nin the range [0, 999999999]."
+  pos := "time.go:901:15" })
 
 def decl134 : Decl :=
-  (.unsupported "not translated (goose config): YearDay" "time.go:907:1")
+  (.func {
+  name := "YearDay"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "YearDay returns the day of the year specified by t, in the range [1,365] for non-leap years,\nand [1,366] in leap years."
+  pos := "time.go:907:15" })
 
 def decl135 : Decl :=
-  (.unsupported "type declaration" "time.go:915:1")
+  (.types [{ name := "Duration", isAlias := false, typeParams := [], defn := (.basic .int64), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Abs", id := "Abs", index := [10], sig := (.func [] false [(.named "time" "Duration" [])]), recvPtr := false, recvName := "Duration", origin := "Duration.Abs" }, { name := "Hours", id := "Hours", index := [7], sig := (.func [] false [(.basic .float64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Hours" }, { name := "Microseconds", id := "Microseconds", index := [3], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Microseconds" }, { name := "Milliseconds", id := "Milliseconds", index := [4], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Milliseconds" }, { name := "Minutes", id := "Minutes", index := [6], sig := (.func [] false [(.basic .float64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Minutes" }, { name := "Nanoseconds", id := "Nanoseconds", index := [2], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Nanoseconds" }, { name := "Round", id := "Round", index := [9], sig := (.func [(.named "time" "Duration" [])] false [(.named "time" "Duration" [])]), recvPtr := false, recvName := "Duration", origin := "Duration.Round" }, { name := "Seconds", id := "Seconds", index := [5], sig := (.func [] false [(.basic .float64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Seconds" }, { name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Duration", origin := "Duration.String" }, { name := "Truncate", id := "Truncate", index := [8], sig := (.func [(.named "time" "Duration" [])] false [(.named "time" "Duration" [])]), recvPtr := false, recvName := "Duration", origin := "Duration.Truncate" }, { name := "format", id := "time.format", index := [1], sig := (.func [(.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8))))] false [(.basic .int)]), recvPtr := false, recvName := "Duration", origin := "Duration.format" }], ptrMethodSet := [{ name := "Abs", id := "Abs", index := [10], sig := (.func [] false [(.named "time" "Duration" [])]), recvPtr := false, recvName := "Duration", origin := "Duration.Abs" }, { name := "Hours", id := "Hours", index := [7], sig := (.func [] false [(.basic .float64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Hours" }, { name := "Microseconds", id := "Microseconds", index := [3], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Microseconds" }, { name := "Milliseconds", id := "Milliseconds", index := [4], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Milliseconds" }, { name := "Minutes", id := "Minutes", index := [6], sig := (.func [] false [(.basic .float64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Minutes" }, { name := "Nanoseconds", id := "Nanoseconds", index := [2], sig := (.func [] false [(.basic .int64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Nanoseconds" }, { name := "Round", id := "Round", index := [9], sig := (.func [(.named "time" "Duration" [])] false [(.named "time" "Duration" [])]), recvPtr := false, recvName := "Duration", origin := "Duration.Round" }, { name := "Seconds", id := "Seconds", index := [5], sig := (.func [] false [(.basic .float64)]), recvPtr := false, recvName := "Duration", origin := "Duration.Seconds" }, { name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Duration", origin := "Duration.String" }, { name := "Truncate", id := "Truncate", index := [8], sig := (.func [(.named "time" "Duration" [])] false [(.named "time" "Duration" [])]), recvPtr := false, recvName := "Duration", origin := "Duration.Truncate" }, { name := "format", id := "time.format", index := [1], sig := (.func [(.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8))))] false [(.basic .int)]), recvPtr := false, recvName := "Duration", origin := "Duration.format" }], pos := "time.go:915:6" }])
 
 def decl136 : Decl :=
-  (.unsupported "const declaration" "time.go:917:1")
+  (.consts [{ names := [{ name := "minDuration", info := { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (-9223372036854775808)) } }], comment := "" }, { names := [{ name := "maxDuration", info := { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (9223372036854775807)) } }], comment := "" }])
 
 def decl137 : Decl :=
-  (.unsupported "const declaration" "time.go:934:1")
+  (.consts [{ names := [{ name := "Nanosecond", info := { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "Microsecond", info := { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000)) } }], comment := "" }, { names := [{ name := "Millisecond", info := { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000000)) } }], comment := "" }, { names := [{ name := "Second", info := { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000000000)) } }], comment := "" }, { names := [{ name := "Minute", info := { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (60000000000)) } }], comment := "" }, { names := [{ name := "Hour", info := { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (3600000000000)) } }], comment := "" }])
 
 def decl138 : Decl :=
   (.func {
@@ -733,10 +1762,13 @@ def decl138 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.basic .string) }]
   body := (some [
-(.varDecl [(.varSpec [(.ident "arr" (.localVar true 55) { ty := (.array 32 (.basic .uint8)), mode := .novalue })] [])]),
-(.define [(.ident "n" (.localVar true 56) { ty := (.basic .int), mode := .novalue })] [(.call (.fieldSel (.ident "d" (.localVar false 57) { ty := (.named "time" "Duration" []), mode := .variable }) "format" { kind := .methodVal, recv := (.named "time" "Duration" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Duration" } { ty := (.func [(.pointer (.array 32 (.basic .uint8)))] false [(.basic .int)]), mode := .value }) [(.unary .addr (.ident "arr" (.localVar false 55) { ty := (.array 32 (.basic .uint8)), mode := .variable }) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .value })] false { ty := (.basic .int), mode := .value })]),
-(.ret [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.slice (.ident "arr" (.localVar false 55) { ty := (.array 32 (.basic .uint8)), mode := .variable }) (some (.ident "n" (.localVar false 56) { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value })] false { ty := (.basic .string), mode := .value })])])
-  pos := "time.go:947:1" })
+(.varDecl [(.varSpec [(.ident "arr" (.localVar true 55) { ty := (.array 32 (.alias "" "byte" [] (.basic .uint8))), mode := .novalue })] [])]),
+(.define [(.ident "n" (.localVar true 56) { ty := (.basic .int), mode := .novalue })] [(.call (.fieldSel (.ident "d" (.localVar false 57) { ty := (.named "time" "Duration" []), mode := .variable }) "format" { kind := .methodVal, recv := (.named "time" "Duration" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Duration" } { ty := (.func [(.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8))))] false [(.basic .int)]), mode := .value }) [(.unary .addr (.ident "arr" (.localVar false 55) { ty := (.array 32 (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .value })] false { ty := (.basic .int), mode := .value })]),
+(.ret [(.call (.typeExpr { ty := (.basic .string), mode := .typexpr }) [(.slice (.ident "arr" (.localVar false 55) { ty := (.array 32 (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (some (.ident "n" (.localVar false 56) { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value })] false { ty := (.basic .string), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "String returns a string representing the duration in the form \"72h3m0.5s\".\nLeading zero units are omitted. As a special case, durations less than one\nsecond format use a smaller unit (milli-, micro-, or nanoseconds) to ensure\nthat the leading digit is non-zero. The zero duration formats as 0s."
+  pos := "time.go:947:19" })
 
 def decl139 : Decl :=
   (.func {
@@ -744,11 +1776,11 @@ def decl139 : Decl :=
   recv := (some { name := "d", ty := (.named "time" "Duration" []), typeName := "Duration" })
   isInit := false
   typeParams := []
-  params := [{ name := "buf", ty := (.pointer (.array 32 (.basic .uint8))) }]
+  params := [{ name := "buf", ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.define [(.ident "w" (.localVar true 58) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.unsupported "invalid type"), mode := .builtin }) [(.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .constant, val := some (.int (32)) })]),
+(.define [(.ident "w" (.localVar true 58) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.unsupported "invalid type"), mode := .builtin }) [(.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable })] false { ty := (.basic .int), mode := .constant, val := some (.int (32)) })]),
 (.define [(.ident "u" (.localVar true 60) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "d" (.localVar false 61) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .uint64), mode := .value })]),
 (.define [(.ident "neg" (.localVar true 62) { ty := (.basic .bool), mode := .novalue })] [(.binary .lss (.ident "d" (.localVar false 61) { ty := (.named "time" "Duration" []), mode := .variable }) (.basicLit { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })]),
 (.ifS none (.ident "neg" (.localVar false 62) { ty := (.basic .bool), mode := .variable }) [
@@ -756,39 +1788,42 @@ def decl139 : Decl :=
 (.ifS none (.binary .lss (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Second" (.const "time" (.named "time" "Duration" []) (.int (1000000000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000000000)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (1000000000)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.varDecl [(.varSpec [(.ident "prec" (.localVar true 63) { ty := (.basic .int), mode := .novalue })] [])]),
 (.incDec (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) false),
-(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (115)) })]),
+(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (115)) })]),
 (.incDec (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) false),
 (.switch none none [(.mk (some [(.binary .eql (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
-(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (48)) })]),
+(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (48)) })]),
 (.ret [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })])]), (.mk (some [(.binary .lss (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Microsecond" (.const "time" (.named "time" "Duration" []) (.int (1000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (1000)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
 (.assign [(.ident "prec" (.localVar false 63) { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })]),
-(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (110)) })])]), (.mk (some [(.binary .lss (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Millisecond" (.const "time" (.named "time" "Duration" []) (.int (1000000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000000)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (1000000)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
+(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (110)) })])]), (.mk (some [(.binary .lss (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Millisecond" (.const "time" (.named "time" "Duration" []) (.int (1000000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000000)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (1000000)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
 (.assign [(.ident "prec" (.localVar false 63) { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (3)) })]),
 (.incDec (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) false),
-(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.basic .uint8)), (.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.basic .uint8)), mode := .value }), (.basicLit { ty := (.basic .untypedString), mode := .constant, val := some (.string [194, 181]) })] false { ty := (.basic .int), mode := .value }))]), (.mk none [] [
+(.expr (.call (.ident "copy" (.builtin "copy") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .string)] false [(.basic .int)]), mode := .builtin }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value }), (.basicLit { ty := (.basic .untypedString), mode := .constant, val := some (.string [194, 181]) })] false { ty := (.basic .int), mode := .value }))]), (.mk none [] [
 (.assign [(.ident "prec" (.localVar false 63) { ty := (.basic .int), mode := .variable })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (6)) })]),
-(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (109)) })])])]),
-(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable })] [(.call (.ident "fmtFrac" (.func "time" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64), (.basic .int)] false [(.basic .int), (.basic .uint64)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }), (.ident "prec" (.localVar false 63) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple [(.basic .int), (.basic .uint64)]), mode := .value })]),
-(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })] [(.call (.ident "fmtInt" (.func "time" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64)] false [(.basic .int)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .int), mode := .value })])] (some (.block [
+(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (109)) })])])]),
+(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable })] [(.call (.ident "fmtFrac" (.func "time" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64), (.basic .int)] false [(.basic .int), (.basic .uint64)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }), (.ident "prec" (.localVar false 63) { ty := (.basic .int), mode := .variable })] false { ty := (.tuple [(.basic .int), (.basic .uint64)]), mode := .value })]),
+(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })] [(.call (.ident "fmtInt" (.func "time" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64)] false [(.basic .int)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .int), mode := .value })])] (some (.block [
 (.incDec (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) false),
-(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (115)) })]),
-(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable })] [(.call (.ident "fmtFrac" (.func "time" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64), (.basic .int)] false [(.basic .int), (.basic .uint64)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (9)) })] false { ty := (.tuple [(.basic .int), (.basic .uint64)]), mode := .value })]),
-(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })] [(.call (.ident "fmtInt" (.func "time" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64)] false [(.basic .int)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value }), (.binary .rem (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (60)) }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int), mode := .value })]),
+(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (115)) })]),
+(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable })] [(.call (.ident "fmtFrac" (.func "time" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64), (.basic .int)] false [(.basic .int), (.basic .uint64)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (9)) })] false { ty := (.tuple [(.basic .int), (.basic .uint64)]), mode := .value })]),
+(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })] [(.call (.ident "fmtInt" (.func "time" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64)] false [(.basic .int)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value }), (.binary .rem (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (60)) }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int), mode := .value })]),
 (.assignOp .quo (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (60)) }) true true),
 (.ifS none (.binary .gtr (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.incDec (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) false),
-(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (109)) })]),
-(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })] [(.call (.ident "fmtInt" (.func "time" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64)] false [(.basic .int)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value }), (.binary .rem (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (60)) }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int), mode := .value })]),
+(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (109)) })]),
+(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })] [(.call (.ident "fmtInt" (.func "time" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64)] false [(.basic .int)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value }), (.binary .rem (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (60)) }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int), mode := .value })]),
 (.assignOp .quo (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (60)) }) true true),
 (.ifS none (.binary .gtr (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.incDec (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) false),
-(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (104)) })]),
-(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })] [(.call (.ident "fmtInt" (.func "time" []) { ty := (.func [(.slice (.basic .uint8)), (.basic .uint64)] false [(.basic .int)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.basic .uint8)), mode := .value }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .int), mode := .value })])] none)] none)]))),
+(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (104)) })]),
+(.assign [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })] [(.call (.ident "fmtInt" (.func "time" []) { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8))), (.basic .uint64)] false [(.basic .int)]), mode := .value }) [(.slice (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) none (some (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })) none { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .value }), (.ident "u" (.localVar false 60) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .int), mode := .value })])] none)] none)]))),
 (.ifS none (.ident "neg" (.localVar false 62) { ty := (.basic .bool), mode := .variable }) [
 (.incDec (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) false),
-(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (45)) })])] none),
+(.assign [(.index (.ident "buf" (.localVar false 59) { ty := (.pointer (.array 32 (.alias "" "byte" [] (.basic .uint8)))), mode := .variable }) (.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (45)) })])] none),
 (.ret [(.ident "w" (.localVar false 58) { ty := (.basic .int), mode := .variable })])])
-  pos := "time.go:957:1" })
+  localTypes := []
+  hasBody := true
+  doc := "format formats the representation of d into the end of buf and\nreturns the offset of the first character."
+  pos := "time.go:957:19" })
 
 def decl140 : Decl :=
   (.func {
@@ -796,24 +1831,27 @@ def decl140 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "buf", ty := (.slice (.basic .uint8)) }, { name := "v", ty := (.basic .uint64) }, { name := "prec", ty := (.basic .int) }]
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "v", ty := (.basic .uint64) }, { name := "prec", ty := (.basic .int) }]
   variadic := false
   results := [{ name := "nw", ty := (.basic .int) }, { name := "nv", ty := (.basic .uint64) }]
   body := (some [
-(.define [(.ident "w" (.localVar true 64) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "buf" (.localVar false 65) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
+(.define [(.ident "w" (.localVar true 64) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "buf" (.localVar false 65) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
 (.define [(.ident "print" (.localVar true 66) { ty := (.basic .bool), mode := .novalue })] [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })]),
 (.forS (some (.define [(.ident "i" (.localVar true 67) { ty := (.basic .int), mode := .novalue })] [(.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })])) (some (.binary .lss (.ident "i" (.localVar false 67) { ty := (.basic .int), mode := .variable }) (.ident "prec" (.localVar false 68) { ty := (.basic .int), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "i" (.localVar false 67) { ty := (.basic .int), mode := .variable }) true)) [
 (.define [(.ident "digit" (.localVar true 69) { ty := (.basic .uint64), mode := .novalue })] [(.binary .rem (.ident "v" (.localVar false 70) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }) true true { ty := (.basic .uint64), mode := .value })]),
 (.assign [(.ident "print" (.localVar false 66) { ty := (.basic .bool), mode := .variable })] [(.binary .lor (.ident "print" (.localVar false 66) { ty := (.basic .bool), mode := .variable }) (.binary .neq (.ident "digit" (.localVar false 69) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value })]),
 (.ifS none (.ident "print" (.localVar false 66) { ty := (.basic .bool), mode := .variable }) [
 (.incDec (.ident "w" (.localVar false 64) { ty := (.basic .int), mode := .variable }) false),
-(.assign [(.index (.ident "buf" (.localVar false 65) { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "w" (.localVar false 64) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.binary .add (.call (.typeExpr { ty := (.basic .uint8), mode := .typexpr }) [(.ident "digit" (.localVar false 69) { ty := (.basic .uint64), mode := .variable })] false { ty := (.basic .uint8), mode := .value }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (48)) }) true true { ty := (.basic .uint8), mode := .value })])] none),
+(.assign [(.index (.ident "buf" (.localVar false 65) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 64) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.binary .add (.call (.typeExpr { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .typexpr }) [(.ident "digit" (.localVar false 69) { ty := (.basic .uint64), mode := .variable })] false { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (48)) }) true true { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })])] none),
 (.assignOp .quo (.ident "v" (.localVar false 70) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }) true true)]),
 (.ifS none (.ident "print" (.localVar false 66) { ty := (.basic .bool), mode := .variable }) [
 (.incDec (.ident "w" (.localVar false 64) { ty := (.basic .int), mode := .variable }) false),
-(.assign [(.index (.ident "buf" (.localVar false 65) { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "w" (.localVar false 64) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (46)) })])] none),
+(.assign [(.index (.ident "buf" (.localVar false 65) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 64) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (46)) })])] none),
 (.ret [(.ident "w" (.localVar false 64) { ty := (.basic .int), mode := .variable }), (.ident "v" (.localVar false 70) { ty := (.basic .uint64), mode := .variable })])])
-  pos := "time.go:1034:1" })
+  localTypes := []
+  hasBody := true
+  doc := "fmtFrac formats the fraction of v/10**prec (e.g., \".12345\") into the\ntail of buf, omitting trailing zeros. It omits the decimal\npoint too when the fraction is 0. It returns the index where the\noutput bytes begin and the value v/10**prec."
+  pos := "time.go:1034:6" })
 
 def decl141 : Decl :=
   (.func {
@@ -821,20 +1859,23 @@ def decl141 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "buf", ty := (.slice (.basic .uint8)) }, { name := "v", ty := (.basic .uint64) }]
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "v", ty := (.basic .uint64) }]
   variadic := false
   results := [{ name := "_", ty := (.basic .int) }]
   body := (some [
-(.define [(.ident "w" (.localVar true 71) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.basic .uint8))] false [(.basic .int)]), mode := .builtin }) [(.ident "buf" (.localVar false 72) { ty := (.slice (.basic .uint8)), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
+(.define [(.ident "w" (.localVar true 71) { ty := (.basic .int), mode := .novalue })] [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "byte" [] (.basic .uint8)))] false [(.basic .int)]), mode := .builtin }) [(.ident "buf" (.localVar false 72) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable })] false { ty := (.basic .int), mode := .value })]),
 (.ifS none (.binary .eql (.ident "v" (.localVar false 73) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.incDec (.ident "w" (.localVar false 71) { ty := (.basic .int), mode := .variable }) false),
-(.assign [(.index (.ident "buf" (.localVar false 72) { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "w" (.localVar false 71) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (48)) })])] (some (.block [
+(.assign [(.index (.ident "buf" (.localVar false 72) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 71) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (48)) })])] (some (.block [
 (.forS none (some (.binary .gtr (.ident "v" (.localVar false 73) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value })) none [
 (.incDec (.ident "w" (.localVar false 71) { ty := (.basic .int), mode := .variable }) false),
-(.assign [(.index (.ident "buf" (.localVar false 72) { ty := (.slice (.basic .uint8)), mode := .variable }) (.ident "w" (.localVar false 71) { ty := (.basic .int), mode := .variable }) { ty := (.basic .uint8), mode := .variable })] [(.binary .add (.call (.typeExpr { ty := (.basic .uint8), mode := .typexpr }) [(.binary .rem (.ident "v" (.localVar false 73) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uint8), mode := .value }) (.basicLit { ty := (.basic .uint8), mode := .constant, val := some (.int (48)) }) true true { ty := (.basic .uint8), mode := .value })]),
+(.assign [(.index (.ident "buf" (.localVar false 72) { ty := (.slice (.alias "" "byte" [] (.basic .uint8))), mode := .variable }) (.ident "w" (.localVar false 71) { ty := (.basic .int), mode := .variable }) { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .variable })] [(.binary .add (.call (.typeExpr { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .typexpr }) [(.binary .rem (.ident "v" (.localVar false 73) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }) true true { ty := (.basic .uint64), mode := .value })] false { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value }) (.basicLit { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (48)) }) true true { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .value })]),
 (.assignOp .quo (.ident "v" (.localVar false 73) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (10)) }) true true)])]))),
 (.ret [(.ident "w" (.localVar false 71) { ty := (.basic .int), mode := .variable })])])
-  pos := "time.go:1056:1" })
+  localTypes := []
+  hasBody := true
+  doc := "fmtInt formats v into the tail of buf.\nIt returns the index where the output begins."
+  pos := "time.go:1056:6" })
 
 def decl142 : Decl :=
   (.func {
@@ -847,7 +1888,10 @@ def decl142 : Decl :=
   results := [{ name := "_", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "d" (.localVar false 74) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value })])])
-  pos := "time.go:1072:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Nanoseconds returns the duration as an integer nanosecond count."
+  pos := "time.go:1072:19" })
 
 def decl143 : Decl :=
   (.func {
@@ -860,7 +1904,10 @@ def decl143 : Decl :=
   results := [{ name := "_", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.binary .quo (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "d" (.localVar false 75) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1000)) }) true true { ty := (.basic .int64), mode := .value })])])
-  pos := "time.go:1075:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Microseconds returns the duration as an integer microsecond count."
+  pos := "time.go:1075:19" })
 
 def decl144 : Decl :=
   (.func {
@@ -873,7 +1920,10 @@ def decl144 : Decl :=
   results := [{ name := "_", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.binary .quo (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.ident "d" (.localVar false 76) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1000000)) }) true true { ty := (.basic .int64), mode := .value })])])
-  pos := "time.go:1078:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Milliseconds returns the duration as an integer millisecond count."
+  pos := "time.go:1078:19" })
 
 def decl145 : Decl :=
   (.func {
@@ -888,22 +1938,85 @@ def decl145 : Decl :=
 (.define [(.ident "sec" (.localVar true 77) { ty := (.named "time" "Duration" []), mode := .novalue })] [(.binary .quo (.ident "d" (.localVar false 78) { ty := (.named "time" "Duration" []), mode := .variable }) (.ident "Second" (.const "time" (.named "time" "Duration" []) (.int (1000000000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000000000)) }) true true { ty := (.named "time" "Duration" []), mode := .value })]),
 (.define [(.ident "nsec" (.localVar true 79) { ty := (.named "time" "Duration" []), mode := .novalue })] [(.binary .rem (.ident "d" (.localVar false 78) { ty := (.named "time" "Duration" []), mode := .variable }) (.ident "Second" (.const "time" (.named "time" "Duration" []) (.int (1000000000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000000000)) }) true true { ty := (.named "time" "Duration" []), mode := .value })]),
 (.ret [(.binary .add (.call (.typeExpr { ty := (.basic .float64), mode := .typexpr }) [(.ident "sec" (.localVar false 77) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .float64), mode := .value }) (.binary .quo (.call (.typeExpr { ty := (.basic .float64), mode := .typexpr }) [(.ident "nsec" (.localVar false 79) { ty := (.named "time" "Duration" []), mode := .variable })] false { ty := (.basic .float64), mode := .value }) (.basicLit { ty := (.basic .float64), mode := .constant, val := some (.float (1000000000) 1), bits := some (4741671816366391296, 1315859240) }) true true { ty := (.basic .float64), mode := .value }) true true { ty := (.basic .float64), mode := .value })])])
-  pos := "time.go:1090:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Seconds returns the duration as a floating point number of seconds."
+  pos := "time.go:1090:19" })
 
 def decl146 : Decl :=
-  (.unsupported "not translated (goose config): Minutes" "time.go:1097:1")
+  (.func {
+  name := "Minutes"
+  recv := (some { name := "d", ty := (.named "time" "Duration" []), typeName := "Duration" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Minutes returns the duration as a floating point number of minutes."
+  pos := "time.go:1097:19" })
 
 def decl147 : Decl :=
-  (.unsupported "not translated (goose config): Hours" "time.go:1104:1")
+  (.func {
+  name := "Hours"
+  recv := (some { name := "d", ty := (.named "time" "Duration" []), typeName := "Duration" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .float64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Hours returns the duration as a floating point number of hours."
+  pos := "time.go:1104:19" })
 
 def decl148 : Decl :=
-  (.unsupported "not translated (goose config): Truncate" "time.go:1112:1")
+  (.func {
+  name := "Truncate"
+  recv := (some { name := "d", ty := (.named "time" "Duration" []), typeName := "Duration" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "m", ty := (.named "time" "Duration" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Duration" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Truncate returns the result of rounding d toward zero to a multiple of m.\nIf m <= 0, Truncate returns d unchanged."
+  pos := "time.go:1112:19" })
 
 def decl149 : Decl :=
-  (.unsupported "not translated (goose config): lessThanHalf" "time.go:1121:1")
+  (.func {
+  name := "lessThanHalf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.named "time" "Duration" []) }, { name := "y", ty := (.named "time" "Duration" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "lessThanHalf reports whether x+x < y but avoids overflow,\nassuming x and y are both positive (Duration is signed)."
+  pos := "time.go:1121:6" })
 
 def decl150 : Decl :=
-  (.unsupported "not translated (goose config): Round" "time.go:1131:1")
+  (.func {
+  name := "Round"
+  recv := (some { name := "d", ty := (.named "time" "Duration" []), typeName := "Duration" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "m", ty := (.named "time" "Duration" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Duration" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Round returns the result of rounding d to the nearest multiple of m.\nThe rounding behavior for halfway values is to round away from zero.\nIf the result exceeds the maximum (or minimum)\nvalue that can be stored in a [Duration],\nRound returns the maximum (or minimum) duration.\nIf m <= 0, Round returns d unchanged."
+  pos := "time.go:1131:19" })
 
 def decl151 : Decl :=
   (.func {
@@ -919,7 +2032,10 @@ def decl151 : Decl :=
 (.ret [(.ident "d" (.localVar false 80) { ty := (.named "time" "Duration" []), mode := .variable })])]), (.mk (some [(.binary .eql (.ident "d" (.localVar false 80) { ty := (.named "time" "Duration" []), mode := .variable }) (.ident "minDuration" (.const "time" (.named "time" "Duration" []) (.int (-9223372036854775808))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (-9223372036854775808)) }) true true { ty := (.basic .bool), mode := .value })]) [(true, true)] [
 (.ret [(.ident "maxDuration" (.const "time" (.named "time" "Duration" []) (.int (9223372036854775807))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (9223372036854775807)) })])]), (.mk none [] [
 (.ret [(.unary .neg (.ident "d" (.localVar false 80) { ty := (.named "time" "Duration" []), mode := .variable }) { ty := (.named "time" "Duration" []), mode := .value })])])])])
-  pos := "time.go:1158:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Abs returns the absolute value of d.\nAs a special case, Duration([math.MinInt64]) is converted to Duration([math.MaxInt64]),\nreducing its magnitude by 1 nanosecond."
+  pos := "time.go:1158:19" })
 
 def decl152 : Decl :=
   (.func {
@@ -946,7 +2062,10 @@ def decl152 : Decl :=
 (.expr (.call (.fieldSel (.ident "t" (.localVar false 84) { ty := (.named "time" "Time" []), mode := .variable }) "stripMono" { kind := .methodVal, recv := (.named "time" "Time" []), index := [12], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] (some (.block [
 (.assign [(.fieldSel (.ident "t" (.localVar false 84) { ty := (.named "time" "Time" []), mode := .variable }) "ext" { kind := .fieldVal, recv := (.named "time" "Time" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable })] [(.ident "te" (.localVar false 85) { ty := (.basic .int64), mode := .variable })])])))] none),
 (.ret [(.ident "t" (.localVar false 84) { ty := (.named "time" "Time" []), mode := .variable })])])
-  pos := "time.go:1170:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Add returns the time t+d."
+  pos := "time.go:1170:15" })
 
 def decl153 : Decl :=
   (.func {
@@ -965,7 +2084,10 @@ def decl153 : Decl :=
 (.ret [(.ident "d" (.localVar false 88) { ty := (.named "time" "Duration" []), mode := .variable })])]), (.mk (some [(.call (.fieldSel (.ident "t" (.localVar false 86) { ty := (.named "time" "Time" []), mode := .variable }) "Before" { kind := .methodVal, recv := (.named "time" "Time" []), index := [17], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Time" } { ty := (.func [(.named "time" "Time" [])] false [(.basic .bool)]), mode := .value }) [(.ident "u" (.localVar false 87) { ty := (.named "time" "Time" []), mode := .variable })] false { ty := (.basic .bool), mode := .value })]) [(true, true)] [
 (.ret [(.ident "minDuration" (.const "time" (.named "time" "Duration" []) (.int (-9223372036854775808))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (-9223372036854775808)) })])]), (.mk none [] [
 (.ret [(.ident "maxDuration" (.const "time" (.named "time" "Duration" []) (.int (9223372036854775807))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (9223372036854775807)) })])])])])
-  pos := "time.go:1198:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Sub returns the duration t-u. If the result exceeds the maximum (or minimum)\nvalue that can be stored in a [Duration], the maximum (or minimum) duration\nwill be returned.\nTo compute t-d for a duration d, use t.Add(-d)."
+  pos := "time.go:1198:15" })
 
 def decl154 : Decl :=
   (.func {
@@ -983,7 +2105,10 @@ def decl154 : Decl :=
 (.ifS none (.binary .land (.binary .gtr (.ident "d" (.localVar false 89) { ty := (.named "time" "Duration" []), mode := .variable }) (.basicLit { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.ident "t" (.localVar false 90) { ty := (.basic .int64), mode := .variable }) (.ident "u" (.localVar false 91) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "minDuration" (.const "time" (.named "time" "Duration" []) (.int (-9223372036854775808))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (-9223372036854775808)) })])] none),
 (.ret [(.ident "d" (.localVar false 89) { ty := (.named "time" "Duration" []), mode := .variable })])])
-  pos := "time.go:1214:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "time.go:1214:6" })
 
 def decl155 : Decl :=
   (.func {
@@ -998,7 +2123,10 @@ def decl155 : Decl :=
 (.ifS none (.binary .land (.binary .neq (.binary .and (.fieldSel (.ident "t" (.localVar false 92) { ty := (.named "time" "Time" []), mode := .variable }) "wall" { kind := .fieldVal, recv := (.named "time" "Time" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.ident "hasMonotonic" (.const "time" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) true true { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value }) (.unary .not (.call (.ident "runtimeIsBubbled" (.func "time" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.ret [(.call (.ident "subMono" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int64)] false [(.named "time" "Duration" [])]), mode := .value }) [(.binary .sub (.call (.ident "runtimeNano" (.func "time" []) { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value }) (.ident "startNano" (.pkgVar "time") { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .int64), mode := .value }), (.fieldSel (.ident "t" (.localVar false 92) { ty := (.named "time" "Time" []), mode := .variable }) "ext" { kind := .fieldVal, recv := (.named "time" "Time" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable })] false { ty := (.named "time" "Duration" []), mode := .value })])] none),
 (.ret [(.call (.fieldSel (.call (.ident "Now" (.func "time" []) { ty := (.func [] false [(.named "time" "Time" [])]), mode := .value }) [] false { ty := (.named "time" "Time" []), mode := .value }) "Sub" { kind := .methodVal, recv := (.named "time" "Time" []), index := [35], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Time" } { ty := (.func [(.named "time" "Time" [])] false [(.named "time" "Duration" [])]), mode := .value }) [(.ident "t" (.localVar false 92) { ty := (.named "time" "Time" []), mode := .variable })] false { ty := (.named "time" "Duration" []), mode := .value })])])
-  pos := "time.go:1227:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Since returns the time elapsed since t.\nIt is shorthand for time.Now().Sub(t)."
+  pos := "time.go:1227:6" })
 
 def decl156 : Decl :=
   (.func {
@@ -1013,19 +2141,70 @@ def decl156 : Decl :=
 (.ifS none (.binary .land (.binary .neq (.binary .and (.fieldSel (.ident "t" (.localVar false 93) { ty := (.named "time" "Time" []), mode := .variable }) "wall" { kind := .fieldVal, recv := (.named "time" "Time" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint64), mode := .variable }) (.ident "hasMonotonic" (.const "time" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) true true { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value }) (.unary .not (.call (.ident "runtimeIsBubbled" (.func "time" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.ret [(.call (.ident "subMono" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int64)] false [(.named "time" "Duration" [])]), mode := .value }) [(.fieldSel (.ident "t" (.localVar false 93) { ty := (.named "time" "Time" []), mode := .variable }) "ext" { kind := .fieldVal, recv := (.named "time" "Time" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .int64), mode := .variable }), (.binary .sub (.call (.ident "runtimeNano" (.func "time" []) { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value }) (.ident "startNano" (.pkgVar "time") { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .int64), mode := .value })] false { ty := (.named "time" "Duration" []), mode := .value })])] none),
 (.ret [(.call (.fieldSel (.ident "t" (.localVar false 93) { ty := (.named "time" "Time" []), mode := .variable }) "Sub" { kind := .methodVal, recv := (.named "time" "Time" []), index := [35], indirect := false, ptrRecv := false, addrHasMethod := true, localRecv := "Time" } { ty := (.func [(.named "time" "Time" [])] false [(.named "time" "Duration" [])]), mode := .value }) [(.call (.ident "Now" (.func "time" []) { ty := (.func [] false [(.named "time" "Time" [])]), mode := .value }) [] false { ty := (.named "time" "Time" []), mode := .value })] false { ty := (.named "time" "Duration" []), mode := .value })])])
-  pos := "time.go:1237:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Until returns the duration until t.\nIt is shorthand for t.Sub(time.Now())."
+  pos := "time.go:1237:6" })
 
 def decl157 : Decl :=
-  (.unsupported "not translated (goose config): AddDate" "time.go:1262:1")
+  (.func {
+  name := "AddDate"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "years", ty := (.basic .int) }, { name := "months", ty := (.basic .int) }, { name := "days", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AddDate returns the time corresponding to adding the\ngiven number of years, months, and days to t.\nFor example, AddDate(-1, 2, 3) applied to January 1, 2011\nreturns March 4, 2010.\n\nNote that dates are fundamentally coupled to timezones, and calendrical\nperiods like days don't have fixed durations. AddDate uses the Location of\nthe Time value to determine these durations. That means that the same\nAddDate arguments can produce a different shift in absolute time depending on\nthe base Time value and its Location. For example, AddDate(0, 0, 1) applied\nto 12:00 on March 27 always returns 12:00 on March 28. At some locations and\nin some years this is a 24 hour shift. In others it's a 23 hour shift due to\ndaylight savings time transitions.\n\nAddDate normalizes its result in the same way that Date does,\nso, for example, adding one month to October 31 yields\nDecember 1, the normalized form for November 31."
+  pos := "time.go:1262:15" })
 
 def decl158 : Decl :=
-  (.unsupported "not translated (goose config): daysBefore" "time.go:1270:1")
+  (.func {
+  name := "daysBefore"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "m", ty := (.named "time" "Month" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "daysBefore returns the number of days in a non-leap year before month m.\ndaysBefore(December+1) returns 365."
+  pos := "time.go:1270:6" })
 
 def decl159 : Decl :=
-  (.unsupported "not translated (goose config): daysIn" "time.go:1289:1")
+  (.func {
+  name := "daysIn"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "m", ty := (.named "time" "Month" []) }, { name := "year", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "time.go:1289:6" })
 
 def decl160 : Decl :=
-  (.unsupported "not translated (goose config): now" "time.go:1318:1")
+  (.func {
+  name := "now"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "sec", ty := (.basic .int64) }, { name := "nsec", ty := (.basic .int32) }, { name := "mono", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Provided by package runtime.\n\nnow returns the current real time, and is superseded by runtimeNow which returns\nthe fake synctest clock when appropriate.\n\nnow should be an internal detail,\nbut widely used packages access it using linkname.\nNotable members of the hall of shame include:\n  - gitee.com/quant1x/gox\n  - github.com/phuslu/log\n  - github.com/sethvargo/go-limiter\n  - github.com/ulule/limiter/v3\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "time.go:1318:6" })
 
 def decl161 : Decl :=
   (.func {
@@ -1038,7 +2217,10 @@ def decl161 : Decl :=
   results := [{ name := "sec", ty := (.basic .int64) }, { name := "nsec", ty := (.basic .int32) }, { name := "mono", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.call (.ident "now" (.func "time" []) { ty := (.func [] false [(.basic .int64), (.basic .int32), (.basic .int64)]), mode := .value }) [] false { ty := (.tuple [(.basic .int64), (.basic .int32), (.basic .int64)]), mode := .value })])])
-  pos := "time.go:26:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: the runtime's runtimeNow (runtime/time.go, time_runtimeNow) is\n\n\tif bubble := getg().bubble; bubble != nil {\n\t\treturn bubble.now / 1e9, int32(bubble.now % 1e9), 0\n\t}\n\treturn time_now()\n\nand time_now is time.now's definition. The model returns now(), whose model\nis any wall clock (sec, nsec), nsec normalized, and a monotonic reading mono\nthat does not go back within the machine's boot (CLOCK_MONOTONIC); the\nbubble branch is unreachable (no bubble in the model, above)."
+  pos := "time.go:26:6" })
 
 def decl162 : Decl :=
   (.func {
@@ -1054,7 +2236,10 @@ def decl162 : Decl :=
 (.ifS none (.binary .leq (.ident "mono" (.localVar false 96) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.ident "mono" (.localVar false 96) { ty := (.basic .int64), mode := .variable })] [(.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) })])] none),
 (.ret [(.ident "mono" (.localVar false 96) { ty := (.basic .int64), mode := .variable })])])
-  pos := "time.go:39:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: the runtime's runtimeNano (time_runtimeNano) is the bubble's fake\nclock inside a testing/synctest bubble (unreachable in the model, above),\nelse nanotime(), the monotonic clock that now() also returns as mono. Both\nare positive: on Linux nanotime is CLOCK_MONOTONIC, the time since boot, and\na bubble's clock starts at 2000-01-01 UTC; `when` relies on it (\"runtimeNano() and d are always\npositive\"), and the runtime's timers throw on a non-positive when. The model\nreturns now()'s mono, with a non-positive one (which no Go run reads)\nreplaced by 1, so that its readings are positive as Go's are and the\nmodels' timers can keep the runtime's throws (startTimer)."
+  pos := "time.go:39:6" })
 
 def decl163 : Decl :=
   (.func {
@@ -1067,10 +2252,13 @@ def decl163 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) })])])
-  pos := "time.go:50:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: the runtime's runtimeIsBubbled is true exactly inside a\ntesting/synctest bubble; the model has no bubble (above: its\ninternal/synctest.Run panics and its IsInBubble is false), so it is false."
+  pos := "time.go:50:6" })
 
 def decl164 : Decl :=
-  (.unsupported "var declaration" "time.go:1341:1")
+  (.vars [{ names := [{ name := "startNano", ty := (.basic .int64), blankName := "_@time.go:1341" }], hasValues := true, source := "var startNano int64 = runtimeNano() - 1", declaresTypes := false }])
 
 def decl165 : Decl :=
   (.func {
@@ -1090,7 +2278,10 @@ def decl165 : Decl :=
 (.ifS none (.binary .neq (.binary .shr (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "sec" (.localVar false 97) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (33)) }) false true { ty := (.basic .uint64), mode := .value }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.compositeLit true [(.val (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "nsec" (.localVar false 98) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .uint64), mode := .value })), (.val (.binary .add (.ident "sec" (.localVar false 97) { ty := (.basic .int64), mode := .variable }) (.ident "minWall" (.const "time" (.basic .int64) (.int (59453308800))) { ty := (.basic .int64), mode := .constant, val := some (.int (59453308800)) }) true true { ty := (.basic .int64), mode := .value })), (.val (.ident "Local" (.pkgVar "time") { ty := (.pointer (.named "time" "Location" [])), mode := .variable }))] { ty := (.named "time" "Time" []), mode := .value })])] none),
 (.ret [(.compositeLit true [(.val (.binary .or (.binary .or (.ident "hasMonotonic" (.const "time" (.basic .untypedInt) (.int (9223372036854775808))) { ty := (.basic .uint64), mode := .constant, val := some (.int (9223372036854775808)) }) (.binary .shl (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "sec" (.localVar false 97) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) (.ident "nsecShift" (.const "time" (.basic .untypedInt) (.int (30))) { ty := (.basic .untypedInt), mode := .constant, val := some (.int (30)) }) false true { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "nsec" (.localVar false 98) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .uint64), mode := .value }) true true { ty := (.basic .uint64), mode := .value })), (.val (.ident "mono" (.localVar false 99) { ty := (.basic .int64), mode := .variable })), (.val (.ident "Local" (.pkgVar "time") { ty := (.pointer (.named "time" "Location" [])), mode := .variable }))] { ty := (.named "time" "Time" []), mode := .value })])])
-  pos := "time.go:1347:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Now returns the current local time."
+  pos := "time.go:1347:6" })
 
 def decl166 : Decl :=
   (.func {
@@ -1103,7 +2294,10 @@ def decl166 : Decl :=
   results := [{ name := "_", ty := (.named "time" "Time" []) }]
   body := (some [
 (.ret [(.compositeLit true [(.val (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "nsec" (.localVar false 100) { ty := (.basic .int32), mode := .variable })] false { ty := (.basic .uint64), mode := .value })), (.val (.binary .add (.ident "sec" (.localVar false 101) { ty := (.basic .int64), mode := .variable }) (.ident "unixToInternal" (.const "time" (.basic .int64) (.int (62135596800))) { ty := (.basic .int64), mode := .constant, val := some (.int (62135596800)) }) true true { ty := (.basic .int64), mode := .value })), (.val (.ident "Local" (.pkgVar "time") { ty := (.pointer (.named "time" "Location" [])), mode := .variable }))] { ty := (.named "time" "Time" []), mode := .value })])])
-  pos := "time.go:1363:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "time.go:1363:6" })
 
 def decl167 : Decl :=
   (.func {
@@ -1117,13 +2311,40 @@ def decl167 : Decl :=
   body := (some [
 (.expr (.call (.fieldSel (.ident "t" (.localVar false 102) { ty := (.named "time" "Time" []), mode := .variable }) "setLoc" { kind := .methodVal, recv := (.named "time" "Time" []), index := [11], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [(.pointer (.named "time" "Location" []))] false []), mode := .value }) [(.unary .addr (.ident "utcLoc" (.pkgVar "time") { ty := (.named "time" "Location" []), mode := .variable }) { ty := (.pointer (.named "time" "Location" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.ident "t" (.localVar false 102) { ty := (.named "time" "Time" []), mode := .variable })])])
-  pos := "time.go:1368:1" })
+  localTypes := []
+  hasBody := true
+  doc := "UTC returns t with the location set to UTC."
+  pos := "time.go:1368:15" })
 
 def decl168 : Decl :=
-  (.unsupported "not translated (goose config): Local" "time.go:1374:1")
+  (.func {
+  name := "Local"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Local returns t with the location set to local time."
+  pos := "time.go:1374:15" })
 
 def decl169 : Decl :=
-  (.unsupported "not translated (goose config): In" "time.go:1384:1")
+  (.func {
+  name := "In"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "loc", ty := (.pointer (.named "time" "Location" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "In returns a copy of t representing the same time instant, but\nwith the copy's location information set to loc for display\npurposes.\n\nIn panics if loc is nil."
+  pos := "time.go:1384:15" })
 
 def decl170 : Decl :=
   (.func {
@@ -1139,13 +2360,40 @@ def decl170 : Decl :=
 (.ifS none (.binary .eql (.ident "l" (.localVar false 103) { ty := (.pointer (.named "time" "Location" [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.ident "l" (.localVar false 103) { ty := (.pointer (.named "time" "Location" [])), mode := .variable })] [(.ident "UTC" (.pkgVar "time") { ty := (.pointer (.named "time" "Location" [])), mode := .variable })])] none),
 (.ret [(.ident "l" (.localVar false 103) { ty := (.pointer (.named "time" "Location" [])), mode := .variable })])])
-  pos := "time.go:1393:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Location returns the time zone information associated with t."
+  pos := "time.go:1393:15" })
 
 def decl171 : Decl :=
-  (.unsupported "not translated (goose config): Zone" "time.go:1403:1")
+  (.func {
+  name := "Zone"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "name", ty := (.basic .string) }, { name := "offset", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Zone computes the time zone in effect at time t, returning the abbreviated\nname of the zone (such as \"CET\") and its offset in seconds east of UTC."
+  pos := "time.go:1403:15" })
 
 def decl172 : Decl :=
-  (.unsupported "not translated (goose config): ZoneBounds" "time.go:1413:1")
+  (.func {
+  name := "ZoneBounds"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "start", ty := (.named "time" "Time" []) }, { name := "end", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ZoneBounds returns the bounds of the time zone in effect at time t.\nThe zone begins at start and the next zone begins at end.\nIf the zone begins at the beginning of time, start will be returned as a zero Time.\nIf the zone goes on forever, end will be returned as a zero Time.\nThe Location of the returned times will be the same as t."
+  pos := "time.go:1413:15" })
 
 def decl173 : Decl :=
   (.func {
@@ -1158,13 +2406,40 @@ def decl173 : Decl :=
   results := [{ name := "_", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.call (.fieldSel (.ident "t" (.localVar false 105) { ty := (.named "time" "Time" []), mode := .variable }) "unixSec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [9], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value })])])
-  pos := "time.go:1432:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Unix returns t as a Unix time, the number of seconds elapsed\nsince January 1, 1970 UTC. The result does not depend on the\nlocation associated with t.\nUnix-like operating systems often record time as a 32-bit\ncount of seconds, but since the method here returns a 64-bit\nvalue it is valid for billions of years into the past or future."
+  pos := "time.go:1432:15" })
 
 def decl174 : Decl :=
-  (.unsupported "not translated (goose config): UnixMilli" "time.go:1441:1")
+  (.func {
+  name := "UnixMilli"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnixMilli returns t as a Unix time, the number of milliseconds elapsed since\nJanuary 1, 1970 UTC. The result is undefined if the Unix time in\nmilliseconds cannot be represented by an int64 (a date more than 292 million\nyears before or after 1970). The result does not depend on the\nlocation associated with t."
+  pos := "time.go:1441:15" })
 
 def decl175 : Decl :=
-  (.unsupported "not translated (goose config): UnixMicro" "time.go:1450:1")
+  (.func {
+  name := "UnixMicro"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnixMicro returns t as a Unix time, the number of microseconds elapsed since\nJanuary 1, 1970 UTC. The result is undefined if the Unix time in\nmicroseconds cannot be represented by an int64 (a date before year -290307 or\nafter year 294246). The result does not depend on the location associated\nwith t."
+  pos := "time.go:1450:15" })
 
 def decl176 : Decl :=
   (.func {
@@ -1177,43 +2452,178 @@ def decl176 : Decl :=
   results := [{ name := "_", ty := (.basic .int64) }]
   body := (some [
 (.ret [(.binary .add (.binary .mul (.paren (.call (.fieldSel (.ident "t" (.localVar false 106) { ty := (.named "time" "Time" []), mode := .variable }) "unixSec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [9], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value }) { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1000000000)) }) true true { ty := (.basic .int64), mode := .value }) (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.call (.fieldSel (.ident "t" (.localVar false 106) { ty := (.named "time" "Time" []), mode := .variable }) "nsec" { kind := .methodVal, recv := (.named "time" "Time" []), index := [7], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Time" } { ty := (.func [] false [(.basic .int32)]), mode := .value }) [] false { ty := (.basic .int32), mode := .value })] false { ty := (.basic .int64), mode := .value }) true true { ty := (.basic .int64), mode := .value })])])
-  pos := "time.go:1460:1" })
+  localTypes := []
+  hasBody := true
+  doc := "UnixNano returns t as a Unix time, the number of nanoseconds elapsed\nsince January 1, 1970 UTC. The result is undefined if the Unix time\nin nanoseconds cannot be represented by an int64 (a date before the year\n1678 or after 2262). Note that this means the result of calling UnixNano\non the zero Time is undefined. The result does not depend on the\nlocation associated with t."
+  pos := "time.go:1460:15" })
 
 def decl177 : Decl :=
-  (.unsupported "const declaration" "time.go:1464:1")
+  (.consts [{ names := [{ name := "timeBinaryVersionV1", info := { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (1)) } }], comment := "For general situation" }, { names := [{ name := "timeBinaryVersionV2", info := { ty := (.alias "" "byte" [] (.basic .uint8)), mode := .constant, val := some (.int (2)) } }], comment := "For LMT only" }])
 
 def decl178 : Decl :=
-  (.unsupported "not translated (goose config): AppendBinary" "time.go:1470:1")
+  (.func {
+  name := "AppendBinary"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AppendBinary implements the [encoding.BinaryAppender] interface."
+  pos := "time.go:1470:15" })
 
 def decl179 : Decl :=
-  (.unsupported "not translated (goose config): MarshalBinary" "time.go:1517:1")
+  (.func {
+  name := "MarshalBinary"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MarshalBinary implements the [encoding.BinaryMarshaler] interface."
+  pos := "time.go:1517:15" })
 
 def decl180 : Decl :=
-  (.unsupported "not translated (goose config): UnmarshalBinary" "time.go:1526:1")
+  (.func {
+  name := "UnmarshalBinary"
+  recv := (some { name := "t", ty := (.pointer (.named "time" "Time" [])), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnmarshalBinary implements the [encoding.BinaryUnmarshaler] interface."
+  pos := "time.go:1526:16" })
 
 def decl181 : Decl :=
-  (.unsupported "not translated (goose config): GobEncode" "time.go:1578:1")
+  (.func {
+  name := "GobEncode"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GobEncode implements the gob.GobEncoder interface."
+  pos := "time.go:1578:15" })
 
 def decl182 : Decl :=
-  (.unsupported "not translated (goose config): GobDecode" "time.go:1583:1")
+  (.func {
+  name := "GobDecode"
+  recv := (some { name := "t", ty := (.pointer (.named "time" "Time" [])), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GobDecode implements the gob.GobDecoder interface."
+  pos := "time.go:1583:16" })
 
 def decl183 : Decl :=
-  (.unsupported "not translated (goose config): MarshalJSON" "time.go:1591:1")
+  (.func {
+  name := "MarshalJSON"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MarshalJSON implements the [encoding/json.Marshaler] interface.\nThe time is a quoted string in the RFC 3339 format with sub-second precision.\nIf the timestamp cannot be represented as valid RFC 3339\n(e.g., the year is out of range), then an error is reported."
+  pos := "time.go:1591:15" })
 
 def decl184 : Decl :=
-  (.unsupported "not translated (goose config): UnmarshalJSON" "time.go:1604:1")
+  (.func {
+  name := "UnmarshalJSON"
+  recv := (some { name := "t", ty := (.pointer (.named "time" "Time" [])), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnmarshalJSON implements the [encoding/json.Unmarshaler] interface.\nThe time must be a quoted string in the RFC 3339 format."
+  pos := "time.go:1604:16" })
 
 def decl185 : Decl :=
-  (.unsupported "not translated (goose config): appendTo" "time.go:1618:1")
+  (.func {
+  name := "appendTo"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "errPrefix", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "time.go:1618:15" })
 
 def decl186 : Decl :=
-  (.unsupported "not translated (goose config): AppendText" "time.go:1630:1")
+  (.func {
+  name := "AppendText"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "AppendText implements the [encoding.TextAppender] interface.\nThe time is formatted in RFC 3339 format with sub-second precision.\nIf the timestamp cannot be represented as valid RFC 3339\n(e.g., the year is out of range), then an error is returned."
+  pos := "time.go:1630:15" })
 
 def decl187 : Decl :=
-  (.unsupported "not translated (goose config): MarshalText" "time.go:1638:1")
+  (.func {
+  name := "MarshalText"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MarshalText implements the [encoding.TextMarshaler] interface. The output\nmatches that of calling the [Time.AppendText] method.\n\nSee [Time.AppendText] for more information."
+  pos := "time.go:1638:15" })
 
 def decl188 : Decl :=
-  (.unsupported "not translated (goose config): UnmarshalText" "time.go:1644:1")
+  (.func {
+  name := "UnmarshalText"
+  recv := (some { name := "t", ty := (.pointer (.named "time" "Time" [])), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnmarshalText implements the [encoding.TextUnmarshaler] interface.\nThe time must be in the RFC 3339 format."
+  pos := "time.go:1644:16" })
 
 def decl189 : Decl :=
   (.func {
@@ -1233,223 +2643,790 @@ def decl189 : Decl :=
 (.assignOp .add (.ident "nsec" (.localVar false 107) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1000000000)) }) true true),
 (.incDec (.ident "sec" (.localVar false 109) { ty := (.basic .int64), mode := .variable }) false)] none)] none),
 (.ret [(.call (.ident "unixTime" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int32)] false [(.named "time" "Time" [])]), mode := .value }) [(.ident "sec" (.localVar false 109) { ty := (.basic .int64), mode := .variable }), (.call (.typeExpr { ty := (.basic .int32), mode := .typexpr }) [(.ident "nsec" (.localVar false 107) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .int32), mode := .value })] false { ty := (.named "time" "Time" []), mode := .value })])])
-  pos := "time.go:1655:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Unix returns the local Time corresponding to the given Unix time,\nsec seconds and nsec nanoseconds since January 1, 1970 UTC.\nIt is valid to pass nsec outside the range [0, 999999999].\nNot all sec values have a corresponding time value. One such\nvalue is 1<<63-1 (the largest int64 value)."
+  pos := "time.go:1655:6" })
 
 def decl190 : Decl :=
-  (.unsupported "not translated (goose config): UnixMilli" "time.go:1670:1")
+  (.func {
+  name := "UnixMilli"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "msec", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnixMilli returns the local Time corresponding to the given Unix time,\nmsec milliseconds since January 1, 1970 UTC."
+  pos := "time.go:1670:6" })
 
 def decl191 : Decl :=
-  (.unsupported "not translated (goose config): UnixMicro" "time.go:1676:1")
+  (.func {
+  name := "UnixMicro"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "usec", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UnixMicro returns the local Time corresponding to the given Unix time,\nusec microseconds since January 1, 1970 UTC."
+  pos := "time.go:1676:6" })
 
 def decl192 : Decl :=
-  (.unsupported "not translated (goose config): IsDST" "time.go:1681:1")
+  (.func {
+  name := "IsDST"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsDST reports whether the time in the configured location is in Daylight Savings Time."
+  pos := "time.go:1681:15" })
 
 def decl193 : Decl :=
-  (.unsupported "not translated (goose config): isLeap" "time.go:1686:1")
+  (.func {
+  name := "isLeap"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "year", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "time.go:1686:6" })
 
 def decl194 : Decl :=
-  (.unsupported "not translated (goose config): norm" "time.go:1702:1")
+  (.func {
+  name := "norm"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "hi", ty := (.basic .int) }, { name := "lo", ty := (.basic .int) }, { name := "base", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "nhi", ty := (.basic .int) }, { name := "nlo", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "norm returns nhi, nlo such that\n\n\thi * base + lo == nhi * base + nlo\n\t0 <= nlo < base"
+  pos := "time.go:1702:6" })
 
 def decl195 : Decl :=
-  (.unsupported "not translated (goose config): Date" "time.go:1734:1")
+  (.func {
+  name := "Date"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "year", ty := (.basic .int) }, { name := "month", ty := (.named "time" "Month" []) }, { name := "day", ty := (.basic .int) }, { name := "hour", ty := (.basic .int) }, { name := "min", ty := (.basic .int) }, { name := "sec", ty := (.basic .int) }, { name := "nsec", ty := (.basic .int) }, { name := "loc", ty := (.pointer (.named "time" "Location" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Date returns the Time corresponding to\n\n\tyyyy-mm-dd hh:mm:ss + nsec nanoseconds\n\nin the appropriate zone for that time in the given location.\n\nThe month, day, hour, min, sec, and nsec values may be outside\ntheir usual ranges and will be normalized during the conversion.\nFor example, October 32 converts to November 1.\n\nA daylight savings time transition skips or repeats times.\nFor example, in the United States, March 13, 2011 2:15am never occurred,\nwhile November 6, 2011 1:15am occurred twice. In such cases, the\nchoice of time zone, and therefore the time, is not well-defined.\nDate returns a time that is correct in one of the two zones involved\nin the transition, but it does not guarantee which.\n\nDate panics if loc is nil."
+  pos := "time.go:1734:6" })
 
 def decl196 : Decl :=
-  (.unsupported "not translated (goose config): Truncate" "time.go:1782:1")
+  (.func {
+  name := "Truncate"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "d", ty := (.named "time" "Duration" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Truncate returns the result of rounding t down to a multiple of d (since the zero time).\nIf d <= 0, Truncate returns t stripped of any monotonic clock reading but otherwise unchanged.\n\nTruncate operates on the time as an absolute duration since the\nzero time; it does not operate on the presentation form of the\ntime. Thus, Truncate(Hour) may return a time with a non-zero\nminute, depending on the time's Location."
+  pos := "time.go:1782:15" })
 
 def decl197 : Decl :=
-  (.unsupported "not translated (goose config): Round" "time.go:1799:1")
+  (.func {
+  name := "Round"
+  recv := (some { name := "t", ty := (.named "time" "Time" []), typeName := "Time" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "d", ty := (.named "time" "Duration" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "Time" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Round returns the result of rounding t to the nearest multiple of d (since the zero time).\nThe rounding behavior for halfway values is to round up.\nIf d <= 0, Round returns t stripped of any monotonic clock reading but otherwise unchanged.\n\nRound operates on the time as an absolute duration since the\nzero time; it does not operate on the presentation form of the\ntime. Thus, Round(Hour) may return a time with a non-zero\nminute, depending on the time's Location."
+  pos := "time.go:1799:15" })
 
 def decl198 : Decl :=
-  (.unsupported "not translated (goose config): div" "time.go:1814:1")
+  (.func {
+  name := "div"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.named "time" "Time" []) }, { name := "d", ty := (.named "time" "Duration" []) }]
+  variadic := false
+  results := [{ name := "qmod2", ty := (.basic .int) }, { name := "r", ty := (.named "time" "Duration" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "div divides t by d and returns the quotient parity and remainder.\nWe don't use the quotient parity anymore (round half up instead of round to even)\nbut it's still here in case we change our minds."
+  pos := "time.go:1814:6" })
 
 def decl199 : Decl :=
-  (.unsupported "not translated (goose config): legacyTimeTimeAbs" "time.go:1931:1")
+  (.func {
+  name := "legacyTimeTimeAbs"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "t", ty := (.named "time" "Time" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "time.go:1931:6" })
 
 def decl200 : Decl :=
-  (.unsupported "not translated (goose config): legacyAbsClock" "time.go:1936:1")
+  (.func {
+  name := "legacyAbsClock"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "abs", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "hour", ty := (.basic .int) }, { name := "min", ty := (.basic .int) }, { name := "sec", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "time.go:1936:6" })
 
 def decl201 : Decl :=
-  (.unsupported "not translated (goose config): legacyAbsDate" "time.go:1941:1")
+  (.func {
+  name := "legacyAbsDate"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "abs", ty := (.basic .uint64) }, { name := "full", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "year", ty := (.basic .int) }, { name := "month", ty := (.named "time" "Month" []) }, { name := "day", ty := (.basic .int) }, { name := "yday", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "time.go:1941:6" })
 
 def decl202 : Decl :=
-  (.unsupported "type declaration" "zoneinfo.go:23:1")
+  (.types [{ name := "Location", isAlias := false, typeParams := [], defn := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")] "struct{name string; zone []time.zone; tx []time.zoneTrans; extend string; cacheStart int64; cacheEnd int64; cacheZone *time.zone}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "String", id := "String", index := [1], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Location", origin := "Location.String" }, { name := "firstZoneUsed", id := "time.firstZoneUsed", index := [4], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Location", origin := "Location.firstZoneUsed" }, { name := "get", id := "time.get", index := [0], sig := (.func [] false [(.pointer (.named "time" "Location" []))]), recvPtr := true, recvName := "Location", origin := "Location.get" }, { name := "lookup", id := "time.lookup", index := [2], sig := (.func [(.basic .int64)] false [(.basic .string), (.basic .int), (.basic .int64), (.basic .int64), (.basic .bool)]), recvPtr := true, recvName := "Location", origin := "Location.lookup" }, { name := "lookupFirstZone", id := "time.lookupFirstZone", index := [3], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Location", origin := "Location.lookupFirstZone" }, { name := "lookupName", id := "time.lookupName", index := [5], sig := (.func [(.basic .string), (.basic .int64)] false [(.basic .int), (.basic .bool)]), recvPtr := true, recvName := "Location", origin := "Location.lookupName" }], pos := "zoneinfo.go:23:6" }])
 
 def decl203 : Decl :=
-  (.unsupported "type declaration" "zoneinfo.go:50:1")
+  (.types [{ name := "zone", isAlias := false, typeParams := [], defn := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")] "struct{name string; offset int; isDST bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "zoneinfo.go:50:6" }])
 
 def decl204 : Decl :=
-  (.unsupported "type declaration" "zoneinfo.go:57:1")
+  (.types [{ name := "zoneTrans", isAlias := false, typeParams := [], defn := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")] "struct{when int64; index uint8; isstd bool; isutc bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "zoneinfo.go:57:6" }])
 
 def decl205 : Decl :=
-  (.unsupported "const declaration" "zoneinfo.go:65:1")
+  (.consts [{ names := [{ name := "alpha", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-9223372036854775808)) } }], comment := "math.MinInt64" }, { names := [{ name := "omega", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775807)) } }], comment := "math.MaxInt64" }])
 
 def decl206 : Decl :=
-  (.unsupported "var declaration" "zoneinfo.go:71:1")
+  (.vars [{ names := [{ name := "UTC", ty := (.pointer (.named "time" "Location" [])), blankName := "_@zoneinfo.go:71" }], hasValues := true, source := "var UTC *Location = &utcLoc", declaresTypes := false }])
 
 def decl207 : Decl :=
-  (.unsupported "var declaration" "zoneinfo.go:76:1")
+  (.vars [{ names := [{ name := "utcLoc", ty := (.named "time" "Location" []), blankName := "_@zoneinfo.go:76" }], hasValues := true, source := "var utcLoc = Location{name: \"UTC\"}", declaresTypes := false }])
 
 def decl208 : Decl :=
-  (.unsupported "var declaration" "zoneinfo.go:84:1")
+  (.vars [{ names := [{ name := "Local", ty := (.pointer (.named "time" "Location" [])), blankName := "_@zoneinfo.go:84" }], hasValues := true, source := "var Local *Location = &localLoc", declaresTypes := false }])
 
 def decl209 : Decl :=
-  (.unsupported "var declaration" "zoneinfo.go:88:1")
+  (.vars [{ names := [{ name := "localLoc", ty := (.named "time" "Location" []), blankName := "_@zoneinfo.go:88" }], hasValues := false, source := "var localLoc Location", declaresTypes := false }])
 
 def decl210 : Decl :=
-  (.unsupported "var declaration" "zoneinfo.go:89:1")
+  (.vars [{ names := [{ name := "localOnce", ty := (.named "sync" "Once" []), blankName := "_@zoneinfo.go:89" }], hasValues := false, source := "var localOnce sync.Once", declaresTypes := false }])
 
 def decl211 : Decl :=
-  (.unsupported "not translated (goose config): get" "zoneinfo.go:91:1")
+  (.func {
+  name := "get"
+  recv := (some { name := "l", ty := (.pointer (.named "time" "Location" [])), typeName := "Location" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "time" "Location" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zoneinfo.go:91:20" })
 
 def decl212 : Decl :=
-  (.unsupported "not translated (goose config): String" "zoneinfo.go:103:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "l", ty := (.pointer (.named "time" "Location" [])), typeName := "Location" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "String returns a descriptive name for the time zone information,\ncorresponding to the name argument to [LoadLocation] or [FixedZone]."
+  pos := "zoneinfo.go:103:20" })
 
 def decl213 : Decl :=
-  (.unsupported "var declaration" "zoneinfo.go:107:1")
+  (.vars [{ names := [{ name := "unnamedFixedZones", ty := (.slice (.pointer (.named "time" "Location" []))), blankName := "_@zoneinfo.go:107" }], hasValues := false, source := "var unnamedFixedZones []*Location", declaresTypes := false }])
 
 def decl214 : Decl :=
-  (.unsupported "var declaration" "zoneinfo.go:108:1")
+  (.vars [{ names := [{ name := "unnamedFixedZonesOnce", ty := (.named "sync" "Once" []), blankName := "_@zoneinfo.go:108" }], hasValues := false, source := "var unnamedFixedZonesOnce sync.Once", declaresTypes := false }])
 
 def decl215 : Decl :=
-  (.unsupported "not translated (goose config): FixedZone" "zoneinfo.go:112:1")
+  (.func {
+  name := "FixedZone"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "offset", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "time" "Location" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FixedZone returns a [Location] that always uses\nthe given zone name and offset (seconds east of UTC)."
+  pos := "zoneinfo.go:112:6" })
 
 def decl216 : Decl :=
-  (.unsupported "not translated (goose config): fixedZone" "zoneinfo.go:130:1")
+  (.func {
+  name := "fixedZone"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "offset", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "time" "Location" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zoneinfo.go:130:6" })
 
 def decl217 : Decl :=
-  (.unsupported "not translated (goose config): lookup" "zoneinfo.go:149:1")
+  (.func {
+  name := "lookup"
+  recv := (some { name := "l", ty := (.pointer (.named "time" "Location" [])), typeName := "Location" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "sec", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "name", ty := (.basic .string) }, { name := "offset", ty := (.basic .int) }, { name := "start", ty := (.basic .int64) }, { name := "end", ty := (.basic .int64) }, { name := "isDST", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "lookup returns information about the time zone in use at an\ninstant in time expressed as seconds since January 1, 1970 00:00:00 UTC.\n\nThe returned information gives the name of the zone (such as \"CET\"),\nthe start and end times bracketing sec when that zone is in effect,\nthe offset in seconds east of UTC (such as -5*60*60), and whether\nthe daylight savings is being observed at that time."
+  pos := "zoneinfo.go:149:20" })
 
 def decl218 : Decl :=
-  (.unsupported "not translated (goose config): lookupFirstZone" "zoneinfo.go:233:1")
+  (.func {
+  name := "lookupFirstZone"
+  recv := (some { name := "l", ty := (.pointer (.named "time" "Location" [])), typeName := "Location" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "lookupFirstZone returns the index of the time zone to use for times\nbefore the first transition time, or when there are no transition\ntimes.\n\nThe reference implementation in localtime.c from\nhttps://www.iana.org/time-zones/repository/releases/tzcode2013g.tar.gz\nimplements the following algorithm for these cases:\n 1. If the first zone is unused by the transitions, use it.\n 2. Otherwise, if there are transition times, and the first\n    transition is to a zone in daylight time, find the first\n    non-daylight-time zone before and closest to the first transition\n    zone.\n 3. Otherwise, use the first zone that is not daylight time, if\n    there is one.\n 4. Otherwise, use the first zone."
+  pos := "zoneinfo.go:233:20" })
 
 def decl219 : Decl :=
-  (.unsupported "not translated (goose config): firstZoneUsed" "zoneinfo.go:261:1")
+  (.func {
+  name := "firstZoneUsed"
+  recv := (some { name := "l", ty := (.pointer (.named "time" "Location" [])), typeName := "Location" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "firstZoneUsed reports whether the first zone is used by some\ntransition."
+  pos := "zoneinfo.go:261:20" })
 
 def decl220 : Decl :=
-  (.unsupported "not translated (goose config): tzset" "zoneinfo.go:276:1")
+  (.func {
+  name := "tzset"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "lastTxSec", ty := (.basic .int64) }, { name := "sec", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "name", ty := (.basic .string) }, { name := "offset", ty := (.basic .int) }, { name := "start", ty := (.basic .int64) }, { name := "end", ty := (.basic .int64) }, { name := "isDST", ty := (.basic .bool) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "tzset takes a timezone string like the one found in the TZ environment\nvariable, the time of the last time zone transition expressed as seconds\nsince January 1, 1970 00:00:00 UTC, and a time expressed the same way.\nWe call this a tzset string since in C the function tzset reads TZ.\nThe return values are as for lookup, plus ok which reports whether the\nparse succeeded."
+  pos := "zoneinfo.go:276:6" })
 
 def decl221 : Decl :=
-  (.unsupported "not translated (goose config): tzsetName" "zoneinfo.go:368:1")
+  (.func {
+  name := "tzsetName"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.basic .string) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "tzsetName returns the timezone name at the start of the tzset string s,\nand the remainder of s, and reports whether the parsing is OK."
+  pos := "zoneinfo.go:368:6" })
 
 def decl222 : Decl :=
-  (.unsupported "not translated (goose config): tzsetOffset" "zoneinfo.go:399:1")
+  (.func {
+  name := "tzsetOffset"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "offset", ty := (.basic .int) }, { name := "rest", ty := (.basic .string) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "tzsetOffset returns the timezone offset at the start of the tzset string s,\nand the remainder of s, and reports whether the parsing is OK.\nThe timezone offset is returned as a number of seconds."
+  pos := "zoneinfo.go:399:6" })
 
 def decl223 : Decl :=
-  (.unsupported "type declaration" "zoneinfo.go:453:1")
+  (.types [{ name := "ruleKind", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "zoneinfo.go:453:6" }])
 
 def decl224 : Decl :=
-  (.unsupported "const declaration" "zoneinfo.go:455:1")
+  (.consts [{ names := [{ name := "ruleJulian", info := { ty := (.named "time" "ruleKind" []), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "ruleDOY", info := { ty := (.named "time" "ruleKind" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "ruleMonthWeekDay", info := { ty := (.named "time" "ruleKind" []), mode := .constant, val := some (.int (2)) } }], comment := "" }])
 
 def decl225 : Decl :=
-  (.unsupported "type declaration" "zoneinfo.go:462:1")
+  (.types [{ name := "rule", isAlias := false, typeParams := [], defn := (.struct [(.mk "kind" (.named "time" "ruleKind" []) false ""), (.mk "day" (.basic .int) false ""), (.mk "week" (.basic .int) false ""), (.mk "mon" (.basic .int) false ""), (.mk "time" (.basic .int) false "")] "struct{kind time.ruleKind; day int; week int; mon int; time int}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "zoneinfo.go:462:6" }])
 
 def decl226 : Decl :=
-  (.unsupported "not translated (goose config): tzsetRule" "zoneinfo.go:472:1")
+  (.func {
+  name := "tzsetRule"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "time" "rule" []) }, { name := "_", ty := (.basic .string) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "tzsetRule parses a rule from a tzset string.\nIt returns the rule, and the remainder of the string, and reports success."
+  pos := "zoneinfo.go:472:6" })
 
 def decl227 : Decl :=
-  (.unsupported "not translated (goose config): tzsetNum" "zoneinfo.go:534:1")
+  (.func {
+  name := "tzsetNum"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }, { name := "min", ty := (.basic .int) }, { name := "max", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "num", ty := (.basic .int) }, { name := "rest", ty := (.basic .string) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "tzsetNum parses a number from a tzset string.\nIt returns the number, and the remainder of the string, and reports success.\nThe number must be between min and max."
+  pos := "zoneinfo.go:534:6" })
 
 def decl228 : Decl :=
-  (.unsupported "not translated (goose config): tzruleTime" "zoneinfo.go:561:1")
+  (.func {
+  name := "tzruleTime"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "year", ty := (.basic .int) }, { name := "r", ty := (.named "time" "rule" []) }, { name := "off", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "tzruleTime takes a year, a rule, and a timezone offset,\nand returns the number of seconds since the start of the year\nthat the rule takes effect."
+  pos := "zoneinfo.go:561:6" })
 
 def decl229 : Decl :=
-  (.unsupported "not translated (goose config): lookupName" "zoneinfo.go:609:1")
+  (.func {
+  name := "lookupName"
+  recv := (some { name := "l", ty := (.pointer (.named "time" "Location" [])), typeName := "Location" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "unix", ty := (.basic .int64) }]
+  variadic := false
+  results := [{ name := "offset", ty := (.basic .int) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "lookupName returns information about the time zone with\nthe given name (such as \"EST\") at the given pseudo-Unix time\n(what the given time of day would be in UTC)."
+  pos := "zoneinfo.go:609:20" })
 
 def decl230 : Decl :=
-  (.unsupported "var declaration" "zoneinfo.go:643:1")
+  (.vars [{ names := [{ name := "errLocation", ty := (.named "" "error" []), blankName := "_@zoneinfo.go:643" }], hasValues := true, source := "var errLocation = errors.New(\"time: invalid location name\")", declaresTypes := false }])
 
 def decl231 : Decl :=
-  (.unsupported "var declaration" "zoneinfo.go:645:1")
+  (.vars [{ names := [{ name := "zoneinfo", ty := (.pointer (.basic .string)), blankName := "_@zoneinfo.go:645" }], hasValues := false, source := "var zoneinfo *string", declaresTypes := false }])
 
 def decl232 : Decl :=
-  (.unsupported "var declaration" "zoneinfo.go:646:1")
+  (.vars [{ names := [{ name := "zoneinfoOnce", ty := (.named "sync" "Once" []), blankName := "_@zoneinfo.go:646" }], hasValues := false, source := "var zoneinfoOnce sync.Once", declaresTypes := false }])
 
 def decl233 : Decl :=
-  (.unsupported "not translated (goose config): LoadLocation" "zoneinfo.go:663:1")
+  (.func {
+  name := "LoadLocation"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "time" "Location" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LoadLocation returns the Location with the given name.\n\nIf the name is \"\" or \"UTC\", LoadLocation returns UTC.\nIf the name is \"Local\", LoadLocation returns Local.\n\nOtherwise, the name is taken to be a location name corresponding to a file\nin the IANA Time Zone database, such as \"America/New_York\".\n\nLoadLocation looks for the IANA Time Zone database in the following\nlocations in order:\n\n  - the directory or uncompressed zip file named by the ZONEINFO environment variable\n  - on a Unix system, the system standard installation location\n  - $GOROOT/lib/time/zoneinfo.zip\n  - the time/tzdata package, if it was imported"
+  pos := "zoneinfo.go:663:6" })
 
 def decl234 : Decl :=
-  (.unsupported "not translated (goose config): containsDotDot" "zoneinfo.go:699:1")
+  (.func {
+  name := "containsDotDot"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "s", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "containsDotDot reports whether s contains \"..\"."
+  pos := "zoneinfo.go:699:6" })
 
 def decl235 : Decl :=
-  (.unsupported "not translated (goose config): gorootZoneSource" "zoneinfo_goroot.go:9:1")
+  (.func {
+  name := "gorootZoneSource"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "goroot", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zoneinfo_goroot.go:9:6" })
 
 def decl236 : Decl :=
-  (.unsupported "not translated (goose config): registerLoadFromEmbeddedTZData" "zoneinfo_read.go:24:1")
+  (.func {
+  name := "registerLoadFromEmbeddedTZData"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [(.basic .string)] false [(.basic .string), (.named "" "error" [])]) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "registerLoadFromEmbeddedTZData is called by the time/tzdata package,\nif it is imported."
+  pos := "zoneinfo_read.go:24:6" })
 
 def decl237 : Decl :=
-  (.unsupported "var declaration" "zoneinfo_read.go:32:1")
+  (.vars [{ names := [{ name := "loadFromEmbeddedTZData", ty := (.func [(.basic .string)] false [(.basic .string), (.named "" "error" [])]), blankName := "_@zoneinfo_read.go:32" }], hasValues := false, source := "var loadFromEmbeddedTZData func(zipname string) (string, error)", declaresTypes := false }])
 
 def decl238 : Decl :=
-  (.unsupported "const declaration" "zoneinfo_read.go:37:1")
+  (.consts [{ names := [{ name := "maxFileSize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10485760)) } }], comment := "" }])
 
 def decl239 : Decl :=
-  (.unsupported "type declaration" "zoneinfo_read.go:39:1")
+  (.types [{ name := "fileSizeError", isAlias := false, typeParams := [], defn := (.basic .string), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "fileSizeError", origin := "fileSizeError.Error" }], ptrMethodSet := [{ name := "Error", id := "Error", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "fileSizeError", origin := "fileSizeError.Error" }], pos := "zoneinfo_read.go:39:6" }])
 
 def decl240 : Decl :=
-  (.unsupported "not translated (goose config): Error" "zoneinfo_read.go:41:1")
+  (.func {
+  name := "Error"
+  recv := (some { name := "f", ty := (.named "time" "fileSizeError" []), typeName := "fileSizeError" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zoneinfo_read.go:41:24" })
 
 def decl241 : Decl :=
-  (.unsupported "const declaration" "zoneinfo_read.go:46:1")
+  (.consts [{ names := [{ name := "seekStart", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "seekCurrent", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "seekEnd", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }])
 
 def decl242 : Decl :=
-  (.unsupported "type declaration" "zoneinfo_read.go:53:1")
+  (.types [{ name := "dataIO", isAlias := false, typeParams := [], defn := (.struct [(.mk "p" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "error" (.basic .bool) false "")] "struct{p []byte; error bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "big4", id := "time.big4", index := [1], sig := (.func [] false [(.basic .uint32), (.basic .bool)]), recvPtr := true, recvName := "dataIO", origin := "dataIO.big4" }, { name := "big8", id := "time.big8", index := [2], sig := (.func [] false [(.basic .uint64), (.basic .bool)]), recvPtr := true, recvName := "dataIO", origin := "dataIO.big8" }, { name := "byte", id := "time.byte", index := [3], sig := (.func [] false [(.alias "" "byte" [] (.basic .uint8)), (.basic .bool)]), recvPtr := true, recvName := "dataIO", origin := "dataIO.byte" }, { name := "read", id := "time.read", index := [0], sig := (.func [(.basic .int)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "dataIO", origin := "dataIO.read" }, { name := "rest", id := "time.rest", index := [4], sig := (.func [] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "dataIO", origin := "dataIO.rest" }], pos := "zoneinfo_read.go:53:6" }])
 
 def decl243 : Decl :=
-  (.unsupported "not translated (goose config): read" "zoneinfo_read.go:58:1")
+  (.func {
+  name := "read"
+  recv := (some { name := "d", ty := (.pointer (.named "time" "dataIO" [])), typeName := "dataIO" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zoneinfo_read.go:58:18" })
 
 def decl244 : Decl :=
-  (.unsupported "not translated (goose config): big4" "zoneinfo_read.go:69:1")
+  (.func {
+  name := "big4"
+  recv := (some { name := "d", ty := (.pointer (.named "time" "dataIO" [])), typeName := "dataIO" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "n", ty := (.basic .uint32) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zoneinfo_read.go:69:18" })
 
 def decl245 : Decl :=
-  (.unsupported "not translated (goose config): big8" "zoneinfo_read.go:78:1")
+  (.func {
+  name := "big8"
+  recv := (some { name := "d", ty := (.pointer (.named "time" "dataIO" [])), typeName := "dataIO" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "n", ty := (.basic .uint64) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zoneinfo_read.go:78:18" })
 
 def decl246 : Decl :=
-  (.unsupported "not translated (goose config): byte" "zoneinfo_read.go:88:1")
+  (.func {
+  name := "byte"
+  recv := (some { name := "d", ty := (.pointer (.named "time" "dataIO" [])), typeName := "dataIO" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "n", ty := (.alias "" "byte" [] (.basic .uint8)) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zoneinfo_read.go:88:18" })
 
 def decl247 : Decl :=
-  (.unsupported "not translated (goose config): rest" "zoneinfo_read.go:98:1")
+  (.func {
+  name := "rest"
+  recv := (some { name := "d", ty := (.pointer (.named "time" "dataIO" [])), typeName := "dataIO" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "rest returns the rest of the data in the buffer."
+  pos := "zoneinfo_read.go:98:18" })
 
 def decl248 : Decl :=
-  (.unsupported "not translated (goose config): byteString" "zoneinfo_read.go:105:1")
+  (.func {
+  name := "byteString"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Make a string by stopping at the first NUL"
+  pos := "zoneinfo_read.go:105:6" })
 
 def decl249 : Decl :=
-  (.unsupported "var declaration" "zoneinfo_read.go:112:1")
+  (.vars [{ names := [{ name := "errBadData", ty := (.named "" "error" []), blankName := "_@zoneinfo_read.go:112" }], hasValues := true, source := "var errBadData = errors.New(\"malformed time zone information\")", declaresTypes := false }])
 
 def decl250 : Decl :=
-  (.unsupported "not translated (goose config): LoadLocationFromTZData" "zoneinfo_read.go:118:1")
+  (.func {
+  name := "LoadLocationFromTZData"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "data", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "time" "Location" [])) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LoadLocationFromTZData returns a Location with the given name\ninitialized from the IANA Time Zone database-formatted data.\nThe data should be in the format of a standard IANA time zone file\n(for example, the content of /etc/localtime on Unix systems)."
+  pos := "zoneinfo_read.go:118:6" })
 
 def decl251 : Decl :=
-  (.unsupported "not translated (goose config): findZone" "zoneinfo_read.go:356:1")
+  (.func {
+  name := "findZone"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "zones", ty := (.slice (.named "time" "zone" [])) }, { name := "name", ty := (.basic .string) }, { name := "offset", ty := (.basic .int) }, { name := "isDST", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zoneinfo_read.go:356:6" })
 
 def decl252 : Decl :=
-  (.unsupported "not translated (goose config): loadTzinfoFromDirOrZip" "zoneinfo_read.go:367:1")
+  (.func {
+  name := "loadTzinfoFromDirOrZip"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dir", ty := (.basic .string) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "loadTzinfoFromDirOrZip returns the contents of the file with the given name\nin dir. dir can either be an uncompressed zip file, or a directory."
+  pos := "zoneinfo_read.go:367:6" })
 
 def decl253 : Decl :=
-  (.unsupported "not translated (goose config): get4" "zoneinfo_read.go:386:1")
+  (.func {
+  name := "get4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "get4 returns the little-endian 32-bit value in b."
+  pos := "zoneinfo_read.go:386:6" })
 
 def decl254 : Decl :=
-  (.unsupported "not translated (goose config): get2" "zoneinfo_read.go:394:1")
+  (.func {
+  name := "get2"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "b", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "get2 returns the little-endian 16-bit value in b."
+  pos := "zoneinfo_read.go:394:6" })
 
 def decl255 : Decl :=
-  (.unsupported "not translated (goose config): loadTzinfoFromZip" "zoneinfo_read.go:403:1")
+  (.func {
+  name := "loadTzinfoFromZip"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "zipfile", ty := (.basic .string) }, { name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "loadTzinfoFromZip returns the contents of the file with the given name\nin the given uncompressed zip file."
+  pos := "zoneinfo_read.go:403:6" })
 
 def decl256 : Decl :=
-  (.unsupported "var declaration" "zoneinfo_read.go:514:1")
+  (.vars [{ names := [{ name := "loadTzinfoFromTzdata", ty := (.func [(.basic .string), (.basic .string)] false [(.slice (.alias "" "byte" [] (.basic .uint8))), (.named "" "error" [])]), blankName := "_@zoneinfo_read.go:514" }], hasValues := false, source := "var loadTzinfoFromTzdata func(file, name string) ([]byte, error)", declaresTypes := false }])
 
 def decl257 : Decl :=
-  (.unsupported "not translated (goose config): loadTzinfo" "zoneinfo_read.go:520:1")
+  (.func {
+  name := "loadTzinfo"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "source", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "loadTzinfo returns the time zone information of the time zone\nwith the given name, from a given source. A source may be a\ntimezone database directory, tzdata database file or an uncompressed\nzip file, containing the contents of such a directory."
+  pos := "zoneinfo_read.go:520:6" })
 
 def decl258 : Decl :=
-  (.unsupported "not translated (goose config): loadLocation" "zoneinfo_read.go:531:1")
+  (.func {
+  name := "loadLocation"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }, { name := "sources", ty := (.slice (.basic .string)) }]
+  variadic := false
+  results := [{ name := "z", ty := (.pointer (.named "time" "Location" [])) }, { name := "firstErr", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "loadLocation returns the Location with the given name from one of\nthe specified sources. See loadTzinfo for a list of supported sources.\nThe first timezone data matching the given name that is successfully loaded\nand parsed is returned as a Location."
+  pos := "zoneinfo_read.go:531:6" })
 
 def decl259 : Decl :=
-  (.unsupported "not translated (goose config): readFile" "zoneinfo_read.go:575:1")
+  (.func {
+  name := "readFile"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "readFile reads and returns the content of the named file.\nIt is a trivial implementation of os.ReadFile, reimplemented\nhere to avoid depending on io/ioutil or os.\nIt returns an error if name exceeds maxFileSize bytes."
+  pos := "zoneinfo_read.go:575:6" })
 
 def decl260 : Decl :=
-  (.unsupported "var declaration" "zoneinfo_unix.go:21:1")
+  (.vars [{ names := [{ name := "platformZoneSources", ty := (.slice (.basic .string)), blankName := "_@zoneinfo_unix.go:21" }], hasValues := true, source := "var platformZoneSources = []string{ \"/usr/share/zoneinfo/\", \"/usr/share/lib/zoneinfo/\", \"/usr/lib/locale/TZ/\", \"/etc/zoneinfo\", }", declaresTypes := false }])
 
 def decl261 : Decl :=
-  (.unsupported "not translated (goose config): initLocal" "zoneinfo_unix.go:28:1")
+  (.func {
+  name := "initLocal"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "zoneinfo_unix.go:28:6" })
 
 def decl262 : Decl :=
   (.func {
@@ -1464,7 +3441,10 @@ def decl262 : Decl :=
 (.ifS none (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) [
 (.ret [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.named "time" "Time" [])), (.basic .int)] false [(.chan .sendRecv (.named "time" "Time" []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .typexpr }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .value })])] none),
 (.ret [(.call (.ident "make" (.builtin "make") { ty := (.func [(.chan .sendRecv (.named "time" "Time" []))] false [(.chan .sendRecv (.named "time" "Time" []))]), mode := .builtin }) [(.typeExpr { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .typexpr })] false { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .value })])])
-  pos := "sleep.go:121:1" })
+  localTypes := []
+  hasBody := true
+  doc := "makeTimerChan is a timer's channel: synchronous (GODEBUG asynctimerchan=0,\nGo's default, whose cap and len are 0) or of capacity 1 (asynctimerchan=1).\ngomodel.Choose: the model does not read GODEBUG.\n\nThe kind is fixed here, at make. Go's runtime instead re-reads the setting\non every cap and len of a timer channel (and at each send), so a program\nthat changes GODEBUG while running (os.Setenv(\"GODEBUG\",\n\"asynctimerchan=1\")) sees cap(t.C) of one timer change from 0 to 1, which\nno channel of the model does (docs/KNOWN_LIMITATIONS.md, \"time\"). This is\nsound only because the model's runtime-provided setenv hook is stuck on the\nkey \"GODEBUG\": no verified program changes the setting mid-run, and with a\nfixed setting every channel the runtime makes has one kind throughout, which\nis one of the two choices here (as TrustedCode/crypto/fips140.lean fixes its\nGODEBUG setting for the whole run)."
+  pos := "sleep.go:121:6" })
 
 def decl263 : Decl :=
   (.func {
@@ -1472,12 +3452,15 @@ def decl263 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "c", ty := (.interface [] []) }, { name := "seq", ty := (.basic .uintptr) }, { name := "delta", ty := (.basic .int64) }]
+  params := [{ name := "c", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "seq", ty := (.basic .uintptr) }, { name := "delta", ty := (.basic .int64) }]
   variadic := false
   results := []
   body := (some [
-(.send (.typeAssert (.ident "c" (.localVar false 110) { ty := (.interface [] []), mode := .variable }) (.chan .sendRecv (.named "time" "Time" [])) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .commaok }) (.call (.fieldSel (.call (.ident "Now" (.func "time" []) { ty := (.func [] false [(.named "time" "Time" [])]), mode := .value }) [] false { ty := (.named "time" "Time" []), mode := .value }) "Add" { kind := .methodVal, recv := (.named "time" "Time" []), index := [34], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Time" } { ty := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), mode := .value }) [(.call (.typeExpr { ty := (.named "time" "Duration" []), mode := .typexpr }) [(.unary .neg (.ident "delta" (.localVar false 111) { ty := (.basic .int64), mode := .variable }) { ty := (.basic .int64), mode := .value })] false { ty := (.named "time" "Duration" []), mode := .value })] false { ty := (.named "time" "Time" []), mode := .value }))])
-  pos := "sleep.go:130:1" })
+(.send (.typeAssert (.ident "c" (.localVar false 110) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.chan .sendRecv (.named "time" "Time" [])) { ty := (.chan .sendRecv (.named "time" "Time" [])), mode := .commaok }) (.call (.fieldSel (.call (.ident "Now" (.func "time" []) { ty := (.func [] false [(.named "time" "Time" [])]), mode := .value }) [] false { ty := (.named "time" "Time" []), mode := .value }) "Add" { kind := .methodVal, recv := (.named "time" "Time" []), index := [34], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Time" } { ty := (.func [(.named "time" "Duration" [])] false [(.named "time" "Time" [])]), mode := .value }) [(.call (.typeExpr { ty := (.named "time" "Duration" []), mode := .typexpr }) [(.unary .neg (.ident "delta" (.localVar false 111) { ty := (.basic .int64), mode := .variable }) { ty := (.basic .int64), mode := .value })] false { ty := (.named "time" "Duration" []), mode := .value })] false { ty := (.named "time" "Time" []), mode := .value }))])
+  localTypes := []
+  hasBody := true
+  doc := "sendTimes is the model's sendTime: Go's sends Now().Add(Duration(-delta))\non c without blocking; this one blocks (see NewTimer)."
+  pos := "sleep.go:130:6" })
 
 def decl264 : Decl :=
   (.func {
@@ -1485,13 +3468,16 @@ def decl264 : Decl :=
   recv := none
   isInit := false
   typeParams := []
-  params := [{ name := "f", ty := (.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []) }, { name := "arg", ty := (.interface [] []) }]
+  params := [{ name := "f", ty := (.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []) }, { name := "arg", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
   results := [{ name := "_", ty := (.func [] false []) }]
   body := (some [
 (.ret [(.funcLit [] [] [
-(.expr (.call (.ident "f" (.localVar false 113) { ty := (.func [(.interface [] []), (.basic .uintptr), (.basic .int64)] false []), mode := .variable }) [(.ident "arg" (.localVar false 112) { ty := (.interface [] []), mode := .variable }), (.call (.typeExpr { ty := (.basic .uintptr), mode := .typexpr }) [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uintptr), mode := .value }), (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int64), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value })])])
-  pos := "sleep.go:136:1" })
+(.expr (.call (.ident "f" (.localVar false 113) { ty := (.func [(.alias "" "any" [] (.interface [] [])), (.basic .uintptr), (.basic .int64)] false []), mode := .variable }) [(.ident "arg" (.localVar false 112) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }), (.call (.typeExpr { ty := (.basic .uintptr), mode := .typexpr }) [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .uintptr), mode := .value }), (.call (.typeExpr { ty := (.basic .int64), mode := .typexpr }) [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value })] false { ty := (.basic .int64), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "timerFunc is a timer's firing: f(arg, seq, delay) with arbitrary seq and\ndelay (gomodel.ChooseUint64: the runtime's sequence number and lateness)."
+  pos := "sleep.go:136:6" })
 
 def decl265 : Decl :=
   (.func {
@@ -1505,7 +3491,10 @@ def decl265 : Decl :=
   body := (some [
 (.ifS none (.binary .lor (.binary .leq (.ident "when" (.localVar false 114) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) (.binary .lss (.ident "period" (.localVar false 115) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Stuck" (.func "internal/gomodel" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "sleep.go:144:1" })
+  localTypes := []
+  hasBody := true
+  doc := "checkWhen is stuck where the runtime's timer.modify throws (\"timer when\nmust be positive\", \"timer period must be non-negative\")."
+  pos := "sleep.go:144:6" })
 
 def decl266 : Decl :=
   (.func {
@@ -1525,7 +3514,10 @@ def decl266 : Decl :=
 (.ifS none (.binary .eql (.ident "period" (.localVar false 119) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [])] none),
 (.assign [(.ident "w" (.localVar false 116) { ty := (.basic .int64), mode := .variable })] [(.call (.ident "nextWhen" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int64)] false [(.basic .int64)]), mode := .value }) [(.ident "w" (.localVar false 116) { ty := (.basic .int64), mode := .variable }), (.ident "period" (.localVar false 119) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .int64), mode := .value })])])] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "sleep.go:152:1" })
+  localTypes := []
+  hasBody := true
+  doc := "startTimer arms a timer: a goroutine that waits until the runtime clock\nreaches when, fires, and for period != 0 does so again at the next when."
+  pos := "sleep.go:152:6" })
 
 def decl267 : Decl :=
   (.func {
@@ -1543,7 +3535,10 @@ def decl267 : Decl :=
 (.ifS (some (.define [(.ident "now" (.localVar true 123) { ty := (.basic .int64), mode := .novalue })] [(.call (.ident "runtimeNano" (.func "time" []) { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value })])) (.binary .lss (.ident "w" (.localVar false 120) { ty := (.basic .int64), mode := .variable }) (.ident "now" (.localVar false 123) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.ident "w" (.localVar false 120) { ty := (.basic .int64), mode := .variable })] [(.ident "now" (.localVar false 123) { ty := (.basic .int64), mode := .variable })])] none),
 (.ret [(.ident "w" (.localVar false 120) { ty := (.basic .int64), mode := .variable })])])
-  pos := "sleep.go:169:1" })
+  localTypes := []
+  hasBody := true
+  doc := "nextWhen is a periodic timer's next when: when + period (saturated, as\n`when` saturates), or now if that has passed already (the runtime skips the\nmissed periods; a value for each would only queue up on the channel)."
+  pos := "sleep.go:169:6" })
 
 def decl268 : Decl :=
   (.func {
@@ -1560,7 +3555,10 @@ def decl268 : Decl :=
 (.ifS none (.binary .leq (.ident "w" (.localVar false 125) { ty := (.basic .int64), mode := .variable }) (.ident "now" (.localVar false 124) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [])] none),
 (.expr (.call (.ident "Sleep" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false []), mode := .value }) [(.call (.typeExpr { ty := (.named "time" "Duration" []), mode := .typexpr }) [(.binary .sub (.ident "w" (.localVar false 125) { ty := (.basic .int64), mode := .variable }) (.ident "now" (.localVar false 124) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .int64), mode := .value })] false { ty := (.named "time" "Duration" []), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])])
-  pos := "sleep.go:181:1" })
+  localTypes := []
+  hasBody := true
+  doc := "sleepUntil returns once the runtime clock has reached w."
+  pos := "sleep.go:181:6" })
 
 def decl269 : Decl :=
   (.func {
@@ -1574,7 +3572,10 @@ def decl269 : Decl :=
   body := (some [
 (.assign [(.ident "_" .none { ty := (.unsupported "no type"), mode := .novalue })] [(.call (.ident "runtimeTimerFire" (.func "time" []) { ty := (.func [(.basic .unsafePointer)] false [(.func [] false [])]), mode := .value }) [(.ident "p" (.localVar false 126) { ty := (.basic .unsafePointer), mode := .variable })] false { ty := (.func [] false []), mode := .value })]),
 (.ret [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value })])])
-  pos := "sleep.go:192:1" })
+  localTypes := []
+  hasBody := true
+  doc := "stopTimerAt is stopTimer at the timer (or ticker) at p."
+  pos := "sleep.go:192:6" })
 
 def decl270 : Decl :=
   (.func {
@@ -1590,19 +3591,58 @@ def decl270 : Decl :=
 (.expr (.call (.ident "checkWhen" (.func "time" []) { ty := (.func [(.basic .int64), (.basic .int64)] false []), mode := .value }) [(.ident "when" (.localVar false 129) { ty := (.basic .int64), mode := .variable }), (.ident "period" (.localVar false 130) { ty := (.basic .int64), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.ident "startTimer" (.func "time" []) { ty := (.func [(.func [] false []), (.basic .int64), (.basic .int64)] false []), mode := .value }) [(.ident "fire" (.localVar false 127) { ty := (.func [] false []), mode := .variable }), (.ident "when" (.localVar false 129) { ty := (.basic .int64), mode := .variable }), (.ident "period" (.localVar false 130) { ty := (.basic .int64), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.ret [(.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value })])])
-  pos := "sleep.go:198:1" })
+  localTypes := []
+  hasBody := true
+  doc := "resetTimerAt is resetTimer at the timer (or ticker) at p."
+  pos := "sleep.go:198:6" })
 
 def decl271 : Decl :=
-  (.unsupported "not translated (goose config): newRuntimeTimer" "sleep.go:211:1")
+  (.func {
+  name := "newRuntimeTimer"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fire", ty := (.func [] false []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "time" "Timer" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "newRuntimeTimer is a primitive stub (TrustedCode/time.lean): a new *Timer\nwith initTimer set, followed by the runtime's state of the timer, which\nholds its firing; GooseLang keeps that state in a cell that no Go\nallocation has (so runtimeTimerFire is stuck at a Timer the program\nallocated). In gc the state follows the Timer in one allocation, as the\nruntime's timeTimer does."
+  pos := "sleep.go:211:6" })
 
 def decl272 : Decl :=
-  (.unsupported "not translated (goose config): newRuntimeTicker" "sleep.go:222:1")
+  (.func {
+  name := "newRuntimeTicker"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fire", ty := (.func [] false []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "time" "Ticker" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "newRuntimeTicker is newRuntimeTimer for a *Ticker (initTicker set), which\nthe runtime allocates as a Timer (Ticker's fields are Timer's)."
+  pos := "sleep.go:222:6" })
 
 def decl273 : Decl :=
-  (.unsupported "not translated (goose config): runtimeTimerFire" "sleep.go:234:1")
+  (.func {
+  name := "runtimeTimerFire"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := [{ name := "_", ty := (.func [] false []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "runtimeTimerFire is a primitive stub (TrustedCode/time.lean): the firing\nheld by the runtime's state of the timer at p, made by newRuntimeTimer or\nnewRuntimeTicker (GooseLang: stuck at any other p)."
+  pos := "sleep.go:234:6" })
 
 def decl274 : Decl :=
-  (.unsupported "var declaration" "sleep.go:244:1")
+  (.vars [{ names := [{ name := "runtimeClock", ty := (.basic .int64), blankName := "_@sleep.go:244" }], hasValues := false, source := "var runtimeClock int64", declaresTypes := false }])
 
 def decl275 : Decl :=
   (.func {
@@ -1619,7 +3659,10 @@ def decl275 : Decl :=
 (.define [(.ident "n" (.localVar true 132) { ty := (.basic .int64), mode := .novalue })] [(.call (.ident "runtimeNano" (.func "time" []) { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value })]),
 (.ifS none (.binary .land (.binary .leq (.ident "c" (.localVar false 131) { ty := (.basic .int64), mode := .variable }) (.ident "n" (.localVar false 132) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareAndSwapInt64" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .int64)), (.basic .int64), (.basic .int64)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.ident "runtimeClock" (.pkgVar "time") { ty := (.basic .int64), mode := .variable }) { ty := (.pointer (.basic .int64)), mode := .value }), (.ident "c" (.localVar false 131) { ty := (.basic .int64), mode := .variable }), (.ident "n" (.localVar false 132) { ty := (.basic .int64), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.ret [(.ident "n" (.localVar false 132) { ty := (.basic .int64), mode := .variable })])] none)])])
-  pos := "sleep.go:249:1" })
+  localTypes := []
+  hasBody := true
+  doc := "runtimeClockNow reads the runtime clock and advances runtimeClock to the\nreading, unless another reading got there first (then it reads again), so\nthat its results are non-decreasing across goroutines."
+  pos := "sleep.go:249:6" })
 
 def decl276 : Decl :=
   (.func {
@@ -1636,7 +3679,10 @@ def decl276 : Decl :=
 (.ifS none (.binary .leq (.ident "w" (.localVar false 134) { ty := (.basic .int64), mode := .variable }) (.ident "x" (.localVar false 133) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.ident "x" (.localVar false 133) { ty := (.basic .int64), mode := .variable })])] none),
 (.expr (.call (.ident "Sleep" (.func "time" []) { ty := (.func [(.named "time" "Duration" [])] false []), mode := .value }) [(.call (.typeExpr { ty := (.named "time" "Duration" []), mode := .typexpr }) [(.binary .sub (.ident "w" (.localVar false 134) { ty := (.basic .int64), mode := .variable }) (.ident "x" (.localVar false 133) { ty := (.basic .int64), mode := .variable }) true true { ty := (.basic .int64), mode := .value })] false { ty := (.named "time" "Duration" []), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])])
-  pos := "sleep.go:260:1" })
+  localTypes := []
+  hasBody := true
+  doc := "runtimeClockWaitUntil returns a reading of the runtime clock at least w."
+  pos := "sleep.go:260:6" })
 
 def decl277 : Decl :=
   (.func {
@@ -1654,17 +3700,57 @@ def decl277 : Decl :=
 (.ifS none (.binary .lss (.ident "t" (.localVar false 137) { ty := (.basic .int64), mode := .variable }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.assign [(.ident "t" (.localVar false 137) { ty := (.basic .int64), mode := .variable })] [(.binary .sub (.binary .shl (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (63)) }) true true { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9223372036854775808)) }) (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int64), mode := .constant, val := some (.int (9223372036854775807)) })])] none),
 (.ret [(.ident "t" (.localVar false 137) { ty := (.basic .int64), mode := .variable })])])
-  pos := "sleep.go:271:1" })
+  localTypes := []
+  hasBody := true
+  doc := "whenAt is when(d) with now for runtimeNano()."
+  pos := "sleep.go:271:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
-  { pkg := "time", name := "Timer", typeParams := [], underlying := (.struct [(.mk "C" (.chan .recvOnly (.named "time" "Time" [])) false ""), (.mk "initTimer" (.basic .bool) false "")]) },
-  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")]) },
-  { pkg := "time", name := "Ticker", typeParams := [], underlying := (.struct [(.mk "C" (.chan .recvOnly (.named "time" "Time" [])) false ""), (.mk "initTicker" (.basic .bool) false "")]) },
-  { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")]) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")]) },
-  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")]) }]
+  { pkg := "time", name := "Time", typeParams := [], underlying := (.struct [(.mk "wall" (.basic .uint64) false ""), (.mk "ext" (.basic .int64) false ""), (.mk "loc" (.pointer (.named "time" "Location" [])) false "")] "struct{wall uint64; ext int64; loc *time.Location}") },
+  { pkg := "time", name := "ParseError", typeParams := [], underlying := (.struct [(.mk "Layout" (.basic .string) false ""), (.mk "Value" (.basic .string) false ""), (.mk "LayoutElem" (.basic .string) false ""), (.mk "ValueElem" (.basic .string) false ""), (.mk "Message" (.basic .string) false "")] "struct{Layout string; Value string; LayoutElem string; ValueElem string; Message string}") },
+  { pkg := "time", name := "Location", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "zone" (.slice (.named "time" "zone" [])) false ""), (.mk "tx" (.slice (.named "time" "zoneTrans" [])) false ""), (.mk "extend" (.basic .string) false ""), (.mk "cacheStart" (.basic .int64) false ""), (.mk "cacheEnd" (.basic .int64) false ""), (.mk "cacheZone" (.pointer (.named "time" "zone" [])) false "")] "struct{name string; zone []time.zone; tx []time.zoneTrans; extend string; cacheStart int64; cacheEnd int64; cacheZone *time.zone}") },
+  { pkg := "time", name := "parseDurationError", typeParams := [], underlying := (.struct [(.mk "message" (.basic .string) false ""), (.mk "value" (.basic .string) false "")] "struct{message string; value string}") },
+  { pkg := "time", name := "Duration", typeParams := [], underlying := (.basic .int64) },
+  { pkg := "internal/godebug", name := "Setting", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "setting" (.pointer (.named "internal/godebug" "setting" [])) true "")] "struct{name string; once sync.Once; *internal/godebug.setting}") },
+  { pkg := "time", name := "Timer", typeParams := [], underlying := (.struct [(.mk "C" (.chan .recvOnly (.named "time" "Time" [])) false ""), (.mk "initTimer" (.basic .bool) false "")] "struct{C <-chan time.Time; initTimer bool}") },
+  { pkg := "time", name := "Ticker", typeParams := [], underlying := (.struct [(.mk "C" (.chan .recvOnly (.named "time" "Time" [])) false ""), (.mk "initTicker" (.basic .bool) false "")] "struct{C <-chan time.Time; initTicker bool}") },
+  { pkg := "time", name := "Month", typeParams := [], underlying := (.basic .int) },
+  { pkg := "time", name := "Weekday", typeParams := [], underlying := (.basic .int) },
+  { pkg := "time", name := "absSeconds", typeParams := [], underlying := (.basic .uint64) },
+  { pkg := "time", name := "absDays", typeParams := [], underlying := (.basic .uint64) },
+  { pkg := "time", name := "absCentury", typeParams := [], underlying := (.basic .uint64) },
+  { pkg := "time", name := "absCyear", typeParams := [], underlying := (.basic .int) },
+  { pkg := "time", name := "absYday", typeParams := [], underlying := (.basic .int) },
+  { pkg := "time", name := "absLeap", typeParams := [], underlying := (.basic .int) },
+  { pkg := "time", name := "absJanFeb", typeParams := [], underlying := (.basic .int) },
+  { pkg := "time", name := "absMonth", typeParams := [], underlying := (.basic .int) },
+  { pkg := "time", name := "zone", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "offset" (.basic .int) false ""), (.mk "isDST" (.basic .bool) false "")] "struct{name string; offset int; isDST bool}") },
+  { pkg := "time", name := "zoneTrans", typeParams := [], underlying := (.struct [(.mk "when" (.basic .int64) false ""), (.mk "index" (.basic .uint8) false ""), (.mk "isstd" (.basic .bool) false ""), (.mk "isutc" (.basic .bool) false "")] "struct{when int64; index uint8; isstd bool; isutc bool}") },
+  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}") },
+  { pkg := "time", name := "ruleKind", typeParams := [], underlying := (.basic .int) },
+  { pkg := "time", name := "rule", typeParams := [], underlying := (.struct [(.mk "kind" (.named "time" "ruleKind" []) false ""), (.mk "day" (.basic .int) false ""), (.mk "week" (.basic .int) false ""), (.mk "mon" (.basic .int) false ""), (.mk "time" (.basic .int) false "")] "struct{kind time.ruleKind; day int; week int; mon int; time int}") },
+  { pkg := "time", name := "fileSizeError", typeParams := [], underlying := (.basic .string) },
+  { pkg := "time", name := "dataIO", typeParams := [], underlying := (.struct [(.mk "p" (.slice (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "error" (.basic .bool) false "")] "struct{p []byte; error bool}") },
+  { pkg := "internal/godebug", name := "setting", typeParams := [], underlying := (.struct [(.mk "value" (.named "sync/atomic" "Pointer" [(.named "internal/godebug" "value" [])]) false ""), (.mk "nonDefaultOnce" (.named "sync" "Once" []) false ""), (.mk "nonDefault" (.named "sync/atomic" "Uint64" []) false ""), (.mk "info" (.pointer (.named "internal/godebugs" "Info" [])) false "")] "struct{value sync/atomic.Pointer[internal/godebug.value]; nonDefaultOnce sync.Once; nonDefault sync/atomic.Uint64; info *internal/godebugs.Info}") },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
+  { pkg := "internal/godebug", name := "value", typeParams := [], underlying := (.struct [(.mk "text" (.basic .string) false ""), (.mk "bisect" (.pointer (.named "internal/bisect" "Matcher" [])) false "")] "struct{text string; bisect *internal/bisect.Matcher}") },
+  { pkg := "sync/atomic", name := "Uint64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v uint64}") },
+  { pkg := "internal/godebugs", name := "Info", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "Package" (.basic .string) false ""), (.mk "Changed" (.basic .int) false ""), (.mk "Old" (.basic .string) false ""), (.mk "Opaque" (.basic .bool) false ""), (.mk "Immutable" (.basic .bool) false "")] "struct{Name string; Package string; Changed int; Old string; Opaque bool; Immutable bool}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "internal/bisect", name := "Matcher", typeParams := [], underlying := (.struct [(.mk "verbose" (.basic .bool) false ""), (.mk "quiet" (.basic .bool) false ""), (.mk "enable" (.basic .bool) false ""), (.mk "list" (.slice (.named "internal/bisect" "cond" [])) false ""), (.mk "dedup" (.named "sync/atomic" "Pointer" [(.named "internal/bisect" "dedup" [])]) false "")] "struct{verbose bool; quiet bool; enable bool; list []internal/bisect.cond; dedup sync/atomic.Pointer[internal/bisect.dedup]}") },
+  { pkg := "sync/atomic", name := "align64", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/bisect", name := "cond", typeParams := [], underlying := (.struct [(.mk "mask" (.basic .uint64) false ""), (.mk "bits" (.basic .uint64) false ""), (.mk "result" (.basic .bool) false "")] "struct{mask uint64; bits uint64; result bool}") },
+  { pkg := "internal/bisect", name := "dedup", typeParams := [], underlying := (.struct [(.mk "recent" (.array 128 (.array 4 (.basic .uint64))) false ""), (.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "m" (.map (.basic .uint64) (.basic .bool)) false "")] "struct{recent [128][4]uint64; mu sync.Mutex; m map[uint64]bool}") }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "std0x", ty := (.array 6 (.basic .int)), blankName := "_@format.go:179" }], rhs := (.compositeLit true [(.val (.ident "stdZeroMonth" (.const "time" (.basic .untypedInt) (.int (260))) { ty := (.basic .int), mode := .constant, val := some (.int (260)) })), (.val (.ident "stdZeroDay" (.const "time" (.basic .untypedInt) (.int (265))) { ty := (.basic .int), mode := .constant, val := some (.int (265)) })), (.val (.ident "stdZeroHour12" (.const "time" (.basic .untypedInt) (.int (1038))) { ty := (.basic .int), mode := .constant, val := some (.int (1038)) })), (.val (.ident "stdZeroMinute" (.const "time" (.basic .untypedInt) (.int (1040))) { ty := (.basic .int), mode := .constant, val := some (.int (1040)) })), (.val (.ident "stdZeroSecond" (.const "time" (.basic .untypedInt) (.int (1042))) { ty := (.basic .int), mode := .constant, val := some (.int (1042)) })), (.val (.ident "stdYear" (.const "time" (.basic .untypedInt) (.int (276))) { ty := (.basic .int), mode := .constant, val := some (.int (276)) }))] { ty := (.array 6 (.basic .int)), mode := .value }) }, { lhs := [{ name := "longDayNames", ty := (.slice (.basic .string)), blankName := "_@format.go:338" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [83, 117, 110, 100, 97, 121]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [77, 111, 110, 100, 97, 121]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [84, 117, 101, 115, 100, 97, 121]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [87, 101, 100, 110, 101, 115, 100, 97, 121]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [84, 104, 117, 114, 115, 100, 97, 121]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [70, 114, 105, 100, 97, 121]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [83, 97, 116, 117, 114, 100, 97, 121]) }))] { ty := (.slice (.basic .string)), mode := .value }) }, { lhs := [{ name := "shortDayNames", ty := (.slice (.basic .string)), blankName := "_@format.go:348" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [83, 117, 110]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [77, 111, 110]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [84, 117, 101]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [87, 101, 100]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [84, 104, 117]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [70, 114, 105]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [83, 97, 116]) }))] { ty := (.slice (.basic .string)), mode := .value }) }, { lhs := [{ name := "shortMonthNames", ty := (.slice (.basic .string)), blankName := "_@format.go:358" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [74, 97, 110]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [70, 101, 98]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [77, 97, 114]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [65, 112, 114]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [77, 97, 121]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [74, 117, 110]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [74, 117, 108]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [65, 117, 103]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [83, 101, 112]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [79, 99, 116]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [78, 111, 118]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [68, 101, 99]) }))] { ty := (.slice (.basic .string)), mode := .value }) }, { lhs := [{ name := "longMonthNames", ty := (.slice (.basic .string)), blankName := "_@format.go:373" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [74, 97, 110, 117, 97, 114, 121]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [70, 101, 98, 114, 117, 97, 114, 121]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [77, 97, 114, 99, 104]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [65, 112, 114, 105, 108]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [77, 97, 121]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [74, 117, 110, 101]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [74, 117, 108, 121]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [65, 117, 103, 117, 115, 116]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [83, 101, 112, 116, 101, 109, 98, 101, 114]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [79, 99, 116, 111, 98, 101, 114]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [78, 111, 118, 101, 109, 98, 101, 114]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [68, 101, 99, 101, 109, 98, 101, 114]) }))] { ty := (.slice (.basic .string)), mode := .value }) }, { lhs := [{ name := "errAtoi", ty := (.named "" "error" []), blankName := "_@format.go:468" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 105, 109, 101, 58, 32, 105, 110, 118, 97, 108, 105, 100, 32, 110, 117, 109, 98, 101, 114]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "errBad", ty := (.named "" "error" []), blankName := "_@format.go:838" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 97, 100, 32, 118, 97, 108, 117, 101, 32, 102, 111, 114, 32, 102, 105, 101, 108, 100]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "errLeadingInt", ty := (.named "" "error" []), blankName := "_@format.go:1551" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 105, 109, 101, 58, 32, 98, 97, 100, 32, 91, 48, 45, 57, 93, 42]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "unitMap", ty := (.map (.basic .string) (.basic .uint64)), blankName := "_@format.go:1615" }], rhs := (.compositeLit true [(.kv (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [110, 115]) }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Nanosecond" (.const "time" (.named "time" "Duration" []) (.int (1))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) })), (.kv (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 115]) }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Microsecond" (.const "time" (.named "time" "Duration" []) (.int (1000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (1000)) })), (.kv (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [194, 181, 115]) }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Microsecond" (.const "time" (.named "time" "Duration" []) (.int (1000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (1000)) })), (.kv (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [206, 188, 115]) }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Microsecond" (.const "time" (.named "time" "Duration" []) (.int (1000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (1000)) })), (.kv (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [109, 115]) }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Millisecond" (.const "time" (.named "time" "Duration" []) (.int (1000000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000000)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (1000000)) })), (.kv (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115]) }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Second" (.const "time" (.named "time" "Duration" []) (.int (1000000000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (1000000000)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (1000000000)) })), (.kv (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [109]) }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Minute" (.const "time" (.named "time" "Duration" []) (.int (60000000000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (60000000000)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (60000000000)) })), (.kv (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [104]) }) (.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.ident "Hour" (.const "time" (.named "time" "Duration" []) (.int (3600000000000))) { ty := (.named "time" "Duration" []), mode := .constant, val := some (.int (3600000000000)) })] false { ty := (.basic .uint64), mode := .constant, val := some (.int (3600000000000)) }))] { ty := (.map (.basic .string) (.basic .uint64)), mode := .value }) }, { lhs := [{ name := "asynctimerchan", ty := (.pointer (.named "internal/godebug" "Setting" [])), blankName := "_@sleep.go:16" }], rhs := (.unsupported "not translated (goose config)" { ty := (.pointer (.named "internal/godebug" "Setting" [])), mode := .value }) }, { lhs := [{ name := "startNano", ty := (.basic .int64), blankName := "_@time.go:1341" }], rhs := (.binary .sub (.call (.ident "runtimeNano" (.func "time" []) { ty := (.func [] false [(.basic .int64)]), mode := .value }) [] false { ty := (.basic .int64), mode := .value }) (.basicLit { ty := (.basic .int64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .int64), mode := .value }) }, { lhs := [{ name := "utcLoc", ty := (.named "time" "Location" []), blankName := "_@zoneinfo.go:76" }], rhs := (.compositeLit true [(.kv (.ident "name" .field { ty := (.basic .string), mode := .novalue }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [85, 84, 67]) }))] { ty := (.named "time" "Location" []), mode := .value }) }, { lhs := [{ name := "UTC", ty := (.pointer (.named "time" "Location" [])), blankName := "_@zoneinfo.go:71" }], rhs := (.unary .addr (.ident "utcLoc" (.pkgVar "time") { ty := (.named "time" "Location" []), mode := .variable }) { ty := (.pointer (.named "time" "Location" [])), mode := .value }) }, { lhs := [{ name := "Local", ty := (.pointer (.named "time" "Location" [])), blankName := "_@zoneinfo.go:84" }], rhs := (.unary .addr (.ident "localLoc" (.pkgVar "time") { ty := (.named "time" "Location" []), mode := .variable }) { ty := (.pointer (.named "time" "Location" [])), mode := .value }) }, { lhs := [{ name := "errLocation", ty := (.named "" "error" []), blankName := "_@zoneinfo.go:643" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [116, 105, 109, 101, 58, 32, 105, 110, 118, 97, 108, 105, 100, 32, 108, 111, 99, 97, 116, 105, 111, 110, 32, 110, 97, 109, 101]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "errBadData", ty := (.named "" "error" []), blankName := "_@zoneinfo_read.go:112" }], rhs := (.call (.selector (.ident "errors" (.pkgName "errors") { ty := (.unsupported "invalid type"), mode := .novalue }) "New" (.func "errors" []) { ty := (.func [(.basic .string)] false [(.named "" "error" [])]), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [109, 97, 108, 102, 111, 114, 109, 101, 100, 32, 116, 105, 109, 101, 32, 122, 111, 110, 101, 32, 105, 110, 102, 111, 114, 109, 97, 116, 105, 111, 110]) })] false { ty := (.named "" "error" []), mode := .value }) }, { lhs := [{ name := "platformZoneSources", ty := (.slice (.basic .string)), blankName := "_@zoneinfo_unix.go:21" }], rhs := (.compositeLit true [(.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [47, 117, 115, 114, 47, 115, 104, 97, 114, 101, 47, 122, 111, 110, 101, 105, 110, 102, 111, 47]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [47, 117, 115, 114, 47, 115, 104, 97, 114, 101, 47, 108, 105, 98, 47, 122, 111, 110, 101, 105, 110, 102, 111, 47]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [47, 117, 115, 114, 47, 108, 105, 98, 47, 108, 111, 99, 97, 108, 101, 47, 84, 90, 47]) })), (.val (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [47, 101, 116, 99, 47, 122, 111, 110, 101, 105, 110, 102, 111]) }))] { ty := (.slice (.basic .string)), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["Time", "Duration", "Second", "Minute", "Hour", "Millisecond", "Microsecond", "Nanosecond", "Timer", "Timer.Stop", "Timer.Reset", "Time.UnixNano", "Time.nsec", "Time.unixSec", "Time.sec", "Time.Add", "Time.addSec", "Time.stripMono", "Time.UTC", "Time.setLoc", "Time.Sub", "Time.Before", "Time.After", "Time.Equal", "subMono", "minDuration", "maxDuration", "Since", "Until", "AfterFunc", "when", "goFunc", "wallToInternal", "nsecMask", "nsecShift", "hasMonotonic", "internalToUnix", "Now", "unixToInternal", "minWall", "Duration.Nanoseconds", "Duration.Microseconds", "Duration.Milliseconds", "Duration.Abs", "Duration.Seconds", "Duration.String", "Duration.format", "fmtFrac", "fmtInt", "Time.IsZero", "Time.Location", "Time.Unix", "Unix", "unixTime", "std0x", "longDayNames", "shortDayNames", "shortMonthNames", "longMonthNames", "errAtoi", "errBad", "errLeadingInt", "unitMap", "startNano", "UTC", "utcLoc", "Local", "localLoc", "errLocation", "errBadData", "platformZoneSources", "stdZeroMonth", "stdZeroDay", "stdZeroHour12", "stdZeroMinute", "stdZeroSecond", "stdYear", "After", "NewTicker", "NewTimer", "Ticker.Reset", "Ticker.Stop", "newTimer", "resetTimer", "runtimeIsBubbled", "runtimeNano", "runtimeNow", "stopTimer", "makeTimerChan", "sendTimes", "timerFunc", "checkWhen", "startTimer", "nextWhen", "sleepUntil", "stopTimerAt", "resetTimerAt", "runtimeClockNow", "runtimeClockWaitUntil", "whenAt", "runtimeClock"], imports := ["!*", "errors", "sync/atomic", "internal/gomodel"], trusted := ["now", "Sleep", "newRuntimeTimer", "newRuntimeTicker", "runtimeTimerFire"], skip := [("asynctimerchan", "`godebug.New(\"asynctimerchan\")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is\n`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond\nthe variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and\n`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the\nunallocated variable.\n")], extraTranslated := ["ParseError", "parseDurationError", "Ticker", "Month", "Weekday", "absSeconds", "absDays", "absCentury", "absCyear", "absYday", "absMonth", "absLeap", "absJanFeb", "Location", "zone", "zoneTrans", "ruleKind", "rule", "fileSizeError", "dataIO", "timeTimer", "timeTicker"], bootstrap := none }
 
 def pkg : Package where
   path := "time"
@@ -1672,5 +3758,8 @@ def pkg : Package where
   imports := [{ path := "errors", name := "errors" }, { path := "internal/stringslite", name := "stringslite" }, { path := "unsafe", name := "unsafe" }, { path := "internal/godebug", name := "godebug" }, { path := "runtime", name := "runtime" }, { path := "syscall", name := "syscall" }, { path := "math/bits", name := "bits" }, { path := "sync", name := "sync" }, { path := "internal/bytealg", name := "bytealg" }, { path := "internal/gomodel", name := "gomodel" }, { path := "sync/atomic", name := "atomic" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131, decl132, decl133, decl134, decl135, decl136, decl137, decl138, decl139, decl140, decl141, decl142, decl143, decl144, decl145, decl146, decl147, decl148, decl149, decl150, decl151, decl152, decl153, decl154, decl155, decl156, decl157, decl158, decl159, decl160, decl161, decl162, decl163, decl164, decl165, decl166, decl167, decl168, decl169, decl170, decl171, decl172, decl173, decl174, decl175, decl176, decl177, decl178, decl179, decl180, decl181, decl182, decl183, decl184, decl185, decl186, decl187, decl188, decl189, decl190, decl191, decl192, decl193, decl194, decl195, decl196, decl197, decl198, decl199, decl200, decl201, decl202, decl203, decl204, decl205, decl206, decl207, decl208, decl209, decl210, decl211, decl212, decl213, decl214, decl215, decl216, decl217, decl218, decl219, decl220, decl221, decl222, decl223, decl224, decl225, decl226, decl227, decl228, decl229, decl230, decl231, decl232, decl233, decl234, decl235, decl236, decl237, decl238, decl239, decl240, decl241, decl242, decl243, decl244, decl245, decl246, decl247, decl248, decl249, decl250, decl251, decl252, decl253, decl254, decl255, decl256, decl257, decl258, decl259, decl260, decl261, decl262, decl263, decl264, decl265, decl266, decl267, decl268, decl269, decl270, decl271, decl272, decl273, decl274, decl275, decl276, decl277]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.time

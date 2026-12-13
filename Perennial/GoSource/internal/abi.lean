@@ -14,403 +14,1266 @@ namespace Perennial.GoSource.internal.abi
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "abi.go:21:1")
+  (.types [{ name := "RegArgs", isAlias := false, typeParams := [], defn := (.struct [(.mk "Ints" (.array 9 (.basic .uintptr)) false ""), (.mk "Floats" (.array 15 (.basic .uint64)) false ""), (.mk "Ptrs" (.array 9 (.basic .unsafePointer)) false ""), (.mk "ReturnIsPtr" (.named "internal/abi" "IntArgRegBitmap" []) false "")] "struct{Ints [9]uintptr; Floats [15]uint64; Ptrs [9]unsafe.Pointer; ReturnIsPtr internal/abi.IntArgRegBitmap}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Dump", id := "Dump", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "RegArgs", origin := "RegArgs.Dump" }, { name := "IntRegArgAddr", id := "IntRegArgAddr", index := [1], sig := (.func [(.basic .int), (.basic .uintptr)] false [(.basic .unsafePointer)]), recvPtr := true, recvName := "RegArgs", origin := "RegArgs.IntRegArgAddr" }], pos := "abi.go:21:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): Dump" "abi.go:47:1")
+  (.func {
+  name := "Dump"
+  recv := (some { name := "r", ty := (.pointer (.named "internal/abi" "RegArgs" [])), typeName := "RegArgs" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "abi.go:47:19" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): IntRegArgAddr" "abi.go:74:1")
+  (.func {
+  name := "IntRegArgAddr"
+  recv := (some { name := "r", ty := (.pointer (.named "internal/abi" "RegArgs" [])), typeName := "RegArgs" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "reg", ty := (.basic .int) }, { name := "argSize", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .unsafePointer) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IntRegArgAddr returns a pointer inside of r.Ints[reg] that is appropriately\noffset for an argument of size argSize.\n\nargSize must be non-zero, fit in a register, and a power-of-two.\n\nThis method is a helper for dealing with the endianness of different CPU\narchitectures, since sub-word-sized arguments in big endian architectures\nneed to be \"aligned\" to the upper edge of the register to be interpreted\nby the CPU correctly."
+  pos := "abi.go:74:19" })
 
 def decl3 : Decl :=
-  (.unsupported "type declaration" "abi.go:87:1")
+  (.types [{ name := "IntArgRegBitmap", isAlias := false, typeParams := [], defn := (.array 2 (.basic .uint8)), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Get", id := "Get", index := [1], sig := (.func [(.basic .int)] false [(.basic .bool)]), recvPtr := true, recvName := "IntArgRegBitmap", origin := "IntArgRegBitmap.Get" }, { name := "Set", id := "Set", index := [0], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "IntArgRegBitmap", origin := "IntArgRegBitmap.Set" }], pos := "abi.go:87:6" }])
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): Set" "abi.go:90:1")
+  (.func {
+  name := "Set"
+  recv := (some { name := "b", ty := (.pointer (.named "internal/abi" "IntArgRegBitmap" [])), typeName := "IntArgRegBitmap" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Set sets the i'th bit of the bitmap to 1."
+  pos := "abi.go:90:27" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Get" "abi.go:100:1")
+  (.func {
+  name := "Get"
+  recv := (some { name := "b", ty := (.pointer (.named "internal/abi" "IntArgRegBitmap" [])), typeName := "IntArgRegBitmap" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Get returns whether the i'th bit of the bitmap is set.\n\nnosplit because it's called in extremely sensitive contexts, like\non the reflectcall return path."
+  pos := "abi.go:100:27" })
 
 def decl6 : Decl :=
-  (.unsupported "const declaration" "abi_amd64.go:7:1")
+  (.consts [{ names := [{ name := "IntArgRegs", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "FloatArgRegs", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "EffectiveFloatRegSize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }])
 
 def decl7 : Decl :=
-  (.unsupported "type declaration" "bounds.go:9:1")
+  (.types [{ name := "BoundsErrorCode", isAlias := false, typeParams := [], defn := (.basic .uint8), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "bounds.go:9:6" }])
 
 def decl8 : Decl :=
-  (.unsupported "const declaration" "bounds.go:11:1")
+  (.consts [{ names := [{ name := "BoundsIndex", info := { ty := (.named "internal/abi" "BoundsErrorCode" []), mode := .constant, val := some (.int (0)) } }], comment := "s[x], 0 <= x < len(s) failed" }, { names := [{ name := "BoundsSliceAlen", info := { ty := (.named "internal/abi" "BoundsErrorCode" []), mode := .constant, val := some (.int (1)) } }], comment := "s[?:x], 0 <= x <= len(s) failed" }, { names := [{ name := "BoundsSliceAcap", info := { ty := (.named "internal/abi" "BoundsErrorCode" []), mode := .constant, val := some (.int (2)) } }], comment := "s[?:x], 0 <= x <= cap(s) failed" }, { names := [{ name := "BoundsSliceB", info := { ty := (.named "internal/abi" "BoundsErrorCode" []), mode := .constant, val := some (.int (3)) } }], comment := "s[x:y], 0 <= x <= y failed (but boundsSliceA didn't happen)" }, { names := [{ name := "BoundsSlice3Alen", info := { ty := (.named "internal/abi" "BoundsErrorCode" []), mode := .constant, val := some (.int (4)) } }], comment := "s[?:?:x], 0 <= x <= len(s) failed" }, { names := [{ name := "BoundsSlice3Acap", info := { ty := (.named "internal/abi" "BoundsErrorCode" []), mode := .constant, val := some (.int (5)) } }], comment := "s[?:?:x], 0 <= x <= cap(s) failed" }, { names := [{ name := "BoundsSlice3B", info := { ty := (.named "internal/abi" "BoundsErrorCode" []), mode := .constant, val := some (.int (6)) } }], comment := "s[?:x:y], 0 <= x <= y failed (but boundsSlice3A didn't happen)" }, { names := [{ name := "BoundsSlice3C", info := { ty := (.named "internal/abi" "BoundsErrorCode" []), mode := .constant, val := some (.int (7)) } }], comment := "s[x:y:?], 0 <= x <= y failed (but boundsSlice3A/B didn't happen)" }, { names := [{ name := "BoundsConvert", info := { ty := (.named "internal/abi" "BoundsErrorCode" []), mode := .constant, val := some (.int (8)) } }], comment := "(*[x]T)(s), 0 <= x <= len(s) failed" }, { names := [{ name := "numBoundsCodes", info := { ty := (.named "internal/abi" "BoundsErrorCode" []), mode := .constant, val := some (.int (9)) } }], comment := "" }])
 
 def decl9 : Decl :=
-  (.unsupported "const declaration" "bounds.go:24:1")
+  (.consts [{ names := [{ name := "BoundsMaxReg", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "BoundsMaxConst", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (31)) } }], comment := "" }])
 
 def decl10 : Decl :=
-  (.unsupported "not translated (goose config): BoundsEncode" "bounds.go:55:1")
+  (.func {
+  name := "BoundsEncode"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "code", ty := (.named "internal/abi" "BoundsErrorCode" []) }, { name := "signed", ty := (.basic .bool) }, { name := "xIsReg", ty := (.basic .bool) }, { name := "yIsReg", ty := (.basic .bool) }, { name := "xVal", ty := (.basic .int) }, { name := "yVal", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Encode bounds failure information into an integer for PCDATA_PanicBounds.\nRegister numbers must be in 0-15. Constants must be in 0-31."
+  pos := "bounds.go:55:6" })
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): BoundsDecode" "bounds.go:86:1")
+  (.func {
+  name := "BoundsDecode"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "v", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "code", ty := (.named "internal/abi" "BoundsErrorCode" []) }, { name := "signed", ty := (.basic .bool) }, { name := "xIsReg", ty := (.basic .bool) }, { name := "yIsReg", ty := (.basic .bool) }, { name := "xVal", ty := (.basic .int) }, { name := "yVal", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "bounds.go:86:6" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): CommonSize" "compiletype.go:15:1")
+  (.func {
+  name := "CommonSize"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ptrSize", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CommonSize returns sizeof(Type) for a compilation target with a given ptrSize"
+  pos := "compiletype.go:15:6" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): StructFieldSize" "compiletype.go:18:1")
+  (.func {
+  name := "StructFieldSize"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ptrSize", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "StructFieldSize returns sizeof(StructField) for a compilation target with a given ptrSize"
+  pos := "compiletype.go:18:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): UncommonSize" "compiletype.go:22:1")
+  (.func {
+  name := "UncommonSize"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "UncommonSize returns sizeof(UncommonType).  This currently does not depend on ptrSize.\nThis exported function is in an internal package, so it may change to depend on ptrSize in the future."
+  pos := "compiletype.go:22:6" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): TFlagOff" "compiletype.go:25:1")
+  (.func {
+  name := "TFlagOff"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ptrSize", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TFlagOff returns the offset of Type.TFlag for a compilation target with a given ptrSize"
+  pos := "compiletype.go:25:6" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): ITabTypeOff" "compiletype.go:28:1")
+  (.func {
+  name := "ITabTypeOff"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ptrSize", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ITabTypeOff returns the offset of ITab.Type for a compilation target with a given ptrSize"
+  pos := "compiletype.go:28:6" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): NoEscape" "escape.go:19:1")
+  (.func {
+  name := "NoEscape"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .unsafePointer) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NoEscape hides the pointer p from escape analysis, preventing it\nfrom escaping to the heap. It compiles down to nothing.\n\nWARNING: This is very subtle to use correctly. The caller must\nensure that it's truly safe for p to not escape to the heap by\nmaintaining runtime pointer invariants (for example, that globals\nand the heap may not generally point into a stack)."
+  pos := "escape.go:19:6" })
 
 def decl18 : Decl :=
-  (.unsupported "var declaration" "escape.go:24:1")
+  (.vars [{ names := [{ name := "alwaysFalse", ty := (.basic .bool), blankName := "_@escape.go:24" }], hasValues := false, source := "var alwaysFalse bool", declaresTypes := false }])
 
 def decl19 : Decl :=
-  (.unsupported "var declaration" "escape.go:25:1")
+  (.vars [{ names := [{ name := "escapeSink", ty := (.alias "" "any" [] (.interface [] [])), blankName := "_@escape.go:25" }], hasValues := false, source := "var escapeSink any", declaresTypes := false }])
 
 def decl20 : Decl :=
-  (.unsupported "not translated (goose config): Escape" "escape.go:28:1")
+  (.func {
+  name := "Escape"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "x", ty := (.typeParam "T" 0) }]
+  variadic := false
+  results := [{ name := "_", ty := (.typeParam "T" 0) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Escape forces any pointers in x to escape to the heap."
+  pos := "escape.go:28:6" })
 
 def decl21 : Decl :=
-  (.unsupported "not translated (goose config): EscapeNonString" "escape.go:48:1")
+  (.func {
+  name := "EscapeNonString"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "v", ty := (.typeParam "T" 0) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "EscapeNonString forces v to be on the heap, if v contains a\nnon-string pointer.\n\nThis is used in hash/maphash.Comparable. We cannot hash pointers\nto local variables on stack, as their addresses might change on\nstack growth. Strings are okay as the hash depends on only the\ncontent, not the pointer.\n\nThis is essentially\n\n\tif hasNonStringPointers(T) { Escape(v) }\n\nImplemented as a compiler intrinsic."
+  pos := "escape.go:48:6" })
 
 def decl22 : Decl :=
-  (.unsupported "not translated (goose config): EscapeToResultNonString" "escape.go:62:1")
+  (.func {
+  name := "EscapeToResultNonString"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := [{ name := "v", ty := (.typeParam "T" 0) }]
+  variadic := false
+  results := [{ name := "_", ty := (.typeParam "T" 0) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "EscapeToResultNonString models a data flow edge from v to the result,\nif v contains a non-string pointer. If v contains only string pointers,\nit returns a copy of v, but is not modeled as a data flow edge\nfrom the escape analysis's perspective.\n\nThis is used in unique.clone, to model the data flow edge on the\nvalue with strings excluded, because strings are cloned (by\ncontent).\n\nTODO: probably we should define this as a intrinsic and EscapeNonString\ncould just be \"heap = EscapeToResultNonString(v)\". This way we can model\nan edge to the result but not necessarily heap."
+  pos := "escape.go:62:6" })
 
 def decl23 : Decl :=
-  (.unsupported "not translated (goose config): FuncPCABI0" "funcpc.go:22:1")
+  (.func {
+  name := "FuncPCABI0"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "FuncPCABI0 returns the entry PC of the function f, which must be a\ndirect reference of a function defined as ABI0. Otherwise it is a\ncompile-time error.\n\nImplemented as a compile intrinsic."
+  pos := "funcpc.go:22:6" })
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): FuncPCABIInternal" "funcpc.go:31:1")
+  (.func {
+  name := "FuncPCABIInternal"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "FuncPCABIInternal returns the entry PC of the function f. If f is a\ndirect reference of a function, it must be defined as ABIInternal.\nOtherwise it is a compile-time error. If f is not a direct reference\nof a defined function, it assumes that f is a func value. Otherwise\nthe behavior is undefined.\n\nImplemented as a compile intrinsic."
+  pos := "funcpc.go:31:6" })
 
 def decl25 : Decl :=
-  (.unsupported "type declaration" "iface.go:14:1")
+  (.types [{ name := "ITab", isAlias := false, typeParams := [], defn := (.struct [(.mk "Inter" (.pointer (.named "internal/abi" "InterfaceType" [])) false ""), (.mk "Type" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Hash" (.basic .uint32) false ""), (.mk "Fun" (.array 1 (.basic .uintptr)) false "")] "struct{Inter *internal/abi.InterfaceType; Type *internal/abi.Type; Hash uint32; Fun [1]uintptr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "iface.go:14:6" }])
 
 def decl26 : Decl :=
-  (.unsupported "type declaration" "iface.go:24:1")
+  (.types [{ name := "EmptyInterface", isAlias := false, typeParams := [], defn := (.struct [(.mk "Type" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Data" (.basic .unsafePointer) false "")] "struct{Type *internal/abi.Type; Data unsafe.Pointer}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "iface.go:24:6" }])
 
 def decl27 : Decl :=
-  (.unsupported "type declaration" "iface.go:30:1")
+  (.types [{ name := "NonEmptyInterface", isAlias := false, typeParams := [], defn := (.struct [(.mk "ITab" (.pointer (.named "internal/abi" "ITab" [])) false ""), (.mk "Data" (.basic .unsafePointer) false "")] "struct{ITab *internal/abi.ITab; Data unsafe.Pointer}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "iface.go:30:6" }])
 
 def decl28 : Decl :=
-  (.unsupported "type declaration" "iface.go:36:1")
+  (.types [{ name := "CommonInterface", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.basic .unsafePointer) false ""), (.mk "Data" (.basic .unsafePointer) false "")] "struct{_ unsafe.Pointer; Data unsafe.Pointer}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "iface.go:36:6" }])
 
 def decl29 : Decl :=
-  (.unsupported "const declaration" "map.go:13:1")
+  (.consts [{ names := [{ name := "MapGroupSlotsBits", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "MapGroupSlots", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "8" }, { names := [{ name := "MapMaxKeyBytes", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "MapMaxElemBytes", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "ctrlEmpty", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "bitsetLSB", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (72340172838076673)) } }], comment := "" }, { names := [{ name := "MapCtrlEmpty", info := { ty := (.basic .uint64), mode := .constant, val := some (.int (9259542123273814144)) } }], comment := "" }])
 
 def decl30 : Decl :=
-  (.unsupported "type declaration" "map.go:32:1")
+  (.types [{ name := "MapType", isAlias := false, typeParams := [], defn := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "Key" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Elem" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Group" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Hasher" (.func [(.basic .unsafePointer), (.basic .uintptr)] false [(.basic .uintptr)]) false ""), (.mk "GroupSize" (.basic .uintptr) false ""), (.mk "SlotSize" (.basic .uintptr) false ""), (.mk "ElemOff" (.basic .uintptr) false ""), (.mk "Flags" (.basic .uint32) false "")] "struct{internal/abi.Type; Key *internal/abi.Type; Elem *internal/abi.Type; Group *internal/abi.Type; Hasher func(unsafe.Pointer, uintptr) uintptr; GroupSize uintptr; SlotSize uintptr; ElemOff uintptr; Flags uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Align", id := "Align", index := [0, 16], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Align" }, { name := "ArrayType", id := "ArrayType", index := [0, 12], sig := (.func [] false [(.pointer (.named "internal/abi" "ArrayType" []))]), recvPtr := true, recvName := "Type", origin := "Type.ArrayType" }, { name := "ChanDir", id := "ChanDir", index := [0, 7], sig := (.func [] false [(.named "internal/abi" "ChanDir" [])]), recvPtr := true, recvName := "Type", origin := "Type.ChanDir" }, { name := "Common", id := "Common", index := [0, 6], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Common" }, { name := "ExportedMethods", id := "ExportedMethods", index := [0, 18], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "Type", origin := "Type.ExportedMethods" }, { name := "FieldAlign", id := "FieldAlign", index := [0, 17], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.FieldAlign" }, { name := "FuncType", id := "FuncType", index := [0, 13], sig := (.func [] false [(.pointer (.named "internal/abi" "FuncType" []))]), recvPtr := true, recvName := "Type", origin := "Type.FuncType" }, { name := "GcSlice", id := "GcSlice", index := [0, 4], sig := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Type", origin := "Type.GcSlice" }, { name := "HasName", id := "HasName", index := [0, 1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.HasName" }, { name := "HashMightPanic", id := "HashMightPanic", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "MapType", origin := "MapType.HashMightPanic" }, { name := "IndirectElem", id := "IndirectElem", index := [3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "MapType", origin := "MapType.IndirectElem" }, { name := "IndirectKey", id := "IndirectKey", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "MapType", origin := "MapType.IndirectKey" }, { name := "InterfaceType", id := "InterfaceType", index := [0, 14], sig := (.func [] false [(.pointer (.named "internal/abi" "InterfaceType" []))]), recvPtr := true, recvName := "Type", origin := "Type.InterfaceType" }, { name := "IsDirectIface", id := "IsDirectIface", index := [0, 3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.IsDirectIface" }, { name := "Kind", id := "Kind", index := [0, 0], sig := (.func [] false [(.named "internal/abi" "Kind" [])]), recvPtr := true, recvName := "Type", origin := "Type.Kind" }, { name := "Len", id := "Len", index := [0, 5], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Len" }, { name := "MapType", id := "MapType", index := [0, 11], sig := (.func [] false [(.pointer (.named "internal/abi" "MapType" []))]), recvPtr := true, recvName := "Type", origin := "Type.MapType" }, { name := "NeedKeyUpdate", id := "NeedKeyUpdate", index := [0], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "MapType", origin := "MapType.NeedKeyUpdate" }, { name := "NumMethod", id := "NumMethod", index := [0, 19], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.NumMethod" }, { name := "Pointers", id := "Pointers", index := [0, 2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.Pointers" }, { name := "Size", id := "Size", index := [0, 15], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "Type", origin := "Type.Size" }, { name := "StructType", id := "StructType", index := [0, 10], sig := (.func [] false [(.pointer (.named "internal/abi" "StructType" []))]), recvPtr := true, recvName := "Type", origin := "Type.StructType" }, { name := "Uncommon", id := "Uncommon", index := [0, 8], sig := (.func [] false [(.pointer (.named "internal/abi" "UncommonType" []))]), recvPtr := true, recvName := "Type", origin := "Type.Uncommon" }], pos := "map.go:32:6" }])
 
 def decl31 : Decl :=
-  (.unsupported "const declaration" "map.go:46:1")
+  (.consts [{ names := [{ name := "MapNeedKeyUpdate", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "MapHashMightPanic", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "MapIndirectKey", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "MapIndirectElem", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (8)) } }], comment := "" }])
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): NeedKeyUpdate" "map.go:53:1")
+  (.func {
+  name := "NeedKeyUpdate"
+  recv := (some { name := "mt", ty := (.pointer (.named "internal/abi" "MapType" [])), typeName := "MapType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "map.go:53:20" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): HashMightPanic" "map.go:56:1")
+  (.func {
+  name := "HashMightPanic"
+  recv := (some { name := "mt", ty := (.pointer (.named "internal/abi" "MapType" [])), typeName := "MapType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "map.go:56:20" })
 
 def decl34 : Decl :=
-  (.unsupported "not translated (goose config): IndirectKey" "map.go:59:1")
+  (.func {
+  name := "IndirectKey"
+  recv := (some { name := "mt", ty := (.pointer (.named "internal/abi" "MapType" [])), typeName := "MapType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "map.go:59:20" })
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): IndirectElem" "map.go:62:1")
+  (.func {
+  name := "IndirectElem"
+  recv := (some { name := "mt", ty := (.pointer (.named "internal/abi" "MapType" [])), typeName := "MapType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "map.go:62:20" })
 
 def decl36 : Decl :=
-  (.unsupported "type declaration" "rangefuncconsts.go:7:1")
+  (.types [{ name := "RF_State", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "rangefuncconsts.go:7:6" }])
 
 def decl37 : Decl :=
-  (.unsupported "const declaration" "rangefuncconsts.go:12:1")
+  (.consts [{ names := [{ name := "RF_DONE", info := { ty := (.named "internal/abi" "RF_State" []), mode := .constant, val := some (.int (0)) } }], comment := "body of loop has exited in a non-panic way" }, { names := [{ name := "RF_READY", info := { ty := (.named "internal/abi" "RF_State" []), mode := .constant, val := some (.int (1)) } }], comment := "body of loop has not exited yet, is not running  -- this is not a panic index" }, { names := [{ name := "RF_PANIC", info := { ty := (.named "internal/abi" "RF_State" []), mode := .constant, val := some (.int (2)) } }], comment := "body of loop is either currently running, or has panicked" }, { names := [{ name := "RF_EXHAUSTED", info := { ty := (.named "internal/abi" "RF_State" []), mode := .constant, val := some (.int (3)) } }], comment := "iterator function return, i.e., sequence is \"exhausted\"" }, { names := [{ name := "RF_MISSING_PANIC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "body of loop panicked but iterator function defer-recovered it away" }])
 
 def decl38 : Decl :=
-  (.unsupported "const declaration" "runtime.go:8:1")
+  (.consts [{ names := [{ name := "ZeroValSize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1024)) } }], comment := "" }])
 
 def decl39 : Decl :=
-  (.unsupported "const declaration" "stack.go:7:1")
+  (.consts [{ names := [{ name := "StackNosplitBase", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (800)) } }], comment := "" }, { names := [{ name := "StackSmall", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "StackBig", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "" }])
 
 def decl40 : Decl :=
-  (.unsupported "type declaration" "switch.go:9:1")
+  (.types [{ name := "InterfaceSwitch", isAlias := false, typeParams := [], defn := (.struct [(.mk "Cache" (.pointer (.named "internal/abi" "InterfaceSwitchCache" [])) false ""), (.mk "NCases" (.basic .int) false ""), (.mk "Cases" (.array 1 (.pointer (.named "internal/abi" "InterfaceType" []))) false "")] "struct{Cache *internal/abi.InterfaceSwitchCache; NCases int; Cases [1]*internal/abi.InterfaceType}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "switch.go:9:6" }])
 
 def decl41 : Decl :=
-  (.unsupported "type declaration" "switch.go:18:1")
+  (.types [{ name := "InterfaceSwitchCache", isAlias := false, typeParams := [], defn := (.struct [(.mk "Mask" (.basic .uintptr) false ""), (.mk "Entries" (.array 1 (.named "internal/abi" "InterfaceSwitchCacheEntry" [])) false "")] "struct{Mask uintptr; Entries [1]internal/abi.InterfaceSwitchCacheEntry}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "switch.go:18:6" }])
 
 def decl42 : Decl :=
-  (.unsupported "type declaration" "switch.go:23:1")
+  (.types [{ name := "InterfaceSwitchCacheEntry", isAlias := false, typeParams := [], defn := (.struct [(.mk "Typ" (.basic .uintptr) false ""), (.mk "Case" (.basic .int) false ""), (.mk "Itab" (.basic .uintptr) false "")] "struct{Typ uintptr; Case int; Itab uintptr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "switch.go:23:6" }])
 
 def decl43 : Decl :=
-  (.unsupported "not translated (goose config): UseInterfaceSwitchCache" "switch.go:32:1")
+  (.func {
+  name := "UseInterfaceSwitchCache"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "arch", ty := (.named "internal/goarch" "ArchFamilyType" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "switch.go:32:6" })
 
 def decl44 : Decl :=
-  (.unsupported "type declaration" "switch.go:43:1")
+  (.types [{ name := "TypeAssert", isAlias := false, typeParams := [], defn := (.struct [(.mk "Cache" (.pointer (.named "internal/abi" "TypeAssertCache" [])) false ""), (.mk "Inter" (.pointer (.named "internal/abi" "InterfaceType" [])) false ""), (.mk "CanFail" (.basic .bool) false "")] "struct{Cache *internal/abi.TypeAssertCache; Inter *internal/abi.InterfaceType; CanFail bool}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "switch.go:43:6" }])
 
 def decl45 : Decl :=
-  (.unsupported "type declaration" "switch.go:48:1")
+  (.types [{ name := "TypeAssertCache", isAlias := false, typeParams := [], defn := (.struct [(.mk "Mask" (.basic .uintptr) false ""), (.mk "Entries" (.array 1 (.named "internal/abi" "TypeAssertCacheEntry" [])) false "")] "struct{Mask uintptr; Entries [1]internal/abi.TypeAssertCacheEntry}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "switch.go:48:6" }])
 
 def decl46 : Decl :=
-  (.unsupported "type declaration" "switch.go:52:1")
+  (.types [{ name := "TypeAssertCacheEntry", isAlias := false, typeParams := [], defn := (.struct [(.mk "Typ" (.basic .uintptr) false ""), (.mk "Itab" (.basic .uintptr) false "")] "struct{Typ uintptr; Itab uintptr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "switch.go:52:6" }])
 
 def decl47 : Decl :=
-  (.unsupported "type declaration" "symtab.go:12:1")
+  (.types [{ name := "PCLnTabMagic", isAlias := false, typeParams := [], defn := (.basic .uint32), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "symtab.go:12:6" }])
 
 def decl48 : Decl :=
-  (.unsupported "const declaration" "symtab.go:14:1")
+  (.consts [{ names := [{ name := "Go12PCLnTabMagic", info := { ty := (.named "internal/abi" "PCLnTabMagic" []), mode := .constant, val := some (.int (4294967291)) } }], comment := "" }, { names := [{ name := "Go116PCLnTabMagic", info := { ty := (.named "internal/abi" "PCLnTabMagic" []), mode := .constant, val := some (.int (4294967290)) } }], comment := "" }, { names := [{ name := "Go118PCLnTabMagic", info := { ty := (.named "internal/abi" "PCLnTabMagic" []), mode := .constant, val := some (.int (4294967280)) } }], comment := "" }, { names := [{ name := "Go120PCLnTabMagic", info := { ty := (.named "internal/abi" "PCLnTabMagic" []), mode := .constant, val := some (.int (4294967281)) } }], comment := "" }, { names := [{ name := "CurrentPCLnTabMagic", info := { ty := (.named "internal/abi" "PCLnTabMagic" []), mode := .constant, val := some (.int (4294967281)) } }], comment := "" }])
 
 def decl49 : Decl :=
-  (.unsupported "type declaration" "symtab.go:38:1")
+  (.types [{ name := "FuncFlag", isAlias := false, typeParams := [], defn := (.basic .uint8), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "symtab.go:38:6" }])
 
 def decl50 : Decl :=
-  (.unsupported "const declaration" "symtab.go:40:1")
+  (.consts [{ names := [{ name := "FuncFlagTopFrame", info := { ty := (.named "internal/abi" "FuncFlag" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "FuncFlagSPWrite", info := { ty := (.named "internal/abi" "FuncFlag" []), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "FuncFlagAsm", info := { ty := (.named "internal/abi" "FuncFlag" []), mode := .constant, val := some (.int (4)) } }], comment := "" }])
 
 def decl51 : Decl :=
-  (.unsupported "type declaration" "symtab.go:66:1")
+  (.types [{ name := "FuncID", isAlias := false, typeParams := [], defn := (.basic .uint8), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "symtab.go:66:6" }])
 
 def decl52 : Decl :=
-  (.unsupported "const declaration" "symtab.go:68:1")
+  (.consts [{ names := [{ name := "FuncIDNormal", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (0)) } }], comment := "not a special function" }, { names := [{ name := "FuncID_abort", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "FuncID_asmcgocall", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "FuncID_asyncPreempt", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "FuncID_cgocallback", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "FuncID_corostart", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "FuncID_debugCallV2", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "FuncID_gcBgMarkWorker", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "FuncID_goexit", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "FuncID_gogo", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "FuncID_gopanic", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "FuncID_handleAsyncEvent", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "FuncID_mcall", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "FuncID_morestack", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "FuncID_mstart", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "FuncID_panicwrap", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "FuncID_rt0_go", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "FuncID_runtime_main", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "FuncID_runFinalizers", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "FuncID_runCleanups", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "FuncID_sigpanic", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "FuncID_systemstack", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "FuncID_systemstack_switch", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "FuncIDWrapper", info := { ty := (.named "internal/abi" "FuncID" []), mode := .constant, val := some (.int (23)) } }], comment := "any autogenerated code (hash/eq algorithms, method wrappers, etc.)" }])
 
 def decl53 : Decl :=
-  (.unsupported "const declaration" "symtab.go:102:1")
+  (.consts [{ names := [{ name := "ArgsSizeUnknown", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-2147483648)) } }], comment := "" }])
 
 def decl54 : Decl :=
-  (.unsupported "const declaration" "symtab.go:107:1")
+  (.consts [{ names := [{ name := "PCDATA_UnsafePoint", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "PCDATA_StackMapIndex", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "PCDATA_InlTreeIndex", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "PCDATA_ArgLiveIndex", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "PCDATA_PanicBounds", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "FUNCDATA_ArgsPointerMaps", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "FUNCDATA_LocalsPointerMaps", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "FUNCDATA_StackObjects", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "FUNCDATA_InlTree", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "FUNCDATA_OpenCodedDeferInfo", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "FUNCDATA_ArgInfo", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "FUNCDATA_ArgLiveInfo", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "FUNCDATA_WrapInfo", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (7)) } }], comment := "" }])
 
 def decl55 : Decl :=
-  (.unsupported "const declaration" "symtab.go:125:1")
+  (.consts [{ names := [{ name := "UnsafePointSafe", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-1)) } }], comment := "Safe for async preemption" }, { names := [{ name := "UnsafePointUnsafe", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-2)) } }], comment := "Unsafe for async preemption" }, { names := [{ name := "UnsafePointRestart1", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-3)) } }], comment := "" }, { names := [{ name := "UnsafePointRestart2", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-4)) } }], comment := "" }, { names := [{ name := "UnsafePointRestartAtEntry", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-5)) } }], comment := "" }])
 
 def decl56 : Decl :=
-  (.unsupported "const declaration" "symtab.go:141:1")
+  (.consts [{ names := [{ name := "MINFUNC", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (16)) } }], comment := "minimum size for a function" }])
 
 def decl57 : Decl :=
-  (.unsupported "const declaration" "symtab.go:143:1")
+  (.consts [{ names := [{ name := "FuncTabBucketSize", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4096)) } }], comment := "size of bucket in the pc->func lookup table" }])
 
 def decl58 : Decl :=
-  (.unsupported "type declaration" "type.go:20:1")
+  (.types [{ name := "Type", isAlias := false, typeParams := [], defn := (.struct [(.mk "Size_" (.basic .uintptr) false ""), (.mk "PtrBytes" (.basic .uintptr) false ""), (.mk "Hash" (.basic .uint32) false ""), (.mk "TFlag" (.named "internal/abi" "TFlag" []) false ""), (.mk "Align_" (.basic .uint8) false ""), (.mk "FieldAlign_" (.basic .uint8) false ""), (.mk "Kind_" (.named "internal/abi" "Kind" []) false ""), (.mk "Equal" (.func [(.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]) false ""), (.mk "GCData" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Str" (.named "internal/abi" "NameOff" []) false ""), (.mk "PtrToThis" (.named "internal/abi" "TypeOff" []) false "")] "struct{Size_ uintptr; PtrBytes uintptr; Hash uint32; TFlag internal/abi.TFlag; Align_ uint8; FieldAlign_ uint8; Kind_ internal/abi.Kind; Equal func(unsafe.Pointer, unsafe.Pointer) bool; GCData *byte; Str internal/abi.NameOff; PtrToThis internal/abi.TypeOff}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Align", id := "Align", index := [16], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Align" }, { name := "ArrayType", id := "ArrayType", index := [12], sig := (.func [] false [(.pointer (.named "internal/abi" "ArrayType" []))]), recvPtr := true, recvName := "Type", origin := "Type.ArrayType" }, { name := "ChanDir", id := "ChanDir", index := [7], sig := (.func [] false [(.named "internal/abi" "ChanDir" [])]), recvPtr := true, recvName := "Type", origin := "Type.ChanDir" }, { name := "Common", id := "Common", index := [6], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Common" }, { name := "Elem", id := "Elem", index := [9], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Elem" }, { name := "ExportedMethods", id := "ExportedMethods", index := [18], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "Type", origin := "Type.ExportedMethods" }, { name := "FieldAlign", id := "FieldAlign", index := [17], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.FieldAlign" }, { name := "FuncType", id := "FuncType", index := [13], sig := (.func [] false [(.pointer (.named "internal/abi" "FuncType" []))]), recvPtr := true, recvName := "Type", origin := "Type.FuncType" }, { name := "GcSlice", id := "GcSlice", index := [4], sig := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Type", origin := "Type.GcSlice" }, { name := "HasName", id := "HasName", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.HasName" }, { name := "InterfaceType", id := "InterfaceType", index := [14], sig := (.func [] false [(.pointer (.named "internal/abi" "InterfaceType" []))]), recvPtr := true, recvName := "Type", origin := "Type.InterfaceType" }, { name := "IsDirectIface", id := "IsDirectIface", index := [3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.IsDirectIface" }, { name := "Key", id := "Key", index := [20], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Key" }, { name := "Kind", id := "Kind", index := [0], sig := (.func [] false [(.named "internal/abi" "Kind" [])]), recvPtr := true, recvName := "Type", origin := "Type.Kind" }, { name := "Len", id := "Len", index := [5], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Len" }, { name := "MapType", id := "MapType", index := [11], sig := (.func [] false [(.pointer (.named "internal/abi" "MapType" []))]), recvPtr := true, recvName := "Type", origin := "Type.MapType" }, { name := "NumMethod", id := "NumMethod", index := [19], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.NumMethod" }, { name := "Pointers", id := "Pointers", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.Pointers" }, { name := "Size", id := "Size", index := [15], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "Type", origin := "Type.Size" }, { name := "StructType", id := "StructType", index := [10], sig := (.func [] false [(.pointer (.named "internal/abi" "StructType" []))]), recvPtr := true, recvName := "Type", origin := "Type.StructType" }, { name := "Uncommon", id := "Uncommon", index := [8], sig := (.func [] false [(.pointer (.named "internal/abi" "UncommonType" []))]), recvPtr := true, recvName := "Type", origin := "Type.Uncommon" }], pos := "type.go:20:6" }])
 
 def decl59 : Decl :=
-  (.unsupported "type declaration" "type.go:49:1")
+  (.types [{ name := "Kind", isAlias := false, typeParams := [], defn := (.basic .uint8), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Kind", origin := "Kind.String" }], ptrMethodSet := [{ name := "String", id := "String", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Kind", origin := "Kind.String" }], pos := "type.go:49:6" }])
 
 def decl60 : Decl :=
-  (.unsupported "const declaration" "type.go:51:1")
+  (.consts [{ names := [{ name := "Invalid", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (0)) } }], comment := "" }, { names := [{ name := "Bool", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "Int", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "Int8", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "Int16", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "Int32", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "Int64", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "Uint", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (7)) } }], comment := "" }, { names := [{ name := "Uint8", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "Uint16", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (9)) } }], comment := "" }, { names := [{ name := "Uint32", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (10)) } }], comment := "" }, { names := [{ name := "Uint64", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (11)) } }], comment := "" }, { names := [{ name := "Uintptr", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (12)) } }], comment := "" }, { names := [{ name := "Float32", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (13)) } }], comment := "" }, { names := [{ name := "Float64", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (14)) } }], comment := "" }, { names := [{ name := "Complex64", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (15)) } }], comment := "" }, { names := [{ name := "Complex128", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "Array", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (17)) } }], comment := "" }, { names := [{ name := "Chan", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (18)) } }], comment := "" }, { names := [{ name := "Func", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (19)) } }], comment := "" }, { names := [{ name := "Interface", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (20)) } }], comment := "" }, { names := [{ name := "Map", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (21)) } }], comment := "" }, { names := [{ name := "Pointer", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (22)) } }], comment := "" }, { names := [{ name := "Slice", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (23)) } }], comment := "" }, { names := [{ name := "String", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (24)) } }], comment := "" }, { names := [{ name := "Struct", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (25)) } }], comment := "" }, { names := [{ name := "UnsafePointer", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (26)) } }], comment := "" }])
 
 def decl61 : Decl :=
-  (.unsupported "type declaration" "type.go:83:1")
+  (.types [{ name := "TFlag", isAlias := false, typeParams := [], defn := (.basic .uint8), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "type.go:83:6" }])
 
 def decl62 : Decl :=
-  (.unsupported "const declaration" "type.go:85:1")
+  (.consts [{ names := [{ name := "TFlagUncommon", info := { ty := (.named "internal/abi" "TFlag" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "TFlagExtraStar", info := { ty := (.named "internal/abi" "TFlag" []), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "TFlagNamed", info := { ty := (.named "internal/abi" "TFlag" []), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "TFlagRegularMemory", info := { ty := (.named "internal/abi" "TFlag" []), mode := .constant, val := some (.int (8)) } }], comment := "" }, { names := [{ name := "TFlagGCMaskOnDemand", info := { ty := (.named "internal/abi" "TFlag" []), mode := .constant, val := some (.int (16)) } }], comment := "" }, { names := [{ name := "TFlagDirectIface", info := { ty := (.named "internal/abi" "TFlag" []), mode := .constant, val := some (.int (32)) } }], comment := "" }, { names := [{ name := "KindDirectIface", info := { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (32)) } }], comment := "" }])
 
 def decl63 : Decl :=
-  (.unsupported "type declaration" "type.go:134:1")
+  (.types [{ name := "NameOff", isAlias := false, typeParams := [], defn := (.basic .int32), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "type.go:134:6" }])
 
 def decl64 : Decl :=
-  (.unsupported "type declaration" "type.go:137:1")
+  (.types [{ name := "TypeOff", isAlias := false, typeParams := [], defn := (.basic .int32), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "type.go:137:6" }])
 
 def decl65 : Decl :=
-  (.unsupported "type declaration" "type.go:140:1")
+  (.types [{ name := "TextOff", isAlias := false, typeParams := [], defn := (.basic .int32), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "type.go:140:6" }])
 
 def decl66 : Decl :=
-  (.unsupported "not translated (goose config): String" "type.go:143:1")
+  (.func {
+  name := "String"
+  recv := (some { name := "k", ty := (.named "internal/abi" "Kind" []), typeName := "Kind" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "String returns the name of k."
+  pos := "type.go:143:15" })
 
 def decl67 : Decl :=
-  (.unsupported "var declaration" "type.go:150:1")
+  (.vars [{ names := [{ name := "kindNames", ty := (.slice (.basic .string)), blankName := "_@type.go:150" }], hasValues := true, source := "var kindNames = []string{ Invalid: \"invalid\", Bool: \"bool\", Int: \"int\", Int8: \"int8\", Int16: \"int16\", Int32: \"int32\", Int64: \"int64\", Uint: \"uint\", Uint8: \"uint8\", Uint16: \"uint16\", Uint32: \"uint32\", Uint64: \"uint64\", Uintptr: \"uintptr\", Float32: \"float32\", Float64: \"float64\", Complex64: \"complex64\", Complex128: \"complex128\", Array: \"array\", Chan: \"chan\", Func: \"func\", Interface: \"interface\", Map: \"map\", Pointer: \"ptr\", Slice: \"slice\", String: \"string\", Struct: \"struct\", UnsafePointer: \"unsafe.Pointer\", }", declaresTypes := false }])
 
 def decl68 : Decl :=
-  (.unsupported "not translated (goose config): TypeOf" "type.go:181:1")
+  (.func {
+  name := "TypeOf"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "a", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "Type" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TypeOf returns the abi.Type of some value."
+  pos := "type.go:181:6" })
 
 def decl69 : Decl :=
-  (.unsupported "not translated (goose config): TypeFor" "type.go:192:1")
+  (.func {
+  name := "TypeFor"
+  recv := none
+  isInit := false
+  typeParams := [{ name := "T", constraint := (.interface [] []) }]
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "Type" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "TypeFor returns the abi.Type for a type parameter."
+  pos := "type.go:192:6" })
 
 def decl70 : Decl :=
-  (.unsupported "not translated (goose config): Kind" "type.go:196:1")
+  (.func {
+  name := "Kind"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "internal/abi" "Kind" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:196:16" })
 
 def decl71 : Decl :=
-  (.unsupported "not translated (goose config): HasName" "type.go:198:1")
+  (.func {
+  name := "HasName"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:198:16" })
 
 def decl72 : Decl :=
-  (.unsupported "not translated (goose config): Pointers" "type.go:203:1")
+  (.func {
+  name := "Pointers"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Pointers reports whether t contains pointers."
+  pos := "type.go:203:16" })
 
 def decl73 : Decl :=
-  (.unsupported "not translated (goose config): IsDirectIface" "type.go:206:1")
+  (.func {
+  name := "IsDirectIface"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsDirectIface reports whether t is stored directly in an interface value."
+  pos := "type.go:206:16" })
 
 def decl74 : Decl :=
-  (.unsupported "not translated (goose config): GcSlice" "type.go:210:1")
+  (.func {
+  name := "GcSlice"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "begin", ty := (.basic .uintptr) }, { name := "end", ty := (.basic .uintptr) }]
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:210:16" })
 
 def decl75 : Decl :=
-  (.unsupported "type declaration" "type.go:218:1")
+  (.types [{ name := "Method", isAlias := false, typeParams := [], defn := (.struct [(.mk "Name" (.named "internal/abi" "NameOff" []) false ""), (.mk "Mtyp" (.named "internal/abi" "TypeOff" []) false ""), (.mk "Ifn" (.named "internal/abi" "TextOff" []) false ""), (.mk "Tfn" (.named "internal/abi" "TextOff" []) false "")] "struct{Name internal/abi.NameOff; Mtyp internal/abi.TypeOff; Ifn internal/abi.TextOff; Tfn internal/abi.TextOff}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "type.go:218:6" }])
 
 def decl76 : Decl :=
-  (.unsupported "type declaration" "type.go:229:1")
+  (.types [{ name := "UncommonType", isAlias := false, typeParams := [], defn := (.struct [(.mk "PkgPath" (.named "internal/abi" "NameOff" []) false ""), (.mk "Mcount" (.basic .uint16) false ""), (.mk "Xcount" (.basic .uint16) false ""), (.mk "Moff" (.basic .uint32) false ""), (.mk "_" (.basic .uint32) false "")] "struct{PkgPath internal/abi.NameOff; Mcount uint16; Xcount uint16; Moff uint32; _ uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "ExportedMethods", id := "ExportedMethods", index := [1], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "UncommonType", origin := "UncommonType.ExportedMethods" }, { name := "Methods", id := "Methods", index := [0], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "UncommonType", origin := "UncommonType.Methods" }], pos := "type.go:229:6" }])
 
 def decl77 : Decl :=
-  (.unsupported "not translated (goose config): Methods" "type.go:237:1")
+  (.func {
+  name := "Methods"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "UncommonType" [])), typeName := "UncommonType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.named "internal/abi" "Method" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:237:24" })
 
 def decl78 : Decl :=
-  (.unsupported "not translated (goose config): ExportedMethods" "type.go:244:1")
+  (.func {
+  name := "ExportedMethods"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "UncommonType" [])), typeName := "UncommonType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.named "internal/abi" "Method" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:244:24" })
 
 def decl79 : Decl :=
-  (.unsupported "not translated (goose config): addChecked" "type.go:258:1")
+  (.func {
+  name := "addChecked"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.basic .unsafePointer) }, { name := "x", ty := (.basic .uintptr) }, { name := "whySafe", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .unsafePointer) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "addChecked returns p+x.\n\nThe whySafe string is ignored, so that the function still inlines\nas efficiently as p+x, but all call sites should use the string to\nrecord why the addition is safe, which is to say why the addition\ndoes not cause x to advance to the very end of p's allocation\nand therefore point incorrectly at the next block in memory."
+  pos := "type.go:258:6" })
 
 def decl80 : Decl :=
-  (.unsupported "type declaration" "type.go:263:1")
+  (.types [{ name := "Imethod", isAlias := false, typeParams := [], defn := (.struct [(.mk "Name" (.named "internal/abi" "NameOff" []) false ""), (.mk "Typ" (.named "internal/abi" "TypeOff" []) false "")] "struct{Name internal/abi.NameOff; Typ internal/abi.TypeOff}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "type.go:263:6" }])
 
 def decl81 : Decl :=
-  (.unsupported "type declaration" "type.go:269:1")
+  (.types [{ name := "ArrayType", isAlias := false, typeParams := [], defn := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "Elem" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Slice" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Len" (.basic .uintptr) false "")] "struct{internal/abi.Type; Elem *internal/abi.Type; Slice *internal/abi.Type; Len uintptr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Align", id := "Align", index := [0, 16], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Align" }, { name := "ArrayType", id := "ArrayType", index := [0, 12], sig := (.func [] false [(.pointer (.named "internal/abi" "ArrayType" []))]), recvPtr := true, recvName := "Type", origin := "Type.ArrayType" }, { name := "ChanDir", id := "ChanDir", index := [0, 7], sig := (.func [] false [(.named "internal/abi" "ChanDir" [])]), recvPtr := true, recvName := "Type", origin := "Type.ChanDir" }, { name := "Common", id := "Common", index := [0, 6], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Common" }, { name := "ExportedMethods", id := "ExportedMethods", index := [0, 18], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "Type", origin := "Type.ExportedMethods" }, { name := "FieldAlign", id := "FieldAlign", index := [0, 17], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.FieldAlign" }, { name := "FuncType", id := "FuncType", index := [0, 13], sig := (.func [] false [(.pointer (.named "internal/abi" "FuncType" []))]), recvPtr := true, recvName := "Type", origin := "Type.FuncType" }, { name := "GcSlice", id := "GcSlice", index := [0, 4], sig := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Type", origin := "Type.GcSlice" }, { name := "HasName", id := "HasName", index := [0, 1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.HasName" }, { name := "InterfaceType", id := "InterfaceType", index := [0, 14], sig := (.func [] false [(.pointer (.named "internal/abi" "InterfaceType" []))]), recvPtr := true, recvName := "Type", origin := "Type.InterfaceType" }, { name := "IsDirectIface", id := "IsDirectIface", index := [0, 3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.IsDirectIface" }, { name := "Key", id := "Key", index := [0, 20], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Key" }, { name := "Kind", id := "Kind", index := [0, 0], sig := (.func [] false [(.named "internal/abi" "Kind" [])]), recvPtr := true, recvName := "Type", origin := "Type.Kind" }, { name := "MapType", id := "MapType", index := [0, 11], sig := (.func [] false [(.pointer (.named "internal/abi" "MapType" []))]), recvPtr := true, recvName := "Type", origin := "Type.MapType" }, { name := "NumMethod", id := "NumMethod", index := [0, 19], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.NumMethod" }, { name := "Pointers", id := "Pointers", index := [0, 2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.Pointers" }, { name := "Size", id := "Size", index := [0, 15], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "Type", origin := "Type.Size" }, { name := "StructType", id := "StructType", index := [0, 10], sig := (.func [] false [(.pointer (.named "internal/abi" "StructType" []))]), recvPtr := true, recvName := "Type", origin := "Type.StructType" }, { name := "Uncommon", id := "Uncommon", index := [0, 8], sig := (.func [] false [(.pointer (.named "internal/abi" "UncommonType" []))]), recvPtr := true, recvName := "Type", origin := "Type.Uncommon" }], pos := "type.go:269:6" }])
 
 def decl82 : Decl :=
-  (.unsupported "not translated (goose config): Len" "type.go:277:1")
+  (.func {
+  name := "Len"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Len returns the length of t if t is an array type, otherwise 0"
+  pos := "type.go:277:16" })
 
 def decl83 : Decl :=
-  (.unsupported "not translated (goose config): Common" "type.go:284:1")
+  (.func {
+  name := "Common"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "Type" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:284:16" })
 
 def decl84 : Decl :=
-  (.unsupported "type declaration" "type.go:288:1")
+  (.types [{ name := "ChanDir", isAlias := false, typeParams := [], defn := (.basic .int), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "type.go:288:6" }])
 
 def decl85 : Decl :=
-  (.unsupported "const declaration" "type.go:290:1")
+  (.consts [{ names := [{ name := "RecvDir", info := { ty := (.named "internal/abi" "ChanDir" []), mode := .constant, val := some (.int (1)) } }], comment := "<-chan" }, { names := [{ name := "SendDir", info := { ty := (.named "internal/abi" "ChanDir" []), mode := .constant, val := some (.int (2)) } }], comment := "chan<-" }, { names := [{ name := "BothDir", info := { ty := (.named "internal/abi" "ChanDir" []), mode := .constant, val := some (.int (3)) } }], comment := "chan" }, { names := [{ name := "InvalidDir", info := { ty := (.named "internal/abi" "ChanDir" []), mode := .constant, val := some (.int (0)) } }], comment := "" }])
 
 def decl86 : Decl :=
-  (.unsupported "type declaration" "type.go:298:1")
+  (.types [{ name := "ChanType", isAlias := false, typeParams := [], defn := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "Elem" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Dir" (.named "internal/abi" "ChanDir" []) false "")] "struct{internal/abi.Type; Elem *internal/abi.Type; Dir internal/abi.ChanDir}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Align", id := "Align", index := [0, 16], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Align" }, { name := "ArrayType", id := "ArrayType", index := [0, 12], sig := (.func [] false [(.pointer (.named "internal/abi" "ArrayType" []))]), recvPtr := true, recvName := "Type", origin := "Type.ArrayType" }, { name := "ChanDir", id := "ChanDir", index := [0, 7], sig := (.func [] false [(.named "internal/abi" "ChanDir" [])]), recvPtr := true, recvName := "Type", origin := "Type.ChanDir" }, { name := "Common", id := "Common", index := [0, 6], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Common" }, { name := "ExportedMethods", id := "ExportedMethods", index := [0, 18], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "Type", origin := "Type.ExportedMethods" }, { name := "FieldAlign", id := "FieldAlign", index := [0, 17], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.FieldAlign" }, { name := "FuncType", id := "FuncType", index := [0, 13], sig := (.func [] false [(.pointer (.named "internal/abi" "FuncType" []))]), recvPtr := true, recvName := "Type", origin := "Type.FuncType" }, { name := "GcSlice", id := "GcSlice", index := [0, 4], sig := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Type", origin := "Type.GcSlice" }, { name := "HasName", id := "HasName", index := [0, 1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.HasName" }, { name := "InterfaceType", id := "InterfaceType", index := [0, 14], sig := (.func [] false [(.pointer (.named "internal/abi" "InterfaceType" []))]), recvPtr := true, recvName := "Type", origin := "Type.InterfaceType" }, { name := "IsDirectIface", id := "IsDirectIface", index := [0, 3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.IsDirectIface" }, { name := "Key", id := "Key", index := [0, 20], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Key" }, { name := "Kind", id := "Kind", index := [0, 0], sig := (.func [] false [(.named "internal/abi" "Kind" [])]), recvPtr := true, recvName := "Type", origin := "Type.Kind" }, { name := "Len", id := "Len", index := [0, 5], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Len" }, { name := "MapType", id := "MapType", index := [0, 11], sig := (.func [] false [(.pointer (.named "internal/abi" "MapType" []))]), recvPtr := true, recvName := "Type", origin := "Type.MapType" }, { name := "NumMethod", id := "NumMethod", index := [0, 19], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.NumMethod" }, { name := "Pointers", id := "Pointers", index := [0, 2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.Pointers" }, { name := "Size", id := "Size", index := [0, 15], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "Type", origin := "Type.Size" }, { name := "StructType", id := "StructType", index := [0, 10], sig := (.func [] false [(.pointer (.named "internal/abi" "StructType" []))]), recvPtr := true, recvName := "Type", origin := "Type.StructType" }, { name := "Uncommon", id := "Uncommon", index := [0, 8], sig := (.func [] false [(.pointer (.named "internal/abi" "UncommonType" []))]), recvPtr := true, recvName := "Type", origin := "Type.Uncommon" }], pos := "type.go:298:6" }])
 
 def decl87 : Decl :=
-  (.unsupported "type declaration" "type.go:304:1")
+  (.types [{ name := "structTypeUncommon", isAlias := false, typeParams := [], defn := (.struct [(.mk "StructType" (.named "internal/abi" "StructType" []) true ""), (.mk "u" (.named "internal/abi" "UncommonType" []) false "")] "struct{internal/abi.StructType; u internal/abi.UncommonType}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Align", id := "Align", index := [0, 0, 16], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Align" }, { name := "ArrayType", id := "ArrayType", index := [0, 0, 12], sig := (.func [] false [(.pointer (.named "internal/abi" "ArrayType" []))]), recvPtr := true, recvName := "Type", origin := "Type.ArrayType" }, { name := "ChanDir", id := "ChanDir", index := [0, 0, 7], sig := (.func [] false [(.named "internal/abi" "ChanDir" [])]), recvPtr := true, recvName := "Type", origin := "Type.ChanDir" }, { name := "Common", id := "Common", index := [0, 0, 6], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Common" }, { name := "Elem", id := "Elem", index := [0, 0, 9], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Elem" }, { name := "ExportedMethods", id := "ExportedMethods", index := [0, 0, 18], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "Type", origin := "Type.ExportedMethods" }, { name := "FieldAlign", id := "FieldAlign", index := [0, 0, 17], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.FieldAlign" }, { name := "FuncType", id := "FuncType", index := [0, 0, 13], sig := (.func [] false [(.pointer (.named "internal/abi" "FuncType" []))]), recvPtr := true, recvName := "Type", origin := "Type.FuncType" }, { name := "GcSlice", id := "GcSlice", index := [0, 0, 4], sig := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Type", origin := "Type.GcSlice" }, { name := "HasName", id := "HasName", index := [0, 0, 1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.HasName" }, { name := "InterfaceType", id := "InterfaceType", index := [0, 0, 14], sig := (.func [] false [(.pointer (.named "internal/abi" "InterfaceType" []))]), recvPtr := true, recvName := "Type", origin := "Type.InterfaceType" }, { name := "IsDirectIface", id := "IsDirectIface", index := [0, 0, 3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.IsDirectIface" }, { name := "Key", id := "Key", index := [0, 0, 20], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Key" }, { name := "Kind", id := "Kind", index := [0, 0, 0], sig := (.func [] false [(.named "internal/abi" "Kind" [])]), recvPtr := true, recvName := "Type", origin := "Type.Kind" }, { name := "Len", id := "Len", index := [0, 0, 5], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Len" }, { name := "MapType", id := "MapType", index := [0, 0, 11], sig := (.func [] false [(.pointer (.named "internal/abi" "MapType" []))]), recvPtr := true, recvName := "Type", origin := "Type.MapType" }, { name := "NumMethod", id := "NumMethod", index := [0, 0, 19], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.NumMethod" }, { name := "Pointers", id := "Pointers", index := [0, 0, 2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.Pointers" }, { name := "Size", id := "Size", index := [0, 0, 15], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "Type", origin := "Type.Size" }, { name := "Uncommon", id := "Uncommon", index := [0, 0, 8], sig := (.func [] false [(.pointer (.named "internal/abi" "UncommonType" []))]), recvPtr := true, recvName := "Type", origin := "Type.Uncommon" }], pos := "type.go:304:6" }])
 
 def decl88 : Decl :=
-  (.unsupported "not translated (goose config): ChanDir" "type.go:310:1")
+  (.func {
+  name := "ChanDir"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.named "internal/abi" "ChanDir" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ChanDir returns the direction of t if t is a channel type, otherwise InvalidDir (0)."
+  pos := "type.go:310:16" })
 
 def decl89 : Decl :=
-  (.unsupported "not translated (goose config): Uncommon" "type.go:319:1")
+  (.func {
+  name := "Uncommon"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "UncommonType" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Uncommon returns a pointer to T's \"uncommon\" data if there is any, otherwise nil"
+  pos := "type.go:319:16" })
 
 def decl90 : Decl :=
-  (.unsupported "not translated (goose config): Elem" "type.go:378:1")
+  (.func {
+  name := "Elem"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "Type" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Elem returns the element type for t if t is an array, channel, map, pointer, or slice, otherwise nil."
+  pos := "type.go:378:16" })
 
 def decl91 : Decl :=
-  (.unsupported "not translated (goose config): StructType" "type.go:400:1")
+  (.func {
+  name := "StructType"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "StructType" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "StructType returns t cast to a *StructType, or nil if its tag does not match."
+  pos := "type.go:400:16" })
 
 def decl92 : Decl :=
-  (.unsupported "not translated (goose config): MapType" "type.go:408:1")
+  (.func {
+  name := "MapType"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "MapType" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "MapType returns t cast to a *MapType, or nil if its tag does not match."
+  pos := "type.go:408:16" })
 
 def decl93 : Decl :=
-  (.unsupported "not translated (goose config): ArrayType" "type.go:416:1")
+  (.func {
+  name := "ArrayType"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "ArrayType" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ArrayType returns t cast to a *ArrayType, or nil if its tag does not match."
+  pos := "type.go:416:16" })
 
 def decl94 : Decl :=
-  (.unsupported "not translated (goose config): FuncType" "type.go:424:1")
+  (.func {
+  name := "FuncType"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "FuncType" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "FuncType returns t cast to a *FuncType, or nil if its tag does not match."
+  pos := "type.go:424:16" })
 
 def decl95 : Decl :=
-  (.unsupported "not translated (goose config): InterfaceType" "type.go:432:1")
+  (.func {
+  name := "InterfaceType"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "InterfaceType" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "InterfaceType returns t cast to a *InterfaceType, or nil if its tag does not match."
+  pos := "type.go:432:16" })
 
 def decl96 : Decl :=
-  (.unsupported "not translated (goose config): Size" "type.go:440:1")
+  (.func {
+  name := "Size"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Size returns the size of data with type t."
+  pos := "type.go:440:16" })
 
 def decl97 : Decl :=
-  (.unsupported "not translated (goose config): Align" "type.go:443:1")
+  (.func {
+  name := "Align"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Align returns the alignment of data with type t."
+  pos := "type.go:443:16" })
 
 def decl98 : Decl :=
-  (.unsupported "not translated (goose config): FieldAlign" "type.go:445:1")
+  (.func {
+  name := "FieldAlign"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:445:16" })
 
 def decl99 : Decl :=
-  (.unsupported "type declaration" "type.go:447:1")
+  (.types [{ name := "InterfaceType", isAlias := false, typeParams := [], defn := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "PkgPath" (.named "internal/abi" "Name" []) false ""), (.mk "Methods" (.slice (.named "internal/abi" "Imethod" [])) false "")] "struct{internal/abi.Type; PkgPath internal/abi.Name; Methods []internal/abi.Imethod}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Align", id := "Align", index := [0, 16], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Align" }, { name := "ArrayType", id := "ArrayType", index := [0, 12], sig := (.func [] false [(.pointer (.named "internal/abi" "ArrayType" []))]), recvPtr := true, recvName := "Type", origin := "Type.ArrayType" }, { name := "ChanDir", id := "ChanDir", index := [0, 7], sig := (.func [] false [(.named "internal/abi" "ChanDir" [])]), recvPtr := true, recvName := "Type", origin := "Type.ChanDir" }, { name := "Common", id := "Common", index := [0, 6], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Common" }, { name := "Elem", id := "Elem", index := [0, 9], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Elem" }, { name := "ExportedMethods", id := "ExportedMethods", index := [0, 18], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "Type", origin := "Type.ExportedMethods" }, { name := "FieldAlign", id := "FieldAlign", index := [0, 17], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.FieldAlign" }, { name := "FuncType", id := "FuncType", index := [0, 13], sig := (.func [] false [(.pointer (.named "internal/abi" "FuncType" []))]), recvPtr := true, recvName := "Type", origin := "Type.FuncType" }, { name := "GcSlice", id := "GcSlice", index := [0, 4], sig := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Type", origin := "Type.GcSlice" }, { name := "HasName", id := "HasName", index := [0, 1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.HasName" }, { name := "InterfaceType", id := "InterfaceType", index := [0, 14], sig := (.func [] false [(.pointer (.named "internal/abi" "InterfaceType" []))]), recvPtr := true, recvName := "Type", origin := "Type.InterfaceType" }, { name := "IsDirectIface", id := "IsDirectIface", index := [0, 3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.IsDirectIface" }, { name := "Key", id := "Key", index := [0, 20], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Key" }, { name := "Kind", id := "Kind", index := [0, 0], sig := (.func [] false [(.named "internal/abi" "Kind" [])]), recvPtr := true, recvName := "Type", origin := "Type.Kind" }, { name := "Len", id := "Len", index := [0, 5], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Len" }, { name := "MapType", id := "MapType", index := [0, 11], sig := (.func [] false [(.pointer (.named "internal/abi" "MapType" []))]), recvPtr := true, recvName := "Type", origin := "Type.MapType" }, { name := "NumMethod", id := "NumMethod", index := [0], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "InterfaceType", origin := "InterfaceType.NumMethod" }, { name := "Pointers", id := "Pointers", index := [0, 2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.Pointers" }, { name := "Size", id := "Size", index := [0, 15], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "Type", origin := "Type.Size" }, { name := "StructType", id := "StructType", index := [0, 10], sig := (.func [] false [(.pointer (.named "internal/abi" "StructType" []))]), recvPtr := true, recvName := "Type", origin := "Type.StructType" }, { name := "Uncommon", id := "Uncommon", index := [0, 8], sig := (.func [] false [(.pointer (.named "internal/abi" "UncommonType" []))]), recvPtr := true, recvName := "Type", origin := "Type.Uncommon" }], pos := "type.go:447:6" }])
 
 def decl100 : Decl :=
-  (.unsupported "not translated (goose config): ExportedMethods" "type.go:453:1")
+  (.func {
+  name := "ExportedMethods"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.named "internal/abi" "Method" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:453:16" })
 
 def decl101 : Decl :=
-  (.unsupported "not translated (goose config): NumMethod" "type.go:461:1")
+  (.func {
+  name := "NumMethod"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:461:16" })
 
 def decl102 : Decl :=
-  (.unsupported "not translated (goose config): NumMethod" "type.go:470:1")
+  (.func {
+  name := "NumMethod"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "InterfaceType" [])), typeName := "InterfaceType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "NumMethod returns the number of interface methods in the type's method set."
+  pos := "type.go:470:25" })
 
 def decl103 : Decl :=
-  (.unsupported "not translated (goose config): Key" "type.go:472:1")
+  (.func {
+  name := "Key"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "Type" [])), typeName := "Type" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "Type" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:472:16" })
 
 def decl104 : Decl :=
-  (.unsupported "type declaration" "type.go:479:1")
+  (.types [{ name := "SliceType", isAlias := false, typeParams := [], defn := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "Elem" (.pointer (.named "internal/abi" "Type" [])) false "")] "struct{internal/abi.Type; Elem *internal/abi.Type}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Align", id := "Align", index := [0, 16], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Align" }, { name := "ArrayType", id := "ArrayType", index := [0, 12], sig := (.func [] false [(.pointer (.named "internal/abi" "ArrayType" []))]), recvPtr := true, recvName := "Type", origin := "Type.ArrayType" }, { name := "ChanDir", id := "ChanDir", index := [0, 7], sig := (.func [] false [(.named "internal/abi" "ChanDir" [])]), recvPtr := true, recvName := "Type", origin := "Type.ChanDir" }, { name := "Common", id := "Common", index := [0, 6], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Common" }, { name := "ExportedMethods", id := "ExportedMethods", index := [0, 18], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "Type", origin := "Type.ExportedMethods" }, { name := "FieldAlign", id := "FieldAlign", index := [0, 17], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.FieldAlign" }, { name := "FuncType", id := "FuncType", index := [0, 13], sig := (.func [] false [(.pointer (.named "internal/abi" "FuncType" []))]), recvPtr := true, recvName := "Type", origin := "Type.FuncType" }, { name := "GcSlice", id := "GcSlice", index := [0, 4], sig := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Type", origin := "Type.GcSlice" }, { name := "HasName", id := "HasName", index := [0, 1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.HasName" }, { name := "InterfaceType", id := "InterfaceType", index := [0, 14], sig := (.func [] false [(.pointer (.named "internal/abi" "InterfaceType" []))]), recvPtr := true, recvName := "Type", origin := "Type.InterfaceType" }, { name := "IsDirectIface", id := "IsDirectIface", index := [0, 3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.IsDirectIface" }, { name := "Key", id := "Key", index := [0, 20], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Key" }, { name := "Kind", id := "Kind", index := [0, 0], sig := (.func [] false [(.named "internal/abi" "Kind" [])]), recvPtr := true, recvName := "Type", origin := "Type.Kind" }, { name := "Len", id := "Len", index := [0, 5], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Len" }, { name := "MapType", id := "MapType", index := [0, 11], sig := (.func [] false [(.pointer (.named "internal/abi" "MapType" []))]), recvPtr := true, recvName := "Type", origin := "Type.MapType" }, { name := "NumMethod", id := "NumMethod", index := [0, 19], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.NumMethod" }, { name := "Pointers", id := "Pointers", index := [0, 2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.Pointers" }, { name := "Size", id := "Size", index := [0, 15], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "Type", origin := "Type.Size" }, { name := "StructType", id := "StructType", index := [0, 10], sig := (.func [] false [(.pointer (.named "internal/abi" "StructType" []))]), recvPtr := true, recvName := "Type", origin := "Type.StructType" }, { name := "Uncommon", id := "Uncommon", index := [0, 8], sig := (.func [] false [(.pointer (.named "internal/abi" "UncommonType" []))]), recvPtr := true, recvName := "Type", origin := "Type.Uncommon" }], pos := "type.go:479:6" }])
 
 def decl105 : Decl :=
-  (.unsupported "type declaration" "type.go:495:1")
+  (.types [{ name := "FuncType", isAlias := false, typeParams := [], defn := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "InCount" (.basic .uint16) false ""), (.mk "OutCount" (.basic .uint16) false "")] "struct{internal/abi.Type; InCount uint16; OutCount uint16}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Align", id := "Align", index := [0, 16], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Align" }, { name := "ArrayType", id := "ArrayType", index := [0, 12], sig := (.func [] false [(.pointer (.named "internal/abi" "ArrayType" []))]), recvPtr := true, recvName := "Type", origin := "Type.ArrayType" }, { name := "ChanDir", id := "ChanDir", index := [0, 7], sig := (.func [] false [(.named "internal/abi" "ChanDir" [])]), recvPtr := true, recvName := "Type", origin := "Type.ChanDir" }, { name := "Common", id := "Common", index := [0, 6], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Common" }, { name := "Elem", id := "Elem", index := [0, 9], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Elem" }, { name := "ExportedMethods", id := "ExportedMethods", index := [0, 18], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "Type", origin := "Type.ExportedMethods" }, { name := "FieldAlign", id := "FieldAlign", index := [0, 17], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.FieldAlign" }, { name := "FuncType", id := "FuncType", index := [0, 13], sig := (.func [] false [(.pointer (.named "internal/abi" "FuncType" []))]), recvPtr := true, recvName := "Type", origin := "Type.FuncType" }, { name := "GcSlice", id := "GcSlice", index := [0, 4], sig := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Type", origin := "Type.GcSlice" }, { name := "HasName", id := "HasName", index := [0, 1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.HasName" }, { name := "In", id := "In", index := [0], sig := (.func [(.basic .int)] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "FuncType", origin := "FuncType.In" }, { name := "InSlice", id := "InSlice", index := [4], sig := (.func [] false [(.slice (.pointer (.named "internal/abi" "Type" [])))]), recvPtr := true, recvName := "FuncType", origin := "FuncType.InSlice" }, { name := "InterfaceType", id := "InterfaceType", index := [0, 14], sig := (.func [] false [(.pointer (.named "internal/abi" "InterfaceType" []))]), recvPtr := true, recvName := "Type", origin := "Type.InterfaceType" }, { name := "IsDirectIface", id := "IsDirectIface", index := [0, 3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.IsDirectIface" }, { name := "IsVariadic", id := "IsVariadic", index := [6], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "FuncType", origin := "FuncType.IsVariadic" }, { name := "Key", id := "Key", index := [0, 20], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Key" }, { name := "Kind", id := "Kind", index := [0, 0], sig := (.func [] false [(.named "internal/abi" "Kind" [])]), recvPtr := true, recvName := "Type", origin := "Type.Kind" }, { name := "Len", id := "Len", index := [0, 5], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Len" }, { name := "MapType", id := "MapType", index := [0, 11], sig := (.func [] false [(.pointer (.named "internal/abi" "MapType" []))]), recvPtr := true, recvName := "Type", origin := "Type.MapType" }, { name := "NumIn", id := "NumIn", index := [1], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "FuncType", origin := "FuncType.NumIn" }, { name := "NumMethod", id := "NumMethod", index := [0, 19], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.NumMethod" }, { name := "NumOut", id := "NumOut", index := [2], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "FuncType", origin := "FuncType.NumOut" }, { name := "Out", id := "Out", index := [3], sig := (.func [(.basic .int)] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "FuncType", origin := "FuncType.Out" }, { name := "OutSlice", id := "OutSlice", index := [5], sig := (.func [] false [(.slice (.pointer (.named "internal/abi" "Type" [])))]), recvPtr := true, recvName := "FuncType", origin := "FuncType.OutSlice" }, { name := "Pointers", id := "Pointers", index := [0, 2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.Pointers" }, { name := "Size", id := "Size", index := [0, 15], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "Type", origin := "Type.Size" }, { name := "StructType", id := "StructType", index := [0, 10], sig := (.func [] false [(.pointer (.named "internal/abi" "StructType" []))]), recvPtr := true, recvName := "Type", origin := "Type.StructType" }, { name := "Uncommon", id := "Uncommon", index := [0, 8], sig := (.func [] false [(.pointer (.named "internal/abi" "UncommonType" []))]), recvPtr := true, recvName := "Type", origin := "Type.Uncommon" }], pos := "type.go:495:6" }])
 
 def decl106 : Decl :=
-  (.unsupported "not translated (goose config): In" "type.go:501:1")
+  (.func {
+  name := "In"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "FuncType" [])), typeName := "FuncType" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "Type" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:501:20" })
 
 def decl107 : Decl :=
-  (.unsupported "not translated (goose config): NumIn" "type.go:505:1")
+  (.func {
+  name := "NumIn"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "FuncType" [])), typeName := "FuncType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:505:20" })
 
 def decl108 : Decl :=
-  (.unsupported "not translated (goose config): NumOut" "type.go:509:1")
+  (.func {
+  name := "NumOut"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "FuncType" [])), typeName := "FuncType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:509:20" })
 
 def decl109 : Decl :=
-  (.unsupported "not translated (goose config): Out" "type.go:513:1")
+  (.func {
+  name := "Out"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "FuncType" [])), typeName := "FuncType" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "internal/abi" "Type" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:513:20" })
 
 def decl110 : Decl :=
-  (.unsupported "not translated (goose config): InSlice" "type.go:517:1")
+  (.func {
+  name := "InSlice"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "FuncType" [])), typeName := "FuncType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.pointer (.named "internal/abi" "Type" []))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:517:20" })
 
 def decl111 : Decl :=
-  (.unsupported "not translated (goose config): OutSlice" "type.go:527:1")
+  (.func {
+  name := "OutSlice"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "FuncType" [])), typeName := "FuncType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.slice (.pointer (.named "internal/abi" "Type" []))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:527:20" })
 
 def decl112 : Decl :=
-  (.unsupported "not translated (goose config): IsVariadic" "type.go:539:1")
+  (.func {
+  name := "IsVariadic"
+  recv := (some { name := "t", ty := (.pointer (.named "internal/abi" "FuncType" [])), typeName := "FuncType" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:539:20" })
 
 def decl113 : Decl :=
-  (.unsupported "type declaration" "type.go:543:1")
+  (.types [{ name := "PtrType", isAlias := false, typeParams := [], defn := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "Elem" (.pointer (.named "internal/abi" "Type" [])) false "")] "struct{internal/abi.Type; Elem *internal/abi.Type}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Align", id := "Align", index := [0, 16], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Align" }, { name := "ArrayType", id := "ArrayType", index := [0, 12], sig := (.func [] false [(.pointer (.named "internal/abi" "ArrayType" []))]), recvPtr := true, recvName := "Type", origin := "Type.ArrayType" }, { name := "ChanDir", id := "ChanDir", index := [0, 7], sig := (.func [] false [(.named "internal/abi" "ChanDir" [])]), recvPtr := true, recvName := "Type", origin := "Type.ChanDir" }, { name := "Common", id := "Common", index := [0, 6], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Common" }, { name := "ExportedMethods", id := "ExportedMethods", index := [0, 18], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "Type", origin := "Type.ExportedMethods" }, { name := "FieldAlign", id := "FieldAlign", index := [0, 17], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.FieldAlign" }, { name := "FuncType", id := "FuncType", index := [0, 13], sig := (.func [] false [(.pointer (.named "internal/abi" "FuncType" []))]), recvPtr := true, recvName := "Type", origin := "Type.FuncType" }, { name := "GcSlice", id := "GcSlice", index := [0, 4], sig := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Type", origin := "Type.GcSlice" }, { name := "HasName", id := "HasName", index := [0, 1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.HasName" }, { name := "InterfaceType", id := "InterfaceType", index := [0, 14], sig := (.func [] false [(.pointer (.named "internal/abi" "InterfaceType" []))]), recvPtr := true, recvName := "Type", origin := "Type.InterfaceType" }, { name := "IsDirectIface", id := "IsDirectIface", index := [0, 3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.IsDirectIface" }, { name := "Key", id := "Key", index := [0, 20], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Key" }, { name := "Kind", id := "Kind", index := [0, 0], sig := (.func [] false [(.named "internal/abi" "Kind" [])]), recvPtr := true, recvName := "Type", origin := "Type.Kind" }, { name := "Len", id := "Len", index := [0, 5], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Len" }, { name := "MapType", id := "MapType", index := [0, 11], sig := (.func [] false [(.pointer (.named "internal/abi" "MapType" []))]), recvPtr := true, recvName := "Type", origin := "Type.MapType" }, { name := "NumMethod", id := "NumMethod", index := [0, 19], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.NumMethod" }, { name := "Pointers", id := "Pointers", index := [0, 2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.Pointers" }, { name := "Size", id := "Size", index := [0, 15], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "Type", origin := "Type.Size" }, { name := "StructType", id := "StructType", index := [0, 10], sig := (.func [] false [(.pointer (.named "internal/abi" "StructType" []))]), recvPtr := true, recvName := "Type", origin := "Type.StructType" }, { name := "Uncommon", id := "Uncommon", index := [0, 8], sig := (.func [] false [(.pointer (.named "internal/abi" "UncommonType" []))]), recvPtr := true, recvName := "Type", origin := "Type.Uncommon" }], pos := "type.go:543:6" }])
 
 def decl114 : Decl :=
-  (.unsupported "type declaration" "type.go:548:1")
+  (.types [{ name := "StructField", isAlias := false, typeParams := [], defn := (.struct [(.mk "Name" (.named "internal/abi" "Name" []) false ""), (.mk "Typ" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Offset" (.basic .uintptr) false "")] "struct{Name internal/abi.Name; Typ *internal/abi.Type; Offset uintptr}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Embedded", id := "Embedded", index := [0], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "StructField", origin := "StructField.Embedded" }], pos := "type.go:548:6" }])
 
 def decl115 : Decl :=
-  (.unsupported "not translated (goose config): Embedded" "type.go:554:1")
+  (.func {
+  name := "Embedded"
+  recv := (some { name := "f", ty := (.pointer (.named "internal/abi" "StructField" [])), typeName := "StructField" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:554:23" })
 
 def decl116 : Decl :=
-  (.unsupported "type declaration" "type.go:558:1")
+  (.types [{ name := "StructType", isAlias := false, typeParams := [], defn := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "PkgPath" (.named "internal/abi" "Name" []) false ""), (.mk "Fields" (.slice (.named "internal/abi" "StructField" [])) false "")] "struct{internal/abi.Type; PkgPath internal/abi.Name; Fields []internal/abi.StructField}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Align", id := "Align", index := [0, 16], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Align" }, { name := "ArrayType", id := "ArrayType", index := [0, 12], sig := (.func [] false [(.pointer (.named "internal/abi" "ArrayType" []))]), recvPtr := true, recvName := "Type", origin := "Type.ArrayType" }, { name := "ChanDir", id := "ChanDir", index := [0, 7], sig := (.func [] false [(.named "internal/abi" "ChanDir" [])]), recvPtr := true, recvName := "Type", origin := "Type.ChanDir" }, { name := "Common", id := "Common", index := [0, 6], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Common" }, { name := "Elem", id := "Elem", index := [0, 9], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Elem" }, { name := "ExportedMethods", id := "ExportedMethods", index := [0, 18], sig := (.func [] false [(.slice (.named "internal/abi" "Method" []))]), recvPtr := true, recvName := "Type", origin := "Type.ExportedMethods" }, { name := "FieldAlign", id := "FieldAlign", index := [0, 17], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.FieldAlign" }, { name := "FuncType", id := "FuncType", index := [0, 13], sig := (.func [] false [(.pointer (.named "internal/abi" "FuncType" []))]), recvPtr := true, recvName := "Type", origin := "Type.FuncType" }, { name := "GcSlice", id := "GcSlice", index := [0, 4], sig := (.func [(.basic .uintptr), (.basic .uintptr)] false [(.slice (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := true, recvName := "Type", origin := "Type.GcSlice" }, { name := "HasName", id := "HasName", index := [0, 1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.HasName" }, { name := "InterfaceType", id := "InterfaceType", index := [0, 14], sig := (.func [] false [(.pointer (.named "internal/abi" "InterfaceType" []))]), recvPtr := true, recvName := "Type", origin := "Type.InterfaceType" }, { name := "IsDirectIface", id := "IsDirectIface", index := [0, 3], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.IsDirectIface" }, { name := "Key", id := "Key", index := [0, 20], sig := (.func [] false [(.pointer (.named "internal/abi" "Type" []))]), recvPtr := true, recvName := "Type", origin := "Type.Key" }, { name := "Kind", id := "Kind", index := [0, 0], sig := (.func [] false [(.named "internal/abi" "Kind" [])]), recvPtr := true, recvName := "Type", origin := "Type.Kind" }, { name := "Len", id := "Len", index := [0, 5], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.Len" }, { name := "MapType", id := "MapType", index := [0, 11], sig := (.func [] false [(.pointer (.named "internal/abi" "MapType" []))]), recvPtr := true, recvName := "Type", origin := "Type.MapType" }, { name := "NumMethod", id := "NumMethod", index := [0, 19], sig := (.func [] false [(.basic .int)]), recvPtr := true, recvName := "Type", origin := "Type.NumMethod" }, { name := "Pointers", id := "Pointers", index := [0, 2], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Type", origin := "Type.Pointers" }, { name := "Size", id := "Size", index := [0, 15], sig := (.func [] false [(.basic .uintptr)]), recvPtr := true, recvName := "Type", origin := "Type.Size" }, { name := "StructType", id := "StructType", index := [0, 10], sig := (.func [] false [(.pointer (.named "internal/abi" "StructType" []))]), recvPtr := true, recvName := "Type", origin := "Type.StructType" }, { name := "Uncommon", id := "Uncommon", index := [0, 8], sig := (.func [] false [(.pointer (.named "internal/abi" "UncommonType" []))]), recvPtr := true, recvName := "Type", origin := "Type.Uncommon" }], pos := "type.go:558:6" }])
 
 def decl117 : Decl :=
-  (.unsupported "type declaration" "type.go:590:1")
+  (.types [{ name := "Name", isAlias := false, typeParams := [], defn := (.struct [(.mk "Bytes" (.pointer (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Bytes *byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [{ name := "Data", id := "Data", index := [1], sig := (.func [(.basic .int)] false [(.pointer (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Name", origin := "Name.Data" }, { name := "DataChecked", id := "DataChecked", index := [0], sig := (.func [(.basic .int), (.basic .string)] false [(.pointer (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Name", origin := "Name.DataChecked" }, { name := "HasTag", id := "HasTag", index := [3], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Name", origin := "Name.HasTag" }, { name := "IsBlank", id := "IsBlank", index := [6], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Name", origin := "Name.IsBlank" }, { name := "IsEmbedded", id := "IsEmbedded", index := [4], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Name", origin := "Name.IsEmbedded" }, { name := "IsExported", id := "IsExported", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Name", origin := "Name.IsExported" }, { name := "Name", id := "Name", index := [7], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Name", origin := "Name.Name" }, { name := "ReadVarint", id := "ReadVarint", index := [5], sig := (.func [(.basic .int)] false [(.basic .int), (.basic .int)]), recvPtr := false, recvName := "Name", origin := "Name.ReadVarint" }, { name := "Tag", id := "Tag", index := [8], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Name", origin := "Name.Tag" }], ptrMethodSet := [{ name := "Data", id := "Data", index := [1], sig := (.func [(.basic .int)] false [(.pointer (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Name", origin := "Name.Data" }, { name := "DataChecked", id := "DataChecked", index := [0], sig := (.func [(.basic .int), (.basic .string)] false [(.pointer (.alias "" "byte" [] (.basic .uint8)))]), recvPtr := false, recvName := "Name", origin := "Name.DataChecked" }, { name := "HasTag", id := "HasTag", index := [3], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Name", origin := "Name.HasTag" }, { name := "IsBlank", id := "IsBlank", index := [6], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Name", origin := "Name.IsBlank" }, { name := "IsEmbedded", id := "IsEmbedded", index := [4], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Name", origin := "Name.IsEmbedded" }, { name := "IsExported", id := "IsExported", index := [2], sig := (.func [] false [(.basic .bool)]), recvPtr := false, recvName := "Name", origin := "Name.IsExported" }, { name := "Name", id := "Name", index := [7], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Name", origin := "Name.Name" }, { name := "ReadVarint", id := "ReadVarint", index := [5], sig := (.func [(.basic .int)] false [(.basic .int), (.basic .int)]), recvPtr := false, recvName := "Name", origin := "Name.ReadVarint" }, { name := "Tag", id := "Tag", index := [8], sig := (.func [] false [(.basic .string)]), recvPtr := false, recvName := "Name", origin := "Name.Tag" }], pos := "type.go:590:6" }])
 
 def decl118 : Decl :=
-  (.unsupported "not translated (goose config): DataChecked" "type.go:596:1")
+  (.func {
+  name := "DataChecked"
+  recv := (some { name := "n", ty := (.named "internal/abi" "Name" []), typeName := "Name" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "off", ty := (.basic .int) }, { name := "whySafe", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "DataChecked does pointer arithmetic on n's Bytes, and that arithmetic is asserted to\nbe safe for the reason in whySafe (which can appear in a backtrace, etc.)"
+  pos := "type.go:596:15" })
 
 def decl119 : Decl :=
-  (.unsupported "not translated (goose config): Data" "type.go:602:1")
+  (.func {
+  name := "Data"
+  recv := (some { name := "n", ty := (.named "internal/abi" "Name" []), typeName := "Name" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "off", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.alias "" "byte" [] (.basic .uint8))) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Data does pointer arithmetic on n's Bytes, and that arithmetic is asserted to\nbe safe because the runtime made the call (other packages use DataChecked)"
+  pos := "type.go:602:15" })
 
 def decl120 : Decl :=
-  (.unsupported "not translated (goose config): IsExported" "type.go:607:1")
+  (.func {
+  name := "IsExported"
+  recv := (some { name := "n", ty := (.named "internal/abi" "Name" []), typeName := "Name" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsExported returns \"is n exported?\""
+  pos := "type.go:607:15" })
 
 def decl121 : Decl :=
-  (.unsupported "not translated (goose config): HasTag" "type.go:612:1")
+  (.func {
+  name := "HasTag"
+  recv := (some { name := "n", ty := (.named "internal/abi" "Name" []), typeName := "Name" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "HasTag returns true iff there is tag data following this name"
+  pos := "type.go:612:15" })
 
 def decl122 : Decl :=
-  (.unsupported "not translated (goose config): IsEmbedded" "type.go:617:1")
+  (.func {
+  name := "IsEmbedded"
+  recv := (some { name := "n", ty := (.named "internal/abi" "Name" []), typeName := "Name" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsEmbedded returns true iff n is embedded (an anonymous field)."
+  pos := "type.go:617:15" })
 
 def decl123 : Decl :=
-  (.unsupported "not translated (goose config): ReadVarint" "type.go:623:1")
+  (.func {
+  name := "ReadVarint"
+  recv := (some { name := "n", ty := (.named "internal/abi" "Name" []), typeName := "Name" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "off", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "ReadVarint parses a varint as encoded by encoding/binary.\nIt returns the number of encoded bytes and the encoded value."
+  pos := "type.go:623:15" })
 
 def decl124 : Decl :=
-  (.unsupported "not translated (goose config): IsBlank" "type.go:635:1")
+  (.func {
+  name := "IsBlank"
+  recv := (some { name := "n", ty := (.named "internal/abi" "Name" []), typeName := "Name" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "IsBlank indicates whether n is \"_\"."
+  pos := "type.go:635:15" })
 
 def decl125 : Decl :=
-  (.unsupported "not translated (goose config): writeVarint" "type.go:646:1")
+  (.func {
+  name := "writeVarint"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "n", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "writeVarint writes n to buf in varint form. Returns the\nnumber of bytes written. n must be nonnegative.\nWrites at most 10 bytes."
+  pos := "type.go:646:6" })
 
 def decl126 : Decl :=
-  (.unsupported "not translated (goose config): Name" "type.go:659:1")
+  (.func {
+  name := "Name"
+  recv := (some { name := "n", ty := (.named "internal/abi" "Name" []), typeName := "Name" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Name returns the name of n, or empty if it does not actually have a name."
+  pos := "type.go:659:15" })
 
 def decl127 : Decl :=
-  (.unsupported "not translated (goose config): Tag" "type.go:668:1")
+  (.func {
+  name := "Tag"
+  recv := (some { name := "n", ty := (.named "internal/abi" "Name" []), typeName := "Name" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Tag returns the tag string for n, or empty if there is none."
+  pos := "type.go:668:15" })
 
 def decl128 : Decl :=
-  (.unsupported "not translated (goose config): NewName" "type.go:677:1")
+  (.func {
+  name := "NewName"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .string) }, { name := "tag", ty := (.basic .string) }, { name := "exported", ty := (.basic .bool) }, { name := "embedded", ty := (.basic .bool) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "internal/abi" "Name" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "type.go:677:6" })
 
 def decl129 : Decl :=
-  (.unsupported "const declaration" "type.go:715:1")
+  (.consts [{ names := [{ name := "TraceArgsLimit", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (10)) } }], comment := "print no more than 10 args/components" }, { names := [{ name := "TraceArgsMaxDepth", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "no more than 5 layers of nesting" }, { names := [{ name := "TraceArgsMaxLen", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (171)) } }], comment := "" }])
 
 def decl130 : Decl :=
-  (.unsupported "const declaration" "type.go:739:1")
+  (.consts [{ names := [{ name := "TraceArgsEndSeq", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (255)) } }], comment := "" }, { names := [{ name := "TraceArgsStartAgg", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (254)) } }], comment := "" }, { names := [{ name := "TraceArgsEndAgg", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (253)) } }], comment := "" }, { names := [{ name := "TraceArgsDotdotdot", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (252)) } }], comment := "" }, { names := [{ name := "TraceArgsOffsetTooLarge", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (251)) } }], comment := "" }, { names := [{ name := "TraceArgsSpecial", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (240)) } }], comment := "above this are operators, below this are ordinary offsets" }])
 
 def decl131 : Decl :=
-  (.unsupported "const declaration" "type.go:777:1")
+  (.consts [{ names := [{ name := "MaxPtrmaskBytes", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2048)) } }], comment := "" }])
 
 def typeDecls : List TypeDecl := [
+  { pkg := "internal/abi", name := "IntArgRegBitmap", typeParams := [], underlying := (.array 2 (.basic .uint8)) },
+  { pkg := "internal/abi", name := "RegArgs", typeParams := [], underlying := (.struct [(.mk "Ints" (.array 9 (.basic .uintptr)) false ""), (.mk "Floats" (.array 15 (.basic .uint64)) false ""), (.mk "Ptrs" (.array 9 (.basic .unsafePointer)) false ""), (.mk "ReturnIsPtr" (.named "internal/abi" "IntArgRegBitmap" []) false "")] "struct{Ints [9]uintptr; Floats [15]uint64; Ptrs [9]unsafe.Pointer; ReturnIsPtr internal/abi.IntArgRegBitmap}") },
+  { pkg := "internal/abi", name := "BoundsErrorCode", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "internal/abi", name := "InterfaceType", typeParams := [], underlying := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "PkgPath" (.named "internal/abi" "Name" []) false ""), (.mk "Methods" (.slice (.named "internal/abi" "Imethod" [])) false "")] "struct{internal/abi.Type; PkgPath internal/abi.Name; Methods []internal/abi.Imethod}") },
+  { pkg := "internal/abi", name := "Type", typeParams := [], underlying := (.struct [(.mk "Size_" (.basic .uintptr) false ""), (.mk "PtrBytes" (.basic .uintptr) false ""), (.mk "Hash" (.basic .uint32) false ""), (.mk "TFlag" (.named "internal/abi" "TFlag" []) false ""), (.mk "Align_" (.basic .uint8) false ""), (.mk "FieldAlign_" (.basic .uint8) false ""), (.mk "Kind_" (.named "internal/abi" "Kind" []) false ""), (.mk "Equal" (.func [(.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]) false ""), (.mk "GCData" (.pointer (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Str" (.named "internal/abi" "NameOff" []) false ""), (.mk "PtrToThis" (.named "internal/abi" "TypeOff" []) false "")] "struct{Size_ uintptr; PtrBytes uintptr; Hash uint32; TFlag internal/abi.TFlag; Align_ uint8; FieldAlign_ uint8; Kind_ internal/abi.Kind; Equal func(unsafe.Pointer, unsafe.Pointer) bool; GCData *byte; Str internal/abi.NameOff; PtrToThis internal/abi.TypeOff}") },
+  { pkg := "internal/abi", name := "ITab", typeParams := [], underlying := (.struct [(.mk "Inter" (.pointer (.named "internal/abi" "InterfaceType" [])) false ""), (.mk "Type" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Hash" (.basic .uint32) false ""), (.mk "Fun" (.array 1 (.basic .uintptr)) false "")] "struct{Inter *internal/abi.InterfaceType; Type *internal/abi.Type; Hash uint32; Fun [1]uintptr}") },
+  { pkg := "internal/abi", name := "ArrayType", typeParams := [], underlying := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "Elem" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Slice" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Len" (.basic .uintptr) false "")] "struct{internal/abi.Type; Elem *internal/abi.Type; Slice *internal/abi.Type; Len uintptr}") },
+  { pkg := "internal/abi", name := "ChanDir", typeParams := [], underlying := (.basic .int) },
+  { pkg := "internal/abi", name := "Method", typeParams := [], underlying := (.struct [(.mk "Name" (.named "internal/abi" "NameOff" []) false ""), (.mk "Mtyp" (.named "internal/abi" "TypeOff" []) false ""), (.mk "Ifn" (.named "internal/abi" "TextOff" []) false ""), (.mk "Tfn" (.named "internal/abi" "TextOff" []) false "")] "struct{Name internal/abi.NameOff; Mtyp internal/abi.TypeOff; Ifn internal/abi.TextOff; Tfn internal/abi.TextOff}") },
+  { pkg := "internal/abi", name := "FuncType", typeParams := [], underlying := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "InCount" (.basic .uint16) false ""), (.mk "OutCount" (.basic .uint16) false "")] "struct{internal/abi.Type; InCount uint16; OutCount uint16}") },
+  { pkg := "internal/abi", name := "Kind", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "internal/abi", name := "MapType", typeParams := [], underlying := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "Key" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Elem" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Group" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Hasher" (.func [(.basic .unsafePointer), (.basic .uintptr)] false [(.basic .uintptr)]) false ""), (.mk "GroupSize" (.basic .uintptr) false ""), (.mk "SlotSize" (.basic .uintptr) false ""), (.mk "ElemOff" (.basic .uintptr) false ""), (.mk "Flags" (.basic .uint32) false "")] "struct{internal/abi.Type; Key *internal/abi.Type; Elem *internal/abi.Type; Group *internal/abi.Type; Hasher func(unsafe.Pointer, uintptr) uintptr; GroupSize uintptr; SlotSize uintptr; ElemOff uintptr; Flags uint32}") },
+  { pkg := "internal/abi", name := "StructType", typeParams := [], underlying := (.struct [(.mk "Type" (.named "internal/abi" "Type" []) true ""), (.mk "PkgPath" (.named "internal/abi" "Name" []) false ""), (.mk "Fields" (.slice (.named "internal/abi" "StructField" [])) false "")] "struct{internal/abi.Type; PkgPath internal/abi.Name; Fields []internal/abi.StructField}") },
+  { pkg := "internal/abi", name := "UncommonType", typeParams := [], underlying := (.struct [(.mk "PkgPath" (.named "internal/abi" "NameOff" []) false ""), (.mk "Mcount" (.basic .uint16) false ""), (.mk "Xcount" (.basic .uint16) false ""), (.mk "Moff" (.basic .uint32) false ""), (.mk "_" (.basic .uint32) false "")] "struct{PkgPath internal/abi.NameOff; Mcount uint16; Xcount uint16; Moff uint32; _ uint32}") },
+  { pkg := "internal/abi", name := "RF_State", typeParams := [], underlying := (.basic .int) },
+  { pkg := "internal/abi", name := "InterfaceSwitchCache", typeParams := [], underlying := (.struct [(.mk "Mask" (.basic .uintptr) false ""), (.mk "Entries" (.array 1 (.named "internal/abi" "InterfaceSwitchCacheEntry" [])) false "")] "struct{Mask uintptr; Entries [1]internal/abi.InterfaceSwitchCacheEntry}") },
+  { pkg := "internal/abi", name := "InterfaceSwitchCacheEntry", typeParams := [], underlying := (.struct [(.mk "Typ" (.basic .uintptr) false ""), (.mk "Case" (.basic .int) false ""), (.mk "Itab" (.basic .uintptr) false "")] "struct{Typ uintptr; Case int; Itab uintptr}") },
+  { pkg := "internal/goarch", name := "ArchFamilyType", typeParams := [], underlying := (.basic .int) },
+  { pkg := "internal/abi", name := "TypeAssertCache", typeParams := [], underlying := (.struct [(.mk "Mask" (.basic .uintptr) false ""), (.mk "Entries" (.array 1 (.named "internal/abi" "TypeAssertCacheEntry" [])) false "")] "struct{Mask uintptr; Entries [1]internal/abi.TypeAssertCacheEntry}") },
+  { pkg := "internal/abi", name := "TypeAssertCacheEntry", typeParams := [], underlying := (.struct [(.mk "Typ" (.basic .uintptr) false ""), (.mk "Itab" (.basic .uintptr) false "")] "struct{Typ uintptr; Itab uintptr}") },
+  { pkg := "internal/abi", name := "PCLnTabMagic", typeParams := [], underlying := (.basic .uint32) },
+  { pkg := "internal/abi", name := "FuncFlag", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "internal/abi", name := "FuncID", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "internal/abi", name := "TFlag", typeParams := [], underlying := (.basic .uint8) },
+  { pkg := "internal/abi", name := "NameOff", typeParams := [], underlying := (.basic .int32) },
+  { pkg := "internal/abi", name := "TypeOff", typeParams := [], underlying := (.basic .int32) },
+  { pkg := "internal/abi", name := "TextOff", typeParams := [], underlying := (.basic .int32) },
+  { pkg := "internal/abi", name := "Name", typeParams := [], underlying := (.struct [(.mk "Bytes" (.pointer (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Bytes *byte}") },
+  { pkg := "internal/abi", name := "Imethod", typeParams := [], underlying := (.struct [(.mk "Name" (.named "internal/abi" "NameOff" []) false ""), (.mk "Typ" (.named "internal/abi" "TypeOff" []) false "")] "struct{Name internal/abi.NameOff; Typ internal/abi.TypeOff}") },
+  { pkg := "internal/abi", name := "StructField", typeParams := [], underlying := (.struct [(.mk "Name" (.named "internal/abi" "Name" []) false ""), (.mk "Typ" (.pointer (.named "internal/abi" "Type" [])) false ""), (.mk "Offset" (.basic .uintptr) false "")] "struct{Name internal/abi.Name; Typ *internal/abi.Type; Offset uintptr}") },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "kindNames", ty := (.slice (.basic .string)), blankName := "_@type.go:150" }], rhs := (.compositeLit true [(.kv (.ident "Invalid" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (0))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (0)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 118, 97, 108, 105, 100]) })), (.kv (.ident "Bool" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (1))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (1)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [98, 111, 111, 108]) })), (.kv (.ident "Int" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (2))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (2)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 116]) })), (.kv (.ident "Int8" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (3))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (3)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 116, 56]) })), (.kv (.ident "Int16" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (4))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (4)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 116, 49, 54]) })), (.kv (.ident "Int32" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (5))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (5)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 116, 51, 50]) })), (.kv (.ident "Int64" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (6))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (6)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 116, 54, 52]) })), (.kv (.ident "Uint" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (7))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (7)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 105, 110, 116]) })), (.kv (.ident "Uint8" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (8))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (8)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 105, 110, 116, 56]) })), (.kv (.ident "Uint16" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (9))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (9)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 105, 110, 116, 49, 54]) })), (.kv (.ident "Uint32" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (10))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (10)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 105, 110, 116, 51, 50]) })), (.kv (.ident "Uint64" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (11))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (11)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 105, 110, 116, 54, 52]) })), (.kv (.ident "Uintptr" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (12))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (12)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 105, 110, 116, 112, 116, 114]) })), (.kv (.ident "Float32" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (13))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (13)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 108, 111, 97, 116, 51, 50]) })), (.kv (.ident "Float64" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (14))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (14)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 108, 111, 97, 116, 54, 52]) })), (.kv (.ident "Complex64" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (15))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (15)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 109, 112, 108, 101, 120, 54, 52]) })), (.kv (.ident "Complex128" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (16))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (16)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 111, 109, 112, 108, 101, 120, 49, 50, 56]) })), (.kv (.ident "Array" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (17))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (17)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [97, 114, 114, 97, 121]) })), (.kv (.ident "Chan" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (18))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (18)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [99, 104, 97, 110]) })), (.kv (.ident "Func" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (19))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (19)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [102, 117, 110, 99]) })), (.kv (.ident "Interface" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (20))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (20)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [105, 110, 116, 101, 114, 102, 97, 99, 101]) })), (.kv (.ident "Map" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (21))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (21)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [109, 97, 112]) })), (.kv (.ident "Pointer" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (22))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (22)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [112, 116, 114]) })), (.kv (.ident "Slice" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (23))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (23)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 108, 105, 99, 101]) })), (.kv (.ident "String" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (24))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (24)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 114, 105, 110, 103]) })), (.kv (.ident "Struct" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (25))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (25)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 116, 114, 117, 99, 116]) })), (.kv (.ident "UnsafePointer" (.const "internal/abi" (.named "internal/abi" "Kind" []) (.int (26))) { ty := (.named "internal/abi" "Kind" []), mode := .constant, val := some (.int (26)) }) (.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [117, 110, 115, 97, 102, 101, 46, 80, 111, 105, 110, 116, 101, 114]) }))] { ty := (.slice (.basic .string)), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["!*", "Type", "TFlag", "Kind", "NameOff", "TypeOff", "kindNames"], imports := ["!*"], trusted := [], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "internal/abi"
@@ -418,5 +1281,8 @@ def pkg : Package where
   imports := [{ path := "internal/goarch", name := "goarch" }, { path := "unsafe", name := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103, decl104, decl105, decl106, decl107, decl108, decl109, decl110, decl111, decl112, decl113, decl114, decl115, decl116, decl117, decl118, decl119, decl120, decl121, decl122, decl123, decl124, decl125, decl126, decl127, decl128, decl129, decl130, decl131]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.internal.abi

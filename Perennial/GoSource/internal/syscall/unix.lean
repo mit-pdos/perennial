@@ -14,160 +14,589 @@ namespace Perennial.GoSource.internal.syscall.unix
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "not translated (goose config): Unlinkat" "at.go:14:1")
+  (.func {
+  name := "Unlinkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "at.go:14:6" })
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): Openat" "at.go:28:1")
+  (.func {
+  name := "Openat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "flags", ty := (.basic .int) }, { name := "perm", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "at.go:28:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): Readlinkat" "at.go:42:1")
+  (.func {
+  name := "Readlinkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "buf", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "at.go:42:6" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): Mkdirat" "at.go:66:1")
+  (.func {
+  name := "Mkdirat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "at.go:66:6" })
 
 def decl4 : Decl :=
-  (.unsupported "not translated (goose config): Fchownat" "at.go:83:1")
+  (.func {
+  name := "Fchownat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "uid", ty := (.basic .int) }, { name := "gid", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "at.go:83:6" })
 
 def decl5 : Decl :=
-  (.unsupported "not translated (goose config): Renameat" "at.go:101:1")
+  (.func {
+  name := "Renameat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "olddirfd", ty := (.basic .int) }, { name := "oldpath", ty := (.basic .string) }, { name := "newdirfd", ty := (.basic .int) }, { name := "newpath", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "at.go:101:6" })
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): Linkat" "at.go:123:1")
+  (.func {
+  name := "Linkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "olddirfd", ty := (.basic .int) }, { name := "oldpath", ty := (.basic .string) }, { name := "newdirfd", ty := (.basic .int) }, { name := "newpath", ty := (.basic .string) }, { name := "flag", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "at.go:123:6" })
 
 def decl7 : Decl :=
-  (.unsupported "not translated (goose config): Symlinkat" "at.go:145:1")
+  (.func {
+  name := "Symlinkat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "oldpath", ty := (.basic .string) }, { name := "newdirfd", ty := (.basic .int) }, { name := "newpath", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "at.go:145:6" })
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): Fstatat" "at_fstatat.go:14:1")
+  (.func {
+  name := "Fstatat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "stat", ty := (.pointer (.named "syscall" "Stat_t" [])) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "at_fstatat.go:14:6" })
 
 def decl9 : Decl :=
-  (.unsupported "const declaration" "at_sysnum_linux.go:9:1")
+  (.consts [{ names := [{ name := "unlinkatTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (263)) } }], comment := "" }, { names := [{ name := "openatTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (257)) } }], comment := "" }, { names := [{ name := "readlinkatTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (267)) } }], comment := "" }, { names := [{ name := "mkdiratTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (258)) } }], comment := "" }, { names := [{ name := "fchownatTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (260)) } }], comment := "" }, { names := [{ name := "linkatTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (265)) } }], comment := "" }, { names := [{ name := "symlinkatTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (266)) } }], comment := "" }])
 
 def decl10 : Decl :=
-  (.unsupported "const declaration" "at_sysnum_linux.go:19:1")
+  (.consts [{ names := [{ name := "AT_EACCESS", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "AT_FDCWD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (-100)) } }], comment := "" }, { names := [{ name := "AT_REMOVEDIR", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (512)) } }], comment := "" }, { names := [{ name := "AT_SYMLINK_NOFOLLOW", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (256)) } }], comment := "" }, { names := [{ name := "UTIME_OMIT", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741822)) } }], comment := "" }, { names := [{ name := "O_PATH", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2097152)) } }], comment := "" }])
 
 def decl11 : Decl :=
-  (.unsupported "const declaration" "at_sysnum_newfstatat_linux.go:11:1")
+  (.consts [{ names := [{ name := "fstatatTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (262)) } }], comment := "" }])
 
 def decl12 : Decl :=
-  (.unsupported "const declaration" "constants.go:9:1")
+  (.consts [{ names := [{ name := "R_OK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "W_OK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "X_OK", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "NoFollowErrno", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (40)) } }], comment := "" }])
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): CopyFileRange" "copy_file_range_unix.go:14:1")
+  (.func {
+  name := "CopyFileRange"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "rfd", ty := (.basic .int) }, { name := "roff", ty := (.pointer (.basic .int64)) }, { name := "wfd", ty := (.basic .int) }, { name := "woff", ty := (.pointer (.basic .int64)) }, { name := "len", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "copy_file_range_unix.go:14:6" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): Eaccess" "eaccess.go:14:1")
+  (.func {
+  name := "Eaccess"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "eaccess.go:14:6" })
 
 def decl15 : Decl :=
-  (.unsupported "var declaration" "faccessat_syscall.go:11:1")
+  (.vars [{ names := [{ name := "faccessat", ty := (.func [(.basic .int), (.basic .string), (.basic .uint32), (.basic .int)] false [(.named "" "error" [])]), blankName := "_@faccessat_syscall.go:11" }], hasValues := true, source := "var faccessat = syscall.Faccessat", declaresTypes := false }])
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): Fchmodat" "fchmodat_linux.go:14:1")
+  (.func {
+  name := "Fchmodat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "mode", ty := (.basic .uint32) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fchmodat_linux.go:14:6" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): fcntl" "fcntl_unix.go:17:1")
+  (.func {
+  name := "fcntl"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int32) }, { name := "cmd", ty := (.basic .int32) }, { name := "arg", ty := (.basic .int32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int32) }, { name := "_", ty := (.basic .int32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "Implemented in the runtime package."
+  pos := "fcntl_unix.go:17:6" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): Fcntl" "fcntl_unix.go:19:1")
+  (.func {
+  name := "Fcntl"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "cmd", ty := (.basic .int) }, { name := "arg", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "fcntl_unix.go:19:6" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): vgetrandom" "getrandom.go:17:1")
+  (.func {
+  name := "vgetrandom"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "ret", ty := (.basic .int) }, { name := "supported", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "getrandom.go:17:6" })
 
 def decl20 : Decl :=
-  (.unsupported "var declaration" "getrandom.go:19:1")
+  (.vars [{ names := [{ name := "getrandomUnsupported", ty := (.named "sync/atomic" "Bool" []), blankName := "_@getrandom.go:19" }], hasValues := false, source := "var getrandomUnsupported atomic.Bool", declaresTypes := false }])
 
 def decl21 : Decl :=
-  (.unsupported "type declaration" "getrandom.go:22:1")
+  (.types [{ name := "GetRandomFlag", isAlias := false, typeParams := [], defn := (.basic .uintptr), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "getrandom.go:22:6" }])
 
 def decl22 : Decl :=
-  (.unsupported "not translated (goose config): GetRandom" "getrandom.go:25:1")
+  (.func {
+  name := "GetRandom"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.named "internal/syscall/unix" "GetRandomFlag" []) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "GetRandom calls the getrandom system call."
+  pos := "getrandom.go:25:6" })
 
 def decl23 : Decl :=
-  (.unsupported "const declaration" "getrandom_linux.go:7:1")
+  (.consts [{ names := [{ name := "GRND_NONBLOCK", info := { ty := (.named "internal/syscall/unix" "GetRandomFlag" []), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "GRND_RANDOM", info := { ty := (.named "internal/syscall/unix" "GetRandomFlag" []), mode := .constant, val := some (.int (2)) } }], comment := "" }])
 
 def decl24 : Decl :=
-  (.unsupported "not translated (goose config): KernelVersionGE" "kernel_version_ge.go:9:1")
+  (.func {
+  name := "KernelVersionGE"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.basic .int) }, { name := "y", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "KernelVersionGE checks if the running kernel version\nis greater than or equal to the provided version."
+  pos := "kernel_version_ge.go:9:6" })
 
 def decl25 : Decl :=
-  (.unsupported "not translated (goose config): KernelVersion" "kernel_version_linux.go:14:1")
+  (.func {
+  name := "KernelVersion"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "major", ty := (.basic .int) }, { name := "minor", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "KernelVersion returns major and minor kernel version numbers\nparsed from the syscall.Uname's Release field, or (0, 0) if\nthe version can't be obtained or parsed."
+  pos := "kernel_version_linux.go:14:6" })
 
 def decl26 : Decl :=
-  (.unsupported "not translated (goose config): RecvfromInet4" "net.go:16:1")
+  (.func {
+  name := "RecvfromInet4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "from", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "net.go:16:6" })
 
 def decl27 : Decl :=
-  (.unsupported "not translated (goose config): RecvfromInet6" "net.go:20:1")
+  (.func {
+  name := "RecvfromInet6"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "from", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "net.go:20:6" })
 
 def decl28 : Decl :=
-  (.unsupported "not translated (goose config): SendtoInet4" "net.go:24:1")
+  (.func {
+  name := "SendtoInet4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "to", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "net.go:24:6" })
 
 def decl29 : Decl :=
-  (.unsupported "not translated (goose config): SendtoInet6" "net.go:28:1")
+  (.func {
+  name := "SendtoInet6"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "to", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "net.go:28:6" })
 
 def decl30 : Decl :=
-  (.unsupported "not translated (goose config): SendmsgNInet4" "net.go:32:1")
+  (.func {
+  name := "SendmsgNInet4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "to", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "net.go:32:6" })
 
 def decl31 : Decl :=
-  (.unsupported "not translated (goose config): SendmsgNInet6" "net.go:36:1")
+  (.func {
+  name := "SendmsgNInet6"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "to", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "net.go:36:6" })
 
 def decl32 : Decl :=
-  (.unsupported "not translated (goose config): RecvmsgInet4" "net.go:40:1")
+  (.func {
+  name := "RecvmsgInet4"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "from", ty := (.pointer (.named "syscall" "SockaddrInet4" [])) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "oobn", ty := (.basic .int) }, { name := "recvflags", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "net.go:40:6" })
 
 def decl33 : Decl :=
-  (.unsupported "not translated (goose config): RecvmsgInet6" "net.go:44:1")
+  (.func {
+  name := "RecvmsgInet6"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "p", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "oob", ty := (.slice (.alias "" "byte" [] (.basic .uint8))) }, { name := "flags", ty := (.basic .int) }, { name := "from", ty := (.pointer (.named "syscall" "SockaddrInet6" [])) }]
+  variadic := false
+  results := [{ name := "n", ty := (.basic .int) }, { name := "oobn", ty := (.basic .int) }, { name := "recvflags", ty := (.basic .int) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "net.go:44:6" })
 
 def decl34 : Decl :=
-  (.unsupported "const declaration" "nofollow_posix.go:22:1")
+  (.consts [{ names := [{ name := "noFollowErrno", info := { ty := (.named "syscall" "Errno" []), mode := .constant, val := some (.int (40)) } }], comment := "" }])
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): IsNonblock" "nonblocking_unix.go:11:1")
+  (.func {
+  name := "IsNonblock"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "nonblocking", ty := (.basic .bool) }, { name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nonblocking_unix.go:11:6" })
 
 def decl36 : Decl :=
-  (.unsupported "not translated (goose config): HasNonblockFlag" "nonblocking_unix.go:19:1")
+  (.func {
+  name := "HasNonblockFlag"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "flag", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "nonblocking_unix.go:19:6" })
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): PidFDSendSignal" "pidfd_linux.go:9:1")
+  (.func {
+  name := "PidFDSendSignal"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pidfd", ty := (.basic .uintptr) }, { name := "s", ty := (.named "syscall" "Signal" []) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "pidfd_linux.go:9:6" })
 
 def decl38 : Decl :=
-  (.unsupported "not translated (goose config): PidFDOpen" "pidfd_linux.go:17:1")
+  (.func {
+  name := "PidFDOpen"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }, { name := "flags", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }, { name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "pidfd_linux.go:17:6" })
 
 def decl39 : Decl :=
-  (.unsupported "const declaration" "renameat_sysnum_linux.go:11:1")
+  (.consts [{ names := [{ name := "renameatTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (264)) } }], comment := "" }])
 
 def decl40 : Decl :=
-  (.unsupported "const declaration" "siginfo_linux.go:11:1")
+  (.consts [{ names := [{ name := "is64bit", info := { ty := (.basic .uint), mode := .constant, val := some (.int (1)) } }], comment := "0 for 32-bit hosts, 1 for 64-bit ones." }])
 
 def decl41 : Decl :=
-  (.unsupported "type declaration" "siginfo_linux.go:18:1")
+  (.types [{ name := "SiginfoChild", isAlias := false, typeParams := [], defn := (.struct [(.mk "Signo" (.basic .int32) false ""), (.mk "siErrnoCode" (.named "internal/syscall/unix" "siErrnoCode" []) true ""), (.mk "_" (.array 1 (.basic .int32)) false ""), (.mk "Pid" (.basic .int32) false ""), (.mk "Uid" (.basic .uint32) false ""), (.mk "Status" (.basic .int32) false ""), (.mk "_" (.array 100 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Signo int32; internal/syscall/unix.siErrnoCode; _ [1]int32; Pid int32; Uid uint32; Status int32; _ [100]byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "WaitStatus", id := "WaitStatus", index := [0], sig := (.func [] false [(.named "syscall" "WaitStatus" [])]), recvPtr := true, recvName := "SiginfoChild", origin := "SiginfoChild.WaitStatus" }], pos := "siginfo_linux.go:18:6" }])
 
 def decl42 : Decl :=
-  (.unsupported "const declaration" "siginfo_linux.go:33:1")
+  (.consts [{ names := [{ name := "_CLD_EXITED", info := { ty := (.basic .int32), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "_CLD_KILLED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2)) } }], comment := "" }, { names := [{ name := "_CLD_DUMPED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }, { names := [{ name := "_CLD_TRAPPED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (4)) } }], comment := "" }, { names := [{ name := "_CLD_STOPPED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (5)) } }], comment := "" }, { names := [{ name := "_CLD_CONTINUED", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (6)) } }], comment := "" }, { names := [{ name := "core", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (128)) } }], comment := "" }, { names := [{ name := "stopped", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (127)) } }], comment := "" }, { names := [{ name := "continued", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (65535)) } }], comment := "" }])
 
 def decl43 : Decl :=
-  (.unsupported "not translated (goose config): WaitStatus" "siginfo_linux.go:50:1")
+  (.func {
+  name := "WaitStatus"
+  recv := (some { name := "s", ty := (.pointer (.named "internal/syscall/unix" "SiginfoChild" [])), typeName := "SiginfoChild" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "ws", ty := (.named "syscall" "WaitStatus" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "WaitStatus converts SiginfoChild, as filled in by the waitid syscall,\nto syscall.WaitStatus."
+  pos := "siginfo_linux.go:50:24" })
 
 def decl44 : Decl :=
-  (.unsupported "type declaration" "siginfo_linux_other.go:9:1")
+  (.types [{ name := "siErrnoCode", isAlias := false, typeParams := [], defn := (.struct [(.mk "Errno" (.basic .int32) false ""), (.mk "Code" (.basic .int32) false "")] "struct{Errno int32; Code int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "siginfo_linux_other.go:9:6" }])
 
 def decl45 : Decl :=
-  (.unsupported "var declaration" "syscall.go:8:1")
+  (.vars [{ names := [{ name := "_zero", ty := (.basic .uintptr), blankName := "_@syscall.go:8" }], hasValues := false, source := "var _zero uintptr", declaresTypes := false }])
 
 def decl46 : Decl :=
-  (.unsupported "const declaration" "sysnum_linux_amd64.go:7:1")
+  (.consts [{ names := [{ name := "getrandomTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (318)) } }], comment := "" }, { names := [{ name := "copyFileRangeTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (326)) } }], comment := "" }, { names := [{ name := "pidfdSendSignalTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (424)) } }], comment := "" }, { names := [{ name := "pidfdOpenTrap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (434)) } }], comment := "" }, { names := [{ name := "openat2Trap", info := { ty := (.basic .uintptr), mode := .constant, val := some (.int (437)) } }], comment := "" }])
 
 def decl47 : Decl :=
-  (.unsupported "not translated (goose config): Tcsetpgrp" "tcsetpgrp_linux.go:15:1")
+  (.func {
+  name := "Tcsetpgrp"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "fd", ty := (.basic .int) }, { name := "pgid", ty := (.basic .int32) }]
+  variadic := false
+  results := [{ name := "err", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "tcsetpgrp_linux.go:15:6" })
 
 def decl48 : Decl :=
-  (.unsupported "not translated (goose config): Utimensat" "utimes.go:15:1")
+  (.func {
+  name := "Utimensat"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "dirfd", ty := (.basic .int) }, { name := "path", ty := (.basic .string) }, { name := "times", ty := (.pointer (.array 2 (.named "syscall" "Timespec" []))) }, { name := "flag", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "utimes.go:15:6" })
 
 def decl49 : Decl :=
-  (.unsupported "const declaration" "waitid_linux.go:12:1")
+  (.consts [{ names := [{ name := "P_PID", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) } }], comment := "" }, { names := [{ name := "P_PIDFD", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (3)) } }], comment := "" }])
 
 def decl50 : Decl :=
-  (.unsupported "not translated (goose config): Waitid" "waitid_linux.go:17:1")
+  (.func {
+  name := "Waitid"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "idType", ty := (.basic .int) }, { name := "id", ty := (.basic .int) }, { name := "info", ty := (.pointer (.named "internal/syscall/unix" "SiginfoChild" [])) }, { name := "options", ty := (.basic .int) }, { name := "rusage", ty := (.pointer (.named "syscall" "Rusage" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.named "" "error" []) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "waitid_linux.go:17:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "syscall", name := "Stat_t", typeParams := [], underlying := (.struct [(.mk "Dev" (.basic .uint64) false ""), (.mk "Ino" (.basic .uint64) false ""), (.mk "Nlink" (.basic .uint64) false ""), (.mk "Mode" (.basic .uint32) false ""), (.mk "Uid" (.basic .uint32) false ""), (.mk "Gid" (.basic .uint32) false ""), (.mk "X__pad0" (.basic .int32) false ""), (.mk "Rdev" (.basic .uint64) false ""), (.mk "Size" (.basic .int64) false ""), (.mk "Blksize" (.basic .int64) false ""), (.mk "Blocks" (.basic .int64) false ""), (.mk "Atim" (.named "syscall" "Timespec" []) false ""), (.mk "Mtim" (.named "syscall" "Timespec" []) false ""), (.mk "Ctim" (.named "syscall" "Timespec" []) false ""), (.mk "X__unused" (.array 3 (.basic .int64)) false "")] "struct{Dev uint64; Ino uint64; Nlink uint64; Mode uint32; Uid uint32; Gid uint32; X__pad0 int32; Rdev uint64; Size int64; Blksize int64; Blocks int64; Atim syscall.Timespec; Mtim syscall.Timespec; Ctim syscall.Timespec; X__unused [3]int64}") },
+  { pkg := "syscall", name := "Errno", typeParams := [], underlying := (.basic .uintptr) },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "internal/syscall/unix", name := "GetRandomFlag", typeParams := [], underlying := (.basic .uintptr) },
+  { pkg := "syscall", name := "SockaddrInet4", typeParams := [], underlying := (.struct [(.mk "Port" (.basic .int) false ""), (.mk "Addr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "raw" (.named "syscall" "RawSockaddrInet4" []) false "")] "struct{Port int; Addr [4]byte; raw syscall.RawSockaddrInet4}") },
+  { pkg := "syscall", name := "SockaddrInet6", typeParams := [], underlying := (.struct [(.mk "Port" (.basic .int) false ""), (.mk "ZoneId" (.basic .uint32) false ""), (.mk "Addr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "raw" (.named "syscall" "RawSockaddrInet6" []) false "")] "struct{Port int; ZoneId uint32; Addr [16]byte; raw syscall.RawSockaddrInet6}") },
+  { pkg := "syscall", name := "Signal", typeParams := [], underlying := (.basic .int) },
+  { pkg := "syscall", name := "WaitStatus", typeParams := [], underlying := (.basic .uint32) },
+  { pkg := "internal/syscall/unix", name := "siErrnoCode", typeParams := [], underlying := (.struct [(.mk "Errno" (.basic .int32) false ""), (.mk "Code" (.basic .int32) false "")] "struct{Errno int32; Code int32}") },
+  { pkg := "internal/syscall/unix", name := "SiginfoChild", typeParams := [], underlying := (.struct [(.mk "Signo" (.basic .int32) false ""), (.mk "siErrnoCode" (.named "internal/syscall/unix" "siErrnoCode" []) true ""), (.mk "_" (.array 1 (.basic .int32)) false ""), (.mk "Pid" (.basic .int32) false ""), (.mk "Uid" (.basic .uint32) false ""), (.mk "Status" (.basic .int32) false ""), (.mk "_" (.array 100 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{Signo int32; internal/syscall/unix.siErrnoCode; _ [1]int32; Pid int32; Uid uint32; Status int32; _ [100]byte}") },
+  { pkg := "syscall", name := "Timespec", typeParams := [], underlying := (.struct [(.mk "Sec" (.basic .int64) false ""), (.mk "Nsec" (.basic .int64) false "")] "struct{Sec int64; Nsec int64}") },
+  { pkg := "syscall", name := "Rusage", typeParams := [], underlying := (.struct [(.mk "Utime" (.named "syscall" "Timeval" []) false ""), (.mk "Stime" (.named "syscall" "Timeval" []) false ""), (.mk "Maxrss" (.basic .int64) false ""), (.mk "Ixrss" (.basic .int64) false ""), (.mk "Idrss" (.basic .int64) false ""), (.mk "Isrss" (.basic .int64) false ""), (.mk "Minflt" (.basic .int64) false ""), (.mk "Majflt" (.basic .int64) false ""), (.mk "Nswap" (.basic .int64) false ""), (.mk "Inblock" (.basic .int64) false ""), (.mk "Oublock" (.basic .int64) false ""), (.mk "Msgsnd" (.basic .int64) false ""), (.mk "Msgrcv" (.basic .int64) false ""), (.mk "Nsignals" (.basic .int64) false ""), (.mk "Nvcsw" (.basic .int64) false ""), (.mk "Nivcsw" (.basic .int64) false "")] "struct{Utime syscall.Timeval; Stime syscall.Timeval; Maxrss int64; Ixrss int64; Idrss int64; Isrss int64; Minflt int64; Majflt int64; Nswap int64; Inblock int64; Oublock int64; Msgsnd int64; Msgrcv int64; Nsignals int64; Nvcsw int64; Nivcsw int64}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "syscall", name := "RawSockaddrInet4", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Port" (.basic .uint16) false ""), (.mk "Addr" (.array 4 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Zero" (.array 8 (.basic .uint8)) false "")] "struct{Family uint16; Port uint16; Addr [4]byte; Zero [8]uint8}") },
+  { pkg := "syscall", name := "RawSockaddrInet6", typeParams := [], underlying := (.struct [(.mk "Family" (.basic .uint16) false ""), (.mk "Port" (.basic .uint16) false ""), (.mk "Flowinfo" (.basic .uint32) false ""), (.mk "Addr" (.array 16 (.alias "" "byte" [] (.basic .uint8))) false ""), (.mk "Scope_id" (.basic .uint32) false "")] "struct{Family uint16; Port uint16; Flowinfo uint32; Addr [16]byte; Scope_id uint32}") },
+  { pkg := "syscall", name := "Timeval", typeParams := [], underlying := (.struct [(.mk "Sec" (.basic .int64) false ""), (.mk "Usec" (.basic .int64) false "")] "struct{Sec int64; Usec int64}") }]
+
+def initOrder : List Initializer := [{ lhs := [{ name := "faccessat", ty := (.func [(.basic .int), (.basic .string), (.basic .uint32), (.basic .int)] false [(.named "" "error" [])]), blankName := "_@faccessat_syscall.go:11" }], rhs := (.selector (.ident "syscall" (.pkgName "syscall") { ty := (.unsupported "invalid type"), mode := .novalue }) "Faccessat" (.func "syscall" []) { ty := (.func [(.basic .int), (.basic .string), (.basic .uint32), (.basic .int)] false [(.named "" "error" [])]), mode := .value }) }]
+
+def config : Config :=
+  { translate := ["!*", "faccessat", "_"], imports := ["!*", "syscall"], trusted := [], skip := [], extraTranslated := ["GetRandomFlag", "SiginfoChild", "siErrnoCode"], bootstrap := none }
 
 def pkg : Package where
   path := "internal/syscall/unix"
@@ -175,5 +604,8 @@ def pkg : Package where
   imports := [{ path := "syscall", name := "syscall" }, { path := "unsafe", name := "unsafe" }, { path := "runtime", name := "runtime" }, { path := "internal/strconv", name := "strconv" }, { path := "sync/atomic", name := "atomic" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.internal.syscall.unix

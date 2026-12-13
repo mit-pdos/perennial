@@ -14,7 +14,7 @@ namespace Perennial.GoSource.sync
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "cond.go:37:1")
+  (.types [{ name := "Cond", isAlias := false, typeParams := [], defn := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "L" (.named "sync" "Locker" []) false ""), (.mk "notify" (.named "sync" "notifyList" []) false ""), (.mk "checker" (.named "sync" "copyChecker" []) false "")] "struct{noCopy sync.noCopy; L sync.Locker; notify sync.notifyList; checker sync.copyChecker}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Broadcast", id := "Broadcast", index := [2], sig := (.func [] false []), recvPtr := true, recvName := "Cond", origin := "Cond.Broadcast" }, { name := "Signal", id := "Signal", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "Cond", origin := "Cond.Signal" }, { name := "Wait", id := "Wait", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "Cond", origin := "Cond.Wait" }], pos := "cond.go:37:6" }])
 
 def decl1 : Decl :=
   (.func {
@@ -27,7 +27,10 @@ def decl1 : Decl :=
   results := [{ name := "_", ty := (.pointer (.named "sync" "Cond" [])) }]
   body := (some [
 (.ret [(.unary .addr (.compositeLit true [(.kv (.ident "L" .field { ty := (.named "sync" "Locker" []), mode := .novalue }) (.ident "l" (.localVar false 0) { ty := (.named "sync" "Locker" []), mode := .variable }))] { ty := (.named "sync" "Cond" []), mode := .value }) { ty := (.pointer (.named "sync" "Cond" [])), mode := .value })])])
-  pos := "cond.go:48:1" })
+  localTypes := []
+  hasBody := true
+  doc := "NewCond returns a new Cond with Locker l."
+  pos := "cond.go:48:6" })
 
 def decl2 : Decl :=
   (.func {
@@ -44,7 +47,10 @@ def decl2 : Decl :=
 (.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 1) { ty := (.pointer (.named "sync" "Cond" [])), mode := .variable }) "L" { kind := .fieldVal, recv := (.pointer (.named "sync" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Locker" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Locker" []), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Locker" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.ident "runtime_notifyListWait" (.func "sync" []) { ty := (.func [(.pointer (.named "sync" "notifyList" [])), (.basic .uint32)] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "c" (.localVar false 1) { ty := (.pointer (.named "sync" "Cond" [])), mode := .variable }) "notify" { kind := .fieldVal, recv := (.pointer (.named "sync" "Cond" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "notifyList" []), mode := .variable }) { ty := (.pointer (.named "sync" "notifyList" [])), mode := .value }), (.ident "t" (.localVar false 2) { ty := (.basic .uint32), mode := .variable })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 1) { ty := (.pointer (.named "sync" "Cond" [])), mode := .variable }) "L" { kind := .fieldVal, recv := (.pointer (.named "sync" "Cond" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Locker" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Locker" []), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "Locker" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "cond.go:67:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Wait atomically unlocks c.L and suspends execution\nof the calling goroutine. After later resuming execution,\nWait locks c.L before returning. Unlike in other systems,\nWait cannot return unless awoken by [Cond.Broadcast] or [Cond.Signal].\n\nBecause c.L is not locked while Wait is waiting, the caller\ntypically cannot assume that the condition is true when\nWait returns. Instead, the caller should Wait in a loop:\n\n\tc.L.Lock()\n\tfor !condition() {\n\t    c.Wait()\n\t}\n\t... make use of condition ...\n\tc.L.Unlock()"
+  pos := "cond.go:67:16" })
 
 def decl3 : Decl :=
   (.func {
@@ -58,7 +64,10 @@ def decl3 : Decl :=
   body := (some [
 (.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 3) { ty := (.pointer (.named "sync" "Cond" [])), mode := .variable }) "checker" { kind := .fieldVal, recv := (.pointer (.named "sync" "Cond" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "copyChecker" []), mode := .variable }) "check" { kind := .methodVal, recv := (.named "sync" "copyChecker" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "copyChecker" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.ident "runtime_notifyListNotifyOne" (.func "sync" []) { ty := (.func [(.pointer (.named "sync" "notifyList" []))] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "c" (.localVar false 3) { ty := (.pointer (.named "sync" "Cond" [])), mode := .variable }) "notify" { kind := .fieldVal, recv := (.pointer (.named "sync" "Cond" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "notifyList" []), mode := .variable }) { ty := (.pointer (.named "sync" "notifyList" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "cond.go:82:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Signal wakes one goroutine waiting on c, if there is any.\n\nIt is allowed but not required for the caller to hold c.L\nduring the call.\n\nSignal() does not affect goroutine scheduling priority; if other goroutines\nare attempting to lock c.L, they may be awoken before a \"waiting\" goroutine."
+  pos := "cond.go:82:16" })
 
 def decl4 : Decl :=
   (.func {
@@ -72,61 +81,220 @@ def decl4 : Decl :=
   body := (some [
 (.expr (.call (.fieldSel (.fieldSel (.ident "c" (.localVar false 4) { ty := (.pointer (.named "sync" "Cond" [])), mode := .variable }) "checker" { kind := .fieldVal, recv := (.pointer (.named "sync" "Cond" [])), index := [3], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "copyChecker" []), mode := .variable }) "check" { kind := .methodVal, recv := (.named "sync" "copyChecker" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "copyChecker" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.ident "runtime_notifyListNotifyAll" (.func "sync" []) { ty := (.func [(.pointer (.named "sync" "notifyList" []))] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "c" (.localVar false 4) { ty := (.pointer (.named "sync" "Cond" [])), mode := .variable }) "notify" { kind := .fieldVal, recv := (.pointer (.named "sync" "Cond" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "notifyList" []), mode := .variable }) { ty := (.pointer (.named "sync" "notifyList" [])), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "cond.go:91:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Broadcast wakes all goroutines waiting on c.\n\nIt is allowed but not required for the caller to hold c.L\nduring the call."
+  pos := "cond.go:91:16" })
 
 def decl5 : Decl :=
-  (.unsupported "type declaration" "cond.go:97:1")
+  (.types [{ name := "copyChecker", isAlias := false, typeParams := [], defn := (.basic .uintptr), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "check", id := "sync.check", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "copyChecker", origin := "copyChecker.check" }], pos := "cond.go:97:6" }])
 
 def decl6 : Decl :=
-  (.unsupported "not translated (goose config): check" "cond.go:99:1")
+  (.func {
+  name := "check"
+  recv := (some { name := "c", ty := (.pointer (.named "sync" "copyChecker" [])), typeName := "copyChecker" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "cond.go:99:23" })
 
 def decl7 : Decl :=
-  (.unsupported "type declaration" "cond.go:118:1")
+  (.types [{ name := "noCopy", isAlias := false, typeParams := [], defn := (.struct [] "struct{}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Lock", id := "Lock", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "noCopy", origin := "noCopy.Lock" }, { name := "Unlock", id := "Unlock", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "noCopy", origin := "noCopy.Unlock" }], pos := "cond.go:118:6" }])
 
 def decl8 : Decl :=
-  (.unsupported "not translated (goose config): Lock" "cond.go:121:1")
+  (.func {
+  name := "Lock"
+  recv := (some { name := "_", ty := (.pointer (.named "sync" "noCopy" [])), typeName := "noCopy" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Lock is a no-op used by -copylocks checker from `go vet`."
+  pos := "cond.go:121:16" })
 
 def decl9 : Decl :=
-  (.unsupported "not translated (goose config): Unlock" "cond.go:122:1")
+  (.func {
+  name := "Unlock"
+  recv := (some { name := "_", ty := (.pointer (.named "sync" "noCopy" [])), typeName := "noCopy" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "cond.go:122:16" })
 
 def decl10 : Decl :=
-  (.unsupported "type declaration" "map.go:38:1")
+  (.types [{ name := "Map", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "m" (.named "internal/sync" "HashTrieMap" [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))]) false "")] "struct{_ sync.noCopy; m internal/sync.HashTrieMap[any, any]}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Clear", id := "Clear", index := [2], sig := (.func [] false []), recvPtr := true, recvName := "Map", origin := "Map.Clear" }, { name := "CompareAndDelete", id := "CompareAndDelete", index := [8], sig := (.func [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]), recvPtr := true, recvName := "Map", origin := "Map.CompareAndDelete" }, { name := "CompareAndSwap", id := "CompareAndSwap", index := [7], sig := (.func [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]), recvPtr := true, recvName := "Map", origin := "Map.CompareAndSwap" }, { name := "Delete", id := "Delete", index := [5], sig := (.func [(.alias "" "any" [] (.interface [] []))] false []), recvPtr := true, recvName := "Map", origin := "Map.Delete" }, { name := "Load", id := "Load", index := [0], sig := (.func [(.alias "" "any" [] (.interface [] []))] false [(.alias "" "any" [] (.interface [] [])), (.basic .bool)]), recvPtr := true, recvName := "Map", origin := "Map.Load" }, { name := "LoadAndDelete", id := "LoadAndDelete", index := [4], sig := (.func [(.alias "" "any" [] (.interface [] []))] false [(.alias "" "any" [] (.interface [] [])), (.basic .bool)]), recvPtr := true, recvName := "Map", origin := "Map.LoadAndDelete" }, { name := "LoadOrStore", id := "LoadOrStore", index := [3], sig := (.func [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))] false [(.alias "" "any" [] (.interface [] [])), (.basic .bool)]), recvPtr := true, recvName := "Map", origin := "Map.LoadOrStore" }, { name := "Range", id := "Range", index := [9], sig := (.func [(.func [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))] false [(.basic .bool)])] false []), recvPtr := true, recvName := "Map", origin := "Map.Range" }, { name := "Store", id := "Store", index := [1], sig := (.func [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))] false []), recvPtr := true, recvName := "Map", origin := "Map.Store" }, { name := "Swap", id := "Swap", index := [6], sig := (.func [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))] false [(.alias "" "any" [] (.interface [] [])), (.basic .bool)]), recvPtr := true, recvName := "Map", origin := "Map.Swap" }], pos := "map.go:38:6" }])
 
 def decl11 : Decl :=
-  (.unsupported "not translated (goose config): Load" "map.go:47:1")
+  (.func {
+  name := "Load"
+  recv := (some { name := "m", ty := (.pointer (.named "sync" "Map" [])), typeName := "Map" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "value", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "ok", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Load returns the value stored in the map for a key, or nil if no\nvalue is present.\nThe ok result indicates whether value was found in the map."
+  pos := "map.go:47:15" })
 
 def decl12 : Decl :=
-  (.unsupported "not translated (goose config): Store" "map.go:52:1")
+  (.func {
+  name := "Store"
+  recv := (some { name := "m", ty := (.pointer (.named "sync" "Map" [])), typeName := "Map" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "value", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Store sets the value for a key."
+  pos := "map.go:52:15" })
 
 def decl13 : Decl :=
-  (.unsupported "not translated (goose config): Clear" "map.go:57:1")
+  (.func {
+  name := "Clear"
+  recv := (some { name := "m", ty := (.pointer (.named "sync" "Map" [])), typeName := "Map" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Clear deletes all the entries, resulting in an empty Map."
+  pos := "map.go:57:15" })
 
 def decl14 : Decl :=
-  (.unsupported "not translated (goose config): LoadOrStore" "map.go:64:1")
+  (.func {
+  name := "LoadOrStore"
+  recv := (some { name := "m", ty := (.pointer (.named "sync" "Map" [])), typeName := "Map" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "value", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "actual", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "loaded", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LoadOrStore returns the existing value for the key if present.\nOtherwise, it stores and returns the given value.\nThe loaded result is true if the value was loaded, false if stored."
+  pos := "map.go:64:15" })
 
 def decl15 : Decl :=
-  (.unsupported "not translated (goose config): LoadAndDelete" "map.go:70:1")
+  (.func {
+  name := "LoadAndDelete"
+  recv := (some { name := "m", ty := (.pointer (.named "sync" "Map" [])), typeName := "Map" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "value", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "loaded", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "LoadAndDelete deletes the value for a key, returning the previous value if any.\nThe loaded result reports whether the key was present."
+  pos := "map.go:70:15" })
 
 def decl16 : Decl :=
-  (.unsupported "not translated (goose config): Delete" "map.go:76:1")
+  (.func {
+  name := "Delete"
+  recv := (some { name := "m", ty := (.pointer (.named "sync" "Map" [])), typeName := "Map" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Delete deletes the value for a key.\nIf the key is not in the map, Delete does nothing."
+  pos := "map.go:76:15" })
 
 def decl17 : Decl :=
-  (.unsupported "not translated (goose config): Swap" "map.go:82:1")
+  (.func {
+  name := "Swap"
+  recv := (some { name := "m", ty := (.pointer (.named "sync" "Map" [])), typeName := "Map" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "value", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "previous", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "loaded", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Swap swaps the value for a key and returns the previous value if any.\nThe loaded result reports whether the key was present."
+  pos := "map.go:82:15" })
 
 def decl18 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndSwap" "map.go:89:1")
+  (.func {
+  name := "CompareAndSwap"
+  recv := (some { name := "m", ty := (.pointer (.named "sync" "Map" [])), typeName := "Map" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "old", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "new", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "swapped", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndSwap swaps the old and new values for key\nif the value stored in the map is equal to old.\nThe old value must be of a comparable type."
+  pos := "map.go:89:15" })
 
 def decl19 : Decl :=
-  (.unsupported "not translated (goose config): CompareAndDelete" "map.go:98:1")
+  (.func {
+  name := "CompareAndDelete"
+  recv := (some { name := "m", ty := (.pointer (.named "sync" "Map" [])), typeName := "Map" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "key", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "old", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "deleted", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "CompareAndDelete deletes the entry for key if its value is equal to old.\nThe old value must be of a comparable type.\n\nIf there is no current value for key in the map, CompareAndDelete\nreturns false (even if the old value is the nil interface value)."
+  pos := "map.go:98:15" })
 
 def decl20 : Decl :=
-  (.unsupported "not translated (goose config): Range" "map.go:113:1")
+  (.func {
+  name := "Range"
+  recv := (some { name := "m", ty := (.pointer (.named "sync" "Map" [])), typeName := "Map" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "f", ty := (.func [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "Range calls f sequentially for each key and value present in the map.\nIf f returns false, range stops the iteration.\n\nRange does not necessarily correspond to any consistent snapshot of the Map's\ncontents: no key will be visited more than once, but if the value for any key\nis stored or deleted concurrently (including by f), Range may reflect any\nmapping for that key from any point during the Range call. Range does not\nblock other methods on the receiver; even f itself may call any method on m.\n\nRange may be O(N) with the number of elements in the map even if f returns\nfalse after a constant number of calls."
+  pos := "map.go:113:15" })
 
 def decl21 : Decl :=
-  (.unsupported "type declaration" "mutex.go:30:1")
+  (.types [{ name := "Mutex", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Lock", id := "Lock", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "Mutex", origin := "Mutex.Lock" }, { name := "TryLock", id := "TryLock", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "Mutex", origin := "Mutex.TryLock" }, { name := "Unlock", id := "Unlock", index := [2], sig := (.func [] false []), recvPtr := true, recvName := "Mutex", origin := "Mutex.Unlock" }], pos := "mutex.go:30:6" }])
 
 def decl22 : Decl :=
-  (.unsupported "type declaration" "mutex.go:37:1")
+  (.types [{ name := "Locker", isAlias := false, typeParams := [], defn := (.interface [(.mk "Lock" "" (.func [] false [])), (.mk "Unlock" "" (.func [] false []))] []), target := (.unsupported "not an alias"), isInterface := true, methodSet := [{ name := "Lock", id := "Lock", index := [0], sig := (.func [] false []), recvPtr := false, recvName := "Locker", origin := "Locker.Lock" }, { name := "Unlock", id := "Unlock", index := [1], sig := (.func [] false []), recvPtr := false, recvName := "Locker", origin := "Locker.Unlock" }], ptrMethodSet := [], pos := "mutex.go:37:6" }])
 
 def decl23 : Decl :=
   (.func {
@@ -139,7 +307,10 @@ def decl23 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.fieldSel (.fieldSel (.ident "m" (.localVar false 5) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "sync" "Mutex" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "internal/sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "internal/sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "mutex.go:45:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Lock locks m.\nIf the lock is already in use, the calling goroutine\nblocks until the mutex is available."
+  pos := "mutex.go:45:17" })
 
 def decl24 : Decl :=
   (.func {
@@ -152,7 +323,10 @@ def decl24 : Decl :=
   results := [{ name := "_", ty := (.basic .bool) }]
   body := (some [
 (.ret [(.call (.fieldSel (.fieldSel (.ident "m" (.localVar false 6) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "sync" "Mutex" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "internal/sync" "Mutex" []), mode := .variable }) "TryLock" { kind := .methodVal, recv := (.named "internal/sync" "Mutex" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value })])])
-  pos := "mutex.go:54:1" })
+  localTypes := []
+  hasBody := true
+  doc := "TryLock tries to lock m and reports whether it succeeded.\n\nNote that while correct uses of TryLock do exist, they are rare,\nand use of TryLock is often a sign of a deeper problem\nin a particular use of mutexes."
+  pos := "mutex.go:54:17" })
 
 def decl25 : Decl :=
   (.func {
@@ -165,10 +339,13 @@ def decl25 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.fieldSel (.fieldSel (.ident "m" (.localVar false 7) { ty := (.pointer (.named "sync" "Mutex" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "sync" "Mutex" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "internal/sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "internal/sync" "Mutex" []), index := [3], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "mutex.go:64:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Unlock unlocks m.\nIt is a run-time error if m is not locked on entry to Unlock.\n\nA locked [Mutex] is not associated with a particular goroutine.\nIt is allowed for one goroutine to lock a Mutex and then\narrange for another goroutine to unlock it."
+  pos := "mutex.go:64:17" })
 
 def decl26 : Decl :=
-  (.unsupported "type declaration" "once.go:20:1")
+  (.types [{ name := "Once", isAlias := false, typeParams := [], defn := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Do", id := "Do", index := [0], sig := (.func [(.func [] false [])] false []), recvPtr := true, recvName := "Once", origin := "Once.Do" }, { name := "doSlow", id := "sync.doSlow", index := [1], sig := (.func [(.func [] false [])] false []), recvPtr := true, recvName := "Once", origin := "Once.doSlow" }], pos := "once.go:20:6" }])
 
 def decl27 : Decl :=
   (.func {
@@ -182,7 +359,10 @@ def decl27 : Decl :=
   body := (some [
 (.ifS none (.unary .not (.call (.fieldSel (.fieldSel (.ident "o" (.localVar false 8) { ty := (.pointer (.named "sync" "Once" [])), mode := .variable }) "done" { kind := .fieldVal, recv := (.pointer (.named "sync" "Once" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Bool" []), mode := .variable }) "Load" { kind := .methodVal, recv := (.named "sync/atomic" "Bool" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
 (.expr (.call (.fieldSel (.ident "o" (.localVar false 8) { ty := (.pointer (.named "sync" "Once" [])), mode := .variable }) "doSlow" { kind := .methodVal, recv := (.pointer (.named "sync" "Once" [])), index := [1], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "Once" } { ty := (.func [(.func [] false [])] false []), mode := .value }) [(.ident "f" (.localVar false 9) { ty := (.func [] false []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "once.go:52:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Do calls the function f if and only if Do is being called for the\nfirst time for this instance of [Once]. In other words, given\n\n\tvar once Once\n\nif once.Do(f) is called multiple times, only the first call will invoke f,\neven if f has a different value in each invocation. A new instance of\nOnce is required for each function to execute.\n\nDo is intended for initialization that must be run exactly once. Since f\nis niladic, it may be necessary to use a function literal to capture the\narguments to a function to be invoked by Do:\n\n\tconfig.once.Do(func() { config.init(filename) })\n\nBecause no call to Do returns until the one call to f returns, if f causes\nDo to be called, it will deadlock.\n\nIf f panics, Do considers it to have returned; future calls of Do return\nwithout calling f."
+  pos := "once.go:52:16" })
 
 def decl28 : Decl :=
   (.func {
@@ -199,7 +379,10 @@ def decl28 : Decl :=
 (.ifS none (.unary .not (.call (.fieldSel (.fieldSel (.ident "o" (.localVar false 10) { ty := (.pointer (.named "sync" "Once" [])), mode := .variable }) "done" { kind := .fieldVal, recv := (.pointer (.named "sync" "Once" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Bool" []), mode := .variable }) "Load" { kind := .methodVal, recv := (.named "sync/atomic" "Bool" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) [
 (.dfr (.call (.fieldSel (.fieldSel (.ident "o" (.localVar false 10) { ty := (.pointer (.named "sync" "Once" [])), mode := .variable }) "done" { kind := .fieldVal, recv := (.pointer (.named "sync" "Once" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Bool" []), mode := .variable }) "Store" { kind := .methodVal, recv := (.named "sync/atomic" "Bool" []), index := [1], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.basic .bool)] false []), mode := .value }) [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.ident "f" (.localVar false 11) { ty := (.func [] false []), mode := .variable }) [] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "once.go:73:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "once.go:73:16" })
 
 def decl29 : Decl :=
   (.func {
@@ -211,19 +394,22 @@ def decl29 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.func [] false []) }]
   body := (some [
-(.define [(.ident "d" (.localVar true 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), mode := .novalue })] [(.compositeLit true [(.kv (.ident "f" .field { ty := (.func [] false []), mode := .novalue }) (.ident "f" (.localVar false 13) { ty := (.func [] false []), mode := .variable }))] { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), mode := .value })]),
+(.define [(.ident "d" (.localVar true 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), mode := .novalue })] [(.compositeLit true [(.kv (.ident "f" .field { ty := (.func [] false []), mode := .novalue }) (.ident "f" (.localVar false 13) { ty := (.func [] false []), mode := .variable }))] { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), mode := .value })]),
 (.ret [(.funcLit [] [] [
-(.expr (.call (.fieldSel (.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), mode := .variable }) "once" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Once" []), mode := .variable }) "Do" { kind := .methodVal, recv := (.named "sync" "Once" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Once" } { ty := (.func [(.func [] false [])] false []), mode := .value }) [(.funcLit [] [] [
+(.expr (.call (.fieldSel (.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), mode := .variable }) "once" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Once" []), mode := .variable }) "Do" { kind := .methodVal, recv := (.named "sync" "Once" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Once" } { ty := (.func [(.func [] false [])] false []), mode := .value }) [(.funcLit [] [] [
 (.dfr (.call (.funcLit [] [] [
-(.assign [(.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })]),
-(.assign [(.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] [(.call (.ident "recover" (.builtin "recover") { ty := (.func [] false [(.interface [] [])]), mode := .builtin }) [] false { ty := (.interface [] []), mode := .value })]),
-(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.expr (.call (.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .variable }) [] false { ty := (.tuple []), mode := .novalue })),
-(.assign [(.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] { ty := (.func [] false []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
-(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false "")]), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)] { ty := (.func [] false []), mode := .value })])])
-  pos := "oncefunc.go:11:1" })
+(.assign [(.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })]),
+(.assign [(.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] [(.call (.ident "recover" (.builtin "recover") { ty := (.func [] false [(.interface [] [])]), mode := .builtin }) [] false { ty := (.interface [] []), mode := .value })]),
+(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.expr (.call (.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false []), mode := .variable }) [] false { ty := (.tuple []), mode := .novalue })),
+(.assign [(.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] { ty := (.func [] false []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 12) { ty := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false []) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false "")] "struct{f func(); once sync.Once; valid bool; p any}"), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)] { ty := (.func [] false []), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "OnceFunc returns a function that invokes f only once. The returned function\nmay be called concurrently.\n\nIf f panics, the returned function will panic with the same value on every call."
+  pos := "oncefunc.go:11:6" })
 
 def decl30 : Decl :=
   (.func {
@@ -235,20 +421,23 @@ def decl30 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.func [] false [(.typeParam "T" 0)]) }]
   body := (some [
-(.define [(.ident "d" (.localVar true 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .novalue })] [(.compositeLit true [(.kv (.ident "f" .field { ty := (.func [] false [(.typeParam "T" 0)]), mode := .novalue }) (.ident "f" (.localVar false 15) { ty := (.func [] false [(.typeParam "T" 0)]), mode := .variable }))] { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .value })]),
+(.define [(.ident "d" (.localVar true 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .novalue })] [(.compositeLit true [(.kv (.ident "f" .field { ty := (.func [] false [(.typeParam "T" 0)]), mode := .novalue }) (.ident "f" (.localVar false 15) { ty := (.func [] false [(.typeParam "T" 0)]), mode := .variable }))] { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .value })]),
 (.ret [(.funcLit [] [{ name := "_", ty := (.typeParam "T" 0) }] [
-(.expr (.call (.fieldSel (.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .variable }) "once" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Once" []), mode := .variable }) "Do" { kind := .methodVal, recv := (.named "sync" "Once" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Once" } { ty := (.func [(.func [] false [])] false []), mode := .value }) [(.funcLit [] [] [
+(.expr (.call (.fieldSel (.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .variable }) "once" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Once" []), mode := .variable }) "Do" { kind := .methodVal, recv := (.named "sync" "Once" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Once" } { ty := (.func [(.func [] false [])] false []), mode := .value }) [(.funcLit [] [] [
 (.dfr (.call (.funcLit [] [] [
-(.assign [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.typeParam "T" 0)]), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })]),
-(.assign [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] [(.call (.ident "recover" (.builtin "recover") { ty := (.func [] false [(.interface [] [])]), mode := .builtin }) [] false { ty := (.interface [] []), mode := .value })]),
-(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.assign [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .variable }) "result" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T" 0), mode := .variable })] [(.call (.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.typeParam "T" 0)]), mode := .variable }) [] false { ty := (.typeParam "T" 0), mode := .value })]),
-(.assign [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] { ty := (.func [] false []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
-(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ret [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), mode := .variable }) "result" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "result" (.typeParam "T" 0) false "")]), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T" 0), mode := .variable })])] { ty := (.func [] false [(.typeParam "T" 0)]), mode := .value })])])
-  pos := "oncefunc.go:46:1" })
+(.assign [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.typeParam "T" 0)]), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })]),
+(.assign [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] [(.call (.ident "recover" (.builtin "recover") { ty := (.func [] false [(.interface [] [])]), mode := .builtin }) [] false { ty := (.interface [] []), mode := .value })]),
+(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.assign [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .variable }) "result" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T" 0), mode := .variable })] [(.call (.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.typeParam "T" 0)]), mode := .variable }) [] false { ty := (.typeParam "T" 0), mode := .value })]),
+(.assign [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] { ty := (.func [] false []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ret [(.fieldSel (.ident "d" (.localVar false 14) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), mode := .variable }) "result" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T" 0)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "result" (.typeParam "T" 0) false "")] "struct{f func() T; once sync.Once; valid bool; p any; result T}"), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T" 0), mode := .variable })])] { ty := (.func [] false [(.typeParam "T" 0)]), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "OnceValue returns a function that invokes f only once and returns the value\nreturned by f. The returned function may be called concurrently.\n\nIf f panics, the returned function will panic with the same value on every call."
+  pos := "oncefunc.go:46:6" })
 
 def decl31 : Decl :=
   (.func {
@@ -260,38 +449,65 @@ def decl31 : Decl :=
   variadic := false
   results := [{ name := "_", ty := (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) }]
   body := (some [
-(.define [(.ident "d" (.localVar true 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .novalue })] [(.compositeLit true [(.kv (.ident "f" .field { ty := (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .novalue }) (.ident "f" (.localVar false 17) { ty := (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .variable }))] { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .value })]),
+(.define [(.ident "d" (.localVar true 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .novalue })] [(.compositeLit true [(.kv (.ident "f" .field { ty := (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .novalue }) (.ident "f" (.localVar false 17) { ty := (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .variable }))] { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .value })]),
 (.ret [(.funcLit [] [{ name := "_", ty := (.typeParam "T1" 0) }, { name := "_", ty := (.typeParam "T2" 1) }] [
-(.expr (.call (.fieldSel (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "once" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Once" []), mode := .variable }) "Do" { kind := .methodVal, recv := (.named "sync" "Once" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Once" } { ty := (.func [(.func [] false [])] false []), mode := .value }) [(.funcLit [] [] [
+(.expr (.call (.fieldSel (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "once" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [1], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Once" []), mode := .variable }) "Do" { kind := .methodVal, recv := (.named "sync" "Once" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Once" } { ty := (.func [(.func [] false [])] false []), mode := .value }) [(.funcLit [] [] [
 (.dfr (.call (.funcLit [] [] [
-(.assign [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })]),
-(.assign [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] [(.call (.ident "recover" (.builtin "recover") { ty := (.func [] false [(.interface [] [])]), mode := .builtin }) [] false { ty := (.interface [] []), mode := .value })]),
-(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.assign [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "r1" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T1" 0), mode := .variable }), (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "r2" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [5], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T2" 1), mode := .variable })] [(.call (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .variable }) [] false { ty := (.tuple [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .value })]),
-(.assign [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] { ty := (.func [] false []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
-(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
-(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.interface [] []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
-(.ret [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "r1" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T1" 0), mode := .variable }), (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), mode := .variable }) "r2" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.interface [] []) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")]), index := [5], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T2" 1), mode := .variable })])] { ty := (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .value })])])
-  pos := "oncefunc.go:80:1" })
+(.assign [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .variable })] [(.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value })]),
+(.assign [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] [(.call (.ident "recover" (.builtin "recover") { ty := (.func [] false [(.interface [] [])]), mode := .builtin }) [] false { ty := (.interface [] []), mode := .value })]),
+(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none)] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
+(.assign [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "r1" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T1" 0), mode := .variable }), (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "r2" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [5], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T2" 1), mode := .variable })] [(.call (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "f" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [0], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .variable }) [] false { ty := (.tuple [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .value })]),
+(.assign [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable })] [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] { ty := (.func [] false []), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
+(.ifS none (.unary .not (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "valid" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [2], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .bool), mode := .variable }) { ty := (.basic .bool), mode := .value }) [
+(.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "p" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [3], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
+(.ret [(.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "r1" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [4], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T1" 0), mode := .variable }), (.fieldSel (.ident "d" (.localVar false 16) { ty := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), mode := .variable }) "r2" { kind := .fieldVal, recv := (.struct [(.mk "f" (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "valid" (.basic .bool) false ""), (.mk "p" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "r1" (.typeParam "T1" 0) false ""), (.mk "r2" (.typeParam "T2" 1) false "")] "struct{f func() (T1, T2); once sync.Once; valid bool; p any; r1 T1; r2 T2}"), index := [5], indirect := false, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.typeParam "T2" 1), mode := .variable })])] { ty := (.func [] false [(.typeParam "T1" 0), (.typeParam "T2" 1)]), mode := .value })])])
+  localTypes := []
+  hasBody := true
+  doc := "OnceValues returns a function that invokes f only once and returns the values\nreturned by f. The returned function may be called concurrently.\n\nIf f panics, the returned function will panic with the same value on every call."
+  pos := "oncefunc.go:80:6" })
 
 def decl32 : Decl :=
-  (.unsupported "type declaration" "pool.go:51:1")
+  (.types [{ name := "Pool", isAlias := false, typeParams := [], defn := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "local" (.basic .unsafePointer) false ""), (.mk "localSize" (.basic .uintptr) false ""), (.mk "victim" (.basic .unsafePointer) false ""), (.mk "victimSize" (.basic .uintptr) false ""), (.mk "New" (.func [] false [(.alias "" "any" [] (.interface [] []))]) false "")] "struct{noCopy sync.noCopy; local unsafe.Pointer; localSize uintptr; victim unsafe.Pointer; victimSize uintptr; New func() any}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Get", id := "Get", index := [1], sig := (.func [] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "Pool", origin := "Pool.Get" }, { name := "Put", id := "Put", index := [0], sig := (.func [(.alias "" "any" [] (.interface [] []))] false []), recvPtr := true, recvName := "Pool", origin := "Pool.Put" }, { name := "getSlow", id := "sync.getSlow", index := [2], sig := (.func [(.basic .int)] false [(.alias "" "any" [] (.interface [] []))]), recvPtr := true, recvName := "Pool", origin := "Pool.getSlow" }, { name := "pin", id := "sync.pin", index := [3], sig := (.func [] false [(.pointer (.named "sync" "poolLocal" [])), (.basic .int)]), recvPtr := true, recvName := "Pool", origin := "Pool.pin" }, { name := "pinSlow", id := "sync.pinSlow", index := [4], sig := (.func [] false [(.pointer (.named "sync" "poolLocal" [])), (.basic .int)]), recvPtr := true, recvName := "Pool", origin := "Pool.pinSlow" }], pos := "pool.go:51:6" }])
 
 def decl33 : Decl :=
-  (.unsupported "type declaration" "pool.go:67:1")
+  (.types [{ name := "poolLocalInternal", isAlias := false, typeParams := [], defn := (.struct [(.mk "private" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "shared" (.named "sync" "poolChain" []) false "")] "struct{private any; shared sync.poolChain}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "pool.go:67:6" }])
 
 def decl34 : Decl :=
-  (.unsupported "type declaration" "pool.go:72:1")
+  (.types [{ name := "poolLocal", isAlias := false, typeParams := [], defn := (.struct [(.mk "poolLocalInternal" (.named "sync" "poolLocalInternal" []) true ""), (.mk "pad" (.array 96 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{sync.poolLocalInternal; pad [96]byte}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "pool.go:72:6" }])
 
 def decl35 : Decl :=
-  (.unsupported "not translated (goose config): runtime_randn" "pool.go:83:1")
+  (.func {
+  name := "runtime_randn"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "n", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := "from runtime"
+  pos := "pool.go:83:6" })
 
 def decl36 : Decl :=
-  (.unsupported "var declaration" "pool.go:85:1")
+  (.vars [{ names := [{ name := "poolRaceHash", ty := (.array 128 (.basic .uint64)), blankName := "_@pool.go:85" }], hasValues := false, source := "var poolRaceHash [128]uint64", declaresTypes := false }])
 
 def decl37 : Decl :=
-  (.unsupported "not translated (goose config): poolRaceAddr" "pool.go:92:1")
+  (.func {
+  name := "poolRaceAddr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .unsafePointer) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "poolRaceAddr returns an address to use as the synchronization point\nfor race detector logic. We don't use the actual pointer stored in x\ndirectly, for fear of conflicting with other synchronization on that address.\nInstead, we hash the pointer to get an index into poolRaceHash.\nSee discussion on golang.org/cl/31589."
+  pos := "pool.go:92:6" })
 
 def decl38 : Decl :=
   (.func {
@@ -299,19 +515,22 @@ def decl38 : Decl :=
   recv := (some { name := "p", ty := (.pointer (.named "sync" "Pool" [])), typeName := "Pool" })
   isInit := false
   typeParams := []
-  params := [{ name := "x", ty := (.interface [] []) }]
+  params := [{ name := "x", ty := (.alias "" "any" [] (.interface [] [])) }]
   variadic := false
   results := []
   body := (some [
-(.ifS none (.binary .eql (.ident "x" (.localVar false 18) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
+(.ifS none (.binary .eql (.ident "x" (.localVar false 18) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [])] none),
 (.define [(.ident "s" (.localVar true 19) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .novalue })] [(.call (.ident "poolModelOf" (.func "sync" []) { ty := (.func [(.pointer (.named "sync" "Pool" []))] false [(.pointer (.named "sync" "poolModel" []))]), mode := .value }) [(.ident "p" (.localVar false 20) { ty := (.pointer (.named "sync" "Pool" [])), mode := .variable })] false { ty := (.pointer (.named "sync" "poolModel" [])), mode := .value })]),
 (.ifS none (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none),
 (.expr (.call (.fieldSel (.fieldSel (.ident "s" (.localVar false 19) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Mutex" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.assign [(.fieldSel (.ident "s" (.localVar false 19) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.interface [] [])), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.interface [] [])), (.slice (.interface [] []))] true [(.slice (.interface [] []))]), mode := .builtin }) [(.fieldSel (.ident "s" (.localVar false 19) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.interface [] [])), mode := .variable }), (.ident "x" (.localVar false 18) { ty := (.interface [] []), mode := .variable })] false { ty := (.slice (.interface [] [])), mode := .value })]),
+(.assign [(.fieldSel (.ident "s" (.localVar false 19) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "any" [] (.interface [] []))), mode := .variable })] [(.call (.ident "append" (.builtin "append") { ty := (.func [(.slice (.alias "" "any" [] (.interface [] []))), (.slice (.alias "" "any" [] (.interface [] [])))] true [(.slice (.alias "" "any" [] (.interface [] [])))]), mode := .builtin }) [(.fieldSel (.ident "s" (.localVar false 19) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "any" [] (.interface [] []))), mode := .variable }), (.ident "x" (.localVar false 18) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] false { ty := (.slice (.alias "" "any" [] (.interface [] []))), mode := .value })]),
 (.expr (.call (.fieldSel (.fieldSel (.ident "s" (.localVar false 19) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Mutex" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "pool.go:62:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's Put ignores nil and otherwise pins the goroutine to its P and\nstores x in that P's private slot or pushes it onto the P's lock-free\nshared chain; the GC later moves the per-P pools to the victim cache and\nthen drops them. Goose translates it, but the translation is stuck at\nindexLocal's conversion of a uintptr back to an unsafe.Pointer (pointer\narithmetic) and at poolDequeue's store of an any through an\nunsafe.Pointer to its eface; runtime_procPin, which keeps the goroutine on\nits P, has no Go body. The model ignores nil as Go does, and otherwise\nadds x to the pool's state or drops it (gomodel.Choose: the GC may drop it\nin Go before any Get)."
+  pos := "pool.go:62:16" })
 
 def decl39 : Decl :=
   (.func {
@@ -321,37 +540,88 @@ def decl39 : Decl :=
   typeParams := []
   params := []
   variadic := false
-  results := [{ name := "_", ty := (.interface [] []) }]
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
   body := (some [
 (.define [(.ident "s" (.localVar true 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .novalue })] [(.call (.ident "poolModelOf" (.func "sync" []) { ty := (.func [(.pointer (.named "sync" "Pool" []))] false [(.pointer (.named "sync" "poolModel" []))]), mode := .value }) [(.ident "p" (.localVar false 22) { ty := (.pointer (.named "sync" "Pool" [])), mode := .variable })] false { ty := (.pointer (.named "sync" "poolModel" [])), mode := .value })]),
-(.varDecl [(.varSpec [(.ident "x" (.localVar true 23) { ty := (.interface [] []), mode := .novalue })] [])]),
+(.varDecl [(.varSpec [(.ident "x" (.localVar true 23) { ty := (.alias "" "any" [] (.interface [] [])), mode := .novalue })] [])]),
 (.expr (.call (.fieldSel (.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Lock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [0], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Mutex" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.define [(.ident "n" (.localVar true 24) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.interface [] []))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.interface [] [])), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value })]),
+(.define [(.ident "n" (.localVar true 24) { ty := (.basic .uint64), mode := .novalue })] [(.call (.typeExpr { ty := (.basic .uint64), mode := .typexpr }) [(.call (.ident "len" (.builtin "len") { ty := (.func [(.slice (.alias "" "any" [] (.interface [] [])))] false [(.basic .int)]), mode := .builtin }) [(.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "any" [] (.interface [] []))), mode := .variable })] false { ty := (.basic .int), mode := .value })] false { ty := (.basic .uint64), mode := .value })]),
 (.ifS none (.binary .land (.binary .neq (.ident "n" (.localVar false 24) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .bool), mode := .value }) (.unary .not (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "Choose" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .bool)]), mode := .value }) [] false { ty := (.basic .bool), mode := .value }) { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.define [(.ident "i" (.localVar true 25) { ty := (.basic .uint64), mode := .novalue })] [(.binary .rem (.call (.selector (.ident "gomodel" (.pkgName "internal/gomodel") { ty := (.unsupported "invalid type"), mode := .novalue }) "ChooseUint64" (.func "internal/gomodel" []) { ty := (.func [] false [(.basic .uint64)]), mode := .value }) [] false { ty := (.basic .uint64), mode := .value }) (.ident "n" (.localVar false 24) { ty := (.basic .uint64), mode := .variable }) true true { ty := (.basic .uint64), mode := .value })]),
-(.assign [(.ident "x" (.localVar false 23) { ty := (.interface [] []), mode := .variable })] [(.index (.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.interface [] [])), mode := .variable }) (.ident "i" (.localVar false 25) { ty := (.basic .uint64), mode := .variable }) { ty := (.interface [] []), mode := .variable })]),
-(.assign [(.index (.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.interface [] [])), mode := .variable }) (.ident "i" (.localVar false 25) { ty := (.basic .uint64), mode := .variable }) { ty := (.interface [] []), mode := .variable })] [(.index (.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.interface [] [])), mode := .variable }) (.binary .sub (.ident "n" (.localVar false 24) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value }) { ty := (.interface [] []), mode := .variable })]),
-(.assign [(.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.interface [] [])), mode := .variable })] [(.slice (.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.interface [] [])), mode := .variable }) none (some (.binary .sub (.ident "n" (.localVar false 24) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value })) none { ty := (.slice (.interface [] [])), mode := .value })])] none),
+(.assign [(.ident "x" (.localVar false 23) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] [(.index (.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "any" [] (.interface [] []))), mode := .variable }) (.ident "i" (.localVar false 25) { ty := (.basic .uint64), mode := .variable }) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })]),
+(.assign [(.index (.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "any" [] (.interface [] []))), mode := .variable }) (.ident "i" (.localVar false 25) { ty := (.basic .uint64), mode := .variable }) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] [(.index (.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "any" [] (.interface [] []))), mode := .variable }) (.binary .sub (.ident "n" (.localVar false 24) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value }) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })]),
+(.assign [(.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "any" [] (.interface [] []))), mode := .variable })] [(.slice (.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "items" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.slice (.alias "" "any" [] (.interface [] []))), mode := .variable }) none (some (.binary .sub (.ident "n" (.localVar false 24) { ty := (.basic .uint64), mode := .variable }) (.basicLit { ty := (.basic .uint64), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint64), mode := .value })) none { ty := (.slice (.alias "" "any" [] (.interface [] []))), mode := .value })])] none),
 (.expr (.call (.fieldSel (.fieldSel (.ident "s" (.localVar false 21) { ty := (.pointer (.named "sync" "poolModel" [])), mode := .variable }) "mu" { kind := .fieldVal, recv := (.pointer (.named "sync" "poolModel" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Mutex" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
-(.ifS none (.binary .land (.binary .eql (.ident "x" (.localVar false 23) { ty := (.interface [] []), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) (.binary .neq (.fieldSel (.ident "p" (.localVar false 22) { ty := (.pointer (.named "sync" "Pool" [])), mode := .variable }) "New" { kind := .fieldVal, recv := (.pointer (.named "sync" "Pool" [])), index := [5], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.interface [] [])]), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
-(.assign [(.ident "x" (.localVar false 23) { ty := (.interface [] []), mode := .variable })] [(.call (.fieldSel (.ident "p" (.localVar false 22) { ty := (.pointer (.named "sync" "Pool" [])), mode := .variable }) "New" { kind := .fieldVal, recv := (.pointer (.named "sync" "Pool" [])), index := [5], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.interface [] [])]), mode := .variable }) [] false { ty := (.interface [] []), mode := .value })])] none),
-(.ret [(.ident "x" (.localVar false 23) { ty := (.interface [] []), mode := .variable })])])
-  pos := "pool.go:83:1" })
+(.ifS none (.binary .land (.binary .eql (.ident "x" (.localVar false 23) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) (.binary .neq (.fieldSel (.ident "p" (.localVar false 22) { ty := (.pointer (.named "sync" "Pool" [])), mode := .variable }) "New" { kind := .fieldVal, recv := (.pointer (.named "sync" "Pool" [])), index := [5], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) true true { ty := (.basic .untypedBool), mode := .value }) [
+(.assign [(.ident "x" (.localVar false 23) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })] [(.call (.fieldSel (.ident "p" (.localVar false 22) { ty := (.pointer (.named "sync" "Pool" [])), mode := .variable }) "New" { kind := .fieldVal, recv := (.pointer (.named "sync" "Pool" [])), index := [5], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.func [] false [(.alias "" "any" [] (.interface [] []))]), mode := .variable }) [] false { ty := (.alias "" "any" [] (.interface [] [])), mode := .value })])] none),
+(.ret [(.ident "x" (.localVar false 23) { ty := (.alias "" "any" [] (.interface [] [])), mode := .variable })])])
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's Get pins the goroutine to its P and takes the P's private\nvalue, else pops its shared chain, else steals from other Ps and the\nvictim cache (getSlow); if it found nothing and New is not nil, it returns\nNew(). Goose translates it but is stuck as for Put. The model's search\ntakes an arbitrary element of the pool's state or nothing, even when the\nstate is not empty (gomodel.Choose: Go's search may miss values in other\nPs' chains or dropped by the GC, and gomodel.ChooseUint64: which value it\nfinds); the rest, calling New, is Go's."
+  pos := "pool.go:83:16" })
 
 def decl40 : Decl :=
-  (.unsupported "not translated (goose config): getSlow" "pool.go:160:1")
+  (.func {
+  name := "getSlow"
+  recv := (some { name := "p", ty := (.pointer (.named "sync" "Pool" [])), typeName := "Pool" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "pid", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "pool.go:160:16" })
 
 def decl41 : Decl :=
-  (.unsupported "not translated (goose config): pin" "pool.go:202:1")
+  (.func {
+  name := "pin"
+  recv := (some { name := "p", ty := (.pointer (.named "sync" "Pool" [])), typeName := "Pool" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "sync" "poolLocal" [])) }, { name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pin pins the current goroutine to P, disables preemption and\nreturns poolLocal pool for the P and the P's id.\nCaller must call runtime_procUnpin() when done with the pool."
+  pos := "pool.go:202:16" })
 
 def decl42 : Decl :=
-  (.unsupported "not translated (goose config): pinSlow" "pool.go:223:1")
+  (.func {
+  name := "pinSlow"
+  recv := (some { name := "p", ty := (.pointer (.named "sync" "Pool" [])), typeName := "Pool" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "sync" "poolLocal" [])) }, { name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "pool.go:223:16" })
 
 def decl43 : Decl :=
-  (.unsupported "not translated (goose config): poolCleanup" "pool.go:257:1")
+  (.func {
+  name := "poolCleanup"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "poolCleanup should be an internal detail,\nbut widely used packages access it using linkname.\nNotable members of the hall of shame include:\n  - github.com/bytedance/gopkg\n  - github.com/songzhibin97/gkit\n\nDo not remove or change the type signature.\nSee go.dev/issue/67401."
+  pos := "pool.go:257:6" })
 
 def decl44 : Decl :=
-  (.unsupported "var declaration" "pool.go:283:1")
+  (.vars [{ names := [{ name := "allPoolsMu", ty := (.named "sync" "Mutex" []), blankName := "_@pool.go:284" }], hasValues := false, source := "var allPoolsMu Mutex", declaresTypes := false }, { names := [{ name := "allPools", ty := (.slice (.pointer (.named "sync" "Pool" []))), blankName := "_@pool.go:289" }], hasValues := false, source := "var // allPools is the set of pools that have non-empty primary // caches. Protected by either 1) allPoolsMu and pinning or 2) // STW. allPools []*Pool", declaresTypes := false }, { names := [{ name := "oldPools", ty := (.slice (.pointer (.named "sync" "Pool" []))), blankName := "_@pool.go:293" }], hasValues := false, source := "var // oldPools is the set of pools that may have non-empty victim // caches. Protected by STW. oldPools []*Pool", declaresTypes := false }])
 
 def decl45 : Decl :=
   (.func {
@@ -364,10 +634,25 @@ def decl45 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "runtime_registerPoolCleanup" (.func "sync" []) { ty := (.func [(.func [] false [])] false []), mode := .value }) [(.ident "poolCleanup" (.func "sync" []) { ty := (.func [] false []), mode := .value })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "pool.go:296:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "pool.go:296:6" })
 
 def decl46 : Decl :=
-  (.unsupported "not translated (goose config): indexLocal" "pool.go:300:1")
+  (.func {
+  name := "indexLocal"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "l", ty := (.basic .unsafePointer) }, { name := "i", ty := (.basic .int) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "sync" "poolLocal" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "pool.go:300:6" })
 
 def decl47 : Decl :=
   (.func {
@@ -379,64 +664,211 @@ def decl47 : Decl :=
   variadic := false
   results := []
   body := (some [])
-  pos := "pool.go:106:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's runtime_registerPoolCleanup (a runtime push linkname, no Go\nbody) records poolCleanup for the GC to call at the start of each cycle;\npoolCleanup moves the per-P pools to the victim cache. The model has no GC,\nand its pools' state is not in the per-P pools, which only the replaced\nGet and Put used, so recording it changes nothing."
+  pos := "pool.go:106:6" })
 
 def decl48 : Decl :=
-  (.unsupported "not translated (goose config): runtime_procPin" "pool.go:307:1")
+  (.func {
+  name := "runtime_procPin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .int) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "pool.go:307:6" })
 
 def decl49 : Decl :=
-  (.unsupported "not translated (goose config): runtime_procUnpin" "pool.go:308:1")
+  (.func {
+  name := "runtime_procUnpin"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "pool.go:308:6" })
 
 def decl50 : Decl :=
-  (.unsupported "not translated (goose config): runtime_LoadAcquintptr" "pool.go:315:1")
+  (.func {
+  name := "runtime_LoadAcquintptr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ptr", ty := (.pointer (.basic .uintptr)) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uintptr) }]
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "pool.go:315:6" })
 
 def decl51 : Decl :=
-  (.unsupported "not translated (goose config): runtime_StoreReluintptr" "pool.go:318:1")
+  (.func {
+  name := "runtime_StoreReluintptr"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "ptr", ty := (.pointer (.basic .uintptr)) }, { name := "val", ty := (.basic .uintptr) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "pool.go:318:6" })
 
 def decl52 : Decl :=
-  (.unsupported "type declaration" "poolqueue.go:19:1")
+  (.types [{ name := "poolDequeue", isAlias := false, typeParams := [], defn := (.struct [(.mk "headTail" (.named "sync/atomic" "Uint64" []) false ""), (.mk "vals" (.slice (.named "sync" "eface" [])) false "")] "struct{headTail sync/atomic.Uint64; vals []sync.eface}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "pack", id := "sync.pack", index := [1], sig := (.func [(.basic .uint32), (.basic .uint32)] false [(.basic .uint64)]), recvPtr := true, recvName := "poolDequeue", origin := "poolDequeue.pack" }, { name := "popHead", id := "sync.popHead", index := [3], sig := (.func [] false [(.alias "" "any" [] (.interface [] [])), (.basic .bool)]), recvPtr := true, recvName := "poolDequeue", origin := "poolDequeue.popHead" }, { name := "popTail", id := "sync.popTail", index := [4], sig := (.func [] false [(.alias "" "any" [] (.interface [] [])), (.basic .bool)]), recvPtr := true, recvName := "poolDequeue", origin := "poolDequeue.popTail" }, { name := "pushHead", id := "sync.pushHead", index := [2], sig := (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]), recvPtr := true, recvName := "poolDequeue", origin := "poolDequeue.pushHead" }, { name := "unpack", id := "sync.unpack", index := [0], sig := (.func [(.basic .uint64)] false [(.basic .uint32), (.basic .uint32)]), recvPtr := true, recvName := "poolDequeue", origin := "poolDequeue.unpack" }], pos := "poolqueue.go:19:6" }])
 
 def decl53 : Decl :=
-  (.unsupported "type declaration" "poolqueue.go:47:1")
+  (.types [{ name := "eface", isAlias := false, typeParams := [], defn := (.struct [(.mk "typ" (.basic .unsafePointer) false ""), (.mk "val" (.basic .unsafePointer) false "")] "struct{typ unsafe.Pointer; val unsafe.Pointer}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "poolqueue.go:47:6" }])
 
 def decl54 : Decl :=
-  (.unsupported "const declaration" "poolqueue.go:51:1")
+  (.consts [{ names := [{ name := "dequeueBits", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (32)) } }], comment := "" }])
 
 def decl55 : Decl :=
-  (.unsupported "const declaration" "poolqueue.go:58:1")
+  (.consts [{ names := [{ name := "dequeueLimit", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741824)) } }], comment := "" }])
 
 def decl56 : Decl :=
-  (.unsupported "type declaration" "poolqueue.go:63:1")
+  (.types [{ name := "dequeueNil", isAlias := false, typeParams := [], defn := (.pointer (.struct [] "struct{}")), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "poolqueue.go:63:6" }])
 
 def decl57 : Decl :=
-  (.unsupported "not translated (goose config): unpack" "poolqueue.go:65:1")
+  (.func {
+  name := "unpack"
+  recv := (some { name := "d", ty := (.pointer (.named "sync" "poolDequeue" [])), typeName := "poolDequeue" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "ptrs", ty := (.basic .uint64) }]
+  variadic := false
+  results := [{ name := "head", ty := (.basic .uint32) }, { name := "tail", ty := (.basic .uint32) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "poolqueue.go:65:23" })
 
 def decl58 : Decl :=
-  (.unsupported "not translated (goose config): pack" "poolqueue.go:72:1")
+  (.func {
+  name := "pack"
+  recv := (some { name := "d", ty := (.pointer (.named "sync" "poolDequeue" [])), typeName := "poolDequeue" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "head", ty := (.basic .uint32) }, { name := "tail", ty := (.basic .uint32) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .uint64) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "poolqueue.go:72:23" })
 
 def decl59 : Decl :=
-  (.unsupported "not translated (goose config): pushHead" "poolqueue.go:80:1")
+  (.func {
+  name := "pushHead"
+  recv := (some { name := "d", ty := (.pointer (.named "sync" "poolDequeue" [])), typeName := "poolDequeue" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "val", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "pushHead adds val at the head of the queue. It returns false if the\nqueue is full. It must only be called by a single producer."
+  pos := "poolqueue.go:80:23" })
 
 def decl60 : Decl :=
-  (.unsupported "not translated (goose config): popHead" "poolqueue.go:112:1")
+  (.func {
+  name := "popHead"
+  recv := (some { name := "d", ty := (.pointer (.named "sync" "poolDequeue" [])), typeName := "poolDequeue" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "popHead removes and returns the element at the head of the queue.\nIt returns false if the queue is empty. It must only be called by a\nsingle producer."
+  pos := "poolqueue.go:112:23" })
 
 def decl61 : Decl :=
-  (.unsupported "not translated (goose config): popTail" "poolqueue.go:147:1")
+  (.func {
+  name := "popTail"
+  recv := (some { name := "d", ty := (.pointer (.named "sync" "poolDequeue" [])), typeName := "poolDequeue" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "popTail removes and returns the element at the tail of the queue.\nIt returns false if the queue is empty. It may be called by any\nnumber of consumers."
+  pos := "poolqueue.go:147:23" })
 
 def decl62 : Decl :=
-  (.unsupported "type declaration" "poolqueue.go:194:1")
+  (.types [{ name := "poolChain", isAlias := false, typeParams := [], defn := (.struct [(.mk "head" (.pointer (.named "sync" "poolChainElt" [])) false ""), (.mk "tail" (.named "sync/atomic" "Pointer" [(.named "sync" "poolChainElt" [])]) false "")] "struct{head *sync.poolChainElt; tail sync/atomic.Pointer[sync.poolChainElt]}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "popHead", id := "sync.popHead", index := [1], sig := (.func [] false [(.alias "" "any" [] (.interface [] [])), (.basic .bool)]), recvPtr := true, recvName := "poolChain", origin := "poolChain.popHead" }, { name := "popTail", id := "sync.popTail", index := [2], sig := (.func [] false [(.alias "" "any" [] (.interface [] [])), (.basic .bool)]), recvPtr := true, recvName := "poolChain", origin := "poolChain.popTail" }, { name := "pushHead", id := "sync.pushHead", index := [0], sig := (.func [(.alias "" "any" [] (.interface [] []))] false []), recvPtr := true, recvName := "poolChain", origin := "poolChain.pushHead" }], pos := "poolqueue.go:194:6" }])
 
 def decl63 : Decl :=
-  (.unsupported "type declaration" "poolqueue.go:204:1")
+  (.types [{ name := "poolChainElt", isAlias := false, typeParams := [], defn := (.struct [(.mk "poolDequeue" (.named "sync" "poolDequeue" []) true ""), (.mk "next" (.named "sync/atomic" "Pointer" [(.named "sync" "poolChainElt" [])]) false ""), (.mk "prev" (.named "sync/atomic" "Pointer" [(.named "sync" "poolChainElt" [])]) false "")] "struct{sync.poolDequeue; next sync/atomic.Pointer[sync.poolChainElt]; prev sync/atomic.Pointer[sync.poolChainElt]}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "pack", id := "sync.pack", index := [0, 1], sig := (.func [(.basic .uint32), (.basic .uint32)] false [(.basic .uint64)]), recvPtr := true, recvName := "poolDequeue", origin := "poolDequeue.pack" }, { name := "popHead", id := "sync.popHead", index := [0, 3], sig := (.func [] false [(.alias "" "any" [] (.interface [] [])), (.basic .bool)]), recvPtr := true, recvName := "poolDequeue", origin := "poolDequeue.popHead" }, { name := "popTail", id := "sync.popTail", index := [0, 4], sig := (.func [] false [(.alias "" "any" [] (.interface [] [])), (.basic .bool)]), recvPtr := true, recvName := "poolDequeue", origin := "poolDequeue.popTail" }, { name := "pushHead", id := "sync.pushHead", index := [0, 2], sig := (.func [(.alias "" "any" [] (.interface [] []))] false [(.basic .bool)]), recvPtr := true, recvName := "poolDequeue", origin := "poolDequeue.pushHead" }, { name := "unpack", id := "sync.unpack", index := [0, 0], sig := (.func [(.basic .uint64)] false [(.basic .uint32), (.basic .uint32)]), recvPtr := true, recvName := "poolDequeue", origin := "poolDequeue.unpack" }], pos := "poolqueue.go:204:6" }])
 
 def decl64 : Decl :=
-  (.unsupported "not translated (goose config): pushHead" "poolqueue.go:220:1")
+  (.func {
+  name := "pushHead"
+  recv := (some { name := "c", ty := (.pointer (.named "sync" "poolChain" [])), typeName := "poolChain" })
+  isInit := false
+  typeParams := []
+  params := [{ name := "val", ty := (.alias "" "any" [] (.interface [] [])) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "poolqueue.go:220:21" })
 
 def decl65 : Decl :=
-  (.unsupported "not translated (goose config): popHead" "poolqueue.go:251:1")
+  (.func {
+  name := "popHead"
+  recv := (some { name := "c", ty := (.pointer (.named "sync" "poolChain" [])), typeName := "poolChain" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "poolqueue.go:251:21" })
 
 def decl66 : Decl :=
-  (.unsupported "not translated (goose config): popTail" "poolqueue.go:264:1")
+  (.func {
+  name := "popTail"
+  recv := (some { name := "c", ty := (.pointer (.named "sync" "poolChain" [])), typeName := "poolChain" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.alias "" "any" [] (.interface [] [])) }, { name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "poolqueue.go:264:21" })
 
 def decl67 : Decl :=
   (.func {
@@ -454,7 +886,10 @@ def decl67 : Decl :=
 .cont] none),
 (.ifS none (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareAndSwapUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32), (.basic .uint32)] false [(.basic .bool)]), mode := .value }) [(.ident "s" (.localVar false 27) { ty := (.pointer (.basic .uint32)), mode := .variable }), (.ident "v" (.localVar false 26) { ty := (.basic .uint32), mode := .variable }), (.binary .sub (.ident "v" (.localVar false 26) { ty := (.basic .uint32), mode := .variable }) (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint32), mode := .value })] false { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none)])])
-  pos := "runtime.go:36:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's runtime_Semacquire (runtime/sema.go, semacquire1) waits until\n*s > 0 and decrements it, trying first\n\n\tfunc cansemacquire(addr *uint32) bool {\n\t\tfor {\n\t\t\tv := atomic.Load(addr)\n\t\t\tif v == 0 {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tif atomic.Cas(addr, v, v-1) {\n\t\t\t\treturn true\n\t\t\t}\n\t\t}\n\t}\n\nand, while that fails, parking on a queue that runtime_Semrelease wakes. The\nmodel is cansemacquire's loop, retried until it succeeds: it returns exactly\nwhen it has decremented a positive *s, as Go's does; a model goroutine\nspinning where Go's parks is a schedule with the same results (the queue\nonly orders the waiters). A goroutine that never acquires spins forever\nwhere Go's parks forever: spinning for parking is partial correctness, and\nGo's deadlock detector (a global deadlock becomes the fatal throw \"all\ngoroutines are asleep\") is not modelled (docs/KNOWN_LIMITATIONS.md)."
+  pos := "runtime.go:36:6" })
 
 def decl68 : Decl :=
   (.func {
@@ -467,7 +902,10 @@ def decl68 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "runtime_Semacquire" (.func "sync" []) { ty := (.func [(.pointer (.basic .uint32))] false []), mode := .value }) [(.ident "s" (.localVar false 28) { ty := (.pointer (.basic .uint32)), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "runtime.go:51:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: as runtime_Semacquire: Go's differs only in the reason it reports\nfor a parked goroutine and in synctest's durable blocking, which the model\ndoes not observe."
+  pos := "runtime.go:51:6" })
 
 def decl69 : Decl :=
   (.func {
@@ -480,7 +918,10 @@ def decl69 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "runtime_Semacquire" (.func "sync" []) { ty := (.func [(.pointer (.basic .uint32))] false []), mode := .value }) [(.ident "s" (.localVar false 29) { ty := (.pointer (.basic .uint32)), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "runtime.go:57:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: as runtime_Semacquire: lifo and skipframes only order the waiters\nand select the profiled stack frames."
+  pos := "runtime.go:57:6" })
 
 def decl70 : Decl :=
   (.func {
@@ -493,7 +934,10 @@ def decl70 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.ident "runtime_Semacquire" (.func "sync" []) { ty := (.func [(.pointer (.basic .uint32))] false []), mode := .value }) [(.ident "s" (.localVar false 30) { ty := (.pointer (.basic .uint32)), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "runtime.go:62:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: as runtime_Semacquire (see runtime_SemacquireRWMutexR)."
+  pos := "runtime.go:62:6" })
 
 def decl71 : Decl :=
   (.func {
@@ -506,7 +950,10 @@ def decl71 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "AddUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32)] false [(.basic .uint32)]), mode := .value }) [(.ident "s" (.localVar false 31) { ty := (.pointer (.basic .uint32)), mode := .variable }), (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .uint32), mode := .value }))])
-  pos := "runtime.go:69:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's runtime_Semrelease (semrelease1) atomically increments *s and\nwakes a waiter if there is one (handing it the count directly if handoff);\nthe model's waiters spin, so it is the increment."
+  pos := "runtime.go:69:6" })
 
 def decl72 : Decl :=
   (.func {
@@ -519,7 +966,10 @@ def decl72 : Decl :=
   results := [{ name := "_", ty := (.basic .uint32) }]
   body := (some [
 (.ret [(.binary .sub (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "AddUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32)] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "l" (.localVar false 32) { ty := (.pointer (.named "sync" "notifyList" [])), mode := .variable }) "wait" { kind := .fieldVal, recv := (.pointer (.named "sync" "notifyList" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (1)) })] false { ty := (.basic .uint32), mode := .value }) (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint32), mode := .value })])])
-  pos := "runtime.go:80:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's runtime_notifyListAdd (runtime/sema.go, notifyListAdd) is\n\n\treturn l.wait.Add(1) - 1\n\nthe next ticket of the list, taken atomically; the model is the same over\nsync/atomic (wait is the runtime's atomic.Uint32, a uint32 in sync's copy of\nthe type)."
+  pos := "runtime.go:80:6" })
 
 def decl73 : Decl :=
   (.func {
@@ -532,7 +982,10 @@ def decl73 : Decl :=
   results := []
   body := (some [
 (.forS none (some (.binary .geq (.call (.typeExpr { ty := (.basic .int32), mode := .typexpr }) [(.binary .sub (.ident "t" (.localVar false 33) { ty := (.basic .uint32), mode := .variable }) (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "LoadUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32))] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "l" (.localVar false 34) { ty := (.pointer (.named "sync" "notifyList" [])), mode := .variable }) "notify" { kind := .fieldVal, recv := (.pointer (.named "sync" "notifyList" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .uint32), mode := .value }) true true { ty := (.basic .uint32), mode := .value })] false { ty := (.basic .int32), mode := .value }) (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value })) none [])])
-  pos := "runtime.go:99:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's runtime_notifyListWait (notifyListWait) returns at once if\nticket t has been notified, less(t, l.notify) with\n\n\tfunc less(a, b uint32) bool {\n\t\treturn int32(a-b) < 0\n\t}\n\nand otherwise parks until a notify call readies it, which the notify calls\ndo exactly when they advance l.notify past t (NotifyOne readies the waiter\nwhose ticket is the old l.notify, NotifyAll every waiter). The model spins\non the same test, reading l.notify atomically: it returns exactly when Go's\ncan. A goroutine that is never notified spins forever where Go's parks\nforever: spinning for parking is partial correctness, and Go's deadlock\ndetector (a global deadlock becomes the fatal throw \"all goroutines are\nasleep\") is not modelled (docs/KNOWN_LIMITATIONS.md)."
+  pos := "runtime.go:99:6" })
 
 def decl74 : Decl :=
   (.func {
@@ -549,7 +1002,10 @@ def decl74 : Decl :=
 (.define [(.ident "w" (.localVar true 37) { ty := (.basic .uint32), mode := .novalue })] [(.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "LoadUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32))] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "l" (.localVar false 36) { ty := (.pointer (.named "sync" "notifyList" [])), mode := .variable }) "wait" { kind := .fieldVal, recv := (.pointer (.named "sync" "notifyList" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .uint32), mode := .value })]),
 (.ifS none (.binary .lor (.binary .eql (.ident "n" (.localVar false 35) { ty := (.basic .uint32), mode := .variable }) (.ident "w" (.localVar false 37) { ty := (.basic .uint32), mode := .variable }) true true { ty := (.basic .bool), mode := .value }) (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareAndSwapUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32), (.basic .uint32)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "l" (.localVar false 36) { ty := (.pointer (.named "sync" "notifyList" [])), mode := .variable }) "notify" { kind := .fieldVal, recv := (.pointer (.named "sync" "notifyList" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.ident "n" (.localVar false 35) { ty := (.basic .uint32), mode := .variable }), (.ident "w" (.localVar false 37) { ty := (.basic .uint32), mode := .variable })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none)])])
-  pos := "runtime.go:112:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's runtime_notifyListNotifyAll (notifyListNotifyAll) returns if\nl.wait == l.notify (no waiter), and otherwise, under the list's lock, sets\nl.notify to l.wait and readies every parked waiter. The model reads both and\nsets l.notify with a compare-and-swap, retried if l.notify changed in\nbetween: the store linearizes at the compare-and-swap, as Go's does under\nthe lock (the lock only orders the notify calls, which the compare-and-swap\nalso does). The waiters are readied by the new l.notify (see\nruntime_notifyListWait)."
+  pos := "runtime.go:112:6" })
 
 def decl75 : Decl :=
   (.func {
@@ -565,7 +1021,10 @@ def decl75 : Decl :=
 (.define [(.ident "n" (.localVar true 38) { ty := (.basic .uint32), mode := .novalue })] [(.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "LoadUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32))] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "l" (.localVar false 39) { ty := (.pointer (.named "sync" "notifyList" [])), mode := .variable }) "notify" { kind := .fieldVal, recv := (.pointer (.named "sync" "notifyList" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .uint32), mode := .value })]),
 (.ifS none (.binary .lor (.binary .eql (.ident "n" (.localVar false 38) { ty := (.basic .uint32), mode := .variable }) (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "LoadUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32))] false [(.basic .uint32)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "l" (.localVar false 39) { ty := (.pointer (.named "sync" "notifyList" [])), mode := .variable }) "wait" { kind := .fieldVal, recv := (.pointer (.named "sync" "notifyList" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .uint32), mode := .value }) true true { ty := (.basic .bool), mode := .value }) (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareAndSwapUint32" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .uint32), (.basic .uint32)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "l" (.localVar false 39) { ty := (.pointer (.named "sync" "notifyList" [])), mode := .variable }) "notify" { kind := .fieldVal, recv := (.pointer (.named "sync" "notifyList" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.ident "n" (.localVar false 38) { ty := (.basic .uint32), mode := .variable }), (.binary .add (.ident "n" (.localVar false 38) { ty := (.basic .uint32), mode := .variable }) (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (1)) }) true true { ty := (.basic .uint32), mode := .value })] false { ty := (.basic .bool), mode := .value }) true true { ty := (.basic .bool), mode := .value }) [
 (.ret [])] none)])])
-  pos := "runtime.go:128:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's runtime_notifyListNotifyOne (notifyListNotifyOne) returns if\nl.wait == l.notify (no waiter), and otherwise, under the list's lock,\nincrements l.notify and readies the waiter holding the old value as its\nticket, if it has parked yet (if not, its Wait sees the ticket notified and\nreturns at once). The model is the same increment by compare-and-swap,\nretried if l.notify changed in between (as for NotifyAll)."
+  pos := "runtime.go:128:6" })
 
 def decl76 : Decl :=
   (.func {
@@ -577,7 +1036,10 @@ def decl76 : Decl :=
   variadic := false
   results := []
   body := (some [])
-  pos := "runtime.go:140:1" })
+  localTypes := []
+  hasBody := true
+  doc := "MODEL: Go's runtime_notifyListCheck throws if size is not the runtime's\nsize of notifyList; the type is the real one, so its size is the runtime's,\nand the check passes."
+  pos := "runtime.go:140:6" })
 
 def decl77 : Decl :=
   (.func {
@@ -591,22 +1053,49 @@ def decl77 : Decl :=
   body := (some [
 (.varDecl [(.varSpec [(.ident "n" (.localVar true 40) { ty := (.named "sync" "notifyList" []), mode := .novalue })] [])]),
 (.expr (.call (.ident "runtime_notifyListCheck" (.func "sync" []) { ty := (.func [(.basic .uintptr)] false []), mode := .value }) [(.call (.selector (.ident "unsafe" (.pkgName "unsafe") { ty := (.unsupported "invalid type"), mode := .novalue }) "Sizeof" (.builtin "Sizeof") { ty := (.unsupported "invalid type"), mode := .builtin }) [(.ident "n" (.localVar false 40) { ty := (.named "sync" "notifyList" []), mode := .variable })] false { ty := (.basic .uintptr), mode := .constant, val := some (.int (32)) })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "runtime.go:53:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "runtime.go:53:6" })
 
 def decl78 : Decl :=
-  (.unsupported "not translated (goose config): throw" "runtime.go:58:1")
+  (.func {
+  name := "throw"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "runtime.go:58:6" })
 
 def decl79 : Decl :=
-  (.unsupported "not translated (goose config): fatal" "runtime.go:59:1")
+  (.func {
+  name := "fatal"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "_", ty := (.basic .string) }]
+  variadic := false
+  results := []
+  body := none
+  localTypes := []
+  hasBody := false
+  doc := ""
+  pos := "runtime.go:59:6" })
 
 def decl80 : Decl :=
-  (.unsupported "type declaration" "runtime2.go:13:1")
+  (.types [{ name := "notifyList", isAlias := false, typeParams := [], defn := (.struct [(.mk "wait" (.basic .uint32) false ""), (.mk "notify" (.basic .uint32) false ""), (.mk "lock" (.basic .uintptr) false ""), (.mk "head" (.basic .unsafePointer) false ""), (.mk "tail" (.basic .unsafePointer) false "")] "struct{wait uint32; notify uint32; lock uintptr; head unsafe.Pointer; tail unsafe.Pointer}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "runtime2.go:13:6" }])
 
 def decl81 : Decl :=
-  (.unsupported "type declaration" "rwmutex.go:39:1")
+  (.types [{ name := "RWMutex", isAlias := false, typeParams := [], defn := (.struct [(.mk "w" (.named "sync" "Mutex" []) false ""), (.mk "writerSem" (.basic .uint32) false ""), (.mk "readerSem" (.basic .uint32) false ""), (.mk "readerCount" (.named "sync/atomic" "Int32" []) false ""), (.mk "readerWait" (.named "sync/atomic" "Int32" []) false "")] "struct{w sync.Mutex; writerSem uint32; readerSem uint32; readerCount sync/atomic.Int32; readerWait sync/atomic.Int32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Lock", id := "Lock", index := [4], sig := (.func [] false []), recvPtr := true, recvName := "RWMutex", origin := "RWMutex.Lock" }, { name := "RLock", id := "RLock", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "RWMutex", origin := "RWMutex.RLock" }, { name := "RLocker", id := "RLocker", index := [7], sig := (.func [] false [(.named "sync" "Locker" [])]), recvPtr := true, recvName := "RWMutex", origin := "RWMutex.RLocker" }, { name := "RUnlock", id := "RUnlock", index := [2], sig := (.func [] false []), recvPtr := true, recvName := "RWMutex", origin := "RWMutex.RUnlock" }, { name := "TryLock", id := "TryLock", index := [5], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "RWMutex", origin := "RWMutex.TryLock" }, { name := "TryRLock", id := "TryRLock", index := [1], sig := (.func [] false [(.basic .bool)]), recvPtr := true, recvName := "RWMutex", origin := "RWMutex.TryRLock" }, { name := "Unlock", id := "Unlock", index := [6], sig := (.func [] false []), recvPtr := true, recvName := "RWMutex", origin := "RWMutex.Unlock" }, { name := "rUnlockSlow", id := "sync.rUnlockSlow", index := [3], sig := (.func [(.basic .int32)] false []), recvPtr := true, recvName := "RWMutex", origin := "RWMutex.rUnlockSlow" }], pos := "rwmutex.go:39:6" }])
 
 def decl82 : Decl :=
-  (.unsupported "const declaration" "rwmutex.go:47:1")
+  (.consts [{ names := [{ name := "rwmutexMaxReaders", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1073741824)) } }], comment := "" }])
 
 def decl83 : Decl :=
   (.func {
@@ -626,7 +1115,10 @@ def decl83 : Decl :=
 (.ifS none (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Enabled" (.const "internal/race" (.basic .untypedBool) (.bool false)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
 (.expr (.call (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Enable" (.func "internal/race" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Acquire" (.func "internal/race" []) { ty := (.func [(.basic .unsafePointer)] false []), mode := .value }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.fieldSel (.ident "rw" (.localVar false 41) { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .variable }) "readerSem" { kind := .fieldVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "rwmutex.go:67:1" })
+  localTypes := []
+  hasBody := true
+  doc := "RLock locks rw for reading.\n\nIt should not be used for recursive read locking; a blocked Lock\ncall excludes new readers from acquiring the lock. See the\ndocumentation on the [RWMutex] type."
+  pos := "rwmutex.go:67:20" })
 
 def decl84 : Decl :=
   (.func {
@@ -652,7 +1144,10 @@ def decl84 : Decl :=
 (.expr (.call (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Enable" (.func "internal/race" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Acquire" (.func "internal/race" []) { ty := (.func [(.basic .unsafePointer)] false []), mode := .value }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.fieldSel (.ident "rw" (.localVar false 42) { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .variable }) "readerSem" { kind := .fieldVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])] none)])])
-  pos := "rwmutex.go:87:1" })
+  localTypes := []
+  hasBody := true
+  doc := "TryRLock tries to lock rw for reading and reports whether it succeeded.\n\nNote that while correct uses of TryRLock do exist, they are rare,\nand use of TryRLock is often a sign of a deeper problem\nin a particular use of mutexes."
+  pos := "rwmutex.go:87:20" })
 
 def decl85 : Decl :=
   (.func {
@@ -672,7 +1167,10 @@ def decl85 : Decl :=
 (.expr (.call (.fieldSel (.ident "rw" (.localVar false 44) { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .variable }) "rUnlockSlow" { kind := .methodVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [3], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "RWMutex" } { ty := (.func [(.basic .int32)] false []), mode := .value }) [(.ident "r" (.localVar false 45) { ty := (.basic .int32), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ifS none (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Enabled" (.const "internal/race" (.basic .untypedBool) (.bool false)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
 (.expr (.call (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Enable" (.func "internal/race" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "rwmutex.go:114:1" })
+  localTypes := []
+  hasBody := true
+  doc := "RUnlock undoes a single [RWMutex.RLock] call;\nit does not affect other simultaneous readers.\nIt is a run-time error if rw is not locked for reading\non entry to RUnlock."
+  pos := "rwmutex.go:114:20" })
 
 def decl86 : Decl :=
   (.func {
@@ -689,7 +1187,10 @@ def decl86 : Decl :=
 (.expr (.call (.ident "fatal" (.func "sync" []) { ty := (.func [(.basic .string)] false []), mode := .value }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 121, 110, 99, 58, 32, 82, 85, 110, 108, 111, 99, 107, 32, 111, 102, 32, 117, 110, 108, 111, 99, 107, 101, 100, 32, 82, 87, 77, 117, 116, 101, 120]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ifS none (.binary .eql (.call (.fieldSel (.fieldSel (.ident "rw" (.localVar false 47) { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .variable }) "readerWait" { kind := .fieldVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [4], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync/atomic" "Int32" []), mode := .variable }) "Add" { kind := .methodVal, recv := (.named "sync/atomic" "Int32" []), index := [4], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "" } { ty := (.func [(.basic .int32)] false [(.basic .int32)]), mode := .value }) [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int32), mode := .constant, val := some (.int (-1)) })] false { ty := (.basic .int32), mode := .value }) (.basicLit { ty := (.basic .int32), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value }) [
 (.expr (.call (.ident "runtime_Semrelease" (.func "sync" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .bool), (.basic .int)] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "rw" (.localVar false 47) { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .variable }) "writerSem" { kind := .fieldVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (1)) })] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "rwmutex.go:129:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rwmutex.go:129:20" })
 
 def decl87 : Decl :=
   (.func {
@@ -712,7 +1213,10 @@ def decl87 : Decl :=
 (.expr (.call (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Enable" (.func "internal/race" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Acquire" (.func "internal/race" []) { ty := (.func [(.basic .unsafePointer)] false []), mode := .value }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.fieldSel (.ident "rw" (.localVar false 48) { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .variable }) "readerSem" { kind := .fieldVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Acquire" (.func "internal/race" []) { ty := (.func [(.basic .unsafePointer)] false []), mode := .value }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.fieldSel (.ident "rw" (.localVar false 48) { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .variable }) "writerSem" { kind := .fieldVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "rwmutex.go:144:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Lock locks rw for writing.\nIf the lock is already locked for reading or writing,\nLock blocks until the lock is available."
+  pos := "rwmutex.go:144:20" })
 
 def decl88 : Decl :=
   (.func {
@@ -741,7 +1245,10 @@ def decl88 : Decl :=
 (.expr (.call (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Acquire" (.func "internal/race" []) { ty := (.func [(.basic .unsafePointer)] false []), mode := .value }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.fieldSel (.ident "rw" (.localVar false 50) { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .variable }) "readerSem" { kind := .fieldVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Acquire" (.func "internal/race" []) { ty := (.func [(.basic .unsafePointer)] false []), mode := .value }) [(.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.unary .addr (.fieldSel (.ident "rw" (.localVar false 50) { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .variable }) "writerSem" { kind := .fieldVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ret [(.ident "true" (.const "" (.basic .untypedBool) (.bool true)) { ty := (.basic .bool), mode := .constant, val := some (.bool true) })])])
-  pos := "rwmutex.go:169:1" })
+  localTypes := []
+  hasBody := true
+  doc := "TryLock tries to lock rw for writing and reports whether it succeeded.\n\nNote that while correct uses of TryLock do exist, they are rare,\nand use of TryLock is often a sign of a deeper problem\nin a particular use of mutexes."
+  pos := "rwmutex.go:169:20" })
 
 def decl89 : Decl :=
   (.func {
@@ -766,10 +1273,25 @@ def decl89 : Decl :=
 (.expr (.call (.fieldSel (.fieldSel (.ident "rw" (.localVar false 51) { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .variable }) "w" { kind := .fieldVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [0], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.named "sync" "Mutex" []), mode := .variable }) "Unlock" { kind := .methodVal, recv := (.named "sync" "Mutex" []), index := [2], indirect := false, ptrRecv := true, addrHasMethod := true, localRecv := "Mutex" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.ifS none (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Enabled" (.const "internal/race" (.basic .untypedBool) (.bool false)) { ty := (.basic .untypedBool), mode := .constant, val := some (.bool false) }) [
 (.expr (.call (.selector (.ident "race" (.pkgName "internal/race") { ty := (.unsupported "invalid type"), mode := .novalue }) "Enable" (.func "internal/race" []) { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] none)])
-  pos := "rwmutex.go:201:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Unlock unlocks rw for writing. It is a run-time error if rw is\nnot locked for writing on entry to Unlock.\n\nAs with Mutexes, a locked [RWMutex] is not associated with a particular\ngoroutine. One goroutine may [RWMutex.RLock] ([RWMutex.Lock]) a RWMutex and then\narrange for another goroutine to [RWMutex.RUnlock] ([RWMutex.Unlock]) it."
+  pos := "rwmutex.go:201:20" })
 
 def decl90 : Decl :=
-  (.unsupported "not translated (goose config): syscall_hasWaitingReaders" "rwmutex.go:233:1")
+  (.func {
+  name := "syscall_hasWaitingReaders"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "rw", ty := (.pointer (.named "sync" "RWMutex" [])) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .bool) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "syscall_hasWaitingReaders reports whether any goroutine is waiting\nto acquire a read lock on rw. This exists because syscall.ForkLock\nis an RWMutex, and we can't change that without breaking compatibility.\nWe don't need or want RWMutex semantics for ForkLock, and we use\nthis private API to avoid having to change the type of ForkLock.\nFor more details see the syscall package."
+  pos := "rwmutex.go:233:6" })
 
 def decl91 : Decl :=
   (.func {
@@ -782,10 +1304,13 @@ def decl91 : Decl :=
   results := [{ name := "_", ty := (.named "sync" "Locker" []) }]
   body := (some [
 (.ret [(.call (.typeExpr { ty := (.pointer (.named "sync" "rlocker" [])), mode := .typexpr }) [(.ident "rw" (.localVar false 54) { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .variable })] false { ty := (.pointer (.named "sync" "rlocker" [])), mode := .value })])])
-  pos := "rwmutex.go:240:1" })
+  localTypes := []
+  hasBody := true
+  doc := "RLocker returns a [Locker] interface that implements\nthe [Locker.Lock] and [Locker.Unlock] methods by calling rw.RLock and rw.RUnlock."
+  pos := "rwmutex.go:240:20" })
 
 def decl92 : Decl :=
-  (.unsupported "type declaration" "rwmutex.go:244:1")
+  (.types [{ name := "rlocker", isAlias := false, typeParams := [], defn := (.named "sync" "RWMutex" []), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Lock", id := "Lock", index := [0], sig := (.func [] false []), recvPtr := true, recvName := "rlocker", origin := "rlocker.Lock" }, { name := "Unlock", id := "Unlock", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "rlocker", origin := "rlocker.Unlock" }], pos := "rwmutex.go:244:6" }])
 
 def decl93 : Decl :=
   (.func {
@@ -798,7 +1323,10 @@ def decl93 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.fieldSel (.call (.typeExpr { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .typexpr }) [(.ident "r" (.localVar false 55) { ty := (.pointer (.named "sync" "rlocker" [])), mode := .variable })] false { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .value }) "RLock" { kind := .methodVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "RWMutex" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "rwmutex.go:246:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rwmutex.go:246:19" })
 
 def decl94 : Decl :=
   (.func {
@@ -811,13 +1339,16 @@ def decl94 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.fieldSel (.call (.typeExpr { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .typexpr }) [(.ident "r" (.localVar false 56) { ty := (.pointer (.named "sync" "rlocker" [])), mode := .variable })] false { ty := (.pointer (.named "sync" "RWMutex" [])), mode := .value }) "RUnlock" { kind := .methodVal, recv := (.pointer (.named "sync" "RWMutex" [])), index := [2], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "RWMutex" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "rwmutex.go:247:1" })
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "rwmutex.go:247:19" })
 
 def decl95 : Decl :=
-  (.unsupported "type declaration" "waitgroup.go:48:1")
+  (.types [{ name := "WaitGroup", isAlias := false, typeParams := [], defn := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "state" (.named "sync/atomic" "Uint64" []) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{noCopy sync.noCopy; state sync/atomic.Uint64; sema uint32}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Add", id := "Add", index := [0], sig := (.func [(.basic .int)] false []), recvPtr := true, recvName := "WaitGroup", origin := "WaitGroup.Add" }, { name := "Done", id := "Done", index := [1], sig := (.func [] false []), recvPtr := true, recvName := "WaitGroup", origin := "WaitGroup.Done" }, { name := "Go", id := "Go", index := [3], sig := (.func [(.func [] false [])] false []), recvPtr := true, recvName := "WaitGroup", origin := "WaitGroup.Go" }, { name := "Wait", id := "Wait", index := [2], sig := (.func [] false []), recvPtr := true, recvName := "WaitGroup", origin := "WaitGroup.Wait" }], pos := "waitgroup.go:48:6" }])
 
 def decl96 : Decl :=
-  (.unsupported "const declaration" "waitgroup.go:60:1")
+  (.consts [{ names := [{ name := "waitGroupBubbleFlag", info := { ty := (.basic .untypedInt), mode := .constant, val := some (.int (2147483648)) } }], comment := "" }])
 
 def decl97 : Decl :=
   (.func {
@@ -862,7 +1393,10 @@ def decl97 : Decl :=
 (.expr (.call (.selector (.ident "synctest" (.pkgName "internal/synctest") { ty := (.unsupported "invalid type"), mode := .novalue }) "Disassociate" (.func "internal/synctest" [(.named "sync" "WaitGroup" [])]) { ty := (.func [(.pointer (.named "sync" "WaitGroup" []))] false []), mode := .value }) [(.ident "wg" (.localVar false 58) { ty := (.pointer (.named "sync" "WaitGroup" [])), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.forS none (some (.binary .neq (.ident "w" (.localVar false 63) { ty := (.basic .uint32), mode := .variable }) (.basicLit { ty := (.basic .uint32), mode := .constant, val := some (.int (0)) }) true true { ty := (.basic .untypedBool), mode := .value })) (some (.incDec (.ident "w" (.localVar false 63) { ty := (.basic .uint32), mode := .variable }) false)) [
 (.expr (.call (.ident "runtime_Semrelease" (.func "sync" []) { ty := (.func [(.pointer (.basic .uint32)), (.basic .bool), (.basic .int)] false []), mode := .value }) [(.unary .addr (.fieldSel (.ident "wg" (.localVar false 58) { ty := (.pointer (.named "sync" "WaitGroup" [])), mode := .variable }) "sema" { kind := .fieldVal, recv := (.pointer (.named "sync" "WaitGroup" [])), index := [2], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .uint32), mode := .variable }) { ty := (.pointer (.basic .uint32)), mode := .value }), (.ident "false" (.const "" (.basic .untypedBool) (.bool false)) { ty := (.basic .bool), mode := .constant, val := some (.bool false) }), (.basicLit { ty := (.basic .int), mode := .constant, val := some (.int (0)) })] false { ty := (.tuple []), mode := .novalue }))])])
-  pos := "waitgroup.go:77:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Add adds delta, which may be negative, to the [WaitGroup] task counter.\nIf the counter becomes zero, all goroutines blocked on [WaitGroup.Wait] are released.\nIf the counter goes negative, Add panics.\n\nCallers should prefer [WaitGroup.Go].\n\nNote that calls with a positive delta that occur when the counter is zero\nmust happen before a Wait. Calls with a negative delta, or calls with a\npositive delta that start when the counter is greater than zero, may happen\nat any time.\nTypically this means the calls to Add should execute before the statement\ncreating the goroutine or other event to be waited for.\nIf a WaitGroup is reused to wait for several independent sets of events,\nnew Add calls must happen after all previous Wait calls have returned.\nSee the WaitGroup example."
+  pos := "waitgroup.go:77:22" })
 
 def decl98 : Decl :=
   (.func {
@@ -875,7 +1409,10 @@ def decl98 : Decl :=
   results := []
   body := (some [
 (.expr (.call (.fieldSel (.ident "wg" (.localVar false 64) { ty := (.pointer (.named "sync" "WaitGroup" [])), mode := .variable }) "Add" { kind := .methodVal, recv := (.pointer (.named "sync" "WaitGroup" [])), index := [0], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "WaitGroup" } { ty := (.func [(.basic .int)] false []), mode := .value }) [(.unary .neg (.basicLit { ty := (.basic .untypedInt), mode := .constant, val := some (.int (1)) }) { ty := (.basic .int), mode := .constant, val := some (.int (-1)) })] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "waitgroup.go:155:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Done decrements the [WaitGroup] task counter by one.\nIt is equivalent to Add(-1).\n\nCallers should prefer [WaitGroup.Go].\n\nIn the terminology of [the Go memory model], a call to Done\n\"synchronizes before\" the return of any Wait call that it unblocks.\n\n[the Go memory model]: https://go.dev/ref/mem"
+  pos := "waitgroup.go:155:22" })
 
 def decl99 : Decl :=
   (.func {
@@ -920,7 +1457,10 @@ def decl99 : Decl :=
 (.ifS none (.ident "isReset" (.localVar false 70) { ty := (.basic .bool), mode := .variable }) [
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.basicLit { ty := (.basic .string), mode := .constant, val := some (.string [115, 121, 110, 99, 58, 32, 87, 97, 105, 116, 71, 114, 111, 117, 112, 32, 105, 115, 32, 114, 101, 117, 115, 101, 100, 32, 98, 101, 102, 111, 114, 101, 32, 112, 114, 101, 118, 105, 111, 117, 115, 32, 87, 97, 105, 116, 32, 104, 97, 115, 32, 114, 101, 116, 117, 114, 110, 101, 100]) })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.ret [])] none)])])
-  pos := "waitgroup.go:160:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Wait blocks until the [WaitGroup] task counter is zero."
+  pos := "waitgroup.go:160:22" })
 
 def decl100 : Decl :=
   (.func {
@@ -939,10 +1479,13 @@ def decl100 : Decl :=
 (.expr (.call (.ident "panic" (.builtin "panic") { ty := (.func [(.interface [] [])] false []), mode := .builtin }) [(.ident "x" (.localVar false 72) { ty := (.interface [] []), mode := .variable })] false { ty := (.tuple []), mode := .novalue }))] none),
 (.expr (.call (.fieldSel (.ident "wg" (.localVar false 71) { ty := (.pointer (.named "sync" "WaitGroup" [])), mode := .variable }) "Done" { kind := .methodVal, recv := (.pointer (.named "sync" "WaitGroup" [])), index := [1], indirect := true, ptrRecv := true, addrHasMethod := false, localRecv := "WaitGroup" } { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue })),
 (.expr (.call (.ident "f" (.localVar false 73) { ty := (.func [] false []), mode := .variable }) [] false { ty := (.tuple []), mode := .novalue }))] { ty := (.func [] false []), mode := .value }) [] false { ty := (.tuple []), mode := .novalue }))])
-  pos := "waitgroup.go:236:1" })
+  localTypes := []
+  hasBody := true
+  doc := "Go calls f in a new goroutine and adds that task to the [WaitGroup].\nWhen f returns, the task is removed from the WaitGroup.\n\nThe function f must not panic.\n\nIf the WaitGroup is empty, Go must happen before a [WaitGroup.Wait].\nTypically, this simply means Go is called to start tasks before Wait is called.\nIf the WaitGroup is not empty, Go may happen at any time.\nThis means a goroutine started by Go may itself call Go.\nIf a WaitGroup is reused to wait for several independent sets of tasks,\nnew Go calls must happen after all previous Wait calls have returned.\n\nIn the terminology of [the Go memory model], the return from f\n\"synchronizes before\" the return of any Wait call that it unblocks.\n\n[the Go memory model]: https://go.dev/ref/mem"
+  pos := "waitgroup.go:236:22" })
 
 def decl101 : Decl :=
-  (.unsupported "type declaration" "pool.go:23:1")
+  (.types [{ name := "poolModel", isAlias := false, typeParams := [], defn := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "items" (.slice (.alias "" "any" [] (.interface [] []))) false "")] "struct{mu sync.Mutex; items []any}"), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [], pos := "pool.go:23:6" }])
 
 def decl102 : Decl :=
   (.func {
@@ -958,32 +1501,66 @@ def decl102 : Decl :=
 (.ifS (some (.define [(.ident "l" (.localVar true 74) { ty := (.basic .unsafePointer), mode := .novalue })] [(.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "LoadPointer" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .unsafePointer))] false [(.basic .unsafePointer)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "p" (.localVar false 75) { ty := (.pointer (.named "sync" "Pool" [])), mode := .variable }) "local" { kind := .fieldVal, recv := (.pointer (.named "sync" "Pool" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .unsafePointer), mode := .variable }) { ty := (.pointer (.basic .unsafePointer)), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })])) (.binary .neq (.ident "l" (.localVar false 74) { ty := (.basic .unsafePointer), mode := .variable }) (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }) false true { ty := (.basic .untypedBool), mode := .value }) [
 (.ret [(.call (.ident "poolModelAt" (.func "sync" []) { ty := (.func [(.basic .unsafePointer)] false [(.pointer (.named "sync" "poolModel" []))]), mode := .value }) [(.ident "l" (.localVar false 74) { ty := (.basic .unsafePointer), mode := .variable })] false { ty := (.pointer (.named "sync" "poolModel" [])), mode := .value })])] none),
 (.expr (.call (.selector (.ident "atomic" (.pkgName "sync/atomic") { ty := (.unsupported "invalid type"), mode := .novalue }) "CompareAndSwapPointer" (.func "sync/atomic" []) { ty := (.func [(.pointer (.basic .unsafePointer)), (.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]), mode := .value }) [(.unary .addr (.fieldSel (.ident "p" (.localVar false 75) { ty := (.pointer (.named "sync" "Pool" [])), mode := .variable }) "local" { kind := .fieldVal, recv := (.pointer (.named "sync" "Pool" [])), index := [1], indirect := true, ptrRecv := false, addrHasMethod := false, localRecv := "" } { ty := (.basic .unsafePointer), mode := .variable }) { ty := (.pointer (.basic .unsafePointer)), mode := .value }), (.ident "nil" .nil { ty := (.basic .untypedNil), mode := .value }), (.call (.typeExpr { ty := (.basic .unsafePointer), mode := .typexpr }) [(.call (.ident "new" (.builtin "new") { ty := (.func [(.named "sync" "poolModel" [])] false [(.pointer (.named "sync" "poolModel" []))]), mode := .builtin }) [(.typeExpr { ty := (.named "sync" "poolModel" []), mode := .typexpr })] false { ty := (.pointer (.named "sync" "poolModel" [])), mode := .value })] false { ty := (.basic .unsafePointer), mode := .value })] false { ty := (.basic .bool), mode := .value }))])])
-  pos := "pool.go:32:1" })
+  localTypes := []
+  hasBody := true
+  doc := "poolModelOf returns the state of the pool p, installing a new, empty one on\nfirst use: p.local is nil in a zero Pool, and only this function writes it,\nwith a compare-and-swap from nil, so that racing first calls of Get and Put\nagree on one state."
+  pos := "pool.go:32:6" })
 
 def decl103 : Decl :=
-  (.unsupported "not translated (goose config): poolModelAt" "pool.go:48:1")
+  (.func {
+  name := "poolModelAt"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "l", ty := (.basic .unsafePointer) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "sync" "poolModel" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := "poolModelAt is (*poolModel)(l): a primitive stub (GooseLang: the identity on\nthe address, Perennial/TrustedCode/sync.lean), since the semantics converts\nan unsafe.Pointer only to a pointer to a plain type. poolModelOf calls it\nonly on a non-nil value of a Pool's field local, which is unexported and\nwhich, with Get and Put modelled, only poolModelOf writes, always with a\n*poolModel: so l is a *poolModel converted to unsafe.Pointer, and the\nconversion back is the identity, in Go as in the model."
+  pos := "pool.go:48:6" })
 
 def typeDecls : List TypeDecl := [
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
   { pkg := "sync", name := "Locker", typeParams := [], underlying := (.interface [(.mk "Lock" "" (.func [] false [])), (.mk "Unlock" "" (.func [] false []))] []) },
-  { pkg := "sync", name := "Cond", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "L" (.named "sync" "Locker" []) false ""), (.mk "notify" (.named "sync" "notifyList" []) false ""), (.mk "checker" (.named "sync" "copyChecker" []) false "")]) },
+  { pkg := "sync", name := "notifyList", typeParams := [], underlying := (.struct [(.mk "wait" (.basic .uint32) false ""), (.mk "notify" (.basic .uint32) false ""), (.mk "lock" (.basic .uintptr) false ""), (.mk "head" (.basic .unsafePointer) false ""), (.mk "tail" (.basic .unsafePointer) false "")] "struct{wait uint32; notify uint32; lock uintptr; head unsafe.Pointer; tail unsafe.Pointer}") },
   { pkg := "sync", name := "copyChecker", typeParams := [], underlying := (.basic .uintptr) },
-  { pkg := "sync", name := "notifyList", typeParams := [], underlying := (.struct [(.mk "wait" (.basic .uint32) false ""), (.mk "notify" (.basic .uint32) false ""), (.mk "lock" (.basic .uintptr) false ""), (.mk "head" (.basic .unsafePointer) false ""), (.mk "tail" (.basic .unsafePointer) false "")]) },
-  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")]) },
-  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")]) },
-  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")]) },
-  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")]) },
-  { pkg := "sync", name := "Pool", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "local" (.basic .unsafePointer) false ""), (.mk "localSize" (.basic .uintptr) false ""), (.mk "victim" (.basic .unsafePointer) false ""), (.mk "victimSize" (.basic .uintptr) false ""), (.mk "New" (.func [] false [(.interface [] [])]) false "")]) },
-  { pkg := "sync", name := "poolModel", typeParams := [], underlying := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "items" (.slice (.interface [] [])) false "")]) },
-  { pkg := "sync", name := "RWMutex", typeParams := [], underlying := (.struct [(.mk "w" (.named "sync" "Mutex" []) false ""), (.mk "writerSem" (.basic .uint32) false ""), (.mk "readerSem" (.basic .uint32) false ""), (.mk "readerCount" (.named "sync/atomic" "Int32" []) false ""), (.mk "readerWait" (.named "sync/atomic" "Int32" []) false "")]) },
-  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")]) },
-  { pkg := "sync", name := "rlocker", typeParams := [], underlying := (.struct [(.mk "w" (.named "sync" "Mutex" []) false ""), (.mk "writerSem" (.basic .uint32) false ""), (.mk "readerSem" (.basic .uint32) false ""), (.mk "readerCount" (.named "sync/atomic" "Int32" []) false ""), (.mk "readerWait" (.named "sync/atomic" "Int32" []) false "")]) },
-  { pkg := "sync", name := "WaitGroup", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "state" (.named "sync/atomic" "Uint64" []) false ""), (.mk "sema" (.basic .uint32) false "")]) },
+  { pkg := "sync", name := "Cond", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "L" (.named "sync" "Locker" []) false ""), (.mk "notify" (.named "sync" "notifyList" []) false ""), (.mk "checker" (.named "sync" "copyChecker" []) false "")] "struct{noCopy sync.noCopy; L sync.Locker; notify sync.notifyList; checker sync.copyChecker}") },
+  { pkg := "internal/sync", name := "HashTrieMap", typeParams := ["K", "V"], underlying := (.struct [(.mk "inited" (.named "sync/atomic" "Uint32" []) false ""), (.mk "initMu" (.named "internal/sync" "Mutex" []) false ""), (.mk "root" (.named "sync/atomic" "Pointer" [(.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])]) false ""), (.mk "keyHash" (.named "internal/sync" "hashFunc" []) false ""), (.mk "valEqual" (.named "internal/sync" "equalFunc" []) false ""), (.mk "seed" (.basic .uintptr) false "")] "struct{inited sync/atomic.Uint32; initMu internal/sync.Mutex; root sync/atomic.Pointer[internal/sync.indirect[K, V]]; keyHash internal/sync.hashFunc; valEqual internal/sync.equalFunc; seed uintptr}") },
+  { pkg := "sync", name := "Map", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "m" (.named "internal/sync" "HashTrieMap" [(.alias "" "any" [] (.interface [] [])), (.alias "" "any" [] (.interface [] []))]) false "")] "struct{_ sync.noCopy; m internal/sync.HashTrieMap[any, any]}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}") },
+  { pkg := "sync", name := "poolLocal", typeParams := [], underlying := (.struct [(.mk "poolLocalInternal" (.named "sync" "poolLocalInternal" []) true ""), (.mk "pad" (.array 96 (.alias "" "byte" [] (.basic .uint8))) false "")] "struct{sync.poolLocalInternal; pad [96]byte}") },
+  { pkg := "sync", name := "poolChain", typeParams := [], underlying := (.struct [(.mk "head" (.pointer (.named "sync" "poolChainElt" [])) false ""), (.mk "tail" (.named "sync/atomic" "Pointer" [(.named "sync" "poolChainElt" [])]) false "")] "struct{head *sync.poolChainElt; tail sync/atomic.Pointer[sync.poolChainElt]}") },
+  { pkg := "sync", name := "poolLocalInternal", typeParams := [], underlying := (.struct [(.mk "private" (.alias "" "any" [] (.interface [] [])) false ""), (.mk "shared" (.named "sync" "poolChain" []) false "")] "struct{private any; shared sync.poolChain}") },
+  { pkg := "sync", name := "Pool", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "local" (.basic .unsafePointer) false ""), (.mk "localSize" (.basic .uintptr) false ""), (.mk "victim" (.basic .unsafePointer) false ""), (.mk "victimSize" (.basic .uintptr) false ""), (.mk "New" (.func [] false [(.alias "" "any" [] (.interface [] []))]) false "")] "struct{noCopy sync.noCopy; local unsafe.Pointer; localSize uintptr; victim unsafe.Pointer; victimSize uintptr; New func() any}") },
+  { pkg := "sync", name := "poolModel", typeParams := [], underlying := (.struct [(.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "items" (.slice (.alias "" "any" [] (.interface [] []))) false "")] "struct{mu sync.Mutex; items []any}") },
+  { pkg := "sync/atomic", name := "Uint64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v uint64}") },
+  { pkg := "sync", name := "eface", typeParams := [], underlying := (.struct [(.mk "typ" (.basic .unsafePointer) false ""), (.mk "val" (.basic .unsafePointer) false "")] "struct{typ unsafe.Pointer; val unsafe.Pointer}") },
+  { pkg := "sync", name := "poolDequeue", typeParams := [], underlying := (.struct [(.mk "headTail" (.named "sync/atomic" "Uint64" []) false ""), (.mk "vals" (.slice (.named "sync" "eface" [])) false "")] "struct{headTail sync/atomic.Uint64; vals []sync.eface}") },
+  { pkg := "sync", name := "poolChainElt", typeParams := [], underlying := (.struct [(.mk "poolDequeue" (.named "sync" "poolDequeue" []) true ""), (.mk "next" (.named "sync/atomic" "Pointer" [(.named "sync" "poolChainElt" [])]) false ""), (.mk "prev" (.named "sync/atomic" "Pointer" [(.named "sync" "poolChainElt" [])]) false "")] "struct{sync.poolDequeue; next sync/atomic.Pointer[sync.poolChainElt]; prev sync/atomic.Pointer[sync.poolChainElt]}") },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
+  { pkg := "sync/atomic", name := "Int32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .int32) false "")] "struct{_ sync/atomic.noCopy; v int32}") },
+  { pkg := "sync", name := "RWMutex", typeParams := [], underlying := (.struct [(.mk "w" (.named "sync" "Mutex" []) false ""), (.mk "writerSem" (.basic .uint32) false ""), (.mk "readerSem" (.basic .uint32) false ""), (.mk "readerCount" (.named "sync/atomic" "Int32" []) false ""), (.mk "readerWait" (.named "sync/atomic" "Int32" []) false "")] "struct{w sync.Mutex; writerSem uint32; readerSem uint32; readerCount sync/atomic.Int32; readerWait sync/atomic.Int32}") },
+  { pkg := "sync", name := "rlocker", typeParams := [], underlying := (.struct [(.mk "w" (.named "sync" "Mutex" []) false ""), (.mk "writerSem" (.basic .uint32) false ""), (.mk "readerSem" (.basic .uint32) false ""), (.mk "readerCount" (.named "sync/atomic" "Int32" []) false ""), (.mk "readerWait" (.named "sync/atomic" "Int32" []) false "")] "struct{w sync.Mutex; writerSem uint32; readerSem uint32; readerCount sync/atomic.Int32; readerWait sync/atomic.Int32}") },
+  { pkg := "sync", name := "WaitGroup", typeParams := [], underlying := (.struct [(.mk "noCopy" (.named "sync" "noCopy" []) false ""), (.mk "state" (.named "sync/atomic" "Uint64" []) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{noCopy sync.noCopy; state sync/atomic.Uint64; sema uint32}") },
   { pkg := "internal/synctest", name := "Association", typeParams := [], underlying := (.basic .int) },
-  { pkg := "sync/atomic", name := "Uint64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")]) },
   { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
-  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct []) },
-  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct []) },
-  { pkg := "sync/atomic", name := "align64", typeParams := [], underlying := (.struct []) }]
+  { pkg := "sync/atomic", name := "Uint32", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "internal/sync", name := "indirect", typeParams := ["K", "V"], underlying := (.struct [(.mk "node" (.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)]) true ""), (.mk "dead" (.named "sync/atomic" "Bool" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false ""), (.mk "parent" (.pointer (.named "internal/sync" "indirect" [(.typeParam "K" 0), (.typeParam "V" 1)])) false ""), (.mk "children" (.array 16 (.named "sync/atomic" "Pointer" [(.named "internal/sync" "node" [(.typeParam "K" 0), (.typeParam "V" 1)])])) false "")] "struct{internal/sync.node[K, V]; dead sync/atomic.Bool; mu internal/sync.Mutex; parent *internal/sync.indirect[K, V]; children [16]sync/atomic.Pointer[internal/sync.node[K, V]]}") },
+  { pkg := "internal/sync", name := "hashFunc", typeParams := [], underlying := (.func [(.basic .unsafePointer), (.basic .uintptr)] false [(.basic .uintptr)]) },
+  { pkg := "internal/sync", name := "equalFunc", typeParams := [], underlying := (.func [(.basic .unsafePointer), (.basic .unsafePointer)] false [(.basic .bool)]) },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync/atomic", name := "align64", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "node", typeParams := ["K", "V"], underlying := (.struct [(.mk "isEntry" (.basic .bool) false "")] "struct{isEntry bool}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*", "Mutex", "Mutex.*", "rwmutexMaxReaders", "RWMutex", "RWMutex.*", "WaitGroup", "WaitGroup.*", "waitGroupBubbleFlag", "noCopy", "rlocker", "rlocker.*", "Once", "Once.*", "OnceFunc", "OnceValue", "OnceValues", "Cond", "Cond.*", "NewCond", "Locker", "init.0", "init.1", "Pool.Get", "Pool.Put", "runtime_Semacquire", "runtime_SemacquireRWMutex", "runtime_SemacquireRWMutexR", "runtime_SemacquireWaitGroup", "runtime_Semrelease", "runtime_notifyListAdd", "runtime_notifyListCheck", "runtime_notifyListNotifyAll", "runtime_notifyListNotifyOne", "runtime_notifyListWait", "runtime_registerPoolCleanup", "poolModelOf"], imports := ["sync/atomic", "internal/race", "internal/synctest", "internal/sync", "internal/gomodel"], trusted := ["poolModelAt", "copyChecker", "copyChecker.*"], skip := [], extraTranslated := ["Map", "Pool", "poolLocalInternal", "poolLocal", "poolDequeue", "eface", "dequeueNil", "poolChain", "notifyList", "poolModel"], bootstrap := none }
 
 def pkg : Package where
   path := "sync"
@@ -991,5 +1568,8 @@ def pkg : Package where
   imports := [{ path := "sync/atomic", name := "atomic" }, { path := "unsafe", name := "unsafe" }, { path := "internal/sync", name := "sync" }, { path := "internal/gomodel", name := "gomodel" }, { path := "internal/race", name := "race" }, { path := "runtime", name := "runtime" }, { path := "internal/synctest", name := "synctest" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57, decl58, decl59, decl60, decl61, decl62, decl63, decl64, decl65, decl66, decl67, decl68, decl69, decl70, decl71, decl72, decl73, decl74, decl75, decl76, decl77, decl78, decl79, decl80, decl81, decl82, decl83, decl84, decl85, decl86, decl87, decl88, decl89, decl90, decl91, decl92, decl93, decl94, decl95, decl96, decl97, decl98, decl99, decl100, decl101, decl102, decl103]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.sync

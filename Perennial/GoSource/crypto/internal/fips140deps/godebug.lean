@@ -14,19 +14,77 @@ namespace Perennial.GoSource.crypto.internal.fips140deps.godebug
 open Perennial.Goose.Go
 
 def decl0 : Decl :=
-  (.unsupported "type declaration" "godebug.go:11:1")
+  (.types [{ name := "Setting", isAlias := false, typeParams := [], defn := (.named "internal/godebug" "Setting" []), target := (.unsupported "not an alias"), isInterface := false, methodSet := [], ptrMethodSet := [{ name := "Value", id := "Value", index := [0], sig := (.func [] false [(.basic .string)]), recvPtr := true, recvName := "Setting", origin := "Setting.Value" }], pos := "godebug.go:11:6" }])
 
 def decl1 : Decl :=
-  (.unsupported "not translated (goose config): New" "godebug.go:13:1")
+  (.func {
+  name := "New"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.pointer (.named "crypto/internal/fips140deps/godebug" "Setting" [])) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "godebug.go:13:6" })
 
 def decl2 : Decl :=
-  (.unsupported "not translated (goose config): Value" "godebug.go:17:1")
+  (.func {
+  name := "Value"
+  recv := (some { name := "s", ty := (.pointer (.named "crypto/internal/fips140deps/godebug" "Setting" [])), typeName := "Setting" })
+  isInit := false
+  typeParams := []
+  params := []
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "godebug.go:17:19" })
 
 def decl3 : Decl :=
-  (.unsupported "not translated (goose config): Value" "godebug.go:21:1")
+  (.func {
+  name := "Value"
+  recv := none
+  isInit := false
+  typeParams := []
+  params := [{ name := "name", ty := (.basic .string) }]
+  variadic := false
+  results := [{ name := "_", ty := (.basic .string) }]
+  body := none
+  localTypes := []
+  hasBody := true
+  doc := ""
+  pos := "godebug.go:21:6" })
 
 def typeDecls : List TypeDecl := [
-  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) }]
+  { pkg := "internal/godebug", name := "Setting", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "setting" (.pointer (.named "internal/godebug" "setting" [])) true "")] "struct{name string; once sync.Once; *internal/godebug.setting}") },
+  { pkg := "crypto/internal/fips140deps/godebug", name := "Setting", typeParams := [], underlying := (.struct [(.mk "name" (.basic .string) false ""), (.mk "once" (.named "sync" "Once" []) false ""), (.mk "setting" (.pointer (.named "internal/godebug" "setting" [])) true "")] "struct{name string; once sync.Once; *internal/godebug.setting}") },
+  { pkg := "", name := "error", typeParams := [], underlying := (.interface [(.mk "Error" "" (.func [] false [(.basic .string)]))] []) },
+  { pkg := "sync", name := "Once", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "done" (.named "sync/atomic" "Bool" []) false ""), (.mk "m" (.named "sync" "Mutex" []) false "")] "struct{_ sync.noCopy; done sync/atomic.Bool; m sync.Mutex}") },
+  { pkg := "internal/godebug", name := "setting", typeParams := [], underlying := (.struct [(.mk "value" (.named "sync/atomic" "Pointer" [(.named "internal/godebug" "value" [])]) false ""), (.mk "nonDefaultOnce" (.named "sync" "Once" []) false ""), (.mk "nonDefault" (.named "sync/atomic" "Uint64" []) false ""), (.mk "info" (.pointer (.named "internal/godebugs" "Info" [])) false "")] "struct{value sync/atomic.Pointer[internal/godebug.value]; nonDefaultOnce sync.Once; nonDefault sync/atomic.Uint64; info *internal/godebugs.Info}") },
+  { pkg := "sync", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "sync/atomic", name := "Bool", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .uint32) false "")] "struct{_ sync/atomic.noCopy; v uint32}") },
+  { pkg := "sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync" "noCopy" []) false ""), (.mk "mu" (.named "internal/sync" "Mutex" []) false "")] "struct{_ sync.noCopy; mu internal/sync.Mutex}") },
+  { pkg := "sync/atomic", name := "Pointer", typeParams := ["T"], underlying := (.struct [(.mk "_" (.array 0 (.pointer (.typeParam "T" 0))) false ""), (.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "v" (.basic .unsafePointer) false "")] "struct{_ [0]*T; _ sync/atomic.noCopy; v unsafe.Pointer}") },
+  { pkg := "internal/godebug", name := "value", typeParams := [], underlying := (.struct [(.mk "text" (.basic .string) false ""), (.mk "bisect" (.pointer (.named "internal/bisect" "Matcher" [])) false "")] "struct{text string; bisect *internal/bisect.Matcher}") },
+  { pkg := "sync/atomic", name := "Uint64", typeParams := [], underlying := (.struct [(.mk "_" (.named "sync/atomic" "noCopy" []) false ""), (.mk "_" (.named "sync/atomic" "align64" []) false ""), (.mk "v" (.basic .uint64) false "")] "struct{_ sync/atomic.noCopy; _ sync/atomic.align64; v uint64}") },
+  { pkg := "internal/godebugs", name := "Info", typeParams := [], underlying := (.struct [(.mk "Name" (.basic .string) false ""), (.mk "Package" (.basic .string) false ""), (.mk "Changed" (.basic .int) false ""), (.mk "Old" (.basic .string) false ""), (.mk "Opaque" (.basic .bool) false ""), (.mk "Immutable" (.basic .bool) false "")] "struct{Name string; Package string; Changed int; Old string; Opaque bool; Immutable bool}") },
+  { pkg := "sync/atomic", name := "noCopy", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/sync", name := "Mutex", typeParams := [], underlying := (.struct [(.mk "state" (.basic .int32) false ""), (.mk "sema" (.basic .uint32) false "")] "struct{state int32; sema uint32}") },
+  { pkg := "internal/bisect", name := "Matcher", typeParams := [], underlying := (.struct [(.mk "verbose" (.basic .bool) false ""), (.mk "quiet" (.basic .bool) false ""), (.mk "enable" (.basic .bool) false ""), (.mk "list" (.slice (.named "internal/bisect" "cond" [])) false ""), (.mk "dedup" (.named "sync/atomic" "Pointer" [(.named "internal/bisect" "dedup" [])]) false "")] "struct{verbose bool; quiet bool; enable bool; list []internal/bisect.cond; dedup sync/atomic.Pointer[internal/bisect.dedup]}") },
+  { pkg := "sync/atomic", name := "align64", typeParams := [], underlying := (.struct [] "struct{}") },
+  { pkg := "internal/bisect", name := "cond", typeParams := [], underlying := (.struct [(.mk "mask" (.basic .uint64) false ""), (.mk "bits" (.basic .uint64) false ""), (.mk "result" (.basic .bool) false "")] "struct{mask uint64; bits uint64; result bool}") },
+  { pkg := "internal/bisect", name := "dedup", typeParams := [], underlying := (.struct [(.mk "recent" (.array 128 (.array 4 (.basic .uint64))) false ""), (.mk "mu" (.named "sync" "Mutex" []) false ""), (.mk "m" (.map (.basic .uint64) (.basic .bool)) false "")] "struct{recent [128][4]uint64; mu sync.Mutex; m map[uint64]bool}") }]
+
+def initOrder : List Initializer := []
+
+def config : Config :=
+  { translate := ["!*"], imports := ["!*"], trusted := ["Value"], skip := [], extraTranslated := [], bootstrap := none }
 
 def pkg : Package where
   path := "crypto/internal/fips140deps/godebug"
@@ -34,5 +92,8 @@ def pkg : Package where
   imports := [{ path := "internal/godebug", name := "godebug" }]
   decls := [decl0, decl1, decl2, decl3]
   typeDecls := typeDecls
+  config := config
+  initOrder := initOrder
+  leanRoots := []
 
 end Perennial.GoSource.crypto.internal.fips140deps.godebug
