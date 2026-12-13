@@ -254,6 +254,8 @@ structure Func where
 structure Import where
   path : String
   name : String
+  /-- the path as the import spec writes it (`ImportDecl`'s) -/
+  spec : String := ""
 
 /-- A declaration of the generated file (goose's `glang.Decl`), as it prints it
 (`Perennial/Goose/File.lean`). -/

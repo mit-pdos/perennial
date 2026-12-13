@@ -19,6 +19,7 @@ import (
 	"go/types"
 	"math"
 	"sort"
+	"strconv"
 	"strings"
 
 	"golang.org/x/tools/go/packages"
@@ -809,8 +810,10 @@ func Export(pkg *packages.Package, config *declfilter.FilterConfig, filter declf
 				continue
 			}
 			seen[n.Imported().Path()] = true
-			imports = append(imports, fmt.Sprintf("{ path := %s, name := %s }",
-				q(n.Imported().Path()), q(n.Imported().Name())))
+			// the path as the import spec writes it (a vendored package's differs)
+			spec, _ := strconv.Unquote(s.Path.Value)
+			imports = append(imports, fmt.Sprintf("{ path := %s, name := %s, spec := %s }",
+				q(n.Imported().Path()), q(n.Imported().Name()), q(spec)))
 		}
 	}
 	// error, the one predeclared named type with an underlying type

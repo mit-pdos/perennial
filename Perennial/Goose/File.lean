@@ -97,8 +97,10 @@ def writeFile (path : String) (importDecls : List String) (header : String) (dec
 def Package.file (p : Package) : String :=
   let ns := namespace_ p.path
   let nm := fileNaming p.path
+  -- `ImportDecl`: the path the import spec writes
   let importDecls := p.imports.map fun i =>
-    "public import " ++ module_ (rootPrefix p.leanRoots i.path ++ "Code") i.path ++ "\n"
+    let path := if i.spec == "" then i.path else i.spec
+    "public import " ++ module_ (rootPrefix p.leanRoots path ++ "Code") path ++ "\n"
   let h := (match p.bootstrap with
     | some prelude => "public import Perennial.Golang.Defn.Pre\n" ++
         String.join (prelude.map ("public import " ++ · ++ "\n"))

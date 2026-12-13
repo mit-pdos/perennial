@@ -513,10 +513,12 @@ structure TypeDecl where
   underlying : Ty
 deriving Repr, Inhabited
 
-/-- An imported package: its path and package name. -/
+/-- An imported package: its path and package name, and the path as its first import spec
+writes it (a vendored package's path differs: `vendor/golang.org/x/...`). -/
 structure Import where
   path : String
   name : String
+  spec : String := ""
 deriving Repr, Inhabited
 
 /-- The package's goose config (`declfilter.FilterConfig`, the `<pkg>.toml` of the config

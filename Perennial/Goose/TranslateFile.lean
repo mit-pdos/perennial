@@ -444,7 +444,7 @@ def anonStructDecls (a : AnonStruct) (emitted : List String) : Nat → M (List D
     for .mk _ ft _ _ in fs do
       for s in anonStructsByValue ft do
         if let .struct _ key := s then
-          if let some b := (← get).anonStructs.find? (·.name == anonStructName key) then
+          if let some b := (← get).anonStructs.find? (·.key == key) then
             let (ds, e) ← anonStructDecls b emitted fuel
             decls := decls ++ ds
             emitted := e
@@ -551,7 +551,7 @@ def typeSemantics (nm : Out.Naming) (specs : List Go.TypeSpec) : M (List Decl ×
     if cfg.action n == .translate then
       for s in anonStructsInDef spec.defn do
         if let .struct _ key := s then
-          if let some a := (← get).anonStructs.find? (·.name == anonStructName key) then
+          if let some a := (← get).anonStructs.find? (·.key == key) then
             let (ds, e) ← anonStructDecls a emitted 1000
             decls := decls ++ ds
             emitted := e
@@ -652,7 +652,8 @@ def translateFile (pkg : Go.Package) : Result := Id.run do
   let cfg := pkg.config
   let path := pkg.path
   let nm := Out.fileNaming path
-  let imports := pkg.imports.filter (cfg.shouldImport ·.path)
+  -- `imports`: the config keeps an import by the path its spec writes
+  let imports := pkg.imports.filter fun i => cfg.shouldImport (if i.spec == "" then i.path else i.spec)
   let mut st : St := {}
   let mut typeNamedDecls : List Decl := []
   let mut typeAliasDecls : List Decl := []
@@ -797,9 +798,13 @@ def translateFile (pkg : Go.Package) : Result := Id.run do
     (typeFields ++ funcFields ++ impFields)
   let finalDecls : List Decl := skippedDecl path skipped ++ [.verbatim info] ++ blankAxiom ++
     [initDecl] ++ typeDecls ++ [.pkgClass assumptions]
+  -- `anonStructOf`: two unnamed struct types with one name
+  for a in st.anonStructs do
+    if let some b := st.anonStructs.find? (fun b => b.name == a.name && b.key != a.key) then
+      failures := failures ++ [(a.name, s!"goose bug or invalid input: unnamed struct types {a.key} and {b.key} have the same name {a.name}")]
   let anonTypeDecls := st.anonStructs.flatMap (anonStructTypeDecls nm)
   pure { pkg := { path, name := pkg.name, funcs
-                  imports := imports.map fun i => { path := i.path, name := i.name }
+                  imports := imports.map fun i => { path := i.path, name := i.name, spec := i.spec }
                   decls := typeNamedDecls ++ anonTypeDecls ++ typeAliasDecls ++ constDecls ++ varDecls ++
                     funcDecls ++ implDecls ++ finalDecls
                   bootstrap := cfg.bootstrap, trusted := cfg.hasTrusted
