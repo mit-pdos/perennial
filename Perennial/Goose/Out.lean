@@ -296,6 +296,9 @@ structure Package where
   trusted : Bool := false
   /-- goose's `-lean-root` mappings. -/
   leanRoots : List (String × String) := []
+  /-- The paths of all the packages the source imports (those the config drops too), by which
+  the printer splits a name `"<pkg path>.<name>"`. -/
+  importPaths : List String := []
 
 def Package.func? (p : Package) (name : String) : Option Func :=
   p.funcs.find? (·.name == name)

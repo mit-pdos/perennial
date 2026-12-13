@@ -651,7 +651,7 @@ def translateFile (pkg : Go.Package) : Result := Id.run do
   let ctx : Ctx := { pkg }
   let cfg := pkg.config
   let path := pkg.path
-  let nm := Out.fileNaming path
+  let nm := Out.fileNaming path (pkg.imports.map (·.path))
   -- `imports`: the config keeps an import by the path its spec writes
   let imports := pkg.imports.filter fun i => cfg.shouldImport (if i.spec == "" then i.path else i.spec)
   let mut st : St := {}
@@ -808,7 +808,8 @@ def translateFile (pkg : Go.Package) : Result := Id.run do
                   decls := typeNamedDecls ++ anonTypeDecls ++ typeAliasDecls ++ constDecls ++ varDecls ++
                     funcDecls ++ implDecls ++ finalDecls
                   bootstrap := cfg.bootstrap, trusted := cfg.hasTrusted
-                  leanRoots := pkg.leanRoots }
+                  leanRoots := pkg.leanRoots
+                  importPaths := pkg.imports.map (·.path) }
          failures }
 
 end Perennial.Goose

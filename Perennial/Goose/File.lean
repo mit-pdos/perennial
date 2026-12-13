@@ -23,11 +23,18 @@ open _root_.Perennial.Goose.Naming
 /-- How the code of the package `path` refers to functions, variables and types: a name of
 the package by its Lean name in the package's namespace, another package's by its rooted name
 (`termIdent`, `pkgRef`, `LeanTypeDesc`). -/
-def fileNaming (path : String) : Naming :=
-  -- `"<pkg path>.<name>"`: the name is what follows the first `.` after the last `/`
+def fileNaming (path : String) (imports : List String := []) : Naming :=
+  -- `"<pkg path>.<name>"`: the package is this one or the longest import whose path is a prefix
+  -- (a path may contain dots: `gopkg.in/yaml.v2`); otherwise the name is what follows the first
+  -- `.` after the last `/`
   let split (f : String) : Option (String × String) :=
-    if f.startsWith (path ++ ".") then some (path, (f.drop (path.length + 1)).toString)
-    else if f.startsWith "unsafe." then some ("unsafe", (f.drop 7).toString)
+    let known := (path :: imports).filter (fun p => f.startsWith (p ++ "."))
+    match known.foldl (fun (b : Option String) p => match b with
+        | some q => if p.length > q.length then some p else some q
+        | none => some p) none with
+    | some p => some (p, (f.drop (p.length + 1)).toString)
+    | none =>
+    if f.startsWith "unsafe." then some ("unsafe", (f.drop 7).toString)
     else
       let segs := f.splitOn "/"
       match (segs.getLast!.splitOn ".") with
@@ -96,7 +103,7 @@ def writeFile (path : String) (importDecls : List String) (header : String) (dec
 /-- The generated file of the translation `p` (`File.Write`), unchunked. -/
 def Package.file (p : Package) : String :=
   let ns := namespace_ p.path
-  let nm := fileNaming p.path
+  let nm := fileNaming p.path p.importPaths
   -- `ImportDecl`: the path the import spec writes
   let importDecls := p.imports.map fun i =>
     let path := if i.spec == "" then i.path else i.spec
@@ -126,7 +133,7 @@ package whose `TypeAssumptions` classes have more than `chunkThreshold` fields i
 module that imports them and declares the `Assumptions` class. -/
 def Package.files (p : Package) : List (String × String) :=
   let ns := namespace_ p.path
-  let nm := fileNaming p.path
+  let nm := fileNaming p.path p.importPaths
   let total := p.decls.foldl (fun n d => match d with | .typeClass _ k => n + k | _ => n) 0
   if total ≤ chunkThreshold then [("", p.file)] else
   let target := max (chunkThreshold / 2) (total / 12)
