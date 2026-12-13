@@ -159,6 +159,21 @@ def main():
         "(Lean goose's input) to DIR, a Lean source root (etc/goose-lean-diff.py)",
     )
     parser.add_argument(
+        "--translator",
+        choices=["go", "lean", "both"],
+        default="go",
+        help="which translator writes Perennial/Code: goose (go, the default), Lean goose (lean: "
+        "goose-lean on each package's goose-ast export; proofgen runs as before), or goose with "
+        "Lean goose checking that its files are the same (both: exit 1 on a difference)",
+    )
+    parser.add_argument(
+        "--goose-lean",
+        metavar="PATH",
+        default=None,
+        help="the goose-lean executable (default: .lake/build/bin/goose-lean, built with "
+        "`lake build goose-lean` if missing)",
+    )
+    parser.add_argument(
         "--no-lean-equiv",
         action="store_true",
         help="do not regenerate Perennial/Goose/Equiv (the proofs that Lean goose's "
@@ -261,6 +276,17 @@ def main():
             check=True,
         )
 
+    # --translator lean/both: each package is also exported to lean_export_dir, which Lean goose
+    # (goose-lean) translates once every export is written
+    lean_export_dir = None
+    goose_lean_bin = None
+    if args.translator != "go" and not args.modelcheck and not args.dry_run and not args.export_ast:
+        lean_export_dir = tempfile.mkdtemp(prefix="goose-lean-src-")
+        atexit.register(shutil.rmtree, lean_export_dir, ignore_errors=True)
+        goose_lean_bin = args.goose_lean or path.join(perennial_dir, ".lake/build/bin/goose-lean")
+        if not path.exists(goose_lean_bin):
+            subprocess.run(["lake", "build", "goose-lean"], cwd=perennial_dir, check=True)
+
     # skiplint (goose/cmd/skiplint): separate from the translator, which neither
     # runs it nor depends on it; its warnings are printed at the end
     skiplint_warnings = []
@@ -309,6 +335,9 @@ def main():
         if goose_ast_bin is not None:
             do_run([goose_ast_bin, "-out", export_dir, "-configdir", code_dir,
                     "-dir", src_path] + tag_args + pkgs)
+        if lean_export_dir is not None:
+            do_run([goose_ast_bin, "-out", lean_export_dir, "-configdir", code_dir,
+                    "-dir", src_path] + tag_args + pkgs)
         if args.export_ast:
             return
 
@@ -317,7 +346,8 @@ def main():
             gopath = path.join(path.expanduser("~"), "go")
 
         goose_bin = path.join(gopath, "bin", "goose")
-        do_run(
+        if args.translator != "lean":
+          do_run(
             [
                 goose_bin,
                 "-out",
@@ -329,7 +359,7 @@ def main():
             ]
             + tag_args
             + pkgs
-        )
+          )
         run_skiplint(src_path, pkgs, tag_args)
 
         proofgen_bin = path.join(gopath, "bin", "proofgen")
@@ -462,6 +492,16 @@ def main():
     if args.std_lib:
         run_goose(goose_dir, "internal/runtime/atomic", "internal/runtime/sys", tags=std_tags)
     pm.wait_all()
+    # Lean goose: write (lean) or check (both) the Code files of every package exported
+    if lean_export_dir is not None:
+        exports = sorted(path.join(d, f) for d, _, fs in os.walk(lean_export_dir) for f in fs
+                         if f.endswith(".lean"))
+        cmd = [goose_lean_bin, "-out", code_dir] + (["-check"] if args.translator == "both" else []) + exports
+        if args.verbose:
+            print(" ".join(cmd[:4]) + f" ... ({len(exports)} exports)")
+        if subprocess.run(cmd).returncode != 0:
+            sys.exit("update-goose-new: Lean goose " +
+                     ("differs from goose (above)" if args.translator == "both" else "failed (above)"))
     # the proofs that Lean goose's translations equal the Go translator's, once
     # every package is translated and exported
     if not args.export_ast and not args.modelcheck and not args.dry_run and not args.no_lean_equiv:
