@@ -389,6 +389,11 @@ noncomputable def indexNamedBytes.ty [GooseExts] [GoGlobalContext] : go.GoType :
 
 attribute [irreducible] indexNamedBytes.ty
 
+noncomputable def nonIntSized.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.nonIntSized" [])
+
+attribute [irreducible] nonIntSized.ty
+
 noncomputable def Bar.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.Bar" [])
 
@@ -1792,6 +1797,9 @@ noncomputable def testIndexGenericString [GooseExts] [GoGlobalContext] : GoStrin
 
 noncomputable def testSliceNonIntBounds [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testSliceNonIntBounds"
+
+noncomputable def testNonIntSizesAtRunTime [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testNonIntSizesAtRunTime"
 
 noncomputable def testFooBarMutation [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testFooBarMutation"
@@ -15128,6 +15136,74 @@ noncomputable def testSliceNonIntBounds.impl [GooseExts] [GoGlobalContext] : val
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "x") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
+/-- non-int sizes and bounds computed at run time: a uint32 struct field as a
+    make size, a uint32 variable as a make size and in the bounds p[4:4+n] and
+    p[4+n:], and an int64 bound
+
+    go: slices.go:218:6 -/
+noncomputable def testNonIntSizesAtRunTime.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(W32 3))
+  (App (Val (GoInstruction (CompositeLiteral nonIntSized.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"total")) (ElementExpression go.uint32 (Var "$v0")))])))
+  (Let "d" (App (Val (GoInstruction (GoAlloc nonIntSized.ty))) (App (Val (GoInstruction (GoZeroVal nonIntSized.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.SliceType (go.GoType.SliceType go.byte))]))) (Val #())) (App (Val (GoInstruction (Convert go.uint32 go.int))) (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef nonIntSized.ty go!"total"))) (Var "d")))))
+  (Let "parts" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType (go.GoType.SliceType go.byte))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType (go.GoType.SliceType go.byte))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W32 2))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.SliceType go.byte)]))) (Val #())) (App (Val (GoInstruction (Convert go.uint32 go.int))) (App (Val (GoInstruction (GoOp GoPlus go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint32))) (Pair (Val #(W32 4)) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "n")))) (Val #(W32 1))))))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "p"))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 4))) (App (Val (GoInstruction (Convert go.uint32 go.int))) (App (Val (GoInstruction (GoOp GoPlus go.uint32))) (Pair (Val #(W32 4)) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "n"))))))))
+  (Let "v" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "p"))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.byte)))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (Convert go.uint32 go.int))) (App (Val (GoInstruction (GoOp GoPlus go.uint32))) (Pair (Val #(W32 4)) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "n")))))) (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$s")))))
+  (Let "rest" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 5))
+  (Let "k" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "p"))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.byte)))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (Convert go.int64 go.int))) (App (Val (GoInstruction (GoLoad go.int64))) (Var "k")))) (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$s")))))
+  (Let "q" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (If (If (If (If (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.SliceType go.byte))))) (Var "parts"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType (go.GoType.SliceType go.byte))]))) (Val #())) (Var "$a0"))) (Val #(W64 3)))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.SliceType go.byte))))) (Var "parts"))
+  (App (App (Val (GoInstruction (FuncResolve go.cap [(go.GoType.SliceType (go.GoType.SliceType go.byte))]))) (Val #())) (Var "$a0"))) (Val #(W64 3)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "p"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0"))) (Val #(W64 7)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "v"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0"))) (Val #(W64 2)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "v"))
+  (App (App (Val (GoInstruction (FuncResolve go.cap [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0"))) (Val #(W64 3)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "rest"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0"))) (Val #(W64 1)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "q"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0"))) (Val #(W64 2)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "q") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "k") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "rest") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "v") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "p") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "n") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType (go.GoType.SliceType go.byte))))) (Pair (Var "parts") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore nonIntSized.ty))) (Pair (Var "d") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
 /-- go: struct_pointers.go:14:17 -/
 noncomputable def Bar.mutate.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "bar"
@@ -18975,6 +19051,41 @@ attribute [instance] indexNamedBytes.TypeAssumptions.underlying
   indexNamedBytes.TypeAssumptions.method_set
   indexNamedBytes.TypeAssumptions.ptr_method_set
 
+structure nonIntSized [GooseExts] where
+  mk ::
+  total' : w32
+
+noncomputable instance nonIntSized.zero_val [GooseExts] : ZeroVal nonIntSized :=
+  ⟨nonIntSized.mk zeroValDef⟩
+
+@[reducible] noncomputable def nonIntSized.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"total" go.uint32)]
+
+@[irreducible] noncomputable def nonIntSized.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  nonIntSized.fieldsUnsealed
+
+noncomputable instance equals_unfold_nonIntSized [GooseExts] [GoGlobalContext] :
+    EqualsUnfold nonIntSized.fields nonIntSized.fieldsUnsealed :=
+  ⟨by unfold nonIntSized.fields; rfl⟩
+
+@[reducible] noncomputable def nonIntSized.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType nonIntSized.fields)
+
+class nonIntSized.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying nonIntSized.underlying nonIntSized
+  underlying : go.UnderlyingDirectedEq nonIntSized.ty nonIntSized.underlying
+  get_total : ∀ (x : nonIntSized), go.IsGoStepPureDetTagged under (StructFieldGet nonIntSized.underlying go!"total") #x (Val #(x.total'))
+  set_total : ∀ (x : nonIntSized) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet nonIntSized.underlying go!"total") (PairV #x #y) (Val #(({ x with total' := y } : nonIntSized)))
+  method_set : go.MethodSetIs nonIntSized.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType nonIntSized.ty) []
+
+attribute [instance] nonIntSized.TypeAssumptions.type_repr
+  nonIntSized.TypeAssumptions.underlying
+  nonIntSized.TypeAssumptions.get_total
+  nonIntSized.TypeAssumptions.set_total
+  nonIntSized.TypeAssumptions.method_set
+  nonIntSized.TypeAssumptions.ptr_method_set
+
 structure Bar [GooseExts] where
   mk ::
   a' : w64
@@ -19618,6 +19729,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   ArrayEditor_instance : ArrayEditor.TypeAssumptions
   appendNamedSlice_instance : appendNamedSlice.TypeAssumptions
   indexNamedBytes_instance : indexNamedBytes.TypeAssumptions
+  nonIntSized_instance : nonIntSized.TypeAssumptions
   Bar_instance : Bar.TypeAssumptions
   Foo_instance : Foo.TypeAssumptions
   TwoInts_instance : TwoInts.TypeAssumptions
@@ -20022,6 +20134,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testIndexGenericNamedBytes_unfold : FuncUnfold testIndexGenericNamedBytes [] testIndexGenericNamedBytes.impl
   testIndexGenericString_unfold : FuncUnfold testIndexGenericString [] testIndexGenericString.impl
   testSliceNonIntBounds_unfold : FuncUnfold testSliceNonIntBounds [] testSliceNonIntBounds.impl
+  testNonIntSizesAtRunTime_unfold : FuncUnfold testNonIntSizesAtRunTime [] testNonIntSizesAtRunTime.impl
   testFooBarMutation_unfold : FuncUnfold testFooBarMutation [] testFooBarMutation.impl
   NewS_unfold : FuncUnfold NewS [] NewS.impl
   testStructUpdates_unfold : FuncUnfold testStructUpdates [] testStructUpdates.impl
@@ -20144,6 +20257,7 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.ArrayEditor_instance
   Assumptions.appendNamedSlice_instance
   Assumptions.indexNamedBytes_instance
+  Assumptions.nonIntSized_instance
   Assumptions.Bar_instance
   Assumptions.Foo_instance
   Assumptions.TwoInts_instance
@@ -20548,6 +20662,7 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testIndexGenericNamedBytes_unfold
   Assumptions.testIndexGenericString_unfold
   Assumptions.testSliceNonIntBounds_unfold
+  Assumptions.testNonIntSizesAtRunTime_unfold
   Assumptions.testFooBarMutation_unfold
   Assumptions.NewS_unfold
   Assumptions.testStructUpdates_unfold

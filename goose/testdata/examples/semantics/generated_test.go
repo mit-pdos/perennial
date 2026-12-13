@@ -1091,6 +1091,10 @@ func (suite *GoTestSuite) TestSliceNonIntBounds() {
 	suite.Equal(true, testSliceNonIntBounds())
 }
 
+func (suite *GoTestSuite) TestNonIntSizesAtRunTime() {
+	suite.Equal(true, testNonIntSizesAtRunTime())
+}
+
 func (suite *GoTestSuite) TestFooBarMutation() {
 	suite.Equal(true, testFooBarMutation())
 }

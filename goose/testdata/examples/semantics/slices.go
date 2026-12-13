@@ -207,3 +207,23 @@ func testSliceNonIntBounds() bool {
 	return len(x) == 6 && cap(x) == 8 && len(y) == 3 && cap(y) == 7 &&
 		cap(z) == 6 && s == "ell" && len(w) == 4 && w[0] == 2
 }
+
+type nonIntSized struct {
+	total uint32
+}
+
+// non-int sizes and bounds computed at run time: a uint32 struct field as a
+// make size, a uint32 variable as a make size and in the bounds p[4:4+n] and
+// p[4+n:], and an int64 bound
+func testNonIntSizesAtRunTime() bool {
+	d := nonIntSized{total: 3}
+	parts := make([][]byte, d.total)
+	var n uint32 = 2
+	p := make([]byte, 4+n+1)
+	v := p[4 : 4+n]
+	rest := p[4+n:]
+	var k int64 = 5
+	q := p[k:]
+	return len(parts) == 3 && cap(parts) == 3 && len(p) == 7 && len(v) == 2 &&
+		cap(v) == 3 && len(rest) == 1 && len(q) == 2
+}
