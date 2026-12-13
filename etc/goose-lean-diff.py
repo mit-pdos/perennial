@@ -1,52 +1,55 @@
 #!/usr/bin/env python3
-"""Compare Lean goose with the Go translator, declaration by declaration.
+"""Compare Lean goose's generated files with the Go translator's, byte for byte.
 
 The switch to Lean goose (docs/design/goose-in-lean.md, "Switching to Lean goose")
-requires that, for every package etc/update-goose-new.py translates, the
-declarations Lean goose derives are the Go translator's, token for token: then no
-proof can tell them apart. This script measures how far that holds:
+requires that, for every package the Go translator translates, the file Lean goose
+generates (`Perennial.Goose.translateFile`, printed by `Out.Package.file`) is the Go
+translator's, byte for byte. This script measures how far that holds:
 
-1. export every package of etc/update-goose-new.py with goose-ast
-   (`update-goose-new.py --export-ast`), with the same directories, build tags and
-   goose configs, to Perennial/GoSource;
-2. run Lean goose (`Perennial.Goose.translate`) on each, and print the commands
-   `goose_derive` would elaborate for what it translates (`Perennial.Goose.Emit`);
-3. compare them with the declarations of the package's Perennial/Code file (the Go
-   translator's output: run etc/update-goose-new.py first if it may be stale),
-   ignoring whitespace and doc comments.
+1. (unless --no-export) export every package of etc/update-goose-new.py with goose-ast
+   (`update-goose-new.py --export-ast`), with the same directories, build tags and goose
+   configs, to the source root (default Perennial/GoSource);
+2. run Lean goose on each export and print its file;
+3. compare it with the package's Code file (the Go translator's output: run
+   etc/update-goose-new.py first if it may be stale).
 
-Each Go declaration is `same` (Lean goose emits it identically), `differs` (Lean
-goose emits a different one of the same name) or `missing`. A package is done
-when every declaration is `same`. The report (--report, default
-goose-lean-diff.txt in the scratch directory given) lists every package, the
-reasons Lean goose stops on each missing function, and each differing
-declaration.
+A package is `identical` when the two files are equal. For the others, the report splits
+both files into declarations (a line at column 0 after a blank line that starts a Lean
+command) and lists each declaration that differs (with its first differing line), is
+missing from Lean goose's file, or is extra, counted by kind (`impl`, `name`, `type`,
+`class`, ...), and the reasons Lean goose gives for the functions it does not translate.
 
-Usage (from the repository root, with the pinned Go first on PATH):
+Usage (from the repository root):
 
-    etc/goose-lean-diff.py --all ../goose-projs [--report FILE] [--no-export]
+    etc/goose-lean-diff.py [--no-export] [--src-root DIR] [--code-root DIR] [--module-prefix M]
+                           [--report FILE] [--lake CMD] [--only PKG...] [update-goose-new.py flags]
 
-The flags other than --report and --no-export are passed to update-goose-new.py
-(--goose-examples, --std-lib, --all DIR, ...).
+--src-root/--module-prefix name the exports (another project's, such as etcd-grove's
+`GoSource` exports) and --code-root the Go translator's files to compare with (default
+Perennial/Code). --lake runs Lean with another lake (e.g. /shared/tmp/vm/vmlake to run on
+the build VM).
 """
 
 import argparse
 import collections
-import difflib
-import glob
 import os
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
 from os import path
 
 ROOT = path.dirname(path.dirname(path.abspath(__file__)))
-SRC_ROOT = path.join(ROOT, "Perennial/GoSource")
 
 
 def go_ident_path(p):
     return p.replace(".", "_").replace("-", "_")
+
+
+def run(cmd, **kw):
+    print("+", " ".join(cmd), file=sys.stderr)
+    return subprocess.run(cmd, check=True, **kw)
 
 
 def lean_env():
@@ -55,176 +58,225 @@ def lean_env():
     return env
 
 
-def run(cmd, **kw):
-    print("+", " ".join(cmd), file=sys.stderr)
-    return subprocess.run(cmd, check=True, **kw)
-
-
-# A declaration of a generated file: its kind and name, and its text, normalized.
-DECL_START = re.compile(
-    r"^(?:@\[[^\]]*\] )?(?:noncomputable )?(def|abbrev|instance|class|structure|opaque|axiom|attribute|theorem|inductive)\s+(\S+)",
-)
-
-
-def strip_comments(text):
-    text = re.sub(r"/-.*?-/", "", text, flags=re.S)
-    return re.sub(r"--[^\n]*", "", text)
-
-
-def decls_of(text):
-    """The declarations of generated Lean text, by (kind, name), normalized."""
-    out = {}
-    cur = None
-    for line in strip_comments(text).splitlines():
-        m = DECL_START.match(line)
-        if m or re.match(r"^(namespace|end|section|noncomputable section|set_option|open|public|module|@\[expose\])\b", line):
-            cur = None
-        if m:
-            kind, name = m.group(1), m.group(2)
-            if kind == "attribute":
-                name = "attribute " + name
-            cur = (kind, name)
-            out[cur] = []
-        if cur is not None:
-            out[cur].append(line)
-    return {k: " ".join(" ".join(v).split()) for k, v in out.items()}
-
-
-def code_text(pkg_path):
-    """The Go translator's output for the package: its Code file, or its chunks."""
-    base = path.join(ROOT, "Perennial/Code", go_ident_path(pkg_path))
-    files = [base + ".lean"] if path.isfile(base + ".lean") else sorted(glob.glob(path.join(base, "chunk*.lean")))
-    return "\n".join(open(f).read() for f in files) if files else None
-
-
-def source_modules():
+def source_modules(src_root, prefix):
     mods = []
-    for dirpath, _, files in os.walk(SRC_ROOT):
+    for dirpath, _, files in os.walk(src_root):
         for f in files:
             if f.endswith(".lean"):
-                rel = path.relpath(path.join(dirpath, f), ROOT)[: -len(".lean")]
-                mods.append(rel.replace("/", "."))
+                rel = path.relpath(path.join(dirpath, f), src_root)[: -len(".lean")]
+                mods.append(prefix + "." + rel.replace("/", "."))
     return sorted(mods)
 
 
-def lean_outputs(mods, env):
-    """Run Lean goose and the emitter on every exported package."""
-    lines = ["import Perennial.Goose.Translate", "import Perennial.Goose.Emit"]
-    lines += [f"import {m}" for m in mods]
-    lines += ["open Perennial.Goose", "set_option maxRecDepth 100000"]
-    for m in mods:
-        ns = m
-        lines += [
-            "#eval show IO Unit from do",
-            f"  let src := {ns}.pkg",
-            "  let r := translate src",
-            "  let p := { r.pkg with name := src.name, imports := src.imports.map fun i => { path := i.path, name := i.name } }",
-            '  IO.println s!"@@PKG\\t{src.path}\\t{r.failures.length}"',
-            "  for (n, e) in r.failures do IO.println s!\"@@FAIL\\t{n}\\t{e}\"",
-            "  for f in r.pkg.funcs do IO.println s!\"@@OK\\t{f.name}\"",
-            '  for c in Emit.package p "tr" do IO.println "@@CMD"; IO.println c',
-        ]
-    with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False) as f:
-        f.write("\n".join(lines) + "\n")
-        script = f.name
-    r = subprocess.run(["lake", "env", "lean", script], cwd=ROOT, env=env,
-                       capture_output=True, text=True)
-    if r.returncode != 0:
-        errs = [l for l in r.stdout.splitlines() if not l.startswith("@@")]
-        sys.exit(f"Lean goose failed ({script}):\n" + "\n".join(errs[-40:]) + r.stderr[-2000:])
-    out = r.stdout
-    os.unlink(script)
-    pkgs = {}
-    cur = None
-    for line in out.split("\n"):
-        if line.startswith("@@PKG\t"):
-            _, p, _ = line.split("\t")
-            cur = pkgs[p] = {"fail": {}, "ok": [], "cmds": []}
-        elif line.startswith("@@FAIL\t"):
-            _, n, e = (line.split("\t", 2) + [""])[:3]
-            cur["fail"][n] = e
-        elif line.startswith("@@OK\t"):
-            cur["ok"].append(line.split("\t", 1)[1])
-        elif line == "@@CMD":
-            cur["cmds"].append([])
-        elif cur is not None and cur["cmds"]:
-            cur["cmds"][-1].append(line)
-    return pkgs
+def code_files(code_root, pkg_path):
+    """The Go translator's file(s) for the package: the module, and its chunks, by name."""
+    base = path.join(code_root, go_ident_path(pkg_path))
+    out = {}
+    if path.isfile(base + ".lean"):
+        out[""] = open(base + ".lean").read()
+    if path.isdir(base):
+        for f in sorted(os.listdir(base)):
+            if re.fullmatch(r"chunk\d+\.lean", f):
+                out[f[: -len(".lean")]] = open(path.join(base, f)).read()
+    return out
 
 
-def go_name(decl_name):
-    """The Go function name of an `.impl` declaration (`f.impl`, `«f».impl`, `f'.impl`)."""
-    n = decl_name[: -len(".impl")].replace("«", "").replace("»", "")
-    return n[:-1] if n.endswith("'") else n
+def lean_outputs(mods, lake, env, batch):
+    """Lean goose's file for each export: {pkg path: {"file": text, "fail": [(name, why)]}}."""
+    out = {}
+    for i in range(0, len(mods), batch):
+        part = mods[i:i + batch]
+        lines = ["import Perennial.Goose.TranslateFile", "import Perennial.Goose.File"]
+        lines += [f"import {m}" for m in part]
+        lines += ["open Perennial.Goose", "set_option maxRecDepth 100000"]
+        for m in part:
+            lines += [
+                "#eval show IO Unit from do",
+                f"  let src := {m}.pkg",
+                "  let r := translateFile src",
+                '  IO.println s!"@@PKG\\t{src.path}"',
+                '  for (n, e) in r.failures do IO.println s!"@@FAIL\\t{n}\\t{(e.replace "\\n" " ")}"',
+                '  IO.println "@@FILE"',
+                "  IO.print r.pkg.file",
+                '  IO.println ""',
+                '  IO.println "@@END"',
+            ]
+        d = path.join(ROOT, ".goose-lean-diff")
+        os.makedirs(d, exist_ok=True)
+        script = path.join(d, f"run{i // batch}.lean")
+        with open(script, "w") as f:
+            f.write("\n".join(lines) + "\n")
+        # output to files, not pipes: a remote lake (vmlake) may leave a process holding a
+        # pipe open after it exits
+        with open(script + ".out", "w") as fo, open(script + ".err", "w") as fe:
+            r = subprocess.run(lake + ["env", "lean", path.relpath(script, ROOT)], cwd=ROOT, env=env,
+                               stdout=fo, stderr=fe)
+        r.stdout, r.stderr = open(script + ".out").read(), open(script + ".err").read()
+        if r.returncode != 0 and "@@PKG" not in r.stdout:
+            sys.exit(f"Lean goose failed ({script}):\n{r.stdout[-4000:]}{r.stderr[-2000:]}")
+        cur, buf = None, None
+        for line in r.stdout.split("\n"):
+            if buf is not None:
+                if line == "@@END":
+                    cur["file"] = "\n".join(buf)
+                    buf = None
+                else:
+                    buf.append(line)
+            elif line.startswith("@@PKG\t"):
+                cur = out[line.split("\t", 1)[1]] = {"fail": [], "file": None}
+            elif line.startswith("@@FAIL\t"):
+                _, n, e = (line.split("\t", 2) + [""])[:3]
+                cur["fail"].append((n, e))
+            elif line == "@@FILE":
+                buf = []
+        if r.returncode != 0:
+            print(f"warning: lean exited {r.returncode} on {script}:\n{r.stderr[-2000:]}", file=sys.stderr)
+    return out
+
+
+CMD = re.compile(r"^(?:/--.*?-/\n)?(?:@\[[^\]]*\] )?(?:noncomputable )?"
+                 r"(def|abbrev|instance|class|structure|opaque|axiom|attribute|theorem|inductive|namespace|end)\s+(\S+)", re.S)
+
+
+def kind_of(kind, name, text):
+    if kind == "def" and name.endswith(".impl"):
+        return "impl"
+    if kind == "def" and "GoString :=" in text.split("\n")[0 if not text.startswith("/--") else -1]:
+        return "name"
+    if kind in ("def", "opaque") and (name.endswith(".ty") or "go.GoType" in text.split(":=")[0]):
+        return "type"
+    if kind == "class":
+        return "class"
+    if kind == "structure":
+        return "structure"
+    return kind
+
+
+def decls_of(text):
+    """The declarations of a generated file: blocks separated by blank lines, keyed by their
+    command and name (numbered if repeated)."""
+    blocks = re.split(r"\n\n(?=\S)", text)
+    out = collections.OrderedDict()
+    for b in blocks:
+        m = CMD.match(b)
+        key = (m.group(1), m.group(2)) if m else ("text", b.split("\n", 1)[0][:60])
+        k, n = key, 1
+        while k in out:
+            n += 1
+            k = (key[0], f"{key[1]}#{n}")
+        out[k] = b
+    return out
+
+
+def first_diff(a, b):
+    al, bl = a.split("\n"), b.split("\n")
+    for i, (x, y) in enumerate(zip(al, bl)):
+        if x != y:
+            return i + 1, x, y
+    return min(len(al), len(bl)) + 1, "\n".join(al[len(bl):])[:200], "\n".join(bl[len(al):])[:200]
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--report", default=None)
-    ap.add_argument("--no-export", action="store_true", help="use the exports already in Perennial/GoSource")
+    ap.add_argument("--no-export", action="store_true", help="use the exports already in the source root")
+    ap.add_argument("--src-root", default=path.join(ROOT, "Perennial/GoSource"))
+    ap.add_argument("--module-prefix", default="Perennial.GoSource")
+    ap.add_argument("--code-root", default=path.join(ROOT, "Perennial/Code"))
+    ap.add_argument("--lake", default="lake", help="the lake command (e.g. /shared/tmp/vm/vmlake)")
+    ap.add_argument("--batch", type=int, default=40, help="packages per Lean run")
+    ap.add_argument("--only", nargs="*", help="only these packages (Go paths, or prefixes ending in /...)")
     args, rest = ap.parse_known_args()
     env = lean_env()
+    lake = shlex.split(args.lake)
 
     if not args.no_export:
-        run([sys.executable, path.join(ROOT, "etc/update-goose-new.py"), "--export-ast", SRC_ROOT] + rest,
+        run([sys.executable, path.join(ROOT, "etc/update-goose-new.py"), "--export-ast", args.src_root] + rest,
             cwd=ROOT)
-    mods = source_modules()
-    run(["lake", "build", "Perennial.Goose.Translate", "Perennial.Goose.Emit"] + mods, cwd=ROOT, env=env)
-    pkgs = lean_outputs(mods, env)
+    elif rest:
+        ap.error(f"unknown arguments {rest} (with --no-export)")
+    mods = source_modules(args.src_root, args.module_prefix)
+    if args.only:
+        def wanted(m):
+            p = m[len(args.module_prefix) + 1:]
+            return any(go_ident_path(o.rstrip("/.")).replace("/", ".") == p or
+                       (o.endswith("/...") and p.startswith(go_ident_path(o[:-4]).replace("/", ".")))
+                       for o in args.only)
+        mods = [m for m in mods if wanted(m)]
+    with open(path.join(ROOT, ".goose-lean-diff.build.log"), "w") as log:
+        r = subprocess.run(lake + ["build", "Perennial.Goose.TranslateFile", "Perennial.Goose.File"] + mods,
+                           cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
+    if r.returncode != 0:
+        sys.exit("lake build failed: see .goose-lean-diff.build.log")
+    pkgs = lean_outputs(mods, lake, env, args.batch)
 
     totals = collections.Counter()
     reasons = collections.Counter()
     rows, diffs = [], []
     for p in sorted(pkgs):
-        code = code_text(p)
-        if code is None:
+        go_files = code_files(args.code_root, p)
+        if not go_files:
             continue  # not a package the Go translator translates
-        go = decls_of(code)
-        lean = decls_of("\n".join("\n".join(c) for c in pkgs[p]["cmds"]))
+        lean = pkgs[p]["file"] or ""
+        dump = path.join(ROOT, ".goose-lean-diff", "out", go_ident_path(p) + ".lean")
+        os.makedirs(path.dirname(dump), exist_ok=True)
+        with open(dump, "w") as f:
+            f.write(lean)
+        go = go_files.get("", "")
+        chunked = len(go_files) > 1
         st = collections.Counter()
-        for k, text in go.items():
-            impl = k[0] in ("def", "opaque") and k[1].endswith(".impl")
-            kind = "impl" if impl else "other"
-            if k in lean and lean[k] == text:
-                st[kind + " same"] += 1
-            elif k in lean:
-                st[kind + " differs"] += 1
-                diffs.append((p, k, text, lean[k]))
-            else:
-                st[kind + " missing"] += 1
-                if impl and k[0] == "def":
-                    r = pkgs[p]["fail"].get(go_name(k[1]), "not exported (a method, or named differently)")
-                    reasons[re.sub(r"\d+", "N", r)[:100]] += 1
-                elif impl:
-                    reasons["(trusted or axiomatized: opaque .impl; the config is not an input yet)"] += 1
+        if lean == go and not chunked:
+            st["identical"] = 1
+        else:
+            gd = decls_of("\n".join(go_files[k] for k in sorted(go_files)))
+            ld = decls_of(lean)
+            for k, text in gd.items():
+                kind = kind_of(k[0], k[1], text)
+                if k in ld and ld[k] == text:
+                    st[kind + " same"] += 1
+                elif k in ld:
+                    st[kind + " differs"] += 1
+                    diffs.append((p, k, kind, first_diff(text, ld[k])))
+                else:
+                    st[kind + " missing"] += 1
+            for k in ld:
+                if k not in gd:
+                    st[kind_of(k[0], k[1], ld[k]) + " extra"] += 1
+            if chunked:
+                st["chunked"] = 1
+        for n, why in pkgs[p]["fail"]:
+            reasons[re.sub(r"\d+", "N", why)[:110]] += 1
         totals.update(st)
-        done = all(v == 0 for k, v in st.items() if not k.endswith("same"))
-        rows.append((p, st, done))
+        rows.append((p, st))
 
-    out = []
-    out.append(f"packages: {len(rows)}, done: {sum(1 for r in rows if r[2])}")
-    for kind in ("impl", "other"):
-        out.append(f"{kind:5}: same {totals[kind + ' same']}, differs {totals[kind + ' differs']}, "
-                   f"missing {totals[kind + ' missing']}")
+    ident = sum(1 for _, st in rows if st["identical"])
+    out = [f"packages: {len(rows)}, identical: {ident}"]
+    kinds = sorted({k.rsplit(" ", 1)[0] for k in totals if " " in k})
+    for kind in kinds:
+        out.append(f"  {kind:10}: same {totals[kind + ' same']}, differs {totals[kind + ' differs']}, "
+                   f"missing {totals[kind + ' missing']}, extra {totals[kind + ' extra']}")
     out.append("")
-    out.append("Why Lean goose does not translate a function the Go translator translates:")
+    out.append("Why Lean goose does not translate a declaration:")
     for r, c in reasons.most_common():
         out.append(f"{c:6}  {r}")
     out.append("")
-    out.append("Packages (impl same/differs/missing; other same/differs/missing):")
-    for p, st, done in rows:
-        out.append(f"  {'DONE ' if done else '     '}{p}: impl {st['impl same']}/{st['impl differs']}/{st['impl missing']}; "
-                   f"other {st['other same']}/{st['other differs']}/{st['other missing']}")
+    out.append("Packages:")
+    for p, st in rows:
+        if st["identical"]:
+            out.append(f"  IDENTICAL {p}")
+        else:
+            out.append(f"            {p}: " + ", ".join(f"{k} {v}" for k, v in sorted(st.items()) if not k.endswith("same")))
     out.append("")
     out.append(f"Differing declarations ({len(diffs)}):")
-    for p, k, g, l in diffs:
-        out.append(f"--- {p}: {k[0]} {k[1]}")
-        out += ["    " + d for d in difflib.unified_diff(g.split(" "), l.split(" "), "go", "lean", n=3, lineterm="")][:40]
+    for p, k, kind, (line, g, l) in diffs:
+        out.append(f"--- {p}: {kind} {k[0]} {k[1]} (line {line})")
+        out.append(f"    go:   {g[:300]}")
+        out.append(f"    lean: {l[:300]}")
     report = "\n".join(out) + "\n"
     rpath = args.report or path.join(tempfile.gettempdir(), "goose-lean-diff.txt")
     with open(rpath, "w") as f:
         f.write(report)
-    print("\n".join(out[: out.index("Packages (impl same/differs/missing; other same/differs/missing):")]))
+    print("\n".join(out[: out.index("Packages:")]))
     print(f"full report: {rpath}")
 
 
