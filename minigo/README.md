@@ -1,72 +1,61 @@
 # minigo
 
-A compiler, written in Go, from a tiny subset of Go to RISC-V (RV64IM) Linux
-executables. It exists to experiment with proving a Go compiler correct, so both
-the language and the compiler are as small as possible.
+A compiler, written in Lean, from a tiny subset of Go to RISC-V Linux binaries.
+It is an experiment towards a compiler correctness proof: for now there is only
+the compiler, as plain total functions.
 
-    go run ./minigo/cmd/minigo < minigo/testdata/example.go > example
-    chmod +x example && qemu-riscv64 ./example; echo $?    # 2
+| File | |
+|---|---|
+| `MiniGo/Syntax.lean` | the abstract syntax of programs |
+| `MiniGo/Compiler.lean` | code generation, and `compile : Program → Option (List Byte)`, which returns the bytes of an executable |
+| `MiniGo/Asm.lean` | the RV64IM instructions used, and their encoding |
+| `MiniGo/Elf.lean` | the ELF file around the code |
+| `MiniGo/Main.lean` | writes the executable to a file |
+| `cmd/minigo-ast` | the front end, in Go: translates Go source to a `Program` |
+
+The front end is unverified and meant to stay trusted. It parses and type-checks
+with Go's standard library (`go/parser`, `go/types`).
 
 ## Language
 
-A program is one `main` function that declares `uint64` variables and does
-arithmetic on them:
+A program is a `package main` whose only declaration is `func main()`. The
+statements of `main` are
 
-    program = "package" "main" NL "func" "main" "(" ")" "{" { stmt NL } "}" NL
-    stmt    = "var" ident "uint64" [ "=" expr ]
-            | ident "=" expr
-            | "_" "=" expr
-    expr    = term { ("+" | "-") term }
-    term    = factor { ("*" | "/" | "%") factor }
-    factor  = decimal | ident | "(" expr ")"
+    var x uint64
+    var x uint64 = e        (also var x = e and x := e, if e is a uint64)
+    x = e
+    _ = e
 
-`NL` is a newline where Go would insert a semicolon; other newlines are ignored.
-Comments are `// ` to the end of the line.
+where `e` is a `uint64` expression made of variables, constants, parentheses, and
+`+`, `-`, `*`, `/`, `%`. Go's type checker evaluates constant expressions, so
+`1<<63 - 1` becomes a single literal. The front end rejects everything else.
 
-Arithmetic wraps modulo 2^64. A program exits with status 0, or with status 2
-when it divides by zero, as in Go. Unlike Go, it then prints no panic message.
-Nothing else about a run is observable: there is no output.
+Arithmetic wraps around modulo 2^64. Dividing by zero panics: the binary exits
+with status 2, like a Go program, but prints no message. Otherwise it exits with
+status 0. Exiting is its only system call.
 
-minigo is meant to accept only programs that Go accepts, with the same meaning.
-That is why it rejects some things that fit the grammar:
+`compile` fails if a variable is undeclared or declared twice, or if the program
+needs more than 256 stack slots, for its variables and the temporaries of its
+deepest expression together. The generated code is described at the top of
+`Compiler.lean`.
 
-* as Go does: undefined, redeclared and unused variables, literals that do not
-  fit, division by the constant 0;
-* operators on two literals, like `1 - 2`, which Go evaluates at compile time
-  with arbitrary precision, and `_ = 1`, where the constant is an `int`;
-* a variable called `uint64`, which would hide the type;
-* octal literals, non-ASCII characters, and comments without the space, which
-  can be compiler directives (`//go:embed`).
+## Usage
 
-A program also has at most 256 stack slots, for variables and the temporaries of
-the deepest expression together; beyond that it is rejected.
+From the root of the repository, with Go 1.26 and Lean's `lake` on the `PATH`:
 
-## Compiler
+    lake build MiniGo
+    go run ./minigo/cmd/minigo-ast < minigo/testdata/example.go > example.lean
+    lake env lean --run example.lean example
+    qemu-riscv64 ./example; echo $?
 
-`Compile` is a function from source bytes to an ELF file or an error:
-
-| File         | Step                                                        |
-|--------------|-------------------------------------------------------------|
-| `lex.go`     | bytes to tokens, with Go's newline rule                     |
-| `parse.go`   | tokens to `[]Stmt`, resolving names and checking the program |
-| `codegen.go` | `[]Stmt` to RV64IM instruction words                        |
-| `elf.go`     | instruction words to an executable                          |
-
-After parsing (`ast.go`) there is a single kind of statement, "evaluate an
-expression and store it in variable number i, or discard it": declarations and
-assignments differ only in whether i is new.
-
-The generated code has a 2048-byte frame at `sp`. Variable i lives in slot i, at
-`sp + 8*i`; a statement's temporaries use the slots after the variables declared
-so far. An expression leaves its value in `t0`. The only branch is the one at
-each division that skips the exit with status 2.
+The example exits with status 2.
 
 ## Tests
 
-    QEMU_RISCV64=/path/to/qemu-riscv64 go test ./minigo
+    go test ./minigo/...
 
-`TestDifferential` compares random programs compiled by minigo with the same
-programs compiled by the Go toolchain: exit statuses, and a hash of the final
-values of the variables. It is skipped if there is no `qemu-riscv64`.
-`TestSubset` checks that `go/types` accepts every mutated program that minigo
-accepts.
+`TestDifferential` compiles fixed and random programs with both minigo and the Go
+toolchain, and compares exit statuses and (through a hash) the final values of
+the variables. It runs the binaries with `qemu-riscv64`, or `$QEMU_RISCV64` if
+set, and is skipped if there is none. The other tests cover what the front end
+accepts and rejects.

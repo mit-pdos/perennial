@@ -11,6 +11,11 @@ subDir = "Iris"
 [[lean_lib]]
 name = "Perennial"
 
+# An experiment, separate from Perennial: a compiler for a tiny subset of Go.
+[[lean_lib]]
+name = "MiniGo"
+srcDir = "minigo"
+
 [leanOptions]
 linter.unusedSectionVars = false
 
