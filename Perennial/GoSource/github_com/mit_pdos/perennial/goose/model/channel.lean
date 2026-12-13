@@ -525,7 +525,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/model/channel"
   name := "channel"
-  imports := [{ path := "github.com/goose-lang/primitive", name := "primitive" }]
+  imports := [{ path := "github.com/goose-lang/primitive", name := "primitive", spec := "github.com/goose-lang/primitive" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21]
   typeDecls := typeDecls
   config := config

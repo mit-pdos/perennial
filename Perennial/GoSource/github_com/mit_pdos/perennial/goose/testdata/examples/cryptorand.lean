@@ -64,7 +64,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/cryptorand"
   name := "cryptorand"
-  imports := [{ path := "crypto/rand", name := "rand" }, { path := "io", name := "io" }]
+  imports := [{ path := "crypto/rand", name := "rand", spec := "crypto/rand" }, { path := "io", name := "io", spec := "io" }]
   decls := [decl0, decl1]
   typeDecls := typeDecls
   config := config

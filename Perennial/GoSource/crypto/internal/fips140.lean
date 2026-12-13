@@ -266,7 +266,7 @@ def config : Config :=
 def pkg : Package where
   path := "crypto/internal/fips140"
   name := "fips140"
-  imports := [{ path := "crypto/internal/fips140deps/godebug", name := "godebug" }, { path := "errors", name := "errors" }, { path := "strings", name := "strings" }, { path := "unsafe", name := "unsafe" }, { path := "runtime", name := "runtime" }]
+  imports := [{ path := "crypto/internal/fips140deps/godebug", name := "godebug", spec := "crypto/internal/fips140deps/godebug" }, { path := "errors", name := "errors", spec := "errors" }, { path := "strings", name := "strings", spec := "strings" }, { path := "unsafe", name := "unsafe", spec := "unsafe" }, { path := "runtime", name := "runtime", spec := "runtime" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20]
   typeDecls := typeDecls
   config := config

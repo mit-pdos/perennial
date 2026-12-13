@@ -1018,7 +1018,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel"
   name := "channel_examples"
-  imports := [{ path := "time", name := "time" }, { path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock", name := "lock" }, { path := "strings", name := "strings" }]
+  imports := [{ path := "time", name := "time", spec := "time" }, { path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock", name := "lock", spec := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/lock" }, { path := "strings", name := "strings", spec := "strings" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51]
   typeDecls := typeDecls
   config := config

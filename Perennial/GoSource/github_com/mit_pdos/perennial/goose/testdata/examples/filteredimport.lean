@@ -101,7 +101,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport"
   name := "filteredimport"
-  imports := [{ path := "runtime", name := "runtime" }, { path := "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep", name := "dep" }]
+  imports := [{ path := "runtime", name := "runtime", spec := "runtime" }, { path := "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep", name := "dep", spec := "github.com/mit-pdos/perennial/goose/testdata/examples/filteredimport/dep" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8]
   typeDecls := typeDecls
   config := config

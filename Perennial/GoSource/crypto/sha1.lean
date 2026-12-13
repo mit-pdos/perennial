@@ -508,7 +508,7 @@ def config : Config :=
 def pkg : Package where
   path := "crypto/sha1"
   name := "sha1"
-  imports := [{ path := "crypto", name := "crypto" }, { path := "crypto/internal/boring", name := "boring" }, { path := "crypto/internal/fips140only", name := "fips140only" }, { path := "errors", name := "errors" }, { path := "hash", name := "hash" }, { path := "internal/byteorder", name := "byteorder" }, { path := "math/bits", name := "bits" }]
+  imports := [{ path := "crypto", name := "crypto", spec := "crypto" }, { path := "crypto/internal/boring", name := "boring", spec := "crypto/internal/boring" }, { path := "crypto/internal/fips140only", name := "fips140only", spec := "crypto/internal/fips140only" }, { path := "errors", name := "errors", spec := "errors" }, { path := "hash", name := "hash", spec := "hash" }, { path := "internal/byteorder", name := "byteorder", spec := "internal/byteorder" }, { path := "math/bits", name := "bits", spec := "math/bits" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24]
   typeDecls := typeDecls
   config := config

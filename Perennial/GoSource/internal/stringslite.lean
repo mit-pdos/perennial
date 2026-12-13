@@ -243,7 +243,7 @@ def config : Config :=
 def pkg : Package where
   path := "internal/stringslite"
   name := "stringslite"
-  imports := [{ path := "internal/bytealg", name := "bytealg" }, { path := "unsafe", name := "unsafe" }]
+  imports := [{ path := "internal/bytealg", name := "bytealg", spec := "internal/bytealg" }, { path := "unsafe", name := "unsafe", spec := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9]
   typeDecls := typeDecls
   config := config

@@ -230,7 +230,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/goose-lang/primitive"
   name := "primitive"
-  imports := [{ path := "fmt", name := "fmt" }, { path := "math/rand", name := "rand" }, { path := "os", name := "os" }, { path := "sync", name := "sync" }, { path := "time", name := "time" }]
+  imports := [{ path := "fmt", name := "fmt", spec := "fmt" }, { path := "math/rand", name := "rand", spec := "math/rand" }, { path := "os", name := "os", spec := "os" }, { path := "sync", name := "sync", spec := "sync" }, { path := "time", name := "time", spec := "time" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14]
   typeDecls := typeDecls
   config := config

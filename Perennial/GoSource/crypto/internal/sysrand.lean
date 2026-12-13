@@ -133,7 +133,7 @@ def config : Config :=
 def pkg : Package where
   path := "crypto/internal/sysrand"
   name := "sysrand"
-  imports := [{ path := "internal/gomodel", name := "gomodel" }, { path := "os", name := "os" }, { path := "sync", name := "sync" }, { path := "sync/atomic", name := "atomic" }, { path := "time", name := "time" }, { path := "unsafe", name := "unsafe" }, { path := "errors", name := "errors" }, { path := "internal/syscall/unix", name := "unix" }, { path := "math", name := "math" }, { path := "runtime", name := "runtime" }, { path := "syscall", name := "syscall" }]
+  imports := [{ path := "internal/gomodel", name := "gomodel", spec := "internal/gomodel" }, { path := "os", name := "os", spec := "os" }, { path := "sync", name := "sync", spec := "sync" }, { path := "sync/atomic", name := "atomic", spec := "sync/atomic" }, { path := "time", name := "time", spec := "time" }, { path := "unsafe", name := "unsafe", spec := "unsafe" }, { path := "errors", name := "errors", spec := "errors" }, { path := "internal/syscall/unix", name := "unix", spec := "internal/syscall/unix" }, { path := "math", name := "math", spec := "math" }, { path := "runtime", name := "runtime", spec := "runtime" }, { path := "syscall", name := "syscall", spec := "syscall" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9]
   typeDecls := typeDecls
   config := config

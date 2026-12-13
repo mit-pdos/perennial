@@ -40,7 +40,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest/externalglobals"
   name := "externalglobals"
-  imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest", name := "unittest" }]
+  imports := [{ path := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest", name := "unittest", spec := "github.com/mit-pdos/perennial/goose/testdata/examples/unittest" }]
   decls := [decl0]
   typeDecls := typeDecls
   config := config

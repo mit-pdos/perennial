@@ -89,7 +89,7 @@ def config : Config :=
 def pkg : Package where
   path := "crypto/internal/fips140deps/godebug"
   name := "godebug"
-  imports := [{ path := "internal/godebug", name := "godebug" }]
+  imports := [{ path := "internal/godebug", name := "godebug", spec := "internal/godebug" }]
   decls := [decl0, decl1, decl2, decl3]
   typeDecls := typeDecls
   config := config

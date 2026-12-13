@@ -957,7 +957,7 @@ def config : Config :=
 def pkg : Package where
   path := "internal/reflectlite"
   name := "reflectlite"
-  imports := [{ path := "internal/abi", name := "abi" }, { path := "internal/gomodel", name := "gomodel" }, { path := "internal/reflectcore", name := "reflectcore" }]
+  imports := [{ path := "internal/abi", name := "abi", spec := "internal/abi" }, { path := "internal/gomodel", name := "gomodel", spec := "internal/gomodel" }, { path := "internal/reflectcore", name := "reflectcore", spec := "internal/reflectcore" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50, decl51, decl52, decl53, decl54, decl55, decl56, decl57]
   typeDecls := typeDecls
   config := config

@@ -153,7 +153,7 @@ def config : Config :=
 def pkg : Package where
   path := "internal/testlog"
   name := "testlog"
-  imports := [{ path := "sync", name := "sync" }, { path := "unsafe", name := "unsafe" }, { path := "sync/atomic", name := "atomic" }]
+  imports := [{ path := "sync", name := "sync", spec := "sync" }, { path := "unsafe", name := "unsafe", spec := "unsafe" }, { path := "sync/atomic", name := "atomic", spec := "sync/atomic" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9]
   typeDecls := typeDecls
   config := config

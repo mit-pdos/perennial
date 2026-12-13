@@ -260,7 +260,7 @@ def config : Config :=
 def pkg : Package where
   path := "internal/synctest"
   name := "synctest"
-  imports := [{ path := "internal/abi", name := "abi" }, { path := "unsafe", name := "unsafe" }]
+  imports := [{ path := "internal/abi", name := "abi", spec := "internal/abi" }, { path := "unsafe", name := "unsafe", spec := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17]
   typeDecls := typeDecls
   config := config

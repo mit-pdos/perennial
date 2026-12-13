@@ -465,7 +465,7 @@ def config : Config :=
 def pkg : Package where
   path := "internal/bytealg"
   name := "bytealg"
-  imports := [{ path := "internal/gomodel", name := "gomodel" }, { path := "internal/cpu", name := "cpu" }, { path := "unsafe", name := "unsafe" }]
+  imports := [{ path := "internal/gomodel", name := "gomodel", spec := "internal/gomodel" }, { path := "internal/cpu", name := "cpu", spec := "internal/cpu" }, { path := "unsafe", name := "unsafe", spec := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26]
   typeDecls := typeDecls
   config := config

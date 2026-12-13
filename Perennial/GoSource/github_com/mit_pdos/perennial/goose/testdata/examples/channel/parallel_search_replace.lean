@@ -81,7 +81,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/parallel_search_replace"
   name := "parallel_search_replace"
-  imports := [{ path := "sync", name := "sync" }]
+  imports := [{ path := "sync", name := "sync", spec := "sync" }]
   decls := [decl0, decl1]
   typeDecls := typeDecls
   config := config

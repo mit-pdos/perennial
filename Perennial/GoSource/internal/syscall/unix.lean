@@ -601,7 +601,7 @@ def config : Config :=
 def pkg : Package where
   path := "internal/syscall/unix"
   name := "unix"
-  imports := [{ path := "syscall", name := "syscall" }, { path := "unsafe", name := "unsafe" }, { path := "runtime", name := "runtime" }, { path := "internal/strconv", name := "strconv" }, { path := "sync/atomic", name := "atomic" }]
+  imports := [{ path := "syscall", name := "syscall", spec := "syscall" }, { path := "unsafe", name := "unsafe", spec := "unsafe" }, { path := "runtime", name := "runtime", spec := "runtime" }, { path := "internal/strconv", name := "strconv", spec := "internal/strconv" }, { path := "sync/atomic", name := "atomic", spec := "sync/atomic" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35, decl36, decl37, decl38, decl39, decl40, decl41, decl42, decl43, decl44, decl45, decl46, decl47, decl48, decl49, decl50]
   typeDecls := typeDecls
   config := config

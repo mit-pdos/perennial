@@ -51,7 +51,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/grovefile"
   name := "grovefile"
-  imports := [{ path := "github.com/mit-pdos/gokv/grove_ffi", name := "grove_ffi" }]
+  imports := [{ path := "github.com/mit-pdos/gokv/grove_ffi", name := "grove_ffi", spec := "github.com/mit-pdos/gokv/grove_ffi" }]
   decls := [decl0]
   typeDecls := typeDecls
   config := config

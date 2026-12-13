@@ -230,7 +230,7 @@ def methodId (name pkg : String) : String := if pkg == "" then name else pkg ++ 
 
 /-- The packages the translation imports (`ctx.importNames`): those its goose config keeps. -/
 def importedPaths (c : Ctx) : List String :=
-  (c.pkg.imports.filter (c.pkg.config.shouldImport ·.path)).map (·.path)
+  (c.pkg.imports.filter fun i => c.pkg.config.shouldImport (if i.spec == "" then i.path else i.spec)).map (·.path)
 
 /-- A named type or alias of package `p` (`""`: predeclared) can be named: the package is
 this one or an import. -/
@@ -395,8 +395,10 @@ def glangType : Ty → M Out.GoType
   | .struct fs key => do
     let name := anonStructName key
     let params := anonStructParams (.struct fs key)
-    match (← get).anonStructs.find? (·.name == name) with
-    | some a => if a.key != key then nope s!"unnamed struct types {a.key} and {key} have the same name {name}"
+    -- by its Go spelling, so that the kernel need not compute hashes to translate a function
+    -- (two spellings of one name are refused for the whole file, `translateFile`)
+    match (← get).anonStructs.find? (·.key == key) with
+    | some _ => pure ()
     | none =>
       let fields ← withReader (fun c => { c with beforeAliases := true }) (glangFields 0 fs)
       let c ← read

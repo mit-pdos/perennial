@@ -600,7 +600,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/tchajed/marshal"
   name := "marshal"
-  imports := [{ path := "encoding/binary", name := "binary" }, { path := "github.com/goose-lang/std", name := "std" }]
+  imports := [{ path := "encoding/binary", name := "binary", spec := "encoding/binary" }, { path := "github.com/goose-lang/std", name := "std", spec := "github.com/goose-lang/std" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10, decl11, decl12, decl13, decl14, decl15, decl16, decl17, decl18, decl19, decl20, decl21, decl22, decl23, decl24, decl25, decl26, decl27, decl28, decl29, decl30, decl31, decl32, decl33, decl34, decl35]
   typeDecls := typeDecls
   config := config

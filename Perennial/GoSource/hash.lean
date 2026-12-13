@@ -40,7 +40,7 @@ def config : Config :=
 def pkg : Package where
   path := "hash"
   name := "hash"
-  imports := [{ path := "io", name := "io" }]
+  imports := [{ path := "io", name := "io", spec := "io" }]
   decls := [decl0, decl1, decl2, decl3, decl4]
   typeDecls := typeDecls
   config := config

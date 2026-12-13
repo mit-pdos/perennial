@@ -111,7 +111,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/workq"
   name := "workq"
-  imports := [{ path := "strings", name := "strings" }, { path := "sync/atomic", name := "atomic" }]
+  imports := [{ path := "strings", name := "strings", spec := "strings" }, { path := "sync/atomic", name := "atomic", spec := "sync/atomic" }]
   decls := [decl0, decl1, decl2, decl3, decl4]
   typeDecls := typeDecls
   config := config

@@ -153,7 +153,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/elimination_stack"
   name := "elimination_stack"
-  imports := [{ path := "sync", name := "sync" }, { path := "time", name := "time" }]
+  imports := [{ path := "sync", name := "sync", spec := "sync" }, { path := "time", name := "time", spec := "time" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8]
   typeDecls := typeDecls
   config := config

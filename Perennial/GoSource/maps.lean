@@ -228,7 +228,7 @@ def config : Config :=
 def pkg : Package where
   path := "maps"
   name := "maps"
-  imports := [{ path := "iter", name := "iter" }, { path := "unsafe", name := "unsafe" }]
+  imports := [{ path := "iter", name := "iter", spec := "iter" }, { path := "unsafe", name := "unsafe", spec := "unsafe" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6, decl7, decl8, decl9, decl10]
   typeDecls := typeDecls
   config := config

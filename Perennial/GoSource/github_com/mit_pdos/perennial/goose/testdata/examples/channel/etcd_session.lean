@@ -136,7 +136,7 @@ def config : Config :=
 def pkg : Package where
   path := "github.com/mit-pdos/perennial/goose/testdata/examples/channel/etcd_session"
   name := "etcd_session"
-  imports := [{ path := "errors", name := "errors" }, { path := "sync", name := "sync" }, { path := "time", name := "time" }, { path := "github.com/goose-lang/primitive", name := "primitive" }]
+  imports := [{ path := "errors", name := "errors", spec := "errors" }, { path := "sync", name := "sync", spec := "sync" }, { path := "time", name := "time", spec := "time" }, { path := "github.com/goose-lang/primitive", name := "primitive", spec := "github.com/goose-lang/primitive" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6]
   typeDecls := typeDecls
   config := config

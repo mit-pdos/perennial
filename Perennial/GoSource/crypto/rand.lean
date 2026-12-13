@@ -121,7 +121,7 @@ def config : Config :=
 def pkg : Package where
   path := "crypto/rand"
   name := "rand"
-  imports := [{ path := "crypto/internal/boring", name := "boring" }, { path := "crypto/internal/fips140/drbg", name := "drbg" }, { path := "crypto/internal/rand", name := "rand" }, { path := "io", name := "io" }, { path := "unsafe", name := "unsafe" }, { path := "crypto/internal/fips140only", name := "fips140only" }, { path := "errors", name := "errors" }, { path := "math/big", name := "big" }]
+  imports := [{ path := "crypto/internal/boring", name := "boring", spec := "crypto/internal/boring" }, { path := "crypto/internal/fips140/drbg", name := "drbg", spec := "crypto/internal/fips140/drbg" }, { path := "crypto/internal/rand", name := "rand", spec := "crypto/internal/rand" }, { path := "io", name := "io", spec := "io" }, { path := "unsafe", name := "unsafe", spec := "unsafe" }, { path := "crypto/internal/fips140only", name := "fips140only", spec := "crypto/internal/fips140only" }, { path := "errors", name := "errors", spec := "errors" }, { path := "math/big", name := "big", spec := "math/big" }]
   decls := [decl0, decl1, decl2, decl3, decl4, decl5, decl6]
   typeDecls := typeDecls
   config := config

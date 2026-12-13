@@ -140,6 +140,48 @@ CMD = re.compile(r"^(?:/--.*?-/\n)?(?:@\[[^\]]*\] )?(?:noncomputable )?"
                  r"(def|abbrev|instance|class|structure|opaque|axiom|attribute|theorem|inductive|namespace|end)\s+(\S+)", re.S)
 
 
+def expand_comment_tabs(src, p=""):
+    """etcd-grove's etc/goose.py expand_comment_tabs, on one file's text: the tabs in its
+    comments (`/- … -/`, nested, and `--` to the end of the line) replaced by four spaces (a
+    post-processing step of some projects' translations, whichever translator wrote them)."""
+    out, depth, i, n = [], 0, 0, len(src)
+    while i < n:
+        if not depth and src[i] == '"':
+            j = i + 1
+            while j < n and src[j] != '"':
+                j += 2 if src[j] == "\\" else 1
+            seg = src[i:j + 1]
+            if "\t" in seg:
+                sys.exit(f"a tab in a string literal in {p}")
+            out.append(seg)
+            i = j + 1
+            continue
+        if src.startswith("/-", i):
+            depth += 1
+            out.append("/-")
+            i += 2
+            continue
+        if depth and src.startswith("-/", i):
+            depth -= 1
+            out.append("-/")
+            i += 2
+            continue
+        if not depth and src.startswith("--", i):
+            j = src.find("\n", i)
+            j = n if j < 0 else j
+            out.append(src[i:j].replace("\t", "    "))
+            i = j
+            continue
+        c = src[i]
+        if c == "\t":
+            if not depth:
+                sys.exit(f"a tab outside a comment in {p}")
+            c = "    "
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
 def kind_of(kind, name, text):
     if kind == "def" and name.endswith(".impl"):
         return "impl"
@@ -188,6 +230,8 @@ def main():
     ap.add_argument("--lake", default="lake", help="the lake command (e.g. /shared/tmp/vm/vmlake)")
     ap.add_argument("--batch", type=int, default=40, help="packages per Lean run")
     ap.add_argument("--only", nargs="*", help="only these packages (Go paths, or prefixes ending in /...)")
+    ap.add_argument("--expand-comment-tabs", action="store_true",
+                    help="post-process Lean goose's files as etcd-grove's goose.py does for some projects")
     args, rest = ap.parse_known_args()
     env = lean_env()
     lake = shlex.split(args.lake)
@@ -220,6 +264,8 @@ def main():
         if not go_files:
             continue  # not a package the Go translator translates
         lean_files = pkgs[p]["files"]
+        if args.expand_comment_tabs:
+            lean_files = {k: expand_comment_tabs(v, p) for k, v in lean_files.items()}
         for name, text in lean_files.items():
             dump = path.join(ROOT, ".goose-lean-diff", "out", go_ident_path(p) + (("/" + name) if name else "") + ".lean")
             os.makedirs(path.dirname(dump), exist_ok=True)
