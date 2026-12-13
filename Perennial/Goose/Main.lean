@@ -46,6 +46,16 @@ def runFile (out : String) (check : Bool) (file : String) : IO Outcome := do
     else
       if let some d := (System.FilePath.mk f).parent then IO.FS.createDirAll d
       IO.FS.writeFile f t
+  -- `util.WriteChunks`: the chunks the package no longer has are removed
+  let names := r.pkg.files.map (·.1)
+  if ← System.FilePath.isDir base then
+    for e in ← System.FilePath.readDir base do
+      let n := e.fileName
+      if n.startsWith "chunk" && n.endsWith ".lean" && !names.contains (n.dropEnd 5).toString then
+        if check then
+          o := { o with msgs := o.msgs ++ [s!"{e.path}: a chunk Lean goose's translation of {src.path} does not have"], failed := true }
+        else
+          IO.FS.removeFile e.path
   return o
 
 def run (args : List String) : IO UInt32 := do
