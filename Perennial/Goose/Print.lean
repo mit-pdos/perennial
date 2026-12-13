@@ -122,6 +122,7 @@ def GoType.toLean : GoType → String
   | .map k e => lapp "go.GoType.MapType" [GoType.toLean k, GoType.toLean e]
   | .chan d e => lapp "go.GoType.ChannelType" [d.toLean, GoType.toLean e]
   | .alias n t => (basicName n).getD (GoType.toLean t)
+  | .namedLit n args => lapp "go.GoType.Named" [goStrLit n, listLit (GoType.toLeanList args)]
   | .anonStruct n [] _ => Naming.leanIdent (n ++ "'underlying")
   | .anonStruct n ps _ => lapp (Naming.leanIdent (n ++ "'underlying")) (GoType.toLeanList ps)
   | .aliasNamed n [] t => match nm.type n with

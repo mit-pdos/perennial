@@ -43,6 +43,7 @@ def GoType.source : GoType → Format
   | .chan d e => ctor "chan" [d.source, GoType.source e]
   | .alias n t => ctor "alias" [fStr n, GoType.source t]
   | .aliasNamed n as t => ctor "aliasNamed" [fStr n, fList (GoType.sourceList as), GoType.source t]
+  | .namedLit n as => ctor "namedLit" [fStr n, fList (GoType.sourceList as)]
   | .anonStruct n ps t => ctor "anonStruct" [fStr n, fList (GoType.sourceList ps), GoType.source t]
 def GoType.sourceList : List GoType → List Format
   | [] => []

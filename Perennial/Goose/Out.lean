@@ -52,6 +52,10 @@ inductive GoType where
   /-- The unnamed struct type `t` (with fields), which goose writes as its structure's
   `<name>.underlying` applied to the type parameters it mentions: it denotes `t`. -/
   | anonStruct (name : String) (params : List GoType) (t : GoType)
+  /-- `named name args`, which goose writes as what the descriptor of the named type is defined
+  to be, `go.GoType.Named "<name>" [args]` (a type of a package the translation does not
+  import). -/
+  | namedLit (name : String) (args : List GoType)
 
 inductive FieldDecl where
   | field (name : String) (type : GoType) (tag : String)
@@ -265,6 +269,15 @@ inductive Decl where
   | axiom_ (name ty : String)
   /-- A declaration goose writes as text (`VerbatimDecl`). -/
   | verbatim (s : String)
+  /-- `TypeDecl`: the descriptor `<name>.ty` of a defined type or alias (`alias`), or the
+  underlying type `<X>.underlying` (`name` is `X'underlying`), with its type parameters' names;
+  opaque if no body. -/
+  | typeDecl (name : String) (typeParams : List String) (body : Option GoType) (alias : Bool)
+  /-- `typeAssumptionsDecl`: a `TypeAssumptions` class, with its number of fields (a large
+  package's classes go in modules of their own, `leanChunks`). -/
+  | typeClass (s : String) (fields : Nat)
+  /-- `packageAssumptionsDecl`: the package's `Assumptions` class. -/
+  | pkgClass (s : String)
 
 /-- The translation of a Go package. `funcs` are its translated functions; `decls` the
 declarations of its generated file, in order. -/

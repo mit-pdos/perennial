@@ -26,6 +26,7 @@ module
 public import Perennial.Goose.GoAst
 public import Perennial.Goose.Out
 public import Perennial.Goose.Sha256
+public import Perennial.Goose.Filter
 
 @[expose] public section
 
@@ -59,8 +60,35 @@ structure Ctx where
   recoverCell : String := ""
   /-- `nextFuncLitDeferred`: the next function literal is the operand of a `defer`. -/
   funcLitDeferred : Bool := false
+  /-- `spellOut`: `glangType` writes the types this translation cannot name (`typeNameable`) as
+  what they denote. -/
+  spellOut : Bool := false
+  /-- `beforeAliases`: `glangType` writes the package's aliases as the types they denote (a type
+  declared before the package's aliases may be). -/
+  beforeAliases : Bool := false
 
-abbrev M := ReaderT Ctx (Except String)
+/-- An unnamed struct type with fields that the translation mentions (`anonStruct`): goose
+declares a structure for it. -/
+structure AnonStruct where
+  /-- `util.AnonStructName` -/
+  name : String
+  /-- how Go prints the type -/
+  key : String
+  /-- the struct type -/
+  ty : Ty
+  /-- the type parameters it mentions, with their indices (`util.AnonStructParams`) -/
+  params : List (String × Nat)
+  /-- its fields (`taggedStructType`, written as before the package's aliases) -/
+  fields : List Out.FieldDecl
+  /-- goose cannot give its fields Lean types: its values' type is opaque -/
+  axiomatized : Bool
+
+/-- What the translation accumulates: the unnamed struct types it mentions, in the order it
+met them (`anonStructOrder`), each after those its fields mention. -/
+structure St where
+  anonStructs : List AnonStruct := []
+
+abbrev M := ReaderT Ctx (StateT St (Except String))
 
 def unsupported {α : Type} (what : String) : M α := throw s!"unsupported: {what}"
 def nope {α : Type} (what : String) : M α := throw s!"goose bug or invalid input: {what}"
@@ -170,7 +198,7 @@ def underlyingIn (c : Ctx) : Ty → Except String Ty
     | none => .error s!"goose bug or invalid input: type parameter {n} out of range"
   | t => .ok t
 
-def underlying (t : Ty) : M Ty := fun c => underlyingIn c t
+def underlying (t : Ty) : M Ty := fun c => StateT.lift (underlyingIn c t)
 
 /-- `underlyingType`: the underlying type, through a type parameter whose constraint is a
 single term (`T ~[]int`). -/
@@ -179,7 +207,7 @@ def underlyingTypeIn (c : Ctx) (t : Ty) : Except String Ty := do
   | .interface _ [.union [.mk _ u]] => underlyingIn c u
   | u => pure u
 
-def underlyingType (t : Ty) : M Ty := fun c => underlyingTypeIn c t
+def underlyingType (t : Ty) : M Ty := fun c => StateT.lift (underlyingTypeIn c t)
 
 /-- `types.Identical` -/
 def identical (a b : Ty) : Bool := a == b
@@ -200,6 +228,88 @@ def fieldName (i : Nat) (s : String) : String := if s == "_" then "_#" ++ natStr
 /-- `types.Id` -/
 def methodId (name pkg : String) : String := if pkg == "" then name else pkg ++ "." ++ name
 
+/-- The packages the translation imports (`ctx.importNames`): those its goose config keeps. -/
+def importedPaths (c : Ctx) : List String :=
+  (c.pkg.imports.filter (c.pkg.config.shouldImport ·.path)).map (·.path)
+
+/-- A named type or alias of package `p` (`""`: predeclared) can be named: the package is
+this one or an import. -/
+def pkgNameable (c : Ctx) (p : String) : Bool :=
+  p == "" || p == c.pkg.path || (importedPaths c).contains p
+
+mutual
+/-- `typeNameable`: every named type and alias `t` mentions is predeclared, of this package or
+of an imported package. -/
+def typeNameable (c : Ctx) : Ty → Bool
+  | .basic _ | .typeParam _ _ => true
+  | .named p _ as => pkgNameable c p && typeNameableList c as
+  | .alias p _ as _ => pkgNameable c p && typeNameableList c as
+  | .pointer e | .slice e | .array _ e | .chan _ e => typeNameable c e
+  | .map k e => typeNameable c k && typeNameable c e
+  | .func ps _ rs => typeNameableList c ps && typeNameableList c rs
+  | .struct fs _ => typeNameableFields c fs
+  | .interface ms es => typeNameableMethods c ms && typeNameableList c es
+  | .union ts => typeNameableTerms c ts
+  | .tuple _ | .unsupported _ => false
+termination_by structural t => t
+def typeNameableList (c : Ctx) : List Ty → Bool
+  | [] => true
+  | t :: ts => typeNameable c t && typeNameableList c ts
+termination_by structural t => t
+def typeNameableFields (c : Ctx) : List Go.Field → Bool
+  | [] => true
+  | .mk _ t _ _ :: fs => typeNameable c t && typeNameableFields c fs
+termination_by structural t => t
+def typeNameableMethods (c : Ctx) : List Go.Method → Bool
+  | [] => true
+  | .mk _ _ t :: ms => typeNameable c t && typeNameableMethods c ms
+termination_by structural t => t
+def typeNameableTerms (c : Ctx) : List Go.Term → Bool
+  | [] => true
+  | .mk _ t :: ts => typeNameable c t && typeNameableTerms c ts
+termination_by structural t => t
+end
+
+mutual
+/-- `typeTranslatability.check`: goose can give the values of `t` a Lean type (`byValue`: the
+value itself, not through a reference). -/
+def valueTranslatable (c : Ctx) (byValue : Bool) : Ty → Bool
+  | .basic k => !byValue || match k with
+    | .complex64 | .complex128 | .untypedBool | .untypedInt | .untypedRune | .untypedFloat
+    | .untypedComplex | .untypedNil => false
+    | _ => true
+  | .alias p n as t => (if p == "" then (n == "any" || n == "byte" || n == "rune") else pkgNameable c p) &&
+      valueTranslatableList c byValue as && (!byValue || valueTranslatable c true t)
+  | .named p n as => (if p == "" then (n == "error" || n == "comparable") else pkgNameable c p) &&
+      valueTranslatableList c byValue as
+  | .typeParam _ _ => true
+  | .pointer e | .slice e | .chan _ e => valueTranslatable c false e
+  | .array _ e => valueTranslatable c byValue e
+  | .map k e => valueTranslatable c false k && valueTranslatable c false e
+  | .func ps _ rs => valueTranslatableList c false ps && valueTranslatableList c false rs
+  | .interface ms es => valueTranslatableMethods c ms && valueTranslatableList c false es
+  | .union ts => valueTranslatableTerms c ts
+  | .struct fs _ => valueTranslatableFields c fs
+  | .tuple _ | .unsupported _ => false
+termination_by structural t => t
+def valueTranslatableList (c : Ctx) (byValue : Bool) : List Ty → Bool
+  | [] => true
+  | t :: ts => valueTranslatable c byValue t && valueTranslatableList c byValue ts
+termination_by structural t => t
+def valueTranslatableFields (c : Ctx) : List Go.Field → Bool
+  | [] => true
+  | .mk _ t _ _ :: fs => valueTranslatable c true t && valueTranslatableFields c fs
+termination_by structural t => t
+def valueTranslatableMethods (c : Ctx) : List Go.Method → Bool
+  | [] => true
+  | .mk _ _ t :: ms => valueTranslatable c false t && valueTranslatableMethods c ms
+termination_by structural t => t
+def valueTranslatableTerms (c : Ctx) : List Go.Term → Bool
+  | [] => true
+  | .mk _ t :: ts => valueTranslatable c false t && valueTranslatableTerms c ts
+termination_by structural t => t
+end
+
 /-- `util.AnonStructName`: `struct#` and the first 4 bytes of the hash of the struct type's
 Go spelling. -/
 def anonStructName (key : String) : String := "struct#" ++ Sha256.hexPrefix key 4
@@ -207,8 +317,8 @@ def anonStructName (key : String) : String := "struct#" ++ Sha256.hexPrefix key 
 mutual
 /-- The type parameters `t` mentions, by index, each once (`util.AnonStructParams`'s walk), after
 those in `acc`. -/
-def tparamsOf (acc : List Nat) : Ty → List Nat
-  | .typeParam _ i => if acc.contains i then acc else acc ++ [i]
+def tparamsOf (acc : List (String × Nat)) : Ty → List (String × Nat)
+  | .typeParam n i => if acc.any (·.2 == i) then acc else acc ++ [(n, i)]
   | .alias _ _ as t => tparamsOf (tparamsOfList acc as) t
   | .named _ _ as => tparamsOfList acc as
   | .pointer e | .slice e | .array _ e | .chan _ e => tparamsOf acc e
@@ -220,26 +330,26 @@ def tparamsOf (acc : List Nat) : Ty → List Nat
   | .tuple ts => tparamsOfList acc ts
   | .basic _ | .unsupported _ => acc
 termination_by structural t => t
-def tparamsOfList (acc : List Nat) : List Ty → List Nat
+def tparamsOfList (acc : List (String × Nat)) : List Ty → List (String × Nat)
   | [] => acc
   | t :: ts => tparamsOfList (tparamsOf acc t) ts
 termination_by structural t => t
-def tparamsOfFields (acc : List Nat) : List Go.Field → List Nat
+def tparamsOfFields (acc : List (String × Nat)) : List Go.Field → List (String × Nat)
   | [] => acc
   | .mk _ t _ _ :: fs => tparamsOfFields (tparamsOf acc t) fs
 termination_by structural t => t
-def tparamsOfMethods (acc : List Nat) : List Go.Method → List Nat
+def tparamsOfMethods (acc : List (String × Nat)) : List Go.Method → List (String × Nat)
   | [] => acc
   | .mk _ _ t :: ms => tparamsOfMethods (tparamsOf acc t) ms
 termination_by structural t => t
-def tparamsOfTerms (acc : List Nat) : List Go.Term → List Nat
+def tparamsOfTerms (acc : List (String × Nat)) : List Go.Term → List (String × Nat)
   | [] => acc
   | .mk _ t :: ts => tparamsOfTerms (tparamsOf acc t) ts
 termination_by structural t => t
 end
 
 /-- `util.AnonStructParams` -/
-def anonStructParams (t : Ty) : List Nat := tparamsOf [] t
+def anonStructParams (t : Ty) : List (String × Nat) := tparamsOf [] t
 
 mutual
 /-- `ctx.glangType` -/
@@ -254,10 +364,21 @@ def glangType : Ty → M Out.GoType
   | .named "" "comparable" [] => pure (.alias "comparable" (.named "comparable" []))
   -- `byte`, `rune` (named basic types), `any`
   | .alias "" n [] t => do pure (.alias n (← glangType t))
-  -- an alias by name: its descriptor `A.ty`, which is the type it denotes
-  | .alias p n args t => do pure (.aliasNamed (p ++ "." ++ n) (← glangTypes args) (← glangType t))
+  -- an alias by name: its descriptor `A.ty`, which is the type it denotes; or the type it
+  -- denotes, with `spellOut` if it cannot be named, or with `beforeAliases` if it is the package's
+  | .alias p n args t => do
+    let c ← read
+    if (c.spellOut && !typeNameable c (.alias p n args t)) || (c.beforeAliases && p == c.pkg.path) then
+      glangType t
+    else pure (.aliasNamed (p ++ "." ++ n) (← glangTypes args) (← glangType t))
   | .named "" n _ => unsupported s!"the predeclared type {n}"
-  | .named p n args => do pure (.named (p ++ "." ++ n) (← glangTypes args))
+  | .named p n args => do
+    let c ← read
+    -- with `spellOut`, a type of a package the translation does not import is written as its
+    -- descriptor's definition
+    if c.spellOut && p != c.pkg.path && !(importedPaths c).contains p then
+      pure (.namedLit (p ++ "." ++ n) (← glangTypes args))
+    else pure (.named (p ++ "." ++ n) (← glangTypes args))
   | .typeParam _ i => pure (.tparam i)
   | .pointer e => do pure (.pointer (← glangType e))
   | .slice e => do pure (.slice (← glangType e))
@@ -269,10 +390,20 @@ def glangType : Ty → M Out.GoType
     pure (.chan d (← glangType e))
   | .func ps v rs => do pure (.func (.mk (← glangTypes ps) v (← glangTypes rs)))
   | .struct [] _ => pure (.struct [])
-  -- an unnamed struct type with fields: its structure's `X.underlying` (`anonStructOf`)
+  -- an unnamed struct type with fields: its structure's `X.underlying` (`anonStructOf`), which
+  -- is registered, after those its fields mention, the first time it is met
   | .struct fs key => do
-    pure (.anonStruct (anonStructName key) ((anonStructParams (.struct fs key)).map .tparam)
-      (.struct (← glangFields 0 fs)))
+    let name := anonStructName key
+    let params := anonStructParams (.struct fs key)
+    match (← get).anonStructs.find? (·.name == name) with
+    | some a => if a.key != key then nope s!"unnamed struct types {a.key} and {key} have the same name {name}"
+    | none =>
+      let fields ← withReader (fun c => { c with beforeAliases := true }) (glangFields 0 fs)
+      let c ← read
+      let ax := !valueTranslatableFields c fs
+      modify fun st => { st with anonStructs := st.anonStructs ++
+        [{ name, key, ty := .struct fs key, params, fields, axiomatized := ax }] }
+    pure (.anonStruct name (params.map fun (_, i) => .tparam i) (.struct (← glangFields 0 fs)))
   | .interface ms es => do pure (.interface ((← glangMethods ms) ++ (← glangEmbeddeds es)))
   | .union _ => nope "a union as a type"
   | .tuple _ => nope "a tuple type as a value's type"
@@ -293,7 +424,12 @@ termination_by structural x => x
 def glangMethods : List Go.Method → M (List Out.InterfaceElem)
   | [] => pure []
   | .mk n p (.func ps v rs) :: ms => do
-    pure (.method (methodId n p) (.mk (← glangTypes ps) v (← glangTypes rs)) :: (← glangMethods ms))
+    -- `nameableSignature`
+    let c ← read
+    let spell := c.spellOut || typeNameable c (.func ps v rs)
+    let sig ← withReader (fun c => { c with spellOut := !spell || c.spellOut }) do
+      pure (Out.Signature.mk (← glangTypes ps) v (← glangTypes rs))
+    pure (.method (methodId n p) sig :: (← glangMethods ms))
   | _ :: _ => nope "a method without a signature"
 termination_by structural x => x
 def glangEmbeddeds : List Ty → M (List Out.InterfaceElem)
@@ -417,7 +553,7 @@ end Out
 
 open Out (exnSeq seqE doE doSeq retE letE let1 instrApp load store allocZero)
 
-def liftE {α : Type} (x : Except String α) : M α := fun _ => x
+def liftE {α : Type} (x : Except String α) : M α := fun _ => StateT.lift x
 
 /-! ## Expressions -/
 
@@ -548,10 +684,10 @@ def shiftCount (yT : Ty) (ey : Out.Expr) : M Out.Expr := do
     else implicitConversion yT (some (.basic .uint64)) ey
   | _ => unsupported "shift count of a non-basic type"
 
-/-- `binExpr`, after the translation of the operands `ex` and `ey` of types `xT` and `yT`
+/-- `binExpr`, given the translations of the operands `ex` and `ey` of types `xT` and `yT`
 (`xy`, `yx`: whether either is assignable to the other); `i` is the binary expression's
 info. -/
-def binExprCore (op : Go.BinOp) (xT yT : Ty) (xy yx : Bool) (ex ey : Out.Expr) (i : Info) :
+def binExprCore (op : Go.BinOp) (xT yT : Ty) (xy yx : Bool) (ex ey : M Out.Expr) (i : Info) :
     M Out.Expr := do
   let compType ← if isShift op then pure xT else typeJoin xT yT xy yx
   match compType with
@@ -560,8 +696,9 @@ def binExprCore (op : Go.BinOp) (xT yT : Ty) (xy yx : Bool) (ex ey : Out.Expr) (
     | some v => return ← constantLiteral i.ty v i.bits
     | none => nope "untyped binary expression with no constant value"
   | _ => pure ()
-  let y ← if isShift op then shiftCount yT ey else implicitConversion yT (some compType) ey
-  let x ← implicitConversion xT (some compType) ex
+  -- the right operand is translated first, as `binExpr` does
+  let y ← if isShift op then shiftCount yT (← ey) else implicitConversion yT (some compType) (← ey)
+  let x ← implicitConversion xT (some compType) (← ex)
   match op with
   | .land => pure (.ite x y (.lit (.bool false)))
   | .lor => pure (.ite x (.lit (.bool true)) y)
@@ -1153,8 +1290,11 @@ def selAddrCore (x : Go.Expr) (s : Go.Selection) (xAddr xVal : M Out.Expr) : M O
 if `x` is addressable and `&x`'s method set has the method, `x.m` is `(&x).m`. -/
 def methodValCore (x : Go.Expr) (s : Go.Selection) (name : String) (xAddr xVal : M Out.Expr) :
     M Out.Expr := do
-  let (rt, recv) ← if x.info.mode == .variable && s.addrHasMethod then do pure (Ty.pointer x.ty, ← xAddr)
-    else do pure (x.ty, ← xVal)
+  -- the receiver's type without its aliases at the top; `x` translated as a value first, as
+  -- `methodVal` does
+  let v ← xVal
+  let (rt, recv) ← if x.info.mode == .variable && s.addrHasMethod then do pure (Ty.pointer x.ty.unaliasTop, ← xAddr)
+    else pure (x.ty.unaliasTop, v)
   pure (.app (.instr (.methodResolve (← glangType rt) name)) recv)
 
 /-- `selectorExpr` of a field selection `x.sel` that is not addressable, given `x`'s address
@@ -1248,7 +1388,7 @@ def tr (k : Kind) : Go.Expr → M Out.Expr
       let e := instrApp (.goUnOp o (← glangType x.ty)) (← vx)
       implicitConversion x.ty (some i.ty) e
   | .binary op x y xy yx i => dispatch k i (unsupported "address of a binary expression") fun _ => do
-    binExprCore op x.ty y.ty xy yx (← tr .val x) (← tr .val y) i
+    binExprCore op x.ty y.ty xy yx (tr .val x) (tr .val y) i
   | .call fn args ell i =>
     let vfn := tr .val fn
     dispatch k i (unsupported "address of a call") fun _ => do
@@ -1685,7 +1825,7 @@ def stmt (label : Option String) : Go.Stmt → Option Out.Expr → M Out.Expr
     | none => nope "a constant declaration ending a block"
   | .typeDecl, cont => pure (cont.getD (doE .unit))
   | .assignOp op lhs rhs xy yx, cont => do
-    let r ← binExprCore op lhs.ty rhs.ty xy yx (← tr .val lhs) (← tr .val rhs) default
+    let r ← binExprCore op lhs.ty rhs.ty xy yx (tr .val lhs) (tr .val rhs) default
     pure ((← lhsPiece false lhs).assign 0 r cont)
   | .incDec x inc, cont => do
     let t ← glangType x.ty
@@ -1914,7 +2054,7 @@ def translate (pkg : Go.Package) : Result := Id.run do
   for d in pkg.decls do
     match d with
     | .func f =>
-      match (funcDecl f).run ctx with
+      match ((funcDecl f).run ctx).run' {} with
       | .ok o => funcs := funcs ++ [o]
       | .error e => failures := failures ++ [(f.goName, e)]
     | .unsupported w _ => failures := failures ++ [("", w)]
@@ -1926,7 +2066,7 @@ def translateFunc (pkg : Go.Package) (name : String) : Except String Out.Func :=
   match pkg.decls.find? (fun
       | .func f => f.goName == name || f.goName ++ "'deferred" == name
       | _ => false) with
-  | some (.func f) => (funcDecl f).run { pkg }
+  | some (.func f) => ((funcDecl f).run { pkg }).run' {}
   | _ => throw s!"no function {name}"
 
 /-- Lean goose on a whole package: its translation, or why some declaration is not

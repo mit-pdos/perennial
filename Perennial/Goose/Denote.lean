@@ -57,6 +57,7 @@ def GoType.denote : GoType → go.GoType
   | .alias _ t => GoType.denote t
   | .aliasNamed _ _ t => GoType.denote t
   | .anonStruct _ _ t => GoType.denote t
+  | .namedLit n args => .Named (goStr n) (GoType.denoteList args)
 def GoType.denoteList : List GoType → List go.GoType
   | [] => []
   | t :: ts => GoType.denote t :: GoType.denoteList ts
