@@ -18,7 +18,7 @@ public import Perennial.Ghost.Countable
 noncomputable section
 
 namespace Perennial
-open Iris BI OFE CMRA ProofMode MonoList
+open Iris BI OFE ORA ProofMode MonoList
 
 variable {GF : BundledGFunctors} [AllG GF] {A : Type} [Pos.Countable A]
 

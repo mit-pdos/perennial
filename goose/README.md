@@ -43,12 +43,22 @@ An unnamed struct type with fields is translated the same way, without the
 translation writes for it) and its `TypeAssumptions` class, once per package
 (`anon_structs.go`).
 
+A type parameter `T` of a generic declaration becomes two Lean binders,
+`«T#tp» : go.GoType` (its type descriptor) and `«T#tp'» : Type` (its value
+type); a blank parameter at position `i` becomes `«_#tp<i>»` and `«_#tp<i>'»`
+(`glang.TypeParamName`). No Go identifier and no other name goose writes
+contains `#tp`, so these binders capture none of the names the declaration
+refers to: its own name, its fields' projections, package names or framework
+names such as `Loc`.
+
 Each function is translated to a GooseLang `val` (`noncomputable def Open.impl ... : val`),
 printed as plain constructor applications of `Perennial/GooseLang/Lang.lean`.
 
 ## Running goose
 
 The usual way to run goose is `etc/update-goose-new.py` (see its `--help`),
+with the pinned Go toolchain, go1.26.11 (its `GO_VERSION`: the standard library
+is translated from that toolchain's GOROOT),
 which regenerates the translations checked into Perennial. It runs, for each
 package,
 
@@ -62,6 +72,77 @@ A package's translation is configured by `<path>.toml` in the config directory
 or trust, and bootstrapping options. `-lean-root PKG=ROOT` places the modules
 of the packages under Go path `PKG` under the Lean module root `ROOT` instead
 of `Perennial`, for projects that translate their own Go packages.
+`-tags TAG,...` (as `go build -tags`) loads the packages with those Go build
+tags in addition to `goose`, which is always set: it selects the files under
+build constraints (`//go:build with_tla`). `goose`, `proofgen`, `modelcheck`
+and `skiplint` take it, and must be given the same tags for a package. Build tags are those
+of a whole Go build: translate every package of a program with the same tags
+(a package translated with a tag and a dependency translated without it are
+not the code of any one build), and state results about the program built
+with `-tags goose,TAG,...`. The translation does not record the tags.
+`-overlay FILE` takes a JSON file in the format of `go build -overlay`,
+`{"Replace": {"<path>": "<replacement>", ...}}`: the packages are loaded as if
+each path had the contents of its replacement, so a file added to a package
+(a path that does not exist) or replaced in it is type-checked and translated
+as part of that package, under the same build constraints as the package's own
+files (an overlay file `//go:build goose || TAG` is translated, one
+`//go:build !goose` is not). This translates code generated for verification
+(say, extra methods of a package's types) along with a package pinned at a
+fixed revision, without changing its source. Relative paths are relative to
+the current directory, as for the go command; deleting a file (an empty
+replacement) is not supported. `goose`, `proofgen`, `modelcheck` and
+`skiplint` take it, and must be given the same overlay for a package, as for
+`-tags`; what is verified is then the program built with that overlay (`go
+build -overlay FILE -tags goose,...`). The translation does not record the
+overlay, but the `go:` positions of an overlay file's declarations name the
+file at its overlay path.
+
+**Go model overlays.** A package's config may have a `[model]` table
+(`declfilter.ModelConfig`): `dir`, a directory of Go model files in the
+package's own package clause, relative to the repository root (the nearest
+ancestor of `-configdir` with a lakefile, or `-model-root DIR`), and
+`replaces`, the real declarations they replace (`f`, `T.m`, `T`, `X`, or
+`init.N`, whose model `init` is marked `//gomodel:replace init.N "<first line
+of the real body>"`; `["*"]` replaces every real file, and may add a
+standard-library package; `[]` only adds). `added_methods` lists the methods
+the model may add to the real types. `blank_asm` lists assembly files of the
+real package (base names) that the overlay blanks, so that a model's Go body
+of a replaced bodyless function is its definition: the builder refuses a file
+that defines (TEXT or GLOBL) anything but replaced bodyless functions of the
+package and file-local `name<>` symbols or includes a header other than the
+toolchain's (`textflag.h`, `go_asm.h`, `funcdata.h`, `go_tls.h`), and a replaced
+function whose assembly is in a file the list omits. The builder (`util.BuildModels`, used by
+`goose`, `proofgen`, `modelcheck` and `skiplint` through `util.LoadPackages`)
+covers every package of the import graph with a `[model]` table: it deletes
+each replaced declaration (with its doc comment and `//go:linkname`) and puts
+the model's in its place between `//line` directives, so the real file order,
+`init` order and variable-initialization order are kept and the `go:`
+positions name the model file; an import the model needs is added, one only
+the deleted code used becomes `_`; the model's other declarations (additions)
+go in `zz_gomodel_<file>.go` (their `init`s run after the real ones; their
+variables initialize in dependency order, after the real ones they do not
+feed). It refuses a model whose `replaces` does not
+match both ways, that shadows a real declaration, or that changes the real
+package's API (a replaced function's, method's or variable's type; a replaced
+type's exported fields, kind or comparability; a real type's method set
+beyond `added_methods`). The config's `translate` and `trusted` govern the
+model's declarations as the real package's: one `translate` excludes is a
+primitive stub if trusted (a `.impl` in TrustedCode) and names-only
+otherwise; `translate` includes every replaced name.
+`goose model-overlay -o DIR <packages>` writes the same overlay for `go
+build/test -overlay DIR/overlay.json`; what is verified is the program built
+with it, under the same build configuration (linux/amd64, `-tags goose,...`:
+the files of a package, and so the splice, depend on it). A model file has no
+build constraint, no GOOS/GOARCH suffix and no `//line` directive, and
+declares no predeclared identifier. Model files live in a module nothing builds
+(`goose/model/overlay/<import path>`); the standard-library models' choice and
+stuck points are `internal/gomodel`'s `Choose`, `ChooseUint64` and `Stuck`
+(`Stuck` is the stuck `Panic "not modelled"`, which no WP rule steps; the
+shared stuck point, whose `.impl` a model outside the standard library reuses
+for its own stub), a package the overlay adds (the pinned go1.26.11 finds such a package
+through `go/packages`; go1.26.0's `go list` did not). The gold example is
+`testdata/examples/modeloverlay`. The plan that introduced the mechanism, with its
+stages and the decisions taken while implementing them, is `model-overlays-plan.md`.
 
 The output for a large package is split into modules `<pkg>/chunkN` that lake
 checks in parallel, re-exported by the package's module, which downstream code

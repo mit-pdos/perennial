@@ -28,7 +28,7 @@ class userArena.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [
   get_defunct : ∀ (x : userArena), go.IsGoStepPureDetTagged under (StructFieldGet userArena.underlying go!"defunct") #x (Val #(x.defunct'))
   set_defunct : ∀ (x : userArena) (y : _root_.Perennial.internal.runtime.atomic.Bool'), go.IsGoStepPureDetTagged under (StructFieldSet userArena.underlying go!"defunct") (PairV #x #y) (Val #(({ x with defunct' := y } : userArena)))
   method_set : go.MethodSetIs userArena.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType userArena.ty) [(go!"runtime.alloc", (some (go.signature.Signature [(go.GoType.PointerType (go.GoType.Named go!"internal/abi.Type" [])), go.int] false [«unsafe».Pointer]))), (go!"runtime.free", (some (go.signature.Signature [] false []))), (go!"runtime.new", (some (go.signature.Signature [(go.GoType.PointerType (go.GoType.Named go!"internal/abi.Type" []))] false [«unsafe».Pointer]))), (go!"runtime.refill", (some (go.signature.Signature [] false [(go.GoType.PointerType mspan.ty)]))), (go!"runtime.slice", (some (go.signature.Signature [go.any, go.int] false [])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType userArena.ty) [(go!"runtime.alloc", (some (go.signature.Signature [(go.GoType.PointerType _type.ty), go.int] false [«unsafe».Pointer]))), (go!"runtime.free", (some (go.signature.Signature [] false []))), (go!"runtime.new", (some (go.signature.Signature [(go.GoType.PointerType _type.ty)] false [«unsafe».Pointer]))), (go!"runtime.refill", (some (go.signature.Signature [] false [(go.GoType.PointerType mspan.ty)]))), (go!"runtime.slice", (some (go.signature.Signature [go.any, go.int] false [])))]
 
 attribute [instance] userArena.TypeAssumptions.type_repr
   userArena.TypeAssumptions.underlying
@@ -50,8 +50,8 @@ class liveUserArenaChunk.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalC
   set_mspan : ∀ (x : liveUserArenaChunk) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet liveUserArenaChunk.underlying go!"mspan") (PairV #x #y) (Val #(({ x with mspan' := y } : liveUserArenaChunk)))
   get_x : ∀ (x : liveUserArenaChunk), go.IsGoStepPureDetTagged under (StructFieldGet liveUserArenaChunk.underlying go!"x") #x (Val #(x.x'))
   set_x : ∀ (x : liveUserArenaChunk) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet liveUserArenaChunk.underlying go!"x") (PairV #x #y) (Val #(({ x with x' := y } : liveUserArenaChunk)))
-  method_set : go.MethodSetIs liveUserArenaChunk.ty [(go!"runtime.allocBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.base", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.countAlloc", (some (go.signature.Signature [] false [go.int]))), (go!"runtime.decPinCounter", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.divideByElemSize", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.ensureSwept", (some (go.signature.Signature [] false []))), (go!"runtime.getPinnerBits", (some (go.signature.Signature [] false [(go.GoType.PointerType pinnerBits.ty)]))), (go!"runtime.heapBits", (some (go.signature.Signature [] false [(go.GoType.SliceType go.uintptr)]))), (go!"runtime.heapBitsSmallForAddr", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.inList", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.incPinCounter", (some (go.signature.Signature [go.uintptr] false []))), (go!"runtime.init", (some (go.signature.Signature [go.uintptr, go.uintptr] false []))), (go!"runtime.initHeapBits", (some (go.signature.Signature [] false []))), (go!"runtime.initInlineMarkBits", (some (go.signature.Signature [] false []))), (go!"runtime.inlineMarkBits", (some (go.signature.Signature [] false [(go.GoType.PointerType spanInlineMarkBits.ty)]))), (go!"runtime.isFree", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.isFreeOrNewlyAllocated", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.isUnusedUserArenaChunk", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.layout", (some (go.signature.Signature [] false [go.uintptr, go.uintptr, go.uintptr]))), (go!"runtime.markBitsForBase", (some (go.signature.Signature [] false [markBits.ty]))), (go!"runtime.markBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.moveInlineMarks", (some (go.signature.Signature [(go.GoType.PointerType gcBits.ty)] false []))), (go!"runtime.newPinnerBits", (some (go.signature.Signature [] false [(go.GoType.PointerType pinnerBits.ty)]))), (go!"runtime.nextFreeIndex", (some (go.signature.Signature [] false [go.uint16]))), (go!"runtime.objBase", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.objIndex", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.pinnerBitSize", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.refillAllocCache", (some (go.signature.Signature [go.uint16] false []))), (go!"runtime.refreshPinnerBits", (some (go.signature.Signature [] false []))), (go!"runtime.reportZombies", (some (go.signature.Signature [] false []))), (go!"runtime.scannedBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.setPinnerBits", (some (go.signature.Signature [(go.GoType.PointerType pinnerBits.ty)] false []))), (go!"runtime.setUserArenaChunkToFault", (some (go.signature.Signature [] false []))), (go!"runtime.specialFindSplicePoint", (some (go.signature.Signature [go.uintptr, go.byte] false [(go.GoType.PointerType (go.GoType.PointerType special.ty)), go.bool]))), (go!"runtime.typePointersOf", (some (go.signature.Signature [go.uintptr, go.uintptr] false [typePointers.ty]))), (go!"runtime.typePointersOfType", (some (go.signature.Signature [(go.GoType.PointerType (go.GoType.Named go!"internal/abi.Type" [])), go.uintptr] false [typePointers.ty]))), (go!"runtime.typePointersOfUnchecked", (some (go.signature.Signature [go.uintptr] false [typePointers.ty]))), (go!"runtime.userArenaNextFree", (some (go.signature.Signature [(go.GoType.PointerType (go.GoType.Named go!"internal/abi.Type" [])), go.int] false [«unsafe».Pointer]))), (go!"runtime.writeHeapBitsSmall", (some (go.signature.Signature [go.uintptr, go.uintptr, (go.GoType.PointerType (go.GoType.Named go!"internal/abi.Type" []))] false [go.uintptr]))), (go!"runtime.writeUserArenaHeapBits", (some (go.signature.Signature [go.uintptr] false [writeUserArenaHeapBits.ty])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType liveUserArenaChunk.ty) [(go!"runtime.allocBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.base", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.countAlloc", (some (go.signature.Signature [] false [go.int]))), (go!"runtime.decPinCounter", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.divideByElemSize", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.ensureSwept", (some (go.signature.Signature [] false []))), (go!"runtime.getPinnerBits", (some (go.signature.Signature [] false [(go.GoType.PointerType pinnerBits.ty)]))), (go!"runtime.heapBits", (some (go.signature.Signature [] false [(go.GoType.SliceType go.uintptr)]))), (go!"runtime.heapBitsSmallForAddr", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.inList", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.incPinCounter", (some (go.signature.Signature [go.uintptr] false []))), (go!"runtime.init", (some (go.signature.Signature [go.uintptr, go.uintptr] false []))), (go!"runtime.initHeapBits", (some (go.signature.Signature [] false []))), (go!"runtime.initInlineMarkBits", (some (go.signature.Signature [] false []))), (go!"runtime.inlineMarkBits", (some (go.signature.Signature [] false [(go.GoType.PointerType spanInlineMarkBits.ty)]))), (go!"runtime.isFree", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.isFreeOrNewlyAllocated", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.isUnusedUserArenaChunk", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.layout", (some (go.signature.Signature [] false [go.uintptr, go.uintptr, go.uintptr]))), (go!"runtime.markBitsForBase", (some (go.signature.Signature [] false [markBits.ty]))), (go!"runtime.markBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.moveInlineMarks", (some (go.signature.Signature [(go.GoType.PointerType gcBits.ty)] false []))), (go!"runtime.newPinnerBits", (some (go.signature.Signature [] false [(go.GoType.PointerType pinnerBits.ty)]))), (go!"runtime.nextFreeIndex", (some (go.signature.Signature [] false [go.uint16]))), (go!"runtime.objBase", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.objIndex", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.pinnerBitSize", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.refillAllocCache", (some (go.signature.Signature [go.uint16] false []))), (go!"runtime.refreshPinnerBits", (some (go.signature.Signature [] false []))), (go!"runtime.reportZombies", (some (go.signature.Signature [] false []))), (go!"runtime.scannedBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.setPinnerBits", (some (go.signature.Signature [(go.GoType.PointerType pinnerBits.ty)] false []))), (go!"runtime.setUserArenaChunkToFault", (some (go.signature.Signature [] false []))), (go!"runtime.specialFindSplicePoint", (some (go.signature.Signature [go.uintptr, go.byte] false [(go.GoType.PointerType (go.GoType.PointerType special.ty)), go.bool]))), (go!"runtime.typePointersOf", (some (go.signature.Signature [go.uintptr, go.uintptr] false [typePointers.ty]))), (go!"runtime.typePointersOfType", (some (go.signature.Signature [(go.GoType.PointerType (go.GoType.Named go!"internal/abi.Type" [])), go.uintptr] false [typePointers.ty]))), (go!"runtime.typePointersOfUnchecked", (some (go.signature.Signature [go.uintptr] false [typePointers.ty]))), (go!"runtime.userArenaNextFree", (some (go.signature.Signature [(go.GoType.PointerType (go.GoType.Named go!"internal/abi.Type" [])), go.int] false [«unsafe».Pointer]))), (go!"runtime.writeHeapBitsSmall", (some (go.signature.Signature [go.uintptr, go.uintptr, (go.GoType.PointerType (go.GoType.Named go!"internal/abi.Type" []))] false [go.uintptr]))), (go!"runtime.writeUserArenaHeapBits", (some (go.signature.Signature [go.uintptr] false [writeUserArenaHeapBits.ty])))]
+  method_set : go.MethodSetIs liveUserArenaChunk.ty [(go!"runtime.allocBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.base", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.countAlloc", (some (go.signature.Signature [] false [go.int]))), (go!"runtime.decPinCounter", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.divideByElemSize", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.ensureSwept", (some (go.signature.Signature [] false []))), (go!"runtime.getPinnerBits", (some (go.signature.Signature [] false [(go.GoType.PointerType pinnerBits.ty)]))), (go!"runtime.heapBits", (some (go.signature.Signature [] false [(go.GoType.SliceType go.uintptr)]))), (go!"runtime.heapBitsSmallForAddr", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.inList", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.incPinCounter", (some (go.signature.Signature [go.uintptr] false []))), (go!"runtime.init", (some (go.signature.Signature [go.uintptr, go.uintptr] false []))), (go!"runtime.initHeapBits", (some (go.signature.Signature [] false []))), (go!"runtime.initInlineMarkBits", (some (go.signature.Signature [] false []))), (go!"runtime.inlineMarkBits", (some (go.signature.Signature [] false [(go.GoType.PointerType spanInlineMarkBits.ty)]))), (go!"runtime.isFree", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.isFreeOrNewlyAllocated", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.isUnusedUserArenaChunk", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.layout", (some (go.signature.Signature [] false [go.uintptr, go.uintptr, go.uintptr]))), (go!"runtime.markBitsForBase", (some (go.signature.Signature [] false [markBits.ty]))), (go!"runtime.markBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.moveInlineMarks", (some (go.signature.Signature [(go.GoType.PointerType gcBits.ty)] false []))), (go!"runtime.newPinnerBits", (some (go.signature.Signature [] false [(go.GoType.PointerType pinnerBits.ty)]))), (go!"runtime.nextFreeIndex", (some (go.signature.Signature [] false [go.uint16]))), (go!"runtime.objBase", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.objIndex", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.pinnerBitSize", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.refillAllocCache", (some (go.signature.Signature [go.uint16] false []))), (go!"runtime.refreshPinnerBits", (some (go.signature.Signature [] false []))), (go!"runtime.reportZombies", (some (go.signature.Signature [] false []))), (go!"runtime.scannedBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.setPinnerBits", (some (go.signature.Signature [(go.GoType.PointerType pinnerBits.ty)] false []))), (go!"runtime.setUserArenaChunkToFault", (some (go.signature.Signature [] false []))), (go!"runtime.specialFindSplicePoint", (some (go.signature.Signature [go.uintptr, go.byte] false [(go.GoType.PointerType (go.GoType.PointerType special.ty)), go.bool]))), (go!"runtime.typePointersOf", (some (go.signature.Signature [go.uintptr, go.uintptr] false [typePointers.ty]))), (go!"runtime.typePointersOfType", (some (go.signature.Signature [(go.GoType.PointerType (go.GoType.Named go!"internal/abi.Type" [])), go.uintptr] false [typePointers.ty]))), (go!"runtime.typePointersOfUnchecked", (some (go.signature.Signature [go.uintptr] false [typePointers.ty]))), (go!"runtime.userArenaNextFree", (some (go.signature.Signature [(go.GoType.PointerType _type.ty), go.int] false [«unsafe».Pointer]))), (go!"runtime.writeHeapBitsSmall", (some (go.signature.Signature [go.uintptr, go.uintptr, (go.GoType.PointerType _type.ty)] false [go.uintptr]))), (go!"runtime.writeUserArenaHeapBits", (some (go.signature.Signature [go.uintptr] false [writeUserArenaHeapBits.ty])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType liveUserArenaChunk.ty) [(go!"runtime.allocBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.base", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.countAlloc", (some (go.signature.Signature [] false [go.int]))), (go!"runtime.decPinCounter", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.divideByElemSize", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.ensureSwept", (some (go.signature.Signature [] false []))), (go!"runtime.getPinnerBits", (some (go.signature.Signature [] false [(go.GoType.PointerType pinnerBits.ty)]))), (go!"runtime.heapBits", (some (go.signature.Signature [] false [(go.GoType.SliceType go.uintptr)]))), (go!"runtime.heapBitsSmallForAddr", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.inList", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.incPinCounter", (some (go.signature.Signature [go.uintptr] false []))), (go!"runtime.init", (some (go.signature.Signature [go.uintptr, go.uintptr] false []))), (go!"runtime.initHeapBits", (some (go.signature.Signature [] false []))), (go!"runtime.initInlineMarkBits", (some (go.signature.Signature [] false []))), (go!"runtime.inlineMarkBits", (some (go.signature.Signature [] false [(go.GoType.PointerType spanInlineMarkBits.ty)]))), (go!"runtime.isFree", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.isFreeOrNewlyAllocated", (some (go.signature.Signature [go.uintptr] false [go.bool]))), (go!"runtime.isUnusedUserArenaChunk", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.layout", (some (go.signature.Signature [] false [go.uintptr, go.uintptr, go.uintptr]))), (go!"runtime.markBitsForBase", (some (go.signature.Signature [] false [markBits.ty]))), (go!"runtime.markBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.moveInlineMarks", (some (go.signature.Signature [(go.GoType.PointerType gcBits.ty)] false []))), (go!"runtime.newPinnerBits", (some (go.signature.Signature [] false [(go.GoType.PointerType pinnerBits.ty)]))), (go!"runtime.nextFreeIndex", (some (go.signature.Signature [] false [go.uint16]))), (go!"runtime.objBase", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.objIndex", (some (go.signature.Signature [go.uintptr] false [go.uintptr]))), (go!"runtime.pinnerBitSize", (some (go.signature.Signature [] false [go.uintptr]))), (go!"runtime.refillAllocCache", (some (go.signature.Signature [go.uint16] false []))), (go!"runtime.refreshPinnerBits", (some (go.signature.Signature [] false []))), (go!"runtime.reportZombies", (some (go.signature.Signature [] false []))), (go!"runtime.scannedBitsForIndex", (some (go.signature.Signature [go.uintptr] false [markBits.ty]))), (go!"runtime.setPinnerBits", (some (go.signature.Signature [(go.GoType.PointerType pinnerBits.ty)] false []))), (go!"runtime.setUserArenaChunkToFault", (some (go.signature.Signature [] false []))), (go!"runtime.specialFindSplicePoint", (some (go.signature.Signature [go.uintptr, go.byte] false [(go.GoType.PointerType (go.GoType.PointerType special.ty)), go.bool]))), (go!"runtime.typePointersOf", (some (go.signature.Signature [go.uintptr, go.uintptr] false [typePointers.ty]))), (go!"runtime.typePointersOfType", (some (go.signature.Signature [(go.GoType.PointerType (go.GoType.Named go!"internal/abi.Type" [])), go.uintptr] false [typePointers.ty]))), (go!"runtime.typePointersOfUnchecked", (some (go.signature.Signature [go.uintptr] false [typePointers.ty]))), (go!"runtime.userArenaNextFree", (some (go.signature.Signature [(go.GoType.PointerType _type.ty), go.int] false [«unsafe».Pointer]))), (go!"runtime.writeHeapBitsSmall", (some (go.signature.Signature [go.uintptr, go.uintptr, (go.GoType.PointerType _type.ty)] false [go.uintptr]))), (go!"runtime.writeUserArenaHeapBits", (some (go.signature.Signature [go.uintptr] false [writeUserArenaHeapBits.ty])))]
 
 attribute [instance] liveUserArenaChunk.TypeAssumptions.type_repr
   liveUserArenaChunk.TypeAssumptions.underlying
@@ -126,19 +126,6 @@ attribute [instance] cgoErrorMsg.TypeAssumptions.underlying
   cgoErrorMsg.TypeAssumptions.method_set
   cgoErrorMsg.TypeAssumptions.ptr_method_set
 
-class hchan.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying hchan.underlying hchan
-  underlying : go.UnderlyingDirectedEq hchan.ty hchan.underlying
-  isUnderlying : go.IsUnderlying hchan.underlying hchan.underlying
-  method_set : go.MethodSetIs hchan.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType hchan.ty) [(go!"runtime.raceaddr", (some (go.signature.Signature [] false [«unsafe».Pointer]))), (go!"runtime.sortkey", (some (go.signature.Signature [] false [go.uintptr])))]
-
-attribute [instance] hchan.TypeAssumptions.type_repr
-  hchan.TypeAssumptions.underlying
-  hchan.TypeAssumptions.isUnderlying
-  hchan.TypeAssumptions.method_set
-  hchan.TypeAssumptions.ptr_method_set
-
 class waitq.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying waitq.underlying waitq
   underlying : go.UnderlyingDirectedEq waitq.ty waitq.underlying
@@ -158,6 +145,99 @@ attribute [instance] waitq.TypeAssumptions.type_repr
   waitq.TypeAssumptions.method_set
   waitq.TypeAssumptions.ptr_method_set
 
+class lockRankStruct.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying lockRankStruct.underlying lockRankStruct
+  underlying : go.UnderlyingDirectedEq lockRankStruct.ty lockRankStruct.underlying
+  method_set : go.MethodSetIs lockRankStruct.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType lockRankStruct.ty) []
+
+attribute [instance] lockRankStruct.TypeAssumptions.type_repr
+  lockRankStruct.TypeAssumptions.underlying
+  lockRankStruct.TypeAssumptions.method_set
+  lockRankStruct.TypeAssumptions.ptr_method_set
+
+class mutex.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying mutex.underlying mutex
+  underlying : go.UnderlyingDirectedEq mutex.ty mutex.underlying
+  get_lockRankStruct : ∀ (x : mutex), go.IsGoStepPureDetTagged under (StructFieldGet mutex.underlying go!"lockRankStruct") #x (Val #(x.lockRankStruct'))
+  set_lockRankStruct : ∀ (x : mutex) (y : lockRankStruct), go.IsGoStepPureDetTagged under (StructFieldSet mutex.underlying go!"lockRankStruct") (PairV #x #y) (Val #(({ x with lockRankStruct' := y } : mutex)))
+  get_key : ∀ (x : mutex), go.IsGoStepPureDetTagged under (StructFieldGet mutex.underlying go!"key") #x (Val #(x.key'))
+  set_key : ∀ (x : mutex) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet mutex.underlying go!"key") (PairV #x #y) (Val #(({ x with key' := y } : mutex)))
+  method_set : go.MethodSetIs mutex.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType mutex.ty) []
+
+attribute [instance] mutex.TypeAssumptions.type_repr
+  mutex.TypeAssumptions.underlying
+  mutex.TypeAssumptions.get_lockRankStruct
+  mutex.TypeAssumptions.set_lockRankStruct
+  mutex.TypeAssumptions.get_key
+  mutex.TypeAssumptions.set_key
+  mutex.TypeAssumptions.method_set
+  mutex.TypeAssumptions.ptr_method_set
+
+class hchan.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying hchan.underlying hchan
+  underlying : go.UnderlyingDirectedEq hchan.ty hchan.underlying
+  get_qcount : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"qcount") #x (Val #(x.qcount'))
+  set_qcount : ∀ (x : hchan) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"qcount") (PairV #x #y) (Val #(({ x with qcount' := y } : hchan)))
+  get_dataqsiz : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"dataqsiz") #x (Val #(x.dataqsiz'))
+  set_dataqsiz : ∀ (x : hchan) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"dataqsiz") (PairV #x #y) (Val #(({ x with dataqsiz' := y } : hchan)))
+  get_buf : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"buf") #x (Val #(x.buf'))
+  set_buf : ∀ (x : hchan) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"buf") (PairV #x #y) (Val #(({ x with buf' := y } : hchan)))
+  get_elemsize : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"elemsize") #x (Val #(x.elemsize'))
+  set_elemsize : ∀ (x : hchan) (y : w16), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"elemsize") (PairV #x #y) (Val #(({ x with elemsize' := y } : hchan)))
+  get_closed : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"closed") #x (Val #(x.closed'))
+  set_closed : ∀ (x : hchan) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"closed") (PairV #x #y) (Val #(({ x with closed' := y } : hchan)))
+  get_timer : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"timer") #x (Val #(x.timer'))
+  set_timer : ∀ (x : hchan) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"timer") (PairV #x #y) (Val #(({ x with timer' := y } : hchan)))
+  get_elemtype : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"elemtype") #x (Val #(x.elemtype'))
+  set_elemtype : ∀ (x : hchan) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"elemtype") (PairV #x #y) (Val #(({ x with elemtype' := y } : hchan)))
+  get_sendx : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"sendx") #x (Val #(x.sendx'))
+  set_sendx : ∀ (x : hchan) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"sendx") (PairV #x #y) (Val #(({ x with sendx' := y } : hchan)))
+  get_recvx : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"recvx") #x (Val #(x.recvx'))
+  set_recvx : ∀ (x : hchan) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"recvx") (PairV #x #y) (Val #(({ x with recvx' := y } : hchan)))
+  get_recvq : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"recvq") #x (Val #(x.recvq'))
+  set_recvq : ∀ (x : hchan) (y : waitq), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"recvq") (PairV #x #y) (Val #(({ x with recvq' := y } : hchan)))
+  get_sendq : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"sendq") #x (Val #(x.sendq'))
+  set_sendq : ∀ (x : hchan) (y : waitq), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"sendq") (PairV #x #y) (Val #(({ x with sendq' := y } : hchan)))
+  get_bubble : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"bubble") #x (Val #(x.bubble'))
+  set_bubble : ∀ (x : hchan) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"bubble") (PairV #x #y) (Val #(({ x with bubble' := y } : hchan)))
+  get_lock : ∀ (x : hchan), go.IsGoStepPureDetTagged under (StructFieldGet hchan.underlying go!"lock") #x (Val #(x.lock'))
+  set_lock : ∀ (x : hchan) (y : mutex), go.IsGoStepPureDetTagged under (StructFieldSet hchan.underlying go!"lock") (PairV #x #y) (Val #(({ x with lock' := y } : hchan)))
+  method_set : go.MethodSetIs hchan.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType hchan.ty) [(go!"runtime.raceaddr", (some (go.signature.Signature [] false [«unsafe».Pointer]))), (go!"runtime.sortkey", (some (go.signature.Signature [] false [go.uintptr])))]
+
+attribute [instance] hchan.TypeAssumptions.type_repr
+  hchan.TypeAssumptions.underlying
+  hchan.TypeAssumptions.get_qcount
+  hchan.TypeAssumptions.set_qcount
+  hchan.TypeAssumptions.get_dataqsiz
+  hchan.TypeAssumptions.set_dataqsiz
+  hchan.TypeAssumptions.get_buf
+  hchan.TypeAssumptions.set_buf
+  hchan.TypeAssumptions.get_elemsize
+  hchan.TypeAssumptions.set_elemsize
+  hchan.TypeAssumptions.get_closed
+  hchan.TypeAssumptions.set_closed
+  hchan.TypeAssumptions.get_timer
+  hchan.TypeAssumptions.set_timer
+  hchan.TypeAssumptions.get_elemtype
+  hchan.TypeAssumptions.set_elemtype
+  hchan.TypeAssumptions.get_sendx
+  hchan.TypeAssumptions.set_sendx
+  hchan.TypeAssumptions.get_recvx
+  hchan.TypeAssumptions.set_recvx
+  hchan.TypeAssumptions.get_recvq
+  hchan.TypeAssumptions.set_recvq
+  hchan.TypeAssumptions.get_sendq
+  hchan.TypeAssumptions.set_sendq
+  hchan.TypeAssumptions.get_bubble
+  hchan.TypeAssumptions.set_bubble
+  hchan.TypeAssumptions.get_lock
+  hchan.TypeAssumptions.set_lock
+  hchan.TypeAssumptions.method_set
+  hchan.TypeAssumptions.ptr_method_set
+
 class guintptr.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   underlying : go.UnderlyingDirectedEq guintptr.ty guintptr.underlying
   method_set : go.MethodSetIs guintptr.ty [(go!"runtime.ptr", (some (go.signature.Signature [] false [(go.GoType.PointerType g.ty)])))]
@@ -171,7 +251,7 @@ class coro.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSem
   type_repr : go.TypeReprUnderlying coro.underlying coro
   underlying : go.UnderlyingDirectedEq coro.ty coro.underlying
   get_gp : ∀ (x : coro), go.IsGoStepPureDetTagged under (StructFieldGet coro.underlying go!"gp") #x (Val #(x.gp'))
-  set_gp : ∀ (x : coro) (y : _root_.Perennial.runtime.guintptr), go.IsGoStepPureDetTagged under (StructFieldSet coro.underlying go!"gp") (PairV #x #y) (Val #(({ x with gp' := y } : coro)))
+  set_gp : ∀ (x : coro) (y : guintptr), go.IsGoStepPureDetTagged under (StructFieldSet coro.underlying go!"gp") (PairV #x #y) (Val #(({ x with gp' := y } : coro)))
   get_f : ∀ (x : coro), go.IsGoStepPureDetTagged under (StructFieldGet coro.underlying go!"f") #x (Val #(x.f'))
   set_f : ∀ (x : coro) (y : GoFunc), go.IsGoStepPureDetTagged under (StructFieldSet coro.underlying go!"f") (PairV #x #y) (Val #(({ x with f' := y } : coro)))
   get_mp : ∀ (x : coro), go.IsGoStepPureDetTagged under (StructFieldGet coro.underlying go!"mp") #x (Val #(x.mp'))
@@ -198,41 +278,11 @@ attribute [instance] coro.TypeAssumptions.type_repr
   coro.TypeAssumptions.method_set
   coro.TypeAssumptions.ptr_method_set
 
-class lockRankStruct.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying lockRankStruct.underlying lockRankStruct
-  underlying : go.UnderlyingDirectedEq lockRankStruct.ty lockRankStruct.underlying
-  method_set : go.MethodSetIs lockRankStruct.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType lockRankStruct.ty) []
-
-attribute [instance] lockRankStruct.TypeAssumptions.type_repr
-  lockRankStruct.TypeAssumptions.underlying
-  lockRankStruct.TypeAssumptions.method_set
-  lockRankStruct.TypeAssumptions.ptr_method_set
-
-class mutex.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying mutex.underlying mutex
-  underlying : go.UnderlyingDirectedEq mutex.ty mutex.underlying
-  get_lockRankStruct : ∀ (x : mutex), go.IsGoStepPureDetTagged under (StructFieldGet mutex.underlying go!"lockRankStruct") #x (Val #(x.lockRankStruct'))
-  set_lockRankStruct : ∀ (x : mutex) (y : _root_.Perennial.runtime.lockRankStruct), go.IsGoStepPureDetTagged under (StructFieldSet mutex.underlying go!"lockRankStruct") (PairV #x #y) (Val #(({ x with lockRankStruct' := y } : mutex)))
-  get_key : ∀ (x : mutex), go.IsGoStepPureDetTagged under (StructFieldGet mutex.underlying go!"key") #x (Val #(x.key'))
-  set_key : ∀ (x : mutex) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet mutex.underlying go!"key") (PairV #x #y) (Val #(({ x with key' := y } : mutex)))
-  method_set : go.MethodSetIs mutex.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType mutex.ty) []
-
-attribute [instance] mutex.TypeAssumptions.type_repr
-  mutex.TypeAssumptions.underlying
-  mutex.TypeAssumptions.get_lockRankStruct
-  mutex.TypeAssumptions.set_lockRankStruct
-  mutex.TypeAssumptions.get_key
-  mutex.TypeAssumptions.set_key
-  mutex.TypeAssumptions.method_set
-  mutex.TypeAssumptions.ptr_method_set
-
 class cpuProfile.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying cpuProfile.underlying cpuProfile
   underlying : go.UnderlyingDirectedEq cpuProfile.ty cpuProfile.underlying
   get_lock : ∀ (x : cpuProfile), go.IsGoStepPureDetTagged under (StructFieldGet cpuProfile.underlying go!"lock") #x (Val #(x.lock'))
-  set_lock : ∀ (x : cpuProfile) (y : _root_.Perennial.runtime.mutex), go.IsGoStepPureDetTagged under (StructFieldSet cpuProfile.underlying go!"lock") (PairV #x #y) (Val #(({ x with lock' := y } : cpuProfile)))
+  set_lock : ∀ (x : cpuProfile) (y : mutex), go.IsGoStepPureDetTagged under (StructFieldSet cpuProfile.underlying go!"lock") (PairV #x #y) (Val #(({ x with lock' := y } : cpuProfile)))
   get_on : ∀ (x : cpuProfile), go.IsGoStepPureDetTagged under (StructFieldGet cpuProfile.underlying go!"on") #x (Val #(x.on'))
   set_on : ∀ (x : cpuProfile) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet cpuProfile.underlying go!"on") (PairV #x #y) (Val #(({ x with on' := y } : cpuProfile)))
   get_log : ∀ (x : cpuProfile), go.IsGoStepPureDetTagged under (StructFieldGet cpuProfile.underlying go!"log") #x (Val #(x.log'))
@@ -344,13 +394,13 @@ class debugLogWriter.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalConte
   get_write : ∀ (x : debugLogWriter), go.IsGoStepPureDetTagged under (StructFieldGet debugLogWriter.underlying go!"write") #x (Val #(x.write'))
   set_write : ∀ (x : debugLogWriter) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet debugLogWriter.underlying go!"write") (PairV #x #y) (Val #(({ x with write' := y } : debugLogWriter)))
   get_data : ∀ (x : debugLogWriter), go.IsGoStepPureDetTagged under (StructFieldGet debugLogWriter.underlying go!"data") #x (Val #(x.data'))
-  set_data : ∀ (x : debugLogWriter) (y : _root_.Perennial.runtime.debugLogBuf), go.IsGoStepPureDetTagged under (StructFieldSet debugLogWriter.underlying go!"data") (PairV #x #y) (Val #(({ x with data' := y } : debugLogWriter)))
+  set_data : ∀ (x : debugLogWriter) (y : debugLogBuf), go.IsGoStepPureDetTagged under (StructFieldSet debugLogWriter.underlying go!"data") (PairV #x #y) (Val #(({ x with data' := y } : debugLogWriter)))
   get_tick : ∀ (x : debugLogWriter), go.IsGoStepPureDetTagged under (StructFieldGet debugLogWriter.underlying go!"tick") #x (Val #(x.tick'))
   set_tick : ∀ (x : debugLogWriter) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet debugLogWriter.underlying go!"tick") (PairV #x #y) (Val #(({ x with tick' := y } : debugLogWriter)))
   get_nano : ∀ (x : debugLogWriter), go.IsGoStepPureDetTagged under (StructFieldGet debugLogWriter.underlying go!"nano") #x (Val #(x.nano'))
   set_nano : ∀ (x : debugLogWriter) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet debugLogWriter.underlying go!"nano") (PairV #x #y) (Val #(({ x with nano' := y } : debugLogWriter)))
   get_r : ∀ (x : debugLogWriter), go.IsGoStepPureDetTagged under (StructFieldGet debugLogWriter.underlying go!"r") #x (Val #(x.r'))
-  set_r : ∀ (x : debugLogWriter) (y : _root_.Perennial.runtime.debugLogReader), go.IsGoStepPureDetTagged under (StructFieldSet debugLogWriter.underlying go!"r") (PairV #x #y) (Val #(({ x with r' := y } : debugLogWriter)))
+  set_r : ∀ (x : debugLogWriter) (y : debugLogReader), go.IsGoStepPureDetTagged under (StructFieldSet debugLogWriter.underlying go!"r") (PairV #x #y) (Val #(({ x with r' := y } : debugLogWriter)))
   get_buf : ∀ (x : debugLogWriter), go.IsGoStepPureDetTagged under (StructFieldGet debugLogWriter.underlying go!"buf") #x (Val #(x.buf'))
   set_buf : ∀ (x : debugLogWriter) (y : (GoArray w8 10)), go.IsGoStepPureDetTagged under (StructFieldSet debugLogWriter.underlying go!"buf") (PairV #x #y) (Val #(({ x with buf' := y } : debugLogWriter)))
   method_set : go.MethodSetIs debugLogWriter.ty []
@@ -381,7 +431,7 @@ class dloggerImpl.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext]
   «get__#0» : ∀ (x : dloggerImpl), go.IsGoStepPureDetTagged under (StructFieldGet dloggerImpl.underlying go!"_#0") #x (Val #(x.«_#0'»))
   «set__#0» : ∀ (x : dloggerImpl) (y : _root_.Perennial.internal.runtime.sys.NotInHeap), go.IsGoStepPureDetTagged under (StructFieldSet dloggerImpl.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : dloggerImpl)))
   get_w : ∀ (x : dloggerImpl), go.IsGoStepPureDetTagged under (StructFieldGet dloggerImpl.underlying go!"w") #x (Val #(x.w'))
-  set_w : ∀ (x : dloggerImpl) (y : _root_.Perennial.runtime.debugLogWriter), go.IsGoStepPureDetTagged under (StructFieldSet dloggerImpl.underlying go!"w") (PairV #x #y) (Val #(({ x with w' := y } : dloggerImpl)))
+  set_w : ∀ (x : dloggerImpl) (y : debugLogWriter), go.IsGoStepPureDetTagged under (StructFieldSet dloggerImpl.underlying go!"w") (PairV #x #y) (Val #(({ x with w' := y } : dloggerImpl)))
   get_allLink : ∀ (x : dloggerImpl), go.IsGoStepPureDetTagged under (StructFieldGet dloggerImpl.underlying go!"allLink") #x (Val #(x.allLink'))
   set_allLink : ∀ (x : dloggerImpl) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet dloggerImpl.underlying go!"allLink") (PairV #x #y) (Val #(({ x with allLink' := y } : dloggerImpl)))
   get_owned : ∀ (x : dloggerImpl), go.IsGoStepPureDetTagged under (StructFieldGet dloggerImpl.underlying go!"owned") #x (Val #(x.owned'))
@@ -520,7 +570,7 @@ class siginfo.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [Go
   type_repr : go.TypeReprUnderlying siginfo.underlying siginfo
   underlying : go.UnderlyingDirectedEq siginfo.ty siginfo.underlying
   get_siginfoFields : ∀ (x : siginfo), go.IsGoStepPureDetTagged under (StructFieldGet siginfo.underlying go!"siginfoFields") #x (Val #(x.siginfoFields'))
-  set_siginfoFields : ∀ (x : siginfo) (y : _root_.Perennial.runtime.siginfoFields), go.IsGoStepPureDetTagged under (StructFieldSet siginfo.underlying go!"siginfoFields") (PairV #x #y) (Val #(({ x with siginfoFields' := y } : siginfo)))
+  set_siginfoFields : ∀ (x : siginfo) (y : siginfoFields), go.IsGoStepPureDetTagged under (StructFieldSet siginfo.underlying go!"siginfoFields") (PairV #x #y) (Val #(({ x with siginfoFields' := y } : siginfo)))
   «get__#1» : ∀ (x : siginfo), go.IsGoStepPureDetTagged under (StructFieldGet siginfo.underlying go!"_#1") #x (Val #(x.«_#1'»))
   «set__#1» : ∀ (x : siginfo) (y : (GoArray w8 104)), go.IsGoStepPureDetTagged under (StructFieldSet siginfo.underlying go!"_#1") (PairV #x #y) (Val #(({ x with «_#1'» := y } : siginfo)))
   method_set : go.MethodSetIs siginfo.ty []
@@ -539,9 +589,9 @@ class itimerspec.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] 
   type_repr : go.TypeReprUnderlying itimerspec.underlying itimerspec
   underlying : go.UnderlyingDirectedEq itimerspec.ty itimerspec.underlying
   get_it_interval : ∀ (x : itimerspec), go.IsGoStepPureDetTagged under (StructFieldGet itimerspec.underlying go!"it_interval") #x (Val #(x.it_interval'))
-  set_it_interval : ∀ (x : itimerspec) (y : _root_.Perennial.runtime.timespec), go.IsGoStepPureDetTagged under (StructFieldSet itimerspec.underlying go!"it_interval") (PairV #x #y) (Val #(({ x with it_interval' := y } : itimerspec)))
+  set_it_interval : ∀ (x : itimerspec) (y : timespec), go.IsGoStepPureDetTagged under (StructFieldSet itimerspec.underlying go!"it_interval") (PairV #x #y) (Val #(({ x with it_interval' := y } : itimerspec)))
   get_it_value : ∀ (x : itimerspec), go.IsGoStepPureDetTagged under (StructFieldGet itimerspec.underlying go!"it_value") #x (Val #(x.it_value'))
-  set_it_value : ∀ (x : itimerspec) (y : _root_.Perennial.runtime.timespec), go.IsGoStepPureDetTagged under (StructFieldSet itimerspec.underlying go!"it_value") (PairV #x #y) (Val #(({ x with it_value' := y } : itimerspec)))
+  set_it_value : ∀ (x : itimerspec) (y : timespec), go.IsGoStepPureDetTagged under (StructFieldSet itimerspec.underlying go!"it_value") (PairV #x #y) (Val #(({ x with it_value' := y } : itimerspec)))
   method_set : go.MethodSetIs itimerspec.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType itimerspec.ty) []
 
@@ -558,9 +608,9 @@ class itimerval.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [
   type_repr : go.TypeReprUnderlying itimerval.underlying itimerval
   underlying : go.UnderlyingDirectedEq itimerval.ty itimerval.underlying
   get_it_interval : ∀ (x : itimerval), go.IsGoStepPureDetTagged under (StructFieldGet itimerval.underlying go!"it_interval") #x (Val #(x.it_interval'))
-  set_it_interval : ∀ (x : itimerval) (y : _root_.Perennial.runtime.timeval), go.IsGoStepPureDetTagged under (StructFieldSet itimerval.underlying go!"it_interval") (PairV #x #y) (Val #(({ x with it_interval' := y } : itimerval)))
+  set_it_interval : ∀ (x : itimerval) (y : timeval), go.IsGoStepPureDetTagged under (StructFieldSet itimerval.underlying go!"it_interval") (PairV #x #y) (Val #(({ x with it_interval' := y } : itimerval)))
   get_it_value : ∀ (x : itimerval), go.IsGoStepPureDetTagged under (StructFieldGet itimerval.underlying go!"it_value") #x (Val #(x.it_value'))
-  set_it_value : ∀ (x : itimerval) (y : _root_.Perennial.runtime.timeval), go.IsGoStepPureDetTagged under (StructFieldSet itimerval.underlying go!"it_value") (PairV #x #y) (Val #(({ x with it_value' := y } : itimerval)))
+  set_it_value : ∀ (x : itimerval) (y : timeval), go.IsGoStepPureDetTagged under (StructFieldSet itimerval.underlying go!"it_value") (PairV #x #y) (Val #(({ x with it_value' := y } : itimerval)))
   method_set : go.MethodSetIs itimerval.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType itimerval.ty) []
 
@@ -604,7 +654,7 @@ class sigevent.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [G
   type_repr : go.TypeReprUnderlying sigevent.underlying sigevent
   underlying : go.UnderlyingDirectedEq sigevent.ty sigevent.underlying
   get_sigeventFields : ∀ (x : sigevent), go.IsGoStepPureDetTagged under (StructFieldGet sigevent.underlying go!"sigeventFields") #x (Val #(x.sigeventFields'))
-  set_sigeventFields : ∀ (x : sigevent) (y : _root_.Perennial.runtime.sigeventFields), go.IsGoStepPureDetTagged under (StructFieldSet sigevent.underlying go!"sigeventFields") (PairV #x #y) (Val #(({ x with sigeventFields' := y } : sigevent)))
+  set_sigeventFields : ∀ (x : sigevent) (y : sigeventFields), go.IsGoStepPureDetTagged under (StructFieldSet sigevent.underlying go!"sigeventFields") (PairV #x #y) (Val #(({ x with sigeventFields' := y } : sigevent)))
   «get__#1» : ∀ (x : sigevent), go.IsGoStepPureDetTagged under (StructFieldGet sigevent.underlying go!"_#1") #x (Val #(x.«_#1'»))
   «set__#1» : ∀ (x : sigevent) (y : (GoArray w8 40)), go.IsGoStepPureDetTagged under (StructFieldSet sigevent.underlying go!"_#1") (PairV #x #y) (Val #(({ x with «_#1'» := y } : sigevent)))
   method_set : go.MethodSetIs sigevent.ty []
@@ -692,9 +742,9 @@ class fpstate.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [Go
   get_mxcr_mask : ∀ (x : fpstate), go.IsGoStepPureDetTagged under (StructFieldGet fpstate.underlying go!"mxcr_mask") #x (Val #(x.mxcr_mask'))
   set_mxcr_mask : ∀ (x : fpstate) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet fpstate.underlying go!"mxcr_mask") (PairV #x #y) (Val #(({ x with mxcr_mask' := y } : fpstate)))
   get__st : ∀ (x : fpstate), go.IsGoStepPureDetTagged under (StructFieldGet fpstate.underlying go!"_st") #x (Val #(x._st'))
-  set__st : ∀ (x : fpstate) (y : (GoArray _root_.Perennial.runtime.fpxreg 8)), go.IsGoStepPureDetTagged under (StructFieldSet fpstate.underlying go!"_st") (PairV #x #y) (Val #(({ x with _st' := y } : fpstate)))
+  set__st : ∀ (x : fpstate) (y : (GoArray fpxreg 8)), go.IsGoStepPureDetTagged under (StructFieldSet fpstate.underlying go!"_st") (PairV #x #y) (Val #(({ x with _st' := y } : fpstate)))
   get__xmm : ∀ (x : fpstate), go.IsGoStepPureDetTagged under (StructFieldGet fpstate.underlying go!"_xmm") #x (Val #(x._xmm'))
-  set__xmm : ∀ (x : fpstate) (y : (GoArray _root_.Perennial.runtime.xmmreg 16)), go.IsGoStepPureDetTagged under (StructFieldSet fpstate.underlying go!"_xmm") (PairV #x #y) (Val #(({ x with _xmm' := y } : fpstate)))
+  set__xmm : ∀ (x : fpstate) (y : (GoArray xmmreg 16)), go.IsGoStepPureDetTagged under (StructFieldSet fpstate.underlying go!"_xmm") (PairV #x #y) (Val #(({ x with _xmm' := y } : fpstate)))
   get_padding : ∀ (x : fpstate), go.IsGoStepPureDetTagged under (StructFieldGet fpstate.underlying go!"padding") #x (Val #(x.padding'))
   set_padding : ∀ (x : fpstate) (y : (GoArray w32 24)), go.IsGoStepPureDetTagged under (StructFieldSet fpstate.underlying go!"padding") (PairV #x #y) (Val #(({ x with padding' := y } : fpstate)))
   method_set : go.MethodSetIs fpstate.ty []
@@ -785,9 +835,9 @@ class fpstate1.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [G
   get_mxcr_mask : ∀ (x : fpstate1), go.IsGoStepPureDetTagged under (StructFieldGet fpstate1.underlying go!"mxcr_mask") #x (Val #(x.mxcr_mask'))
   set_mxcr_mask : ∀ (x : fpstate1) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet fpstate1.underlying go!"mxcr_mask") (PairV #x #y) (Val #(({ x with mxcr_mask' := y } : fpstate1)))
   get__st : ∀ (x : fpstate1), go.IsGoStepPureDetTagged under (StructFieldGet fpstate1.underlying go!"_st") #x (Val #(x._st'))
-  set__st : ∀ (x : fpstate1) (y : (GoArray _root_.Perennial.runtime.fpxreg1 8)), go.IsGoStepPureDetTagged under (StructFieldSet fpstate1.underlying go!"_st") (PairV #x #y) (Val #(({ x with _st' := y } : fpstate1)))
+  set__st : ∀ (x : fpstate1) (y : (GoArray fpxreg1 8)), go.IsGoStepPureDetTagged under (StructFieldSet fpstate1.underlying go!"_st") (PairV #x #y) (Val #(({ x with _st' := y } : fpstate1)))
   get__xmm : ∀ (x : fpstate1), go.IsGoStepPureDetTagged under (StructFieldGet fpstate1.underlying go!"_xmm") #x (Val #(x._xmm'))
-  set__xmm : ∀ (x : fpstate1) (y : (GoArray _root_.Perennial.runtime.xmmreg1 16)), go.IsGoStepPureDetTagged under (StructFieldSet fpstate1.underlying go!"_xmm") (PairV #x #y) (Val #(({ x with _xmm' := y } : fpstate1)))
+  set__xmm : ∀ (x : fpstate1) (y : (GoArray xmmreg1 16)), go.IsGoStepPureDetTagged under (StructFieldSet fpstate1.underlying go!"_xmm") (PairV #x #y) (Val #(({ x with _xmm' := y } : fpstate1)))
   get_padding : ∀ (x : fpstate1), go.IsGoStepPureDetTagged under (StructFieldGet fpstate1.underlying go!"padding") #x (Val #(x.padding'))
   set_padding : ∀ (x : fpstate1) (y : (GoArray w32 24)), go.IsGoStepPureDetTagged under (StructFieldSet fpstate1.underlying go!"padding") (PairV #x #y) (Val #(({ x with padding' := y } : fpstate1)))
   method_set : go.MethodSetIs fpstate1.ty []
@@ -897,13 +947,13 @@ class ucontext.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [G
   get_uc_link : ∀ (x : ucontext), go.IsGoStepPureDetTagged under (StructFieldGet ucontext.underlying go!"uc_link") #x (Val #(x.uc_link'))
   set_uc_link : ∀ (x : ucontext) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet ucontext.underlying go!"uc_link") (PairV #x #y) (Val #(({ x with uc_link' := y } : ucontext)))
   get_uc_stack : ∀ (x : ucontext), go.IsGoStepPureDetTagged under (StructFieldGet ucontext.underlying go!"uc_stack") #x (Val #(x.uc_stack'))
-  set_uc_stack : ∀ (x : ucontext) (y : _root_.Perennial.runtime.stackt), go.IsGoStepPureDetTagged under (StructFieldSet ucontext.underlying go!"uc_stack") (PairV #x #y) (Val #(({ x with uc_stack' := y } : ucontext)))
+  set_uc_stack : ∀ (x : ucontext) (y : stackt), go.IsGoStepPureDetTagged under (StructFieldSet ucontext.underlying go!"uc_stack") (PairV #x #y) (Val #(({ x with uc_stack' := y } : ucontext)))
   get_uc_mcontext : ∀ (x : ucontext), go.IsGoStepPureDetTagged under (StructFieldGet ucontext.underlying go!"uc_mcontext") #x (Val #(x.uc_mcontext'))
-  set_uc_mcontext : ∀ (x : ucontext) (y : _root_.Perennial.runtime.mcontext), go.IsGoStepPureDetTagged under (StructFieldSet ucontext.underlying go!"uc_mcontext") (PairV #x #y) (Val #(({ x with uc_mcontext' := y } : ucontext)))
+  set_uc_mcontext : ∀ (x : ucontext) (y : mcontext), go.IsGoStepPureDetTagged under (StructFieldSet ucontext.underlying go!"uc_mcontext") (PairV #x #y) (Val #(({ x with uc_mcontext' := y } : ucontext)))
   get_uc_sigmask : ∀ (x : ucontext), go.IsGoStepPureDetTagged under (StructFieldGet ucontext.underlying go!"uc_sigmask") #x (Val #(x.uc_sigmask'))
-  set_uc_sigmask : ∀ (x : ucontext) (y : _root_.Perennial.runtime.usigset), go.IsGoStepPureDetTagged under (StructFieldSet ucontext.underlying go!"uc_sigmask") (PairV #x #y) (Val #(({ x with uc_sigmask' := y } : ucontext)))
+  set_uc_sigmask : ∀ (x : ucontext) (y : usigset), go.IsGoStepPureDetTagged under (StructFieldSet ucontext.underlying go!"uc_sigmask") (PairV #x #y) (Val #(({ x with uc_sigmask' := y } : ucontext)))
   get___fpregs_mem : ∀ (x : ucontext), go.IsGoStepPureDetTagged under (StructFieldGet ucontext.underlying go!"__fpregs_mem") #x (Val #(x.__fpregs_mem'))
-  set___fpregs_mem : ∀ (x : ucontext) (y : _root_.Perennial.runtime.fpstate), go.IsGoStepPureDetTagged under (StructFieldSet ucontext.underlying go!"__fpregs_mem") (PairV #x #y) (Val #(({ x with __fpregs_mem' := y } : ucontext)))
+  set___fpregs_mem : ∀ (x : ucontext) (y : fpstate), go.IsGoStepPureDetTagged under (StructFieldSet ucontext.underlying go!"__fpregs_mem") (PairV #x #y) (Val #(({ x with __fpregs_mem' := y } : ucontext)))
   method_set : go.MethodSetIs ucontext.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType ucontext.ty) []
 
@@ -1078,106 +1128,29 @@ attribute [instance] Error.TypeAssumptions.underlying
 class TypeAssertionError.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying TypeAssertionError.underlying TypeAssertionError
   underlying : go.UnderlyingDirectedEq TypeAssertionError.ty TypeAssertionError.underlying
-  isUnderlying : go.IsUnderlying TypeAssertionError.underlying TypeAssertionError.underlying
+  get__interface : ∀ (x : TypeAssertionError), go.IsGoStepPureDetTagged under (StructFieldGet TypeAssertionError.underlying go!"_interface") #x (Val #(x._interface'))
+  set__interface : ∀ (x : TypeAssertionError) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet TypeAssertionError.underlying go!"_interface") (PairV #x #y) (Val #(({ x with _interface' := y } : TypeAssertionError)))
+  get_concrete : ∀ (x : TypeAssertionError), go.IsGoStepPureDetTagged under (StructFieldGet TypeAssertionError.underlying go!"concrete") #x (Val #(x.concrete'))
+  set_concrete : ∀ (x : TypeAssertionError) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet TypeAssertionError.underlying go!"concrete") (PairV #x #y) (Val #(({ x with concrete' := y } : TypeAssertionError)))
+  get_asserted : ∀ (x : TypeAssertionError), go.IsGoStepPureDetTagged under (StructFieldGet TypeAssertionError.underlying go!"asserted") #x (Val #(x.asserted'))
+  set_asserted : ∀ (x : TypeAssertionError) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet TypeAssertionError.underlying go!"asserted") (PairV #x #y) (Val #(({ x with asserted' := y } : TypeAssertionError)))
+  get_missingMethod : ∀ (x : TypeAssertionError), go.IsGoStepPureDetTagged under (StructFieldGet TypeAssertionError.underlying go!"missingMethod") #x (Val #(x.missingMethod'))
+  set_missingMethod : ∀ (x : TypeAssertionError) (y : GoString), go.IsGoStepPureDetTagged under (StructFieldSet TypeAssertionError.underlying go!"missingMethod") (PairV #x #y) (Val #(({ x with missingMethod' := y } : TypeAssertionError)))
   method_set : go.MethodSetIs TypeAssertionError.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType TypeAssertionError.ty) [(go!"Error", (some (go.signature.Signature [] false [go.string]))), (go!"RuntimeError", (some (go.signature.Signature [] false [])))]
 
 attribute [instance] TypeAssertionError.TypeAssumptions.type_repr
   TypeAssertionError.TypeAssumptions.underlying
-  TypeAssertionError.TypeAssumptions.isUnderlying
+  TypeAssertionError.TypeAssumptions.get__interface
+  TypeAssertionError.TypeAssumptions.set__interface
+  TypeAssertionError.TypeAssumptions.get_concrete
+  TypeAssertionError.TypeAssumptions.set_concrete
+  TypeAssertionError.TypeAssumptions.get_asserted
+  TypeAssertionError.TypeAssumptions.set_asserted
+  TypeAssertionError.TypeAssumptions.get_missingMethod
+  TypeAssertionError.TypeAssumptions.set_missingMethod
   TypeAssertionError.TypeAssumptions.method_set
   TypeAssertionError.TypeAssumptions.ptr_method_set
-
-class errorString.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  underlying : go.UnderlyingDirectedEq errorString.ty errorString.underlying
-  method_set : go.MethodSetIs errorString.ty [(go!"Error", (some (go.signature.Signature [] false [go.string]))), (go!"RuntimeError", (some (go.signature.Signature [] false [])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType errorString.ty) [(go!"Error", (some (go.signature.Signature [] false [go.string]))), (go!"RuntimeError", (some (go.signature.Signature [] false [])))]
-
-attribute [instance] errorString.TypeAssumptions.underlying
-  errorString.TypeAssumptions.method_set
-  errorString.TypeAssumptions.ptr_method_set
-
-class errorAddressString.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying errorAddressString.underlying errorAddressString
-  underlying : go.UnderlyingDirectedEq errorAddressString.ty errorAddressString.underlying
-  get_msg : ∀ (x : errorAddressString), go.IsGoStepPureDetTagged under (StructFieldGet errorAddressString.underlying go!"msg") #x (Val #(x.msg'))
-  set_msg : ∀ (x : errorAddressString) (y : GoString), go.IsGoStepPureDetTagged under (StructFieldSet errorAddressString.underlying go!"msg") (PairV #x #y) (Val #(({ x with msg' := y } : errorAddressString)))
-  get_addr : ∀ (x : errorAddressString), go.IsGoStepPureDetTagged under (StructFieldGet errorAddressString.underlying go!"addr") #x (Val #(x.addr'))
-  set_addr : ∀ (x : errorAddressString) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet errorAddressString.underlying go!"addr") (PairV #x #y) (Val #(({ x with addr' := y } : errorAddressString)))
-  method_set : go.MethodSetIs errorAddressString.ty [(go!"Addr", (some (go.signature.Signature [] false [go.uintptr]))), (go!"Error", (some (go.signature.Signature [] false [go.string]))), (go!"RuntimeError", (some (go.signature.Signature [] false [])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType errorAddressString.ty) [(go!"Addr", (some (go.signature.Signature [] false [go.uintptr]))), (go!"Error", (some (go.signature.Signature [] false [go.string]))), (go!"RuntimeError", (some (go.signature.Signature [] false [])))]
-
-attribute [instance] errorAddressString.TypeAssumptions.type_repr
-  errorAddressString.TypeAssumptions.underlying
-  errorAddressString.TypeAssumptions.get_msg
-  errorAddressString.TypeAssumptions.set_msg
-  errorAddressString.TypeAssumptions.get_addr
-  errorAddressString.TypeAssumptions.set_addr
-  errorAddressString.TypeAssumptions.method_set
-  errorAddressString.TypeAssumptions.ptr_method_set
-
-class plainError.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  underlying : go.UnderlyingDirectedEq plainError.ty plainError.underlying
-  method_set : go.MethodSetIs plainError.ty [(go!"Error", (some (go.signature.Signature [] false [go.string]))), (go!"RuntimeError", (some (go.signature.Signature [] false [])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType plainError.ty) [(go!"Error", (some (go.signature.Signature [] false [go.string]))), (go!"RuntimeError", (some (go.signature.Signature [] false [])))]
-
-attribute [instance] plainError.TypeAssumptions.underlying
-  plainError.TypeAssumptions.method_set
-  plainError.TypeAssumptions.ptr_method_set
-
-class boundsError.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying boundsError.underlying boundsError
-  underlying : go.UnderlyingDirectedEq boundsError.ty boundsError.underlying
-  isUnderlying : go.IsUnderlying boundsError.underlying boundsError.underlying
-  method_set : go.MethodSetIs boundsError.ty [(go!"Error", (some (go.signature.Signature [] false [go.string]))), (go!"RuntimeError", (some (go.signature.Signature [] false [])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType boundsError.ty) [(go!"Error", (some (go.signature.Signature [] false [go.string]))), (go!"RuntimeError", (some (go.signature.Signature [] false [])))]
-
-attribute [instance] boundsError.TypeAssumptions.type_repr
-  boundsError.TypeAssumptions.underlying
-  boundsError.TypeAssumptions.isUnderlying
-  boundsError.TypeAssumptions.method_set
-  boundsError.TypeAssumptions.ptr_method_set
-
-class stringer.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  underlying : go.UnderlyingDirectedEq stringer.ty stringer.underlying
-  method_set : go.MethodSetIs stringer.ty [(go!"String", (some (go.signature.Signature [] false [go.string])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType stringer.ty) []
-
-attribute [instance] stringer.TypeAssumptions.underlying
-  stringer.TypeAssumptions.method_set
-  stringer.TypeAssumptions.ptr_method_set
-
-class typeCacheBucket.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying typeCacheBucket.underlying typeCacheBucket
-  underlying : go.UnderlyingDirectedEq typeCacheBucket.ty typeCacheBucket.underlying
-  isUnderlying : go.IsUnderlying typeCacheBucket.underlying typeCacheBucket.underlying
-  method_set : go.MethodSetIs typeCacheBucket.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType typeCacheBucket.ty) []
-
-attribute [instance] typeCacheBucket.TypeAssumptions.type_repr
-  typeCacheBucket.TypeAssumptions.underlying
-  typeCacheBucket.TypeAssumptions.isUnderlying
-  typeCacheBucket.TypeAssumptions.method_set
-  typeCacheBucket.TypeAssumptions.ptr_method_set
-
-class bitvector.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying bitvector.underlying bitvector
-  underlying : go.UnderlyingDirectedEq bitvector.ty bitvector.underlying
-  get_n : ∀ (x : bitvector), go.IsGoStepPureDetTagged under (StructFieldGet bitvector.underlying go!"n") #x (Val #(x.n'))
-  set_n : ∀ (x : bitvector) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet bitvector.underlying go!"n") (PairV #x #y) (Val #(({ x with n' := y } : bitvector)))
-  get_bytedata : ∀ (x : bitvector), go.IsGoStepPureDetTagged under (StructFieldGet bitvector.underlying go!"bytedata") #x (Val #(x.bytedata'))
-  set_bytedata : ∀ (x : bitvector) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet bitvector.underlying go!"bytedata") (PairV #x #y) (Val #(({ x with bytedata' := y } : bitvector)))
-  method_set : go.MethodSetIs bitvector.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType bitvector.ty) [(go!"runtime.ptrbit", (some (go.signature.Signature [go.uintptr] false [go.uint8])))]
-
-attribute [instance] bitvector.TypeAssumptions.type_repr
-  bitvector.TypeAssumptions.underlying
-  bitvector.TypeAssumptions.get_n
-  bitvector.TypeAssumptions.set_n
-  bitvector.TypeAssumptions.get_bytedata
-  bitvector.TypeAssumptions.set_bytedata
-  bitvector.TypeAssumptions.method_set
-  bitvector.TypeAssumptions.ptr_method_set
 
 end runtime
 

@@ -75,10 +75,24 @@ theorem len_fin (x l : w64) (n i : Nat) (hi : i = uint.nat x / 2 ^ n) (hi256 : i
 theorem len_fin' (x l : w64) (b : w8) (n i : Nat) (heq : W8 (blen8 i) = b)
     (hl : uint.nat l = n + uint.nat b) (hn : n ≤ 56) (hi : i = uint.nat x / 2 ^ n)
     (hi256 : i < 256) (hpos : n = 0 ∨ 2 ^ n ≤ uint.nat x) :
-    uint.Z l ≤ 64 ∧ uint.Z x < 2 ^ uint.nat l ∧ (x = 0 ∨ 2 ^ uint.nat l ≤ 2 * uint.Z x) := by
+    uint.Z l ≤ 64 ∧ uint.Z x < 2 ^ uint.nat l ∧ (x = 0 ∨ 2 ^ uint.nat l ≤ 2 * uint.Z x) ∧
+      (x = 0 → l = 0) := by
   have := (blen8_spec i hi256).2.2
-  refine len_fin x l n i hi hi256 hn hpos ?_
-  rw [hl, ← heq]; word
+  have hl' : uint.nat l = n + blen8 i := by rw [hl, ← heq]; word
+  obtain ⟨h1, h2, h3⟩ := len_fin x l n i hi hi256 hn hpos hl'
+  refine ⟨h1, h2, h3, fun hx => ?_⟩
+  subst hx
+  have hx0 : uint.nat (0 : w64) = 0 := by word
+  have hn0 : n = 0 := by
+    rcases hpos with h | h
+    · exact h
+    · rw [hx0] at h; exact absurd h (Nat.not_le.2 (Nat.two_pow_pos n))
+  subst hn0
+  have hi0 : i = 0 := by rw [hi, hx0]
+  subst hi0
+  have hb0 : blen8 0 = 0 := by decide
+  rw [hb0] at hl'
+  word
 
 /-- The state of `Len64` after shifting `x` (initially `X`) right by `n` bits: `x < 2 ^ b`. -/
 def LenInv (X b : Nat) (x n : w64) : Prop :=

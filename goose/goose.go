@@ -14,6 +14,7 @@ import (
 	"go/constant"
 	"go/token"
 	"go/types"
+	"go/version"
 	"iter"
 	"log"
 	"math"
@@ -81,26 +82,37 @@ type Ctx struct {
 	usesDefer bool
 
 	// Set when the function's own body defers a function literal that calls
-	// recover(): the function is wrapped with `with_defer_recover:`, which binds
-	// the `$panic` cell that recover() reads and clears.
+	// recover(), or a function or method in `recovering`: the function is
+	// wrapped with `with_defer_recover:`, which binds the `$panic` cell that
+	// recover() reads and clears.
 	usesRecover bool
-	// recover() is translated only when this is set: directly in a function
-	// literal that is the operand of a `defer` statement.
-	recoverOK bool
+	// The cell that recover() reads and clears: `$panic` directly in a function
+	// literal that is the operand of a `defer` statement, `$recover` directly in
+	// the body of a `'deferred` declaration (see funcDecl), and "" (recover() is
+	// unsupported) elsewhere.
+	recoverCell string
+	// The translated functions and methods of the package whose own body calls
+	// recover() (see recoveringFuncs).
+	recovering map[*types.Func]bool
 	// the next function literal translated is the operand of a `defer`
 	nextFuncLitDeferred bool
 
-	globalVars     []*ast.Ident
-	functions      []*ast.FuncDecl
-	namedTypeSpecs []*ast.TypeSpec
-	localTypes     map[string]bool // names of the types declared in functions
+	globalVars []*ast.Ident
+	// trusted variables with no initializer (`var X T`): their X'init, defined
+	// in TrustedCode, is their whole initialization (in place of an allocation)
+	trustedNoInitVars []*ast.Ident
+	functions         []*ast.FuncDecl
+	namedTypeSpecs    []*ast.TypeSpec
+	localTypes        map[string]bool // names of the types declared in functions
 	// the unnamed struct types (with fields) the translation mentions, by
 	// name, in the order they were met (a struct after those its fields
 	// mention; see anonStructOf)
 	anonStructs     map[string]*anonStruct
 	anonStructOrder []*anonStruct
-	// glangType is translating the field types of an unnamed struct type
-	inAnonStructFields bool
+	// glangType is translating a type declared before the package's aliases
+	// may be (the field types of an unnamed struct type, an alias's target),
+	// and writes the package's aliases as the types they denote
+	beforeAliases bool
 
 	importNames map[string]*types.PkgName
 	// spellOut: glangType writes the types this translation cannot name
@@ -118,6 +130,22 @@ type Ctx struct {
 
 	filter declfilter.DeclFilter
 	out    outputDecls
+
+	// The goose config directory, to read the skip entries of the packages
+	// this one imports (see skip.go).
+	configDir string
+	// imported package path -> its skipped variables -> reason
+	depSkips map[string]map[string]string
+	// the package's skipped variables, in source order
+	skipped []skippedVar
+	// whether the package skips blank variables (then it skips all of them)
+	skipsBlank bool
+	// the translated declaration being translated, for error messages
+	curDecl string
+	// the files whose Go language version (go.mod's go line, or a //go:build
+	// line) is before go1.22, where a loop's iterations share its variables,
+	// with that version
+	sharedLoopVars map[*token.File]string
 }
 
 // NewPkgCtx initializes a context based on a properly loaded package
@@ -133,7 +161,60 @@ func NewPkgCtx(pkg *packages.Package, filter declfilter.DeclFilter) Ctx {
 		localTypes:        make(map[string]bool),
 		anonStructs:       make(map[string]*anonStruct),
 		inits:             initFuncs(pkg.Syntax),
+		recovering:        recoveringFuncs(pkg, filter),
+		sharedLoopVars:    sharedLoopVarFiles(pkg),
 	}
+}
+
+// sharedLoopVarFiles returns the files of pkg whose language version is before
+// go1.22, with that version: Go gives each loop iteration its own variables
+// only from go1.22 on, and picks the semantics by each file's version. A file
+// without a version (a package in no module, such as the standard library's)
+// has the toolchain's.
+func sharedLoopVarFiles(pkg *packages.Package) map[*token.File]string {
+	files := make(map[*token.File]string)
+	for _, f := range pkg.Syntax {
+		v := pkg.TypesInfo.FileVersions[f]
+		if v != "" && version.Compare(version.Lang(v), "go1.22") < 0 {
+			files[pkg.Fset.File(f.Pos())] = v
+		}
+	}
+	return files
+}
+
+// perIterationLoopVar refuses a loop variable x that loopVarEscapes in a file
+// where Go shares it among the iterations: goose translates one per iteration.
+func (ctx *Ctx) perIterationLoopVar(x *ast.Ident) {
+	if v, ok := ctx.sharedLoopVars[ctx.fset.File(x.Pos())]; ok {
+		ctx.unsupported(x, "loop variable %s is captured or its address taken, and "+
+			"this file's language version %s (before go1.22) shares it among the iterations", x.Name, v)
+	}
+}
+
+// recoveringFuncs returns the translated functions and methods of pkg whose own
+// body calls recover(). Each such F is translated only as `F'deferred`, which
+// takes the cell recover() reads as an extra parameter `$recover` and is what
+// `defer F(...)` calls. The ordinary F keeps its name (its `GoString`, and its
+// entry in the method sets) but has no declaration and no `FuncUnfold` or
+// `MethodUnfold`: Go's recover() stops a panic only when called directly by a
+// deferred function, and goose knows which function that is only for
+// `defer F(...)`.
+func recoveringFuncs(pkg *packages.Package, filter declfilter.DeclFilter) map[*types.Func]bool {
+	recovering := make(map[*types.Func]bool)
+	for _, f := range pkg.Syntax {
+		for _, d := range f.Decls {
+			d, ok := d.(*ast.FuncDecl)
+			if !ok || d.Body == nil || (d.Recv == nil && d.Name.Name == "init") {
+				continue
+			}
+			fn, ok := pkg.TypesInfo.Defs[d.Name].(*types.Func)
+			if ok && fn.Name() != "_" && filter.GetAction(funcName(fn)) == declfilter.Translate &&
+				callsRecoverDirectly(pkg.TypesInfo, d.Body) {
+				recovering[fn] = true
+			}
+		}
+	}
+	return recovering
 }
 
 func initFuncs(fs []*ast.File) []*ast.FuncDecl {
@@ -170,6 +251,21 @@ func (ctx *Ctx) termIdent(x string) glang.Expr {
 	return glang.TermIdent(x)
 }
 
+// typeParamName is the name of a type parameter in the translation
+// (glang.TypeParamName).
+func typeParamName(tp *types.TypeParam) string {
+	return glang.TypeParamName(tp.Obj().Name(), tp.Index())
+}
+
+// typeParamNames are the names of a type parameter list in the translation.
+func typeParamNames(tps *types.TypeParamList) []string {
+	var names []string
+	for i := range tps.Len() {
+		names = append(names, typeParamName(tps.At(i)))
+	}
+	return names
+}
+
 func (ctx *Ctx) typeParamList(fs *ast.FieldList) []string {
 	var typeParams []string
 	if fs == nil {
@@ -177,7 +273,7 @@ func (ctx *Ctx) typeParamList(fs *ast.FieldList) []string {
 	}
 	for _, f := range fs.List {
 		for _, name := range f.Names {
-			typeParams = append(typeParams, name.Name)
+			typeParams = append(typeParams, glang.TypeParamName(name.Name, len(typeParams)))
 		}
 
 		if len(f.Names) == 0 { // Unnamed parameter
@@ -359,6 +455,15 @@ func (ctx *Ctx) conversionExpr(s *ast.CallExpr) glang.Expr {
 	}
 	toType := ctx.info.TypeOf(s.Fun)
 	fromType := ctx.info.TypeOf(s.Args[0])
+	if _, ok := toType.(*types.TypeParam); ok {
+		// T(c) of a float constant c is c's exact value represented at the type
+		// argument, not c at its default type float64 (as go/types records it)
+		if val := ctx.info.Types[s.Args[0]].Value; val != nil && val.Kind() == constant.Float {
+			if k, lit := untypedLiteral(val, true); lit != nil {
+				return ctx.handleImplicitConversion(s, types.Typ[k], toType, lit)
+			}
+		}
+	}
 	return ctx.handleImplicitConversion(s, fromType, toType, ctx.expr(s.Args[0]))
 }
 
@@ -369,17 +474,30 @@ func (ctx *Ctx) maybeHandleSpecialBuiltin(s *ast.CallExpr) (glang.Expr, bool) {
 		return nil, false
 	}
 
-	// unsafe.Add(p, n) and unsafe.Slice(p, n): a call of the function «unsafe».Add or
-	// «unsafe».Slice, at the types of their operands; the semantics decides the rest.
+	// unsafe.{Add,Slice,SliceData,String}: a call of «unsafe».<Name> at the types of its
+	// operands; the semantics decides the rest (Perennial/Golang/Defn/Unsafe.lean).
+	// unsafe.StringData is refused: the model keeps a string as a value, not as bytes in
+	// memory, so it has no pointer to give.
 	if sel, ok := s.Fun.(*ast.SelectorExpr); ok {
 		b, ok := ctx.info.Uses[sel.Sel].(*types.Builtin)
-		if ok && (b.Name() == "Add" || b.Name() == "Slice") {
-			sig := ctx.typeOf(s.Fun).(*types.Signature)
+		if ok {
 			var tys glang.ListExpr
-			if b.Name() == "Slice" {
+			switch b.Name() {
+			case "Add", "String":
+				sig := ctx.typeOf(s.Fun).(*types.Signature)
+				tys = append(tys, ctx.glangType(s.Fun, sig.Params().At(1).Type()))
+			case "Slice":
+				sig := ctx.typeOf(s.Fun).(*types.Signature)
 				tys = append(tys, ctx.glangType(s.Fun, sig.Params().At(0).Type().(*types.Pointer).Elem()))
+				tys = append(tys, ctx.glangType(s.Fun, sig.Params().At(1).Type()))
+			case "SliceData":
+				sig := ctx.typeOf(s.Fun).(*types.Signature)
+				tys = append(tys, ctx.glangType(s.Fun, sig.Params().At(0).Type().(*types.Slice).Elem()))
+			case "StringData":
+				ctx.unsupported(s.Fun, "unsafe.StringData")
+			default:
+				ctx.unsupported(s.Fun, "builtin that isn't an ident")
 			}
-			tys = append(tys, ctx.glangType(s.Fun, sig.Params().At(1).Type()))
 			fn := glang.NewCallExpr(glang.VerbatimExpr("FuncResolve"),
 				glang.VerbatimExpr("«unsafe»."+b.Name()), tys, glang.Tt)
 			return ctx.callExprPrelude(s, glang.NewCallExpr(fn, ctx.callArgs(s)...)), true
@@ -405,12 +523,13 @@ func (ctx *Ctx) maybeHandleSpecialBuiltin(s *ast.CallExpr) (glang.Expr, bool) {
 			return glang.NewCallExpr(
 				glang.NewCallExpr(glang.VerbatimExpr("FuncResolve"),
 					glang.VerbatimExpr("go.make2"), glang.ListExpr{ty}, glang.Tt),
-				ctx.expr(s.Args[1])), true
+				ctx.exprIntoType(s.Args[1], types.Typ[types.Int])), true
 		case 3:
 			return glang.NewCallExpr(
 				glang.NewCallExpr(glang.VerbatimExpr("FuncResolve"),
 					glang.VerbatimExpr("go.make3"), glang.ListExpr{ty}, glang.Tt),
-				ctx.expr(s.Args[1]), ctx.expr(s.Args[2])), true
+				ctx.exprIntoType(s.Args[1], types.Typ[types.Int]),
+				ctx.exprIntoType(s.Args[2], types.Typ[types.Int])), true
 		default:
 			ctx.nope(s, "Too many or too few arguments to make")
 			return glang.CallExpr{}, true
@@ -428,11 +547,11 @@ func (ctx *Ctx) maybeHandleSpecialBuiltin(s *ast.CallExpr) (glang.Expr, bool) {
 		}
 		return glang.NewCallExpr(glang.VerbatimExpr("GoAlloc"), ty, e), true
 	case "recover":
-		if !ctx.recoverOK {
-			ctx.unsupported(s, "recover() is supported only directly in a function literal "+
-				"deferred by a defer statement (defer func() { ... recover() ... }())")
+		if ctx.recoverCell == "" {
+			ctx.unsupported(s, "recover() is supported only directly in a function or method "+
+				"declaration or in a function literal deferred by a defer statement")
 		}
-		return glang.NewCallExpr(glang.VerbatimExpr("recoverPanic"), glang.IdentExpr("$panic")), true
+		return glang.NewCallExpr(glang.VerbatimExpr("recoverPanic"), glang.IdentExpr(ctx.recoverCell)), true
 	}
 
 	return nil, false
@@ -466,6 +585,7 @@ func (ctx *Ctx) selectorExprAddr(e *ast.SelectorExpr) glang.Expr {
 	selection := ctx.info.Selections[e]
 	if selection == nil {
 		if v, ok := ctx.info.ObjectOf(e.Sel).(*types.Var); ok {
+			ctx.checkNotSkipped(e, v)
 			return glang.NewCallExpr(glang.VerbatimExpr("GlobalVarAddr"),
 				ctx.termIdent(ctx.pkgRef(v.Pkg())+"."+v.Name()),
 				glang.Tt,
@@ -597,27 +717,33 @@ func (ctx *Ctx) selectorExpr(e *ast.SelectorExpr) glang.Expr {
 		return expr
 
 	case types.MethodVal:
-		// 2*2 cases: receiver type could be (T) or (*T), and e.X type
-		// (including embedded fields) could be (T) or (*T).
-
-		f := selection.Obj().(*types.Func)
-		receiverType := types.Unalias(ctx.typeOf(e.X))
-		receiver := ctx.expr(e.X)
-		methodExpr := glang.StringLiteral{Value: e.Sel.Name}
-
-		// If x is addressable and &x's method set contains m, x.m() is shorthand for (&x).m().
-		if ctx.info.Types[e.X].Addressable() {
-			ptrType := types.NewPointer(receiverType)
-			if obj, _, _ := types.LookupFieldOrMethod(ptrType, false, f.Pkg(), f.Name()); obj != nil {
-				receiverType = ptrType
-				receiver = ctx.exprAddr(e.X)
-			}
-		}
-		typeExpr := ctx.glangType(e.X, receiverType)
-
-		return glang.NewCallExpr(glang.VerbatimExpr("MethodResolve"), typeExpr, methodExpr, receiver)
+		return ctx.methodVal(e, selection, e.Sel.Name)
 	}
 	panic("unreachable")
+}
+
+// methodVal translates the method value e (of the selection selection) as the
+// method named name of e.X's type.
+func (ctx *Ctx) methodVal(e *ast.SelectorExpr, selection *types.Selection, name string) glang.Expr {
+	// 2*2 cases: receiver type could be (T) or (*T), and e.X type
+	// (including embedded fields) could be (T) or (*T).
+
+	f := selection.Obj().(*types.Func)
+	receiverType := types.Unalias(ctx.typeOf(e.X))
+	receiver := ctx.expr(e.X)
+	methodExpr := glang.StringLiteral{Value: name}
+
+	// If x is addressable and &x's method set contains m, x.m() is shorthand for (&x).m().
+	if ctx.info.Types[e.X].Addressable() {
+		ptrType := types.NewPointer(receiverType)
+		if obj, _, _ := types.LookupFieldOrMethod(ptrType, false, f.Pkg(), f.Name()); obj != nil {
+			receiverType = ptrType
+			receiver = ctx.exprAddr(e.X)
+		}
+	}
+	typeExpr := ctx.glangType(e.X, receiverType)
+
+	return glang.NewCallExpr(glang.VerbatimExpr("MethodResolve"), typeExpr, methodExpr, receiver)
 }
 
 type compositeBinding struct {
@@ -627,7 +753,7 @@ type compositeBinding struct {
 
 func (ctx *Ctx) compositeLiteral(e *ast.CompositeLit) glang.Expr {
 	var bindings []compositeBinding
-	res := ctx.compositeLiteralWithBindings(e, &bindings)
+	res := ctx.compositeLiteralWithBindings(e, &bindings, false)
 
 	for i := len(bindings) - 1; i >= 0; i-- {
 		res = glang.LetExpr{
@@ -639,14 +765,14 @@ func (ctx *Ctx) compositeLiteral(e *ast.CompositeLit) glang.Expr {
 	return res
 }
 
-func (ctx *Ctx) compositeLiteralWithBindings(e *ast.CompositeLit, bindings *[]compositeBinding) glang.Expr {
+func (ctx *Ctx) compositeLiteralWithBindings(e *ast.CompositeLit, bindings *[]compositeBinding, isKey bool) glang.Expr {
 	var elements glang.ListExpr
 
 	handleValue := func(ev ast.Expr) glang.Expr {
 		switch ev := ev.(type) {
 		case *ast.CompositeLit:
 			if ev.Type == nil {
-				return ctx.compositeLiteralWithBindings(ev, bindings)
+				return ctx.compositeLiteralWithBindings(ev, bindings, false)
 			}
 		}
 
@@ -684,6 +810,12 @@ func (ctx *Ctx) compositeLiteralWithBindings(e *ast.CompositeLit, bindings *[]co
 				}
 			}
 			if !done {
+				if elKey, ok := el.Key.(*ast.CompositeLit); ok && elKey.Type == nil {
+					k = ctx.compositeLiteralWithBindings(elKey, bindings, true)
+					done = true
+				}
+			}
+			if !done {
 				name := fmt.Sprintf("$k%d", len(*bindings))
 				*bindings = append(*bindings, compositeBinding{name: name, val: ctx.expr(el.Key)})
 				k = glang.NewCallExpr(glang.VerbatimExpr("KeyExpression"),
@@ -702,6 +834,8 @@ func (ctx *Ctx) compositeLiteralWithBindings(e *ast.CompositeLit, bindings *[]co
 		return glang.NewCallExpr(glang.VerbatimExpr("CompositeLiteral"),
 			ctx.glangType(e.Type, ctx.typeOf(e.Type)),
 			glang.NewCallExpr(glang.VerbatimExpr("LiteralValue"), elements))
+	} else if isKey {
+		return glang.NewCallExpr(glang.VerbatimExpr("KeyLiteralValue"), elements)
 	} else {
 		return glang.NewCallExpr(glang.VerbatimExpr("ElementLiteralValue"), elements)
 	}
@@ -748,7 +882,7 @@ func (ctx *Ctx) binExpr(e *ast.BinaryExpr) (expr glang.Expr) {
 
 	if t, ok := compType.(*types.Basic); ok {
 		switch t.Kind() {
-		case types.UntypedInt, types.UntypedString:
+		case types.UntypedInt, types.UntypedRune, types.UntypedString:
 			return ctx.constantLiteral(e)
 		}
 	}
@@ -821,19 +955,19 @@ func (ctx *Ctx) sliceExpr(e *ast.SliceExpr) glang.Expr {
 			glang.VerbatimExpr("go.len"), glang.ListExpr{ty}, glang.Tt, glang.IdentExpr("$s"))
 	}
 
+	intTy := types.Typ[types.Int]
 	if e.Low != nil {
-		lowExpr = ctx.expr(e.Low)
+		lowExpr = ctx.exprIntoType(e.Low, intTy)
 	}
 	if e.High != nil {
-		highExpr = ctx.expr(e.High)
+		highExpr = ctx.exprIntoType(e.High, intTy)
 	}
 	if e.Max != nil {
-		highExpr = ctx.expr(e.High)
 		return glang.LetExpr{
 			Names:   []string{"$s"},
 			ValExpr: x,
 			Cont: glang.NewCallExpr(glang.VerbatimExpr("FullSlice"), ty,
-				glang.TupleExpr{glang.IdentExpr("$s"), lowExpr, highExpr, ctx.expr(e.Max)}),
+				glang.TupleExpr{glang.IdentExpr("$s"), lowExpr, highExpr, ctx.exprIntoType(e.Max, intTy)}),
 		}
 	} else {
 		return glang.LetExpr{
@@ -884,16 +1018,20 @@ func (ctx *Ctx) unaryExpr(e *ast.UnaryExpr, multipleBindings bool) glang.Expr {
 }
 
 func (ctx *Ctx) function(s *ast.Ident) glang.Expr {
+	return ctx.functionNamed(s, s.Name)
+}
+
+// functionNamed translates the function s as the package-level function name.
+func (ctx *Ctx) functionNamed(s *ast.Ident, name string) glang.Expr {
 	if ctx.info.ObjectOf(s).Pkg().Path() != ctx.pkgPath {
 		ctx.nope(s, "expected function ident to refer to local function")
 	}
-	f, ok := ctx.info.ObjectOf(s).(*types.Func)
-	if !ok {
+	if _, ok := ctx.info.ObjectOf(s).(*types.Func); !ok {
 		ctx.nope(s, "expected to get a types.Func object for function ident")
 	}
 	typeArgs := ctx.info.Instances[s].TypeArgs
 	return glang.NewCallExpr(glang.VerbatimExpr("FuncResolve"),
-		ctx.termIdent(f.Name()),
+		ctx.termIdent(name),
 		glang.ListExpr(ctx.convertTypeArgsToGlang(s, typeArgs)),
 		glang.Tt,
 	)
@@ -978,32 +1116,6 @@ func (ctx *Ctx) builtinIdent(e *ast.Ident) glang.Expr {
 	return nil
 }
 
-// untypedFloatToInt converts a constant (assumed to be a float) to an integer.
-//
-// Returns ok = false if the float doesn't fit in an int64.
-func untypedFloatToInt(c constant.Value) (i int64, ok bool) {
-	switch x := constant.Val(c).(type) {
-	case *big.Rat:
-		if x.IsInt() {
-			v, exact := x.Float64()
-			if !exact {
-				return 0, false
-			}
-			return int64(v), true
-		}
-	case *big.Float:
-		if x.IsInt() {
-			var acc big.Accuracy
-			i, acc = x.Int64()
-			if acc != big.Exact {
-				return 0, false
-			}
-			return i, true
-		}
-	}
-	return 0, false
-}
-
 func (ctx *Ctx) identExpr(e *ast.Ident, multipleBindings bool) glang.Expr {
 	// XXX: special case for a manually constructed Ident from select recv clause
 	if len(e.Name) > 0 && e.Name[0] == '$' {
@@ -1022,34 +1134,6 @@ func (ctx *Ctx) identExpr(e *ast.Ident, multipleBindings bool) glang.Expr {
 	obj := ctx.info.ObjectOf(e)
 	if constObj, ok := obj.(*types.Const); ok {
 		// is a constant
-		if constTy, ok := constObj.Type().(*types.Basic); ok && constTy.Kind() == types.UntypedFloat {
-			dstTy := ctx.typeOf(e)
-			if dstTy, ok := dstTy.(*types.Basic); ok && dstTy.Info()&types.IsInteger != 0 {
-				constInt, exact := untypedFloatToInt(constObj.Val())
-				if !exact {
-					ctx.nope(e, "float constant does not fit into int64")
-				}
-				constExpr := glang.VerbatimExpr(fmt.Sprintf("%d", constInt))
-				switch dstTy.Kind() {
-				case types.Uint64, types.Int64, types.Int:
-					return glang.Int64Val{
-						Value: constExpr,
-					}
-				case types.Uint32, types.Int32:
-					return glang.Int32Val{
-						Value: constExpr,
-					}
-				case types.Uint16, types.Int16:
-					return glang.Int16Val{
-						Value: constExpr,
-					}
-				case types.Uint8, types.Int8:
-					return glang.Int8Val{
-						Value: constExpr,
-					}
-				}
-			}
-		}
 		constE := ctx.termIdent(e.Name)
 		return ctx.handleImplicitConversion(e, constObj.Type(), ctx.typeOf(e), constE)
 	}
@@ -1065,7 +1149,7 @@ func (ctx *Ctx) identExpr(e *ast.Ident, multipleBindings bool) glang.Expr {
 }
 
 func (ctx *Ctx) indexExpr(e *ast.IndexExpr, multipleBindings bool) glang.Expr {
-	xTy := ctx.typeOf(e.X).Underlying()
+	xTy := underlyingType(ctx.typeOf(e.X))
 	switch xTy := xTy.(type) {
 	case *types.Map:
 		if multipleBindings {
@@ -1120,13 +1204,22 @@ func (ctx *Ctx) funcLit(e *ast.FuncLit) glang.FuncLit {
 		ctx.usesDefer = b
 	}(ctx.usesDefer)
 	ctx.usesDefer = false
-	defer func(b, ok bool) {
+	defer func(b bool, cell string) {
 		ctx.usesRecover = b
-		ctx.recoverOK = ok
-	}(ctx.usesRecover, ctx.recoverOK)
+		ctx.recoverCell = cell
+	}(ctx.usesRecover, ctx.recoverCell)
 	ctx.usesRecover = false
-	ctx.recoverOK = ctx.nextFuncLitDeferred
+	ctx.recoverCell = ""
+	if ctx.nextFuncLitDeferred {
+		ctx.recoverCell = "$panic"
+		if callsRecoverDirectly(ctx.info, e.Body) && ctx.defersRecovering(e.Body) {
+			// the literal binds its own `$panic` (wrapFuncBody), so its recover()
+			// reads the deferring function's through `$recover`
+			ctx.recoverCell = "$recover"
+		}
+	}
 	ctx.nextFuncLitDeferred = false
+	recoverCell := ctx.recoverCell
 
 	defer func(oldFuncType *types.Signature) {
 		ctx.curFuncType = oldFuncType
@@ -1151,6 +1244,9 @@ func (ctx *Ctx) funcLit(e *ast.FuncLit) glang.FuncLit {
 		}
 	}
 	fl.Body = ctx.wrapFuncBody(fl.Body, e.Type)
+	if recoverCell == "$recover" {
+		fl.Body = glang.LetExpr{Names: []string{"$recover"}, ValExpr: glang.IdentExpr("$panic"), Cont: fl.Body}
+	}
 
 	return fl
 }
@@ -1167,6 +1263,11 @@ func (ctx *Ctx) typeAssertExpr(e *ast.TypeAssertExpr, multipleBindings bool) gla
 }
 
 func (ctx *Ctx) exprSpecial(e ast.Expr, multipleBindings bool) glang.Expr {
+	if tv := ctx.info.Types[e]; tv.Value != nil {
+		if b, ok := tv.Type.Underlying().(*types.Basic); ok && (b.Kind() == types.Float32 || b.Kind() == types.Float64) {
+			return ctx.constantLiteral(e)
+		}
+	}
 	switch e := e.(type) {
 	case *ast.CallExpr:
 		return ctx.callExpr(e)
@@ -1382,7 +1483,18 @@ func (ctx *Ctx) loopVarEscapes(v types.Object, nodes ...ast.Node) bool {
 	return escapes
 }
 
-func (ctx *Ctx) forStmt(s *ast.ForStmt, cont glang.Expr) glang.Expr {
+// loopBody translates the body of a for or range statement; with a label L,
+// `break L` and `continue L` in it end the iteration as `break` and `continue`.
+func (ctx *Ctx) loopBody(body *ast.BlockStmt, label *ast.Ident) glang.Expr {
+	e := ctx.blockStmt(body, nil)
+	if label != nil {
+		e = glang.CatchLabelExpr{Label: label.Name, Body: e}
+	}
+	return e
+}
+
+// forStmt translates a for statement with the label label (nil if none).
+func (ctx *Ctx) forStmt(s *ast.ForStmt, label *ast.Ident, cont glang.Expr) glang.Expr {
 	var cond glang.Expr = glang.GooseBoolLiteral(true)
 	if s.Cond != nil {
 		cond = ctx.expr(s.Cond)
@@ -1391,7 +1503,7 @@ func (ctx *Ctx) forStmt(s *ast.ForStmt, cont glang.Expr) glang.Expr {
 	if s.Post != nil {
 		post = ctx.stmt(s.Post, nil)
 	}
-	body := ctx.blockStmt(s.Body, nil)
+	body := ctx.loopBody(s.Body, label)
 
 	// Each iteration has its own copy of each variable x the init statement
 	// declares, which matters only if the loop captures x or takes its address
@@ -1405,6 +1517,7 @@ func (ctx *Ctx) forStmt(s *ast.ForStmt, cont glang.Expr) glang.Expr {
 		for _, lhs := range init.Lhs {
 			if x := lhs.(*ast.Ident); x.Name != "_" &&
 				ctx.loopVarEscapes(ctx.info.Defs[x], s.Cond, s.Post, s.Body) {
+				ctx.perIterationLoopVar(x)
 				cells = append(cells, x)
 			}
 		}
@@ -1433,29 +1546,83 @@ func (ctx *Ctx) forStmt(s *ast.ForStmt, cont glang.Expr) glang.Expr {
 	return glang.SeqExpr{Expr: e, Cont: cont}
 }
 
-func (ctx *Ctx) rangeStmt(s *ast.RangeStmt) glang.Expr {
+// staticArrayLen reports whether the type t of a range expression is an array
+// or a pointer to one, so that its length is constant (Go spec, "Length and
+// capacity"). A type parameter whose core type is an array is not: Go evaluates
+// the expression (`range *q` with `q *A`, `A ~[3]int`, panics if `q` is nil).
+func staticArrayLen(t types.Type) bool {
+	if p, ok := t.Underlying().(*types.Pointer); ok {
+		t = p.Elem()
+	}
+	_, ok := t.Underlying().(*types.Array)
+	return ok
+}
+
+// rangeIterTypes returns the types of the iteration values of a range over a
+// value of type t (Go spec, "For statements with range clause"), nil for a value
+// it does not have. An untyped constant n counts as an int.
+func rangeIterTypes(t types.Type) (key, value types.Type) {
+	u := underlyingType(t)
+	if p, ok := u.(*types.Pointer); ok {
+		u = underlyingType(p.Elem())
+	}
+	switch u := u.(type) {
+	case *types.Map:
+		return u.Key(), u.Elem()
+	case *types.Slice:
+		return types.Typ[types.Int], u.Elem()
+	case *types.Array:
+		return types.Typ[types.Int], u.Elem()
+	case *types.Chan:
+		return u.Elem(), nil
+	case *types.Signature:
+		yield := u.Params().At(0).Type().Underlying().(*types.Signature).Params()
+		if yield.Len() > 0 {
+			key = yield.At(0).Type()
+		}
+		if yield.Len() > 1 {
+			value = yield.At(1).Type()
+		}
+		return key, value
+	case *types.Basic:
+		if u.Info()&types.IsString != 0 {
+			return types.Typ[types.Int], types.Typ[types.Int32]
+		}
+		if u.Info()&types.IsUntyped != 0 {
+			return types.Typ[types.Int], nil
+		}
+		return t, nil
+	}
+	return nil, nil
+}
+
+// rangeStmt translates a range statement with the label label (nil if none).
+func (ctx *Ctx) rangeStmt(s *ast.RangeStmt, label *ast.Ident) glang.Expr {
 	if n, msg, bad := modelcheck.Range(ctx.info, s); bad {
 		ctx.unsupported(n, "%s", msg)
 	}
 	// Each iteration has its own iteration variables. A variable the loop
 	// declares is allocated in the body if the body captures it or takes its
 	// address (loopVarEscapes), and otherwise once, before the loop.
-	recoverOK := ctx.recoverOK
+	recoverCell := ctx.recoverCell
 	if _, ok := ctx.typeOf(s.X).Underlying().(*types.Signature); ok {
 		// recover() in the body of a range over a function returns nil in Go
-		ctx.recoverOK = false
+		ctx.recoverCell = ""
 	}
-	body := ctx.blockStmt(s.Body, nil)
-	ctx.recoverOK = recoverOK
+	body := ctx.loopBody(s.Body, label)
+	ctx.recoverCell = recoverCell
 	var shared []*ast.Ident
+	keyT, valueT := rangeIterTypes(ctx.typeOf(s.X))
 	for _, kv := range []struct {
 		x ast.Expr
 		v string
-	}{{s.Key, "$key"}, {s.Value, "$value"}} {
+		t types.Type
+	}{{s.Key, "$key", keyT}, {s.Value, "$value", valueT}} {
 		x, _ := kv.x.(*ast.Ident)
 		switch {
 		case kv.x == nil:
 		case s.Tok == token.DEFINE && x.Name != "_" && ctx.loopVarEscapes(ctx.info.Defs[x], s.Body):
+			ctx.perIterationLoopVar(x)
 			body = glang.LetExpr{Names: []string{x.Name},
 				ValExpr: glang.NewCallExpr(glang.VerbatimExpr("GoAlloc"),
 					ctx.glangType(x, ctx.typeOf(x)), glang.IdentExpr(kv.v)),
@@ -1464,20 +1631,25 @@ func (ctx *Ctx) rangeStmt(s *ast.RangeStmt) glang.Expr {
 			if s.Tok == token.DEFINE && x.Name != "_" {
 				shared = append(shared, x)
 			}
-			body = ctx.assignFromTo(kv.x, glang.IdentExpr(kv.v), body)
+			body = ctx.assignFromTo(kv.x,
+				ctx.handleImplicitConversion(kv.x, kv.t, ctx.typeOf(kv.x), glang.IdentExpr(kv.v)), body)
 		}
 	}
 
 	// Go evaluates the range expression, except when the loop has no value
 	// variable and its length is constant: an array, or pointer to one, with no
 	// calls or receives. Evaluating it could then only panic (`range *p` with
-	// `p` nil), so goose does not either; nor is it read.
+	// `p` nil), so goose does not either; nor is it read. The length is constant
+	// only if the expression's own type is an array or a pointer to one
+	// (staticArrayLen), not a type parameter whose core type is.
 	evalRange := true
 	var e glang.Expr
-	t := ctx.typeOf(s.X).Underlying()
+	// underlyingType: a type parameter whose constraint has a single (core)
+	// type ranges over that type (`for k, v := range m` with `M ~map[K]V`)
+	t := underlyingType(ctx.typeOf(s.X))
 	ptr, isPtr := t.(*types.Pointer)
 	if isPtr {
-		t = ptr.Elem().Underlying()
+		t = underlyingType(ptr.Elem())
 	}
 	switch t := t.(type) {
 	case *types.Map:
@@ -1516,7 +1688,7 @@ func (ctx *Ctx) rangeStmt(s *ast.RangeStmt) glang.Expr {
 		}
 		if s.Value != nil {
 			arr.Array = glang.IdentExpr("$range")
-		} else {
+		} else if staticArrayLen(ctx.typeOf(s.X)) {
 			evalRange = false
 			ast.Inspect(s.X, func(n ast.Node) bool {
 				_, isCall := n.(*ast.CallExpr)
@@ -1536,8 +1708,9 @@ func (ctx *Ctx) rangeStmt(s *ast.RangeStmt) glang.Expr {
 		// iterations bind `$key` to `0`, `1`, ..., `n - 1` (none if `n <= 0`),
 		// counted in a cell `$range_i` of that type: the three-clause loop
 		// `for $range_i := 0; $range_i < $range; $range_i++`.
-		if isPtr || t.Info()&types.IsInteger == 0 {
-			ctx.unsupported(s, "range over %v (only integers, strings, functions, maps, slices, channels and arrays are supported)", t)
+		_, isTypeParam := ctx.typeOf(s.X).(*types.TypeParam)
+		if isPtr || t.Info()&types.IsInteger == 0 || isTypeParam {
+			ctx.unsupported(s, "range over %v (only integers, strings, functions, maps, slices, channels and arrays are supported; not a type parameter of integer core type)", t)
 			return nil
 		}
 		nT := ctx.typeOf(s.X)
@@ -1677,7 +1850,7 @@ func (ctx *Ctx) varDeclStmt(s *ast.DeclStmt, cont glang.Expr) glang.Expr {
 }
 
 func (ctx *Ctx) getIndexType(n locatable, t types.Type) types.Type {
-	switch t := t.Underlying().(type) {
+	switch t := underlyingType(t).(type) {
 	case *types.Slice:
 		return types.Typ[types.Int]
 	case *types.Map:
@@ -1697,8 +1870,9 @@ func (ctx *Ctx) exprAddr(e ast.Expr) glang.Expr {
 		return ctx.exprAddr(e.X)
 	case *ast.Ident:
 		obj := ctx.info.ObjectOf(e)
-		if _, ok := obj.(*types.Var); ok {
+		if v, ok := obj.(*types.Var); ok {
 			if obj.Pkg().Scope() == obj.Parent() {
+				ctx.checkNotSkipped(e, v)
 				return glang.NewCallExpr(glang.VerbatimExpr("GlobalVarAddr"),
 					ctx.termIdent(e.Name),
 					glang.Tt,
@@ -1753,7 +1927,7 @@ func (ctx *Ctx) assignFromTo(lhs ast.Expr, rhs glang.Expr, cont glang.Expr) glan
 		}
 	case *ast.IndexExpr:
 		targetTy := ctx.typeOf(lhs.X)
-		switch t := targetTy.Underlying().(type) {
+		switch t := underlyingType(targetTy).(type) {
 		case *types.Map:
 			return glang.NewDoSeq(glang.NewCallExpr(glang.VerbatimExpr("map.insert"),
 				ctx.glangType(lhs.Index, t.Key()),
@@ -1779,7 +1953,8 @@ func (ctx *Ctx) handleImplicitConversion(n locatable, from, to types.Type, e gla
 	if from == nil {
 		ctx.unsupported(n, "implicit conversion: don't know from type")
 	}
-	if types.Identical(from.Underlying(), to.Underlying()) {
+	_, fromTypeParam := types.Unalias(from).(*types.TypeParam)
+	if types.Identical(from, to) || !fromTypeParam && types.Identical(from.Underlying(), to.Underlying()) {
 		return e
 	} else {
 		return glang.NewCallExpr(glang.VerbatimExpr("Convert"),
@@ -1812,7 +1987,7 @@ func (ctx *Ctx) assignStmtWith(s *ast.AssignStmt, scope func(glang.Expr) glang.E
 		ix, isIx := ast.Unparen(lhs).(*ast.IndexExpr)
 		var mapTy *types.Map
 		if isIx {
-			mapTy, _ = ctx.typeOf(ix.X).Underlying().(*types.Map)
+			mapTy, _ = underlyingType(ctx.typeOf(ix.X)).(*types.Map)
 		}
 		if _, ok := lhs.(*ast.Ident); ok || !multi {
 			e = ctx.assignFromTo(lhs, rhs, e)
@@ -1945,6 +2120,11 @@ func (ctx *Ctx) incDecStmt(stmt *ast.IncDecStmt, cont glang.Expr) glang.Expr {
 			y = glang.Int16Val{Value: one}
 		case types.Uint8, types.Int8:
 			y = glang.Int8Val{Value: one}
+		// a float's 1 is the bit pattern of 1.0, as constantLiteral emits a typed float constant
+		case types.Float64:
+			y = glang.Int64Val{Value: glang.ZLiteral{Value: new(big.Int).SetUint64(math.Float64bits(1))}}
+		case types.Float32:
+			y = glang.Int32Val{Value: glang.ZLiteral{Value: new(big.Int).SetUint64(uint64(math.Float32bits(1)))}}
 		default:
 			ctx.unsupported(stmt.X, "inc or dec statement with unsupported type %v", ctx.typeOf(stmt.X))
 		}
@@ -1959,6 +2139,17 @@ func (ctx *Ctx) incDecStmt(stmt *ast.IncDecStmt, cont glang.Expr) glang.Expr {
 }
 
 func (ctx *Ctx) branchStmt(s *ast.BranchStmt, cont glang.Expr) glang.Expr {
+	if s.Tok == token.GOTO {
+		ctx.unsupported(s, "goto")
+	}
+	if s.Label != nil {
+		if s.Tok == token.CONTINUE {
+			return glang.SeqExpr{Expr: glang.ContinueToExpr{Label: s.Label.Name}, Cont: cont}
+		}
+		if s.Tok == token.BREAK {
+			return glang.SeqExpr{Expr: glang.BreakToExpr{Label: s.Label.Name}, Cont: cont}
+		}
+	}
 	if s.Tok == token.CONTINUE {
 		return glang.SeqExpr{Expr: glang.ContinueExpr{}, Cont: cont}
 	}
@@ -1989,6 +2180,24 @@ func breaksOut(body *ast.BlockStmt) bool {
 	return found
 }
 
+// labeledStmt translates a for, range, switch, type switch or select statement
+// with a label L, the target of `break L` and `continue L` in it.
+func (ctx *Ctx) labeledStmt(s *ast.LabeledStmt, cont glang.Expr) glang.Expr {
+	switch stmt := s.Stmt.(type) {
+	case *ast.ForStmt:
+		return ctx.forStmt(stmt, s.Label, cont)
+	case *ast.RangeStmt:
+		return glang.SeqExpr{Expr: ctx.rangeStmt(stmt, s.Label), Cont: cont}
+	case *ast.SwitchStmt, *ast.TypeSwitchStmt, *ast.SelectStmt:
+		return glang.SeqExpr{
+			Expr: glang.CatchBreakExpr{Body: glang.CatchLabelExpr{Label: s.Label.Name, Body: ctx.stmt(stmt, nil)}},
+			Cont: cont,
+		}
+	}
+	ctx.unsupported(s, "label on a statement other than for, range, switch or select")
+	return nil
+}
+
 func (ctx *Ctx) goStmt(e *ast.GoStmt, cont glang.Expr) glang.Expr {
 	var expr glang.Expr = glang.NewDoSeq(glang.SpawnExpr{Body: glang.NewCallExpr(
 		glang.IdentExpr("$go"),
@@ -2008,7 +2217,7 @@ func (ctx *Ctx) goStmt(e *ast.GoStmt, cont glang.Expr) glang.Expr {
 
 // callsRecoverDirectly reports whether body calls the builtin recover() outside
 // any nested function literal.
-func (ctx *Ctx) callsRecoverDirectly(body *ast.BlockStmt) bool {
+func callsRecoverDirectly(info *types.Info, body *ast.BlockStmt) bool {
 	found := false
 	ast.Inspect(body, func(n ast.Node) bool {
 		switch n := n.(type) {
@@ -2016,7 +2225,7 @@ func (ctx *Ctx) callsRecoverDirectly(body *ast.BlockStmt) bool {
 			return false
 		case *ast.CallExpr:
 			if id, ok := n.Fun.(*ast.Ident); ok && id.Name == "recover" &&
-				ctx.info.Types[n.Fun].IsBuiltin() {
+				info.Types[n.Fun].IsBuiltin() {
 				found = true
 			}
 		}
@@ -2030,6 +2239,56 @@ func (ctx *Ctx) callsRecoverDirectly(body *ast.BlockStmt) bool {
 // once its deferred functions have run (wrapFuncBody).
 func resultCell(i int) glang.IdentExpr {
 	return glang.IdentExpr(fmt.Sprintf("$res%d", i))
+}
+
+// defersRecovering reports whether body (outside nested function literals)
+// defers a function literal that calls recover() or a function or method in
+// `recovering`, so that its function binds its own `$panic` cell.
+func (ctx *Ctx) defersRecovering(body *ast.BlockStmt) bool {
+	found := false
+	ast.Inspect(body, func(n ast.Node) bool {
+		switch n := n.(type) {
+		case *ast.FuncLit:
+			return false
+		case *ast.DeferStmt:
+			if fl, ok := n.Call.Fun.(*ast.FuncLit); ok {
+				found = found || callsRecoverDirectly(ctx.info, fl.Body)
+			} else {
+				found = found || ctx.recoveringCallee(n.Call.Fun)
+			}
+		}
+		return !found
+	})
+	return found
+}
+
+// recoveringCallee reports whether fun is a function or a method of a concrete
+// type in `recovering`.
+func (ctx *Ctx) recoveringCallee(fun ast.Expr) bool {
+	switch fun := ast.Unparen(fun).(type) {
+	case *ast.Ident:
+		f, ok := ctx.info.Uses[fun].(*types.Func)
+		return ok && ctx.recovering[f.Origin()]
+	case *ast.SelectorExpr:
+		sel := ctx.info.Selections[fun]
+		return sel != nil && sel.Kind() == types.MethodVal && ctx.recovering[sel.Obj().(*types.Func).Origin()]
+	}
+	return false
+}
+
+// deferredRecovering returns the `'deferred` declaration of fun, if fun is a
+// function or a method of a concrete type in `recovering`.
+func (ctx *Ctx) deferredRecovering(fun ast.Expr) (glang.Expr, bool) {
+	if !ctx.recoveringCallee(fun) {
+		return nil, false
+	}
+	switch fun := ast.Unparen(fun).(type) {
+	case *ast.Ident:
+		return ctx.functionNamed(fun, fun.Name+"'deferred"), true
+	case *ast.SelectorExpr:
+		return ctx.methodVal(fun, ctx.info.Selections[fun], fun.Sel.Name+"'deferred"), true
+	}
+	return nil, false
 }
 
 // wrapFuncBody wraps the body of a function (with its parameters' allocations)
@@ -2148,8 +2407,27 @@ func (ctx *Ctx) returnStmt(s *ast.ReturnStmt, cont glang.Expr) glang.Expr {
 
 func (ctx *Ctx) deferStmt(s *ast.DeferStmt, cont glang.Expr) (expr glang.Expr) {
 	ctx.usesDefer = true
+	var fun glang.Expr
+	args := ctx.callArgs(s.Call)
+	if fl, ok := s.Call.Fun.(*ast.FuncLit); ok {
+		if callsRecoverDirectly(ctx.info, fl.Body) {
+			ctx.usesRecover = true
+		}
+		ctx.nextFuncLitDeferred = true
+		fun = ctx.expr(s.Call.Fun)
+		ctx.nextFuncLitDeferred = false
+	} else if f, ok := ctx.deferredRecovering(s.Call.Fun); ok {
+		ctx.usesRecover = true
+		fun = f
+		if len(args) == 0 {
+			args = []glang.Expr{glang.Tt}
+		}
+		args = append([]glang.Expr{glang.IdentExpr("$panic")}, args...)
+	} else {
+		fun = ctx.expr(s.Call.Fun)
+	}
 	expr = glang.LetExpr{
-		ValExpr: glang.NewCallExpr(glang.IdentExpr("$f"), ctx.callArgs(s.Call)...),
+		ValExpr: glang.NewCallExpr(glang.IdentExpr("$f"), args...),
 		Cont:    glang.NewCallExpr(glang.IdentExpr("$oldf"), glang.Tt),
 	}
 
@@ -2167,17 +2445,6 @@ func (ctx *Ctx) deferStmt(s *ast.DeferStmt, cont glang.Expr) (expr glang.Expr) {
 		X:   expr,
 	}
 
-	var fun glang.Expr
-	if fl, ok := s.Call.Fun.(*ast.FuncLit); ok {
-		if ctx.callsRecoverDirectly(fl.Body) {
-			ctx.usesRecover = true
-		}
-		ctx.nextFuncLitDeferred = true
-		fun = ctx.expr(s.Call.Fun)
-		ctx.nextFuncLitDeferred = false
-	} else {
-		fun = ctx.expr(s.Call.Fun)
-	}
 	expr = glang.LetExpr{
 		Names:   []string{"$f"},
 		ValExpr: fun,
@@ -2289,7 +2556,7 @@ func (ctx *Ctx) selectStmt(s *ast.SelectStmt, cont glang.Expr) (expr glang.Expr)
 		if c, ok := s.Comm.(*ast.SendStmt); ok {
 			expr = glang.LetExpr{
 				Names:   []string{fmt.Sprintf("$v%d", i)},
-				ValExpr: ctx.expr(c.Value),
+				ValExpr: ctx.exprIntoType(c.Value, chanElem(ctx.typeOf(c.Chan))),
 				Cont:    expr,
 			}
 		}
@@ -2345,6 +2612,15 @@ func (ctx *Ctx) typeSwitchStmt(s *ast.TypeSwitchStmt, cont glang.Expr) (e glang.
 	for _, c := range s.Body.List {
 		if c := c.(*ast.CaseClause); c.List == nil {
 			e = ctx.stmtList(c.Body, nil)
+			if x != nil {
+				e = glang.LetExpr{
+					Names: []string{x.Name},
+					ValExpr: glang.NewCallExpr(glang.VerbatimExpr("GoAlloc"),
+						ctx.glangType(y, ctx.typeOf(y)),
+						glang.IdentExpr("$y")),
+					Cont: e,
+				}
+			}
 			break
 		}
 	}
@@ -2415,7 +2691,7 @@ func (ctx *Ctx) typeSwitchStmt(s *ast.TypeSwitchStmt, cont glang.Expr) (e glang.
 					OpId: glang.OpLOr,
 					Type: glang.VerbatimExpr("go.bool"),
 				},
-					X: getCond(i), Y: cond}
+					X: getCond(i + 1), Y: cond}
 			}
 			e = glang.LetExpr{Names: []string{"$ok"}, ValExpr: cond, Cont: e}
 		} else {
@@ -2490,9 +2766,11 @@ func (ctx *Ctx) stmt(s ast.Stmt, cont glang.Expr) glang.Expr {
 	case *ast.ForStmt:
 		// note that this might be a nested loop,
 		// in which case the loop var gets replaced by the inner loop.
-		return ctx.forStmt(s, cont)
+		return ctx.forStmt(s, nil, cont)
 	case *ast.RangeStmt:
-		return glang.SeqExpr{Expr: ctx.rangeStmt(s), Cont: cont}
+		return glang.SeqExpr{Expr: ctx.rangeStmt(s, nil), Cont: cont}
+	case *ast.LabeledStmt:
+		return ctx.labeledStmt(s, cont)
 	case *ast.BlockStmt:
 		return ctx.blockStmt(s, cont)
 	case *ast.SwitchStmt:
@@ -2536,6 +2814,9 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 	if funcName == "_" {
 		return
 	}
+	ctx.curDecl = funcName
+	defer func() { ctx.curDecl = "" }()
+	recovering := ctx.recovering[ctx.info.Defs[d.Name].(*types.Func)]
 
 	if d.Recv == nil {
 		funcName = ctx.funcDeclName(d)
@@ -2546,6 +2827,13 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 			Val:  glang.StringLiteral{Value: funcId},
 			Type: glang.VerbatimExpr("go_string"),
 		})
+		if recovering {
+			ctx.out.funcDecls = append(ctx.out.funcDecls, glang.ConstDecl{
+				Name: funcName + "'deferred",
+				Val:  glang.StringLiteral{Value: funcId + "'deferred"},
+				Type: glang.VerbatimExpr("go_string"),
+			})
+		}
 		ctx.functions = append(ctx.functions, d)
 	}
 
@@ -2576,8 +2864,9 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 
 	ctx.usesDefer = false
 	ctx.usesRecover = false
-	ctx.recoverOK = false
+	ctx.recoverCell = ""
 	ctx.nextFuncLitDeferred = false
+	var deferredName string
 	var fd glang.FuncDecl
 	addSourceDoc(d.Doc, &fd.Comment)
 	ctx.addSourceFile(d, &fd.Comment)
@@ -2600,7 +2889,7 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 		for i := range namedType.TypeArgs().Len() {
 			arg := namedType.TypeArgs().At(i)
 			if arg, ok := arg.(*types.TypeParam); ok {
-				fd.TypeArgs = append(fd.TypeArgs, glang.TermIdent(arg.Obj().Name()))
+				fd.TypeArgs = append(fd.TypeArgs, glang.TermIdent(typeParamName(arg)))
 			} else {
 				// it doesn't seem possible to have the receiver be a specialized
 				// generic type (all args are interpreted as bound parameters)
@@ -2610,6 +2899,7 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 		typeName := namedType.Obj().Name()
 
 		fd.Name = glang.TypeMethod(typeName, d.Name.Name)
+		deferredName = glang.TypeMethod(typeName, d.Name.Name+"'deferred")
 
 		name := "_"
 		if len(receiver.Names) > 0 {
@@ -2630,18 +2920,15 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 		}
 	} else {
 		fd.Name = glang.FuncImpl(funcName)
+		deferredName = glang.FuncImpl(funcName + "'deferred")
 		switch ctx.filter.GetAction(funcName) {
 		case declfilter.Trust:
 			return
 		case declfilter.Axiomatize:
 			return
 		}
-		if d.Type.TypeParams != nil {
-			for _, p := range d.Type.TypeParams.List {
-				for _, name := range p.Names {
-					fd.TypeArgs = append(fd.TypeArgs, glang.TermIdent(name.Name))
-				}
-			}
+		for _, p := range ctx.typeParamList(d.Type.TypeParams) {
+			fd.TypeArgs = append(fd.TypeArgs, glang.TermIdent(p))
 		}
 	}
 
@@ -2649,6 +2936,9 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 		ctx.unsupported(d, "external function")
 	}
 
+	if recovering {
+		ctx.recoverCell = "$recover"
+	}
 	body := ctx.blockStmt(d.Body, nil)
 
 	fd.Body = body
@@ -2669,6 +2959,13 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 	maybeAddReceiver()
 	fd.Body = ctx.wrapFuncBody(fd.Body, d.Type)
 
+	if recovering {
+		// only F'deferred: the ordinary F (called directly, or deferred as a
+		// function value, a method value or an interface method) has no
+		// definition, so a program that reaches it is unprovable
+		fd.Name = deferredName
+		fd.RecoverArg = true
+	}
 	ctx.out.funcImplDecls = append(ctx.out.funcImplDecls, fd)
 }
 
@@ -2715,25 +3012,51 @@ func (ctx *Ctx) constantLiteral(e ast.Expr) glang.Expr {
 			return glang.ToVal{Value: glang.StringLiteral{Value: v.(string)}}
 		case types.UntypedNil:
 			return glang.VerbatimExpr("UntypedNil")
-		case types.UntypedInt, types.UntypedRune:
-			switch v := v.(type) {
-			case *big.Int:
-				return glang.ToVal{Value: glang.ZLiteral{Value: v}}
-			case int64:
-				return glang.ToVal{Value: glang.ZLiteral{Value: big.NewInt(v)}}
+		case types.UntypedInt, types.UntypedRune, types.UntypedFloat:
+			if _, lit := untypedLiteral(val, t.Kind() == types.UntypedFloat); lit != nil {
+				return lit
 			}
-		case types.Float64, types.UntypedFloat:
+		case types.Float64:
 			f, _ := constant.Float64Val(val)
+			if f == 0 {
+				// -0 == 0 is true, so this turns -0 into +0: a Go constant is exact
+				// and never negative zero, but Float64Val returns -0 for a negative
+				// constant that underflows.
+				f = 0
+			}
 			bits := math.Float64bits(f)
 			return glang.Int64Val{Value: glang.ZLiteral{Value: new(big.Int).SetUint64(bits)}}
 		case types.Float32:
 			f, _ := constant.Float32Val(val)
+			if f == 0 {
+				// -0 == 0 is true, so this turns -0 into +0: a Go constant is exact
+				// and never negative zero, but Float32Val returns -0 for a negative
+				// constant that underflows.
+				f = 0
+			}
 			bits := math.Float32bits(f)
 			return glang.Int32Val{Value: glang.ZLiteral{Value: new(big.Int).SetUint64(uint64(bits))}}
 		}
 	}
 	ctx.unsupported(e, "unsupported constant val")
 	return nil
+}
+
+// untypedLiteral is the exact value of an integer or float constant, at untyped
+// float (#(mkRat n d), lowest terms) if asFloat, else at untyped int (#(n : Int)).
+// lit is nil for other constants.
+func untypedLiteral(val constant.Value, asFloat bool) (k types.BasicKind, lit glang.Expr) {
+	if asFloat {
+		num, den := constant.Num(val), constant.Denom(val)
+		if num.Kind() == constant.Int && den.Kind() == constant.Int {
+			return types.UntypedFloat, glang.ToVal{Value: glang.VerbatimExpr(
+				fmt.Sprintf("mkRat (%s : Int) %s", num.ExactString(), den.ExactString()))}
+		}
+	} else if val.Kind() == constant.Int {
+		v, _ := new(big.Int).SetString(val.ExactString(), 10)
+		return types.UntypedInt, glang.ToVal{Value: glang.ZLiteral{Value: v}}
+	}
+	return 0, nil
 }
 
 // constSpec handles one specification in a const block
@@ -2801,7 +3124,28 @@ func (ctx *Ctx) functionConstSpec(spec *ast.ValueSpec, cont glang.Expr) glang.Ex
 func (ctx *Ctx) globalVarDecl(d *ast.GenDecl) {
 	for _, spec := range d.Specs {
 		s := spec.(*ast.ValueSpec)
+		// A type declared in a function literal of a translated initializer is not
+		// registered as a package-level type (only a FuncDecl's local types are, in
+		// Ctx.funcDecl): its uses would resolve to the package-level type of the
+		// same name, or to nothing. Refuse it.
 		for _, name := range s.Names {
+			if ctx.varAction(name.Name, name.Pos()) != declfilter.Translate {
+				continue
+			}
+			for _, g := range util.TypeDecls(s) {
+				for _, ts := range g.Specs {
+					ctx.unsupported(ts, "local type %s in a package-level variable's initializer",
+						ts.(*ast.TypeSpec).Name.Name)
+				}
+			}
+			break
+		}
+		for _, name := range s.Names {
+			if ctx.varAction(name.Name, name.Pos()) == declfilter.Skip {
+				// no name, X.init, allocation or init step (skip.go)
+				ctx.recordSkipped(s, name)
+				continue
+			}
 			if name.Name == "_" {
 				continue
 			}
@@ -2817,6 +3161,13 @@ func (ctx *Ctx) globalVarDecl(d *ast.GenDecl) {
 			switch ctx.filter.GetAction(name.Name) {
 			case declfilter.Translate:
 				ctx.globalVars = append(ctx.globalVars, name)
+			case declfilter.Trust:
+				// A trusted variable with no initializer (one the linker
+				// sets, as runtime.buildVersion) gets an X'init too, run
+				// where a translated one is allocated.
+				if s.Values == nil {
+					ctx.trustedNoInitVars = append(ctx.trustedNoInitVars, name)
+				}
 			case declfilter.Axiomatize:
 				if s.Values != nil {
 					ctx.out.varDecls = append(ctx.out.varDecls, glang.AxiomDecl{
@@ -3074,6 +3425,7 @@ func (ctx *Ctx) packagePropClass() []glang.Decl {
 func (ctx *Ctx) finalExtraDecls() {
 	var decls = []glang.Decl{}
 
+	decls = append(decls, ctx.skippedDecls()...)
 	decls = append(decls, glang.VerbatimDecl{Content: ctx.leanInfoInstance()})
 
 	initFunc := glang.FuncDecl{Name: "initialize'"}
@@ -3088,7 +3440,8 @@ func (ctx *Ctx) finalExtraDecls() {
 			glang.Tt), e)
 	}
 
-	if ctx.filter.GetAction("_") == declfilter.Axiomatize {
+	// (a package that skips blank variables lists all of them: checkSkipConfig)
+	if ctx.filter.GetAction("_") == declfilter.Axiomatize && !ctx.skipsBlank {
 		decls = append(decls, glang.AxiomDecl{
 			DeclName: "_'init",
 			Type:     glang.VerbatimExpr("val"),
@@ -3096,20 +3449,25 @@ func (ctx *Ctx) finalExtraDecls() {
 	}
 
 	// initialize all global vars
-InitLoop:
 	for i := range ctx.info.InitOrder {
 		init := ctx.info.InitOrder[len(ctx.info.InitOrder)-i-1]
 
-		// Check if any of the LHS variables should be treated as axiomatized
-		for i := 0; i < len(init.Lhs); i++ {
-			varName := init.Lhs[i].Name()
-			if ctx.filter.GetAction(varName) != declfilter.Translate {
+		switch ctx.initAction(init) {
+		case declfilter.Skip:
+			// A skipped initializer has no step; the others keep Go's
+			// relative order.
+			continue
+		case declfilter.Axiomatize, declfilter.Trust:
+			// Not translated: the X.init of each of its variables, left to
+			// right (a blank variable's is the package's _.init).
+			for i := len(init.Lhs) - 1; i >= 0; i-- {
 				e = glang.NewDoSeq(
-					glang.NewCallExpr(ctx.termIdent(varName+"'init"), glang.Tt),
+					glang.NewCallExpr(ctx.termIdent(init.Lhs[i].Name()+"'init"), glang.Tt),
 					e)
-				continue InitLoop
 			}
+			continue
 		}
+		ctx.curDecl = "the initializer of " + varNames(init.Lhs)
 		if n, msg, bad := modelcheck.PackageVar(ctx.info, init); bad {
 			ctx.unsupported(n, "%s", msg)
 		}
@@ -3178,6 +3536,8 @@ InitLoop:
 		}
 	}
 
+	ctx.curDecl = ""
+
 	for _, importName := range ctx.importNamesOrdered {
 		pkg := importName.Imported()
 		e = glang.NewDoSeq(
@@ -3189,6 +3549,12 @@ InitLoop:
 
 	if e == nil {
 		e = glang.DoExpr{Expr: glang.Tt}
+	}
+
+	for i := len(ctx.trustedNoInitVars) - 1; i >= 0; i-- {
+		e = glang.NewDoSeq(
+			glang.NewCallExpr(ctx.termIdent(ctx.trustedNoInitVars[i].Name+"'init"), glang.Tt),
+			e)
 	}
 
 	for _, varIdent := range ctx.globalVars {
@@ -3204,7 +3570,7 @@ InitLoop:
 
 	e = glang.NewCallExpr(glang.VerbatimExpr("exception_do"), e)
 	e = glang.NewCallExpr(glang.VerbatimExpr("package.init"),
-		ctx.termIdent(ctx.pkgIdent),
+		glang.VerbatimExpr(ctx.pkgIdent),
 		glang.FuncLit{Args: nil, Body: e},
 	)
 

@@ -24,6 +24,8 @@ description of existing Go code.
 * Neither operation changes the heap or the node's address; addresses and data
   are passed and returned as Go values (`#to`, `#data`).
 * Crashes (`ExtSemantics.crash`): the address survives unchanged.
+* Initial states (`ExtSemantics.initLocal`/`initGlobal`): any (the default): a node
+  has any address and the network may hold any messages.
 -/
 module
 
@@ -77,7 +79,7 @@ end net
 
 /-- On a crash, the node keeps its address. -/
 instance net_semantics : ExtSemantics netExt where
-  step := NetStep
+  step := fun _ => NetStep
   crash me me' := me' = me
 
 end Perennial

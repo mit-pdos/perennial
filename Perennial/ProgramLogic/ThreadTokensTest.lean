@@ -43,6 +43,36 @@ example : threadToks (threadBound GF) ⊢@{IProp GF} False := threadBound_elim
 example (n : Nat) : Timeless (threadToks n : IProp GF) := inferInstance
 example : 1 < threadBound GF := threadBound_gt
 
+-- levels: each of the `T` levels has its own `T - 1` tokens
+example (l n : Nat) : levelToks l n ⊢@{IProp GF} ⌜n < threadBound GF⌝ := levelToks_lt l n
+example (l m n : Nat) : levelToks l (m + n) ⊣⊢@{IProp GF} levelToks l m ∗ levelToks l n :=
+  levelToks_add l m n
+example : threadTok ⊣⊢@{IProp GF} levelTok 0 ∗ threadTokFrom 1 := threadTok_level0
+example (l : Nat) (h : l < threadBound GF) :
+    threadTokFrom l ⊣⊢@{IProp GF} levelTok l ∗ threadTokFrom (l + 1) := threadTokFrom_succ l h
+example (l : Nat) (h : threadBound GF ≤ l) : threadTokFrom l ⊣⊢@{IProp GF} emp :=
+  threadToksFrom_of_le l 1 h
+example : threadTok ⊣⊢@{IProp GF} [∗list] l ∈ List.range (threadBound GF), levelTok l :=
+  threadTok_bigSepL
+-- whole tokens, however assembled from levels, are bounded by their level-0 tokens
+example (n : Nat) : threadToks n ⊢@{IProp GF} levelToks 0 n ∗ threadToksFrom 1 n :=
+  (threadToksFrom_succ 0 n (by have := threadBound_gt (GF := GF); omega)).1
+-- no over-count: whole tokens held anywhere (`n`), the thread fuel (`t`) and level-0 tokens
+-- parked anywhere (e.g. in `sync.tokJoinL` slots, `m`) are together fewer than `T`, so a thread
+-- that splits its token and trades levels cannot make `Fork` exceed the bound
+example (n t m : Nat) :
+    threadToks n ∗ threadFuel t ∗ levelToks 0 m ⊢@{IProp GF} ⌜n + t + m < threadBound GF⌝ := by
+  iintro ⟨Hn, Ht, Hm⟩
+  unfold threadFuel
+  ihave Hnt := (threadToks_add n t).2 $$ [Hn Ht]
+  · iframe
+  rw [threadToks_eq_from]
+  icases (threadToksFrom_succ 0 (n + t) (by have := threadBound_gt (GF := GF); omega)).1 $$ Hnt
+    with ⟨H0, -⟩
+  ihave H := (levelToks_add 0 (n + t) m).2 $$ [H0 Hm]
+  · iframe
+  iapply levelToks_lt $$ H
+
 end laws
 
 /-! ## A counter of live threads that cannot overflow -/

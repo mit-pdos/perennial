@@ -5,12 +5,16 @@ GooseLang is an adaptation of HeapLang with extensions to model Go. Its primitiv
 operations can be extended (a disk, a network, ...): a program runs against a
 closed list of extensions (`GooseExts`, see `Perennial/GooseLang/Ext.lean`).
 
+* Initial states: each extension says which of its states a machine, and the
+  machines' shared state, may start in (`ExtSemantics.initLocal`/`initGlobal`,
+  for the program `extsInitLocal`/`extsInitGlobal`, section "Initial states").
 * Crashes: `Crash σ σ'` relates the local state before a crash and restart to
   the one the restart begins with (section "Crashes").
 * The base step is an inductive relation (`base_step`). An extension's step
   (`ExtSemantics.step`) is a plain relation, which sees and changes only the
-  heap and the extension's own state; `extStep` dispatches an `ExternalOp` to
-  the extension of its operation.
+  heap and the extension's own state, and also reads the machine's Go type
+  functions (`GoTypeFns`); `extStep` dispatches an `ExternalOp` to the
+  extension of its operation.
 * Panics: a panic outcome is a value, `PanicV p`, which unwinds every evaluation
   frame but that of `Catch e h k` (`Unwinds`); the head step relation `HeadStep`
   is the unwinding together with `base_step` on the redexes that do not unwind.
@@ -148,11 +152,15 @@ inductive GoInstruction where
   | MethodResolve (t : go.GoType) (m : GoString)
   | TypeAssert (t : go.GoType)
   | TypeAssert2 (t : go.GoType)
-  /-- `v, ok := x.(~t)`, for a `t` whose underlying type is an integer type: the value of the
+  /-- `v, ok := x.(~t)`, for a `t` whose underlying type is an integer type or `string`: the value of the
   interface `x` if its dynamic type's underlying type is `t`'s, as `reflect.ValueOf(x)` reads a
-  value of any type by its kind (`Value.Int`, `Value.Uint`); it has no semantics at other `t`. Not a Go expression: goose never emits it;
+  value of any type by its kind (`Value.Int`, `Value.Uint`, `Value.String`); it has no semantics at other `t`. Not a Go expression: goose never emits it;
   trusted models use it (the model of `fmt.Sprintf`). -/
   | TypeAssertUnderlying2 (t : go.GoType)
+  /-- `reflect.TypeOf(x) == reflect.TypeOf(y)` for interface values `x` and `y`: whether they have
+  the same dynamic type (both `nil` counts as the same). Not a Go expression: goose never emits it;
+  trusted models use it (the model of `sync/atomic.Value`). -/
+  | TypeOfEq
   | PackageInitCheck (pkg_name : GoString)
   | PackageInitStart (pkg_name : GoString)
   | PackageInitFinish (pkg_name : GoString)
@@ -182,13 +190,13 @@ inductive GoInstruction where
   | InternalMapForRange (key_type elem_type : go.GoType)
   | InternalMapMake
   | InternalMapLookupId
+  /-- a copy of the map behind an interface holding a map (`maps.clone`) -/
+  | InternalMapClone
   | CompositeLiteral (t : go.GoType)
   | SelectStmt
   | InternalStringLen
   /-- the integer literal of `w` bytes whose little-endian bytes are the argument tuple -/
   | InternalBytesTo (w : Nat)
-  /-- `unsafe.Slice` of a plain element type: the pointer and the length as an `int64` -/
-  | InternalUnsafeSlice (elem : go.GoType)
 
 noncomputable instance : DecidableEq GoInstruction := fun a b => Classical.propDecidable (a = b)
 
@@ -311,12 +319,12 @@ export GoOperator (GoEquals GoLt GoLe GoGt GoGe GoPlus GoSub GoMul GoDiv GoRemai
   GoOr GoXor GoBitClear GoShiftl GoShiftr)
 export GoUnaryOperator (GoPos GoNeg GoNot GoComplement)
 export GoInstruction (AngelicExit Convert GoOp GoUnOp CheckComparable GoLoad GoStore GoAlloc
-  GoPrealloc GoZeroVal FuncResolve MethodResolve TypeAssert TypeAssert2 TypeAssertUnderlying2 PackageInitCheck
+  GoPrealloc GoZeroVal FuncResolve MethodResolve TypeAssert TypeAssert2 TypeAssertUnderlying2 TypeOfEq PackageInitCheck
   PackageInitStart PackageInitFinish GlobalVarAddr StructFieldRef StructFieldGet StructFieldSet
   InternalSliceLen InternalSliceCap InternalDynamicArrayAlloc InternalMakeSlice IndexRef Index
   Slice FullSlice ArraySet ArrayLength InternalMapCheckKey InternalMapLookup InternalMapInsert
   InternalMapDelete InternalMapLength InternalMapForRange InternalMapMake InternalMapLookupId
-  InternalBytesTo InternalUnsafeSlice
+  InternalMapClone InternalBytesTo
   CompositeLiteral SelectStmt InternalStringLen)
 
 section derived
@@ -404,10 +412,19 @@ theorem isPanic_ite [GooseExts] {c : Prop} [Decidable c] {a b : val} (ha : a.isP
     (#x : val) ≠ PanicV p := by
   intro h; have := isPanic_intoVal x; rw [h] at this; cases this
 
+/-- Go's functions on types: the underlying type of a type, and its method set. -/
+structure GoTypeFns where
+  underlying : go.GoType → go.GoType
+  /-- The method set of a type: each method's id (its name, qualified by its package path if
+  it is unexported) and signature. Constrained by `go.MethodSetIs` facts
+  (`Golang/Defn/MethodSet.lean`). -/
+  methodSet : go.GoType → GMap GoString go.signature
+
 /-- `GoLocalContext` contains several low-level Go functions for typed memory
-access, map updates, etc. -/
+access, map updates, etc., and Go's functions on types. -/
 class GoLocalContext [GooseExts] where
   is_go_step_pure : GoInstruction → val → Expr → Prop
+  typeFns : GoTypeFns
 
 export GoLocalContext (is_go_step_pure)
 
@@ -473,6 +490,7 @@ instance : ZeroVal GoString := ⟨[]⟩
 instance : ZeroVal GoFunc := ⟨func.nil⟩
 instance {V} [ZeroVal V] (n : Int) : ZeroVal (GoArray V n) :=
   ⟨⟨List.replicate n.toNat (zero_val V)⟩⟩
+instance {V W} [ZeroVal V] [ZeroVal W] : ZeroVal (V × W) := ⟨(zero_val V, zero_val W)⟩
 instance : ZeroVal GoSlice := ⟨slice.nil⟩
 instance : ZeroVal GoInterface := ⟨.nil⟩
 instance : ZeroVal proph_id := ⟨1⟩
@@ -485,7 +503,7 @@ structure GoState where
   goLctx : GoLocalContext
   packageState : GMap GoString Bool
 
-instance : Inhabited GoLocalContext := ⟨⟨fun _ _ _ => False⟩⟩
+instance : Inhabited GoLocalContext := ⟨⟨fun _ _ _ => False, ⟨id, fun _ => ∅⟩⟩⟩
 instance : Inhabited GoState := ⟨⟨default, ∅⟩⟩
 
 /-- The state of a node (a machine): everything specific to it. -/
@@ -529,22 +547,55 @@ def IsGoStep [GooseExts] [GoGlobalContext] [GoLocalContext]
   | _ => GoLocalContext.is_go_step_pure op arg e' ∧ s = s'
 
 /-- The semantics of the extension `E`, for any list of extensions containing
-it: `step o v h s g e' h' s' g'` says that the operation `o` of `E` applied to
+it: `step tf o v h s g e' h' s' g'` says that the operation `o` of `E` applied to
 `v`, with heap `h` and `E`'s local and global states `s` and `g`, can produce
-`e'`, heap `h'` and states `s'` and `g'`. A step changes nothing else (not the
-other extensions' states, nor the thread count). The step is generic over the
+`e'`, heap `h'` and states `s'` and `g'`, where `tf` is the machine's Go type functions
+(`GoTypeFns`: `underlying`, `methodSet`). Of the Go context it sees only these and, through
+`#`, `GoGlobalContext`; not `GoLocalContext.is_go_step_pure`. A step changes nothing else (not the other extensions' states, nor the
+thread count). The step is generic over the
 list of extensions, and does not depend on it: `E`'s own operations and values in
 `e'` are named by `E`'s name (`ExternalOp E.name op`, `extVal`). An operation name the
 extension does not define has no step.
 
 `crash s s'` says that a crash and restart of the node can turn `E`'s local
 state `s` into `s'` (a durable disk keeps its contents, a volatile one may be
-arbitrary); a crash does not change the global state. -/
+arbitrary); a crash does not change the global state.
+
+`initLocal` and `initGlobal` are the initial states (see their docstrings): what a
+top-level theorem assumes of the states its execution starts from (`ExtsInitLocal`,
+`ExtsInitGlobal`). They belong to the trusted semantics, not to the ghost state
+(`ExtInterp`, `Lifting.lean`), which a proof chooses. -/
 class ExtSemantics (E : GooseExt) where
-  step : ∀ [GooseExts] [GoGlobalContext], String → val →
+  step : ∀ [GooseExts] [GoGlobalContext], GoTypeFns → String → val →
     GMap Loc (NonAtomic val) → E.LocalState → E.GlobalState →
     Expr → GMap Loc (NonAtomic val) → E.LocalState → E.GlobalState → Prop
   crash : E.LocalState → E.LocalState → Prop
+  /-- `initLocal s g`: `s` is a possible state of `E` on a machine before its process
+  has taken any step (the machine is started for the first time), when `E`'s global
+  state is `g`. A theorem about executions from such states covers every machine
+  started in any of them, so a weaker predicate is a stronger theorem: the default,
+  `True`, makes no assumption. A state that a restart produces (`crash`) is not
+  constrained by it: a durable state need not be initial after a crash.
+
+  A value other than the default is trusted, and is one of two things: an assumption
+  about the real machine, which every real start of a machine running the program must
+  satisfy (a resource not yet taken, an empty volatile buffer), or a constraint on
+  state that only the model has (sha256's global state, the inputs hashed so far by
+  the run, is empty at the start: no real state is assumed). Its docstring says which.
+  `initLocal` and `initGlobal` must be jointly satisfiable, `∃ g s, initGlobal g ∧
+  initLocal s g`: otherwise no execution starts from an initial state and every theorem
+  stated with them (the `_init` adequacy theorems, `InitAdequacy.lean`) is vacuous. An
+  extension that sets either one proves this next to its `ExtSemantics` instance (an
+  `example`, as sha256's, `Ext/Sha256/Impl.lean`). The extensions' states are
+  independent components, so one witness per extension makes the program's
+  `extsInitGlobal`/`extsInitLocal` satisfiable. -/
+  initLocal : E.LocalState → E.GlobalState → Prop := fun _ _ => True
+  /-- `initGlobal g`: `g` is a possible state of `E` shared by the machines before any
+  of them has taken a step. The default, `True`, makes no assumption. A value other than
+  the default is an assumption about the real shared state or a constraint on
+  model-only state, and must be satisfiable together with `initLocal` (see
+  `initLocal`). -/
+  initGlobal : E.GlobalState → Prop := fun _ => True
 
 /-- The semantics of the extensions of the program: one `ExtSemantics` for each. -/
 class GooseSemantics [GooseExts] where
@@ -557,7 +608,8 @@ variable [GooseExts] [GooseSemantics] [GoGlobalContext]
 on the heap and its own state. -/
 def extStepAt {E : GooseExt} (m : ExtIn E exts) (o : String) (v : val) (σg : CfgState)
     (e' : Expr) (σg' : CfgState) : Prop :=
-  ∃ h' s' g', @ExtSemantics.step E (m.get GooseSemantics.sems) _ _ o v
+  ∃ h' s' g', @ExtSemantics.step E (m.get GooseSemantics.sems) _ _
+      σg.1.goState.goLctx.typeFns o v
       σg.1.heap (m.get σg.1.world) (m.get σg.2.globalWorld) e' h' s' g' ∧
     σg' = ({ σg.1 with heap := h', world := m.set σg.1.world s' },
       { σg.2 with globalWorld := m.set σg.2.globalWorld g' })
@@ -584,6 +636,36 @@ theorem extStep_threads {ext op : String} {v : val} {σg : CfgState} {e' : Expr}
   obtain ⟨_, _, _, _, _, _, rfl⟩ := h; rfl
 
 end ext_step
+
+/-! ## Initial states
+
+The states a machine and the machines' shared state start in, before any step:
+for each extension, its `ExtSemantics.initLocal` and `initGlobal`. -/
+
+/-- The initial local states of the extensions of `l` (`ExtSemantics.initLocal`),
+componentwise, for their global states `g`. -/
+def ExtsInitLocal : (l : List GooseExt) → ExtTuple ExtSemantics l → ExtsLocalState l →
+    ExtsGlobalState l → Prop
+  | [], _, _, _ => True
+  | _ :: l, Ss, w, g => Ss.1.initLocal w.1 g.1 ∧ ExtsInitLocal l Ss.2 w.2 g.2
+
+/-- The initial global states of the extensions of `l` (`ExtSemantics.initGlobal`),
+componentwise. -/
+def ExtsInitGlobal : (l : List GooseExt) → ExtTuple ExtSemantics l → ExtsGlobalState l → Prop
+  | [], _, _ => True
+  | _ :: l, Ss, g => Ss.1.initGlobal g.1 ∧ ExtsInitGlobal l Ss.2 g.2
+
+/-- The extensions of the program are in an initial state on a machine whose local
+state is `σ`, sharing the global state `g` (`ExtSemantics.initLocal`). Only the
+extensions' states are constrained: the heap, the Go runtime and the thread count are
+each theorem's own premises. -/
+abbrev extsInitLocal [GooseExts] [GooseSemantics] (σ : state) (g : GlobalState) : Prop :=
+  ExtsInitLocal exts GooseSemantics.sems σ.world g.globalWorld
+
+/-- The extensions of the program are in an initial global state
+(`ExtSemantics.initGlobal`). -/
+abbrev extsInitGlobal [GooseExts] [GooseSemantics] (g : GlobalState) : Prop :=
+  ExtsInitGlobal exts GooseSemantics.sems g.globalWorld
 
 /-! ## Crashes
 
@@ -744,7 +826,8 @@ def stateInitHeap (l : Loc) (v : val) (σ : state) : state :=
 def IsWriting {A} (mna : Option (NonAtomic A)) : Prop := ∃ x, mna = some (Writing, x)
 
 /-- The end of the address space: every allocation lies in `(0, maxAddr]`, gc's user address
-space on linux/amd64. -/
+space on linux/amd64. This is a trusted platform assumption, false on aix/ppc64, linux/arm64
+PIE/android and s390x: see `README.md`, "Platform", and `docs/KNOWN_LIMITATIONS.md`. -/
 def maxAddr : Int := 2 ^ 47
 
 /-- `l` is an address in `(0, maxAddr)` with no cell in `σg`: where `Alloc` may put its cell.

@@ -4,7 +4,7 @@ defaultTargets = ["Perennial"]
 [[require]]
 name = "iris"
 git = "https://github.com/leanprover-community/iris-lean"
-rev = "6d6544a4394c1f89ce43b26a35f09de9b2158bc9"
+rev = "40e6418437a794dcd0429bfbe4d6b60fdafb2ecd"
 subDir = "Iris"
 
 # Perennial's goose framework and program proofs, on top of iris-lean.
@@ -35,7 +35,6 @@ globs = [
   "Perennial.Algebra.NaHeap",
   "Perennial.Code.github_com.goose_lang.primitive",
   "Perennial.Code.github_com.mit_pdos.perennial.goose.model.channel",
-  "Perennial.Code.github_com.mit_pdos.perennial.goose.model.pool",
   "Perennial.Code.github_com.mit_pdos.perennial.goose.model.strings",
   "Perennial.GeneratedProof.github_com.goose_lang.primitive",
   "Perennial.GeneratedProof.github_com.mit_pdos.perennial.goose.model.channel",
@@ -58,8 +57,9 @@ globs = [
   "Perennial.Golang.Defn.Chan",
   "Perennial.Golang.Defn.Defer",
   "Perennial.Golang.Defn.Exception",
+  "Perennial.Golang.Defn.Float",
   "Perennial.Golang.Defn.Interface",
-  "Perennial.Golang.Defn.Lock",
+  "Perennial.Golang.Defn.LayoutModelled",
   "Perennial.Golang.Defn.Loop",
   "Perennial.Golang.Defn.Map",
   "Perennial.Golang.Defn.MethodSet",
@@ -71,6 +71,7 @@ globs = [
   "Perennial.Golang.Defn.Predeclared",
   "Perennial.Golang.Defn.Slice",
   "Perennial.Golang.Defn.String",
+  "Perennial.Golang.Defn.Unsafe",
   "Perennial.Golang.Theory",
   "Perennial.Golang.Theory.Array",
   "Perennial.Golang.Theory.ArrayLit",
@@ -81,6 +82,7 @@ globs = [
   "Perennial.Golang.Theory.Defer",
   "Perennial.Golang.Theory.Display",
   "Perennial.Golang.Theory.Exception",
+  "Perennial.Golang.Theory.Float",
   "Perennial.Golang.Theory.IfJoin",
   "Perennial.Golang.Theory.IrisTactics",
   "Perennial.Golang.Theory.Join",
@@ -93,6 +95,7 @@ globs = [
   "Perennial.Golang.Theory.Pre",
   "Perennial.Golang.Theory.Predeclared",
   "Perennial.Golang.Theory.ProofMode",
+  "Perennial.Golang.Theory.Reflect",
   "Perennial.Golang.Theory.SimpAttr",
   "Perennial.Golang.Theory.Slice",
   "Perennial.Golang.Theory.String",
@@ -112,11 +115,14 @@ globs = [
   "Perennial.GooseLang.Ext.Grove.Specs",
   "Perennial.GooseLang.Ext.Net.Impl",
   "Perennial.GooseLang.Ext.Net.Specs",
+  "Perennial.GooseLang.Ext.Reflect.Impl",
+  "Perennial.GooseLang.Ext.Reflect.Specs",
   "Perennial.GooseLang.IPersist",
   "Perennial.GooseLang.Lang",
   "Perennial.GooseLang.Lifting",
   "Perennial.GooseLang.LiftingBytes",
   "Perennial.GooseLang.Locations",
+  "Perennial.GooseLang.NotCrashed",
   "Perennial.GooseLang.Notation",
   "Perennial.GooseLang.Receipts",
   "Perennial.GooseLang.Threads",

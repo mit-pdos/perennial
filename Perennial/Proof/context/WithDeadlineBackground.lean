@@ -14,6 +14,9 @@ The proof of `wp_WithDeadlineCause_Background_of` is `WithDeadlineCause.wp_proof
 branch with the parent's facts replaced by `Background()`'s: `deadlineSpec_background` for the
 parent's `Deadline()`, `wp_propagateCancel_background_any` for `propagateCancel` (nothing to
 register with a parent that is never done), and `isParentCtx`'s `Background()` case for `timerCtx.cancel`.
+
+The post also gives the new context's innermost `*cancelCtx` (`innerCancelCtx`, its embedded one:
+`innerCancelCtx_timer`), so that a `*valueCtx` built on it is a context (`isContext_valueCtx`).
 -/
 module
 
@@ -36,6 +39,7 @@ public import Perennial.Proof.context.CancelCtxCells
 public import Perennial.Proof.context.TimerCtx
 public import Perennial.Proof.context.PropagateCancel
 public import Perennial.Proof.context.BackgroundCtx
+public import Perennial.Proof.context.ValueCtxContext
 
 @[expose] public section
 
@@ -51,6 +55,7 @@ namespace context
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt]
 variable [go_gctx : GoGlobalContext]
 variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
@@ -81,7 +86,8 @@ theorem wp_WithDeadlineCause_Background_of
         RET (PairV #(interface.ok ctx') #cancel);
         □ (∀ Φ : val → IProp GF, True -∗ ▷ (True -∗ Φ #()) -∗
           WP (App (Val #cancel) (Val #())) {{ Φ }}) ∗
-        isContext ctx' (bgDeadlineDesc d γ') }} := by
+        isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' ∗
+          innerCancelCtx ctx' (bgDeadlineDesc d γ') }} := by
   have wp_err_Load := wp_err_Load_of wp_VLoad
   have isContext_timerCtx := isContext_timerCtx_of wp_cancelCtx_Done wp_cancelCtx_Err
       wp_cancelCtx_Value wp_VLoad
@@ -110,12 +116,13 @@ theorem wp_WithDeadlineCause_Background_of
   wp_apply wp_propagateCancel_background (tcc «$r0_ptr») _ $$ [$Hpkg $Hf] as Hf
   ipersist Hf
   ihave #Hc' := isCancelCtxOfR_of _ _ _ _ $$ Hc
-  wp_apply wp_Until as %dur -
+  imod machineClockLb_min (L := hG.goose_localGS) with #Hclk0
+  wp_apply (wp_Until _) $$ [$Hclk0] as %dur -
   wp_if_destruct
   · wp_apply wp_timerCtx_cancel «$r0_ptr» γ true dexc cause hdexc $$ [$Hc $HceD] as -
     · simp only [↓reduceIte]
       iexists backgroundCtxVal; iframe #
-      unfold isParentCtx; ileft; ipureintro; rfl
+      iapply isParentCtx_background
     iapply HΦ $$ %(interface.mk (go.GoType.PointerType context.timerCtx.ty) #«$r0_ptr») %γ
     isplitl []
     · imodintro
@@ -125,8 +132,14 @@ theorem wp_WithDeadlineCause_Background_of
         as -
       · simp only [Bool.false_eq_true, ↓reduceIte]; itrivial
       iapply HΦ' $$ []; itrivial
+    isplitl []
     · iapply isContext_timerCtx «$r0_ptr» γ d _ rfl rfl rfl
       iframe #
+    · isplitl []
+      · iapply ctxValueFrom_timer «$r0_ptr» backgroundCtxVal; iexact Hf
+      · iapply innerCancelCtx_timer «$r0_ptr» _ iprop(True)
+        isplitl []; · iexact Hc'
+        imodintro; iintro -; itrivial
   · ihave #Hc2 := Hc
     iunfold isCancelCtxOfR at Hc2
     icases Hc2 with ⟨#Hmu, -, -⟩
@@ -145,7 +158,7 @@ theorem wp_WithDeadlineCause_Background_of
         wp_apply wp_timerCtx_cancel «$r0_ptr» γ true dexc cause hdexc $$ [$Hc $HceD] as -
         · simp only [↓reduceIte]
           iexists backgroundCtxVal; iframe #
-          unfold isParentCtx; ileft; ipureintro; rfl
+          iapply isParentCtx_background
         itrivial
       wp_apply wp_Unlock $$ [$Hmu $Hlocked Hchildren Hcause Hcl Hod Htm0]
       · inext; unfold cancelCtxLockInv; iexists children, cause0, od, closed; iframe
@@ -159,10 +172,16 @@ theorem wp_WithDeadlineCause_Background_of
           as -
         · simp only [↓reduceIte]
           iexists backgroundCtxVal; iframe #
-          unfold isParentCtx; ileft; ipureintro; rfl
+          iapply isParentCtx_background
         iapply HΦ' $$ []; itrivial
+      isplitl []
       · iapply isContext_timerCtx «$r0_ptr» γ d _ rfl rfl rfl
         iframe #
+      · isplitl []
+        · iapply ctxValueFrom_timer «$r0_ptr» backgroundCtxVal; iexact Hf
+        · iapply innerCancelCtx_timer «$r0_ptr» _ iprop(True)
+          isplitl []; · iexact Hc'
+          imodintro; iintro -; itrivial
     | ok ie =>
       wp_auto
       wp_apply wp_Unlock $$ [$Hmu $Hlocked Hchildren Hcause Hcl Hod Htm0 Htm0r]
@@ -177,10 +196,16 @@ theorem wp_WithDeadlineCause_Background_of
           as -
         · simp only [↓reduceIte]
           iexists backgroundCtxVal; iframe #
-          unfold isParentCtx; ileft; ipureintro; rfl
+          iapply isParentCtx_background
         iapply HΦ' $$ []; itrivial
+      isplitl []
       · iapply isContext_timerCtx «$r0_ptr» γ d _ rfl rfl rfl
         iframe #
+      · isplitl []
+        · iapply ctxValueFrom_timer «$r0_ptr» backgroundCtxVal; iexact Hf
+        · iapply innerCancelCtx_timer «$r0_ptr» _ iprop(True)
+          isplitl []; · iexact Hc'
+          imodintro; iintro -; itrivial
 
 /-- `WithDeadline(Background(), d)`: `WithDeadlineCause(Background(), d, nil)`. -/
 theorem wp_WithDeadline_Background_of
@@ -201,7 +226,8 @@ theorem wp_WithDeadline_Background_of
         RET (PairV #(interface.ok ctx') #cancel);
         □ (∀ Φ : val → IProp GF, True -∗ ▷ (True -∗ Φ #()) -∗
           WP (App (Val #cancel) (Val #())) {{ Φ }}) ∗
-        isContext ctx' (bgDeadlineDesc d γ') }} := by
+        isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' ∗
+          innerCancelCtx ctx' (bgDeadlineDesc d γ') }} := by
   have wp_WDC := wp_WithDeadlineCause_Background_of wp_Lock wp_Unlock wp_VLoad wp_Until
     wp_AfterFunc wp_cancelCtx_Done wp_cancelCtx_Err wp_cancelCtx_Value wp_propagateCancel
     wp_timerCtx_cancel
@@ -234,13 +260,15 @@ theorem wp_WithTimeout_Background_of
         RET (PairV #(interface.ok ctx') #cancel);
         □ (∀ Φ : val → IProp GF, True -∗ ▷ (True -∗ Φ #()) -∗
           WP (App (Val #cancel) (Val #())) {{ Φ }}) ∗
-        isContext ctx' (bgDeadlineDesc d γ') }} := by
+        isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' ∗
+          innerCancelCtx ctx' (bgDeadlineDesc d γ') }} := by
   have wp_WD := wp_WithDeadline_Background_of wp_Lock wp_Unlock wp_VLoad wp_Until
     wp_AfterFunc wp_cancelCtx_Done wp_cancelCtx_Err wp_cancelCtx_Value wp_propagateCancel
     wp_timerCtx_cancel
   wp_start
+  imod machineClockLb_min (L := hG.goose_localGS) with #Hclk
   wp_auto
-  wp_apply wp_Now as %now -
+  wp_apply (wp_Now _) $$ [$Hclk] as %now -
   wp_apply wp_TAdd as %d -
   wp_apply (wp_WD d) as %ctx' %γ' %cancel ⟨#Hcancel, #Hctx'⟩
   wp_end

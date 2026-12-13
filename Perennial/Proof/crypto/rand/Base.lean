@@ -1,11 +1,14 @@
 /-
 Shared definitions of the proofs of the Go `crypto/rand` package: its `isPkgInit`
-(`isInitialized`, the package's `Reader`).
+(`isInitialized`: `Reader` holds the default reader, `crypto/internal/rand`'s).
 -/
 module
 
 public import Perennial.Proof.math.big.Base
 public import Perennial.Proof.io.Base
+public import Perennial.Proof.crypto.internal.boring.Base
+public import Perennial.Proof.crypto.internal.fips140.drbg.Base
+public import Perennial.Proof.crypto.internal.rand.Base
 public import Perennial.Code.crypto.rand
 public import Perennial.GeneratedProof.crypto.rand
 
@@ -25,11 +28,11 @@ variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 
-/-- What `crypto/rand`'s initialization gives: its package-level `Reader` (an
-`io.Reader`). Its value is opaque: nothing is known about it beyond being the reader the
-package installed, and `wp_Int` is stated for exactly that reader. -/
+/-- What `crypto/rand`'s initialization gives: its package-level `Reader` (an `io.Reader`)
+holds the default reader, `crypto/internal/rand`'s `reader{}` (persistent: no translated code
+assigns `Reader`; a program that does is outside the specs). -/
 def isInitialized : IProp GF :=
-  iprop(∃ rdr : GoInterface, "#Reader" ∷ (globalAddr Reader ↦□ rdr : IProp GF))
+  iprop("#Reader" ∷ (globalAddr Reader ↦□ crypto.internal.rand.defaultReader : IProp GF))
 
 instance isPkgInit_inst : IsPkgInit (IProp GF) pkg_id.crypto.rand :=
   define_is_pkg_init isInitialized

@@ -11,7 +11,7 @@ public import Perennial.Ghost.Own
 noncomputable section
 
 namespace Perennial
-open Iris BI OFE CMRA ProofMode MonoNat
+open Iris BI OFE ORA ProofMode MonoNat
 
 variable {GF : BundledGFunctors} [AllG GF]
 

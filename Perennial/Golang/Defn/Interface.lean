@@ -18,23 +18,37 @@ variable [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions]
 def isInterfaceType (t : go.GoType) : Bool :=
   match t with | go.InterfaceType _ => true | _ => false
 
+/-- A defined type without type arguments, or a pointer to one: a type whose identity in Go is its
+(package-qualified) name, so that the equality of its translation is Go's type identity. (Not so for
+a type literal: Lean's struct field names are unqualified where Go's unexported ones are not, so
+two struct types of different packages can be equal here and different in Go.) -/
+def identByName (t : go.GoType) : Bool :=
+  match t with
+  | go.Named _ [] => true
+  | go.PointerType (go.Named _ []) => true
+  | _ => false
+
 def isUntypedNil (t : go.GoType) : Bool :=
   match t with | go.Named n [] => decide (n = go!"untyped nil") | _ => false
 
+omit [GoSemanticsFunctions] in
 /-- Based on: https://go.dev/ref/spec#General_interfaces -/
 noncomputable def typeSetTermContains (t : go.GoType) (e : go.type_term) : Bool :=
   match e with
   | go.TypeTerm t' => decide (t = t')
   | go.TypeTermUnderlying t' => decide (underlying t = t')
 
+omit [GoSemanticsFunctions] in
 noncomputable def typeSetElemContains (t : go.GoType) (e : go.InterfaceElem) : Bool :=
   match e with
   | go.MethodElem m signature => decide (methodSet t !! m = some signature)
   | go.TypeElem terms => terms.any (typeSetTermContains t)
 
+omit [GoSemanticsFunctions] in
 noncomputable def typeSetElemsContains (t : go.GoType) (elems : List go.InterfaceElem) : Bool :=
   elems.all (typeSetElemContains t)
 
+omit [GoSemanticsFunctions] in
 /-- Equals `true` iff t is in the type set of t'. goose writes an interface type as the list of
 all its methods (`go.MethodElem`, named by their ids, those of embedded interfaces included),
 followed by its other embedded elements (unions, constraints such as `comparable`), which only
@@ -43,6 +57,14 @@ noncomputable def typeSetContains (t t' : go.GoType) : Bool :=
   match (underlying t') with
   | go.InterfaceType elems => typeSetElemsContains t elems
   | _ => decide (t = t')
+
+/-- The underlying types at which `TypeAssertUnderlying2` reads a value (`reflect.Value`'s
+`Int`/`Uint` for an integer kind, `String` for kind `String`): the integer types and `string`. -/
+class inductive IsIntegerOrString : go.GoType → Prop
+  | integer (t : go.GoType) [IsInteger t] : IsIntegerOrString t
+  | string : IsIntegerOrString go.string
+
+attribute [instance] IsIntegerOrString.integer IsIntegerOrString.string
 
 class InterfaceSemantics : Prop where
   is_comparable_interface (elems : List go.InterfaceElem) :
@@ -58,6 +80,10 @@ class InterfaceSemantics : Prop where
            else #false
        | _, _ => #false)
 
+  /-- `T(x)` for an interface type `T`. The rule does not check that `x`'s type implements
+  `T`: it relies on goose emitting only conversions that type-check. A trusted primitive that
+  constructs a conversion at run time must check it itself (`ConvertAt`'s premise `hi`,
+  `GooseLang/Ext/Reflect/Impl.lean`). -/
   convert_to_interface (v : val) {from_ funder to : go.GoType} {elems : List go.InterfaceElem}
     [from_ ↓u funder] [to ≤u go.InterfaceType elems] :
     ⟦Convert from_ to, v⟧ ⤳
@@ -93,13 +119,13 @@ class InterfaceSemantics : Prop where
      ))
 
   /-- `reflect.ValueOf(i)` read at the kind of `t`, for a `t` whose underlying type is an integer
-  type (`v.Int()`, `v.Uint()`): an interface whose dynamic type has `t`'s underlying type gives its
-  value, any other interface (`nil` included) `t`'s zero value, with whether it did. Go values of
-  types with the same underlying type have the same representation
-  (`CoreSemantics.convert_underlying`). Restricted to integer types (`IsInteger`): for a struct
-  type, Lean's field names are unqualified where Go's unexported ones are not, so equal underlying
-  types here need not be equal in Go. -/
-  type_assert_underlying2_step {t t_under : go.GoType} [t ↓u t_under] [IsInteger t_under]
+  type (`v.Int()`, `v.Uint()`) or `string` (`v.String()`): an interface whose dynamic type has
+  `t`'s underlying type gives its value, any other interface (`nil` included) `t`'s zero value,
+  with whether it did. Go values of types with the same underlying type have the same
+  representation (`CoreSemantics.convert_underlying`). Restricted to integer types and `string`
+  (`IsIntegerOrString`): for a struct type, Lean's field names are unqualified where Go's
+  unexported ones are not, so equal underlying types here need not be equal in Go. -/
+  type_assert_underlying2_step {t t_under : go.GoType} [t ↓u t_under] [IsIntegerOrString t_under]
     (i : GoInterface) {v : val}
     [⟦GoZeroVal t, #()⟧ ⤳ Val v] :
     ⟦TypeAssertUnderlying2 t, #i⟧ ⤳
@@ -109,6 +135,13 @@ class InterfaceSemantics : Prop where
        #(match i with
          | interface.nil => false
          | interface.ok ii => decide (underlying ii.ty = t_under))))
+
+  type_of_eq_step (i1 i2 : GoInterface) :
+    ⟦TypeOfEq, (#i1, #i2)⟧ ⤳
+    #(match i1, i2 with
+      | interface.nil, interface.nil => true
+      | interface.ok ii1, interface.ok ii2 => decide (ii1.ty = ii2.ty)
+      | _, _ => false)
 
   method_interface_ok (m : GoString) {t : go.GoType} {elems : List go.InterfaceElem}
     [t ≤u go.InterfaceType elems] (i : GoInterface) :
@@ -125,10 +158,11 @@ class InterfaceSemantics : Prop where
 attribute [instance] InterfaceSemantics.is_comparable_interface InterfaceSemantics.go_eq_interface
   InterfaceSemantics.convert_to_interface InterfaceSemantics.type_assert_step
   InterfaceSemantics.type_assert2_interface_step InterfaceSemantics.type_assert_underlying2_step
-  InterfaceSemantics.method_interface_ok
+  InterfaceSemantics.type_of_eq_step InterfaceSemantics.method_interface_ok
   InterfaceSemantics.method_set_no_methods
 export InterfaceSemantics (is_comparable_interface go_eq_interface convert_to_interface
-  type_assert_step type_assert2_interface_step type_assert_underlying2_step method_interface_ok
+  type_assert_step type_assert2_interface_step type_assert_underlying2_step type_of_eq_step
+  method_interface_ok
   method_set_no_methods)
 
 end defs

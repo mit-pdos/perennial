@@ -23,7 +23,7 @@ variable [package_sem : time.Assumptions]
 theorem time.runtimeIsBubbled.wp_proof :
     time.runtimeIsBubbled.spec (GF := GF) (hG := hG) := by
   wp_start
-  wp_apply wp_ArbitraryInt as %x -
+  wp_auto
   wp_end
 
 end proof

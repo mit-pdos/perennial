@@ -3,6 +3,7 @@ module
 
 public import Perennial.Proof.ProofPrelude
 public import Perennial.ManualProof.runtime
+public import Perennial.GeneratedProof.internal.gomodel
 public import Perennial.GeneratedProof.internal.runtime.atomic
 public import Perennial.GeneratedProof.internal.runtime.sys
 public import Perennial.Golang.Theory
@@ -18,310 +19,6 @@ namespace Perennial
 open Iris Iris.BI
 noncomputable section
 namespace runtime
-
-namespace PanicNilError
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : runtime.Assumptions]
-
-noncomputable instance PanicNilError_typed_pointsto :
-    TypedPointsto (GF := GF) runtime.PanicNilError where
-  typedPointstoDef l v dq := iprop(
-    "«_#0»" ∷ typedPointsto (structFieldRef runtime.PanicNilError go!"_#0" l) v.«_#0'» dq ∗
-    "_" ∷ True)
-  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
-  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
-  typedPointsto_agree := by solve_typed_pointsto_agree
-
-noncomputable instance PanicNilError_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) runtime.PanicNilError runtime.PanicNilError.underlying := by
-  solve_into_val_typed_struct
-
-noncomputable instance «PanicNilError_access_load__#0» (l : Loc) (v : runtime.PanicNilError) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.PanicNilError go!"_#0" l) v.«_#0'» dq)
-      (typedPointsto (structFieldRef runtime.PanicNilError go!"_#0" l) v.«_#0'» dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance «PanicNilError_access_store__#0» (l : Loc) (v : runtime.PanicNilError) («_#0'» : (GoArray Loc 0)) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.PanicNilError go!"_#0" l) v.«_#0'» (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.PanicNilError go!"_#0" l) «_#0'» (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with «_#0'» := «_#0'» } : runtime.PanicNilError) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-end def_
-end PanicNilError
-
-namespace Pinner
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : runtime.Assumptions]
-
-noncomputable instance Pinner_typed_pointsto :
-    TypedPointsto (GF := GF) runtime.Pinner where
-  typedPointstoDef l v dq := iprop(
-    "pinner" ∷ typedPointsto (structFieldRef runtime.Pinner go!"pinner" l) v.pinner' dq ∗
-    "_" ∷ True)
-  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
-  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
-  typedPointsto_agree := by solve_typed_pointsto_agree
-
-noncomputable instance Pinner_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) runtime.Pinner runtime.Pinner.underlying := by
-  solve_into_val_typed_struct
-
-noncomputable instance Pinner_access_load_pinner (l : Loc) (v : runtime.Pinner) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.Pinner go!"pinner" l) v.pinner' dq)
-      (typedPointsto (structFieldRef runtime.Pinner go!"pinner" l) v.pinner' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance Pinner_access_store_pinner (l : Loc) (v : runtime.Pinner) (pinner' : Loc) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.Pinner go!"pinner" l) v.pinner' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.Pinner go!"pinner" l) pinner' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with pinner' := pinner' } : runtime.Pinner) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-end def_
-end Pinner
-
-namespace pinner
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : runtime.Assumptions]
-
-noncomputable instance pinner_typed_pointsto :
-    TypedPointsto (GF := GF) runtime.pinner where
-  typedPointstoDef l v dq := iprop(
-    "refs" ∷ typedPointsto (structFieldRef runtime.pinner go!"refs" l) v.refs' dq ∗
-    "refStore" ∷ typedPointsto (structFieldRef runtime.pinner go!"refStore" l) v.refStore' dq ∗
-    "_" ∷ True)
-  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
-  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
-  typedPointsto_agree := by solve_typed_pointsto_agree
-
-noncomputable instance pinner_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) runtime.pinner runtime.pinner.underlying := by
-  solve_into_val_typed_struct
-
-noncomputable instance pinner_access_load_refs (l : Loc) (v : runtime.pinner) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.pinner go!"refs" l) v.refs' dq)
-      (typedPointsto (structFieldRef runtime.pinner go!"refs" l) v.refs' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance pinner_access_store_refs (l : Loc) (v : runtime.pinner) (refs' : GoSlice) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.pinner go!"refs" l) v.refs' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.pinner go!"refs" l) refs' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with refs' := refs' } : runtime.pinner) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance pinner_access_load_refStore (l : Loc) (v : runtime.pinner) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.pinner go!"refStore" l) v.refStore' dq)
-      (typedPointsto (structFieldRef runtime.pinner go!"refStore" l) v.refStore' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance pinner_access_store_refStore (l : Loc) (v : runtime.pinner) (refStore' : (GoArray Loc 5)) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.pinner go!"refStore" l) v.refStore' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.pinner go!"refStore" l) refStore' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with refStore' := refStore' } : runtime.pinner) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-end def_
-end pinner
-
-namespace pinState
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : runtime.Assumptions]
-
-noncomputable instance pinState_typed_pointsto :
-    TypedPointsto (GF := GF) runtime.pinState where
-  typedPointstoDef l v dq := iprop(
-    "bytep" ∷ typedPointsto (structFieldRef runtime.pinState go!"bytep" l) v.bytep' dq ∗
-    "byteVal" ∷ typedPointsto (structFieldRef runtime.pinState go!"byteVal" l) v.byteVal' dq ∗
-    "mask" ∷ typedPointsto (structFieldRef runtime.pinState go!"mask" l) v.mask' dq ∗
-    "_" ∷ True)
-  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
-  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
-  typedPointsto_agree := by solve_typed_pointsto_agree
-
-noncomputable instance pinState_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) runtime.pinState runtime.pinState.underlying := by
-  solve_into_val_typed_struct
-
-noncomputable instance pinState_access_load_bytep (l : Loc) (v : runtime.pinState) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.pinState go!"bytep" l) v.bytep' dq)
-      (typedPointsto (structFieldRef runtime.pinState go!"bytep" l) v.bytep' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance pinState_access_store_bytep (l : Loc) (v : runtime.pinState) (bytep' : Loc) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.pinState go!"bytep" l) v.bytep' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.pinState go!"bytep" l) bytep' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with bytep' := bytep' } : runtime.pinState) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance pinState_access_load_byteVal (l : Loc) (v : runtime.pinState) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.pinState go!"byteVal" l) v.byteVal' dq)
-      (typedPointsto (structFieldRef runtime.pinState go!"byteVal" l) v.byteVal' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance pinState_access_store_byteVal (l : Loc) (v : runtime.pinState) (byteVal' : w8) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.pinState go!"byteVal" l) v.byteVal' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.pinState go!"byteVal" l) byteVal' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with byteVal' := byteVal' } : runtime.pinState) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance pinState_access_load_mask (l : Loc) (v : runtime.pinState) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.pinState go!"mask" l) v.mask' dq)
-      (typedPointsto (structFieldRef runtime.pinState go!"mask" l) v.mask' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance pinState_access_store_mask (l : Loc) (v : runtime.pinState) (mask' : w8) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.pinState go!"mask" l) v.mask' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.pinState go!"mask" l) mask' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with mask' := mask' } : runtime.pinState) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-end def_
-end pinState
-
-namespace ptabEntry
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : runtime.Assumptions]
-
-noncomputable instance ptabEntry_typed_pointsto :
-    TypedPointsto (GF := GF) runtime.ptabEntry :=
-  sorry -- axiomatized type
-
-noncomputable instance ptabEntry_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) runtime.ptabEntry runtime.ptabEntry.underlying :=
-  sorry -- axiomatized type
-
-end def_
-end ptabEntry
-
-namespace suspendGState
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : runtime.Assumptions]
-
-noncomputable instance suspendGState_typed_pointsto :
-    TypedPointsto (GF := GF) runtime.suspendGState where
-  typedPointstoDef l v dq := iprop(
-    "g" ∷ typedPointsto (structFieldRef runtime.suspendGState go!"g" l) v.g' dq ∗
-    "dead" ∷ typedPointsto (structFieldRef runtime.suspendGState go!"dead" l) v.dead' dq ∗
-    "stopped" ∷ typedPointsto (structFieldRef runtime.suspendGState go!"stopped" l) v.stopped' dq ∗
-    "_" ∷ True)
-  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
-  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
-  typedPointsto_agree := by solve_typed_pointsto_agree
-
-noncomputable instance suspendGState_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) runtime.suspendGState runtime.suspendGState.underlying := by
-  solve_into_val_typed_struct
-
-noncomputable instance suspendGState_access_load_g (l : Loc) (v : runtime.suspendGState) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.suspendGState go!"g" l) v.g' dq)
-      (typedPointsto (structFieldRef runtime.suspendGState go!"g" l) v.g' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance suspendGState_access_store_g (l : Loc) (v : runtime.suspendGState) (g' : Loc) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.suspendGState go!"g" l) v.g' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.suspendGState go!"g" l) g' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with g' := g' } : runtime.suspendGState) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance suspendGState_access_load_dead (l : Loc) (v : runtime.suspendGState) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.suspendGState go!"dead" l) v.dead' dq)
-      (typedPointsto (structFieldRef runtime.suspendGState go!"dead" l) v.dead' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance suspendGState_access_store_dead (l : Loc) (v : runtime.suspendGState) (dead' : Bool) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.suspendGState go!"dead" l) v.dead' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.suspendGState go!"dead" l) dead' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with dead' := dead' } : runtime.suspendGState) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance suspendGState_access_load_stopped (l : Loc) (v : runtime.suspendGState) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.suspendGState go!"stopped" l) v.stopped' dq)
-      (typedPointsto (structFieldRef runtime.suspendGState go!"stopped" l) v.stopped' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance suspendGState_access_store_stopped (l : Loc) (v : runtime.suspendGState) (stopped' : Bool) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.suspendGState go!"stopped" l) v.stopped' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.suspendGState go!"stopped" l) stopped' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with stopped' := stopped' } : runtime.suspendGState) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-end def_
-end suspendGState
 
 namespace xRegs
 section def_
@@ -1741,12 +1438,50 @@ variable [sem : go.Semantics]
 variable [package_sem' : runtime.Assumptions]
 
 noncomputable instance iface_typed_pointsto :
-    TypedPointsto (GF := GF) runtime.iface :=
-  sorry -- axiomatized type
+    TypedPointsto (GF := GF) runtime.iface where
+  typedPointstoDef l v dq := iprop(
+    "tab" ∷ typedPointsto (structFieldRef runtime.iface go!"tab" l) v.tab' dq ∗
+    "data" ∷ typedPointsto (structFieldRef runtime.iface go!"data" l) v.data' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
 
 noncomputable instance iface_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) runtime.iface runtime.iface.underlying :=
-  sorry -- axiomatized type
+    IntoValTypedUnderlying (GF := GF) runtime.iface runtime.iface.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance iface_access_load_tab (l : Loc) (v : runtime.iface) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.iface go!"tab" l) v.tab' dq)
+      (typedPointsto (structFieldRef runtime.iface go!"tab" l) v.tab' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance iface_access_store_tab (l : Loc) (v : runtime.iface) (tab' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.iface go!"tab" l) v.tab' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.iface go!"tab" l) tab' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with tab' := tab' } : runtime.iface) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance iface_access_load_data (l : Loc) (v : runtime.iface) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.iface go!"data" l) v.data' dq)
+      (typedPointsto (structFieldRef runtime.iface go!"data" l) v.data' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance iface_access_store_data (l : Loc) (v : runtime.iface) (data' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.iface go!"data" l) v.data' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.iface go!"data" l) data' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with data' := data' } : runtime.iface) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
 
 end def_
 end iface
@@ -1760,12 +1495,50 @@ variable [sem : go.Semantics]
 variable [package_sem' : runtime.Assumptions]
 
 noncomputable instance eface_typed_pointsto :
-    TypedPointsto (GF := GF) runtime.eface :=
-  sorry -- axiomatized type
+    TypedPointsto (GF := GF) runtime.eface where
+  typedPointstoDef l v dq := iprop(
+    "_type" ∷ typedPointsto (structFieldRef runtime.eface go!"_type" l) v._type' dq ∗
+    "data" ∷ typedPointsto (structFieldRef runtime.eface go!"data" l) v.data' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
 
 noncomputable instance eface_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) runtime.eface runtime.eface.underlying :=
-  sorry -- axiomatized type
+    IntoValTypedUnderlying (GF := GF) runtime.eface runtime.eface.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance eface_access_load__type (l : Loc) (v : runtime.eface) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.eface go!"_type" l) v._type' dq)
+      (typedPointsto (structFieldRef runtime.eface go!"_type" l) v._type' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance eface_access_store__type (l : Loc) (v : runtime.eface) (_type' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.eface go!"_type" l) v._type' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.eface go!"_type" l) _type' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with _type' := _type' } : runtime.eface) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance eface_access_load_data (l : Loc) (v : runtime.eface) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.eface go!"data" l) v.data' dq)
+      (typedPointsto (structFieldRef runtime.eface go!"data" l) v.data' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance eface_access_store_data (l : Loc) (v : runtime.eface) (data' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.eface go!"data" l) v.data' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.eface go!"data" l) data' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with data' := data' } : runtime.eface) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
 
 end def_
 end eface
@@ -2688,6 +2461,211 @@ noncomputable instance _panic_access_store_gopanicFP (l : Loc) (v : runtime._pan
 
 end def_
 end _panic
+
+namespace savedOpenDeferState
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : runtime.Assumptions]
+
+noncomputable instance savedOpenDeferState_typed_pointsto :
+    TypedPointsto (GF := GF) runtime.savedOpenDeferState where
+  typedPointstoDef l v dq := iprop(
+    "retpc" ∷ typedPointsto (structFieldRef runtime.savedOpenDeferState go!"retpc" l) v.retpc' dq ∗
+    "deferBitsOffset" ∷ typedPointsto (structFieldRef runtime.savedOpenDeferState go!"deferBitsOffset" l) v.deferBitsOffset' dq ∗
+    "slotsOffset" ∷ typedPointsto (structFieldRef runtime.savedOpenDeferState go!"slotsOffset" l) v.slotsOffset' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance savedOpenDeferState_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) runtime.savedOpenDeferState runtime.savedOpenDeferState.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance savedOpenDeferState_access_load_retpc (l : Loc) (v : runtime.savedOpenDeferState) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"retpc" l) v.retpc' dq)
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"retpc" l) v.retpc' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance savedOpenDeferState_access_store_retpc (l : Loc) (v : runtime.savedOpenDeferState) (retpc' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"retpc" l) v.retpc' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"retpc" l) retpc' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with retpc' := retpc' } : runtime.savedOpenDeferState) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance savedOpenDeferState_access_load_deferBitsOffset (l : Loc) (v : runtime.savedOpenDeferState) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"deferBitsOffset" l) v.deferBitsOffset' dq)
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"deferBitsOffset" l) v.deferBitsOffset' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance savedOpenDeferState_access_store_deferBitsOffset (l : Loc) (v : runtime.savedOpenDeferState) (deferBitsOffset' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"deferBitsOffset" l) v.deferBitsOffset' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"deferBitsOffset" l) deferBitsOffset' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with deferBitsOffset' := deferBitsOffset' } : runtime.savedOpenDeferState) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance savedOpenDeferState_access_load_slotsOffset (l : Loc) (v : runtime.savedOpenDeferState) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"slotsOffset" l) v.slotsOffset' dq)
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"slotsOffset" l) v.slotsOffset' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance savedOpenDeferState_access_store_slotsOffset (l : Loc) (v : runtime.savedOpenDeferState) (slotsOffset' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"slotsOffset" l) v.slotsOffset' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.savedOpenDeferState go!"slotsOffset" l) slotsOffset' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with slotsOffset' := slotsOffset' } : runtime.savedOpenDeferState) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end savedOpenDeferState
+
+namespace ancestorInfo
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : runtime.Assumptions]
+
+noncomputable instance ancestorInfo_typed_pointsto :
+    TypedPointsto (GF := GF) runtime.ancestorInfo where
+  typedPointstoDef l v dq := iprop(
+    "pcs" ∷ typedPointsto (structFieldRef runtime.ancestorInfo go!"pcs" l) v.pcs' dq ∗
+    "goid" ∷ typedPointsto (structFieldRef runtime.ancestorInfo go!"goid" l) v.goid' dq ∗
+    "gopc" ∷ typedPointsto (structFieldRef runtime.ancestorInfo go!"gopc" l) v.gopc' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance ancestorInfo_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) runtime.ancestorInfo runtime.ancestorInfo.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance ancestorInfo_access_load_pcs (l : Loc) (v : runtime.ancestorInfo) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"pcs" l) v.pcs' dq)
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"pcs" l) v.pcs' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance ancestorInfo_access_store_pcs (l : Loc) (v : runtime.ancestorInfo) (pcs' : GoSlice) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"pcs" l) v.pcs' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"pcs" l) pcs' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with pcs' := pcs' } : runtime.ancestorInfo) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance ancestorInfo_access_load_goid (l : Loc) (v : runtime.ancestorInfo) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"goid" l) v.goid' dq)
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"goid" l) v.goid' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance ancestorInfo_access_store_goid (l : Loc) (v : runtime.ancestorInfo) (goid' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"goid" l) v.goid' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"goid" l) goid' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with goid' := goid' } : runtime.ancestorInfo) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance ancestorInfo_access_load_gopc (l : Loc) (v : runtime.ancestorInfo) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"gopc" l) v.gopc' dq)
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"gopc" l) v.gopc' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance ancestorInfo_access_store_gopc (l : Loc) (v : runtime.ancestorInfo) (gopc' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"gopc" l) v.gopc' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.ancestorInfo go!"gopc" l) gopc' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with gopc' := gopc' } : runtime.ancestorInfo) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end ancestorInfo
+
+namespace scase
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : runtime.Assumptions]
+
+noncomputable instance scase_typed_pointsto :
+    TypedPointsto (GF := GF) runtime.scase where
+  typedPointstoDef l v dq := iprop(
+    "c" ∷ typedPointsto (structFieldRef runtime.scase go!"c" l) v.c' dq ∗
+    "elem" ∷ typedPointsto (structFieldRef runtime.scase go!"elem" l) v.elem' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance scase_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) runtime.scase runtime.scase.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance scase_access_load_c (l : Loc) (v : runtime.scase) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.scase go!"c" l) v.c' dq)
+      (typedPointsto (structFieldRef runtime.scase go!"c" l) v.c' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance scase_access_store_c (l : Loc) (v : runtime.scase) (c' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.scase go!"c" l) v.c' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.scase go!"c" l) c' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with c' := c' } : runtime.scase) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance scase_access_load_elem (l : Loc) (v : runtime.scase) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.scase go!"elem" l) v.elem' dq)
+      (typedPointsto (structFieldRef runtime.scase go!"elem" l) v.elem' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance scase_access_store_elem (l : Loc) (v : runtime.scase) (elem' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.scase go!"elem" l) v.elem' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.scase go!"elem" l) elem' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with elem' := elem' } : runtime.scase) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end scase
 
 end runtime
 end

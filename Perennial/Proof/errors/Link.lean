@@ -8,11 +8,14 @@ module
 public import Perennial.Proof.errors.As
 public import Perennial.Proof.errors.AsType
 public import Perennial.Proof.errors.Is
+public import Perennial.Proof.errors.Join
 public import Perennial.Proof.errors.New
 public import Perennial.Proof.errors.Unwrap
 public import Perennial.Proof.errors.asType_
+public import Perennial.Proof.errors.as_
 public import Perennial.Proof.errors.initialize
 public import Perennial.Proof.errors.is_
+public import Perennial.Proof.internal.reflectlite.Link
 
 @[expose] public section
 
@@ -27,8 +30,11 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : errors.Assumptions]
 
-theorem errors.wp_As : errors.As.spec (GF := GF) (hG := hG) :=
-  errors.As.wp_proof
+theorem errors.wp_as [HasExt reflectExt] : errors.«as».spec (GF := GF) (hG := hG) :=
+  errors.«as».wp_proof internal.reflectlite.wp_TypeOf internal.reflectlite.rtype.wp_AssignableTo internal.reflectlite.wp_ValueOf internal.reflectlite.Value.wp_Elem internal.reflectlite.Value.wp_Set
+
+theorem errors.wp_As [HasExt reflectExt] : errors.As.spec (GF := GF) (hG := hG) :=
+  errors.As.wp_proof internal.reflectlite.wp_ValueOf internal.reflectlite.Value.wp_Type internal.reflectlite.Value.wp_IsNil internal.reflectlite.rtype.wp_Kind internal.reflectlite.rtype.wp_Elem internal.reflectlite.rtype.wp_Implements errors.wp_as
 
 theorem errors.wp_asType : errors.asType.spec (GF := GF) (hG := hG) :=
   errors.asType.wp_proof
@@ -42,14 +48,17 @@ theorem errors.wp_is : errors.is.spec (GF := GF) (hG := hG) :=
 theorem errors.wp_Is : errors.Is.spec (GF := GF) (hG := hG) :=
   errors.Is.wp_proof errors.wp_is
 
+theorem errors.wp_Join : errors.Join.spec (GF := GF) (hG := hG) :=
+  errors.Join.wp_proof
+
 theorem errors.wp_New : errors.New.spec (GF := GF) (hG := hG) :=
   errors.New.wp_proof
 
 theorem errors.wp_Unwrap : errors.Unwrap.spec (GF := GF) (hG := hG) :=
   errors.Unwrap.wp_proof
 
-theorem errors.wp_initialize' : errors.initialize'.spec (GF := GF) (hG := hG) :=
-  errors.initialize'.wp_proof errors.wp_New
+theorem errors.wp_initialize' [HasExt reflectExt] : errors.initialize'.spec (GF := GF) (hG := hG) :=
+  errors.initialize'.wp_proof internal.reflectlite.wp_initialize' internal.reflectlite.wp_TypeOf internal.reflectlite.rtype.wp_Elem
 
 end link
 

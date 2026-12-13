@@ -10,7 +10,6 @@ public import Perennial.Algebra.BigOp.BigSepS
 public import Perennial.Algebra.NaHeap
 public import Perennial.Code.github_com.goose_lang.primitive
 public import Perennial.Code.github_com.mit_pdos.perennial.goose.model.channel
-public import Perennial.Code.github_com.mit_pdos.perennial.goose.model.pool
 public import Perennial.Code.github_com.mit_pdos.perennial.goose.model.strings
 public import Perennial.GeneratedProof.github_com.goose_lang.primitive
 public import Perennial.GeneratedProof.github_com.mit_pdos.perennial.goose.model.channel
@@ -33,8 +32,9 @@ public import Perennial.Golang.Defn.Assume
 public import Perennial.Golang.Defn.Chan
 public import Perennial.Golang.Defn.Defer
 public import Perennial.Golang.Defn.Exception
+public import Perennial.Golang.Defn.Float
 public import Perennial.Golang.Defn.Interface
-public import Perennial.Golang.Defn.Lock
+public import Perennial.Golang.Defn.LayoutModelled
 public import Perennial.Golang.Defn.Loop
 public import Perennial.Golang.Defn.Map
 public import Perennial.Golang.Defn.MethodSet
@@ -46,6 +46,7 @@ public import Perennial.Golang.Defn.PreLang
 public import Perennial.Golang.Defn.Predeclared
 public import Perennial.Golang.Defn.Slice
 public import Perennial.Golang.Defn.String
+public import Perennial.Golang.Defn.Unsafe
 public import Perennial.Golang.Theory
 public import Perennial.Golang.Theory.Array
 public import Perennial.Golang.Theory.ArrayLit
@@ -56,6 +57,7 @@ public import Perennial.Golang.Theory.Chan.AuSpec.ChanInit
 public import Perennial.Golang.Theory.Defer
 public import Perennial.Golang.Theory.Display
 public import Perennial.Golang.Theory.Exception
+public import Perennial.Golang.Theory.Float
 public import Perennial.Golang.Theory.IfJoin
 public import Perennial.Golang.Theory.IrisTactics
 public import Perennial.Golang.Theory.Join
@@ -68,6 +70,7 @@ public import Perennial.Golang.Theory.PostLifting
 public import Perennial.Golang.Theory.Pre
 public import Perennial.Golang.Theory.Predeclared
 public import Perennial.Golang.Theory.ProofMode
+public import Perennial.Golang.Theory.Reflect
 public import Perennial.Golang.Theory.SimpAttr
 public import Perennial.Golang.Theory.Slice
 public import Perennial.Golang.Theory.String
@@ -87,11 +90,14 @@ public import Perennial.GooseLang.Ext.Grove.Impl
 public import Perennial.GooseLang.Ext.Grove.Specs
 public import Perennial.GooseLang.Ext.Net.Impl
 public import Perennial.GooseLang.Ext.Net.Specs
+public import Perennial.GooseLang.Ext.Reflect.Impl
+public import Perennial.GooseLang.Ext.Reflect.Specs
 public import Perennial.GooseLang.IPersist
 public import Perennial.GooseLang.Lang
 public import Perennial.GooseLang.Lifting
 public import Perennial.GooseLang.LiftingBytes
 public import Perennial.GooseLang.Locations
+public import Perennial.GooseLang.NotCrashed
 public import Perennial.GooseLang.Notation
 public import Perennial.GooseLang.Receipts
 public import Perennial.GooseLang.Threads

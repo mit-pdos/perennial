@@ -19,7 +19,7 @@ public import Perennial.Std.Qextra
 noncomputable section
 
 namespace Perennial
-open Iris BI OFE CMRA ProofMode HeapView
+open Iris BI OFE ORA ProofMode HeapView
 open Iris.Std (PartialMap LawfulPartialMap)
 open scoped Iris.Std.PartialMap
 

@@ -13,7 +13,7 @@ public import Perennial.Proof.ProofPrelude
 noncomputable section
 
 namespace Perennial
-open Iris BI OFE CMRA ProofMode Auth
+open Iris BI OFE ORA ProofMode Auth
 
 section proof
 variable {GF : BundledGFunctors} [AllG GF]
@@ -36,7 +36,7 @@ theorem ownToks_unseal : @ownToks GF _ = @ownToksDef GF _ := by
 local macro "unseal" : tactic => `(tactic|
   simp only [ownTokAuth, ownTokAuthDfrac_unseal, ownTokAuthDfracDef, ownToks_unseal, ownToksDef])
 
-private theorem nat_op (a b : Nat) : CMRA.op a b = a + b := rfl
+private theorem nat_op (a b : Nat) : ORA.op a b = a + b := rfl
 private theorem nat_inc (a b : Nat) : a ≼ b ↔ a ≤ b :=
   ⟨fun ⟨c, h⟩ => by rw [h, nat_op]; omega, fun h => ⟨b - a, by rw [nat_op]; omega⟩⟩
 private theorem nat_local_update {x y x' y' : Nat} (h : x + y' = x' + y) :
@@ -94,7 +94,7 @@ theorem ownTokAuth_alloc : ⊢ |==> ∃ γ, ownTokAuth (GF := GF) γ 0 := by
 theorem ownTokAuth_add (m : Nat) (γ : GName) (n : Nat) :
     ownTokAuth (GF := GF) γ n ⊢ |==> (ownTokAuth γ (n + m) ∗ ownToks γ m) := by
   unseal
-  have hup : (n, (UCMRA.unit : Nat)) ~l~> (n + m, m) := nat_local_update (by show n + m = n + m + 0; omega)
+  have hup : (n, (UORA.unit : Nat)) ~l~> (n + m, m) := nat_local_update (by show n + m = n + m + 0; omega)
   exact (own_update γ _ ((● (n + m) : Auth Nat) • ◯ m) (auth_update_alloc hup)).trans
     (BIUpdate.mono (own_op γ (● (n + m) : Auth Nat) (◯ m)).1)
 
@@ -103,7 +103,7 @@ theorem ownTokAuth_sub (m : Nat) (γ : GName) (n : Nat) :
   iintro H1 H2
   icombine H1 H2 gives %H
   unseal
-  have hup : (n, m) ~l~> (n - m, (UCMRA.unit : Nat)) := nat_local_update (by show n + 0 = n - m + m; omega)
+  have hup : (n, m) ~l~> (n - m, (UORA.unit : Nat)) := nat_local_update (by show n + 0 = n - m + m; omega)
   iapply own_update_2 γ _ _ _ (auth_update_dealloc hup) $$ H1 H2
 
 theorem ownTokAuth_S (γ : GName) (n : Nat) :

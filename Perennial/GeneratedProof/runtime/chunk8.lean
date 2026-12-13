@@ -3,6 +3,7 @@ module
 
 public import Perennial.Proof.ProofPrelude
 public import Perennial.ManualProof.runtime
+public import Perennial.GeneratedProof.internal.gomodel
 public import Perennial.GeneratedProof.internal.runtime.atomic
 public import Perennial.GeneratedProof.internal.runtime.sys
 public import Perennial.Golang.Theory
@@ -22,182 +23,6 @@ namespace Perennial
 open Iris Iris.BI
 noncomputable section
 namespace runtime
-
-namespace scavengeIndex
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : runtime.Assumptions]
-
-noncomputable instance scavengeIndex_typed_pointsto :
-    TypedPointsto (GF := GF) runtime.scavengeIndex where
-  typedPointstoDef l v dq := iprop(
-    "chunks" ∷ typedPointsto (structFieldRef runtime.scavengeIndex go!"chunks" l) v.chunks' dq ∗
-    "min" ∷ typedPointsto (structFieldRef runtime.scavengeIndex go!"min" l) v.min' dq ∗
-    "max" ∷ typedPointsto (structFieldRef runtime.scavengeIndex go!"max" l) v.max' dq ∗
-    "minHeapIdx" ∷ typedPointsto (structFieldRef runtime.scavengeIndex go!"minHeapIdx" l) v.minHeapIdx' dq ∗
-    "searchAddrBg" ∷ typedPointsto (structFieldRef runtime.scavengeIndex go!"searchAddrBg" l) v.searchAddrBg' dq ∗
-    "searchAddrForce" ∷ typedPointsto (structFieldRef runtime.scavengeIndex go!"searchAddrForce" l) v.searchAddrForce' dq ∗
-    "freeHWM" ∷ typedPointsto (structFieldRef runtime.scavengeIndex go!"freeHWM" l) v.freeHWM' dq ∗
-    "gen" ∷ typedPointsto (structFieldRef runtime.scavengeIndex go!"gen" l) v.gen' dq ∗
-    "test" ∷ typedPointsto (structFieldRef runtime.scavengeIndex go!"test" l) v.test' dq ∗
-    "_" ∷ True)
-  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
-  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
-  typedPointsto_agree := by solve_typed_pointsto_agree
-
-noncomputable instance scavengeIndex_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) runtime.scavengeIndex runtime.scavengeIndex.underlying := by
-  solve_into_val_typed_struct
-
-noncomputable instance scavengeIndex_access_load_chunks (l : Loc) (v : runtime.scavengeIndex) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"chunks" l) v.chunks' dq)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"chunks" l) v.chunks' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_store_chunks (l : Loc) (v : runtime.scavengeIndex) (chunks' : GoSlice) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"chunks" l) v.chunks' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"chunks" l) chunks' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with chunks' := chunks' } : runtime.scavengeIndex) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_load_min (l : Loc) (v : runtime.scavengeIndex) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"min" l) v.min' dq)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"min" l) v.min' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_store_min (l : Loc) (v : runtime.scavengeIndex) (min' : _root_.Perennial.internal.runtime.atomic.Uintptr) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"min" l) v.min' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"min" l) min' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with min' := min' } : runtime.scavengeIndex) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_load_max (l : Loc) (v : runtime.scavengeIndex) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"max" l) v.max' dq)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"max" l) v.max' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_store_max (l : Loc) (v : runtime.scavengeIndex) (max' : _root_.Perennial.internal.runtime.atomic.Uintptr) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"max" l) v.max' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"max" l) max' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with max' := max' } : runtime.scavengeIndex) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_load_minHeapIdx (l : Loc) (v : runtime.scavengeIndex) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"minHeapIdx" l) v.minHeapIdx' dq)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"minHeapIdx" l) v.minHeapIdx' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_store_minHeapIdx (l : Loc) (v : runtime.scavengeIndex) (minHeapIdx' : _root_.Perennial.internal.runtime.atomic.Uintptr) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"minHeapIdx" l) v.minHeapIdx' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"minHeapIdx" l) minHeapIdx' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with minHeapIdx' := minHeapIdx' } : runtime.scavengeIndex) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_load_searchAddrBg (l : Loc) (v : runtime.scavengeIndex) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"searchAddrBg" l) v.searchAddrBg' dq)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"searchAddrBg" l) v.searchAddrBg' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_store_searchAddrBg (l : Loc) (v : runtime.scavengeIndex) (searchAddrBg' : _root_.Perennial.runtime.atomicOffAddr) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"searchAddrBg" l) v.searchAddrBg' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"searchAddrBg" l) searchAddrBg' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with searchAddrBg' := searchAddrBg' } : runtime.scavengeIndex) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_load_searchAddrForce (l : Loc) (v : runtime.scavengeIndex) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"searchAddrForce" l) v.searchAddrForce' dq)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"searchAddrForce" l) v.searchAddrForce' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_store_searchAddrForce (l : Loc) (v : runtime.scavengeIndex) (searchAddrForce' : _root_.Perennial.runtime.atomicOffAddr) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"searchAddrForce" l) v.searchAddrForce' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"searchAddrForce" l) searchAddrForce' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with searchAddrForce' := searchAddrForce' } : runtime.scavengeIndex) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_load_freeHWM (l : Loc) (v : runtime.scavengeIndex) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"freeHWM" l) v.freeHWM' dq)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"freeHWM" l) v.freeHWM' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_store_freeHWM (l : Loc) (v : runtime.scavengeIndex) (freeHWM' : _root_.Perennial.runtime.offAddr) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"freeHWM" l) v.freeHWM' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"freeHWM" l) freeHWM' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with freeHWM' := freeHWM' } : runtime.scavengeIndex) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_load_gen (l : Loc) (v : runtime.scavengeIndex) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"gen" l) v.gen' dq)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"gen" l) v.gen' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_store_gen (l : Loc) (v : runtime.scavengeIndex) (gen' : w32) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"gen" l) v.gen' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"gen" l) gen' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with gen' := gen' } : runtime.scavengeIndex) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_load_test (l : Loc) (v : runtime.scavengeIndex) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"test" l) v.test' dq)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"test" l) v.test' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance scavengeIndex_access_store_test (l : Loc) (v : runtime.scavengeIndex) (test' : Bool) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"test" l) v.test' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.scavengeIndex go!"test" l) test' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with test' := test' } : runtime.scavengeIndex) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-end def_
-end scavengeIndex
 
 namespace scavChunkData
 section def_
@@ -279,7 +104,7 @@ noncomputable instance scavChunkData_access_load_scavChunkFlags (l : Loc) (v : r
  by
   solve_pointsto_access_struct
 
-noncomputable instance scavChunkData_access_store_scavChunkFlags (l : Loc) (v : runtime.scavChunkData) (scavChunkFlags' : _root_.Perennial.runtime.scavChunkFlags) :
+noncomputable instance scavChunkData_access_store_scavChunkFlags (l : Loc) (v : runtime.scavChunkData) (scavChunkFlags' : runtime.scavChunkFlags) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.scavChunkData go!"scavChunkFlags" l) v.scavChunkFlags' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.scavChunkData go!"scavChunkFlags" l) scavChunkFlags' (DFrac.own 1))
@@ -320,7 +145,7 @@ noncomputable instance workbufhdr_access_load_node (l : Loc) (v : runtime.workbu
  by
   solve_pointsto_access_struct
 
-noncomputable instance workbufhdr_access_store_node (l : Loc) (v : runtime.workbufhdr) (node' : _root_.Perennial.runtime.lfnode) :
+noncomputable instance workbufhdr_access_store_node (l : Loc) (v : runtime.workbufhdr) (node' : runtime.lfnode) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.workbufhdr go!"node" l) v.node' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.workbufhdr go!"node" l) node' (DFrac.own 1))
@@ -384,7 +209,7 @@ noncomputable instance stackScanState_access_load_stack (l : Loc) (v : runtime.s
  by
   solve_pointsto_access_struct
 
-noncomputable instance stackScanState_access_store_stack (l : Loc) (v : runtime.stackScanState) (stack' : _root_.Perennial.runtime.stack) :
+noncomputable instance stackScanState_access_store_stack (l : Loc) (v : runtime.stackScanState) (stack' : runtime.stack) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.stackScanState go!"stack" l) v.stack' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.stackScanState go!"stack" l) stack' (DFrac.own 1))
@@ -523,6 +348,188 @@ noncomputable instance stackScanState_access_store_root (l : Loc) (v : runtime.s
 end def_
 end stackScanState
 
+namespace addrRange
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : runtime.Assumptions]
+
+noncomputable instance addrRange_typed_pointsto :
+    TypedPointsto (GF := GF) runtime.addrRange where
+  typedPointstoDef l v dq := iprop(
+    "base" ∷ typedPointsto (structFieldRef runtime.addrRange go!"base" l) v.base' dq ∗
+    "limit" ∷ typedPointsto (structFieldRef runtime.addrRange go!"limit" l) v.limit' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance addrRange_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) runtime.addrRange runtime.addrRange.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance addrRange_access_load_base (l : Loc) (v : runtime.addrRange) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.addrRange go!"base" l) v.base' dq)
+      (typedPointsto (structFieldRef runtime.addrRange go!"base" l) v.base' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance addrRange_access_store_base (l : Loc) (v : runtime.addrRange) (base' : runtime.offAddr) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.addrRange go!"base" l) v.base' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.addrRange go!"base" l) base' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with base' := base' } : runtime.addrRange) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance addrRange_access_load_limit (l : Loc) (v : runtime.addrRange) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.addrRange go!"limit" l) v.limit' dq)
+      (typedPointsto (structFieldRef runtime.addrRange go!"limit" l) v.limit' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance addrRange_access_store_limit (l : Loc) (v : runtime.addrRange) (limit' : runtime.offAddr) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.addrRange go!"limit" l) v.limit' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.addrRange go!"limit" l) limit' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with limit' := limit' } : runtime.addrRange) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end addrRange
+
+namespace specialfinalizer
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : runtime.Assumptions]
+
+noncomputable instance specialfinalizer_typed_pointsto :
+    TypedPointsto (GF := GF) runtime.specialfinalizer where
+  typedPointstoDef l v dq := iprop(
+    "«_#0»" ∷ typedPointsto (structFieldRef runtime.specialfinalizer go!"_#0" l) v.«_#0'» dq ∗
+    "special" ∷ typedPointsto (structFieldRef runtime.specialfinalizer go!"special" l) v.special' dq ∗
+    "fn" ∷ typedPointsto (structFieldRef runtime.specialfinalizer go!"fn" l) v.fn' dq ∗
+    "nret" ∷ typedPointsto (structFieldRef runtime.specialfinalizer go!"nret" l) v.nret' dq ∗
+    "fint" ∷ typedPointsto (structFieldRef runtime.specialfinalizer go!"fint" l) v.fint' dq ∗
+    "ot" ∷ typedPointsto (structFieldRef runtime.specialfinalizer go!"ot" l) v.ot' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance specialfinalizer_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) runtime.specialfinalizer runtime.specialfinalizer.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance «specialfinalizer_access_load__#0» (l : Loc) (v : runtime.specialfinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"_#0" l) v.«_#0'» dq)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"_#0" l) v.«_#0'» dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance «specialfinalizer_access_store__#0» (l : Loc) (v : runtime.specialfinalizer) («_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"_#0" l) v.«_#0'» (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"_#0" l) «_#0'» (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with «_#0'» := «_#0'» } : runtime.specialfinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialfinalizer_access_load_special (l : Loc) (v : runtime.specialfinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"special" l) v.special' dq)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"special" l) v.special' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialfinalizer_access_store_special (l : Loc) (v : runtime.specialfinalizer) (special' : runtime.special) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"special" l) v.special' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"special" l) special' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with special' := special' } : runtime.specialfinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialfinalizer_access_load_fn (l : Loc) (v : runtime.specialfinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"fn" l) v.fn' dq)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"fn" l) v.fn' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialfinalizer_access_store_fn (l : Loc) (v : runtime.specialfinalizer) (fn' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"fn" l) v.fn' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"fn" l) fn' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with fn' := fn' } : runtime.specialfinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialfinalizer_access_load_nret (l : Loc) (v : runtime.specialfinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"nret" l) v.nret' dq)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"nret" l) v.nret' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialfinalizer_access_store_nret (l : Loc) (v : runtime.specialfinalizer) (nret' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"nret" l) v.nret' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"nret" l) nret' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with nret' := nret' } : runtime.specialfinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialfinalizer_access_load_fint (l : Loc) (v : runtime.specialfinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"fint" l) v.fint' dq)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"fint" l) v.fint' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialfinalizer_access_store_fint (l : Loc) (v : runtime.specialfinalizer) (fint' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"fint" l) v.fint' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"fint" l) fint' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with fint' := fint' } : runtime.specialfinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialfinalizer_access_load_ot (l : Loc) (v : runtime.specialfinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"ot" l) v.ot' dq)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"ot" l) v.ot' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialfinalizer_access_store_ot (l : Loc) (v : runtime.specialfinalizer) (ot' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"ot" l) v.ot' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialfinalizer go!"ot" l) ot' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with ot' := ot' } : runtime.specialfinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end specialfinalizer
+
 namespace specialCleanup
 section def_
 
@@ -571,7 +578,7 @@ noncomputable instance specialCleanup_access_load_special (l : Loc) (v : runtime
  by
   solve_pointsto_access_struct
 
-noncomputable instance specialCleanup_access_store_special (l : Loc) (v : runtime.specialCleanup) (special' : _root_.Perennial.runtime.special) :
+noncomputable instance specialCleanup_access_store_special (l : Loc) (v : runtime.specialCleanup) (special' : runtime.special) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.specialCleanup go!"special" l) v.special' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.specialCleanup go!"special" l) special' (DFrac.own 1))
@@ -587,7 +594,7 @@ noncomputable instance specialCleanup_access_load_cleanup (l : Loc) (v : runtime
  by
   solve_pointsto_access_struct
 
-noncomputable instance specialCleanup_access_store_cleanup (l : Loc) (v : runtime.specialCleanup) (cleanup' : _root_.Perennial.runtime.cleanupFn) :
+noncomputable instance specialCleanup_access_store_cleanup (l : Loc) (v : runtime.specialCleanup) (cleanup' : runtime.cleanupFn) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.specialCleanup go!"cleanup" l) v.cleanup' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.specialCleanup go!"cleanup" l) cleanup' (DFrac.own 1))
@@ -613,6 +620,131 @@ noncomputable instance specialCleanup_access_store_id (l : Loc) (v : runtime.spe
 
 end def_
 end specialCleanup
+
+namespace specialCheckFinalizer
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : runtime.Assumptions]
+
+noncomputable instance specialCheckFinalizer_typed_pointsto :
+    TypedPointsto (GF := GF) runtime.specialCheckFinalizer where
+  typedPointstoDef l v dq := iprop(
+    "«_#0»" ∷ typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"_#0" l) v.«_#0'» dq ∗
+    "special" ∷ typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"special" l) v.special' dq ∗
+    "cleanupID" ∷ typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"cleanupID" l) v.cleanupID' dq ∗
+    "createPC" ∷ typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"createPC" l) v.createPC' dq ∗
+    "funcPC" ∷ typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"funcPC" l) v.funcPC' dq ∗
+    "ptrType" ∷ typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"ptrType" l) v.ptrType' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance specialCheckFinalizer_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) runtime.specialCheckFinalizer runtime.specialCheckFinalizer.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance «specialCheckFinalizer_access_load__#0» (l : Loc) (v : runtime.specialCheckFinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"_#0" l) v.«_#0'» dq)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"_#0" l) v.«_#0'» dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance «specialCheckFinalizer_access_store__#0» (l : Loc) (v : runtime.specialCheckFinalizer) («_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"_#0" l) v.«_#0'» (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"_#0" l) «_#0'» (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with «_#0'» := «_#0'» } : runtime.specialCheckFinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialCheckFinalizer_access_load_special (l : Loc) (v : runtime.specialCheckFinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"special" l) v.special' dq)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"special" l) v.special' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialCheckFinalizer_access_store_special (l : Loc) (v : runtime.specialCheckFinalizer) (special' : runtime.special) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"special" l) v.special' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"special" l) special' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with special' := special' } : runtime.specialCheckFinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialCheckFinalizer_access_load_cleanupID (l : Loc) (v : runtime.specialCheckFinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"cleanupID" l) v.cleanupID' dq)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"cleanupID" l) v.cleanupID' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialCheckFinalizer_access_store_cleanupID (l : Loc) (v : runtime.specialCheckFinalizer) (cleanupID' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"cleanupID" l) v.cleanupID' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"cleanupID" l) cleanupID' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with cleanupID' := cleanupID' } : runtime.specialCheckFinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialCheckFinalizer_access_load_createPC (l : Loc) (v : runtime.specialCheckFinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"createPC" l) v.createPC' dq)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"createPC" l) v.createPC' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialCheckFinalizer_access_store_createPC (l : Loc) (v : runtime.specialCheckFinalizer) (createPC' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"createPC" l) v.createPC' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"createPC" l) createPC' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with createPC' := createPC' } : runtime.specialCheckFinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialCheckFinalizer_access_load_funcPC (l : Loc) (v : runtime.specialCheckFinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"funcPC" l) v.funcPC' dq)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"funcPC" l) v.funcPC' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialCheckFinalizer_access_store_funcPC (l : Loc) (v : runtime.specialCheckFinalizer) (funcPC' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"funcPC" l) v.funcPC' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"funcPC" l) funcPC' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with funcPC' := funcPC' } : runtime.specialCheckFinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialCheckFinalizer_access_load_ptrType (l : Loc) (v : runtime.specialCheckFinalizer) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"ptrType" l) v.ptrType' dq)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"ptrType" l) v.ptrType' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance specialCheckFinalizer_access_store_ptrType (l : Loc) (v : runtime.specialCheckFinalizer) (ptrType' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"ptrType" l) v.ptrType' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.specialCheckFinalizer go!"ptrType" l) ptrType' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with ptrType' := ptrType' } : runtime.specialCheckFinalizer) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end specialCheckFinalizer
 
 namespace specialTinyBlock
 section def_
@@ -660,7 +792,7 @@ noncomputable instance specialTinyBlock_access_load_special (l : Loc) (v : runti
  by
   solve_pointsto_access_struct
 
-noncomputable instance specialTinyBlock_access_store_special (l : Loc) (v : runtime.specialTinyBlock) (special' : _root_.Perennial.runtime.special) :
+noncomputable instance specialTinyBlock_access_store_special (l : Loc) (v : runtime.specialTinyBlock) (special' : runtime.special) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.specialTinyBlock go!"special" l) v.special' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.specialTinyBlock go!"special" l) special' (DFrac.own 1))
@@ -718,7 +850,7 @@ noncomputable instance specialWeakHandle_access_load_special (l : Loc) (v : runt
  by
   solve_pointsto_access_struct
 
-noncomputable instance specialWeakHandle_access_store_special (l : Loc) (v : runtime.specialWeakHandle) (special' : _root_.Perennial.runtime.special) :
+noncomputable instance specialWeakHandle_access_store_special (l : Loc) (v : runtime.specialWeakHandle) (special' : runtime.special) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.specialWeakHandle go!"special" l) v.special' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.specialWeakHandle go!"special" l) special' (DFrac.own 1))
@@ -792,7 +924,7 @@ noncomputable instance specialprofile_access_load_special (l : Loc) (v : runtime
  by
   solve_pointsto_access_struct
 
-noncomputable instance specialprofile_access_store_special (l : Loc) (v : runtime.specialprofile) (special' : _root_.Perennial.runtime.special) :
+noncomputable instance specialprofile_access_store_special (l : Loc) (v : runtime.specialprofile) (special' : runtime.special) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.specialprofile go!"special" l) v.special' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.specialprofile go!"special" l) special' (DFrac.own 1))
@@ -850,7 +982,7 @@ noncomputable instance specialReachable_access_load_special (l : Loc) (v : runti
  by
   solve_pointsto_access_struct
 
-noncomputable instance specialReachable_access_store_special (l : Loc) (v : runtime.specialReachable) (special' : _root_.Perennial.runtime.special) :
+noncomputable instance specialReachable_access_store_special (l : Loc) (v : runtime.specialReachable) (special' : runtime.special) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.specialReachable go!"special" l) v.special' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.specialReachable go!"special" l) special' (DFrac.own 1))
@@ -923,7 +1055,7 @@ noncomputable instance specialPinCounter_access_load_special (l : Loc) (v : runt
  by
   solve_pointsto_access_struct
 
-noncomputable instance specialPinCounter_access_store_special (l : Loc) (v : runtime.specialPinCounter) (special' : _root_.Perennial.runtime.special) :
+noncomputable instance specialPinCounter_access_store_special (l : Loc) (v : runtime.specialPinCounter) (special' : runtime.special) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.specialPinCounter go!"special" l) v.special' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.specialPinCounter go!"special" l) special' (DFrac.own 1))
@@ -997,7 +1129,7 @@ noncomputable instance specialSecret_access_load_special (l : Loc) (v : runtime.
  by
   solve_pointsto_access_struct
 
-noncomputable instance specialSecret_access_store_special (l : Loc) (v : runtime.specialSecret) (special' : _root_.Perennial.runtime.special) :
+noncomputable instance specialSecret_access_store_special (l : Loc) (v : runtime.specialSecret) (special' : runtime.special) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.specialSecret go!"special" l) v.special' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.specialSecret go!"special" l) special' (DFrac.own 1))
@@ -1104,7 +1236,7 @@ noncomputable instance gcBitsArena_access_load_bits (l : Loc) (v : runtime.gcBit
  by
   solve_pointsto_access_struct
 
-noncomputable instance gcBitsArena_access_store_bits (l : Loc) (v : runtime.gcBitsArena) (bits' : (GoArray _root_.Perennial.runtime.gcBits 65520)) :
+noncomputable instance gcBitsArena_access_store_bits (l : Loc) (v : runtime.gcBitsArena) (bits' : (GoArray runtime.gcBits 65520)) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.gcBitsArena go!"bits" l) v.bits' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.gcBitsArena go!"bits" l) bits' (DFrac.own 1))
@@ -1145,7 +1277,7 @@ noncomputable instance pallocData_access_load_pallocBits (l : Loc) (v : runtime.
  by
   solve_pointsto_access_struct
 
-noncomputable instance pallocData_access_store_pallocBits (l : Loc) (v : runtime.pallocData) (pallocBits' : _root_.Perennial.runtime.pallocBits) :
+noncomputable instance pallocData_access_store_pallocBits (l : Loc) (v : runtime.pallocData) (pallocBits' : runtime.pallocBits) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.pallocData go!"pallocBits" l) v.pallocBits' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.pallocData go!"pallocBits" l) pallocBits' (DFrac.own 1))
@@ -1161,7 +1293,7 @@ noncomputable instance pallocData_access_load_scavenged (l : Loc) (v : runtime.p
  by
   solve_pointsto_access_struct
 
-noncomputable instance pallocData_access_store_scavenged (l : Loc) (v : runtime.pallocData) (scavenged' : _root_.Perennial.runtime.pageBits) :
+noncomputable instance pallocData_access_store_scavenged (l : Loc) (v : runtime.pallocData) (scavenged' : runtime.pageBits) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.pallocData go!"scavenged" l) v.scavenged' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.pallocData go!"scavenged" l) scavenged' (DFrac.own 1))
@@ -1255,7 +1387,7 @@ noncomputable instance bucket_access_load_typ (l : Loc) (v : runtime.bucket) (dq
  by
   solve_pointsto_access_struct
 
-noncomputable instance bucket_access_store_typ (l : Loc) (v : runtime.bucket) (typ' : _root_.Perennial.runtime.bucketType) :
+noncomputable instance bucket_access_store_typ (l : Loc) (v : runtime.bucket) (typ' : runtime.bucketType) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.bucket go!"typ" l) v.typ' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.bucket go!"typ" l) typ' (DFrac.own 1))
@@ -1344,7 +1476,7 @@ noncomputable instance memRecord_access_load_active (l : Loc) (v : runtime.memRe
  by
   solve_pointsto_access_struct
 
-noncomputable instance memRecord_access_store_active (l : Loc) (v : runtime.memRecord) (active' : _root_.Perennial.runtime.memRecordCycle) :
+noncomputable instance memRecord_access_store_active (l : Loc) (v : runtime.memRecord) (active' : runtime.memRecordCycle) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.memRecord go!"active" l) v.active' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.memRecord go!"active" l) active' (DFrac.own 1))
@@ -1360,7 +1492,7 @@ noncomputable instance memRecord_access_load_future (l : Loc) (v : runtime.memRe
  by
   solve_pointsto_access_struct
 
-noncomputable instance memRecord_access_store_future (l : Loc) (v : runtime.memRecord) (future' : (GoArray _root_.Perennial.runtime.memRecordCycle 3)) :
+noncomputable instance memRecord_access_store_future (l : Loc) (v : runtime.memRecord) (future' : (GoArray runtime.memRecordCycle 3)) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.memRecord go!"future" l) v.future' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.memRecord go!"future" l) future' (DFrac.own 1))
@@ -1434,7 +1566,7 @@ noncomputable instance BlockProfileRecord_access_load_StackRecord (l : Loc) (v :
  by
   solve_pointsto_access_struct
 
-noncomputable instance BlockProfileRecord_access_store_StackRecord (l : Loc) (v : runtime.BlockProfileRecord) (StackRecord' : _root_.Perennial.runtime.StackRecord) :
+noncomputable instance BlockProfileRecord_access_store_StackRecord (l : Loc) (v : runtime.BlockProfileRecord) (StackRecord' : runtime.StackRecord) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.BlockProfileRecord go!"StackRecord" l) v.StackRecord' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.BlockProfileRecord go!"StackRecord" l) StackRecord' (DFrac.own 1))
@@ -1444,63 +1576,6 @@ noncomputable instance BlockProfileRecord_access_store_StackRecord (l : Loc) (v 
 
 end def_
 end BlockProfileRecord
-
-namespace addrRange
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : runtime.Assumptions]
-
-noncomputable instance addrRange_typed_pointsto :
-    TypedPointsto (GF := GF) runtime.addrRange where
-  typedPointstoDef l v dq := iprop(
-    "base" ∷ typedPointsto (structFieldRef runtime.addrRange go!"base" l) v.base' dq ∗
-    "limit" ∷ typedPointsto (structFieldRef runtime.addrRange go!"limit" l) v.limit' dq ∗
-    "_" ∷ True)
-  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
-  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
-  typedPointsto_agree := by solve_typed_pointsto_agree
-
-noncomputable instance addrRange_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) runtime.addrRange runtime.addrRange.underlying := by
-  solve_into_val_typed_struct
-
-noncomputable instance addrRange_access_load_base (l : Loc) (v : runtime.addrRange) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.addrRange go!"base" l) v.base' dq)
-      (typedPointsto (structFieldRef runtime.addrRange go!"base" l) v.base' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance addrRange_access_store_base (l : Loc) (v : runtime.addrRange) (base' : _root_.Perennial.runtime.offAddr) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.addrRange go!"base" l) v.base' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.addrRange go!"base" l) base' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with base' := base' } : runtime.addrRange) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance addrRange_access_load_limit (l : Loc) (v : runtime.addrRange) (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.addrRange go!"limit" l) v.limit' dq)
-      (typedPointsto (structFieldRef runtime.addrRange go!"limit" l) v.limit' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance addrRange_access_store_limit (l : Loc) (v : runtime.addrRange) (limit' : _root_.Perennial.runtime.offAddr) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef runtime.addrRange go!"limit" l) v.limit' (DFrac.own 1))
-      (typedPointsto (structFieldRef runtime.addrRange go!"limit" l) limit' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with limit' := limit' } : runtime.addrRange) (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-end def_
-end addrRange
 
 namespace spanSetBlockHeader
 section def_
@@ -1532,7 +1607,7 @@ noncomputable instance spanSetBlockHeader_access_load_lfnode (l : Loc) (v : runt
  by
   solve_pointsto_access_struct
 
-noncomputable instance spanSetBlockHeader_access_store_lfnode (l : Loc) (v : runtime.spanSetBlockHeader) (lfnode' : _root_.Perennial.runtime.lfnode) :
+noncomputable instance spanSetBlockHeader_access_store_lfnode (l : Loc) (v : runtime.spanSetBlockHeader) (lfnode' : runtime.lfnode) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.spanSetBlockHeader go!"lfnode" l) v.lfnode' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.spanSetBlockHeader go!"lfnode" l) lfnode' (DFrac.own 1))
@@ -1588,7 +1663,7 @@ noncomputable instance spanSetBlockAlloc_access_load_stack (l : Loc) (v : runtim
  by
   solve_pointsto_access_struct
 
-noncomputable instance spanSetBlockAlloc_access_store_stack (l : Loc) (v : runtime.spanSetBlockAlloc) (stack' : _root_.Perennial.runtime.lfstack) :
+noncomputable instance spanSetBlockAlloc_access_store_stack (l : Loc) (v : runtime.spanSetBlockAlloc) (stack' : runtime.lfstack) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.spanSetBlockAlloc go!"stack" l) v.stack' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.spanSetBlockAlloc go!"stack" l) stack' (DFrac.own 1))
@@ -2212,7 +2287,7 @@ noncomputable instance xRegState_access_load_regs (l : Loc) (v : runtime.xRegSta
  by
   solve_pointsto_access_struct
 
-noncomputable instance xRegState_access_store_regs (l : Loc) (v : runtime.xRegState) (regs' : _root_.Perennial.runtime.xRegs) :
+noncomputable instance xRegState_access_store_regs (l : Loc) (v : runtime.xRegState) (regs' : runtime.xRegs) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.xRegState go!"regs" l) v.regs' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.xRegState go!"regs" l) regs' (DFrac.own 1))
@@ -2253,7 +2328,7 @@ noncomputable instance xRegPerP_access_load_scratch (l : Loc) (v : runtime.xRegP
  by
   solve_pointsto_access_struct
 
-noncomputable instance xRegPerP_access_store_scratch (l : Loc) (v : runtime.xRegPerP) (scratch' : _root_.Perennial.runtime.xRegs) :
+noncomputable instance xRegPerP_access_store_scratch (l : Loc) (v : runtime.xRegPerP) (scratch' : runtime.xRegs) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.xRegPerP go!"scratch" l) v.scratch' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.xRegPerP go!"scratch" l) scratch' (DFrac.own 1))
@@ -2312,7 +2387,7 @@ noncomputable instance worldStop_access_load_reason (l : Loc) (v : runtime.world
  by
   solve_pointsto_access_struct
 
-noncomputable instance worldStop_access_store_reason (l : Loc) (v : runtime.worldStop) (reason' : _root_.Perennial.runtime.stwReason) :
+noncomputable instance worldStop_access_store_reason (l : Loc) (v : runtime.worldStop) (reason' : runtime.stwReason) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.worldStop go!"reason" l) v.reason' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.worldStop go!"reason" l) reason' (DFrac.own 1))
@@ -2402,7 +2477,7 @@ noncomputable instance cgothreadstart_access_load_g (l : Loc) (v : runtime.cgoth
  by
   solve_pointsto_access_struct
 
-noncomputable instance cgothreadstart_access_store_g (l : Loc) (v : runtime.cgothreadstart) (g' : _root_.Perennial.runtime.guintptr) :
+noncomputable instance cgothreadstart_access_store_g (l : Loc) (v : runtime.cgothreadstart) (g' : runtime.guintptr) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.cgothreadstart go!"g" l) v.g' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.cgothreadstart go!"g" l) g' (DFrac.own 1))
@@ -2476,7 +2551,7 @@ noncomputable instance gQueue_access_load_head (l : Loc) (v : runtime.gQueue) (d
  by
   solve_pointsto_access_struct
 
-noncomputable instance gQueue_access_store_head (l : Loc) (v : runtime.gQueue) (head' : _root_.Perennial.runtime.guintptr) :
+noncomputable instance gQueue_access_store_head (l : Loc) (v : runtime.gQueue) (head' : runtime.guintptr) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.gQueue go!"head" l) v.head' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.gQueue go!"head" l) head' (DFrac.own 1))
@@ -2492,7 +2567,7 @@ noncomputable instance gQueue_access_load_tail (l : Loc) (v : runtime.gQueue) (d
  by
   solve_pointsto_access_struct
 
-noncomputable instance gQueue_access_store_tail (l : Loc) (v : runtime.gQueue) (tail' : _root_.Perennial.runtime.guintptr) :
+noncomputable instance gQueue_access_store_tail (l : Loc) (v : runtime.gQueue) (tail' : runtime.guintptr) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef runtime.gQueue go!"tail" l) v.tail' (DFrac.own 1))
       (typedPointsto (structFieldRef runtime.gQueue go!"tail" l) tail' (DFrac.own 1))
@@ -2518,6 +2593,216 @@ noncomputable instance gQueue_access_store_size (l : Loc) (v : runtime.gQueue) (
 
 end def_
 end gQueue
+
+namespace profBuf
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : runtime.Assumptions]
+
+noncomputable instance profBuf_typed_pointsto :
+    TypedPointsto (GF := GF) runtime.profBuf where
+  typedPointstoDef l v dq := iprop(
+    "r" ∷ typedPointsto (structFieldRef runtime.profBuf go!"r" l) v.r' dq ∗
+    "w" ∷ typedPointsto (structFieldRef runtime.profBuf go!"w" l) v.w' dq ∗
+    "overflow" ∷ typedPointsto (structFieldRef runtime.profBuf go!"overflow" l) v.overflow' dq ∗
+    "overflowTime" ∷ typedPointsto (structFieldRef runtime.profBuf go!"overflowTime" l) v.overflowTime' dq ∗
+    "eof" ∷ typedPointsto (structFieldRef runtime.profBuf go!"eof" l) v.eof' dq ∗
+    "hdrsize" ∷ typedPointsto (structFieldRef runtime.profBuf go!"hdrsize" l) v.hdrsize' dq ∗
+    "data" ∷ typedPointsto (structFieldRef runtime.profBuf go!"data" l) v.data' dq ∗
+    "tags" ∷ typedPointsto (structFieldRef runtime.profBuf go!"tags" l) v.tags' dq ∗
+    "rNext" ∷ typedPointsto (structFieldRef runtime.profBuf go!"rNext" l) v.rNext' dq ∗
+    "overflowBuf" ∷ typedPointsto (structFieldRef runtime.profBuf go!"overflowBuf" l) v.overflowBuf' dq ∗
+    "wait" ∷ typedPointsto (structFieldRef runtime.profBuf go!"wait" l) v.wait' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance profBuf_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) runtime.profBuf runtime.profBuf.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance profBuf_access_load_r (l : Loc) (v : runtime.profBuf) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"r" l) v.r' dq)
+      (typedPointsto (structFieldRef runtime.profBuf go!"r" l) v.r' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_store_r (l : Loc) (v : runtime.profBuf) (r' : runtime.profAtomic) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"r" l) v.r' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.profBuf go!"r" l) r' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with r' := r' } : runtime.profBuf) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_load_w (l : Loc) (v : runtime.profBuf) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"w" l) v.w' dq)
+      (typedPointsto (structFieldRef runtime.profBuf go!"w" l) v.w' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_store_w (l : Loc) (v : runtime.profBuf) (w' : runtime.profAtomic) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"w" l) v.w' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.profBuf go!"w" l) w' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with w' := w' } : runtime.profBuf) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_load_overflow (l : Loc) (v : runtime.profBuf) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflow" l) v.overflow' dq)
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflow" l) v.overflow' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_store_overflow (l : Loc) (v : runtime.profBuf) (overflow' : _root_.Perennial.internal.runtime.atomic.Uint64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflow" l) v.overflow' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflow" l) overflow' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with overflow' := overflow' } : runtime.profBuf) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_load_overflowTime (l : Loc) (v : runtime.profBuf) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflowTime" l) v.overflowTime' dq)
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflowTime" l) v.overflowTime' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_store_overflowTime (l : Loc) (v : runtime.profBuf) (overflowTime' : _root_.Perennial.internal.runtime.atomic.Uint64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflowTime" l) v.overflowTime' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflowTime" l) overflowTime' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with overflowTime' := overflowTime' } : runtime.profBuf) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_load_eof (l : Loc) (v : runtime.profBuf) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"eof" l) v.eof' dq)
+      (typedPointsto (structFieldRef runtime.profBuf go!"eof" l) v.eof' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_store_eof (l : Loc) (v : runtime.profBuf) (eof' : _root_.Perennial.internal.runtime.atomic.Uint32) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"eof" l) v.eof' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.profBuf go!"eof" l) eof' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with eof' := eof' } : runtime.profBuf) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_load_hdrsize (l : Loc) (v : runtime.profBuf) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"hdrsize" l) v.hdrsize' dq)
+      (typedPointsto (structFieldRef runtime.profBuf go!"hdrsize" l) v.hdrsize' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_store_hdrsize (l : Loc) (v : runtime.profBuf) (hdrsize' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"hdrsize" l) v.hdrsize' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.profBuf go!"hdrsize" l) hdrsize' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with hdrsize' := hdrsize' } : runtime.profBuf) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_load_data (l : Loc) (v : runtime.profBuf) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"data" l) v.data' dq)
+      (typedPointsto (structFieldRef runtime.profBuf go!"data" l) v.data' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_store_data (l : Loc) (v : runtime.profBuf) (data' : GoSlice) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"data" l) v.data' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.profBuf go!"data" l) data' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with data' := data' } : runtime.profBuf) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_load_tags (l : Loc) (v : runtime.profBuf) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"tags" l) v.tags' dq)
+      (typedPointsto (structFieldRef runtime.profBuf go!"tags" l) v.tags' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_store_tags (l : Loc) (v : runtime.profBuf) (tags' : GoSlice) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"tags" l) v.tags' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.profBuf go!"tags" l) tags' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with tags' := tags' } : runtime.profBuf) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_load_rNext (l : Loc) (v : runtime.profBuf) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"rNext" l) v.rNext' dq)
+      (typedPointsto (structFieldRef runtime.profBuf go!"rNext" l) v.rNext' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_store_rNext (l : Loc) (v : runtime.profBuf) (rNext' : runtime.profIndex) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"rNext" l) v.rNext' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.profBuf go!"rNext" l) rNext' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with rNext' := rNext' } : runtime.profBuf) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_load_overflowBuf (l : Loc) (v : runtime.profBuf) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflowBuf" l) v.overflowBuf' dq)
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflowBuf" l) v.overflowBuf' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_store_overflowBuf (l : Loc) (v : runtime.profBuf) (overflowBuf' : GoSlice) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflowBuf" l) v.overflowBuf' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.profBuf go!"overflowBuf" l) overflowBuf' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with overflowBuf' := overflowBuf' } : runtime.profBuf) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_load_wait (l : Loc) (v : runtime.profBuf) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"wait" l) v.wait' dq)
+      (typedPointsto (structFieldRef runtime.profBuf go!"wait" l) v.wait' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance profBuf_access_store_wait (l : Loc) (v : runtime.profBuf) (wait' : runtime.note) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef runtime.profBuf go!"wait" l) v.wait' (DFrac.own 1))
+      (typedPointsto (structFieldRef runtime.profBuf go!"wait" l) wait' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with wait' := wait' } : runtime.profBuf) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end profBuf
 
 end runtime
 end

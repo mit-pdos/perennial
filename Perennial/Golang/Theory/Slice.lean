@@ -104,6 +104,17 @@ theorem slice_slice (s : GoSlice) (low high low' high' : w64)
   rw [this]
   congr 1 <;> bv_omega
 
+/-- Slicing a prefix `s[0:high]` again is slicing `s`. -/
+theorem slice_slice_zero (s : GoSlice) (high low' high' : w64) (h : 0 ≤ sint.Z low') :
+    slice.slice (slice.slice s V (W64 0) high) V low' high' = slice.slice s V low' high' := by
+  rw [slice_slice s (W64 0) high low' high' ⟨by word, by word⟩,
+    show W64 0 + low' = low' by word, show W64 0 + high' = high' by word]
+
+/-- The length and capacity of a prefix `s[0:high]`. -/
+theorem slice_prefix_len (s : GoSlice) (high : w64) :
+    (slice.slice s V (W64 0) high).len = high ∧ (slice.slice s V (W64 0) high).cap = s.cap := by
+  simp only [slice.slice]; constructor <;> word
+
 end pure
 
 /-! ## Lemmas -/
@@ -741,6 +752,323 @@ theorem ownSlice_append_undo_in_place (sl : GoSlice) (vs vs' : List V) (N : w64)
 
 end lemmas2
 
+/-! ## What an append keeps of its input slice -/
+
+section slice_keep
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [GoSemanticsFunctions] [preSem : go.PreSemantics]
+variable {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V]
+
+/-- **What an append chain keeps of its input slice**: the slice `b'` that a chain of `append`s
+returned from `b` is `b[0:N]` (the same array, from `b`'s start, with `b`'s capacity: every
+append was in place), or `b`'s array (with some contents) and capacity are owned again and the
+result does not fit `b`'s capacity (some append reallocated, which Go's `append` does only when the
+result does not fit: `sliceKeep_fit`; Go's `append` never writes to the array it copies from, and
+no later append of the chain writes to `b`'s array once it is left). For a caller that keeps a
+reusable buffer across an append chain. `wp_slice_append_keep` gives it for one `append`,
+`sliceKeep_trans` chains it. -/
+noncomputable def sliceKeep (V : Type) [ZeroVal V] [TypedPointsto (GF := GF) V] (b b' : GoSlice) : IProp GF :=
+  iprop(⌜∃ N : w64, b' = slice.slice b V (W64 0) N ∧ sint.Z b.len ≤ sint.Z N ∧
+      sint.Z N ≤ sint.Z b.cap⌝ ∨
+    ⌜sint.Z b.len ≤ sint.Z b.cap ∧ sint.Z b.cap < sint.Z b'.len⌝ ∗
+      ∃ ys : List V, b ↦* ys ∗ ownSliceCap V b (DFrac.own 1))
+
+theorem sliceKeep_refl (b : GoSlice) (h : 0 ≤ sint.Z b.len ∧ sint.Z b.len ≤ sint.Z b.cap) :
+    ⊢ sliceKeep (GF := GF) V b b := by
+  unfold sliceKeep
+  ileft
+  ipureintro
+  exact ⟨b.len, slice_slice_trivial b, Int.le_refl _, h.2⟩
+
+include preSem in
+/-- Two steps of a chain: `b1` from `b`, `b2` from `b1`. -/
+theorem sliceKeep_trans (b b1 b2 : GoSlice) (hb : 0 ≤ sint.Z b.len) :
+    sliceKeep (GF := GF) V b b1 ∗ sliceKeep V b1 b2 ⊢ sliceKeep V b b2 := by
+  unfold sliceKeep
+  iintro ⟨(%H1 | H1), H2⟩
+  · obtain ⟨N1, rfl, h1, h1'⟩ := H1
+    icases H2 with (%H2 | ⟨%Hg2, %ys, Hs, Hcap⟩)
+    · obtain ⟨N2, rfl, h2, h2'⟩ := H2
+      ileft
+      ipureintro
+      simp only [slice.slice] at h2 h2'
+      refine ⟨N2, ?_, by word, by word⟩
+      rw [slice_slice b (W64 0) N1 (W64 0) N2 ⟨by decide, by decide⟩]
+      congr 1; word
+    · iright
+      isplitr
+      · ipureintro
+        simp only [slice.slice] at Hg2
+        constructor <;> word
+      ihave %Hlen := ownSlice_len _ _ _ $$ Hs
+      have hl : (ys.take (sint.nat b.len)).length = sint.nat b.len := by
+        rw [List.length_take]; simp only [slice.slice] at Hlen
+        have : sint.nat b.len ≤ ys.length := by rw [Hlen.1]; word
+        omega
+      iexists ys.take (sint.nat b.len)
+      iapply ownSlice_append_undo_in_place b (ys.take (sint.nat b.len)) (ys.drop (sint.nat b.len)) N1
+        ⟨hb, h1, h1'⟩ hl
+      rw [List.take_append_drop]
+      iframe
+  · icases H1 with ⟨%Hg1, H1⟩
+    iright
+    icases H2 with (%H2 | ⟨%Hg2, -⟩)
+    · obtain ⟨N2, rfl, h2, h2'⟩ := H2
+      isplitr
+      · ipureintro
+        simp only [slice.slice]
+        constructor <;> word
+      iexact H1
+    · isplitr
+      · ipureintro
+        constructor <;> omega
+      iexact H1
+
+include preSem in
+/-- The in-place case's pure content: the same array and capacity. -/
+theorem sliceKeep_ptr (b b' : GoSlice) :
+    sliceKeep (GF := GF) V b b' ⊢
+      ⌜b'.ptr = b.ptr ∧ b'.cap = b.cap⌝ ∨ ∃ ys : List V, b ↦* ys ∗ ownSliceCap V b (DFrac.own 1) := by
+  unfold sliceKeep
+  iintro (%H | H)
+  · obtain ⟨N, rfl, -, -⟩ := H
+    ileft
+    ipureintro
+    simp only [slice.slice, sliceIndexRef]
+    refine ⟨?_, by word⟩
+    have : sint.Z (W64 0) = 0 := rfl
+    rw [this, go.arrayIndexRef_0]
+  · iright
+    icases H with ⟨-, H⟩
+    iexact H
+
+include preSem in
+/-- **An append chain whose result fits `b`'s capacity was in place**: the same array and
+capacity (the grow case has `cap b < len b'`). -/
+theorem sliceKeep_fit (b b' : GoSlice) (h : sint.Z b'.len ≤ sint.Z b.cap) :
+    sliceKeep (GF := GF) V b b' ⊢ ⌜b'.ptr = b.ptr ∧ b'.cap = b.cap⌝ := by
+  unfold sliceKeep
+  iintro (%H | ⟨%H, -⟩)
+  · obtain ⟨N, rfl, -, -⟩ := H
+    ipureintro
+    simp only [slice.slice, sliceIndexRef]
+    refine ⟨?_, by word⟩
+    have : sint.Z (W64 0) = 0 := rfl
+    rw [this, go.arrayIndexRef_0]
+  · exfalso; omega
+
+end slice_keep
+
+/-! ## A capacity of zero values
+
+`make` and a reallocating `append` zero their new array, so the capacity they give holds
+zero values: `ownSliceCapZero`. Growing a slice keeps the old spare capacity's elements and
+zeroes only the new ones: `ownSliceCapZeroFrom`, zero from the old capacity on. Both imply
+`ownSliceCap` (`ownSliceCapZero_ownSliceCap`, `ownSliceCapZeroFrom_ownSliceCap`): `iframe` uses
+both on its own, and `iexact`, `iapply` and specialization use the first, and
+`ownSlice_extend_zero` reslices a slice up into its zero capacity (`s[:high]`,
+`reflect.Value.SetLen`), its new elements zero. -/
+
+noncomputable section capZero
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [GoSemanticsFunctions] [preSem : go.PreSemantics]
+
+/-- The capacity of `s` holding zero values: the elements past its length, up to its
+capacity, are `zero_val V`. -/
+def ownSliceCapZeroDef (V : Type) [ZeroVal V] [TypedPointsto (GF := GF) V]
+    (s : GoSlice) (dq : DFrac) : IProp GF :=
+  iprop(⌜0 ≤ sint.Z s.len ∧ sint.Z s.len ≤ sint.Z s.cap⌝ ∗
+    slice.slice s V s.len s.cap ↦*{dq} List.replicate (sint.nat (s.cap - s.len)) (zero_val V))
+
+@[irreducible] def ownSliceCapZero (V : Type) [ZeroVal V] [TypedPointsto (GF := GF) V]
+    (s : GoSlice) (dq : DFrac) : IProp GF :=
+  ownSliceCapZeroDef V s dq
+
+theorem ownSliceCapZero_unseal : @ownSliceCapZero = @ownSliceCapZeroDef := by
+  funext; with_unfolding_all rfl
+
+/-- The capacity of `s` holding zero values from index `k` on (`len(s) ≤ k ≤ cap(s)`): the
+elements from `len(s)` to `k` are arbitrary, those from `k` to `cap(s)` are `zero_val V`. -/
+def ownSliceCapZeroFromDef (V : Type) [ZeroVal V] [TypedPointsto (GF := GF) V]
+    (s : GoSlice) (k : w64) (dq : DFrac) : IProp GF :=
+  iprop(⌜0 ≤ sint.Z s.len ∧ sint.Z s.len ≤ sint.Z k ∧ sint.Z k ≤ sint.Z s.cap⌝ ∗
+    (∃ ys : List V, slice.slice s V s.len k ↦*{dq} ys) ∗
+    ownSliceCapZero V (slice.slice s V (W64 0) k) dq)
+
+@[irreducible] def ownSliceCapZeroFrom (V : Type) [ZeroVal V] [TypedPointsto (GF := GF) V]
+    (s : GoSlice) (k : w64) (dq : DFrac) : IProp GF :=
+  ownSliceCapZeroFromDef V s k dq
+
+theorem ownSliceCapZeroFrom_unseal : @ownSliceCapZeroFrom = @ownSliceCapZeroFromDef := by
+  funext; with_unfolding_all rfl
+
+variable {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V]
+
+theorem ownSliceCapZero_wf (s : GoSlice) (dq : DFrac) :
+    ownSliceCapZero (GF := GF) V s dq ⊢ ⌜0 ≤ sint.Z s.len ∧ sint.Z s.len ≤ sint.Z s.cap⌝ := by
+  rw [ownSliceCapZero_unseal]; unfold ownSliceCapZeroDef
+  iintro ⟨%H, _⟩
+  ipureintro; exact H
+
+include preSem in
+/-- A slice whose length is its capacity has a (vacuous) zero capacity. -/
+theorem ownSliceCapZero_empty (s : GoSlice) (dq : DFrac) (hcap : s.len = s.cap)
+    (hlen : 0 ≤ sint.Z s.len) :
+    ⊢ ownSliceCapZero (GF := GF) V s dq := by
+  rw [ownSliceCapZero_unseal]; unfold ownSliceCapZeroDef
+  rw [← hcap, BitVec.sub_self, show sint.nat (0#64 : w64) = 0 from rfl, List.replicate_zero]
+  isplitl []
+  · ipureintro; omega
+  by_cases hn : sliceIndexRef V (sint.Z s.len) s = null
+  · have : slice.slice s V s.len s.len = slice.nil := by
+      simp only [slice.slice, slice_mk_eq_nil]
+      refine ⟨hn, ?_, ?_⟩ <;> word
+    rw [this]
+    iapply ownSlice_nil
+  · iapply ownSlice_empty dq (slice.slice s V s.len s.len) (by simp only [slice.slice]; word)
+      (by simp only [slice.slice]; word)
+    simp only [slice.slice]
+    iapply array_empty _ _ hn
+
+include preSem in
+theorem ownSliceCapZero_ownSliceCap (s : GoSlice) :
+    ownSliceCapZero (GF := GF) V s (DFrac.own 1) ⊢ ownSliceCap V s (DFrac.own 1) := by
+  rw [ownSliceCapZero_unseal]; unfold ownSliceCapZeroDef
+  iintro ⟨%Hb, Hz⟩
+  have hS := slice_prefix_len (V := V) s s.cap
+  have e := ownSlice_slice_absorb_capacity (GF := GF) (slice.slice s V (W64 0) s.cap)
+    (List.replicate (sint.nat (s.cap - s.len)) (zero_val V)) (W64 0) s.len
+    ⟨by word, by word, by rw [hS.1]; exact Hb.2⟩
+  rw [hS.1, slice_slice_zero s s.cap s.len s.cap Hb.1,
+    slice_slice_zero s s.cap (W64 0) s.len (by word), ← slice_slice_trivial (V := V) s] at e
+  iapply e
+  iframe Hz
+  iapply ownSliceCap_empty (slice.slice s V (W64 0) s.cap) (by rw [hS.1, hS.2])
+    (by rw [hS.1]; omega)
+
+include preSem in
+/-- Reslicing `s` up to `high` within its capacity (`s[:high]`, `reflect.Value.SetLen`): the
+new elements are the zero capacity's. -/
+theorem ownSlice_extend_zero (high : w64) (s : GoSlice) (dq : DFrac) (vs : List V)
+    (hb : sint.Z s.len ≤ sint.Z high ∧ sint.Z high ≤ sint.Z s.cap) :
+    (s ↦*{dq} vs ∗ ownSliceCapZero V s dq : IProp GF) ⊢
+      slice.slice s V (W64 0) high ↦*{dq}
+        (vs ++ List.replicate (sint.nat (high - s.len)) (zero_val V)) ∗
+      ownSliceCapZero V (slice.slice s V (W64 0) high) dq := by
+  rw [ownSliceCapZero_unseal]; unfold ownSliceCapZeroDef
+  iintro ⟨Hs, %Hwf, Hz⟩
+  ihave %Hlen := ownSlice_len _ _ _ $$ Hs
+  have es := ownSlice_split (GF := GF) high s dq
+    (List.replicate (sint.nat (s.cap - s.len)) (zero_val V)) s.len s.cap ⟨Hwf.1, hb.1, hb.2⟩
+  rw [List.take_replicate, List.drop_replicate,
+    show min (sint.nat high - sint.nat s.len) (sint.nat (s.cap - s.len)) =
+      sint.nat (high - s.len) by word,
+    show sint.nat (s.cap - s.len) - (sint.nat high - sint.nat s.len) =
+      sint.nat (s.cap - high) by word] at es
+  icases es.1 $$ Hz with ⟨Hz1, Hz2⟩
+  isplitl [Hs Hz1]
+  · iapply ownSlice_combine s.len s dq vs _ (W64 0) high
+      ⟨by rw [Hlen.1]; word, by word, by word, hb.1⟩ $$ [Hs] Hz1
+    iapply (ownSlice_trivial_slice s dq vs).1 $$ Hs
+  have hS := slice_prefix_len (V := V) s high
+  rw [hS.1, hS.2, slice_slice_zero s high high s.cap (by omega)]
+  isplitl []
+  · ipureintro; omega
+  iexact Hz2
+
+include preSem in
+/-- Zero elements just below a zero capacity join it: `s[:k]`'s capacity is zero when the
+elements from `k` to `len(s)` are. -/
+theorem ownSliceCapZero_absorb (k : w64) (s : GoSlice) (dq : DFrac)
+    (hk : 0 ≤ sint.Z k ∧ sint.Z k ≤ sint.Z s.len) :
+    (slice.slice s V k s.len ↦*{dq} List.replicate (sint.nat (s.len - k)) (zero_val V) ∗
+      ownSliceCapZero V s dq : IProp GF) ⊢
+      ownSliceCapZero V (slice.slice s V (W64 0) k) dq := by
+  rw [ownSliceCapZero_unseal]; unfold ownSliceCapZeroDef
+  iintro ⟨Hz1, %Hwf, Hz2⟩
+  have hS := slice_prefix_len (V := V) s k
+  rw [hS.1, hS.2, slice_slice_zero s k k s.cap hk.1,
+    show sint.nat (s.cap - k) = sint.nat (s.len - k) + sint.nat (s.cap - s.len) by word,
+    ← List.replicate_append_replicate]
+  isplitl []
+  · ipureintro; omega
+  iapply ownSlice_combine s.len s dq _ _ k s.cap
+    ⟨by rw [List.length_replicate]; word, hk.1, hk.2, Hwf.2⟩ $$ Hz1 Hz2
+
+include preSem in
+theorem ownSliceCapZeroFrom_ownSliceCap (s : GoSlice) (k : w64) :
+    ownSliceCapZeroFrom (GF := GF) V s k (DFrac.own 1) ⊢ ownSliceCap V s (DFrac.own 1) := by
+  rw [ownSliceCapZeroFrom_unseal]; unfold ownSliceCapZeroFromDef
+  iintro ⟨%Hb, ⟨%ys, Hys⟩, Hz⟩
+  ihave Hc := ownSliceCapZero_ownSliceCap _ $$ Hz
+  have hS := slice_prefix_len (V := V) s k
+  have e := ownSlice_slice_absorb_capacity (GF := GF) (slice.slice s V (W64 0) k) ys
+    (W64 0) s.len ⟨by word, by word, by rw [hS.1]; exact Hb.2.1⟩
+  rw [hS.1, slice_slice_zero s k s.len k Hb.1,
+    slice_slice_zero s k (W64 0) s.len (by word), ← slice_slice_trivial (V := V) s] at e
+  iapply e
+  iframe Hys Hc
+
+include preSem in
+/-- Any capacity is zero from its end on. -/
+theorem ownSliceCap_ownSliceCapZeroFrom (s : GoSlice) :
+    ownSliceCap (GF := GF) V s (DFrac.own 1) ⊢ ownSliceCapZeroFrom V s s.cap (DFrac.own 1) := by
+  iintro Hcap
+  ihave %Hwf := ownSliceCap_wf _ _ $$ Hcap
+  icases ownSliceCap_split s.cap s $$ [Hcap] with ⟨%ys, Hys, _⟩
+  · iframe Hcap; ipureintro; omega
+  rw [ownSliceCapZeroFrom_unseal]; unfold ownSliceCapZeroFromDef
+  have hS := slice_prefix_len (V := V) s s.cap
+  isplitl []
+  · ipureintro; omega
+  isplitl [Hys]
+  · iexists ys; iexact Hys
+  iapply ownSliceCapZero_empty (slice.slice s V (W64 0) s.cap) _ (by rw [hS.1, hS.2])
+    (by rw [hS.1]; omega)
+
+include preSem in
+/-- A slice with a capacity zero from `k` on, resliced up to `k` (`s[:k]`): the elements from
+`len(s)` to `k` are the old ones, past `k` the capacity is zero (`ownSlice_extend_zero` goes on
+from there). -/
+theorem ownSliceCapZeroFrom_extend (s : GoSlice) (k : w64) (dq : DFrac) (vs : List V) :
+    (s ↦*{dq} vs ∗ ownSliceCapZeroFrom V s k dq : IProp GF) ⊢
+      ∃ ys : List V, ⌜ys.length = sint.nat k - sint.nat s.len⌝ ∗
+        slice.slice s V (W64 0) k ↦*{dq} (vs ++ ys) ∗
+        ownSliceCapZero V (slice.slice s V (W64 0) k) dq := by
+  rw [ownSliceCapZeroFrom_unseal]; unfold ownSliceCapZeroFromDef
+  iintro ⟨Hs, %Hb, ⟨%ys, Hys⟩, Hz⟩
+  ihave %Hlen := ownSlice_len _ _ _ $$ Hs
+  ihave %Hylen := ownSlice_len _ _ _ $$ Hys
+  iexists ys
+  isplitl []
+  · ipureintro; rw [Hylen.1]; simp only [slice.slice]; word
+  iframe Hz
+  iapply ownSlice_combine s.len s dq vs ys (W64 0) k
+    ⟨by rw [Hlen.1]; word, by word, Hb.1, Hb.2.1⟩ $$ [Hs] Hys
+  iapply (ownSlice_trivial_slice s dq vs).1 $$ Hs
+
+instance ownSliceCapZero_from_assumption (p : Bool) (s : GoSlice) :
+    FromAssumption p .in (ownSliceCapZero (GF := GF) V s (DFrac.own 1))
+      (ownSliceCap V s (DFrac.own 1)) where
+  from_assumption := intuitionisticallyIf_elim.trans (ownSliceCapZero_ownSliceCap s)
+
+instance ownSliceCapZero_frame (p : Bool) (s : GoSlice) :
+    Frame p (ownSliceCapZero (GF := GF) V s (DFrac.own 1)) (ownSliceCap V s (DFrac.own 1))
+      iprop(emp) where
+  frame := sep_emp.1.trans (intuitionisticallyIf_elim.trans (ownSliceCapZero_ownSliceCap s))
+
+instance ownSliceCapZeroFrom_frame (p : Bool) (s : GoSlice) (k : w64) :
+    Frame p (ownSliceCapZeroFrom (GF := GF) V s k (DFrac.own 1)) (ownSliceCap V s (DFrac.own 1))
+      iprop(emp) where
+  frame := sep_emp.1.trans
+    (intuitionisticallyIf_elim.trans (ownSliceCapZeroFrom_ownSliceCap s k))
+
+end capZero
+
 /-! ## Instances with the `ZeroVal V` instance determined by `TypeRepr`
 
 (see `go_zero_val_step'`) -/
@@ -821,13 +1149,16 @@ variable [GoSemanticsFunctions] [preSem : go.PreSemantics]
 variable {s : Stuckness} {E : CoPset}
 variable {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V]
 
-theorem wp_slice_make3 {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
+/-- `make([]T, len, cap)`, which is never the nil slice: at capacity `0` its pointer is
+`GoPrealloc`'s, which is not null (as Go's `make([]T, 0, 0)` is not `nil`), and otherwise its
+capacity is not `0`. -/
+theorem wp_slice_make3_nn {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
     (len cap : w64) (hle : 0 ≤ sint.Z len ∧ sint.Z len ≤ sint.Z cap) :
     {{ (True : IProp GF) }}
       (App (App (Val #(functions go.make3 [st])) (Val #len)) (Val #cap)) @ s; E
     {{ (sl : GoSlice), RET #sl;
         sl ↦* (List.replicate (sint.nat len) (zero_val V)) ∗
-        ownSliceCap V sl (DFrac.own 1) ∗ ⌜sl.cap = cap⌝ }} := by
+        ownSliceCapZero V sl (DFrac.own 1) ∗ ⌜sl.cap = cap ∧ sl ≠ slice.nil⌝ }} := by
   wp_start
   wp_if_destruct
   · exfalso; omega
@@ -845,28 +1176,66 @@ theorem wp_slice_make3 {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped
       iapply ownSlice_empty _ _ (by rfl) (by word)
       iapply array_empty _ _ hnn
     isplitl []
-    · iapply ownSliceCap_empty _ rfl (by word)
-    · ipureintro; rfl
+    · iapply ownSliceCapZero_empty _ _ rfl (by word)
+    · ipureintro
+      exact ⟨rfl, fun h => hnn ((slice_mk_eq_nil _ _ _).1 h).1⟩
   · iapply HΦ
     have hz : (zero_val (GoArray V (sint.Z cap))).arr =
         List.replicate (sint.Z cap).toNat (zero_val V) := rfl
     have e := array_split (GF := GF) len p_ptr (DFrac.own 1) _ (zero_val (GoArray V (sint.Z cap)))
       ⟨by omega, by omega⟩
     rw [hz, List.take_replicate, List.drop_replicate,
-      show min (sint.nat len) (sint.Z cap).toNat = sint.nat len by word] at e
+      show min (sint.nat len) (sint.Z cap).toNat = sint.nat len by word,
+      show (sint.Z cap).toNat - sint.nat len = sint.nat (cap - len) by word,
+      show sint.Z cap - sint.Z len = sint.Z (cap - len) by word] at e
     icases e.1 $$ p with ⟨Hsl, Hcap⟩
-    rw [ownSlice_unseal, ownSliceCap_unseal]; unfold ownSliceDef ownSliceCapDef
+    rw [ownSliceCapZero_unseal]; unfold ownSliceCapZeroDef
+    simp only [slice.slice, sliceIndexRef]
+    rw [ownSlice_unseal]; unfold ownSliceDef
     isplitl [Hsl]
-    · iright; iframe Hsl; ipureintro; dsimp only; omega
+    · iright; iframe Hsl; ipureintro; try dsimp only
+      omega
     isplitl [Hcap]
-    · iright
-      isplit
-      · ipureintro; dsimp only; omega
-      iexists _
-      simp only [sliceIndexRef]
-      iexact Hcap
-    · ipureintro; rfl
+    · isplitl []
+      · ipureintro; try dsimp only
+        omega
+      iright
+      isplitl [Hcap]
+      · iexact Hcap
+      · ipureintro; exact Int.le_refl _
+    · ipureintro
+      refine ⟨by first | rfl | trivial, fun h => Hif ?_⟩
+      exact congrArg (fun s : GoSlice => s.cap) h
 
+theorem wp_slice_make3 {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
+    (len cap : w64) (hle : 0 ≤ sint.Z len ∧ sint.Z len ≤ sint.Z cap) :
+    {{ (True : IProp GF) }}
+      (App (App (Val #(functions go.make3 [st])) (Val #len)) (Val #cap)) @ s; E
+    {{ (sl : GoSlice), RET #sl;
+        sl ↦* (List.replicate (sint.nat len) (zero_val V)) ∗
+        ownSliceCapZero V sl (DFrac.own 1) ∗ ⌜sl.cap = cap⌝ }} := by
+  iintro %Φ _ HΦ
+  wp_apply wp_slice_make3_nn len cap hle as %sl ⟨Hsl, Hcap, %H⟩
+  iapply HΦ
+  iframe
+  ipureintro; exact H.1
+
+/-- `make([]T, len)`, which is never the nil slice (`wp_slice_make3_nn`). -/
+theorem wp_slice_make2_nn {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
+    (len : w64) :
+    {{ (⌜0 ≤ sint.Z len⌝ : IProp GF) }}
+      (App (Val #(functions go.make2 [st])) (Val #len)) @ s; E
+    {{ (sl : GoSlice), RET #sl;
+        sl ↦* (List.replicate (sint.nat len) (zero_val V)) ∗ ownSliceCap V sl (DFrac.own 1) ∗
+        ⌜sl ≠ slice.nil⌝ }} := by
+  wp_start as %Hlen
+  wp_apply wp_slice_make3_nn len len ⟨Hlen, Int.le_refl _⟩ as %sl ⟨Hsl, Hcap, %H⟩
+  iapply HΦ
+  iframe
+  ipureintro; exact H.2
+
+/-- `make([]T, len)`: `make([]T, len, len)`. Its capacity is its length, so the capacity
+holds no elements (`wp_slice_make3`'s `ownSliceCapZero` would say nothing more). -/
 theorem wp_slice_make2 {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
     (len : w64) :
     {{ (⌜0 ≤ sint.Z len⌝ : IProp GF) }}
@@ -908,7 +1277,7 @@ theorem wp_copyForward {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped
     (sl : GoSlice) (vs : List V) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
     {{ (sl ↦* vs ∗ sl2 ↦*{dq} vs' : IProp GF) }}
       (App (App (Val (slice.copyForward st t)) (Val #sl)) (Val #sl2)) @ s; E
-    {{ (n : w64), RET #n; ⌜sint.nat n = min vs.length vs'.length⌝ ∗
+    {{ (n : w64), RET #n; ⌜sint.Z n = min vs.length vs'.length⌝ ∗
         sl ↦* (vs'.take vs.length ++ vs.drop vs'.length) ∗ sl2 ↦*{dq} vs' }} := by
   iintro %Φ ⟨Hs1, Hs2⟩ HΦ
   unfold slice.copyForward
@@ -1004,11 +1373,11 @@ theorem wp_slice_copy_of_len_zero {st t : go.GoType} [st ↓u go.SliceType t]
 
 /-- `copy(dst, src)` on separately owned slices (for overlapping ones, see
 `wp_slice_copy_within`). -/
-theorem wp_slice_copy {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
+theorem wp_slice_copy_int {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
     (sl : GoSlice) (vs : List V) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
     {{ (sl ↦* vs ∗ sl2 ↦*{dq} vs' : IProp GF) }}
       (App (App (Val #(functions go.copy [st])) (Val #sl)) (Val #sl2)) @ s; E
-    {{ (n : w64), RET #n; ⌜sint.nat n = min vs.length vs'.length⌝ ∗
+    {{ (n : w64), RET #n; ⌜sint.Z n = min vs.length vs'.length⌝ ∗
         sl ↦* (vs'.take vs.length ++ vs.drop vs'.length) ∗ sl2 ↦*{dq} vs' }} := by
   wp_start as ⟨Hs1, Hs2⟩
   ihave %Hlen2 := ownSlice_len _ _ _ $$ Hs2
@@ -1026,6 +1395,20 @@ theorem wp_slice_copy {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped 
   iapply HΦ
   iframe
   ipureintro; exact Hn
+
+/-- `copy(dst, src)` on separately owned slices, with the count as a natural number (see
+`wp_slice_copy_int`, which also says it is not negative). -/
+theorem wp_slice_copy {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
+    (sl : GoSlice) (vs : List V) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
+    {{ (sl ↦* vs ∗ sl2 ↦*{dq} vs' : IProp GF) }}
+      (App (App (Val #(functions go.copy [st])) (Val #sl)) (Val #sl2)) @ s; E
+    {{ (n : w64), RET #n; ⌜sint.nat n = min vs.length vs'.length⌝ ∗
+        sl ↦* (vs'.take vs.length ++ vs.drop vs'.length) ∗ sl2 ↦*{dq} vs' }} := by
+  iintro %Φ Hpre HΦ
+  wp_apply wp_slice_copy_int sl vs sl2 vs' dq $$ Hpre as %n ⟨%Hn, Hs1, Hs2⟩
+  iapply HΦ
+  iframe
+  ipureintro; rw [show sint.nat n = (sint.Z n).toNat from rfl, Hn]; simp
 
 theorem list_slice3 {A : Type} (l1 l2 l3 : List A) (a b : Nat) (h1 : l1.length = a)
     (h2 : l2.length = b - a) (hab : a ≤ b) :
@@ -1088,7 +1471,7 @@ theorem wp_slice_copy_within {st t : go.GoType} [st ↓u go.SliceType t]
     simp only [subslice, List.length_drop, List.length_take]; word
   rw [hla, hlc] at Hn ⊢
   isplitr
-  · ipureintro; exact Hn
+  · ipureintro; rw [show sint.nat n = (sint.Z n).toNat from rfl, Hn]; simp
   have hlt : (vs.take (sint.nat a)).length = sint.nat a := by
     simp only [List.length_take]; word
   have hmid : ((subslice (sint.nat c) (sint.nat d) vs).take (sint.nat b - sint.nat a) ++
@@ -1173,16 +1556,17 @@ theorem wp_slice_append_fits {st t : go.GoType} [st ↓u go.SliceType t]
   · exfalso; word
 
 /-- `append(sl, sl2)` when the result does not fit in `sl`'s capacity: a new slice
-of length `len(sl)+len(sl2)` (with some larger capacity), `sl` copied to its start
-and `sl2` after it. As in `wp_slice_append_fits`, each copy must return a value, not a
-panic, and `Φ` may be reached through an update. -/
+of length `len(sl)+len(sl2)` (with some larger capacity, holding zero values: the new
+array is `make`'s), `sl` copied to its start and `sl2` after it. As in
+`wp_slice_append_fits`, each copy must return a value, not a panic, and `Φ` may be
+reached through an update. -/
 theorem wp_slice_append_grow {st t : go.GoType} [st ↓u go.SliceType t]
     [IntoValTyped (GF := GF) V t] (sl sl2 : GoSlice) (Φ : val → IProp GF)
     (hlen : 0 ≤ sint.Z sl.len ∧ 0 ≤ sint.Z sl2.len)
     (hgrow : sint.Z sl.cap < sint.Z sl.len + sint.Z sl2.len) :
     (∀ nsl : GoSlice, ⌜sint.Z sl.len + sint.Z sl2.len < 2 ^ 63⌝ -∗
       nsl ↦* List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V) -∗
-      ownSliceCap V nsl (DFrac.own 1) -∗
+      ownSliceCapZero V nsl (DFrac.own 1) -∗
       WP (App (App (Val #(functions go.copy [st])) (Val #nsl)) (Val #sl)) @ s; E
         {{ v, ⌜v.isPanic = false⌝ ∗ WP (App (App (Val #(functions go.copy [st]))
             (Val #(slice.slice nsl V sl.len (sl.len + sl2.len)))) (Val #sl2)) @ s; E
@@ -1212,19 +1596,44 @@ theorem wp_slice_append_grow {st t : go.GoType} [st ↓u go.SliceType t]
     wp_auto
     iexact HΦ
 
+include preSem in
+/-- `sl[0:N]` of a non-nil slice is not nil: it has `sl`'s pointer and capacity, and a
+nil-pointer, capacity-`0` slice has length `0`, so it would be nil itself. -/
+theorem slice_slice_zero_ne_nil (sl : GoSlice) (N : w64)
+    (hwf : 0 ≤ sint.Z sl.len ∧ sint.Z sl.len ≤ sint.Z sl.cap) :
+    sl ≠ slice.nil → slice.slice sl V (W64 0) N ≠ slice.nil := by
+  intro hsl hnil
+  have hp := congrArg (fun s : GoSlice => s.ptr) hnil
+  have hc := congrArg (fun s : GoSlice => s.cap) hnil
+  simp only [slice.slice, sliceIndexRef] at hp hc
+  rw [show sint.Z (W64 0) = 0 by decide, go.arrayIndexRef_0] at hp
+  have hc' : sl.cap = W64 0 := by
+    have : (slice.nil : GoSlice).cap = W64 0 := rfl
+    rw [this] at hc; word
+  have hl : sl.len = W64 0 := by
+    have : sint.Z sl.cap = 0 := by rw [hc']; rfl
+    word
+  apply hsl
+  have hp' : sl.ptr = null := hp
+  cases sl
+  simp only at hp' hc' hl
+  subst hp' hc' hl
+  rfl
+
 /-- `append` onto a destination whose elements are held at any fraction `dq_s`.
 Go's `append` writes only the capacity slack past `len(s)` when it appends in
 place, and only reads the old elements when it reallocates, so only the slack
 has to be owned. `✓ dq_s` is needed because `s ↦*{dq_s} []` holds no resource
 (the slice may be nil), so it says nothing about `dq_s`; the appended elements
 are then handed back at `dq_s`. -/
-theorem wp_slice_append_dfrac {st t : go.GoType} [st ↓u go.SliceType t]
+theorem wp_slice_append_dfrac_nn {st t : go.GoType} [st ↓u go.SliceType t]
     [IntoValTyped (GF := GF) V t]
     (sl : GoSlice) (vs : List V) (dq_s : DFrac) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
     {{ (sl ↦*{dq_s} vs ∗ ownSliceCap V sl (DFrac.own 1) ∗ sl2 ↦*{dq} vs' ∗ ⌜✓ dq_s⌝ : IProp GF) }}
       (App (App (Val #(functions go.append [st])) (Val #sl)) (Val #sl2)) @ s; E
     {{ (s' : GoSlice), RET #s';
-        s' ↦*{dq_s} (vs ++ vs') ∗ ownSliceCap V s' (DFrac.own 1) ∗ sl2 ↦*{dq} vs' }} := by
+        s' ↦*{dq_s} (vs ++ vs') ∗ ownSliceCap V s' (DFrac.own 1) ∗ sl2 ↦*{dq} vs' ∗
+        ⌜sl ≠ slice.nil → s' ≠ slice.nil⌝ }} := by
   wp_start_folded as ⟨Hs, Hcap, Hs2, %Hdq⟩
   ihave %Hlen := ownSlice_len _ _ _ $$ Hs
   ihave %Hlen2 := ownSlice_len _ _ _ $$ Hs2
@@ -1252,10 +1661,14 @@ theorem wp_slice_append_dfrac {st t : go.GoType} [st ↓u go.SliceType t]
     · iapply ownSlice_combine sl.len sl _ vs vs' (W64 0) (sl.len + sl2.len)
         ⟨by word, by word, by word, by word⟩ $$ [Hs] Hs_new
       iapply (ownSlice_trivial_slice sl _ vs).1 $$ Hs
+    isplitl [Hcap]
     · iapply ownSliceCap_slice_change_first sl sl.len (W64 0) (sl.len + sl2.len) _
         ⟨by word, by word, by word, by word, by word⟩ $$ Hcap
+    · ipureintro
+      exact slice_slice_zero_ne_nil (GF := GF) (V := V) sl _ Hwf1
   · iapply wp_slice_append_grow sl sl2 _ ⟨Hlen.2, Hlen2.2⟩ (by omega)
     iintro %nsl %Hoverflow Hnew Hnew_cap
+    ihave Hnew_cap := ownSliceCapZero_ownSliceCap _ $$ Hnew_cap
     ihave %Hsl_len := ownSlice_len _ _ _ $$ Hnew
     simp only [List.length_replicate] at Hsl_len
     wp_apply wp_slice_copy nsl _ sl vs dq_s $$ [Hnew Hs] with %n' ⟨%Hn', Hnew, _⟩
@@ -1293,6 +1706,45 @@ theorem wp_slice_append_dfrac {st t : go.GoType} [st ↓u go.SliceType t]
     imodintro
     iapply HΦ
     iframe Hs2 Hnew_cap H
+    ipureintro
+    intro _ hnil
+    have h0 := congrArg (fun s : GoSlice => sint.Z s.len) hnil
+    simp only [hnl] at h0
+    have : sint.Z (slice.nil : GoSlice).len = 0 := by decide
+    rw [this] at h0
+    have ⟨hc, _⟩ := Hwf1
+    word
+
+/-- `wp_slice_append_dfrac_nn` without its last conjunct. -/
+theorem wp_slice_append_dfrac {st t : go.GoType} [st ↓u go.SliceType t]
+    [IntoValTyped (GF := GF) V t]
+    (sl : GoSlice) (vs : List V) (dq_s : DFrac) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
+    {{ (sl ↦*{dq_s} vs ∗ ownSliceCap V sl (DFrac.own 1) ∗ sl2 ↦*{dq} vs' ∗ ⌜✓ dq_s⌝ : IProp GF) }}
+      (App (App (Val #(functions go.append [st])) (Val #sl)) (Val #sl2)) @ s; E
+    {{ (s' : GoSlice), RET #s';
+        s' ↦*{dq_s} (vs ++ vs') ∗ ownSliceCap V s' (DFrac.own 1) ∗ sl2 ↦*{dq} vs' }} := by
+  wp_start_folded as ⟨Hs, Hcap, Hs2, %Hdq⟩
+  wp_apply wp_slice_append_dfrac_nn sl vs dq_s sl2 vs' dq $$ [Hs Hcap Hs2]
+    as %s' ⟨Hs', Hcap', Hs2, -⟩
+  · iframe Hs Hcap Hs2; ipureintro; exact Hdq
+  iapply HΦ
+  iframe
+
+/-- `wp_slice_append`, adding that `append` gives a non-nil slice when its first argument is
+not nil: in place, the result has its array and capacity; reallocated, its length is
+positive. -/
+theorem wp_slice_append_nn {st t : go.GoType} [st ↓u go.SliceType t]
+    [IntoValTyped (GF := GF) V t]
+    (sl : GoSlice) (vs : List V) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
+    {{ (sl ↦* vs ∗ ownSliceCap V sl (DFrac.own 1) ∗ sl2 ↦*{dq} vs' : IProp GF) }}
+      (App (App (Val #(functions go.append [st])) (Val #sl)) (Val #sl2)) @ s; E
+    {{ (s' : GoSlice), RET #s';
+        s' ↦* (vs ++ vs') ∗ ownSliceCap V s' (DFrac.own 1) ∗ sl2 ↦*{dq} vs' ∗
+        ⌜sl ≠ slice.nil → s' ≠ slice.nil⌝ }} := by
+  iintro %Φ ⟨Hs, Hcap, Hs2⟩ HΦ
+  iapply wp_slice_append_dfrac_nn sl vs (DFrac.own 1) sl2 vs' dq $$ [Hs Hcap Hs2] HΦ
+  iframe Hs Hcap Hs2
+  ipureintro; exact DFrac.valid_own_one
 
 theorem wp_slice_append {st t : go.GoType} [st ↓u go.SliceType t] [IntoValTyped (GF := GF) V t]
     (sl : GoSlice) (vs : List V) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
@@ -1352,6 +1804,7 @@ theorem wp_slice_append_undo {st t : go.GoType} [st ↓u go.SliceType t]
       iframe Hn Hc
   · iapply wp_slice_append_grow sl sl2 _ ⟨Hlen.2, Hlen2.2⟩ (by omega)
     iintro %nsl %Hoverflow Hnew Hnew_cap
+    ihave Hnew_cap := ownSliceCapZero_ownSliceCap _ $$ Hnew_cap
     ihave %Hsl_len := ownSlice_len _ _ _ $$ Hnew
     simp only [List.length_replicate] at Hsl_len
     wp_apply wp_slice_copy nsl _ sl vs (DFrac.own 1) $$ [Hnew Hs] with %n' ⟨%Hn', Hnew, Hs⟩
@@ -1389,6 +1842,93 @@ theorem wp_slice_append_undo {st t : go.GoType} [st ↓u go.SliceType t]
     iapply HΦ
     iframe Hs2 Hnew_cap H
     iintro _
+    iframe Hs Hcap
+
+/-- **`append(sl, sl2)`, keeping `sl`** (`wp_slice_append_undo` with `sliceKeep`): in
+place, the result is `sl[0:len(sl)+len(sl2)]`; else `sl` and its capacity come back unchanged. -/
+theorem wp_slice_append_keep {st t : go.GoType} [st ↓u go.SliceType t]
+    [IntoValTyped (GF := GF) V t]
+    (sl : GoSlice) (vs : List V) (sl2 : GoSlice) (vs' : List V) (dq : DFrac) :
+    {{ (sl ↦* vs ∗ ownSliceCap V sl (DFrac.own 1) ∗ sl2 ↦*{dq} vs' : IProp GF) }}
+      (App (App (Val #(functions go.append [st])) (Val #sl)) (Val #sl2)) @ s; E
+    {{ (s' : GoSlice), RET #s';
+        s' ↦* (vs ++ vs') ∗ ownSliceCap V s' (DFrac.own 1) ∗ sl2 ↦*{dq} vs' ∗
+        sliceKeep V sl s' }} := by
+  wp_start_folded as ⟨Hs, Hcap, Hs2⟩
+  ihave %Hlen := ownSlice_len _ _ _ $$ Hs
+  ihave %Hlen2 := ownSlice_len _ _ _ $$ Hs2
+  ihave %Hwf1 := ownSlice_wf _ _ _ $$ Hs
+  by_cases hfit : sint.Z sl.len + sint.Z sl2.len ≤ sint.Z sl.cap
+  · iapply wp_slice_append_fits sl sl2 _ ⟨Hlen.2, Hlen2.2⟩ hfit
+    icases ownSliceCap_split (V := V) (sl.len + sl2.len) sl $$ [Hcap] with ⟨%vs'', Hs_new, Hcap⟩
+    · iframe Hcap; ipureintro; constructor <;> word
+    ihave %Hlen3 := ownSlice_len _ _ _ $$ Hs_new
+    wp_apply +noauto wp_slice_copy _ _ sl2 vs' dq $$ [Hs_new Hs2] with %n ⟨%Hn, Hs_new, Hs2⟩
+    · iframe Hs_new Hs2
+    have hd : vs''.length = vs'.length := by
+      rw [Hlen3.1]; simp only [slice.slice]; word
+    rw [hd, List.take_length, List.drop_of_length_le (l := vs'') (i := vs'.length) (by omega),
+      List.append_nil]
+    isplitl []
+    · ipureintro; exact isPanic_intoVal _
+    imodintro
+    iapply HΦ
+    iframe Hs2
+    isplitl [Hs Hs_new]
+    · iapply ownSlice_combine sl.len sl _ vs vs' (W64 0) (sl.len + sl2.len)
+        ⟨by word, by word, by word, by word⟩ $$ [Hs] Hs_new
+      iapply (ownSlice_trivial_slice sl _ vs).1 $$ Hs
+    isplitl [Hcap]
+    · iapply ownSliceCap_slice_change_first sl sl.len (W64 0) (sl.len + sl2.len) _
+        ⟨by word, by word, by word, by word, by word⟩ $$ Hcap
+    · unfold sliceKeep
+      ileft
+      ipureintro
+      exact ⟨sl.len + sl2.len, rfl, by word, by word⟩
+  · iapply wp_slice_append_grow sl sl2 _ ⟨Hlen.2, Hlen2.2⟩ (by omega)
+    iintro %nsl %Hoverflow Hnew Hnew_cap
+    ihave %Hsl_len := ownSlice_len _ _ _ $$ Hnew
+    simp only [List.length_replicate] at Hsl_len
+    wp_apply wp_slice_copy nsl _ sl vs (DFrac.own 1) $$ [Hnew Hs] with %n' ⟨%Hn', Hnew, Hs⟩
+    · iframe Hnew Hs
+    isplitl []
+    · ipureintro; exact isPanic_intoVal _
+    icases (ownSlice_slice sl.len (sl.len + sl2.len) nsl _ _ ⟨by word, by word, by word⟩).1 $$ Hnew
+      with ⟨Hnew1, Hnew2, _⟩
+    wp_apply +noauto wp_slice_copy _ _ sl2 vs' dq $$ [Hnew2 Hs2] with %n'' ⟨%Hn'', Hnew2, Hs2⟩
+    · iframe Hnew2 Hs2
+    have hN : sint.nat (sl.len + sl2.len) = vs.length + vs'.length := by word
+    have ha : (vs.take (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).length ++
+        (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).drop vs.length).take
+          (sint.nat sl.len) = vs := by
+      rw [List.length_replicate, List.take_of_length_le (l := vs) (i := sint.nat (sl.len + sl2.len)) (by omega),
+        show sint.nat sl.len = vs.length from Hlen.1.symm, List.take_left]
+    have hb : (subslice (sint.nat sl.len) (sint.nat (sl.len + sl2.len))
+        (vs.take (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).length ++
+          (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).drop vs.length)).length =
+        vs'.length := by
+      simp only [subslice, List.length_drop, List.length_take, List.length_append,
+        List.length_replicate]
+      omega
+    rw [ha, hb, List.take_length, List.drop_of_length_le (i := vs'.length) (by omega),
+      List.append_nil]
+    have hnl : nsl.len = sl.len + sl2.len := by word
+    have hs : slice.slice nsl V (W64 0) (sl.len + sl2.len) = nsl := by
+      rw [← hnl]; exact (slice_slice_trivial nsl).symm
+    ihave H := ownSlice_combine sl.len nsl _ vs vs' (W64 0) (sl.len + sl2.len)
+      ⟨by word, by word, by word, by word⟩ $$ Hnew1 Hnew2
+    rw [hs]
+    isplitl []
+    · ipureintro; exact isPanic_intoVal _
+    imodintro
+    iapply HΦ
+    iframe Hs2 Hnew_cap H
+    unfold sliceKeep
+    iright
+    isplitr
+    · ipureintro
+      constructor <;> word
+    iexists vs
     iframe Hs Hcap
 
 theorem wp_slice_append_persistent {st t : go.GoType} [st ↓u go.SliceType t]
@@ -1538,6 +2078,53 @@ theorem wp_slice_literal {st t : go.GoType} [IntoValTyped (GF := GF) V t] [st �
   · ipureintro; exact Hv
   iintro %sl_ptr %_ Hs
   iapply HΦ $$ Hs
+
+theorem wp_unsafe_slice_data {t : go.GoType} [TypeRepr t V] (sl : GoSlice) :
+    {{ (True : IProp GF) }}
+      (App (Val #(functions «unsafe».SliceData [t])) (Val #sl)) @ s; E
+    {{ (p : Loc), RET #p;
+      ⌜(0 < sint.Z sl.cap → p = sl.ptr) ∧
+       (sint.Z sl.cap ≤ 0 ∧ sl = slice.nil → p = null) ∧
+       (sint.Z sl.cap ≤ 0 ∧ sl ≠ slice.nil → p ≠ null)⌝ }} := by
+  rw [func_unfold]
+  iintro %Φ _ HΦ
+  wp_pures
+  by_cases hcap : 0 < sint.Z sl.cap
+  · have hlt : sint.Z (W64 0) < sint.Z sl.cap := by simpa using hcap
+    have hd : decide (sint.Z (W64 0) < sint.Z sl.cap) = true := decide_eq_true hlt
+    rw [hd]
+    have hsl : 0 ≤ sint.Z (W64 0) ∧ sint.Z (W64 0) ≤ sint.Z (W64 1) ∧
+        sint.Z (W64 1) ≤ sint.Z sl.cap := by
+      simp only [show sint.Z (W64 0) = 0 from rfl, show sint.Z (W64 1) = 1 from rfl]
+      omega
+    wp_pures
+    rw [if_pos hsl]
+    simp only [slice.slice, show W64 1 - W64 0 = W64 1 from rfl,
+      show sl.cap - W64 0 = sl.cap from by word,
+      show sint.Z (W64 0) = 0 from rfl]
+    wp_pures
+    simp only [sliceIndexRef, show sint.Z (W64 0) = 0 from rfl, go.arrayIndexRef_0]
+    iapply HΦ $$ %sl.ptr
+    ipureintro
+    refine ⟨fun _ => rfl, fun h => absurd hcap (by omega), fun h => absurd hcap (by omega)⟩
+  · have hle : ¬ sint.Z (W64 0) < sint.Z sl.cap := by simpa using hcap
+    have hd : decide (sint.Z (W64 0) < sint.Z sl.cap) = false := decide_eq_false hle
+    rw [hd]
+    wp_pures
+    by_cases hnil : sl = slice.nil
+    · have hdn : decide (sl = slice.nil) = true := _root_.decide_eq_true hnil
+      rw [hnil, show decide (slice.nil = slice.nil) = true from rfl]
+      wp_pures
+      iapply HΦ $$ %null
+      ipureintro
+      exact ⟨fun h => absurd (hnil ▸ h) hcap, fun _ => rfl, fun h => absurd rfl h.2⟩
+    · have hdn : decide (sl = slice.nil) = false := decide_eq_false hnil
+      rw [hdn]
+      wp_pures
+      wp_apply wp_GoPrealloc as %p %hnn
+      iapply HΦ $$ %p
+      ipureintro
+      exact ⟨fun h => absurd h (by omega), fun h => absurd h.2 hnil, fun _ => hnn⟩
 
 end wps
 

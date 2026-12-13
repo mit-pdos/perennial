@@ -651,6 +651,24 @@ meta register_option goose.wp.unfoldSliceLiterals : Bool := {
 section tactics
 open Lean Elab Tactic Meta Qq Iris.ProofMode
 
+/-- Whether `e` has a free variable satisfying `p`: `Expr.hasAnyFVar`, but visiting each shared
+subterm once (`Expr.findExt?`). `hasAnyFVar` and `containsFVar` walk the expression as a tree,
+which is exponential in the nesting of shared subterms: a struct value updated field by field,
+`mk (p₁ v) … x … (pₙ v)` around `v` `k` times, is a tree of `n ^ k` nodes (34 fields and 5
+updates, as `etcd-grove`'s `genFrom`: half a second per `containsFVar`, and `wp_auto` makes one
+per hypothesis and local variable). -/
+meta def exprHasAnyFVar (e : Lean.Expr) (p : FVarId → Bool) : Bool :=
+  e.hasFVar && (e.findExt? fun x =>
+    if !x.hasFVar then .done
+    else match x with
+      | .fvar fv => if p fv then .found else .done
+      | _ => .visit).isSome
+
+/-- Whether `e` contains the free variable `fv`: `Expr.containsFVar`, visiting each shared
+subterm once (`exprHasAnyFVar`). -/
+meta def exprContainsFVar (e : Lean.Expr) (fv : FVarId) : Bool :=
+  exprHasAnyFVar e (· == fv)
+
 /-- Names of the binders of a (∀-)type, in order. -/
 private meta partial def binderNames : Lean.Expr → List Name
   | .forallE n _ b _ => n :: binderNames b
@@ -823,7 +841,7 @@ does not (so that it is well-scoped wherever `key` is). -/
 meta def pureWpCacheInsert (key : Lean.Expr) (r : Option (Lean.Expr × Lean.Expr × Lean.Expr)) : BaseIO Unit := do
   if let some (φ, e2, inst) := r then
     let ks := (collectFVars {} key).fvarSet
-    if [φ, e2, inst].any (·.hasAnyFVar (!ks.contains ·)) then return
+    if [φ, e2, inst].any (exprHasAnyFVar · (!ks.contains ·)) then return
   pureWpCache.modify fun c => (if c.size > 10000 then {} else c).insert key r
 
 /-- The scope of the caches of `needsGooseSimp` and `synthPureWp` on this thread:
@@ -2897,18 +2915,73 @@ meta partial def hypsHaveLater {u} {prop : Q(Type u)} {bi : Q(BI $prop)} {e} (hy
     laterCache.modify fun c => (if c.size > 100000 then {} else c).insert ty b
     return b
 
+meta register_option goose.wp.laterSubtree : Bool := {
+  defValue := true
+  descr := "introduce a `▷` (the `▷` of a pure step, and the `▷ (Q -∗ Φ)` left by `wp_apply`) by \
+    transforming only the subtrees of the context that have a strippable `▷` \
+    (`iLaterIntro`, `inext_subtree`), keeping the others whole (on by default; `false` runs \
+    iris-lean's `iModAction` over the whole context, as `inext` does)"
+}
+
+/-- `▷` introduced on both sides of a `∗`: the step of `iLaterIntro` at a `∗` node of the
+context, from the proofs for its two subtrees. -/
+theorem later_sep_intro {PROP : Type _} [BI PROP] {P Q P' Q' : PROP} (h1 : P ⊢ ▷ P')
+    (h2 : Q ⊢ ▷ Q') : P ∗ Q ⊢ ▷ (P' ∗ Q') :=
+  (sep_mono h1 h2).trans later_sep.2
+
 /-- Introduce a `▷` in front of the hypotheses: `hyps ⊢ ▷ hyps'`, stripping laters
-from the hypotheses. When no hypothesis has a strippable `▷`,
-this is `later_intro` (`hyps' = hyps`), avoiding a typeclass search per
-hypothesis on every step. -/
-meta def iLaterIntro {u} {prop : Q(Type u)} {bi : Q(BI $prop)} {ehyps : Q($prop)}
+from the hypotheses.
+
+iris-lean's `iModAction` (what `inext` runs) transforms every hypothesis, with a
+`modaction_*` proof and an `IntoLater` search per hypothesis, though in a large context
+almost all come out unchanged. Here a subtree of the context with no strippable `▷`
+(`hypsHaveLater`, cached per subtree) is kept whole, by `later_intro` (`O(1)`); at a `∗`
+node with a `▷` below, the two sides are done separately and joined by `later_sep_intro`;
+only a hypothesis with a strippable `▷` goes through `iModAction`. The result is the
+context `iModAction` gives on the hypotheses it would change, and the others unchanged
+(which is what `iModAction` gives on them too, up to an `IntoLater` instance on a
+hypothesis with no syntactic `▷`, which `strippableLater` does not see). The proof term is
+proportional to the number of hypotheses with a `▷` times the depth of the tree, rather than
+to the size of the context. With `goose.wp.laterSubtree` off, a context with a `▷` goes
+through `iModAction` whole. -/
+meta partial def iLaterIntro {u} {prop : Q(Type u)} {bi : Q(BI $prop)} {ehyps : Q($prop)}
     (hyps : Hyps bi ehyps) : ProofModeM ((e' : Q($prop)) × Hyps bi e' × Lean.Expr) := do
   if ← hypsHaveLater hyps then
+    -- (not with metavariables in the context, where an `IntoLater` search of `iModAction` may
+    -- fail: then the whole step fails, as before)
+    if let .sep _ elhs erhs _ lhs rhs := hyps then
+      if goose.wp.laterSubtree.get (← getOptions) && !(← instantiateMVars ehyps).hasExprMVar then
+        let ⟨el', lhs', pl⟩ ← iLaterIntro lhs
+        let ⟨er', rhs', pr⟩ ← iLaterIntro rhs
+        let pf := mkAppN (mkConst ``later_sep_intro [u]) #[prop, bi, elhs, erhs, el', er', pl, pr]
+        return ⟨_, .mkSep lhs' rhs', pf⟩
     let ⟨e', hyps', pf⟩ ← iModAction (prop1 := prop) (bi1 := bi) hyps (← laterModality prop bi)
     return ⟨e', hyps', pf⟩
   -- (`▷` rather than `▷^[1]`, as in the tactic lemmas: no unfolding in the kernel)
   let pf ← mkAppOptM ``BI.later_intro #[some prop, some bi, some ehyps]
   return ⟨ehyps, hyps, pf⟩
+
+theorem tac_inext_subtree {PROP : Type _} [BI PROP] {Δ Δ' Q : PROP} (hl : Δ ⊢ ▷ Δ')
+    (h : Δ' ⊢ Q) : Δ ⊢ ▷ Q :=
+  hl.trans (later_mono h)
+
+open Lean Elab Tactic Meta Qq Iris.ProofMode in
+/-- `inext` on a goal `▷ Q`, introducing the `▷` with `iLaterIntro`: only the subtrees of the
+context with a strippable `▷` are transformed, so that the proof term does not grow with the
+size of the context (`wp_apply` runs it on the `▷ (Q -∗ Φ)` of every specification it
+applies). Fails on any goal but a syntactic `▷ Q` (`inext` handles the others), and when the
+goal or the context has a metavariable: `inext`'s `FromModal` search fails on such a goal (as
+on the continuation of a specification whose result is not determined yet), and `wp_apply`
+then leaves the `▷` in place; `inext_subtree` must not succeed where `inext` fails. -/
+elab "inext_subtree" : tactic => do
+  ProofModeM.runTactic `inext_subtree fun mvar {u, prop, bi, e, hyps, goal, ..} => do
+    let goal ← instantiateMVars goal
+    let_expr BIBase.later _ _ Q := goal | throwIPMError "inext_subtree: not a ▷ goal"
+    if goal.hasExprMVar || (← instantiateMVars e).hasExprMVar then
+      throwIPMError "inext_subtree: metavariables in the goal or the context"
+    let ⟨e', hyps', hl⟩ ← iLaterIntro hyps
+    let h ← addBIGoal hyps' Q
+    mvar.assign (mkAppN (mkConst ``tac_inext_subtree [u]) #[prop, bi, e, e', Q, hl, h])
 
 /-- Is `e` an application of a `CompositeLiteral` instruction (possibly curried)? -/
 meta def isCompositeLitApp (e : Lean.Expr) : MetaM Bool := do
@@ -3469,7 +3542,9 @@ unsafe def hoistClosedImpl (e : Lean.Expr) (cands : Array Lean.Expr) (zs Rs : Ar
   for i' in [0:vals.size] do
     let (fvarId, v) := vals[vals.size - 1 - i']!
     if need.contains fvarId then
-      need := (collectFVars { fvarSet := need } v).fvarSet
+      -- (`need` plus `v`'s free variables; not `collectFVars { fvarSet := need } v`, which Lean
+      -- v4.37 refuses: `CollectFVars.State` gained a private field, so its constructor is private)
+      need := (collectFVars {} v).fvarIds.foldl (·.insert ·) need
   let mut lctx ← getLCtx
   let insts ← getLocalInstances
   let mut fvars := #[]
@@ -3781,11 +3856,16 @@ elab "wp_apply_post" : tactic => do
       out := out ++ [mv]; continue
     let tag ← mv.getTag
     setGoals [mv]
-    evalTactic (← `(tactic| try inext))
+    -- (`inext_subtree`: a proof term that does not grow with the context, `iLaterIntro`)
+    if goose.wp.laterSubtree.get (← getOptions) then
+      evalTactic (← `(tactic| first | inext_subtree | try inext))
+    else
+      evalTactic (← `(tactic| try inext))
     let mut solved := false
     if let [mv'] ← getGoals then
       if let some g := parseIrisGoal? (← instantiateMVars (← mv'.getType)) then
-        let goal ← whnfR (← instantiateMVars g.goal)
+        -- (in the goal's context: the goal may mention variables it introduced)
+        let goal ← mv'.withContext <| whnfR (← instantiateMVars g.goal)
         let isTriv := goal.isAppOfArity ``BIBase.emp 2 ||
           (goal.isAppOfArity ``BIBase.pure 3 && (goal.getArg! 2).isConstOf ``True)
         if isTriv then
@@ -3795,7 +3875,7 @@ elab "wp_apply_post" : tactic => do
             solved := true
         -- `True -∗ P`: drop the premise
         if goal.isAppOfArity ``BIBase.wand 4 then
-          let lhs ← whnfR (goal.getArg! 2)
+          let lhs ← mv'.withContext <| whnfR (goal.getArg! 2)
           if lhs.isAppOfArity ``BIBase.pure 3 && (lhs.getArg! 2).isConstOf ``True then
             evalTactic (← `(tactic| iintro -))
     -- keep the `wp_apply_cont` tag of the continuation
@@ -3810,6 +3890,7 @@ elab "wp_untag_cont" : tactic => do
   for g in ← getUnsolvedGoals do
     if (← g.getTag) == `wp_apply_cont then g.setTag .anonymous
 
+open Lean Elab Tactic in
 /-- `wp_apply_core lem` applies the specification `lem`
 (a Lean lemma or an Iris hypothesis, optionally specialized with
 `lem $$ spat1 spat2 ...`) to the WP goal. The conclusion of `lem` must be a WP
@@ -3820,8 +3901,17 @@ goals; a leading `▷` on a goal is stripped and trivial `True` goals are closed
 The last goal is the continuation, e.g. `∀ x, Q -∗ WP K[v] {{ Φ }}`.
 
 Unlike `wp_apply` (in `Perennial/Golang/Theory/Auto.lean`), this does no
-`isPkgInit` solving, introduction or automation. -/
-macro "wp_apply_core " pmt:pmTerm : tactic =>
-  `(tactic| focus ((wp_apply_raw $pmt) <;> wp_apply_post); wp_untag_cont)
+`isPkgInit` solving, introduction or automation. Like `wp_apply`, it runs
+without error recovery (`withNoSorry`): a failing post-processing step on one
+of the goals is an error, never an admitted goal. -/
+elab "wp_apply_core " pmt:pmTerm : tactic => do
+  let tac ← `(tactic| focus ((wp_apply_raw $pmt) <;> wp_apply_post); wp_untag_cont)
+  withNoSorry `wp_apply_core do
+    try evalTactic tac
+    catch ex =>
+      if let .internal id _ := ex then
+        if id == abortTacticExceptionId then
+          throwError "wp_apply_core: a step on one of the goals failed (aborted)"
+      throw ex
 
 end Perennial

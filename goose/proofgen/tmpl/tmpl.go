@@ -71,6 +71,8 @@ func loadTemplates() *template.Template {
 	funcs := template.FuncMap{
 		"indent": indent,
 		"leanq":  leanq,
+		"tpGo":   glang.LeanIdent,
+		"tpVal":  func(p string) string { return glang.LeanIdent(glang.TypeParamValue(p)) },
 		"trimgo": func(s string) string { return strings.TrimPrefix(s, "go!") },
 	}
 	tmpl, err := tmpl.Funcs(funcs).ParseFS(tmplFS, "*.tmpl")

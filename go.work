@@ -1,7 +1,9 @@
-go 1.26
+go 1.26.0
 
 use (
 	.
 	./goose/testdata/examples
 	./goose/testdata/goose-tests
+	./goose/testdata/negative-tests/loopvar_gomod121
+	./proph
 )

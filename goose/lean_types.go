@@ -60,13 +60,10 @@ func leanForall(binders string, body string) string {
 
 func (ctx *Ctx) namedTypeParams(spec *ast.TypeSpec) []string {
 	namedType := ctx.typeOf(spec.Name).(*types.Named)
-	var params []string
 	if tps := namedType.TypeParams(); tps != nil {
-		for i := range tps.Len() {
-			params = append(params, tps.At(i).Obj().Name())
-		}
+		return typeParamNames(tps)
 	}
-	return params
+	return nil
 }
 
 // leanApplied renders `f a1 ... an` (with f and ai identifiers)
@@ -84,7 +81,7 @@ func leanApplied(f string, args []string) string {
 func primed(xs []string) []string {
 	var ys []string
 	for _, x := range xs {
-		ys = append(ys, x+"'")
+		ys = append(ys, glang.TypeParamValue(x))
 	}
 	return ys
 }
@@ -99,7 +96,7 @@ func (ctx *Ctx) namedLeanTypeDecl(spec *ast.TypeSpec) string {
 
 	switch ctx.filter.GetAction(spec.Name.Name) {
 	case declfilter.Axiomatize:
-		w.WriteString(leanAxiomTypeDecl(ns, params))
+		w.WriteString(leanOpaqueTypeDecl(ns, params))
 	case declfilter.Translate:
 		switch t := ctx.typeOf(spec.Type).(type) {
 		case *types.Struct:
@@ -115,21 +112,31 @@ func (ctx *Ctx) namedLeanTypeDecl(spec *ast.TypeSpec) string {
 	return w.String()
 }
 
-// leanAxiomTypeDecl declares ns (with type parameters params), the Lean type of
-// the values of a type goose cannot translate, and its zero value, as axioms.
-func leanAxiomTypeDecl(ns string, params []string) string {
+// leanOpaqueTypeDecl declares ns (with type parameters params), the Lean type
+// of the values of a type goose cannot translate, and its zero value, as opaque
+// constants. Lean's opaque needs its type inhabited, which ZeroVal ns is not for
+// an opaque type ns: ns is the carrier of an opaque nonempty type instead, so
+// that the zero value can be an opaque choice of one of its elements.
+func leanOpaqueTypeDecl(ns string, params []string) string {
 	w := new(strings.Builder)
 	typeBinders := leanTypeParamBinders(params, "Type")
-	tApplied := leanApplied(ns, params)
-	fmt.Fprintf(w, "axiom %s : %s\n", ns, leanForall(typeBinders, "Type"))
-	zvBinders := ""
-	if len(params) > 0 {
-		zvBinders = "{" + strings.TrimSuffix(strings.TrimPrefix(typeBinders, "("), ")") + "}"
-		for _, p := range params {
-			zvBinders += " [ZeroVal " + glang.LeanIdent(p) + "]"
-		}
+	sep := ""
+	implicitBinders := ""
+	if typeBinders != "" {
+		sep = " "
+		implicitBinders = "{" + strings.TrimSuffix(strings.TrimPrefix(typeBinders, "("), ")") + "} "
 	}
-	fmt.Fprintf(w, "axiom %s.zero_val : %s\n", ns, leanForall(zvBinders, "ZeroVal "+tApplied))
+	tApplied := leanApplied(ns, params)
+	nonemptyApplied := leanApplied(ns+".nonempty_type", params)
+	fmt.Fprintf(w, "opaque %s.nonempty_type%s%s : NonemptyType.{0}\n", ns, sep, typeBinders)
+	fmt.Fprintf(w, "def %s%s%s : Type := %s.type\n", ns, sep, typeBinders, nonemptyApplied)
+	fmt.Fprintf(w, "instance %s.nonempty %s: Nonempty %s := %s.property\n",
+		ns, implicitBinders, tApplied, nonemptyApplied)
+	zvBinders := implicitBinders
+	for _, p := range params {
+		zvBinders += "[ZeroVal " + glang.LeanIdent(p) + "] "
+	}
+	fmt.Fprintf(w, "opaque %s.zero_val %s: ZeroVal %s := ⟨Classical.ofNonempty⟩\n", ns, zvBinders, tApplied)
 	fmt.Fprintf(w, "attribute [instance] %s.zero_val", ns)
 	return w.String()
 }
@@ -227,8 +234,8 @@ func (ctx *Ctx) namedTypeLeanPropClassDecl(spec *ast.TypeSpec) typeAssumptionsDe
 	var params []string
 	if t.TypeParams() != nil {
 		var targs []types.Type
+		params = typeParamNames(t.TypeParams())
 		for i := range t.TypeParams().Len() {
-			params = append(params, t.TypeParams().At(i).Obj().Name())
 			targs = append(targs, t.TypeParams().At(i))
 		}
 		inst, _ := types.Instantiate(nil, t, targs, false)
@@ -253,7 +260,7 @@ func (ctx *Ctx) namedTypeLeanPropClassDecl(spec *ast.TypeSpec) typeAssumptionsDe
 		if len(params) > 0 {
 			binders = goBinders + " " + valBinders
 			for _, p := range params {
-				pi, pi_ := glang.LeanIdent(p), glang.LeanIdent(p+"'")
+				pi, pi_ := glang.LeanIdent(p), glang.LeanIdent(glang.TypeParamValue(p))
 				binders += fmt.Sprintf(" [ZeroVal %s] [TypeRepr %s %s]", pi_, pi, pi_)
 			}
 		}
@@ -287,10 +294,9 @@ func (ctx *Ctx) namedTypeLeanPropClassDecl(spec *ast.TypeSpec) typeAssumptionsDe
 
 	if !types.IsInterface(t) {
 		// for every method in `t`
-		for i := range goMset.Len() {
-			selection := goMset.At(i)
-			methodName, index := selection.Obj().Name(), selection.Index()
-			if ctx.filter.GetAction(typeName+"."+methodName) == declfilter.Axiomatize {
+		for _, m := range ctx.methodDecls(goMset) {
+			selection, methodName, index := m.selection, m.name, m.selection.Index()
+			if ctx.methodAxiomatized(typeName, selection) {
 				continue
 			}
 			var impl string
@@ -319,10 +325,9 @@ func (ctx *Ctx) namedTypeLeanPropClassDecl(spec *ast.TypeSpec) typeAssumptionsDe
 		}
 
 		// for every method in `*t`
-		for i := range goPtrMset.Len() {
-			selection := goPtrMset.At(i)
-			methodName, index := selection.Obj().Name(), selection.Index()
-			if ctx.filter.GetAction(typeName+"."+methodName) == declfilter.Axiomatize {
+		for _, m := range ctx.methodDecls(goPtrMset) {
+			selection, methodName, index := m.selection, m.name, m.selection.Index()
+			if ctx.methodAxiomatized(typeName, selection) {
 				continue
 			}
 			var impl string
@@ -376,6 +381,27 @@ func (ctx *Ctx) namedTypeLeanPropClassDecl(spec *ast.TypeSpec) typeAssumptionsDe
 		VerbatimDecl: glang.VerbatimDecl{Content: leanClass(glang.LeanEncodedName(typeName+"_Assumptions"), " [GooseExts] "+leanClassParams, fields)},
 		fields:       len(fields),
 	}
+}
+
+type methodDecl struct {
+	selection *types.Selection
+	name      string
+}
+
+// methodDecls returns the methods of mset with the names of their
+// declarations: the method's name, or only its `'deferred` variant for a
+// method in `recovering` (see recoveringFuncs).
+func (ctx *Ctx) methodDecls(mset *types.MethodSet) []methodDecl {
+	var ms []methodDecl
+	for i := range mset.Len() {
+		sel := mset.At(i)
+		name := sel.Obj().Name()
+		if ctx.recovering[sel.Obj().(*types.Func).Origin()] {
+			name += "'deferred"
+		}
+		ms = append(ms, methodDecl{sel, name})
+	}
+	return ms
 }
 
 // structFieldAssumptions adds the StructFieldGet and StructFieldSet steps of the
@@ -434,9 +460,8 @@ func (ctx *Ctx) methodSigLean(n locatable, sig *types.Signature) (s string, ok b
 	return glang.LeanTermOf(ctx.nameableSignature(n, sig)), true
 }
 
-// typeNameable reports whether every named type t mentions is predeclared, of
-// this package or of an imported package, and every alias it mentions is the
-// universe's or one this package translates.
+// typeNameable reports whether every named type and alias t mentions is
+// predeclared, of this package or of an imported package.
 func (ctx *Ctx) typeNameable(t types.Type, seen map[types.Type]bool) bool {
 	if seen[t] {
 		return true
@@ -477,13 +502,6 @@ func (ctx *Ctx) typeNameable(t types.Type, seen map[types.Type]bool) bool {
 	case *types.Named:
 		return named(t.Obj().Pkg(), t.TypeArgs())
 	case *types.Alias:
-		// an alias that is not translated is declared as an axiom without a
-		// descriptor (`axiom A : go.GoType`), which glangType cannot name: only
-		// the universe's aliases (any) and this package's translated ones
-		if pkg := t.Obj().Pkg(); pkg != nil &&
-			(pkg.Path() != ctx.pkgPath || ctx.filter.GetAction(t.Obj().Name()) != declfilter.Translate) {
-			return false
-		}
 		return named(t.Obj().Pkg(), t.TypeArgs())
 	case *types.Pointer:
 		return all(t.Elem())
@@ -578,9 +596,9 @@ func (ctx *Ctx) toLeanTypeP(l locatable, t types.Type, primed bool) string {
 		return baseName
 	case *types.TypeParam:
 		if primed {
-			return glang.LeanIdent(t.String() + "'")
+			return glang.LeanIdent(glang.TypeParamValue(typeParamName(t)))
 		}
-		return glang.LeanIdent(t.String())
+		return glang.LeanIdent(typeParamName(t))
 	case *types.Struct:
 		if t.NumFields() == 0 {
 			return "Unit"
@@ -616,17 +634,14 @@ func (ctx *Ctx) leanPackagePropClass(typeSpecs []*ast.TypeSpec) string {
 		if ctx.filter.GetAction(name) == declfilter.Axiomatize {
 			continue
 		}
-		var params []string
-		if f.Type.TypeParams != nil {
-			for _, p := range f.Type.TypeParams.List {
-				for _, name := range p.Names {
-					params = append(params, name.Name)
-				}
-			}
-		}
+		params := ctx.typeParamList(f.Type.TypeParams)
 		var typeArgs []string
 		for _, p := range params {
 			typeArgs = append(typeArgs, glang.LeanIdent(p))
+		}
+		if ctx.recovering[ctx.info.Defs[f.Name].(*types.Func)] {
+			// only F'deferred is declared (see recoveringFuncs)
+			name += "'deferred"
 		}
 		impl := leanApplied(glang.LeanIdent(glang.FuncImpl(name)), params)
 		fields = append(fields, leanClassField{name: name + "_unfold",
@@ -649,4 +664,25 @@ func (ctx *Ctx) leanInfoInstance() string {
 	}
 	return fmt.Sprintf("noncomputable instance info' : PkgInfo %s where\n  pkgImportedPkgs := [%s]",
 		ctx.pkgIdent, strings.Join(imps, ", "))
+}
+
+// methodAxiomatized says whether a method of a method set of the type
+// typeName has no MethodUnfold: whether the filter axiomatizes `T.m`, and,
+// for a method promoted through embedded fields, also the declaring method's
+// own name `U.m` (U its receiver's named type; in a whole-package model,
+// where translate = ["!*"], only the declaring method is a declaration).
+func (ctx *Ctx) methodAxiomatized(typeName string, selection *types.Selection) bool {
+	if ctx.filter.GetAction(typeName+"."+selection.Obj().Name()) != declfilter.Axiomatize {
+		return false
+	}
+	if len(selection.Index()) > 1 {
+		recv := selection.Obj().(*types.Func).Signature().Recv().Type()
+		if p, ok := recv.(*types.Pointer); ok {
+			recv = p.Elem()
+		}
+		if n, ok := types.Unalias(recv).(*types.Named); ok {
+			return ctx.filter.GetAction(n.Obj().Name()+"."+selection.Obj().Name()) == declfilter.Axiomatize
+		}
+	}
+	return true
 }

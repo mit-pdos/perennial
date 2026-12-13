@@ -33,7 +33,7 @@ theorem sort.nextPowerOfTwo.wp_proof
   wp_apply wp_Len with %l %Hl
   iapply HΦ
   ipureintro
-  obtain ⟨_, Hlt, Hle⟩ := Hl
+  obtain ⟨_, Hlt, Hle, -⟩ := Hl
   have hu : uint.Z length = sint.Z length := by word
   rcases Hle with Hle | Hle
   · subst Hle; simp at h

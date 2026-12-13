@@ -38,7 +38,7 @@ func (tr *typesTranslator) translateStructType(spec *ast.TypeSpec, s *types.Stru
 	if spec.TypeParams != nil {
 		for _, tp := range spec.TypeParams.List {
 			for _, name := range tp.Names {
-				decl.TypeParams = append(decl.TypeParams, name.Name)
+				decl.TypeParams = append(decl.TypeParams, glang.TypeParamName(name.Name, len(decl.TypeParams)))
 			}
 		}
 	}
@@ -88,7 +88,7 @@ func (tr *typesTranslator) translateType(spec *ast.TypeSpec) []tmpl.TypeDecl {
 		if spec.TypeParams != nil {
 			for _, tp := range spec.TypeParams.List {
 				for _, name := range tp.Names {
-					decl.TypeParams = append(decl.TypeParams, name.Name)
+					decl.TypeParams = append(decl.TypeParams, glang.TypeParamName(name.Name, len(decl.TypeParams)))
 				}
 			}
 		}
@@ -272,7 +272,7 @@ func (tr *typesTranslator) toLeanType(t types.Type) string {
 		switch t.Name() {
 		case "uint64", "int64", "uint", "int", "float64", "uintptr":
 			return "w64"
-		case "uint32", "int32", "float32":
+		case "uint32", "int32", "rune", "float32":
 			return "w32"
 		case "uint16", "int16":
 			return "w16"
@@ -303,6 +303,10 @@ func (tr *typesTranslator) toLeanType(t types.Type) string {
 	case *types.Named:
 		var base string
 		if pkg := t.Obj().Pkg(); pkg != nil {
+			// rooted, as goose's references (pkgRef): a relative `sync.Mutex` from
+			// inside namespace `internal.testlog` would resolve to
+			// `internal.sync.Mutex`, and a type of this package to a field
+			// projection of the same name
 			base = "_root_.Perennial." + glang.LeanNamespace(pkg.Path()) + "." + glang.LeanIdent(t.Obj().Name())
 		} else {
 			// universe types (error) are modeled by the framework
@@ -317,7 +321,7 @@ func (tr *typesTranslator) toLeanType(t types.Type) string {
 		}
 		return base
 	case *types.TypeParam:
-		return glang.LeanQuote(t.Obj().Name() + "'")
+		return glang.LeanIdent(glang.TypeParamValue(glang.TypeParamName(t.Obj().Name(), t.Index())))
 	case *types.Struct:
 		if t.NumFields() == 0 {
 			return "Unit"

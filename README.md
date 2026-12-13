@@ -37,8 +37,13 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   state (`GooseLocalGS`), from a client-chosen precondition `P L` of the
   generation's local ghost state `L`, which each generation's proof guarantees
   for the next generation after its crash, from its persistent `crashed` token (exclusive with the `notCrashed` that its state interpretation owns,
-  `GooseLang/CrashToken.lean`). There are no crash reasoning principles yet
-  (no `crash_own`). End-to-end example: the Go package
+  `GooseLang/CrashToken.lean`) and a later credit `£ 1` (example:
+  `ProgramLogic/GenStartTest.lean`). There are no crash reasoning principles yet
+  (no `crash_own`) beyond the crash-token update (`ncfupd`,
+  `GooseLang/NotCrashed.lean`), by which a ghost step may use `notCrashed`
+  (to open an invariant `inv N (P ∨ crashed ∗ tok)` shared with later
+  generations), before a step or in the client's update of a channel
+  operation's atomic update. End-to-end example: the Go package
   `goose/testdata/examples/crashfs`, a boot program on a toy filesystem
   (`GooseLang/Ext/Fs`, Go side `crashfs/fsext`; not a sound model of a Linux
   filesystem, see `GooseLang/Ext/Fs/Impl.lean`) whose `panic` assertions never
@@ -57,7 +62,11 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   `goose_dist_crash_adequacy` combines this with crash adequacy: each
   generation of each node is proved with the standard WP from a client-chosen
   precondition `P i L`, which it guarantees for the node's next generation, as
-  in `goose_crash_adequacy`. End-to-end example: the Go package
+  in `goose_crash_adequacy`. `goose_dist_mixed_crash_adequacy` is for systems
+  where only some nodes crash: the nodes `crashing ++ stable`, of which the
+  crashing ones owe that guarantee and the stable ones (which never crash) owe
+  only their WP, as without crashes (example:
+  `ProgramLogic/MixedCrashTest.lean`). End-to-end example: the Go package
   `goose/testdata/examples/netfs`, three nodes on a toy network
   (`GooseLang/Ext/Net`, Go side `netfs/netext`, whose primitives are stubs: the
   extension is a specification of a network) and the toy filesystem, where a
@@ -80,7 +89,10 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   `sync.WaitGroup`'s) is below `T`, and that a stock of `T - 1` copies of a
   resource lent to threads for their thread tokens never runs out
   (`Proof/ThreadPool.lean`; e.g. an `RWMutex`'s reader tokens,
-  `Proof/sync/RWMutexThreads.lean`). For this the trusted semantics counts the
+  `Proof/sync/RWMutexThreads.lean`). A token splits into `T` levels
+  (`levelTok l`), each with its own `T - 1` tokens, so that a thread can lend
+  part of its token and keep the rest (`sync.tokJoinL`, pools at a level); the
+  levels are ghost state only. For this the trusted semantics counts the
   live threads (`state.threads`): `Fork e` spawns `e ;; ThreadExit` and
   increments it, and the no-op `ThreadExit` decrements it.
   The bounds are *unspecified parameters*, not constants: they are fields of
@@ -98,8 +110,18 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   the client discharges the proof's premises about the bounds; the main
   thread's postcondition must exclude panics, see "Panics" below) and are about
   real executions of *fewer than `N` steps* along which *fewer than `T`
-  threads are live*, explicit hypotheses. See
-  `docs/PERENNIAL_PROOF_REFERENCE.md`, "Time receipts" and "Thread tokens".
+  threads are live*, explicit hypotheses. `goose_adequacy` states the thread
+  hypothesis over *every* execution of `n` steps (`RealThreadsBelow T n`);
+  `goose_adequacy_below`/`goose_invariance_below`
+  (`GooseLang/AdequacyAlong.lean`) state it of the one execution the theorem
+  concludes about (`RealNstepsBelow T n`: fewer than `T` threads in each of its
+  configurations), so that a program whose goroutine count is unbounded over
+  all schedules can still use a constant `T` without bounding the step count by
+  it. The crash and distributed theorems have the same forms:
+  `goose_crash_adequacy_below` over `RealCrashNstepsBelow` (`AdequacyAlong.lean`),
+  and `goose_dist_adequacy_below`, `goose_dist_crash_adequacy_below` and
+  `goose_dist_mixed_crash_adequacy_below` over `DistCrashNstepsBelow`
+  (`DistAdequacy.lean`). See `docs/PERENNIAL_PROOF_REFERENCE.md`, "Time receipts" and "Thread tokens".
 * **Iris substrate.** iris-lean provides the BI, proof mode, invariants,
   ghost maps, later credits and the WP. General-purpose libraries that iris-lean
   lacks (finite maps and sets, machine words, list lemmas) live in
@@ -113,11 +135,33 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
     are discharged with `word`, `omega` and `bv_omega`. Do not use `bv_decide`/`native_decide`: they trust
     native code (`Lean.ofReduceBool`); prove bitwise facts via `toNat`.
   * `GoString` is `List w8`.
-* **64-bit platform.** The Go semantics assumes a 64-bit platform: the
+* **Platform: gc on linux/amd64 (trusted assumption).** The model assumes Go
+  programs are built by gc for linux/amd64. Every allocation address lies in
+  `(0, maxAddr]`, `maxAddr = 2^47` (`GooseLang/Lang.lean`, `IsFresh`/`IsFreshBytes`),
+  gc's user address space there, and proofs use that bound to rule out address
+  overflow (`unsafe.Slice`, `unsafe.Add`). A string is no longer than `maxAddr`
+  either: `len` of a longer one is an `AngelicExit` (`internal_string_len_step`,
+  `Golang/Defn/String.lean`; "Model assumptions (overflow)" below). The bound is false elsewhere, where
+  a proof may claim "no panic" for a program gc stops:
+  * aix/ppc64: gc's heap hints lie above `0xa0<<52`.
+  * linux/arm64 PIE and android: globals and `zerobase` load near
+    `0xaaaa_xxxx_xxxx`, above 2^47, and the heap's fallback reservation maps near 2^48.
+  * s390x: the user address space (`TASK_SIZE`) is 2^64.
+
+  `docs/KNOWN_LIMITATIONS.md`, "Platform", repeats this.
+  The standard library is translated with the build tag `purego`
+  (`etc/update-goose-new.py`), which selects the pure-Go code of the crypto
+  packages (`crypto/sha1`'s `blockGeneric`, where the default build calls
+  assembly) and changes no other package; build tags are those of a whole
+  build, so the results are about programs built with `-tags purego`. Goose
+  translates the build without `GOEXPERIMENT=boringcrypto` (`boring.Enabled` is
+  the constant `false`), so the results do not cover a BoringCrypto build.
+  The Go semantics also assumes a 64-bit platform: the
   word-sized types `int`, `uint` and `uintptr` are 64-bit (values `w64`).
   `uintptr` (`go.UintptrSemantics`, `Perennial/Golang/Defn/Predeclared.lean`)
-  is an integer type like `uint64`. Pointer/`unsafe.Pointer` to/from `uintptr`
-  conversions are not modelled: they are stuck.
+  is an integer type like `uint64`. `uintptr(p)` of an `unsafe.Pointer` is an
+  arbitrary word, and the other conversions between pointers and `uintptr` are stuck
+  (`unsafe.Semantics`, `Perennial/Golang/Defn/Unsafe.lean`).
 * **Integers and floats are bytes.** A value of an integer or float type of `w`
   bytes (`go.IsPlainScalar`, `Perennial/Golang/Defn/Predeclared.lean`) is `w`
   heap cells holding its little-endian bytes, allocated together (`AllocBytes`)
@@ -147,16 +191,24 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
     `x := make([]struct{}, 1<<62); x = append(x, x...)` panics with
     "growslice: len out of range". A program with that bug verifies.
 
+  * a string's length (`internal_string_len_step`, `Golang/Defn/String.lean`): `len`
+    of a string longer than `maxAddr` is an `AngelicExit`. Every string goose
+    translates has its bytes in memory, which gc keeps below `maxAddr`
+    ("Platform"). `unsafe.String` can build a longer view; its rule
+    (`Golang/Defn/Unsafe.lean`) is stuck unless the string ends below `maxAddr`,
+    and loads each of its bytes, so a call that reaches past the allocated bytes
+    may get stuck rather than build a string longer than `maxAddr`. Goose refuses `unsafe.StringData`.
+
   Only a length that must exist in memory may be assumed away; a length Go
   computes and checks *before* allocating is reachable. Overflows that a
   program *can* reach are not assumed away. `strings.Join` is one: Go sums the
   elements' lengths and panics before allocating anything, so a few gigabytes
   of aliased elements (`make([]string, 1<<30+1)` with a long separator) reach
-  the panic. **Known, not yet fixed:** `Join` is still a trusted model that
-  omits that panic, and `strings.wp_Join` has no premise excluding it (a fix
-  that translates the real `Join` is on branch `join-translation`; its model of
-  `strings.Builder.String` must first be made stuck where Go's `String`
-  aliases the builder's buffer). `sync.WaitGroup`'s
+  the panic. Goose translates the real `Join`, over `strings.Builder` (the real
+  Go too, but for three Go models in `goose/model/overlay/strings/builder.go`:
+  `String`, which is stuck where Go's `String` aliases the builder's buffer,
+  `copyCheck` and `Reset`), so the panic is in the model, and `strings.wp_Join`
+  requires the result to be shorter than `2^61` bytes. `sync.WaitGroup`'s
   `int32` counter is another (two `Add(1 << 30)` calls panic in Go): `WaitGroup.Add`
   is Goose's translation, and `WaitGroup.wp_Add` asks its caller to bound the
   new counter by `2^31`. A caller whose counter is backed by one goroutine per
@@ -164,11 +216,98 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   threadBound GF`, and the client assumes `threadBound GF ≤ 2^31` at adequacy
   time (`ProgramLogic/ThreadTokensTest.lean`, `docs/PERENNIAL_PROOF_REFERENCE.md`
   "Thread tokens").
+* **Model assumption (stack depth).** `runtime.callers` (`TrustedCode/runtime.lean`, behind
+  `runtime.Callers`) reports at most `2^40 - 1` frames, so it returns fewer frames than a buffer
+  of `2^40` or more holds (zap's `stacktrace.Capture` doubles its buffer until it is not filled,
+  and stops). Go reports fewer than `2^39`: a stack is at most `maxstackceiling` (2e9 bytes on
+  64-bit, which `debug.SetMaxStack` does not raise), so at most `250_000_000` physical frames,
+  each expanded into at most `2081` inlined frames with the compiler's default flags (the
+  inliner's largest budget). Only compiler debug flags (`-gcflags=-d=pgoinlinebudget=N`,
+  `-d=inlbudgetslack=N`) or `GOEXPERIMENT=newinliner` could raise the inlining depth past that;
+  a build with them is outside what the model covers.
+* **Model assumption (SHA-256 collisions), opt-in.** `crypto/sha256.Sum256` is a
+  trusted model over the SHA-256 extension (`GooseLang/Ext/Sha256/Impl.lean`): an
+  opaque function `sha256Hash` and a global state of every input hashed so far.
+  The extension takes a filter `ok` of the hash steps a run allows; a step `ok`
+  refuses is an `AngelicExit`. With `sha256NoFilter` (every step allowed) the
+  model removes no execution, and Go's collisions are executions of the model.
+  A theorem may instead assume `Sha256NoCollision ok`: `ok` allows the hash step
+  to return `h` for an input only if no other input hashed before has the hash
+  `h`. Such a theorem covers only the runs with no SHA-256 collision among the
+  inputs hashed during the run (instantiated with `sha256NoCollisionFilter`, it
+  covers exactly those). This is a cryptographic assumption, reachable in
+  principle and so not of the overflow kind above: it is never made by the
+  semantics, only by a top-level statement that names `Sha256NoCollision ok` as a
+  hypothesis (`GooseLang/Ext/Sha256/Adequacy.lean`). Only `crypto.sha256.is_hash_inj`
+  needs it.
+* **The process environment is not in core GooseLang.** The environment a program was launched
+  with belongs to an OS extension, not to the core state: `syscall.Getenv` is a Go model over the
+  primitive stub `envGet` (`goose/model/overlay/syscall/env.go`), whose trusted model
+  (`TrustedCode/syscall.lean`) is the operation `ExternalOp "os" "Getenv"` of an extension named
+  `os`, which the program's extensions must provide (etcd-grove's Linux extension `fsExt` does, with
+  the environment in its per-machine state); without one, the call is stuck. `os.Getenv` is
+  translated from its real body over it. Evidence for the model's Go: `goose/model/runtime/env_test.go`.
+* **The clock is an extension.** The runtime's clock reading `time.now` (behind `time.Now`,
+  `Since`, `Until`, the timers) is a trusted model (`TrustedCode/time.lean`) over the operation
+  `ExternalOp "time" "now"` of the clock extension (`GooseLang/Ext/Clock/Impl.lean`), which the
+  program's extensions must provide (without it, every program that initializes `time` is
+  stuck). Each machine has a monotonic clock: a reading is any value at least the machine's
+  previous reading of the same boot (a crash restarts it), with any wall clock (normalized
+  nanoseconds), at a real time (model-only: the shared state's `now`, which a reading advances and
+  records). There is no bound on drift or on the clocks' rate: a machine's state keeps only its
+  boot's last reading with its real time (`ClockLocal.last`), so a step relates a machine's
+  consecutive readings and their real times, and a top-level statement may assume a bound as a
+  condition on each step. `machineClockLb` (`Ext/Clock/Specs.lean`) orders a machine's successive
+  readings in the specs of `time.now` and `time.Now`; `ownRealTime` and `realTimeLb` give a
+  reading's real time (`wp_clockNowAU`). Evidence for each decision of the semantics:
+  `goose/model/runtime/clock_test.go`.
+* **Environment premise (GODEBUG `fips140`), opt-in.** `crypto/fips140`'s
+  `enabled` (`godebug.New("fips140").Value() == "only"`) is a trusted
+  initializer (`TrustedCode/crypto/fips140.lean`) over `godebugFips140`, an
+  opaque string standing for the text of the run's `fips140` GODEBUG setting,
+  of which nothing is proved. In mode `only`, `crypto/sha1.Sum` panics. A theorem whose
+  proof needs the mode off names `GodebugFips140Off` (the setting is unset or
+  `off`) as a hypothesis, and then covers only the runs with that setting; it is
+  the condition under which the initializers of `crypto/internal/fips140` and
+  `crypto/internal/fips140/check` do not panic (with `purego`, FIPS 140-3 mode
+  panics at start). The model makes no such assumption itself. In
+  `crypto/rand`'s closure `crypto/internal/fips140`'s `init` is translated (over
+  the trusted `crypto/internal/fips140deps/godebug.Value`, which returns
+  `godebugFips140` or `""`), so the model runs it: `crypto/rand`'s
+  `initialize'.spec` (and those of the packages between) takes the condition on
+  the machines' initial state `godebugFips140 = "" ∨ godebugFips140 = "off"` as
+  a hypothesis, written out. `check`'s `init` is not run; with FIPS 140-3 mode
+  on, the model is stuck in `crypto/internal/fips140/drbg`'s `init` (the Go model
+  of `fips140.CAST`) where Go panics in `check`'s. A package that reaches them only
+  through `crypto/fips140` runs neither (`docs/KNOWN_LIMITATIONS.md`, "crypto/rand":
+  unsound, open). The trusted initializer stands in for translating
+  `internal/godebug` (by the user's decision, 2026-11-23), which goose
+  translates but for four `go:linkname` hooks (`setUpdate`, whose model would
+  have to hand it the environment, `registerMetric`, `setNewIncNonDefault`,
+  `write`) and which needs `sync.Map` and `internal/bisect`, not translated.
+* **Environment premises (the build's `runtime.buildVersion`), opt-in.** The string `Version`
+  returns is the trusted initializer's `runtime.buildVersionValue` (`TrustedCode/runtime.lean`),
+  an opaque string standing for what the linker wrote into the binary, of which nothing is
+  proved. A theorem whose proof needs a property of it (for example that it is valid UTF-8,
+  which a standard `go build` gives and only `-ldflags -X runtime.buildVersion=<s>` can break)
+  names the property as a hypothesis, and then covers only the builds with it.
+* **Model assumptions (initial states).** An extension's
+  `ExtSemantics.initLocal`/`initGlobal` (`GooseLang/Lang.lean`, default `True`)
+  are what a top-level theorem assumes of the states its execution starts from.
+  A value other than the default is either an assumption that every real start
+  of a machine satisfies, or a constraint on state only the model has (sha256's
+  `initGlobal`: nothing hashed yet); its docstring says which. The two must be
+  jointly satisfiable, or every `_init` adequacy theorem is vacuous: each
+  extension that sets one has a checked `example` of `∃ g s, initGlobal g ∧
+  initLocal s g` next to its instance (sha256's, `Ext/Sha256/Impl.lean`:
+  `⟨(∅ : Sha256State), (), rfl, trivial⟩`).
 * **Panics.** A panic outcome is a value, `PanicV p`, that unwinds every
   evaluation frame but that of `Catch e h k` (`GooseLang/Lang.lean`); `panic(p)`
   steps to it, a function with `defer`s runs its body under a `Catch`
   (`Golang/Defn/Defer.lean`), and `recover()` (Goose translates it only directly
-  in a deferred function literal) reads and clears the panic. A postcondition
+  in a deferred function literal, or in a function or method `F` that `defer
+  F(...)` calls as `F'deferred`, passing the cell as `$recover`) reads and clears
+  the panic. A postcondition
   receives panics too, a spec `{{ P }} e {{ RET v; Q }}` excludes them, and a
   goroutine must not panic (`wp_fork`: `forkPost`). The adequacy theorems
   (`goose_adequacy` and the grove/disk ones) require the main thread's
@@ -179,34 +318,106 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   `Catch`, so a verified program does not die of a panic within the step bound.
   Run-time panics of builtins (`Panic "msg"`) are stuck. See
   `docs/PERENNIAL_PROOF_REFERENCE.md`, "Panics".
+* **Program exit.** `os.Exit` is translated over `syscall.Exit`, whose trusted
+  model is `AngelicExit` (`TrustedCode/syscall.lean`, which shares it with the
+  Go models' exit primitive `internal/gomodel.Exit`): the calling goroutine
+  steps forever, so its deferred functions never run and its code after the call
+  is unreachable (`syscall.Exit.spec` has postcondition `False`). The other
+  goroutines keep running in the model, where Go stops them, as after `main`
+  returns: every Go execution is a prefix of the model's, so the adequacy
+  theorems' conclusions (no stuck thread, no unrecovered panic) cover Go up to the
+  exit, and a proof must also show the other goroutines safe after it. An exit is
+  not a failure: `os.Exit(1)` (and a logger's `Fatal`) ends a run that the
+  theorems count as safe; a program that reports a violation by exiting is not
+  checked by them.
+* **Skipped package variables.** A package variable listed in a `[[skip]]`
+  entry of its goose config (`names`, and a required `reason`) is not
+  translated at all: goose emits no Lean name, no `X.init`, no allocation and
+  no step in `initialize'`, and lists the skipped variables with their
+  reasons in the package's `skipped' : List go.SkippedVar`
+  (`Golang/Defn/Pkg.lean`). Translated code that names one (in its package or
+  one that imports it) is a goose error, and hand-written Lean cannot name it,
+  so that verified code never touches the variable holds by construction. The
+  trusted claim of each entry is its reason: *not running the variable's Go
+  initializer is unobservable* (it terminates, cannot panic, and has no effect
+  beyond the variable). A blank variable (`var _ = ...`) is listed by its
+  position, `"_@file.go:L"`, with its own reason; a package that skips one
+  lists all of its blank variables, so that one a Go upgrade adds or moves
+  fails the translation until its entry is reviewed. Each entry of `skipped'`
+  carries the variable's Go declaration, so a changed initializer changes the
+  generated file, and `etc/trusted-delta.py` reports every added, removed or
+  changed `skipped'` entry as a change to the trusted base. (Hand-written Lean
+  can still write a skipped variable's address from a literal name,
+  `GlobalVarAddr go!"pkg.X"`: `trusted-delta` flags every such literal,
+  `global-var-addr`, and a load or store through it is stuck, as the variable
+  is never allocated.) `goose/cmd/skiplint`, run by
+  `etc/update-goose-new.py` after translating and separate from goose, warns
+  on the side about a skipped initializer that stores to a package variable
+  or takes one's address, directly or through its package's functions; it is
+  best-effort (it does not follow other packages, interfaces or pointers it
+  did not see taken), so every reason is still reviewed.
+  `grep -A3 '\[\[skip\]\]' Perennial/Code` lists the entries; the
+  `review-trusted` rule R11 says how to check one.
 * **Trusted package-variable initializers.** A package variable listed in a
   goose config's `trusted` gets its initializer `X.init` (allocation included)
-  from `Perennial/TrustedCode`. **Accepted for now, to remove later:** five such
+  from `Perennial/TrustedCode`. A few of them do nothing (`λ: <>, #()`)
+  although translated code is to read the variable once it is modelled
+  (`os.Stdout`, `log.std` and `math.useFMA`, until they get real models:
+  perennial#663): the variable is then not allocated, so a load or store of it
+  is stuck (taking its address steps), and each docstring says why skipping
+  Go's initializer is sound. An initializer of several variables
+  (`var c, d = pair()`, one Go evaluation) that is trusted or axiomatized
+  runs `c.init` then `d.init`: goose cannot split the evaluation, so by
+  convention the first variable's `init` carries all of it (its effects, any
+  panic, and the variables it gives values to), each later one only what is
+  left for its own variable (nothing, if the first did it all), and the first
+  one's docstring says so. **Accepted for now, to remove later:** three such
   models are trusted although goose translates the real source, so the
   `review-trusted` rule R2 grades them REWORK; they were accepted (2026-10-19)
   to finish the standard library's init proofs, and later reviews and
   soundness work should translate them away:
-  `crypto/ed25519.cryptocustomrand` and `time.asynctimerchan` (no-ops; the fix
+  `time.asynctimerchan` (the fix
   translates `internal/godebug`, trusting its runtime hooks `setUpdate` and
-  `setNewIncNonDefault`, with `internal/bisect` and `internal/godebugs`),
+  `setNewIncNonDefault`, with `internal/bisect` and `internal/godebugs`;
+  `asynctimerchan`'s model also allocates the model's runtime clock, runtime
+  state no Go variable holds, so translating it needs another place for that,
+  such as a goose hook for a package's model-only initialization),
   `log.std` (no-op; needs `os.Stderr`, so `os`'s initialization), `log`'s
   `init` (no-op; it writes `log/internal.DefaultOutput`, and no ownership of
-  another package's variable reaches an init proof: a program-logic gap), and
-  `crypto/rand.Reader` (stores a value of Go's dynamic type with a placeholder
-  inside; needs `crypto/internal/rand` and `drbg`, whose init runs a FIPS
-  self-test). The no-ops for `errors.errorType` (a reflection type
-  descriptor), `math.useFMA` and `math/big.hasADX` (CPU features the runtime
-  detects) model irreducible behaviour. Each model's docstring says why it is
+  another package's variable reaches an init proof: a program-logic gap).
+  (Two more were translated away or skipped: `crypto/rand.Reader` is translated
+  over `crypto/internal/rand`, and `crypto/ed25519.cryptocustomrand` is a skip
+  entry, which no translated code reads.) A function of the same standing (R2
+  REWORK, accepted 2026-11-23 to give `math/rand`'s top-level functions
+  proved specs): `math/rand.globalRand`, Go's body with its
+  `randautoseed.Value() == "0"` test (a `GODEBUG` read) replaced by the
+  default outcome, the generator over the runtime's source; its docstring
+  argues that the other outcome's results are among the model's. The fix
+  translates `internal/godebug` (as for `asynctimerchan`) and the seeded path
+  it then reaches (`lockedSource`, `rngSource` and its seeding over
+  `rngCooked`). `crypto/sha1`'s `init` (`crypto.RegisterHash(crypto.SHA1,
+  New)`) is a trusted no-op for the same program-logic gap, as `crypto/sha256`'s:
+  `crypto` is not translated, so nothing translated reads its hash table
+  (the user's decision, 2026-11-23). The no-op for `math.useFMA` (a CPU
+  feature the runtime detects) models irreducible behaviour;
+  `errors.errorType` and `math/big.hasADX`, the same kind, are skip entries. Each model's docstring says why it is
   faithful.
-* **`sync.Pool`.** `Get` and `Put` are trusted (`TrustedCode/sync.lean`): the real
-  ones rely on runtime pinning to a P, pointer arithmetic and `eface` layout
-  reinterpretation (`Perennial/Code/sync.toml` has the goose run). They keep Go's
-  `Put(nil)` and `New` handling and replace the per-P pools by the Go model
-  `goose/model/pool`, a lock-protected multiset in the pool's field `local`, where
-  `Put` may drop its value and `Get` may ignore the pool. That is more
-  nondeterministic than gc's pools, victim cache and GC clearing. As with the
-  channel and string models, the model's translation is part of `go.Semantics`
-  (`pool_sem`).
+* **`sync.Pool`.** `Get` and `Put` are a Go model (`goose/model/overlay/sync/pool.go`): the
+  real ones rely on runtime pinning to a P, pointer arithmetic and `eface` layout
+  reinterpretation. They keep Go's `Put(nil)` and `New` handling and replace the per-P
+  pools by a lock-protected multiset (`poolModel`) installed in the pool's field `local`,
+  where `Put` may drop its value and `Get` may ignore the pool. That is more
+  nondeterministic than gc's pools, victim cache and GC clearing. The one primitive stub,
+  `poolModelAt` (`TrustedCode/sync.lean`), converts `local` back to `*poolModel`.
+* **`sync.Mutex`.** Goose translates `sync.Mutex` (`struct { _ noCopy; mu isync.Mutex }`)
+  and its methods, which forward to `internal/sync.Mutex`. That `Mutex` is Go's type,
+  translated, and its `Lock`, `TryLock` and `Unlock` are a Go model
+  (`goose/model/overlay/internal/sync`): Go's have data races (the race detector is disabled
+  on the sync packages) and park on the runtime's semaphores. The model is a spin lock on
+  `state` (0 is unlocked, 1 locked) over `sync/atomic`'s compare-and-swap, more nondeterministic than Go's (no fairness or starvation mode, and `TryLock` may fail on
+  an unlocked mutex, as Go's does in starvation mode or when its CAS loses to a waiter);
+  `Unlock` of an unlocked mutex is stuck, where Go ends the program (`fatal`). `sync.Mutex{}` is a literal of the
+  translated struct, so it steps by the ordinary struct rules to a zero, unlocked mutex.
 * **Method sets.** Whether a type implements an interface (`go.typeSetContains`, used by
   type assertions and conversions) is decided by `methodSet`, an uninterpreted function of
   the semantics constrained by `go.MethodSetIs t ms` facts (`Golang/Defn/MethodSet.lean`):
@@ -226,23 +437,41 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   interface, embedded interfaces included), so that `typeSetContains` needs no recursion
   through embedded named interfaces; embedded constraint elements (unions, `comparable`) stay
   as type terms. A type a signature mentions that the translation cannot name (a named type
-  of a package it does not import, an alias it does not translate) is written as what it
-  denotes (`go.Named "<path>.<Name>" args`, the aliased type), so that an interface type has
+  or alias of a package it does not import) is written as what it denotes
+  (`go.Named "<path>.<Name>" args`, the aliased type), so that an interface type has
   the same term, up to unfolding descriptors and aliases, in every package that writes it: Go's
   type identity, which `=` on `go.GoType` must agree with wherever interface types are compared
   (in signatures, as element types). Nothing is claimed beyond what is known: a method whose
   signature has a type goose does not support is an entry without a signature (`(id, none)`:
   it exists), and the method set of any other type (a struct type literal with
   embedded fields, a type declared in a function, a type of an untranslated package) is
-  unconstrained. Two limits of the model's type identity (`=` on `go.GoType`) apply here as
-  to type assertions: struct tags are not part of `go.StructType`, and the unexported field
+  unconstrained. Struct tags are part of `go.StructType`: every field declaration
+  (`go.field_decl.Field`/`Embedded name type tag`, the tag empty when there is none; the
+  shorthands `go.FieldDecl`/`go.EmbeddedField name type` for the usual untagged field) carries
+  its tag, which goose writes for the fields of unnamed struct types, so that `=` is Go's type
+  identity for them. A defined struct type's underlying type is written without its tags (its
+  identity is its name), so a conversion that Go allows only by ignoring tags, or between a
+  tagged unnamed struct type and a defined type, is stuck (`docs/KNOWN_LIMITATIONS.md`). One
+  limit of the model's type identity applies here as to type assertions: the unexported field
   names of struct type literals are not qualified by package. goose loads code with the build
   tag `goose`: a method declared only in files excluded by it (or included only by it) would
   make the emitted method set differ from the real build's.
   `go_type_set` (`Golang/Theory/TypeSet.lean`) decides `typeSetContains` goals.
+* **Go model overlays.** A package's trusted parts may be Go model code in the
+  package itself: its goose config's `[model]` table names a directory of model
+  files and the real declarations they replace (`goose/README.md`). Goose
+  splices the model into the real package in place (so initialization order is
+  kept), refuses a model that changes the real package's API, and translates
+  the model like any other code; only the primitive stubs it calls have a
+  hand-written `.impl`. The trusted claim, for each replaced declaration, is
+  that every behaviour of the real one under every use is a behaviour of the
+  model's translation (`review-trusted`, R12). The plan and its stages:
+  `goose/model-overlays-plan.md`.
 * **Generated code comes from goose.** The translator in `goose/` emits
   `Perennial/Code/**` and `Perennial/GeneratedProof/**`; regenerate with
-  `etc/update-goose-new.py` rather than editing them by hand.
+  `etc/update-goose-new.py` rather than editing them by hand. The translation's
+  Go toolchain is pinned to go1.26.11 (`GO_VERSION` there; the standard library
+  goose translates is that toolchain's), and the script refuses another `go`.
 
 ## Layering (bottom up)
 
@@ -302,6 +531,12 @@ models, trust lists, `assume`s); the `review-trusted` skill
   no assumption, and `ElemExt E`/`HasExt E` (proofs about `E`) are
   propositions, proved by computation when a program is closed off. Goose knows
   nothing of extensions.
+* An extension's initial states are part of its trusted semantics
+  (`ExtSemantics.initLocal`/`initGlobal`, default `True`), not of its ghost
+  state: a top-level theorem assumes `extsInitLocal`/`extsInitGlobal`, through
+  the adequacy theorems' `_init` versions (`GooseLang/InitAdequacy.lean`),
+  which require each interpretation to accept them (`ExtInitCompat`). See
+  `docs/PERENNIAL_PROOF_REFERENCE.md`, "Initial states of extensions".
 * An extension (`GooseExt`) requires `Pos.Countable` of its `Val`, and
   `Loc`, `GoSlice`, `val`, `Expr`, `GoFunc`, `GoInterface`, `go.GoType`, ... are
   `Pos.Countable` (`Perennial/GooseLang/Countable.lean`, via an injection into

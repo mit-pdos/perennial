@@ -1,11 +1,15 @@
 package goose
 
 import (
+	"go/token"
+	"go/types"
 	"strings"
 	"testing"
 
+	"github.com/mit-pdos/perennial/goose/declfilter"
 	"github.com/mit-pdos/perennial/goose/glang"
 	"github.com/stretchr/testify/assert"
+	"golang.org/x/tools/go/packages"
 )
 
 func TestLeanChunks(t *testing.T) {
@@ -43,4 +47,35 @@ func TestLeanChunks(t *testing.T) {
 		"public import Perennial.Code.example_com.p.chunk0\n"+
 			"public import Perennial.Code.example_com.p.chunk1\n"+
 			"public import Perennial.Code.example_com.p.chunk2\n\n"))
+}
+
+func TestInitializePkgIdent(t *testing.T) {
+	assert := assert.New(t)
+	cases := []struct {
+		pkgPath string
+		wantId  string
+	}{
+		{"container/list", "pkg_id.container.list"},
+		{"example.com/Set", "pkg_id.example_com.Set"},
+		{"example.com/val", "pkg_id.example_com.val"},
+		{"example.com/loc", "pkg_id.example_com.loc"},
+		{"example.com/match", "pkg_id.example_com.«match»"},
+		{"example.com/import", "pkg_id.example_com.«import»"},
+	}
+	for _, tc := range cases {
+		pkg := &packages.Package{
+			PkgPath:   tc.pkgPath,
+			Fset:      token.NewFileSet(),
+			TypesInfo: &types.Info{},
+		}
+		ctx := NewPkgCtx(pkg, declfilter.New(declfilter.FilterConfig{}))
+		ctx.finalExtraDecls()
+		var rendered []string
+		for _, d := range ctx.out.finalDecls {
+			rendered = append(rendered, d.LeanDecl())
+		}
+		out := strings.Join(rendered, "\n")
+		assert.Contains(out, "PkgInfo "+tc.wantId+" where")
+		assert.Contains(out, "package.init "+tc.wantId+")")
+	}
 }

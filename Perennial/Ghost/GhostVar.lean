@@ -13,7 +13,7 @@ public import Perennial.Std.Qextra
 noncomputable section
 
 namespace Perennial
-open Iris BI OFE CMRA ProofMode DFracAgree
+open Iris BI OFE ORA ProofMode DFracAgree
 
 variable {GF : BundledGFunctors} [AllG GF] {A : Type} [Pos.Countable A]
 

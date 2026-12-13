@@ -10,6 +10,7 @@ has them under their old names, without them.
 module
 
 public import Perennial.Proof.context.CancelCtxCells
+public import Perennial.Proof.context.CancelCtxContext
 public import Perennial.Spec.context.cancelCtx__Done
 public import Perennial.Spec.context.cancelCtx__Err
 public import Perennial.Spec.context.cancelCtx__Value
@@ -60,6 +61,7 @@ theorem wp_timerCtx_Err_of
     {{ (e : GoInterface), RET #e; ⌜cl = true → e ≠ interface.nil⌝ ∗
         (if e = interface.nil then iprop(True)
          else iprop(⌜isTypedErr e⌝ ∗ isCtxErr e ∗ □ P ∗ ContextClosed γ)) }} := by
+  have wp_cancelCtx_Err := wp_cancelCtx_Err_any_of wp_cancelCtx_Err
   wp_start as ⟨#Hc, Hcl⟩
   wp_apply wp_cancelCtx_Err (tcc c) γ P cl $$ [$Hc $Hcl] as %e He
   iapply HΦ $$ He
@@ -221,10 +223,11 @@ theorem isContext_timerCtx_of
     iintro %e ⟨%hne, He⟩
     have hne := hne rfl
     rw [ite_eq_right hne]
-    icases He with ⟨%ht, #Hce, -⟩
+    icases He with ⟨%ht, #Hce, #Hp, -⟩
     iapply HΦ
     · ipureintro; exact ht
     · iexact Hce
+    · rw [hP]; imodintro; itrivial
   isplitl []
   · imodintro
     iintro %ch #Hd
@@ -236,8 +239,8 @@ theorem isContext_timerCtx_of
       iintro %ch %cch %Φ #Hd #Hcch %hne HΦ
       iapply wp_parentCancelCtx_timer c _ _ ch cch hne $$ [$Hpkg $Hc $Hd $Hcch]
       inext; iintro -
-      iapply HΦ
-      unfold isCancelCtx; iexists _, _; iexact Hc
+      iapply HΦ $$ Hc
+      imodintro; iintro -; rw [hP]; itrivial
   · iapply isCancelCtxOf_closedchan $$ Hc
 
 /-- `(*Timer).Stop()` for a timer made by `AfterFunc` (`isFuncTimer`): some `bool` (the second case

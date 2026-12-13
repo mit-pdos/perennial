@@ -116,6 +116,22 @@ def result_name(spec):
     return ".".join(cs[:-1] + ["wp_" + strip_guillemets(cs[-1])])
 
 
+SPECS = {}
+
+
+def link_arg(callee, n):
+    """The result of `callee` as an argument in `theorem <result of n>`, whose name opens
+    the namespaces of `n`'s prefixes: qualified from the root when one of them would
+    capture it (`sync.wp_initialize'` under `internal.poll` would be
+    `internal.sync.wp_initialize'`)."""
+    r = result_name(callee)
+    ns = components(n)[:-1]
+    for i in range(1, len(ns) + 1):
+        if ".".join(ns[:i] + [callee]) in SPECS:
+            return "_root_.Perennial." + r
+    return r
+
+
 def proof_signature(text, start):
     """The text from `theorem X.wp_proof` to its `:=` (or the end of the axiom's statement)."""
     # the `:=` outside brackets (not the `(GF := GF)` of a hypothesis)
@@ -148,6 +164,7 @@ def main():
         name = names[0]
         check_file_name(path, name, pkg)
         specs[name] = (pkg, path)
+    SPECS.update(specs)
 
     # proofs, by package: name -> (file, hypotheses [(hyp name, callee spec)], open/variable lines)
     packages = {}
@@ -211,6 +228,39 @@ def main():
                         f"case-insensitive file system; add a trailing `_` to the "
                         f"lower-case name", os.path.relpath(d, base))
                 seen[f.lower()] = f
+
+    # The extensions a result needs (`[HasExt X]` binders, with the semantics binders a spec over
+    # any semantics of an extension declares before it, `[ExtSemantics X] [ClockSemOk]`): those its
+    # proof file declares and,
+    # through its callees' results, those its callees' results need. A `variable` line holding
+    # only such binders is not copied into the Link's section: each result takes the binders it
+    # needs as its own, so that a result whose proof uses no extension does not take one (an
+    # instance-implicit section variable would be included in every theorem of the section).
+    EXT_BINDER = re.compile(r"\[(?:HasExt [^\]]*|ExtSemantics [^\]]*|ClockSemOk)\]")
+    proof_of = {n: v for ps in packages.values() for n, v in ps.items()}
+    ext_memo = {}
+
+    def ext_binders(n, stack=()):
+        if n in ext_memo:
+            return ext_memo[n]
+        if n in stack or n not in proof_of:
+            return []
+        _, hyps, ctx = proof_of[n]
+        out = []
+        for v in ctx:
+            if v.startswith("variable "):
+                for b in EXT_BINDER.findall(v):
+                    if b not in out:
+                        out.append(b)
+        for _, callee in hyps:
+            for b in ext_binders(callee, stack + (n,)):
+                if b not in out:
+                    out.append(b)
+        ext_memo[n] = out
+        return out
+
+    def ext_only(v):
+        return v.startswith("variable ") and EXT_BINDER.sub("", v[len("variable "):]).strip() == ""
 
     outputs = {}
     for pkg, proofs in sorted(packages.items()):
@@ -292,11 +342,13 @@ def main():
             else:
                 lines += [""]
             lines += ["section link"]
+            vs = [v for v in vs if not ext_only(v)]
             lines += vs
             for n in ns:
                 _, hyps, _ = proofs[n]
-                args = "".join(f" {result_name(c)}" for _, c in hyps)
-                lines += ["", f"theorem {result_name(n)} : {n}.spec (GF := GF) (hG := hG) :=",
+                args = "".join(f" {link_arg(c, n)}" for _, c in hyps)
+                bs = "".join(f" {b}" for b in ext_binders(n) if not any(b in v for v in vs))
+                lines += ["", f"theorem {result_name(n)}{bs} : {n}.spec (GF := GF) (hG := hG) :=",
                           f"  {n}.wp_proof{args}"]
         lines += ["", "end link", "", "end Perennial", ""]
         outputs[os.path.join(PROOF, pkg, "Link.lean")] = "\n".join(lines)

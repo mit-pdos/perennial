@@ -504,16 +504,23 @@ theorem wp_mapInsert (key_type : go.GoType) (l : Loc) (m : GMap K V) (k : K) (v 
   ipureintro
   exact map.Repr_insert m ps k v Hnd Hok Hagree Hsafe.key_ok
 
-theorem wp_mapDelete (l : Loc) (m : GMap K V) (k : K) (key_type elem_type : go.GoType)
+/-- `delete(m, k)` of a map the caller owns, at any type `t` whose underlying type is a
+map (`delete_map` takes `[t ↓u go.MapType ..]`): a named map type `type S map[K]V`
+included. `wp_mapDelete` is the literal map type's case. -/
+theorem wp_mapDelete_underlying {t key_type elem_type : go.GoType}
+    [t ↓u go.MapType key_type elem_type] (l : Loc) (m : GMap K V) (k : K)
     [Hsafe : SafeMapKey (GF := GF) key_type k] :
     {{ (l ↦$ m : IProp GF) }}
-      (App (App (Val #(functions go.delete [go.MapType key_type elem_type])) (Val #l)) (Val #k)) @ s; E
+      (App (App (Val #(functions go.delete [t])) (Val #l)) (Val #k)) @ s; E
     {{ RET #(); l ↦$ (GMap.delete k m) }} := by
   wp_start as Hm
   rw [ownMap_unseal]
   iNamed Hm
+  ihave %Hnn := heapPointsto_non_null _ _ _ $$ Hown
   obtain ⟨rfl, Hnd, Hok, Hagree⟩ := Hrepr
   wp_apply (wp_go_eq_map_key (GF := GF) (key_type := key_type) (k := k) k Hsafe.key_ok)
+  rw [decide_eq_false (show ¬ l = map.nil from Hnn)]
+  wp_pures
   wp_apply (_internal_wp_untyped_read _ _ _ (map.mapV_not_panic _ _)) $$ Hown with Hown
   wp_pures
   have Hdel := wp_deleteExpr (GF := GF) (s := s) (E := E) key_type k #(zero_val V) [] ps Hok
@@ -528,6 +535,13 @@ theorem wp_mapDelete (l : Loc) (m : GMap K V) (k : K) (key_type elem_type : go.G
   iframe Hown
   ipureintro
   exact map.Repr_delete m ps k Hnd Hok Hagree
+
+theorem wp_mapDelete (l : Loc) (m : GMap K V) (k : K) (key_type elem_type : go.GoType)
+    [Hsafe : SafeMapKey (GF := GF) key_type k] :
+    {{ (l ↦$ m : IProp GF) }}
+      (App (App (Val #(functions go.delete [go.MapType key_type elem_type])) (Val #l)) (Val #k)) @ s; E
+    {{ RET #(); l ↦$ (GMap.delete k m) }} :=
+  wp_mapDelete_underlying (t := go.MapType key_type elem_type) l m k
 
 theorem wp_map_lookup2 (key_type elem_type : go.GoType) (mref : Loc) (m : GMap K V) (k : K)
     (dq : DFrac) [Hsafe : SafeMapKey (GF := GF) key_type k] :
@@ -557,6 +571,27 @@ theorem wp_map_lookup2 (key_type elem_type : go.GoType) (mref : Loc) (m : GMap K
     iframe Hown
     ipureintro
     exact ⟨rfl, Hnd, Hok, Hagree⟩
+
+instance pure_wp_map_nil_delete {t key_type elem_type : go.GoType}
+    [t ↓u go.MapType key_type elem_type] (k : K) [Hsafe : SafeMapKey (GF := GF) key_type k] :
+    PureWp (G := hG.goose_globalGS) (L := hG.goose_localGS) True
+      (App (App (Val #(functions go.delete [t])) (Val #map.nil)) (Val #k)) (Val #()) :=
+  pure_wp_val True _ #() fun s E Φ _ => by
+    rw [func_unfold]
+    iintro HΦ
+    wp_call_lc Hlc
+    wp_apply (wp_go_eq_map_key (GF := GF) (key_type := key_type) (k := k) k Hsafe.key_ok)
+    iapply HΦ $$ Hlc
+
+instance pure_wp_map_nil_clear {t key_type elem_type : go.GoType}
+    [t ↓u go.MapType key_type elem_type] :
+    PureWp (G := hG.goose_globalGS) (L := hG.goose_localGS) True
+      (App (Val #(functions go.clear [t])) (Val #map.nil)) (Val #()) :=
+  pure_wp_val True _ #() fun s E Φ _ => by
+    rw [func_unfold]
+    iintro HΦ
+    wp_auto_lc 1
+    iapply HΦ $$ Hlc1
 
 instance pure_wp_map_nil_lookup2 (key_type elem_type : go.GoType) (k : K)
     [TypedPointsto (GF := GF) V] [IntoValTyped (GF := GF) V elem_type]
@@ -592,11 +627,12 @@ instance pure_wp_map_nil_lookup1 (key_type elem_type : go.GoType) (k : K)
     wp_pures
     iapply HΦ $$ Hlc
 
-theorem wp_map_make2 (len : w64) (key_type elem_type : go.GoType)
+theorem wp_map_make2 (len : w64) {t : go.GoType} (key_type elem_type : go.GoType)
+    [t ↓u go.MapType key_type elem_type]
     [TypeRepr key_type K] -- to automatically fill in `K`
     [TypedPointsto (GF := GF) V] [IntoValTyped (GF := GF) V elem_type] :
     {{ (True : IProp GF) }}
-      (App (Val #(functions go.make2 [go.MapType key_type elem_type])) (Val #len)) @ s; E
+      (App (Val #(functions go.make2 [t])) (Val #len)) @ s; E
     {{ (mref : Loc), RET #mref; mref ↦$ (∅ : GMap K V) }} := by
   wp_start
   wp_apply (wp_alloc_untyped _ (map.mapV_not_panic _ _)) with %l Hl
@@ -607,14 +643,52 @@ theorem wp_map_make2 (len : w64) (key_type elem_type : go.GoType)
   ipureintro
   exact ⟨rfl, List.nodup_nil, (fun _ h => nomatch h), fun k => rfl⟩
 
-theorem wp_map_make1 (key_type elem_type : go.GoType) [TypeRepr key_type K]
+theorem wp_map_make1 {t : go.GoType} (key_type elem_type : go.GoType)
+    [t ↓u go.MapType key_type elem_type] [TypeRepr key_type K]
     [TypedPointsto (GF := GF) V] [IntoValTyped (GF := GF) V elem_type] :
     {{ (True : IProp GF) }}
-      (App (Val #(functions go.make1 [go.MapType key_type elem_type])) (Val #())) @ s; E
+      (App (Val #(functions go.make1 [t])) (Val #())) @ s; E
     {{ (mref : Loc), RET #mref; mref ↦$ (∅ : GMap K V) }} := by
   wp_start
-  wp_apply (wp_map_make2 (K := K) (V := V) (W64 0) key_type elem_type) with %mref Hm
+  wp_apply (wp_map_make2 (K := K) (V := V) (W64 0) (t := t) key_type elem_type) with %mref Hm
   iapply HΦ $$ Hm
+
+/-- `InternalMapClone` (`maps.clone`, see `internal_map_clone_step`) of an interface holding the
+map `mref` (any fraction): a fresh map with the same entries, which the caller owns, in an
+interface of the same dynamic type `t`. -/
+theorem wp_map_clone {t key_type elem_type : go.GoType} [t ↓u go.MapType key_type elem_type]
+    (mref : Loc) (dq : DFrac) (m : GMap K V) :
+    {{ (mref ↦${dq} m : IProp GF) }}
+      (App (Val (GoInstruction InternalMapClone)) (Val #(interface.mkOk t #mref))) @ s; E
+    {{ (mref' : Loc), RET #(interface.mkOk t #mref'); mref ↦${dq} m ∗ mref' ↦$ m }} := by
+  rw [ownMap_unseal]
+  iintro %Φ Hm HΦ
+  iNamed Hm
+  obtain ⟨rfl, Hnd, Hok, Hagree⟩ := Hrepr
+  wp_pures
+  wp_apply (_internal_wp_untyped_read _ _ _ (map.mapV_not_panic _ _)) $$ Hown with Hown
+  wp_apply (wp_alloc_untyped _ (by simp)) with %l Hl
+  wp_pures
+  iapply HΦ
+  unfold ownMapDef
+  simp only [named]
+  isplitl [Hown]
+  · iexists _, ps
+    iframe Hown
+    ipureintro
+    exact ⟨rfl, Hnd, Hok, Hagree⟩
+  · iexists _, ps
+    iframe Hl
+    ipureintro
+    exact ⟨rfl, Hnd, Hok, Hagree⟩
+
+theorem ownMap_not_nil (mref : Loc) (m : GMap K V) (dq : DFrac) :
+    (mref ↦${dq} m : IProp GF) ⊢ ⌜mref ≠ map.nil⌝ := by
+  rw [ownMap_unseal]
+  iintro Hm
+  iNamed Hm
+  ihave %H := heapPointsto_non_null _ _ _ $$ Hown
+  ipureintro; exact H
 
 theorem wp_map_clear (mref : Loc) (m : GMap K V) (key_type elem_type : go.GoType)
     [TypeRepr key_type K] [TypedPointsto (GF := GF) V] [IntoValTyped (GF := GF) V elem_type] :
@@ -622,6 +696,9 @@ theorem wp_map_clear (mref : Loc) (m : GMap K V) (key_type elem_type : go.GoType
       (App (Val #(functions go.clear [go.MapType key_type elem_type])) (Val #mref)) @ s; E
     {{ RET #(); mref ↦$ (∅ : GMap K V) }} := by
   wp_start as Hm
+  ihave %Hnn := ownMap_not_nil _ _ _ $$ Hm
+  rw [decide_eq_false Hnn]
+  wp_pures
   wp_apply (wp_map_make1 (K := K) (V := V) key_type elem_type) with %m' Hm'
   rw [ownMap_unseal]
   unfold ownMapDef
@@ -637,14 +714,6 @@ theorem wp_map_clear (mref : Loc) (m : GMap K V) (key_type elem_type : go.GoType
   iframe Hown
   ipureintro
   exact ⟨rfl, Hnd', Hok', Hagree'⟩
-
-theorem ownMap_not_nil (mref : Loc) (m : GMap K V) (dq : DFrac) :
-    (mref ↦${dq} m : IProp GF) ⊢ ⌜mref ≠ map.nil⌝ := by
-  rw [ownMap_unseal]
-  iintro Hm
-  iNamed Hm
-  ihave %H := heapPointsto_non_null _ _ _ $$ Hown
-  ipureintro; exact H
 
 instance ownMap_discarded_persist (mref : Loc) (m : GMap K V) :
     Persistent (ownMap (GF := GF) mref DFrac.discard m) := by
@@ -790,7 +859,8 @@ def forMapPostcondition (P : IProp GF) (Φ : val → IProp GF) (bv : val) : IPro
   iprop((⌜bv = continueVal⌝ ∗ P) ∨
     (⌜bv = executeVal⌝ ∗ P) ∨
     (⌜bv = breakVal⌝ ∗ Φ executeVal) ∨
-    (∃ v, ⌜bv = returnVal v⌝ ∗ Φ bv))
+    (∃ v, ⌜bv = returnVal v⌝ ∗ Φ bv) ∨
+    (⌜isLabeledOutcome bv⌝ ∗ Φ bv))
 
 /-- Reading the map cell: the value read is the map's entries `ps`. -/
 theorem wp_ownMap_read (mref : Loc) (dq : DFrac) (m : GMap K V) (Φ : val → IProp GF) :
@@ -913,7 +983,8 @@ theorem wp_map_for_range_gen (P : List K → Nat → GMap K V → IProp GF) (bod
       iapply wp_wand $$ Hb
       iintro %bv Hpost
       unfold forMapPostcondition
-      icases Hpost with (⟨%hbv, Hinv⟩ | ⟨%hbv, Hinv⟩ | ⟨%hbv, HΦ'⟩ | ⟨%v', %hbv, HΦ'⟩)
+      icases Hpost with (⟨%hbv, Hinv⟩ | ⟨%hbv, Hinv⟩ | ⟨%hbv, HΦ'⟩ | ⟨%v', %hbv, HΦ'⟩ |
+        ⟨%hbv, HΦ'⟩)
       · subst hbv
         rw [continueVal_unseal]; simp only [continueValDef]
         wp_auto
@@ -930,6 +1001,13 @@ theorem wp_map_for_range_gen (P : List K → Nat → GMap K V → IProp GF) (bod
         rw [returnVal_unseal]; simp only [returnValDef]
         wp_auto
         iexact HΦ'
+      · obtain ⟨l, rfl | rfl⟩ := hbv
+        · rw [breakToVal_unseal]; simp only [breakToValDef]
+          wp_auto
+          iexact HΦ'
+        · rw [continueToVal_unseal]; simp only [continueToValDef]
+          wp_auto
+          iexact HΦ'
   · rw [List.drop_of_length_le (by omega)]
     simp only [List.map_nil, List.foldr_nil]
     wp_auto
@@ -943,11 +1021,13 @@ theorem forMapPostcondition_mono (P Q : IProp GF) (Φ Ψ : val → IProp GF) (bv
       forMapPostcondition Q Ψ bv := by
   iintro Hw H
   unfold forMapPostcondition
-  icases H with (⟨%hbv, HP⟩ | ⟨%hbv, HP⟩ | ⟨%hbv, HΦ⟩ | ⟨%v', %hbv, HΦ⟩)
+  icases H with (⟨%hbv, HP⟩ | ⟨%hbv, HP⟩ | ⟨%hbv, HΦ⟩ | ⟨%v', %hbv, HΦ⟩ | ⟨%hbv, HΦ⟩)
   · ileft; iframe %hbv; icases Hw with ⟨HPQ, -⟩; iapply HPQ $$ HP
   · iright; ileft; iframe %hbv; icases Hw with ⟨HPQ, -⟩; iapply HPQ $$ HP
   · iright; iright; ileft; iframe %hbv; icases Hw with ⟨-, HΦΨ⟩; iapply HΦΨ $$ HΦ
-  · iright; iright; iright; iexists v'; iframe %hbv; icases Hw with ⟨-, HΦΨ⟩; iapply HΦΨ $$ HΦ
+  · iright; iright; iright; ileft; iexists v'; iframe %hbv; icases Hw with ⟨-, HΦΨ⟩
+    iapply HΦΨ $$ HΦ
+  · iright; iright; iright; iright; iframe %hbv; icases Hw with ⟨-, HΦΨ⟩; iapply HΦΨ $$ HΦ
 
 /-- `for range` over a map the loop only reads (`mref ↦${dq} m`, any fraction): the body is
 called on each key of `m` once, in the order of `keys`, with its value. -/

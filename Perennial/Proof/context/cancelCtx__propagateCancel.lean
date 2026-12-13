@@ -49,22 +49,26 @@ theorem context.cancelCtx.propagateCancel.wp_proof
   have wp_parentCancelCtx_self := wp_parentCancelCtx_self_of wp_cancelCtx_Done wp_cancelCtx_Value
       wp_VLoad
   have childCancelSpec_cancelCtx := childCancelSpec_cancelCtx_of wp_cancelCtx_cancel
-  have wp_propagateCancel_background : ∀ (c : Loc) (k : GoInterface),
+  have wp_cancelCtx_Err := wp_cancelCtx_Err_any_of wp_cancelCtx_Err
+  have wp_cancelCtx_cancel := wp_cancelCtx_cancel_any_of wp_cancelCtx_cancel
+  have wp_propagateCancel_nilDone : ∀ (c : Loc) (parent : GoInterfaceOk) (k : GoInterface),
       {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗
-          ctxField c ↦ (interface.nil : GoInterface) }}
+          ctxField c ↦ (interface.nil : GoInterface) ∗ nilDoneCtx parent }}
         (App (App (Val (c @!! go.GoType.PointerType context.cancelCtx.ty @!! go!"propagateCancel"))
-          (Val #(interface.ok backgroundCtxVal)))
+          (Val #(interface.ok parent)))
           (Val #k))
-      {{ RET #(); ctxField c ↦ (interface.ok backgroundCtxVal : GoInterface) }} :=
-    fun c k => by
-      wp_start as Hf
+      {{ RET #(); ctxField c ↦ (interface.ok parent : GoInterface) }} :=
+    fun c parent k => by
+      wp_start as ⟨Hf, #Hnd⟩
+      unfold nilDoneCtx
+      icases Hnd with ⟨-, #HDone⟩
       wp_auto
-      wp_apply wp_background_Done
+      wp_apply HDone
       iapply HΦ $$ Hf
 
   have wp_propagateCancel_cancelCtx : ∀ (c : Loc) (γ : ContextNames) (P : IProp GF)
           (parent : GoInterfaceOk) (s : ContextDesc (IProp GF)),
-      {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOf c γ P ∗
+      {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOfA c γ P (fun _ => True) ∗
           ctxField c ↦ (interface.nil : GoInterface) ∗
           (isContext parent s ∗ isCancelCtxCtx parent s ∗ □ (s.PDone -∗ P)) }}
         (App (App (Val (c @!! go.GoType.PointerType context.cancelCtx.ty @!! go!"propagateCancel"))
@@ -76,7 +80,8 @@ theorem context.cancelCtx.propagateCancel.wp_proof
       iunfold isCancelCtxCtx at Hcc
       icases Hcc with ⟨%p, %hp, #Hp⟩
       subst hp
-      ihave #Hi := isCancelCtxOf_closedchan c γ P $$ Hc
+      ihave #Hcw := isCancelCtxOfA_of c γ P _ $$ Hc
+      ihave #Hi := isCancelCtxOf_closedchan c γ P $$ Hcw
       iunfold isClosedchanInit at Hi
       icases Hi with ⟨%cch, %γc, #Hcch, #Hcchan, #Hcinv⟩
       wp_auto
@@ -163,7 +168,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
         wp_apply wp_parentCancelCtx_self p s.Done_gn s.PDone ch cch hcc $$ [$Hp $Hdg $Hcch]
         ihave #Hp' := Hp
         iunfold isCancelCtxOf at Hp'
-        icases Hp' with ⟨%Rp, #Hmup, #Hinvp, -⟩
+        icases Hp' with ⟨%Ap, %Rp, #Hmup, #Hinvp, -⟩
         wp_apply wp_Lock $$ [$Hmup] as ⟨Hlocked, Hlk⟩
         iunfold cancelCtxLockInv at Hlk
         icases Hlk with ⟨%children, %cause, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩
@@ -256,7 +261,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
           (k : GoInterface) [SafeMapKey (GF := GF) context.canceler.ty k],
       {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗
           ctxField c ↦ (interface.nil : GoInterface) ∗ isContext parent s ∗
-          childCancelSpec iprop(True) k }}
+          childCancelSpec s.PDone k }}
         (App (App (Val (c @!! go.GoType.PointerType context.cancelCtx.ty @!! go!"propagateCancel"))
           (Val #(interface.ok parent)))
           (Val #k))
@@ -304,12 +309,12 @@ theorem context.cancelCtx.propagateCancel.wp_proof
           · iexact Hcchan
           iapply closed_chan_nonblocking_receive $$ Hcinv
           wp_auto
-          wp_apply HErrDone $$ Hcl as %e %htyped #Hce
+          wp_apply HErrDone $$ Hcl as %e %htyped #Hce #Hpd
           wp_apply wp_Cause parent s $$ [$Hctx] as %cause -
           wp_apply Hk
           · ipureintro; exact htyped
           · iexact Hce
-          · imodintro; itrivial
+          · iexact Hpd
           iapply HΦ $$ Hf
         · iframe
         · iintro - Hnr
@@ -333,12 +338,12 @@ theorem context.cancelCtx.propagateCancel.wp_proof
         isplit
         · iintro ⟨-, #Hcl⟩
           wp_auto
-          wp_apply HErrDone $$ Hcl as %e %htyped #Hce
+          wp_apply HErrDone $$ Hcl as %e %htyped #Hce #Hpd
           wp_apply wp_Cause parent s $$ [$Hctx] as %cause -
           wp_apply Hk
           · ipureintro; exact htyped
           · iexact Hce
-          · imodintro; itrivial
+          · iexact Hpd
           iapply HΦ $$ Hf
         · iframe; ipureintro; exact hcc
       · iframe
@@ -347,16 +352,14 @@ theorem context.cancelCtx.propagateCancel.wp_proof
         wp_bind (App (Val (@! context.parentCancelCtx)) _)
         iapply HPar $$ %ch %cch Hdg Hcch %hcc
         inext
-        iintro %p #Hp
-        iunfold isCancelCtx at Hp
-        icases Hp with ⟨%γp, %Pp, #Hp⟩
+        iintro %p %γp %Pp #Hp #HPp
         ihave #Hksp : childCancelSpec Pp (GoInterface.ok ki) $$ []
-        · iapply childCancelSpec_true
+        · iapply childCancelSpec_mono $$ HPp
           simp only [childCancelSpec]
           iexact Hk
         ihave #Hp' := Hp
         iunfold isCancelCtxOf at Hp'
-        icases Hp' with ⟨%Rp, #Hmup, #Hinvp, -⟩
+        icases Hp' with ⟨%Ap, %Rp, #Hmup, #Hinvp, -⟩
         wp_auto
         wp_apply wp_Lock $$ [$Hmup] as ⟨Hlocked, Hlk⟩
         iunfold cancelCtxLockInv at Hlk
@@ -425,7 +428,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
           icases Hcl with ⟨#Hclosed, %hch⟩
           wp_apply wp_err_Load_frag p _ _ true $$ [$Hp] as %e ⟨-, Hhe⟩
           · unfold closedFrag; simp only [↓reduceIte]; iexact Hclosed
-          icases Hhe with ⟨-, %ht, -, #Hce⟩
+          icases Hhe with ⟨-, %ht, #Hpd, #Hce⟩
           have ht := ht (by simp)
           ihave #Hce := Hce $$ %(by simp)
           cases e with
@@ -437,16 +440,15 @@ theorem context.cancelCtx.propagateCancel.wp_proof
           wp_apply Hk
           · ipureintro; exact ht
           · iexact Hce
-          · imodintro; itrivial
+          · imodintro; iapply HPp; imodintro; iapply Hpd; ipureintro; simp
           wp_apply wp_Unlock $$ [$Hmup $Hlocked Hchildren Hcause Hod HR]
           · inext; unfold cancelCtxLockInv
             iexists children, cause, od, true; simp only [↓reduceIte, named]; iframe; iframe #
             ipureintro; exact hch
           iapply HΦ $$ Hf
   iintro %Φ ⟨#Hpkg, Hf, Hcase⟩ HΦ
-  icases Hcase with (%h | ⟨%γ, %P, %s, %hk, #Hc, #Hctx, #Hcc, #HPP⟩ | ⟨%s, #Hctx, #Hk⟩)
-  · subst h
-    iapply wp_propagateCancel_background c k $$ [$Hpkg $Hf] HΦ
+  icases Hcase with (#Hnd | ⟨%γ, %P, %s, %hk, #Hc, #Hctx, #Hcc, #HPP⟩ | ⟨%s, #Hctx, #Hk⟩)
+  · iapply wp_propagateCancel_nilDone c parent k $$ [$Hpkg $Hf $Hnd] HΦ
   · subst hk
     iapply wp_propagateCancel_cancelCtx c γ P parent s $$ [$Hpkg $Hc $Hf $Hctx $Hcc $HPP] HΦ
   · iapply wp_propagateCancel_any c parent s k $$ [$Hpkg $Hf $Hctx $Hk] HΦ

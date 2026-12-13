@@ -156,7 +156,7 @@ func init() {
 	GoStore GoAlloc GoZeroVal FuncResolve MethodResolve StructFieldGet
 	StructFieldRef StructFieldSet GlobalVarAddr Index IndexRef Slice FullSlice
 	TypeAssert TypeAssert2 Convert CompositeLiteral SelectStmt LiteralValue
-	KeyedElement KeyField KeyInteger KeyExpression ElementExpression ElementLiteralValue
+	KeyedElement KeyField KeyInteger KeyExpression KeyLiteralValue ElementExpression ElementLiteralValue
 	SelectStmtClauses CommClause SendCase RecvCase UntypedNil into_val
 	exception_seq do_execute do_return exception_do do_break do_continue do_for
 	wrap_defer deferType none some W64 W32 W16 W8 w64 w32 w16 w8 Int Bool Unit
@@ -634,7 +634,11 @@ func (e VerbatimExpr) Lean(m LeanMode) string {
 }
 
 func (e GenericTypeExpr) Lean(m LeanMode) string {
-	return fmt.Sprintf("∀ (%s : go.GoType), go.GoType", strings.Join(e.Params, " "))
+	ps := make([]string, len(e.Params))
+	for i, p := range e.Params {
+		ps[i] = LeanIdent(p)
+	}
+	return fmt.Sprintf("∀ (%s : go.GoType), go.GoType", strings.Join(ps, " "))
 }
 
 func (e PackageIdent) Lean(m LeanMode) string {
@@ -727,6 +731,8 @@ var leanHeads = map[string]leanHead{
 	"KeyInteger": {kind: headTermCtor, name: "KeyInteger", argModes: []LeanMode{LeanTerm}},
 	"KeyExpression": {kind: headTermCtor, name: "KeyExpression",
 		argModes: []LeanMode{LeanTerm, LeanExpr}},
+	"KeyLiteralValue": {kind: headTermCtor, name: "KeyLiteralValue",
+		argModes: []LeanMode{LeanTerm}},
 	"ElementLiteralValue": {kind: headTermCtor, name: "ElementLiteralValue",
 		argModes: []LeanMode{LeanTerm}},
 }
@@ -825,6 +831,18 @@ func (e CatchBreakExpr) Lean(m LeanMode) string {
 
 func (e BreakExpr) Lean(m LeanMode) string {
 	return eApp(eVal("doBreak"), eVal("#()"))
+}
+
+func (e BreakToExpr) Lean(m LeanMode) string {
+	return eApp(eVal("doBreakTo"), NewStringVal(e.Label).Lean(LeanExpr))
+}
+
+func (e ContinueToExpr) Lean(m LeanMode) string {
+	return eApp(eVal("doContinueTo"), NewStringVal(e.Label).Lean(LeanExpr))
+}
+
+func (e CatchLabelExpr) Lean(m LeanMode) string {
+	return eApp(eVal("catchLabel"), NewStringVal(e.Label).Lean(LeanExpr), e.Body.Lean(LeanExpr))
 }
 
 func (e ReturnExpr) Lean(m LeanMode) string {
@@ -1172,6 +1190,17 @@ func (s SelectStmtClauses) Lean(m LeanMode) string {
 func (d StructType) LeanFields() string {
 	var comps []string
 	for _, fd := range d.Fields {
+		// a field with a tag is go.field_decl.Field/Embedded with it; one without
+		// is written with the shorthand for the empty tag, FieldDecl/EmbeddedField
+		if fd.Tag != "" {
+			fdcons := "go.field_decl.Field"
+			if fd.Embedded {
+				fdcons = "go.field_decl.Embedded"
+			}
+			comps = append(comps, lapp(fdcons, LeanStringLit(fd.Name), fd.Type.Lean(LeanTerm),
+				LeanStringLit(fd.Tag)))
+			continue
+		}
 		fdcons := "go.field_decl.FieldDecl"
 		if fd.Embedded {
 			fdcons = "go.field_decl.EmbeddedField"
@@ -1209,6 +1238,9 @@ func (d FuncDecl) LeanDecl() string {
 	if d.RecvArg != nil {
 		names = append(names, d.RecvArg.Name)
 	}
+	if d.RecoverArg {
+		names = append(names, "$recover")
+	}
 	for _, a := range d.Args {
 		names = append(names, a.Name)
 	}
@@ -1237,7 +1269,7 @@ func (e VerbatimDecl) LeanDecl() string {
 }
 
 func (d AxiomDecl) LeanDecl() string {
-	return fmt.Sprintf("axiom %s %s : %s", LeanIdent(d.DeclName), leanDeclParams, d.Type.Lean(LeanTerm))
+	return fmt.Sprintf("opaque %s %s : %s", LeanIdent(d.DeclName), leanDeclParams, d.Type.Lean(LeanTerm))
 }
 
 func (decl ImportDecl) LeanDecl() string {
@@ -1259,6 +1291,9 @@ func (d TypeDecl) LeanDecl() string {
 	if attr == "" || d.Alias {
 		// the descriptor of a named type (or alias), not an underlying type
 		name = LeanTypeDesc(d.Name)
+	}
+	if d.Body == nil {
+		return fmt.Sprintf("opaque %s %s%s : go.GoType", name, leanDeclParams, typeParams)
 	}
 	return fmt.Sprintf("%snoncomputable def %s %s%s : go.GoType :=\n  %s", attr, name, leanDeclParams, typeParams,
 		indent(2, d.Body.Lean(LeanTerm)))

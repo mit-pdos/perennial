@@ -53,6 +53,141 @@ theorem goStringLt_nil_cons (x : w8) (xs : GoString) : GoStringLt [] (x :: xs) :
 
 theorem goStringLt_not_nil (k : GoString) : ¬ GoStringLt k [] := by intro h; cases h
 
+/-! `""` is the least string, a string is below its proper extensions, `k ++ "\x00"` is the
+immediate successor of `k` (so a point interval `[k, k ++ "\x00")` holds `k` alone), and
+`GoStringLe` is a total order: the complement of the converse of `GoStringLt`. -/
+
+theorem goStringLt_nil_of_ne {k : GoString} (hk : k ≠ []) : GoStringLt [] k := by
+  cases k with
+  | nil => exact absurd rfl hk
+  | cons x xs => exact goStringLt_nil_cons x xs
+
+/-- A string is below its proper extensions. -/
+theorem goStringLt_append (a b : GoString) (hb : b ≠ []) : GoStringLt a (a ++ b) := by
+  induction a with
+  | nil => exact goStringLt_nil_of_ne hb
+  | cons x xs ih => exact List.Lex.cons ih
+
+/-- A common prefix does not change the order. -/
+theorem goStringLt_append_left_iff (p a b : GoString) :
+    GoStringLt (p ++ a) (p ++ b) ↔ GoStringLt a b := by
+  induction p with
+  | nil => rfl
+  | cons x p ih =>
+    rw [List.cons_append, List.cons_append, goStringLt_cons_iff]
+    constructor
+    · rintro (h | ⟨-, h⟩)
+      · exact absurd h (Int.lt_irrefl _)
+      · exact ih.1 h
+    · intro h; exact Or.inr ⟨rfl, ih.2 h⟩
+
+/-- `k ++ "\x00"` is the immediate successor of `k`: a string above `k` is at least it. -/
+theorem goStringLt_succ_le {k b : GoString} (h : GoStringLt k b) :
+    GoStringLe (k ++ [W8 0]) b := by
+  unfold GoStringLe
+  induction k generalizing b with
+  | nil =>
+    cases h with
+    | nil =>
+      rename_i c bs
+      by_cases hc : c = W8 0
+      · subst hc
+        cases bs with
+        | nil => exact Or.inl rfl
+        | cons d ds => exact Or.inr (List.Lex.cons List.Lex.nil)
+      · right
+        show List.Lex _ [W8 0] (c :: bs)
+        apply List.Lex.rel
+        have : uint.Z c ≠ 0 := by
+          intro h0; apply hc; apply BitVec.eq_of_toNat_eq
+          simp only [uint.Z] at h0; simp; omega
+        have h1 : 0 ≤ uint.Z c := by simp [uint.Z]
+        have h2 : uint.Z (W8 0) = 0 := by decide
+        omega
+  | cons x xs ih =>
+    cases h with
+    | cons h =>
+      rcases ih h with e | h'
+      · exact Or.inl (by rw [List.cons_append, e])
+      · exact Or.inr (List.Lex.cons h')
+    | rel h => exact Or.inr (List.Lex.rel h)
+
+theorem succ_ne_nil (k : GoString) : k ++ [W8 0] ≠ [] := by simp
+
+/-- `GoStringLe` is the complement of the converse of `GoStringLt`. -/
+theorem goStringLe_iff_not_lt (a b : GoString) : GoStringLe a b ↔ ¬ GoStringLt b a := by
+  unfold GoStringLe
+  constructor
+  · rintro (rfl | h)
+    · exact goStringLt_irrefl a
+    · exact goStringLt_asymm h
+  · intro h
+    by_cases h2 : GoStringLt a b
+    · exact Or.inr h2
+    · exact Or.inl (goStringLt_eq_of_not_lt h2 h)
+
+theorem goStringLt_iff_not_le (a b : GoString) : GoStringLt a b ↔ ¬ GoStringLe b a := by
+  rw [goStringLe_iff_not_lt, Classical.not_not]
+
+theorem goStringLe_refl (a : GoString) : GoStringLe a a := Or.inl rfl
+
+theorem goStringLe_of_lt {a b : GoString} (h : GoStringLt a b) : GoStringLe a b := Or.inr h
+
+theorem goStringLe_trans {a b c : GoString} (h1 : GoStringLe a b) (h2 : GoStringLe b c) :
+    GoStringLe a c := by
+  rcases h1 with rfl | h1
+  · exact h2
+  · rcases h2 with rfl | h2
+    · exact Or.inr h1
+    · exact Or.inr (goStringLt_trans h1 h2)
+
+theorem goStringLe_antisymm {a b : GoString} (h1 : GoStringLe a b) (h2 : GoStringLe b a) :
+    a = b := by
+  rcases h1 with h1 | h1
+  · exact h1
+  · rcases h2 with h2 | h2
+    · exact h2.symm
+    · exact absurd h2 (goStringLt_asymm h1)
+
+theorem goStringLe_total (a b : GoString) : GoStringLe a b ∨ GoStringLe b a := by
+  by_cases h : GoStringLt b a
+  · exact Or.inr (Or.inr h)
+  · exact Or.inl ((goStringLe_iff_not_lt a b).2 h)
+
+theorem goStringLt_of_lt_of_le {a b c : GoString} (h1 : GoStringLt a b) (h2 : GoStringLe b c) :
+    GoStringLt a c := by
+  rcases h2 with rfl | h2
+  · exact h1
+  · exact goStringLt_trans h1 h2
+
+theorem goStringLt_of_le_of_lt {a b c : GoString} (h1 : GoStringLe a b) (h2 : GoStringLt b c) :
+    GoStringLt a c := by
+  rcases h1 with rfl | h1
+  · exact h2
+  · exact goStringLt_trans h1 h2
+
+/-- `""` is the least string. -/
+theorem goStringLe_nil (k : GoString) : GoStringLe [] k := by
+  cases k with
+  | nil => exact Or.inl rfl
+  | cons x xs => exact Or.inr (goStringLt_nil_cons x xs)
+
+/-- A string is below `key ++ "\x00"` exactly when it is at most `key`. -/
+theorem goStringLt_succ_iff (k key : GoString) :
+    GoStringLt k (key ++ [W8 0]) ↔ GoStringLe k key := by
+  constructor
+  · intro h
+    rw [goStringLe_iff_not_lt]
+    intro hlt
+    exact goStringLt_irrefl _ (goStringLt_of_lt_of_le h (goStringLt_succ_le hlt))
+  · intro h
+    exact goStringLt_of_le_of_lt h (goStringLt_append key [W8 0] (by simp))
+
+/-- `k < b` exactly when `k ++ "\x00" ≤ b`. -/
+theorem goStringLt_iff_succ_le (k b : GoString) :
+    GoStringLt k b ↔ GoStringLe (k ++ [W8 0]) b :=
+  ⟨goStringLt_succ_le, fun h => goStringLt_of_lt_of_le (goStringLt_append k [W8 0] (by simp)) h⟩
+
 end go
 
 section proof
@@ -87,15 +222,150 @@ theorem wp_bytes_to_string (sl : GoSlice) (str : GoString) (dq : DFrac)
   wp_apply wp_ByteSliceToString sl str dq $$ Hsl with Hsl
   iapply HΦ $$ Hsl
 
+/-! ### The receipt cost of `string(b)`
+
+The conversion of a byte slice to a string is a loop over its bytes (`ByteSliceToString`), five
+counted steps a byte of which are pure instructions (`int(c)` twice, `+ 1`, the slice of
+`byteStrings` and the string `+`): its specs below raise a persistent time receipt `⧖` by as much. -/
+
+set_option hygiene false in
+/-- Step (pure steps, loads, stores, allocations) to the next pure `Convert`, `GoOp`, `Slice` or
+`GoZeroVal` instruction in evaluation position and take it with `wp_go_step_preceipt'`, raising the
+persistent receipt `H : ⧖ m` (intuitionistic) to `⧖ (m + 1)`, still named `H`. -/
+local macro "wp_tick_op" H:ident : tactic => `(tactic| (
+  (try wp_expr_simp)
+  repeat (
+    fail_if_success wp_bind (App (Val (GoInstruction (Convert _ _))) (Val _))
+    fail_if_success wp_bind (App (Val (GoInstruction (GoOp _ _))) (Val _))
+    fail_if_success wp_bind (App (Val (GoInstruction (Slice _))) (Val _))
+    fail_if_success wp_bind (App (Val (GoInstruction (GoZeroVal _))) (Val _))
+    first | wp_pure | wp_load | wp_store | wp_alloc_auto)
+  first
+    | wp_bind (App (Val (GoInstruction (Convert _ _))) (Val _))
+    | wp_bind (App (Val (GoInstruction (GoOp _ _))) (Val _))
+    | wp_bind (App (Val (GoInstruction (Slice _))) (Val _))
+    | wp_bind (App (Val (GoInstruction (GoZeroVal _))) (Val _))
+  iapply wp_go_step_preceipt'
+  case hv => first | exact isPanic_intoVal _ | rfl
+  isplitr
+  · iexact $H:ident
+  iclear $H:ident
+  inext
+  iintro - #$H:ident -
+  try (iapply wp_value')))
+
+open github_com.mit_pdos.perennial.goose.model.strings in
+/-- `wp_ByteSliceToString` that also raises a persistent time receipt by five a byte, plus one.
+It depends on Perennial modelling the conversion as a per-byte loop of counted steps, as Go does
+O(n) work; if the model ever made it one primitive step, this proof fails at build time, never
+silently. -/
+theorem wp_ByteSliceToString_preceipt (sl : GoSlice) (str : GoString) (dq : DFrac) (m : Nat) :
+    {{ (⧖ m ∗ sl ↦*{dq} str : IProp GF) }}
+      (App (Val (@! ByteSliceToString)) (Val #sl)) @ s; E
+    {{ RET #str; ⧖ (m + 5 * str.length + 1) ∗ sl ↦*{dq} str }} := by
+  wp_start as ⟨#Hm, Hsl⟩
+  wp_tick_op Hm
+  wp_auto
+  ihave %Hlen := ownSlice_len _ _ _ $$ Hsl
+  ihave H : (∃ (i : w64) (c : w8),
+      "i" ∷ i_ptr ↦ i ∗
+      "c" ∷ c_ptr ↦ c ∗
+      "s" ∷ s_ptr ↦ str.take (sint.nat i) ∗
+      "#Hm" ∷ ⧖ (m + 1 + 5 * sint.nat i) ∗
+      "%Hi" ∷ ⌜0 ≤ sint.Z i ∧ sint.Z i ≤ str.length⌝ : IProp GF) $$ [s c i]
+  · iexists (W64 0)
+    iexists (zero_val w8)
+    have h0 : sint.nat (W64 0) = 0 := rfl
+    rw [h0, List.take_zero]
+    iframe
+    isplitr
+    · iexact Hm
+    ipureintro; word
+  iclear Hm
+  wp_for H
+  wp_if_destruct
+  · rw [ite_eq_left ⟨Hi.1, Hif⟩]
+    have hc : sint.nat i < str.length := by word
+    obtain ⟨c', Hc_lookup⟩ : ∃ c, str[sint.nat i]? = some c := ⟨_, List.getElem?_eq_getElem hc⟩
+    wp_apply +noauto wp_load_slice_index (V := w8) (t := go.byte) sl (sint.Z i) str dq c' Hi.1
+      $$ [Hsl] with Hsl
+    · isplitl [Hsl]
+      · iexact Hsl
+      · ipureintro; exact Hc_lookup
+    -- `int(c)`, `int(c)`, `+ 1`, then the slice of `byteStrings`
+    wp_tick_op Hm
+    wp_tick_op Hm
+    wp_tick_op Hm
+    wp_tick_op Hm
+    dsimp only
+    generalize hL : (W8 0 :: _ : GoString) = L
+    have hfacts : L.length = 256 ∧ ∀ c : w8, (L.drop (uint.nat c)).take 1 = [c] := by
+      subst hL; decide +kernel
+    have h1 : sint.Z (W64 (uint.Z c')) = uint.Z c' := by word
+    have h2 : sint.Z (W64 (uint.Z c') + W64 1) = uint.Z c' + 1 := by word
+    rw [ite_eq_left (by rw [h1, h2, hfacts.1]; word),
+      show sint.nat (W64 (uint.Z c') + W64 1) - sint.nat (W64 (uint.Z c')) = 1 by word,
+      show sint.nat (W64 (uint.Z c')) = uint.nat c' by word, hfacts.2]
+    -- the string `+`
+    wp_tick_op Hm
+    wp_auto
+    wp_for_post
+    iframe
+    iexists (i + W64 1)
+    iexists c'
+    have hn : sint.nat (i + W64 1) = sint.nat i + 1 := by word
+    rw [hn, List.take_add_one, Hc_lookup]
+    simp only [Option.toList_some]
+    iframe
+    isplitr
+    · iapply (preceipt_mono ?_) $$ Hm
+      omega
+    ipureintro; word
+  · have hi : sint.nat i = str.length := by word
+    rw [hi, List.take_length]
+    iapply HΦ
+    iframe
+    iapply (preceipt_mono ?_) $$ Hm
+    omega
+
+open github_com.mit_pdos.perennial.goose.model.strings in
+attribute [local instance] go.tagged_internal_inst in
+/-- `wp_bytes_to_string` (`string(b)` for a byte slice `b`) that also raises a persistent time
+receipt by five a byte, plus two (`wp_ByteSliceToString_preceipt` and the conversion's own step).
+It depends on Perennial modelling the conversion as a per-byte loop of counted steps, as Go does
+O(n) work; if the model ever made it one primitive step, this proof fails at build time, never
+silently. -/
+theorem wp_bytes_to_string_preceipt (sl : GoSlice) (str : GoString) (dq : DFrac) (m : Nat)
+    {from_ elem_type to : go.GoType}
+    [from_ ↓u go.SliceType elem_type] [elem_type ↓u go.byte] [to ↓u go.string] :
+    {{ (⧖ m ∗ sl ↦*{dq} str : IProp GF) }}
+      (App (Val (GoInstruction (Convert from_ to))) (Val #sl)) @ s; E
+    {{ RET #str; ⧖ (m + 5 * str.length + 2) ∗ sl ↦*{dq} str }} := by
+  iintro %Φ ⟨#Hm, Hsl⟩ HΦ
+  iapply wp_go_step_preceipt' _ _ _ Φ m (isPanic_intoVal _)
+  isplitr
+  · iexact Hm
+  iclear Hm
+  inext
+  iintro - #Hm -
+  wp_apply wp_ByteSliceToString_preceipt sl str dq (m + 1) $$ [Hsl] with ⟨#Hm', Hsl⟩
+  · iframe; iexact Hm
+  iapply HΦ
+  iframe
+  iapply (preceipt_mono ?_) $$ Hm'
+  omega
+
 /-- The postcondition of the body of a range loop: after the body ends normally or with
-`continue`, the loop goes on with `P`; after `break`, `return` or a panic, the loop
-ends with that outcome (`Φ executeVal` for `break`). -/
+`continue`, the loop goes on with `P`; after `break`, `return`, a panic or `break l`/`continue l`
+for another statement's label `l`, the loop ends with that outcome (`Φ executeVal` for
+`break`). -/
 def forRangePostcondition (P : IProp GF) (Φ : val → IProp GF) (bv : val) : IProp GF :=
   iprop((⌜bv = continueVal⌝ ∗ P) ∨
     (⌜bv = executeVal⌝ ∗ P) ∨
     (⌜bv = breakVal⌝ ∗ Φ executeVal) ∨
     (∃ v, ⌜bv = returnVal v⌝ ∗ Φ bv) ∨
-    (∃ p, ⌜bv = PanicV p⌝ ∗ Φ bv))
+    (∃ p, ⌜bv = PanicV p⌝ ∗ Φ bv) ∨
+    (⌜isLabeledOutcome bv⌝ ∗ Φ bv))
 
 theorem forRangePostcondition_do (P : IProp GF) (Φ : val → IProp GF) :
     P ⊢ forRangePostcondition P Φ executeVal := by
@@ -129,6 +399,15 @@ theorem forRangePostcondition_return (P : IProp GF) (Φ : val → IProp GF) (v :
   iexists v
   iframe H
   ipureintro; rfl
+
+theorem forRangePostcondition_labeled (P : IProp GF) (Φ : val → IProp GF) (bv : val)
+    (h : isLabeledOutcome bv) :
+    Φ bv ⊢ forRangePostcondition P Φ bv := by
+  iintro H
+  unfold forRangePostcondition
+  iright; iright; iright; iright; iright
+  iframe H
+  ipureintro; exact h
 
 set_option maxRecDepth 20000 in
 open github_com.mit_pdos.perennial.goose.model.strings in
@@ -184,7 +463,8 @@ theorem wp_string_for_range (str : GoString) (body : GoFunc) (P : Nat → IProp 
       have h := congrArg List.tail Hn.1
       simpa [hcons, List.tail_drop] using h
     unfold forRangePostcondition
-    icases Hpost with (⟨%hbv, HP⟩ | ⟨%hbv, HP⟩ | ⟨%hbv, HΦ'⟩ | ⟨%v, %hbv, HΦ'⟩ | ⟨%p, %hbv, HΦ'⟩)
+    icases Hpost with (⟨%hbv, HP⟩ | ⟨%hbv, HP⟩ | ⟨%hbv, HΦ'⟩ | ⟨%v, %hbv, HΦ'⟩ | ⟨%p, %hbv, HΦ'⟩ |
+      ⟨%hbv, HΦ'⟩)
     · subst hbv
       iapply wp_for_post_continue
       wp_call
@@ -207,6 +487,8 @@ theorem wp_string_for_range (str : GoString) (body : GoFunc) (P : Nat → IProp 
       iexact HΦ'
     · subst hbv
       iapply wp_for_post_panic
+      iexact HΦ'
+    · iapply wp_for_post_labeled _ _ _ _ _ _ hbv
       iexact HΦ'
   · have hc : ¬ sint.Z (W64 (n : Int)) < sint.Z (W64 (str.length : Int)) := by word
     simp only [decide_eq_false hc, decide_eq_false false_neq_true, Bool.false_eq_true,

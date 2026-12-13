@@ -7,10 +7,12 @@ module
 
 public import Perennial.Proof.context.Background
 public import Perennial.Proof.context.Cause
+public import Perennial.Proof.context.TODO
 public import Perennial.Proof.context.WithCancel
 public import Perennial.Proof.context.WithDeadline
 public import Perennial.Proof.context.WithDeadlineCause
 public import Perennial.Proof.context.WithTimeout
+public import Perennial.Proof.context.WithValue
 public import Perennial.Proof.context.cancelCtx__Done
 public import Perennial.Proof.context.cancelCtx__Err
 public import Perennial.Proof.context.cancelCtx__Value
@@ -22,6 +24,7 @@ public import Perennial.Proof.context.removeChild
 public import Perennial.Proof.context.timerCtx__cancel
 public import Perennial.Proof.context.withCancel_
 public import Perennial.Proof.errors.Link
+public import Perennial.Proof.internal.reflectlite.Link
 public import Perennial.Proof.sync.Link
 public import Perennial.Proof.sync.atomic.Link
 public import Perennial.Proof.time.Link
@@ -44,6 +47,9 @@ theorem context.wp_Background : context.Background.spec (GF := GF) (hG := hG) :=
 
 theorem context.wp_Cause : context.Cause.spec (GF := GF) (hG := hG) :=
   context.Cause.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock
+
+theorem context.wp_TODO : context.TODO.spec (GF := GF) (hG := hG) :=
+  context.TODO.wp_proof
 
 theorem context.cancelCtx.wp_Done : context.cancelCtx.Done.spec (GF := GF) (hG := hG) :=
   context.cancelCtx.Done.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load sync.atomic.Value.wp_Store
@@ -75,17 +81,20 @@ theorem context.wp_WithCancel : context.WithCancel.spec (GF := GF) (hG := hG) :=
 theorem context.timerCtx.wp_cancel : context.timerCtx.cancel.spec (GF := GF) (hG := hG) :=
   context.timerCtx.cancel.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock time.Timer.wp_Stop context.cancelCtx.wp_cancel context.wp_removeChild
 
-theorem context.wp_WithDeadlineCause : context.WithDeadlineCause.spec (GF := GF) (hG := hG) :=
+theorem context.wp_WithDeadlineCause [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : context.WithDeadlineCause.spec (GF := GF) (hG := hG) :=
   context.WithDeadlineCause.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load time.Time.wp_Before time.wp_Until time.wp_AfterFunc context.cancelCtx.wp_Done context.cancelCtx.wp_Err context.cancelCtx.wp_Value context.cancelCtx.wp_cancel context.cancelCtx.wp_propagateCancel context.wp_withCancel context.timerCtx.wp_cancel
 
-theorem context.wp_WithDeadline : context.WithDeadline.spec (GF := GF) (hG := hG) :=
+theorem context.wp_WithDeadline [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : context.WithDeadline.spec (GF := GF) (hG := hG) :=
   context.WithDeadline.wp_proof context.wp_WithDeadlineCause
 
-theorem context.wp_WithTimeout : context.WithTimeout.spec (GF := GF) (hG := hG) :=
+theorem context.wp_WithTimeout [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : context.WithTimeout.spec (GF := GF) (hG := hG) :=
   context.WithTimeout.wp_proof time.Time.wp_Add time.wp_Now context.wp_WithDeadline
 
-theorem context.wp_initialize' : context.initialize'.spec (GF := GF) (hG := hG) :=
-  context.initialize'.wp_proof time.wp_initialize' sync.atomic.wp_initialize' sync.wp_initialize' errors.wp_initialize'
+theorem context.wp_WithValue [HasExt reflectExt] : context.WithValue.spec (GF := GF) (hG := hG) :=
+  context.WithValue.wp_proof internal.reflectlite.wp_TypeOf internal.reflectlite.rtype.wp_Comparable
+
+theorem context.wp_initialize' [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] [HasExt reflectExt] : context.initialize'.spec (GF := GF) (hG := hG) :=
+  context.initialize'.wp_proof time.wp_initialize' sync.atomic.wp_initialize' sync.wp_initialize' internal.reflectlite.wp_initialize' errors.wp_initialize'
 
 end link
 

@@ -28,6 +28,12 @@ theorem time.subMono.wp_proof :
   repeat' wp_if_destruct
   all_goals (try simp only [time.minDuration, time.maxDuration])
   all_goals ((try wp_auto); wp_end)
+  all_goals
+    ipureintro
+    have hz : sint.Z (W64 0 : w64) = 0 := by decide
+    simp only [hz] at *
+    unfold time.subMonoOf
+    split <;> (try split) <;> first | rfl | (exfalso; omega)
 
 end proof
 

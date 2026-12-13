@@ -1,0 +1,42 @@
+# `MaxLen`, which the package's initializer (`init.0`, a Go model below) sets;
+# `LastIndexByteString` (path.Split, path.Base), whose only body is the generic Go loop in
+# lastindexbyte_generic.go (no build tag, no assembly on any architecture).
+# For strings.LastIndex, strings.Index and strings.Cut (through internal/stringslite): the generic
+# Go of bytealg.go (`PrimeRK`, `HashStr`, `HashStrRev`, `IndexRabinKarp`), amd64's `MaxBruteForce`
+# and `Cutover` (index_amd64.go), and `IndexByteString` and `IndexString`, whose bodies on amd64 are
+# assembly: they are translated from their Go models (the [model] table below). For strings.Count:
+# `CountString`, assembly on amd64 too, translated from its Go model. `MakeNoZero` (strings.Builder's
+# grow) and `init.0` (sets `MaxLen`), from their Go models too.
+translate = ["MaxLen", "LastIndexByteString", "PrimeRK", "HashStr", "HashStrRev", "IndexRabinKarp",
+  "MaxBruteForce", "Cutover", "IndexByteString", "IndexString", "IndexByte", "Index", "CompareString",
+  "CountString", "MakeNoZero", "init.0",
+  # the declarations the model replaces (its Go, translated)
+  "Count"]
+imports = ["!*", "internal/gomodel"]
+
+# The Go models of the four bodyless declarations of indexbyte_native.go and index_native.go,
+# assembly on amd64 (indexbyte_amd64.s, index_amd64.s): `IndexByte`/`IndexByteString` are Go's own
+# generic fallback (indexbyte_generic.go, verbatim), `Index`/`IndexString` the naive search their
+# doc comments specify. All four are translated (a model's declarations always are), but only
+# `IndexByteString` and `IndexString` have specs (strings.IndexByte, strings.Cut and strings.LastIndex
+# reach them); the []byte pair is replaced with them, as the two assembly files define all four.
+# The overlay blanks those files (blank_asm), which the builder allows only because each defines
+# nothing but two of the replaced functions and a file-local helper (`indexbytebody<>`,
+# `indexbody<>`), and includes only toolchain headers. Difftest: goose/util's
+# TestModelBytealgDifftest (Go's own strings and bytes tests under this overlay).
+# `CompareString` (strings.Compare) calls `runtime.cmpstring` (assembly, through a `go:linkname`): a
+# Go model too, compare_native.go. `Count`/`CountString` (count_native.go, bodyless; count_amd64.s,
+# which also defines only the file-local `countbody<>`, is blanked) are Go's generic fallback,
+# count_generic.go, verbatim (count.go). (`Compare`, bytes.Compare's, has no Go body, and
+# compare_amd64.s, which defines it, also defines `runtime.cmpstring`, which gc's string
+# comparisons call, so that file cannot be blanked: bytes.Compare is modelled in its package.)
+# `MakeNoZero` (bytealg.go): no Go body ("external function"); the runtime defines it
+# (runtime/slice.go, a `go:linkname` push, which the overlay blanks); the model chooses the
+# capacity and the bytes, bytealg.go. `init.0` (index_amd64.go) reads
+# `internal/cpu.X86`, which only the runtime fills (from `cpuid`): translated, X86 stays zero and
+# MaxLen is always 31, more defined than gc; the model chooses 63 or 31, init.go.
+[model]
+dir = "goose/model/overlay/internal/bytealg"
+replaces = ["IndexByte", "IndexByteString", "Index", "IndexString", "CompareString", "Count", "CountString",
+  "MakeNoZero", "init.0"]
+blank_asm = ["indexbyte_amd64.s", "index_amd64.s", "count_amd64.s"]

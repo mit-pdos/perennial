@@ -16,6 +16,324 @@ noncomputable section
 
 namespace runtime
 
+class memRecord.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying memRecord.underlying memRecord
+  underlying : go.UnderlyingDirectedEq memRecord.ty memRecord.underlying
+  get_active : ∀ (x : memRecord), go.IsGoStepPureDetTagged under (StructFieldGet memRecord.underlying go!"active") #x (Val #(x.active'))
+  set_active : ∀ (x : memRecord) (y : memRecordCycle), go.IsGoStepPureDetTagged under (StructFieldSet memRecord.underlying go!"active") (PairV #x #y) (Val #(({ x with active' := y } : memRecord)))
+  get_future : ∀ (x : memRecord), go.IsGoStepPureDetTagged under (StructFieldGet memRecord.underlying go!"future") #x (Val #(x.future'))
+  set_future : ∀ (x : memRecord) (y : (GoArray memRecordCycle 3)), go.IsGoStepPureDetTagged under (StructFieldSet memRecord.underlying go!"future") (PairV #x #y) (Val #(({ x with future' := y } : memRecord)))
+  method_set : go.MethodSetIs memRecord.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType memRecord.ty) []
+
+attribute [instance] memRecord.TypeAssumptions.type_repr
+  memRecord.TypeAssumptions.underlying
+  memRecord.TypeAssumptions.get_active
+  memRecord.TypeAssumptions.set_active
+  memRecord.TypeAssumptions.get_future
+  memRecord.TypeAssumptions.set_future
+  memRecord.TypeAssumptions.method_set
+  memRecord.TypeAssumptions.ptr_method_set
+
+class blockRecord.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying blockRecord.underlying blockRecord
+  underlying : go.UnderlyingDirectedEq blockRecord.ty blockRecord.underlying
+  get_count : ∀ (x : blockRecord), go.IsGoStepPureDetTagged under (StructFieldGet blockRecord.underlying go!"count") #x (Val #(x.count'))
+  set_count : ∀ (x : blockRecord) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet blockRecord.underlying go!"count") (PairV #x #y) (Val #(({ x with count' := y } : blockRecord)))
+  get_cycles : ∀ (x : blockRecord), go.IsGoStepPureDetTagged under (StructFieldGet blockRecord.underlying go!"cycles") #x (Val #(x.cycles'))
+  set_cycles : ∀ (x : blockRecord) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet blockRecord.underlying go!"cycles") (PairV #x #y) (Val #(({ x with cycles' := y } : blockRecord)))
+  method_set : go.MethodSetIs blockRecord.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType blockRecord.ty) []
+
+attribute [instance] blockRecord.TypeAssumptions.type_repr
+  blockRecord.TypeAssumptions.underlying
+  blockRecord.TypeAssumptions.get_count
+  blockRecord.TypeAssumptions.set_count
+  blockRecord.TypeAssumptions.get_cycles
+  blockRecord.TypeAssumptions.set_cycles
+  blockRecord.TypeAssumptions.method_set
+  blockRecord.TypeAssumptions.ptr_method_set
+
+class buckhashArray.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq buckhashArray.ty buckhashArray.underlying
+  method_set : go.MethodSetIs buckhashArray.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType buckhashArray.ty) []
+
+attribute [instance] buckhashArray.TypeAssumptions.underlying
+  buckhashArray.TypeAssumptions.method_set
+  buckhashArray.TypeAssumptions.ptr_method_set
+
+class mProfCycleHolder.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying mProfCycleHolder.underlying mProfCycleHolder
+  underlying : go.UnderlyingDirectedEq mProfCycleHolder.ty mProfCycleHolder.underlying
+  get_value : ∀ (x : mProfCycleHolder), go.IsGoStepPureDetTagged under (StructFieldGet mProfCycleHolder.underlying go!"value") #x (Val #(x.value'))
+  set_value : ∀ (x : mProfCycleHolder) (y : _root_.Perennial.internal.runtime.atomic.Uint32), go.IsGoStepPureDetTagged under (StructFieldSet mProfCycleHolder.underlying go!"value") (PairV #x #y) (Val #(({ x with value' := y } : mProfCycleHolder)))
+  method_set : go.MethodSetIs mProfCycleHolder.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType mProfCycleHolder.ty) [(go!"runtime.increment", (some (go.signature.Signature [] false []))), (go!"runtime.read", (some (go.signature.Signature [] false [go.uint32]))), (go!"runtime.setFlushed", (some (go.signature.Signature [] false [go.uint32, go.bool])))]
+
+attribute [instance] mProfCycleHolder.TypeAssumptions.type_repr
+  mProfCycleHolder.TypeAssumptions.underlying
+  mProfCycleHolder.TypeAssumptions.get_value
+  mProfCycleHolder.TypeAssumptions.set_value
+  mProfCycleHolder.TypeAssumptions.method_set
+  mProfCycleHolder.TypeAssumptions.ptr_method_set
+
+class mLockProfile.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying mLockProfile.underlying mLockProfile
+  underlying : go.UnderlyingDirectedEq mLockProfile.ty mLockProfile.underlying
+  get_waitTime : ∀ (x : mLockProfile), go.IsGoStepPureDetTagged under (StructFieldGet mLockProfile.underlying go!"waitTime") #x (Val #(x.waitTime'))
+  set_waitTime : ∀ (x : mLockProfile) (y : _root_.Perennial.internal.runtime.atomic.Int64), go.IsGoStepPureDetTagged under (StructFieldSet mLockProfile.underlying go!"waitTime") (PairV #x #y) (Val #(({ x with waitTime' := y } : mLockProfile)))
+  get_stack : ∀ (x : mLockProfile), go.IsGoStepPureDetTagged under (StructFieldGet mLockProfile.underlying go!"stack") #x (Val #(x.stack'))
+  set_stack : ∀ (x : mLockProfile) (y : GoSlice), go.IsGoStepPureDetTagged under (StructFieldSet mLockProfile.underlying go!"stack") (PairV #x #y) (Val #(({ x with stack' := y } : mLockProfile)))
+  get_cycles : ∀ (x : mLockProfile), go.IsGoStepPureDetTagged under (StructFieldGet mLockProfile.underlying go!"cycles") #x (Val #(x.cycles'))
+  set_cycles : ∀ (x : mLockProfile) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet mLockProfile.underlying go!"cycles") (PairV #x #y) (Val #(({ x with cycles' := y } : mLockProfile)))
+  get_cyclesLost : ∀ (x : mLockProfile), go.IsGoStepPureDetTagged under (StructFieldGet mLockProfile.underlying go!"cyclesLost") #x (Val #(x.cyclesLost'))
+  set_cyclesLost : ∀ (x : mLockProfile) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet mLockProfile.underlying go!"cyclesLost") (PairV #x #y) (Val #(({ x with cyclesLost' := y } : mLockProfile)))
+  get_haveStack : ∀ (x : mLockProfile), go.IsGoStepPureDetTagged under (StructFieldGet mLockProfile.underlying go!"haveStack") #x (Val #(x.haveStack'))
+  set_haveStack : ∀ (x : mLockProfile) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet mLockProfile.underlying go!"haveStack") (PairV #x #y) (Val #(({ x with haveStack' := y } : mLockProfile)))
+  get_disabled : ∀ (x : mLockProfile), go.IsGoStepPureDetTagged under (StructFieldGet mLockProfile.underlying go!"disabled") #x (Val #(x.disabled'))
+  set_disabled : ∀ (x : mLockProfile) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet mLockProfile.underlying go!"disabled") (PairV #x #y) (Val #(({ x with disabled' := y } : mLockProfile)))
+  method_set : go.MethodSetIs mLockProfile.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType mLockProfile.ty) [(go!"runtime.captureStack", (some (go.signature.Signature [] false []))), (go!"runtime.end", (some (go.signature.Signature [go.int64] false []))), (go!"runtime.recordUnlock", (some (go.signature.Signature [go.int64] false []))), (go!"runtime.start", (some (go.signature.Signature [] false [go.int64]))), (go!"runtime.store", (some (go.signature.Signature [] false []))), (go!"runtime.storeSlow", (some (go.signature.Signature [] false [])))]
+
+attribute [instance] mLockProfile.TypeAssumptions.type_repr
+  mLockProfile.TypeAssumptions.underlying
+  mLockProfile.TypeAssumptions.get_waitTime
+  mLockProfile.TypeAssumptions.set_waitTime
+  mLockProfile.TypeAssumptions.get_stack
+  mLockProfile.TypeAssumptions.set_stack
+  mLockProfile.TypeAssumptions.get_cycles
+  mLockProfile.TypeAssumptions.set_cycles
+  mLockProfile.TypeAssumptions.get_cyclesLost
+  mLockProfile.TypeAssumptions.set_cyclesLost
+  mLockProfile.TypeAssumptions.get_haveStack
+  mLockProfile.TypeAssumptions.set_haveStack
+  mLockProfile.TypeAssumptions.get_disabled
+  mLockProfile.TypeAssumptions.set_disabled
+  mLockProfile.TypeAssumptions.method_set
+  mLockProfile.TypeAssumptions.ptr_method_set
+
+class StackRecord.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying StackRecord.underlying StackRecord
+  underlying : go.UnderlyingDirectedEq StackRecord.ty StackRecord.underlying
+  get_Stack0 : ∀ (x : StackRecord), go.IsGoStepPureDetTagged under (StructFieldGet StackRecord.underlying go!"Stack0") #x (Val #(x.Stack0'))
+  set_Stack0 : ∀ (x : StackRecord) (y : (GoArray w64 32)), go.IsGoStepPureDetTagged under (StructFieldSet StackRecord.underlying go!"Stack0") (PairV #x #y) (Val #(({ x with Stack0' := y } : StackRecord)))
+  method_set : go.MethodSetIs StackRecord.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType StackRecord.ty) [(go!"Stack", (some (go.signature.Signature [] false [(go.GoType.SliceType go.uintptr)])))]
+
+attribute [instance] StackRecord.TypeAssumptions.type_repr
+  StackRecord.TypeAssumptions.underlying
+  StackRecord.TypeAssumptions.get_Stack0
+  StackRecord.TypeAssumptions.set_Stack0
+  StackRecord.TypeAssumptions.method_set
+  StackRecord.TypeAssumptions.ptr_method_set
+
+class MemProfileRecord.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying MemProfileRecord.underlying MemProfileRecord
+  underlying : go.UnderlyingDirectedEq MemProfileRecord.ty MemProfileRecord.underlying
+  get_AllocBytes : ∀ (x : MemProfileRecord), go.IsGoStepPureDetTagged under (StructFieldGet MemProfileRecord.underlying go!"AllocBytes") #x (Val #(x.AllocBytes'))
+  set_AllocBytes : ∀ (x : MemProfileRecord) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet MemProfileRecord.underlying go!"AllocBytes") (PairV #x #y) (Val #(({ x with AllocBytes' := y } : MemProfileRecord)))
+  get_FreeBytes : ∀ (x : MemProfileRecord), go.IsGoStepPureDetTagged under (StructFieldGet MemProfileRecord.underlying go!"FreeBytes") #x (Val #(x.FreeBytes'))
+  set_FreeBytes : ∀ (x : MemProfileRecord) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet MemProfileRecord.underlying go!"FreeBytes") (PairV #x #y) (Val #(({ x with FreeBytes' := y } : MemProfileRecord)))
+  get_AllocObjects : ∀ (x : MemProfileRecord), go.IsGoStepPureDetTagged under (StructFieldGet MemProfileRecord.underlying go!"AllocObjects") #x (Val #(x.AllocObjects'))
+  set_AllocObjects : ∀ (x : MemProfileRecord) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet MemProfileRecord.underlying go!"AllocObjects") (PairV #x #y) (Val #(({ x with AllocObjects' := y } : MemProfileRecord)))
+  get_FreeObjects : ∀ (x : MemProfileRecord), go.IsGoStepPureDetTagged under (StructFieldGet MemProfileRecord.underlying go!"FreeObjects") #x (Val #(x.FreeObjects'))
+  set_FreeObjects : ∀ (x : MemProfileRecord) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet MemProfileRecord.underlying go!"FreeObjects") (PairV #x #y) (Val #(({ x with FreeObjects' := y } : MemProfileRecord)))
+  get_Stack0 : ∀ (x : MemProfileRecord), go.IsGoStepPureDetTagged under (StructFieldGet MemProfileRecord.underlying go!"Stack0") #x (Val #(x.Stack0'))
+  set_Stack0 : ∀ (x : MemProfileRecord) (y : (GoArray w64 32)), go.IsGoStepPureDetTagged under (StructFieldSet MemProfileRecord.underlying go!"Stack0") (PairV #x #y) (Val #(({ x with Stack0' := y } : MemProfileRecord)))
+  method_set : go.MethodSetIs MemProfileRecord.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType MemProfileRecord.ty) [(go!"InUseBytes", (some (go.signature.Signature [] false [go.int64]))), (go!"InUseObjects", (some (go.signature.Signature [] false [go.int64]))), (go!"Stack", (some (go.signature.Signature [] false [(go.GoType.SliceType go.uintptr)])))]
+
+attribute [instance] MemProfileRecord.TypeAssumptions.type_repr
+  MemProfileRecord.TypeAssumptions.underlying
+  MemProfileRecord.TypeAssumptions.get_AllocBytes
+  MemProfileRecord.TypeAssumptions.set_AllocBytes
+  MemProfileRecord.TypeAssumptions.get_FreeBytes
+  MemProfileRecord.TypeAssumptions.set_FreeBytes
+  MemProfileRecord.TypeAssumptions.get_AllocObjects
+  MemProfileRecord.TypeAssumptions.set_AllocObjects
+  MemProfileRecord.TypeAssumptions.get_FreeObjects
+  MemProfileRecord.TypeAssumptions.set_FreeObjects
+  MemProfileRecord.TypeAssumptions.get_Stack0
+  MemProfileRecord.TypeAssumptions.set_Stack0
+  MemProfileRecord.TypeAssumptions.method_set
+  MemProfileRecord.TypeAssumptions.ptr_method_set
+
+class BlockProfileRecord.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying BlockProfileRecord.underlying BlockProfileRecord
+  underlying : go.UnderlyingDirectedEq BlockProfileRecord.ty BlockProfileRecord.underlying
+  get_Count : ∀ (x : BlockProfileRecord), go.IsGoStepPureDetTagged under (StructFieldGet BlockProfileRecord.underlying go!"Count") #x (Val #(x.Count'))
+  set_Count : ∀ (x : BlockProfileRecord) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet BlockProfileRecord.underlying go!"Count") (PairV #x #y) (Val #(({ x with Count' := y } : BlockProfileRecord)))
+  get_Cycles : ∀ (x : BlockProfileRecord), go.IsGoStepPureDetTagged under (StructFieldGet BlockProfileRecord.underlying go!"Cycles") #x (Val #(x.Cycles'))
+  set_Cycles : ∀ (x : BlockProfileRecord) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet BlockProfileRecord.underlying go!"Cycles") (PairV #x #y) (Val #(({ x with Cycles' := y } : BlockProfileRecord)))
+  get_StackRecord : ∀ (x : BlockProfileRecord), go.IsGoStepPureDetTagged under (StructFieldGet BlockProfileRecord.underlying go!"StackRecord") #x (Val #(x.StackRecord'))
+  set_StackRecord : ∀ (x : BlockProfileRecord) (y : StackRecord), go.IsGoStepPureDetTagged under (StructFieldSet BlockProfileRecord.underlying go!"StackRecord") (PairV #x #y) (Val #(({ x with StackRecord' := y } : BlockProfileRecord)))
+  method_set : go.MethodSetIs BlockProfileRecord.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType BlockProfileRecord.ty) [(go!"Stack", (some (go.signature.Signature [] false [(go.GoType.SliceType go.uintptr)])))]
+
+attribute [instance] BlockProfileRecord.TypeAssumptions.type_repr
+  BlockProfileRecord.TypeAssumptions.underlying
+  BlockProfileRecord.TypeAssumptions.get_Count
+  BlockProfileRecord.TypeAssumptions.set_Count
+  BlockProfileRecord.TypeAssumptions.get_Cycles
+  BlockProfileRecord.TypeAssumptions.set_Cycles
+  BlockProfileRecord.TypeAssumptions.get_StackRecord
+  BlockProfileRecord.TypeAssumptions.set_StackRecord
+  BlockProfileRecord.TypeAssumptions.method_set
+  BlockProfileRecord.TypeAssumptions.ptr_method_set
+
+class goroutineProfileState.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq goroutineProfileState.ty goroutineProfileState.underlying
+  method_set : go.MethodSetIs goroutineProfileState.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType goroutineProfileState.ty) []
+
+attribute [instance] goroutineProfileState.TypeAssumptions.underlying
+  goroutineProfileState.TypeAssumptions.method_set
+  goroutineProfileState.TypeAssumptions.ptr_method_set
+
+class goroutineProfileStateHolder.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq goroutineProfileStateHolder.ty goroutineProfileStateHolder.underlying
+  method_set : go.MethodSetIs goroutineProfileStateHolder.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType goroutineProfileStateHolder.ty) [(go!"CompareAndSwap", (some (go.signature.Signature [goroutineProfileState.ty, goroutineProfileState.ty] false [go.bool]))), (go!"Load", (some (go.signature.Signature [] false [goroutineProfileState.ty]))), (go!"Store", (some (go.signature.Signature [goroutineProfileState.ty] false [])))]
+
+attribute [instance] goroutineProfileStateHolder.TypeAssumptions.underlying
+  goroutineProfileStateHolder.TypeAssumptions.method_set
+  goroutineProfileStateHolder.TypeAssumptions.ptr_method_set
+
+class spanSetBlockHeader.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying spanSetBlockHeader.underlying spanSetBlockHeader
+  underlying : go.UnderlyingDirectedEq spanSetBlockHeader.ty spanSetBlockHeader.underlying
+  get_lfnode : ∀ (x : spanSetBlockHeader), go.IsGoStepPureDetTagged under (StructFieldGet spanSetBlockHeader.underlying go!"lfnode") #x (Val #(x.lfnode'))
+  set_lfnode : ∀ (x : spanSetBlockHeader) (y : lfnode), go.IsGoStepPureDetTagged under (StructFieldSet spanSetBlockHeader.underlying go!"lfnode") (PairV #x #y) (Val #(({ x with lfnode' := y } : spanSetBlockHeader)))
+  get_popped : ∀ (x : spanSetBlockHeader), go.IsGoStepPureDetTagged under (StructFieldGet spanSetBlockHeader.underlying go!"popped") #x (Val #(x.popped'))
+  set_popped : ∀ (x : spanSetBlockHeader) (y : _root_.Perennial.internal.runtime.atomic.Uint32), go.IsGoStepPureDetTagged under (StructFieldSet spanSetBlockHeader.underlying go!"popped") (PairV #x #y) (Val #(({ x with popped' := y } : spanSetBlockHeader)))
+  method_set : go.MethodSetIs spanSetBlockHeader.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType spanSetBlockHeader.ty) []
+
+attribute [instance] spanSetBlockHeader.TypeAssumptions.type_repr
+  spanSetBlockHeader.TypeAssumptions.underlying
+  spanSetBlockHeader.TypeAssumptions.get_lfnode
+  spanSetBlockHeader.TypeAssumptions.set_lfnode
+  spanSetBlockHeader.TypeAssumptions.get_popped
+  spanSetBlockHeader.TypeAssumptions.set_popped
+  spanSetBlockHeader.TypeAssumptions.method_set
+  spanSetBlockHeader.TypeAssumptions.ptr_method_set
+
+class spanSetBlockHeader2.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying spanSetBlockHeader2.underlying spanSetBlockHeader2
+  underlying : go.UnderlyingDirectedEq spanSetBlockHeader2.ty spanSetBlockHeader2.underlying
+  get_spanSetBlockHeader : ∀ (x : spanSetBlockHeader2), go.IsGoStepPureDetTagged under (StructFieldGet spanSetBlockHeader2.underlying go!"spanSetBlockHeader") #x (Val #(x.spanSetBlockHeader'))
+  set_spanSetBlockHeader : ∀ (x : spanSetBlockHeader2) (y : spanSetBlockHeader), go.IsGoStepPureDetTagged under (StructFieldSet spanSetBlockHeader2.underlying go!"spanSetBlockHeader") (PairV #x #y) (Val #(({ x with spanSetBlockHeader' := y } : spanSetBlockHeader2)))
+  get_pad : ∀ (x : spanSetBlockHeader2), go.IsGoStepPureDetTagged under (StructFieldGet spanSetBlockHeader2.underlying go!"pad") #x (Val #(x.pad'))
+  set_pad : ∀ (x : spanSetBlockHeader2) (y : (GoArray w8 488)), go.IsGoStepPureDetTagged under (StructFieldSet spanSetBlockHeader2.underlying go!"pad") (PairV #x #y) (Val #(({ x with pad' := y } : spanSetBlockHeader2)))
+  method_set : go.MethodSetIs spanSetBlockHeader2.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType spanSetBlockHeader2.ty) []
+
+attribute [instance] spanSetBlockHeader2.TypeAssumptions.type_repr
+  spanSetBlockHeader2.TypeAssumptions.underlying
+  spanSetBlockHeader2.TypeAssumptions.get_spanSetBlockHeader
+  spanSetBlockHeader2.TypeAssumptions.set_spanSetBlockHeader
+  spanSetBlockHeader2.TypeAssumptions.get_pad
+  spanSetBlockHeader2.TypeAssumptions.set_pad
+  spanSetBlockHeader2.TypeAssumptions.method_set
+  spanSetBlockHeader2.TypeAssumptions.ptr_method_set
+
+class atomicMSpanPointer.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying atomicMSpanPointer.underlying atomicMSpanPointer
+  underlying : go.UnderlyingDirectedEq atomicMSpanPointer.ty atomicMSpanPointer.underlying
+  get_p : ∀ (x : atomicMSpanPointer), go.IsGoStepPureDetTagged under (StructFieldGet atomicMSpanPointer.underlying go!"p") #x (Val #(x.p'))
+  set_p : ∀ (x : atomicMSpanPointer) (y : _root_.Perennial.internal.runtime.atomic.UnsafePointer), go.IsGoStepPureDetTagged under (StructFieldSet atomicMSpanPointer.underlying go!"p") (PairV #x #y) (Val #(({ x with p' := y } : atomicMSpanPointer)))
+  method_set : go.MethodSetIs atomicMSpanPointer.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType atomicMSpanPointer.ty) [(go!"Load", (some (go.signature.Signature [] false [(go.GoType.PointerType mspan.ty)]))), (go!"StoreNoWB", (some (go.signature.Signature [(go.GoType.PointerType mspan.ty)] false [])))]
+
+attribute [instance] atomicMSpanPointer.TypeAssumptions.type_repr
+  atomicMSpanPointer.TypeAssumptions.underlying
+  atomicMSpanPointer.TypeAssumptions.get_p
+  atomicMSpanPointer.TypeAssumptions.set_p
+  atomicMSpanPointer.TypeAssumptions.method_set
+  atomicMSpanPointer.TypeAssumptions.ptr_method_set
+
+class spanSetBlock.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying spanSetBlock.underlying spanSetBlock
+  underlying : go.UnderlyingDirectedEq spanSetBlock.ty spanSetBlock.underlying
+  get_spanSetBlockHeader2 : ∀ (x : spanSetBlock), go.IsGoStepPureDetTagged under (StructFieldGet spanSetBlock.underlying go!"spanSetBlockHeader2") #x (Val #(x.spanSetBlockHeader2'))
+  set_spanSetBlockHeader2 : ∀ (x : spanSetBlock) (y : spanSetBlockHeader2), go.IsGoStepPureDetTagged under (StructFieldSet spanSetBlock.underlying go!"spanSetBlockHeader2") (PairV #x #y) (Val #(({ x with spanSetBlockHeader2' := y } : spanSetBlock)))
+  get_spans : ∀ (x : spanSetBlock), go.IsGoStepPureDetTagged under (StructFieldGet spanSetBlock.underlying go!"spans") #x (Val #(x.spans'))
+  set_spans : ∀ (x : spanSetBlock) (y : (GoArray atomicMSpanPointer 512)), go.IsGoStepPureDetTagged under (StructFieldSet spanSetBlock.underlying go!"spans") (PairV #x #y) (Val #(({ x with spans' := y } : spanSetBlock)))
+  method_set : go.MethodSetIs spanSetBlock.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType spanSetBlock.ty) []
+
+attribute [instance] spanSetBlock.TypeAssumptions.type_repr
+  spanSetBlock.TypeAssumptions.underlying
+  spanSetBlock.TypeAssumptions.get_spanSetBlockHeader2
+  spanSetBlock.TypeAssumptions.set_spanSetBlockHeader2
+  spanSetBlock.TypeAssumptions.get_spans
+  spanSetBlock.TypeAssumptions.set_spans
+  spanSetBlock.TypeAssumptions.method_set
+  spanSetBlock.TypeAssumptions.ptr_method_set
+
+class spanSetSpinePointer.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying spanSetSpinePointer.underlying spanSetSpinePointer
+  underlying : go.UnderlyingDirectedEq spanSetSpinePointer.ty spanSetSpinePointer.underlying
+  get_p : ∀ (x : spanSetSpinePointer), go.IsGoStepPureDetTagged under (StructFieldGet spanSetSpinePointer.underlying go!"p") #x (Val #(x.p'))
+  set_p : ∀ (x : spanSetSpinePointer) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet spanSetSpinePointer.underlying go!"p") (PairV #x #y) (Val #(({ x with p' := y } : spanSetSpinePointer)))
+  method_set : go.MethodSetIs spanSetSpinePointer.ty [(go!"runtime.lookup", (some (go.signature.Signature [go.uintptr] false [(go.GoType.PointerType (_root_.Perennial.internal.runtime.atomic.Pointer.ty spanSetBlock.ty))])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType spanSetSpinePointer.ty) [(go!"runtime.lookup", (some (go.signature.Signature [go.uintptr] false [(go.GoType.PointerType (_root_.Perennial.internal.runtime.atomic.Pointer.ty spanSetBlock.ty))])))]
+
+attribute [instance] spanSetSpinePointer.TypeAssumptions.type_repr
+  spanSetSpinePointer.TypeAssumptions.underlying
+  spanSetSpinePointer.TypeAssumptions.get_p
+  spanSetSpinePointer.TypeAssumptions.set_p
+  spanSetSpinePointer.TypeAssumptions.method_set
+  spanSetSpinePointer.TypeAssumptions.ptr_method_set
+
+class spanSetBlockAlloc.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying spanSetBlockAlloc.underlying spanSetBlockAlloc
+  underlying : go.UnderlyingDirectedEq spanSetBlockAlloc.ty spanSetBlockAlloc.underlying
+  get_stack : ∀ (x : spanSetBlockAlloc), go.IsGoStepPureDetTagged under (StructFieldGet spanSetBlockAlloc.underlying go!"stack") #x (Val #(x.stack'))
+  set_stack : ∀ (x : spanSetBlockAlloc) (y : lfstack), go.IsGoStepPureDetTagged under (StructFieldSet spanSetBlockAlloc.underlying go!"stack") (PairV #x #y) (Val #(({ x with stack' := y } : spanSetBlockAlloc)))
+  method_set : go.MethodSetIs spanSetBlockAlloc.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType spanSetBlockAlloc.ty) [(go!"runtime.alloc", (some (go.signature.Signature [] false [(go.GoType.PointerType spanSetBlock.ty)]))), (go!"runtime.free", (some (go.signature.Signature [(go.GoType.PointerType spanSetBlock.ty)] false [])))]
+
+attribute [instance] spanSetBlockAlloc.TypeAssumptions.type_repr
+  spanSetBlockAlloc.TypeAssumptions.underlying
+  spanSetBlockAlloc.TypeAssumptions.get_stack
+  spanSetBlockAlloc.TypeAssumptions.set_stack
+  spanSetBlockAlloc.TypeAssumptions.method_set
+  spanSetBlockAlloc.TypeAssumptions.ptr_method_set
+
+class headTailIndex.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq headTailIndex.ty headTailIndex.underlying
+  method_set : go.MethodSetIs headTailIndex.ty [(go!"runtime.head", (some (go.signature.Signature [] false [go.uint32]))), (go!"runtime.split", (some (go.signature.Signature [] false [go.uint32, go.uint32]))), (go!"runtime.tail", (some (go.signature.Signature [] false [go.uint32])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType headTailIndex.ty) [(go!"runtime.head", (some (go.signature.Signature [] false [go.uint32]))), (go!"runtime.split", (some (go.signature.Signature [] false [go.uint32, go.uint32]))), (go!"runtime.tail", (some (go.signature.Signature [] false [go.uint32])))]
+
+attribute [instance] headTailIndex.TypeAssumptions.underlying
+  headTailIndex.TypeAssumptions.method_set
+  headTailIndex.TypeAssumptions.ptr_method_set
+
+class consistentHeapStats.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying consistentHeapStats.underlying consistentHeapStats
+  underlying : go.UnderlyingDirectedEq consistentHeapStats.ty consistentHeapStats.underlying
+  get_stats : ∀ (x : consistentHeapStats), go.IsGoStepPureDetTagged under (StructFieldGet consistentHeapStats.underlying go!"stats") #x (Val #(x.stats'))
+  set_stats : ∀ (x : consistentHeapStats) (y : (GoArray heapStatsDelta 3)), go.IsGoStepPureDetTagged under (StructFieldSet consistentHeapStats.underlying go!"stats") (PairV #x #y) (Val #(({ x with stats' := y } : consistentHeapStats)))
+  get_gen : ∀ (x : consistentHeapStats), go.IsGoStepPureDetTagged under (StructFieldGet consistentHeapStats.underlying go!"gen") #x (Val #(x.gen'))
+  set_gen : ∀ (x : consistentHeapStats) (y : _root_.Perennial.internal.runtime.atomic.Uint32), go.IsGoStepPureDetTagged under (StructFieldSet consistentHeapStats.underlying go!"gen") (PairV #x #y) (Val #(({ x with gen' := y } : consistentHeapStats)))
+  get_noPLock : ∀ (x : consistentHeapStats), go.IsGoStepPureDetTagged under (StructFieldGet consistentHeapStats.underlying go!"noPLock") #x (Val #(x.noPLock'))
+  set_noPLock : ∀ (x : consistentHeapStats) (y : mutex), go.IsGoStepPureDetTagged under (StructFieldSet consistentHeapStats.underlying go!"noPLock") (PairV #x #y) (Val #(({ x with noPLock' := y } : consistentHeapStats)))
+  method_set : go.MethodSetIs consistentHeapStats.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType consistentHeapStats.ty) [(go!"runtime.acquire", (some (go.signature.Signature [] false [(go.GoType.PointerType heapStatsDelta.ty)]))), (go!"runtime.read", (some (go.signature.Signature [(go.GoType.PointerType heapStatsDelta.ty)] false []))), (go!"runtime.release", (some (go.signature.Signature [] false []))), (go!"runtime.unsafeClear", (some (go.signature.Signature [] false []))), (go!"runtime.unsafeRead", (some (go.signature.Signature [(go.GoType.PointerType heapStatsDelta.ty)] false [])))]
+
+attribute [instance] consistentHeapStats.TypeAssumptions.type_repr
+  consistentHeapStats.TypeAssumptions.underlying
+  consistentHeapStats.TypeAssumptions.get_stats
+  consistentHeapStats.TypeAssumptions.set_stats
+  consistentHeapStats.TypeAssumptions.get_gen
+  consistentHeapStats.TypeAssumptions.set_gen
+  consistentHeapStats.TypeAssumptions.get_noPLock
+  consistentHeapStats.TypeAssumptions.set_noPLock
+  consistentHeapStats.TypeAssumptions.method_set
+  consistentHeapStats.TypeAssumptions.ptr_method_set
+
 class sysMemStat.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   underlying : go.UnderlyingDirectedEq sysMemStat.ty sysMemStat.underlying
   method_set : go.MethodSetIs sysMemStat.ty []
@@ -29,19 +347,19 @@ class mstats.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoS
   type_repr : go.TypeReprUnderlying mstats.underlying mstats
   underlying : go.UnderlyingDirectedEq mstats.ty mstats.underlying
   get_heapStats : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"heapStats") #x (Val #(x.heapStats'))
-  set_heapStats : ∀ (x : mstats) (y : _root_.Perennial.runtime.consistentHeapStats), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"heapStats") (PairV #x #y) (Val #(({ x with heapStats' := y } : mstats)))
+  set_heapStats : ∀ (x : mstats) (y : consistentHeapStats), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"heapStats") (PairV #x #y) (Val #(({ x with heapStats' := y } : mstats)))
   get_stacks_sys : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"stacks_sys") #x (Val #(x.stacks_sys'))
-  set_stacks_sys : ∀ (x : mstats) (y : _root_.Perennial.runtime.sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"stacks_sys") (PairV #x #y) (Val #(({ x with stacks_sys' := y } : mstats)))
+  set_stacks_sys : ∀ (x : mstats) (y : sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"stacks_sys") (PairV #x #y) (Val #(({ x with stacks_sys' := y } : mstats)))
   get_mspan_sys : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"mspan_sys") #x (Val #(x.mspan_sys'))
-  set_mspan_sys : ∀ (x : mstats) (y : _root_.Perennial.runtime.sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"mspan_sys") (PairV #x #y) (Val #(({ x with mspan_sys' := y } : mstats)))
+  set_mspan_sys : ∀ (x : mstats) (y : sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"mspan_sys") (PairV #x #y) (Val #(({ x with mspan_sys' := y } : mstats)))
   get_mcache_sys : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"mcache_sys") #x (Val #(x.mcache_sys'))
-  set_mcache_sys : ∀ (x : mstats) (y : _root_.Perennial.runtime.sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"mcache_sys") (PairV #x #y) (Val #(({ x with mcache_sys' := y } : mstats)))
+  set_mcache_sys : ∀ (x : mstats) (y : sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"mcache_sys") (PairV #x #y) (Val #(({ x with mcache_sys' := y } : mstats)))
   get_buckhash_sys : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"buckhash_sys") #x (Val #(x.buckhash_sys'))
-  set_buckhash_sys : ∀ (x : mstats) (y : _root_.Perennial.runtime.sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"buckhash_sys") (PairV #x #y) (Val #(({ x with buckhash_sys' := y } : mstats)))
+  set_buckhash_sys : ∀ (x : mstats) (y : sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"buckhash_sys") (PairV #x #y) (Val #(({ x with buckhash_sys' := y } : mstats)))
   get_gcMiscSys : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"gcMiscSys") #x (Val #(x.gcMiscSys'))
-  set_gcMiscSys : ∀ (x : mstats) (y : _root_.Perennial.runtime.sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"gcMiscSys") (PairV #x #y) (Val #(({ x with gcMiscSys' := y } : mstats)))
+  set_gcMiscSys : ∀ (x : mstats) (y : sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"gcMiscSys") (PairV #x #y) (Val #(({ x with gcMiscSys' := y } : mstats)))
   get_other_sys : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"other_sys") #x (Val #(x.other_sys'))
-  set_other_sys : ∀ (x : mstats) (y : _root_.Perennial.runtime.sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"other_sys") (PairV #x #y) (Val #(({ x with other_sys' := y } : mstats)))
+  set_other_sys : ∀ (x : mstats) (y : sysMemStat), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"other_sys") (PairV #x #y) (Val #(({ x with other_sys' := y } : mstats)))
   get_last_gc_unix : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"last_gc_unix") #x (Val #(x.last_gc_unix'))
   set_last_gc_unix : ∀ (x : mstats) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"last_gc_unix") (PairV #x #y) (Val #(({ x with last_gc_unix' := y } : mstats)))
   get_pause_total_ns : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"pause_total_ns") #x (Val #(x.pause_total_ns'))
@@ -61,7 +379,7 @@ class mstats.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoS
   get_lastHeapInUse : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"lastHeapInUse") #x (Val #(x.lastHeapInUse'))
   set_lastHeapInUse : ∀ (x : mstats) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"lastHeapInUse") (PairV #x #y) (Val #(({ x with lastHeapInUse' := y } : mstats)))
   get_lastScanStats : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"lastScanStats") #x (Val #(x.lastScanStats'))
-  set_lastScanStats : ∀ (x : mstats) (y : (GoArray _root_.Perennial.runtime.sizeClassScanStats 68)), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"lastScanStats") (PairV #x #y) (Val #(({ x with lastScanStats' := y } : mstats)))
+  set_lastScanStats : ∀ (x : mstats) (y : (GoArray sizeClassScanStats 68)), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"lastScanStats") (PairV #x #y) (Val #(({ x with lastScanStats' := y } : mstats)))
   get_enablegc : ∀ (x : mstats), go.IsGoStepPureDetTagged under (StructFieldGet mstats.underlying go!"enablegc") #x (Val #(x.enablegc'))
   set_enablegc : ∀ (x : mstats) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet mstats.underlying go!"enablegc") (PairV #x #y) (Val #(({ x with enablegc' := y } : mstats)))
   method_set : go.MethodSetIs mstats.ty []
@@ -291,7 +609,7 @@ class timer.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   type_repr : go.TypeReprUnderlying timer.underlying timer
   underlying : go.UnderlyingDirectedEq timer.ty timer.underlying
   get_mu : ∀ (x : timer), go.IsGoStepPureDetTagged under (StructFieldGet timer.underlying go!"mu") #x (Val #(x.mu'))
-  set_mu : ∀ (x : timer) (y : _root_.Perennial.runtime.mutex), go.IsGoStepPureDetTagged under (StructFieldSet timer.underlying go!"mu") (PairV #x #y) (Val #(({ x with mu' := y } : timer)))
+  set_mu : ∀ (x : timer) (y : mutex), go.IsGoStepPureDetTagged under (StructFieldSet timer.underlying go!"mu") (PairV #x #y) (Val #(({ x with mu' := y } : timer)))
   get_astate : ∀ (x : timer), go.IsGoStepPureDetTagged under (StructFieldGet timer.underlying go!"astate") #x (Val #(x.astate'))
   set_astate : ∀ (x : timer) (y : _root_.Perennial.internal.runtime.atomic.Uint8), go.IsGoStepPureDetTagged under (StructFieldSet timer.underlying go!"astate") (PairV #x #y) (Val #(({ x with astate' := y } : timer)))
   get_state : ∀ (x : timer), go.IsGoStepPureDetTagged under (StructFieldGet timer.underlying go!"state") #x (Val #(x.state'))
@@ -317,7 +635,7 @@ class timer.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   get_ts : ∀ (x : timer), go.IsGoStepPureDetTagged under (StructFieldGet timer.underlying go!"ts") #x (Val #(x.ts'))
   set_ts : ∀ (x : timer) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet timer.underlying go!"ts") (PairV #x #y) (Val #(({ x with ts' := y } : timer)))
   get_sendLock : ∀ (x : timer), go.IsGoStepPureDetTagged under (StructFieldGet timer.underlying go!"sendLock") #x (Val #(x.sendLock'))
-  set_sendLock : ∀ (x : timer) (y : _root_.Perennial.runtime.mutex), go.IsGoStepPureDetTagged under (StructFieldSet timer.underlying go!"sendLock") (PairV #x #y) (Val #(({ x with sendLock' := y } : timer)))
+  set_sendLock : ∀ (x : timer) (y : mutex), go.IsGoStepPureDetTagged under (StructFieldSet timer.underlying go!"sendLock") (PairV #x #y) (Val #(({ x with sendLock' := y } : timer)))
   get_isSending : ∀ (x : timer), go.IsGoStepPureDetTagged under (StructFieldGet timer.underlying go!"isSending") #x (Val #(x.isSending'))
   set_isSending : ∀ (x : timer) (y : _root_.Perennial.internal.runtime.atomic.Int32), go.IsGoStepPureDetTagged under (StructFieldSet timer.underlying go!"isSending") (PairV #x #y) (Val #(({ x with isSending' := y } : timer)))
   method_set : go.MethodSetIs timer.ty []
@@ -376,7 +694,7 @@ class pollDesc.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [G
   get_wg : ∀ (x : pollDesc), go.IsGoStepPureDetTagged under (StructFieldGet pollDesc.underlying go!"wg") #x (Val #(x.wg'))
   set_wg : ∀ (x : pollDesc) (y : _root_.Perennial.internal.runtime.atomic.Uintptr), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"wg") (PairV #x #y) (Val #(({ x with wg' := y } : pollDesc)))
   get_lock : ∀ (x : pollDesc), go.IsGoStepPureDetTagged under (StructFieldGet pollDesc.underlying go!"lock") #x (Val #(x.lock'))
-  set_lock : ∀ (x : pollDesc) (y : _root_.Perennial.runtime.mutex), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"lock") (PairV #x #y) (Val #(({ x with lock' := y } : pollDesc)))
+  set_lock : ∀ (x : pollDesc) (y : mutex), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"lock") (PairV #x #y) (Val #(({ x with lock' := y } : pollDesc)))
   get_closing : ∀ (x : pollDesc), go.IsGoStepPureDetTagged under (StructFieldGet pollDesc.underlying go!"closing") #x (Val #(x.closing'))
   set_closing : ∀ (x : pollDesc) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"closing") (PairV #x #y) (Val #(({ x with closing' := y } : pollDesc)))
   get_rrun : ∀ (x : pollDesc), go.IsGoStepPureDetTagged under (StructFieldGet pollDesc.underlying go!"rrun") #x (Val #(x.rrun'))
@@ -388,13 +706,13 @@ class pollDesc.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [G
   get_rseq : ∀ (x : pollDesc), go.IsGoStepPureDetTagged under (StructFieldGet pollDesc.underlying go!"rseq") #x (Val #(x.rseq'))
   set_rseq : ∀ (x : pollDesc) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"rseq") (PairV #x #y) (Val #(({ x with rseq' := y } : pollDesc)))
   get_rt : ∀ (x : pollDesc), go.IsGoStepPureDetTagged under (StructFieldGet pollDesc.underlying go!"rt") #x (Val #(x.rt'))
-  set_rt : ∀ (x : pollDesc) (y : _root_.Perennial.runtime.timer), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"rt") (PairV #x #y) (Val #(({ x with rt' := y } : pollDesc)))
+  set_rt : ∀ (x : pollDesc) (y : timer), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"rt") (PairV #x #y) (Val #(({ x with rt' := y } : pollDesc)))
   get_rd : ∀ (x : pollDesc), go.IsGoStepPureDetTagged under (StructFieldGet pollDesc.underlying go!"rd") #x (Val #(x.rd'))
   set_rd : ∀ (x : pollDesc) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"rd") (PairV #x #y) (Val #(({ x with rd' := y } : pollDesc)))
   get_wseq : ∀ (x : pollDesc), go.IsGoStepPureDetTagged under (StructFieldGet pollDesc.underlying go!"wseq") #x (Val #(x.wseq'))
   set_wseq : ∀ (x : pollDesc) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"wseq") (PairV #x #y) (Val #(({ x with wseq' := y } : pollDesc)))
   get_wt : ∀ (x : pollDesc), go.IsGoStepPureDetTagged under (StructFieldGet pollDesc.underlying go!"wt") #x (Val #(x.wt'))
-  set_wt : ∀ (x : pollDesc) (y : _root_.Perennial.runtime.timer), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"wt") (PairV #x #y) (Val #(({ x with wt' := y } : pollDesc)))
+  set_wt : ∀ (x : pollDesc) (y : timer), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"wt") (PairV #x #y) (Val #(({ x with wt' := y } : pollDesc)))
   get_wd : ∀ (x : pollDesc), go.IsGoStepPureDetTagged under (StructFieldGet pollDesc.underlying go!"wd") #x (Val #(x.wd'))
   set_wd : ∀ (x : pollDesc) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet pollDesc.underlying go!"wd") (PairV #x #y) (Val #(({ x with wd' := y } : pollDesc)))
   get_self : ∀ (x : pollDesc), go.IsGoStepPureDetTagged under (StructFieldGet pollDesc.underlying go!"self") #x (Val #(x.self'))
@@ -458,7 +776,7 @@ class pollCache.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [
   type_repr : go.TypeReprUnderlying pollCache.underlying pollCache
   underlying : go.UnderlyingDirectedEq pollCache.ty pollCache.underlying
   get_lock : ∀ (x : pollCache), go.IsGoStepPureDetTagged under (StructFieldGet pollCache.underlying go!"lock") #x (Val #(x.lock'))
-  set_lock : ∀ (x : pollCache) (y : _root_.Perennial.runtime.mutex), go.IsGoStepPureDetTagged under (StructFieldSet pollCache.underlying go!"lock") (PairV #x #y) (Val #(({ x with lock' := y } : pollCache)))
+  set_lock : ∀ (x : pollCache) (y : mutex), go.IsGoStepPureDetTagged under (StructFieldSet pollCache.underlying go!"lock") (PairV #x #y) (Val #(({ x with lock' := y } : pollCache)))
   get_first : ∀ (x : pollCache), go.IsGoStepPureDetTagged under (StructFieldGet pollCache.underlying go!"first") #x (Val #(x.first'))
   set_first : ∀ (x : pollCache) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet pollCache.underlying go!"first") (PairV #x #y) (Val #(({ x with first' := y } : pollCache)))
   method_set : go.MethodSetIs pollCache.ty []
@@ -576,6 +894,25 @@ attribute [instance] perThreadSyscallArgs.TypeAssumptions.type_repr
   perThreadSyscallArgs.TypeAssumptions.set_r2
   perThreadSyscallArgs.TypeAssumptions.method_set
   perThreadSyscallArgs.TypeAssumptions.ptr_method_set
+
+class kernelVersion.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying kernelVersion.underlying kernelVersion
+  underlying : go.UnderlyingDirectedEq kernelVersion.ty kernelVersion.underlying
+  get_major : ∀ (x : kernelVersion), go.IsGoStepPureDetTagged under (StructFieldGet kernelVersion.underlying go!"major") #x (Val #(x.major'))
+  set_major : ∀ (x : kernelVersion) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet kernelVersion.underlying go!"major") (PairV #x #y) (Val #(({ x with major' := y } : kernelVersion)))
+  get_minor : ∀ (x : kernelVersion), go.IsGoStepPureDetTagged under (StructFieldGet kernelVersion.underlying go!"minor") #x (Val #(x.minor'))
+  set_minor : ∀ (x : kernelVersion) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet kernelVersion.underlying go!"minor") (PairV #x #y) (Val #(({ x with minor' := y } : kernelVersion)))
+  method_set : go.MethodSetIs kernelVersion.ty [(go!"GE", (some (go.signature.Signature [go.int, go.int] false [go.bool])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType kernelVersion.ty) [(go!"GE", (some (go.signature.Signature [go.int, go.int] false [go.bool])))]
+
+attribute [instance] kernelVersion.TypeAssumptions.type_repr
+  kernelVersion.TypeAssumptions.underlying
+  kernelVersion.TypeAssumptions.get_major
+  kernelVersion.TypeAssumptions.set_major
+  kernelVersion.TypeAssumptions.get_minor
+  kernelVersion.TypeAssumptions.set_minor
+  kernelVersion.TypeAssumptions.method_set
+  kernelVersion.TypeAssumptions.ptr_method_set
 
 class sigset.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   underlying : go.UnderlyingDirectedEq sigset.ty sigset.underlying
@@ -882,249 +1219,6 @@ attribute [instance] xRegs.TypeAssumptions.type_repr
   xRegs.TypeAssumptions.set_K7
   xRegs.TypeAssumptions.method_set
   xRegs.TypeAssumptions.ptr_method_set
-
-class xRegState.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying xRegState.underlying xRegState
-  underlying : go.UnderlyingDirectedEq xRegState.ty xRegState.underlying
-  «get__#0» : ∀ (x : xRegState), go.IsGoStepPureDetTagged under (StructFieldGet xRegState.underlying go!"_#0") #x (Val #(x.«_#0'»))
-  «set__#0» : ∀ (x : xRegState) (y : _root_.Perennial.internal.runtime.sys.NotInHeap), go.IsGoStepPureDetTagged under (StructFieldSet xRegState.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : xRegState)))
-  get_regs : ∀ (x : xRegState), go.IsGoStepPureDetTagged under (StructFieldGet xRegState.underlying go!"regs") #x (Val #(x.regs'))
-  set_regs : ∀ (x : xRegState) (y : _root_.Perennial.runtime.xRegs), go.IsGoStepPureDetTagged under (StructFieldSet xRegState.underlying go!"regs") (PairV #x #y) (Val #(({ x with regs' := y } : xRegState)))
-  method_set : go.MethodSetIs xRegState.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType xRegState.ty) []
-
-attribute [instance] xRegState.TypeAssumptions.type_repr
-  xRegState.TypeAssumptions.underlying
-  xRegState.TypeAssumptions.«get__#0»
-  xRegState.TypeAssumptions.«set__#0»
-  xRegState.TypeAssumptions.get_regs
-  xRegState.TypeAssumptions.set_regs
-  xRegState.TypeAssumptions.method_set
-  xRegState.TypeAssumptions.ptr_method_set
-
-class xRegPerG.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying xRegPerG.underlying xRegPerG
-  underlying : go.UnderlyingDirectedEq xRegPerG.ty xRegPerG.underlying
-  get_state : ∀ (x : xRegPerG), go.IsGoStepPureDetTagged under (StructFieldGet xRegPerG.underlying go!"state") #x (Val #(x.state'))
-  set_state : ∀ (x : xRegPerG) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet xRegPerG.underlying go!"state") (PairV #x #y) (Val #(({ x with state' := y } : xRegPerG)))
-  method_set : go.MethodSetIs xRegPerG.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType xRegPerG.ty) []
-
-attribute [instance] xRegPerG.TypeAssumptions.type_repr
-  xRegPerG.TypeAssumptions.underlying
-  xRegPerG.TypeAssumptions.get_state
-  xRegPerG.TypeAssumptions.set_state
-  xRegPerG.TypeAssumptions.method_set
-  xRegPerG.TypeAssumptions.ptr_method_set
-
-class xRegPerP.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying xRegPerP.underlying xRegPerP
-  underlying : go.UnderlyingDirectedEq xRegPerP.ty xRegPerP.underlying
-  get_scratch : ∀ (x : xRegPerP), go.IsGoStepPureDetTagged under (StructFieldGet xRegPerP.underlying go!"scratch") #x (Val #(x.scratch'))
-  set_scratch : ∀ (x : xRegPerP) (y : _root_.Perennial.runtime.xRegs), go.IsGoStepPureDetTagged under (StructFieldSet xRegPerP.underlying go!"scratch") (PairV #x #y) (Val #(({ x with scratch' := y } : xRegPerP)))
-  get_cache : ∀ (x : xRegPerP), go.IsGoStepPureDetTagged under (StructFieldGet xRegPerP.underlying go!"cache") #x (Val #(x.cache'))
-  set_cache : ∀ (x : xRegPerP) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet xRegPerP.underlying go!"cache") (PairV #x #y) (Val #(({ x with cache' := y } : xRegPerP)))
-  method_set : go.MethodSetIs xRegPerP.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType xRegPerP.ty) [(go!"runtime.free", (some (go.signature.Signature [] false [])))]
-
-attribute [instance] xRegPerP.TypeAssumptions.type_repr
-  xRegPerP.TypeAssumptions.underlying
-  xRegPerP.TypeAssumptions.get_scratch
-  xRegPerP.TypeAssumptions.set_scratch
-  xRegPerP.TypeAssumptions.get_cache
-  xRegPerP.TypeAssumptions.set_cache
-  xRegPerP.TypeAssumptions.method_set
-  xRegPerP.TypeAssumptions.ptr_method_set
-
-class hex.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  underlying : go.UnderlyingDirectedEq hex.ty hex.underlying
-  method_set : go.MethodSetIs hex.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType hex.ty) []
-
-attribute [instance] hex.TypeAssumptions.underlying
-  hex.TypeAssumptions.method_set
-  hex.TypeAssumptions.ptr_method_set
-
-class quoted.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  underlying : go.UnderlyingDirectedEq quoted.ty quoted.underlying
-  method_set : go.MethodSetIs quoted.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType quoted.ty) []
-
-attribute [instance] quoted.TypeAssumptions.underlying
-  quoted.TypeAssumptions.method_set
-  quoted.TypeAssumptions.ptr_method_set
-
-class stwReason.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  underlying : go.UnderlyingDirectedEq stwReason.ty stwReason.underlying
-  method_set : go.MethodSetIs stwReason.ty [(go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"runtime.isGC", (some (go.signature.Signature [] false [go.bool])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType stwReason.ty) [(go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"runtime.isGC", (some (go.signature.Signature [] false [go.bool])))]
-
-attribute [instance] stwReason.TypeAssumptions.underlying
-  stwReason.TypeAssumptions.method_set
-  stwReason.TypeAssumptions.ptr_method_set
-
-class worldStop.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying worldStop.underlying worldStop
-  underlying : go.UnderlyingDirectedEq worldStop.ty worldStop.underlying
-  get_reason : ∀ (x : worldStop), go.IsGoStepPureDetTagged under (StructFieldGet worldStop.underlying go!"reason") #x (Val #(x.reason'))
-  set_reason : ∀ (x : worldStop) (y : _root_.Perennial.runtime.stwReason), go.IsGoStepPureDetTagged under (StructFieldSet worldStop.underlying go!"reason") (PairV #x #y) (Val #(({ x with reason' := y } : worldStop)))
-  get_startedStopping : ∀ (x : worldStop), go.IsGoStepPureDetTagged under (StructFieldGet worldStop.underlying go!"startedStopping") #x (Val #(x.startedStopping'))
-  set_startedStopping : ∀ (x : worldStop) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet worldStop.underlying go!"startedStopping") (PairV #x #y) (Val #(({ x with startedStopping' := y } : worldStop)))
-  get_finishedStopping : ∀ (x : worldStop), go.IsGoStepPureDetTagged under (StructFieldGet worldStop.underlying go!"finishedStopping") #x (Val #(x.finishedStopping'))
-  set_finishedStopping : ∀ (x : worldStop) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet worldStop.underlying go!"finishedStopping") (PairV #x #y) (Val #(({ x with finishedStopping' := y } : worldStop)))
-  get_stoppingCPUTime : ∀ (x : worldStop), go.IsGoStepPureDetTagged under (StructFieldGet worldStop.underlying go!"stoppingCPUTime") #x (Val #(x.stoppingCPUTime'))
-  set_stoppingCPUTime : ∀ (x : worldStop) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet worldStop.underlying go!"stoppingCPUTime") (PairV #x #y) (Val #(({ x with stoppingCPUTime' := y } : worldStop)))
-  method_set : go.MethodSetIs worldStop.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType worldStop.ty) []
-
-attribute [instance] worldStop.TypeAssumptions.type_repr
-  worldStop.TypeAssumptions.underlying
-  worldStop.TypeAssumptions.get_reason
-  worldStop.TypeAssumptions.set_reason
-  worldStop.TypeAssumptions.get_startedStopping
-  worldStop.TypeAssumptions.set_startedStopping
-  worldStop.TypeAssumptions.get_finishedStopping
-  worldStop.TypeAssumptions.set_finishedStopping
-  worldStop.TypeAssumptions.get_stoppingCPUTime
-  worldStop.TypeAssumptions.set_stoppingCPUTime
-  worldStop.TypeAssumptions.method_set
-  worldStop.TypeAssumptions.ptr_method_set
-
-class cgothreadstart.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying cgothreadstart.underlying cgothreadstart
-  underlying : go.UnderlyingDirectedEq cgothreadstart.ty cgothreadstart.underlying
-  get_g : ∀ (x : cgothreadstart), go.IsGoStepPureDetTagged under (StructFieldGet cgothreadstart.underlying go!"g") #x (Val #(x.g'))
-  set_g : ∀ (x : cgothreadstart) (y : _root_.Perennial.runtime.guintptr), go.IsGoStepPureDetTagged under (StructFieldSet cgothreadstart.underlying go!"g") (PairV #x #y) (Val #(({ x with g' := y } : cgothreadstart)))
-  get_tls : ∀ (x : cgothreadstart), go.IsGoStepPureDetTagged under (StructFieldGet cgothreadstart.underlying go!"tls") #x (Val #(x.tls'))
-  set_tls : ∀ (x : cgothreadstart) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet cgothreadstart.underlying go!"tls") (PairV #x #y) (Val #(({ x with tls' := y } : cgothreadstart)))
-  get_fn : ∀ (x : cgothreadstart), go.IsGoStepPureDetTagged under (StructFieldGet cgothreadstart.underlying go!"fn") #x (Val #(x.fn'))
-  set_fn : ∀ (x : cgothreadstart) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet cgothreadstart.underlying go!"fn") (PairV #x #y) (Val #(({ x with fn' := y } : cgothreadstart)))
-  method_set : go.MethodSetIs cgothreadstart.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cgothreadstart.ty) []
-
-attribute [instance] cgothreadstart.TypeAssumptions.type_repr
-  cgothreadstart.TypeAssumptions.underlying
-  cgothreadstart.TypeAssumptions.get_g
-  cgothreadstart.TypeAssumptions.set_g
-  cgothreadstart.TypeAssumptions.get_tls
-  cgothreadstart.TypeAssumptions.set_tls
-  cgothreadstart.TypeAssumptions.get_fn
-  cgothreadstart.TypeAssumptions.set_fn
-  cgothreadstart.TypeAssumptions.method_set
-  cgothreadstart.TypeAssumptions.ptr_method_set
-
-class sysmontick.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying sysmontick.underlying sysmontick
-  underlying : go.UnderlyingDirectedEq sysmontick.ty sysmontick.underlying
-  get_schedtick : ∀ (x : sysmontick), go.IsGoStepPureDetTagged under (StructFieldGet sysmontick.underlying go!"schedtick") #x (Val #(x.schedtick'))
-  set_schedtick : ∀ (x : sysmontick) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet sysmontick.underlying go!"schedtick") (PairV #x #y) (Val #(({ x with schedtick' := y } : sysmontick)))
-  get_syscalltick : ∀ (x : sysmontick), go.IsGoStepPureDetTagged under (StructFieldGet sysmontick.underlying go!"syscalltick") #x (Val #(x.syscalltick'))
-  set_syscalltick : ∀ (x : sysmontick) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet sysmontick.underlying go!"syscalltick") (PairV #x #y) (Val #(({ x with syscalltick' := y } : sysmontick)))
-  get_schedwhen : ∀ (x : sysmontick), go.IsGoStepPureDetTagged under (StructFieldGet sysmontick.underlying go!"schedwhen") #x (Val #(x.schedwhen'))
-  set_schedwhen : ∀ (x : sysmontick) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet sysmontick.underlying go!"schedwhen") (PairV #x #y) (Val #(({ x with schedwhen' := y } : sysmontick)))
-  get_syscallwhen : ∀ (x : sysmontick), go.IsGoStepPureDetTagged under (StructFieldGet sysmontick.underlying go!"syscallwhen") #x (Val #(x.syscallwhen'))
-  set_syscallwhen : ∀ (x : sysmontick) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet sysmontick.underlying go!"syscallwhen") (PairV #x #y) (Val #(({ x with syscallwhen' := y } : sysmontick)))
-  method_set : go.MethodSetIs sysmontick.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType sysmontick.ty) []
-
-attribute [instance] sysmontick.TypeAssumptions.type_repr
-  sysmontick.TypeAssumptions.underlying
-  sysmontick.TypeAssumptions.get_schedtick
-  sysmontick.TypeAssumptions.set_schedtick
-  sysmontick.TypeAssumptions.get_syscalltick
-  sysmontick.TypeAssumptions.set_syscalltick
-  sysmontick.TypeAssumptions.get_schedwhen
-  sysmontick.TypeAssumptions.set_schedwhen
-  sysmontick.TypeAssumptions.get_syscallwhen
-  sysmontick.TypeAssumptions.set_syscallwhen
-  sysmontick.TypeAssumptions.method_set
-  sysmontick.TypeAssumptions.ptr_method_set
-
-class syscallingThread.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying syscallingThread.underlying syscallingThread
-  underlying : go.UnderlyingDirectedEq syscallingThread.ty syscallingThread.underlying
-  get_gp : ∀ (x : syscallingThread), go.IsGoStepPureDetTagged under (StructFieldGet syscallingThread.underlying go!"gp") #x (Val #(x.gp'))
-  set_gp : ∀ (x : syscallingThread) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet syscallingThread.underlying go!"gp") (PairV #x #y) (Val #(({ x with gp' := y } : syscallingThread)))
-  get_mp : ∀ (x : syscallingThread), go.IsGoStepPureDetTagged under (StructFieldGet syscallingThread.underlying go!"mp") #x (Val #(x.mp'))
-  set_mp : ∀ (x : syscallingThread) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet syscallingThread.underlying go!"mp") (PairV #x #y) (Val #(({ x with mp' := y } : syscallingThread)))
-  get_pp : ∀ (x : syscallingThread), go.IsGoStepPureDetTagged under (StructFieldGet syscallingThread.underlying go!"pp") #x (Val #(x.pp'))
-  set_pp : ∀ (x : syscallingThread) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet syscallingThread.underlying go!"pp") (PairV #x #y) (Val #(({ x with pp' := y } : syscallingThread)))
-  get_status : ∀ (x : syscallingThread), go.IsGoStepPureDetTagged under (StructFieldGet syscallingThread.underlying go!"status") #x (Val #(x.status'))
-  set_status : ∀ (x : syscallingThread) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet syscallingThread.underlying go!"status") (PairV #x #y) (Val #(({ x with status' := y } : syscallingThread)))
-  method_set : go.MethodSetIs syscallingThread.ty [(go!"runtime.gcstopP", (some (go.signature.Signature [] false []))), (go!"runtime.releaseP", (some (go.signature.Signature [go.uint32] false []))), (go!"runtime.resume", (some (go.signature.Signature [] false []))), (go!"runtime.takeP", (some (go.signature.Signature [] false [])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType syscallingThread.ty) [(go!"runtime.gcstopP", (some (go.signature.Signature [] false []))), (go!"runtime.releaseP", (some (go.signature.Signature [go.uint32] false []))), (go!"runtime.resume", (some (go.signature.Signature [] false []))), (go!"runtime.takeP", (some (go.signature.Signature [] false [])))]
-
-attribute [instance] syscallingThread.TypeAssumptions.type_repr
-  syscallingThread.TypeAssumptions.underlying
-  syscallingThread.TypeAssumptions.get_gp
-  syscallingThread.TypeAssumptions.set_gp
-  syscallingThread.TypeAssumptions.get_mp
-  syscallingThread.TypeAssumptions.set_mp
-  syscallingThread.TypeAssumptions.get_pp
-  syscallingThread.TypeAssumptions.set_pp
-  syscallingThread.TypeAssumptions.get_status
-  syscallingThread.TypeAssumptions.set_status
-  syscallingThread.TypeAssumptions.method_set
-  syscallingThread.TypeAssumptions.ptr_method_set
-
-class updateMaxProcsGState.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying updateMaxProcsGState.underlying updateMaxProcsGState
-  underlying : go.UnderlyingDirectedEq updateMaxProcsGState.ty updateMaxProcsGState.underlying
-  get_lock : ∀ (x : updateMaxProcsGState), go.IsGoStepPureDetTagged under (StructFieldGet updateMaxProcsGState.underlying go!"lock") #x (Val #(x.lock'))
-  set_lock : ∀ (x : updateMaxProcsGState) (y : _root_.Perennial.runtime.mutex), go.IsGoStepPureDetTagged under (StructFieldSet updateMaxProcsGState.underlying go!"lock") (PairV #x #y) (Val #(({ x with lock' := y } : updateMaxProcsGState)))
-  get_g : ∀ (x : updateMaxProcsGState), go.IsGoStepPureDetTagged under (StructFieldGet updateMaxProcsGState.underlying go!"g") #x (Val #(x.g'))
-  set_g : ∀ (x : updateMaxProcsGState) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet updateMaxProcsGState.underlying go!"g") (PairV #x #y) (Val #(({ x with g' := y } : updateMaxProcsGState)))
-  get_idle : ∀ (x : updateMaxProcsGState), go.IsGoStepPureDetTagged under (StructFieldGet updateMaxProcsGState.underlying go!"idle") #x (Val #(x.idle'))
-  set_idle : ∀ (x : updateMaxProcsGState) (y : _root_.Perennial.internal.runtime.atomic.Bool'), go.IsGoStepPureDetTagged under (StructFieldSet updateMaxProcsGState.underlying go!"idle") (PairV #x #y) (Val #(({ x with idle' := y } : updateMaxProcsGState)))
-  get_procs : ∀ (x : updateMaxProcsGState), go.IsGoStepPureDetTagged under (StructFieldGet updateMaxProcsGState.underlying go!"procs") #x (Val #(x.procs'))
-  set_procs : ∀ (x : updateMaxProcsGState) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet updateMaxProcsGState.underlying go!"procs") (PairV #x #y) (Val #(({ x with procs' := y } : updateMaxProcsGState)))
-  method_set : go.MethodSetIs updateMaxProcsGState.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType updateMaxProcsGState.ty) []
-
-attribute [instance] updateMaxProcsGState.TypeAssumptions.type_repr
-  updateMaxProcsGState.TypeAssumptions.underlying
-  updateMaxProcsGState.TypeAssumptions.get_lock
-  updateMaxProcsGState.TypeAssumptions.set_lock
-  updateMaxProcsGState.TypeAssumptions.get_g
-  updateMaxProcsGState.TypeAssumptions.set_g
-  updateMaxProcsGState.TypeAssumptions.get_idle
-  updateMaxProcsGState.TypeAssumptions.set_idle
-  updateMaxProcsGState.TypeAssumptions.get_procs
-  updateMaxProcsGState.TypeAssumptions.set_procs
-  updateMaxProcsGState.TypeAssumptions.method_set
-  updateMaxProcsGState.TypeAssumptions.ptr_method_set
-
-class pMask.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  underlying : go.UnderlyingDirectedEq pMask.ty pMask.underlying
-  method_set : go.MethodSetIs pMask.ty [(go!"runtime.any", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.clear", (some (go.signature.Signature [go.int32] false []))), (go!"runtime.read", (some (go.signature.Signature [go.uint32] false [go.bool]))), (go!"runtime.resize", (some (go.signature.Signature [go.int32] false [pMask.ty]))), (go!"runtime.set", (some (go.signature.Signature [go.int32] false [])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType pMask.ty) [(go!"runtime.any", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.clear", (some (go.signature.Signature [go.int32] false []))), (go!"runtime.read", (some (go.signature.Signature [go.uint32] false [go.bool]))), (go!"runtime.resize", (some (go.signature.Signature [go.int32] false [pMask.ty]))), (go!"runtime.set", (some (go.signature.Signature [go.int32] false [])))]
-
-attribute [instance] pMask.TypeAssumptions.underlying
-  pMask.TypeAssumptions.method_set
-  pMask.TypeAssumptions.ptr_method_set
-
-class gQueue.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : go.TypeReprUnderlying gQueue.underlying gQueue
-  underlying : go.UnderlyingDirectedEq gQueue.ty gQueue.underlying
-  get_head : ∀ (x : gQueue), go.IsGoStepPureDetTagged under (StructFieldGet gQueue.underlying go!"head") #x (Val #(x.head'))
-  set_head : ∀ (x : gQueue) (y : _root_.Perennial.runtime.guintptr), go.IsGoStepPureDetTagged under (StructFieldSet gQueue.underlying go!"head") (PairV #x #y) (Val #(({ x with head' := y } : gQueue)))
-  get_tail : ∀ (x : gQueue), go.IsGoStepPureDetTagged under (StructFieldGet gQueue.underlying go!"tail") #x (Val #(x.tail'))
-  set_tail : ∀ (x : gQueue) (y : _root_.Perennial.runtime.guintptr), go.IsGoStepPureDetTagged under (StructFieldSet gQueue.underlying go!"tail") (PairV #x #y) (Val #(({ x with tail' := y } : gQueue)))
-  get_size : ∀ (x : gQueue), go.IsGoStepPureDetTagged under (StructFieldGet gQueue.underlying go!"size") #x (Val #(x.size'))
-  set_size : ∀ (x : gQueue) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet gQueue.underlying go!"size") (PairV #x #y) (Val #(({ x with size' := y } : gQueue)))
-  method_set : go.MethodSetIs gQueue.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType gQueue.ty) [(go!"runtime.empty", (some (go.signature.Signature [] false [go.bool]))), (go!"runtime.pop", (some (go.signature.Signature [] false [(go.GoType.PointerType g.ty)]))), (go!"runtime.popList", (some (go.signature.Signature [] false [gList.ty]))), (go!"runtime.push", (some (go.signature.Signature [(go.GoType.PointerType g.ty)] false []))), (go!"runtime.pushBack", (some (go.signature.Signature [(go.GoType.PointerType g.ty)] false []))), (go!"runtime.pushBackAll", (some (go.signature.Signature [gQueue.ty] false [])))]
-
-attribute [instance] gQueue.TypeAssumptions.type_repr
-  gQueue.TypeAssumptions.underlying
-  gQueue.TypeAssumptions.get_head
-  gQueue.TypeAssumptions.set_head
-  gQueue.TypeAssumptions.get_tail
-  gQueue.TypeAssumptions.set_tail
-  gQueue.TypeAssumptions.get_size
-  gQueue.TypeAssumptions.set_size
-  gQueue.TypeAssumptions.method_set
-  gQueue.TypeAssumptions.ptr_method_set
 
 end runtime
 

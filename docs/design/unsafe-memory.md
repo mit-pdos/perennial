@@ -22,7 +22,8 @@
   with the changes of section 6.
 - **Out of scope:** the mmap'd file (`db.data`); section 8 says what its FFI
   will need.
-- **Platform:** gc for linux/amd64, built without `checkptr`, which `-race`,
+- **Platform:** gc for linux/amd64, the platform the whole model assumes
+  (`README.md`, "Platform"; `maxAddr = 2^47` fails elsewhere), built without `checkptr`, which `-race`,
   `-msan` and `-asan` turn on. checkptr panics on some conversions that R3
   allows.
 - **Out-of-memory** is outside the model, as it already is. A 2^48-byte
@@ -632,12 +633,12 @@ are stuck or vacuous.
 
 **Packages bbolt needs:**
 - **(bbolt) `sync.Pool`** (`db.go:140, 290-294, 1169`, `tx.go:588`): done.
-  The real one is stuck under R3; `Get` and `Put` are modelled
-  (`TrustedCode/sync.lean`) with the Go model `goose/model/pool`, a
-  mutex-protected multiset kept in the pool's field `local`, and proved
+  The real one is stuck under R3; `Get` and `Put` are a Go model
+  (`goose/model/overlay/sync/pool.go`), a mutex-protected multiset kept in the
+  pool's field `local`, and proved
   (`Proof/sync/Pool__Get.lean`, `isPool` in `Proof/sync/PoolDefs.lean`).
   - `Put(nil)` does nothing.
-  - `Put(x)` adds `x` or drops it, chosen by `primitive.RandomUint64`.
+  - `Put(x)` adds `x` or drops it, chosen by `gomodel.Choose`.
   - `Get` either removes and returns some element, or returns `p.New()`
     (`nil` only when `New` is nil), even when the multiset is not empty.
 
@@ -851,7 +852,10 @@ One past-the-end pointer is unavoidable: `s[len(s):]` of a full slice. It
 is allowed only inside a capacity-0 slice, where nothing reads or converts
 it. gc does not advance that pointer, so its value is unrelated to the
 model's. That is why:
-- `unsafe.SliceData` and slice-to-`*[0]T` conversions must be stuck on it;
+- slice-to-`*[0]T` conversions must be stuck on it, and `unsafe.SliceData` must not return
+  it: of a capacity-0 slice it returns an arbitrary non-nil address
+  (`unsafe.Semantics.slice_data_unfold`), which covers gc's (the backing array's, or
+  `runtime.zerobase`);
 - bbolt's `UnsafeByteSlice` becomes `unsafe.Slice(...)[i:j:j]` rather than
   `unsafe.Add(base, offset+i)`. The latter points one past the end for an
   empty value at the very end of an exactly sized inline bucket.

@@ -1,12 +1,14 @@
 /-
 Shared definitions of the proofs of `syscall`: its `isPkgInit` (no facts: the initializer only has
-to run, which importing `os` needs), and the spec of the model `syscall.arbitraryStrings`.
+to run, which importing `os` needs).
 -/
 module
 
 public import Perennial.Proof.sync.Base
 public import Perennial.Code.syscall
 public import Perennial.GeneratedProof.syscall
+public import Perennial.Proof.internal.gomodel.Base
+public import Perennial.Proof.sync.atomic.Base
 
 @[expose] public section
 

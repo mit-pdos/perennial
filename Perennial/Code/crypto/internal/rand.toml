@@ -1,0 +1,8 @@
+# What `crypto/rand` reaches: the default reader (`reader`, which embeds `drbg.DefaultReader`) and
+# `IsDefaultReader` (rand.go and rand_fips140v1.26.go, the build without the fips140v1.0 tag).
+translate = ["!*", "reader", "reader.Read", "Reader", "IsDefaultReader"]
+imports = ["!*", "crypto/internal/boring", "crypto/internal/fips140/drbg", "io"]
+
+[[skip]]
+names = ["cryptocustomrand"]
+reason = "godebug.New of a constant: return &Setting{name: name}, an allocation; cannot panic; no effect beyond the variable, whose one reader (CustomReader) is not translated"

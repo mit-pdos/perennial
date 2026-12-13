@@ -2,6 +2,8 @@
 module
 
 public import Perennial.Code.sync.atomic
+public import Perennial.Code.internal.sync
+public import Perennial.Code.internal.gomodel
 public import Perennial.Code.internal.race
 public import Perennial.Code.internal.synctest
 public import Perennial.Golang.Defn
@@ -119,6 +121,11 @@ noncomputable def WaitGroup.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] WaitGroup.ty
 
+noncomputable def poolModel.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"sync.poolModel" [])
+
+attribute [irreducible] poolModel.ty
+
 @[reducible] noncomputable def «struct#27ad43a3».fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
   [(go.field_decl.FieldDecl go!"f" (go.GoType.FunctionType (go.signature.Signature [] false []))),
 (go.field_decl.FieldDecl go!"once" Once.ty),
@@ -135,48 +142,46 @@ noncomputable instance «equals_unfold_struct#27ad43a3» [GooseExts] [GoGlobalCo
 @[reducible] noncomputable def «struct#27ad43a3».underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType «struct#27ad43a3».fields)
 
-@[reducible] noncomputable def «struct#a4b331e8».fieldsUnsealed [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"f" (go.GoType.FunctionType (go.signature.Signature [] false [T]))),
+@[reducible] noncomputable def «struct#a4b331e8».fieldsUnsealed [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"f" (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))),
 (go.field_decl.FieldDecl go!"once" Once.ty),
 (go.field_decl.FieldDecl go!"valid" go.bool),
 (go.field_decl.FieldDecl go!"p" go.any),
-(go.field_decl.FieldDecl go!"result" T)]
+(go.field_decl.FieldDecl go!"result" «T#tp»)]
 
-@[irreducible] noncomputable def «struct#a4b331e8».fields [GooseExts] [GoGlobalContext] (T : go.GoType) : List go.field_decl :=
-  («struct#a4b331e8».fieldsUnsealed T)
+@[irreducible] noncomputable def «struct#a4b331e8».fields [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : List go.field_decl :=
+  («struct#a4b331e8».fieldsUnsealed «T#tp»)
 
-noncomputable instance «equals_unfold_struct#a4b331e8» [GooseExts] [GoGlobalContext] (T : go.GoType) :
-    EqualsUnfold («struct#a4b331e8».fields T) («struct#a4b331e8».fieldsUnsealed T) :=
+noncomputable instance «equals_unfold_struct#a4b331e8» [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) :
+    EqualsUnfold («struct#a4b331e8».fields «T#tp») («struct#a4b331e8».fieldsUnsealed «T#tp») :=
   ⟨by unfold «struct#a4b331e8».fields; rfl⟩
 
-@[reducible] noncomputable def «struct#a4b331e8».underlying [GooseExts] [GoGlobalContext] (T : go.GoType) : go.GoType :=
-  (go.GoType.StructType («struct#a4b331e8».fields T))
+@[reducible] noncomputable def «struct#a4b331e8».underlying [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType («struct#a4b331e8».fields «T#tp»))
 
-@[reducible] noncomputable def «struct#3b550fdf».fieldsUnsealed [GooseExts] [GoGlobalContext] (T1 T2 : go.GoType) : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"f" (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))),
+@[reducible] noncomputable def «struct#3b550fdf».fieldsUnsealed [GooseExts] [GoGlobalContext] («T1#tp» «T2#tp» : go.GoType) : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"f" (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))),
 (go.field_decl.FieldDecl go!"once" Once.ty),
 (go.field_decl.FieldDecl go!"valid" go.bool),
 (go.field_decl.FieldDecl go!"p" go.any),
-(go.field_decl.FieldDecl go!"r1" T1),
-(go.field_decl.FieldDecl go!"r2" T2)]
+(go.field_decl.FieldDecl go!"r1" «T1#tp»),
+(go.field_decl.FieldDecl go!"r2" «T2#tp»)]
 
-@[irreducible] noncomputable def «struct#3b550fdf».fields [GooseExts] [GoGlobalContext] (T1 T2 : go.GoType) : List go.field_decl :=
-  («struct#3b550fdf».fieldsUnsealed T1 T2)
+@[irreducible] noncomputable def «struct#3b550fdf».fields [GooseExts] [GoGlobalContext] («T1#tp» «T2#tp» : go.GoType) : List go.field_decl :=
+  («struct#3b550fdf».fieldsUnsealed «T1#tp» «T2#tp»)
 
-noncomputable instance «equals_unfold_struct#3b550fdf» [GooseExts] [GoGlobalContext] (T1 T2 : go.GoType) :
-    EqualsUnfold («struct#3b550fdf».fields T1 T2) («struct#3b550fdf».fieldsUnsealed T1 T2) :=
+noncomputable instance «equals_unfold_struct#3b550fdf» [GooseExts] [GoGlobalContext] («T1#tp» «T2#tp» : go.GoType) :
+    EqualsUnfold («struct#3b550fdf».fields «T1#tp» «T2#tp») («struct#3b550fdf».fieldsUnsealed «T1#tp» «T2#tp») :=
   ⟨by unfold «struct#3b550fdf».fields; rfl⟩
 
-@[reducible] noncomputable def «struct#3b550fdf».underlying [GooseExts] [GoGlobalContext] (T1 : go.GoType) (T2 : go.GoType) : go.GoType :=
-  (go.GoType.StructType («struct#3b550fdf».fields T1 T2))
+@[reducible] noncomputable def «struct#3b550fdf».underlying [GooseExts] [GoGlobalContext] («T1#tp» : go.GoType) («T2#tp» : go.GoType) : go.GoType :=
+  (go.GoType.StructType («struct#3b550fdf».fields «T1#tp» «T2#tp»))
 
-axiom Map.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque poolChainElt.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom poolChainElt.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque dequeueBits [GooseExts] [GoGlobalContext] : val
 
-axiom dequeueBits [GooseExts] [GoGlobalContext] : val
-
-axiom dequeueLimit [GooseExts] [GoGlobalContext] : val
+opaque dequeueLimit [GooseExts] [GoGlobalContext] : val
 
 @[reducible] noncomputable def rwmutexMaxReaders [GooseExts] [GoGlobalContext] : val :=
   #(1073741824 : Int)
@@ -280,6 +285,12 @@ noncomputable def fatal [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def syscall_hasWaitingReaders [GooseExts] [GoGlobalContext] : GoString :=
   go!"sync.syscall_hasWaitingReaders"
 
+noncomputable def poolModelOf [GooseExts] [GoGlobalContext] : GoString :=
+  go!"sync.poolModelOf"
+
+noncomputable def poolModelAt [GooseExts] [GoGlobalContext] : GoString :=
+  go!"sync.poolModelAt"
+
 /-- NewCond returns a new Cond with Locker l.
 
     go: cond.go:48:6 -/
@@ -379,6 +390,58 @@ noncomputable def Cond.Broadcast.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (FuncResolve runtime_notifyListNotifyAll []))) (Val #())) (Var "$a0"))))))
   (App (Val doExecute)
   (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType copyChecker.ty) go!"check"))) (App (Val (GoInstruction (StructFieldRef Cond.ty go!"checker"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Cond.ty)))) (Var "c")))) (Val #()))))))
+  (Val #()))))
+
+/-- Lock locks m.
+    If the lock is already in use, the calling goroutine
+    blocks until the mutex is available.
+
+    go: mutex.go:45:17 -/
+noncomputable def Mutex.Lock.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam BAnon
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.internal.sync.Mutex.ty) go!"Lock"))) (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"mu"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))) (Val #())))))
+  (Val #()))))
+
+/-- TryLock tries to lock m and reports whether it succeeded.
+
+    Note that while correct uses of TryLock do exist, they are rare,
+    and use of TryLock is often a sign of a deeper problem
+    in a particular use of mutexes.
+
+    go: mutex.go:54:17 -/
+noncomputable def Mutex.TryLock.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.internal.sync.Mutex.ty) go!"TryLock"))) (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"mu"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- Unlock unlocks m.
+    It is a run-time error if m is not locked on entry to Unlock.
+
+    A locked [Mutex] is not associated with a particular goroutine.
+    It is allowed for one goroutine to lock a Mutex and then
+    arrange for another goroutine to unlock it.
+
+    go: mutex.go:64:17 -/
+noncomputable def Mutex.Unlock.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam BAnon
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.internal.sync.Mutex.ty) go!"Unlock"))) (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"mu"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))) (Val #())))))
   (Val #()))))
 
 /-- Do calls the function f if and only if Do is being called for the
@@ -527,29 +590,29 @@ noncomputable def OnceFunc.impl [GooseExts] [GoGlobalContext] : val :=
     If f panics, the returned function will panic with the same value on every call.
 
     go: oncefunc.go:46:6 -/
-noncomputable def OnceValue.impl [GooseExts] [GoGlobalContext] (T : go.GoType) : val :=
+noncomputable def OnceValue.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
   (LamV "f"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Var "f"))
-  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Var "f"))
-  (App (Val (GoInstruction (CompositeLiteral («struct#a4b331e8».underlying T)))) (LiteralValue [(KeyedElement (some (KeyField go!"f")) (ElementExpression (go.GoType.FunctionType (go.signature.Signature [] false [T])) (Var "$v0")))])))
-  (Let "d" (App (Val (GoInstruction (GoAlloc («struct#a4b331e8».underlying T)))) (App (Val (GoInstruction (GoZeroVal («struct#a4b331e8».underlying T)))) (Val #())))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Var "f"))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Var "f"))
+  (App (Val (GoInstruction (CompositeLiteral («struct#a4b331e8».underlying «T#tp»)))) (LiteralValue [(KeyedElement (some (KeyField go!"f")) (ElementExpression (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»])) (Var "$v0")))])))
+  (Let "d" (App (Val (GoInstruction (GoAlloc («struct#a4b331e8».underlying «T#tp»)))) (App (Val (GoInstruction (GoZeroVal («struct#a4b331e8».underlying «T#tp»)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Lam BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T))) (App (Val (GoInstruction (GoZeroVal T))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (GoLoad T))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"result"))) (Var "d")))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «T#tp»))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"result"))) (Var "d")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"valid"))) (Var "d"))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"valid"))) (Var "d"))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"p"))) (Var "d")))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"p"))) (Var "d")))
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
   (Val #()))))))
@@ -559,47 +622,47 @@ noncomputable def OnceValue.impl [GooseExts] [GoGlobalContext] (T : go.GoType) :
   (Lam "$defer"
   (Lam "$panic"
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"f"))) (Var "d"))) (Val #()))
+  (Let "$r0" (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"f"))) (Var "d"))) (Val #()))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Val #true)
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.bool))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"valid"))) (Var "d")) (Var "$r0")))))))
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"valid"))) (Var "d")) (Var "$r0")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"result"))) (Var "d")) (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"result"))) (Var "d")) (Var "$r0"))))))))
   (App (Val doExecute)
   (Let "$f" (Lam BAnon
   (Seq (App (Val exceptionDo)
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Val UntypedNil))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Val UntypedNil))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val recoverPanic)
   (Var "$panic"))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"valid"))) (Var "d"))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"valid"))) (Var "d"))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"p"))) (Var "d")))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"p"))) (Var "d")))
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.any))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"p"))) (Var "d")) (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"p"))) (Var "d")) (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"f"))) (Var "d")) (Var "$r0")))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"f"))) (Var "d")) (Var "$r0")))))))
   (Val #())))
   (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
   (Lam BAnon
   (Seq (App (Var "$f") (Val #()))
   (App (Var "$oldf") (Val #())))))))))))))
   (Val #())))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Once.ty) go!"Do"))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying T) go!"once"))) (Var "d"))) (Var "$a0"))))))
-  (App (Val (GoInstruction (GoLoad T))) (Var "$res0")))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Once.ty) go!"Do"))) (App (Val (GoInstruction (StructFieldRef («struct#a4b331e8».underlying «T#tp») go!"once"))) (Var "d"))) (Var "$a0"))))))
+  (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore («struct#a4b331e8».underlying T)))) (Pair (Var "d") (Var "$r0")))))))))
-  (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T]))))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore («struct#a4b331e8».underlying «T#tp»)))) (Pair (Var "d") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T#tp»]))))) (Var "$res0")))))
 
 /-- OnceValues returns a function that invokes f only once and returns the values
     returned by f. The returned function may be called concurrently.
@@ -607,34 +670,34 @@ noncomputable def OnceValue.impl [GooseExts] [GoGlobalContext] (T : go.GoType) :
     If f panics, the returned function will panic with the same value on every call.
 
     go: oncefunc.go:80:6 -/
-noncomputable def OnceValues.impl [GooseExts] [GoGlobalContext] (T1 T2 : go.GoType) : val :=
+noncomputable def OnceValues.impl [GooseExts] [GoGlobalContext] («T1#tp» «T2#tp» : go.GoType) : val :=
   (LamV "f"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Val #())))
   (Seq (App (Val exceptionDo)
-  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Var "f"))
-  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Var "f"))
-  (App (Val (GoInstruction (CompositeLiteral («struct#3b550fdf».underlying T1 T2)))) (LiteralValue [(KeyedElement (some (KeyField go!"f")) (ElementExpression (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2])) (Var "$v0")))])))
-  (Let "d" (App (Val (GoInstruction (GoAlloc («struct#3b550fdf».underlying T1 T2)))) (App (Val (GoInstruction (GoZeroVal («struct#3b550fdf».underlying T1 T2)))) (Val #())))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Var "f"))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Var "f"))
+  (App (Val (GoInstruction (CompositeLiteral («struct#3b550fdf».underlying «T1#tp» «T2#tp»)))) (LiteralValue [(KeyedElement (some (KeyField go!"f")) (ElementExpression (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»])) (Var "$v0")))])))
+  (Let "d" (App (Val (GoInstruction (GoAlloc («struct#3b550fdf».underlying «T1#tp» «T2#tp»)))) (App (Val (GoInstruction (GoZeroVal («struct#3b550fdf».underlying «T1#tp» «T2#tp»)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Lam BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc T1))) (App (Val (GoInstruction (GoZeroVal T1))) (Val #())))
-  (Let "$res1" (App (Val (GoInstruction (GoAlloc T2))) (App (Val (GoInstruction (GoZeroVal T2))) (Val #())))
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc «T1#tp»))) (App (Val (GoInstruction (GoZeroVal «T1#tp»))) (Val #())))
+  (Let "$res1" (App (Val (GoInstruction (GoAlloc «T2#tp»))) (App (Val (GoInstruction (GoZeroVal «T2#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (GoLoad T1))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"r1"))) (Var "d")))
-  (Let "$r1" (App (Val (GoInstruction (GoLoad T2))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"r2"))) (Var "d")))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «T1#tp»))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r1"))) (Var "d")))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «T2#tp»))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r2"))) (Var "d")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T2))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «T2#tp»))) (Pair (Var "$res1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T1))) (Pair (Var "$res0") (Var "$r0")))))))))
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"valid"))) (Var "d"))))
+  (App (Val (GoInstruction (GoStore «T1#tp»))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"valid"))) (Var "d"))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"p"))) (Var "d")))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"p"))) (Var "d")))
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
   (Val #()))))))
@@ -644,9 +707,9 @@ noncomputable def OnceValues.impl [GooseExts] [GoGlobalContext] (T1 T2 : go.GoTy
   (Lam "$defer"
   (Lam "$panic"
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$l0" (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"r1"))) (Var "d"))
-  (Let "$l1" (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"r2"))) (Var "d"))
-  (Let "__p" (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"f"))) (Var "d"))) (Val #()))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r1"))) (Var "d"))
+  (Let "$l1" (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r2"))) (Var "d"))
+  (Let "__p" (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"f"))) (Var "d"))) (Val #()))
   (Let "$ret0" (Fst (Var "__p"))
   (Let "$ret1" (Snd (Var "__p"))
   (Let "$r0" (Var "$ret0")
@@ -655,45 +718,166 @@ noncomputable def OnceValues.impl [GooseExts] [GoGlobalContext] (T1 T2 : go.GoTy
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Val #true)
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.bool))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"valid"))) (Var "d")) (Var "$r0")))))))
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"valid"))) (Var "d")) (Var "$r0")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T2))) (Pair (Var "$l1") (Var "$r1")))))))
+  (App (Val (GoInstruction (GoStore «T2#tp»))) (Pair (Var "$l1") (Var "$r1")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore T1))) (Pair (Var "$l0") (Var "$r0"))))))))))))))
+  (App (Val (GoInstruction (GoStore «T1#tp»))) (Pair (Var "$l0") (Var "$r0"))))))))))))))
   (App (Val doExecute)
   (Let "$f" (Lam BAnon
   (Seq (App (Val exceptionDo)
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Val UntypedNil))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Val UntypedNil))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val recoverPanic)
   (Var "$panic"))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"valid"))) (Var "d"))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"valid"))) (Var "d"))))
   (App (Val doExecute)
-  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"p"))) (Var "d")))
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"p"))) (Var "d")))
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.any))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"p"))) (Var "d")) (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"p"))) (Var "d")) (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"f"))) (Var "d")) (Var "$r0")))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"f"))) (Var "d")) (Var "$r0")))))))
   (Val #())))
   (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
   (Lam BAnon
   (Seq (App (Var "$f") (Val #()))
   (App (Var "$oldf") (Val #())))))))))))))
   (Val #())))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Once.ty) go!"Do"))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying T1 T2) go!"once"))) (Var "d"))) (Var "$a0"))))))
-  (Pair (App (Val (GoInstruction (GoLoad T1))) (Var "$res0")) (App (Val (GoInstruction (GoLoad T2))) (Var "$res1")))))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Once.ty) go!"Do"))) (App (Val (GoInstruction (StructFieldRef («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"once"))) (Var "d"))) (Var "$a0"))))))
+  (Pair (App (Val (GoInstruction (GoLoad «T1#tp»))) (Var "$res0")) (App (Val (GoInstruction (GoLoad «T2#tp»))) (Var "$res1")))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore («struct#3b550fdf».underlying T1 T2)))) (Pair (Var "d") (Var "$r0")))))))))
-  (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [T1, T2]))))) (Var "$res0")))))
+  (App (Val (GoInstruction (GoStore («struct#3b550fdf».underlying «T1#tp» «T2#tp»)))) (Pair (Var "d") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [«T1#tp», «T2#tp»]))))) (Var "$res0")))))
+
+/-- MODEL: Go's Put ignores nil and otherwise pins the goroutine to its P and
+    stores x in that P's private slot or pushes it onto the P's lock-free
+    shared chain; the GC later moves the per-P pools to the victim cache and
+    then drops them. Goose translates it, but the translation is stuck at
+    indexLocal's conversion of a uintptr back to an unsafe.Pointer (pointer
+    arithmetic) and at poolDequeue's store of an any through an
+    unsafe.Pointer to its eface; runtime_procPin, which keeps the goroutine on
+    its P, has no Go body. The model ignores nil as Go does, and otherwise
+    adds x to the pool's state or drops it (gomodel.Choose: the GC may drop it
+    in Go before any Get).
+
+    go: pool.go:62:16 -/
+noncomputable def Pool.Put.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Lam "x"
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Pool.ty)))) (Var "p"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (Var "x"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))
+  (App (App (Val (GoInstruction (FuncResolve poolModelOf []))) (Val #())) (Var "$a0")))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType poolModel.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType poolModel.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"items"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s"))))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.any)))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.any)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Mutex.ty) go!"Unlock"))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"mu"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s")))) (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.any)))) (Pair (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"items"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Mutex.ty) go!"Lock"))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"mu"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s")))) (Val #()))))))
+  (If (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType poolModel.ty)))) (Pair (Var "s") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "x")) (App (Val (GoInstruction (Convert go.untypedNil go.any))) (Val UntypedNil)))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #())))))))
+  (Val #()))))
+
+/-- MODEL: Go's Get pins the goroutine to its P and takes the P's private
+    value, else pops its shared chain, else steals from other Ps and the
+    victim cache (getSlow); if it found nothing and New is not nil, it returns
+    New(). Goose translates it but is stuck as for Put. The model's search
+    takes an arbitrary element of the pool's state or nothing, even when the
+    state is not empty (gomodel.Choose: Go's search may miss values in other
+    Ps' chains or dropped by the GC, and gomodel.ChooseUint64: which value it
+    finds); the rest, calling New, is Go's.
+
+    go: pool.go:83:16 -/
+noncomputable def Pool.Get.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Pool.ty)))) (Var "p"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))
+  (App (App (Val (GoInstruction (FuncResolve poolModelOf []))) (Val #())) (Var "$a0")))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType poolModel.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType poolModel.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.int go.uint64))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"items"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s"))))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.any)]))) (Val #())) (Var "$a0"))))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "x")) (App (Val (GoInstruction (Convert go.untypedNil go.any))) (Val UntypedNil)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.FunctionType (go.signature.Signature [] false [go.any]))))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.any]))))) (App (Val (GoInstruction (StructFieldRef Pool.ty go!"New"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p")))) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.FunctionType (go.signature.Signature [] false [go.any]))))) (Val UntypedNil))))) (Val #false)))
+  (Let "$r0" (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.any]))))) (App (Val (GoInstruction (StructFieldRef Pool.ty go!"New"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p")))) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Mutex.ty) go!"Unlock"))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"mu"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s")))) (Val #()))))))
+  (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n")) (Val #(W64 0))))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))) (Val #false))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n"))))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.any)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"items"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s")))) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i"))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.any)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"items"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s")))) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n")) (Val #(W64 1))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"items"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s"))))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.any)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n")) (Val #(W64 1))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.any)))) (Pair (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"items"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s"))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.any)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"items"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s")))) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i"))))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "i") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "n") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Mutex.ty) go!"Lock"))) (App (Val (GoInstruction (StructFieldRef poolModel.ty go!"mu"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "s")))) (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType poolModel.ty)))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))
 
 /-- go: pool.go:296:6 -/
 noncomputable def init.«0».impl [GooseExts] [GoGlobalContext] : val :=
@@ -702,6 +886,285 @@ noncomputable def init.«0».impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Let "$a0" (App (Val (GoInstruction (FuncResolve poolCleanup []))) (Val #()))
   (App (App (Val (GoInstruction (FuncResolve runtime_registerPoolCleanup []))) (Val #())) (Var "$a0")))))
+  (Val #())))
+
+/-- MODEL: Go's runtime_registerPoolCleanup (a runtime push linkname, no Go
+    body) records poolCleanup for the GC to call at the start of each cycle;
+    poolCleanup moves the per-P pools to the victim cache. The model has no GC,
+    and its pools' state is not in the per-P pools, which only the replaced
+    Get and Put used, so recording it changes nothing.
+
+    go: pool.go:106:6 -/
+noncomputable def runtime_registerPoolCleanup.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "cleanup"
+  (Seq (App (Val exceptionDo)
+  (Let "cleanup" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Var "cleanup"))
+  (App (Val doExecute)
+  (Val #()))))
+  (Val #())))
+
+/-- MODEL: Go's runtime_Semacquire (runtime/sema.go, semacquire1) waits until
+    *s > 0 and decrements it, trying first
+
+    	func cansemacquire(addr *uint32) bool {
+    		for {
+    			v := atomic.Load(addr)
+    			if v == 0 {
+    				return false
+    			}
+    			if atomic.Cas(addr, v, v-1) {
+    				return true
+    			}
+    		}
+    	}
+
+    and, while that fails, parking on a queue that runtime_Semrelease wakes. The
+    model is cansemacquire's loop, retried until it succeeds: it returns exactly
+    when it has decremented a positive *s, as Go's does; a model goroutine
+    spinning where Go's parks is a schedule with the same results (the queue
+    only orders the waiters). A goroutine that never acquires spins forever
+    where Go's parks forever: spinning for parking is partial correctness, and
+    Go's deadlock detector (a global deadlock becomes the fatal throw "all
+    goroutines are asleep") is not modelled (docs/KNOWN_LIMITATIONS.md).
+
+    go: runtime.go:36:6 -/
+noncomputable def runtime_Semacquire.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.LoadUint32 []))) (Val #())) (Var "$a0")))
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "v"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "v")) (Val #(W32 1))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapUint32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #())))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "v")) (Val #(W32 0)))))
+  (App (Val doContinue) (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "v") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #())))))
+  (Val #())))
+
+/-- MODEL: as runtime_Semacquire: Go's differs only in the reason it reports
+    for a parked goroutine and in synctest's durable blocking, which the model
+    does not observe.
+
+    go: runtime.go:51:6 -/
+noncomputable def runtime_SemacquireWaitGroup.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "synctestDurable"
+  (Seq (App (Val exceptionDo)
+  (Let "synctestDurable" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "synctestDurable"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve runtime_Semacquire []))) (Val #())) (Var "$a0")))))))
+  (Val #()))))
+
+/-- MODEL: as runtime_Semacquire: lifo and skipframes only order the waiters
+    and select the profiled stack frames.
+
+    go: runtime.go:57:6 -/
+noncomputable def runtime_SemacquireRWMutexR.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "lifo"
+  (Lam "skipframes"
+  (Seq (App (Val exceptionDo)
+  (Let "skipframes" (App (Val (GoInstruction (GoAlloc go.int))) (Var "skipframes"))
+  (Let "lifo" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "lifo"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve runtime_Semacquire []))) (Val #())) (Var "$a0"))))))))
+  (Val #())))))
+
+/-- MODEL: as runtime_Semacquire (see runtime_SemacquireRWMutexR).
+
+    go: runtime.go:62:6 -/
+noncomputable def runtime_SemacquireRWMutex.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "lifo"
+  (Lam "skipframes"
+  (Seq (App (Val exceptionDo)
+  (Let "skipframes" (App (Val (GoInstruction (GoAlloc go.int))) (Var "skipframes"))
+  (Let "lifo" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "lifo"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve runtime_Semacquire []))) (Val #())) (Var "$a0"))))))))
+  (Val #())))))
+
+/-- MODEL: Go's runtime_Semrelease (semrelease1) atomically increments *s and
+    wakes a waiter if there is one (handing it the count directly if handoff);
+    the model's waiters spin, so it is the increment.
+
+    go: runtime.go:69:6 -/
+noncomputable def runtime_Semrelease.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "handoff"
+  (Lam "skipframes"
+  (Seq (App (Val exceptionDo)
+  (Let "skipframes" (App (Val (GoInstruction (GoAlloc go.int))) (Var "skipframes"))
+  (Let "handoff" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "handoff"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (Let "$a1" (Val #(W32 1))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.AddUint32 []))) (Val #())) (Var "$a0")) (Var "$a1")))))))))
+  (Val #())))))
+
+/-- MODEL: Go's runtime_notifyListAdd (runtime/sema.go, notifyListAdd) is
+
+    	return l.wait.Add(1) - 1
+
+    the next ticket of the list, taken atomically; the model is the same over
+    sync/atomic (wait is the runtime's atomic.Uint32, a uint32 in sync's copy of
+    the type).
+
+    go: runtime.go:80:6 -/
+noncomputable def runtime_notifyListAdd.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "l"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "l" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType notifyList.ty)))) (Var "l"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (Let "$a0" (App (Val (GoInstruction (StructFieldRef notifyList.ty go!"wait"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType notifyList.ty)))) (Var "l")))
+  (Let "$a1" (Val #(W32 1))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.AddUint32 []))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #(W32 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.uint32))) (Var "$res0")))))
+
+/-- MODEL: Go's runtime_notifyListWait (notifyListWait) returns at once if
+    ticket t has been notified, less(t, l.notify) with
+
+    	func less(a, b uint32) bool {
+    		return int32(a-b) < 0
+    	}
+
+    and otherwise parks until a notify call readies it, which the notify calls
+    do exactly when they advance l.notify past t (NotifyOne readies the waiter
+    whose ticket is the old l.notify, NotifyAll every waiter). The model spins
+    on the same test, reading l.notify atomically: it returns exactly when Go's
+    can. A goroutine that is never notified spins forever where Go's parks
+    forever: spinning for parking is partial correctness, and Go's deadlock
+    detector (a global deadlock becomes the fatal throw "all goroutines are
+    asleep") is not modelled (docs/KNOWN_LIMITATIONS.md).
+
+    go: runtime.go:99:6 -/
+noncomputable def runtime_notifyListWait.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "l"
+  (Lam "t"
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.uint32))) (Var "t"))
+  (Let "l" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType notifyList.ty)))) (Var "l"))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoGe go.int32))) (Pair (App (Val (GoInstruction (Convert go.uint32 go.int32))) (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "t")) (Let "$a0" (App (Val (GoInstruction (StructFieldRef notifyList.ty go!"notify"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType notifyList.ty)))) (Var "l")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.LoadUint32 []))) (Val #())) (Var "$a0")))))) (Val #(W32 0)))))) (Lam BAnon
+  (App (Val doExecute)
+  (Val #()))))
+  (Lam BAnon
+  (Val #()))))))
+  (Val #()))))
+
+/-- MODEL: Go's runtime_notifyListNotifyAll (notifyListNotifyAll) returns if
+    l.wait == l.notify (no waiter), and otherwise, under the list's lock, sets
+    l.notify to l.wait and readies every parked waiter. The model reads both and
+    sets l.notify with a compare-and-swap, retried if l.notify changed in
+    between: the store linearizes at the compare-and-swap, as Go's does under
+    the lock (the lock only orders the notify calls, which the compare-and-swap
+    also does). The waiters are readied by the new l.notify (see
+    runtime_notifyListWait).
+
+    go: runtime.go:112:6 -/
+noncomputable def runtime_notifyListNotifyAll.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "l"
+  (Seq (App (Val exceptionDo)
+  (Let "l" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType notifyList.ty)))) (Var "l"))
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (StructFieldRef notifyList.ty go!"notify"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType notifyList.ty)))) (Var "l")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.LoadUint32 []))) (Val #())) (Var "$a0")))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (StructFieldRef notifyList.ty go!"wait"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType notifyList.ty)))) (Var "l")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.LoadUint32 []))) (Val #())) (Var "$a0")))
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "n")) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "w")))) (Val #true) (Let "$a0" (App (Val (GoInstruction (StructFieldRef notifyList.ty go!"notify"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType notifyList.ty)))) (Var "l")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "n"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "w"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapUint32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "w") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "n") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #())))))
+  (Val #())))
+
+/-- MODEL: Go's runtime_notifyListNotifyOne (notifyListNotifyOne) returns if
+    l.wait == l.notify (no waiter), and otherwise, under the list's lock,
+    increments l.notify and readies the waiter holding the old value as its
+    ticket, if it has parked yet (if not, its Wait sees the ticket notified and
+    returns at once). The model is the same increment by compare-and-swap,
+    retried if l.notify changed in between (as for NotifyAll).
+
+    go: runtime.go:128:6 -/
+noncomputable def runtime_notifyListNotifyOne.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "l"
+  (Seq (App (Val exceptionDo)
+  (Let "l" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType notifyList.ty)))) (Var "l"))
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (StructFieldRef notifyList.ty go!"notify"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType notifyList.ty)))) (Var "l")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.LoadUint32 []))) (Val #())) (Var "$a0")))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "n")) (Let "$a0" (App (Val (GoInstruction (StructFieldRef notifyList.ty go!"wait"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType notifyList.ty)))) (Var "l")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.LoadUint32 []))) (Val #())) (Var "$a0"))))) (Val #true) (Let "$a0" (App (Val (GoInstruction (StructFieldRef notifyList.ty go!"notify"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType notifyList.ty)))) (Var "l")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "n"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoPlus go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "n")) (Val #(W32 1))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapUint32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "n") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #())))))
+  (Val #())))
+
+/-- MODEL: Go's runtime_notifyListCheck throws if size is not the runtime's
+    size of notifyList; the type is the real one, so its size is the runtime's,
+    and the check passes.
+
+    go: runtime.go:140:6 -/
+noncomputable def runtime_notifyListCheck.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "size"
+  (Seq (App (Val exceptionDo)
+  (Let "size" (App (Val (GoInstruction (GoAlloc go.uintptr))) (Var "size"))
+  (App (Val doExecute)
+  (Val #()))))
   (Val #())))
 
 /-- go: runtime.go:53:6 -/
@@ -1523,15 +1986,56 @@ noncomputable def WaitGroup.Go.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType WaitGroup.ty) go!"Add"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType WaitGroup.ty)))) (Var "wg"))) (Var "$a0"))))))))
   (Val #()))))
 
-noncomputable instance info' : PkgInfo pkg_id.sync where
-  pkgImportedPkgs := [pkg_id.sync.atomic, pkg_id.internal.race, pkg_id.internal.synctest]
+/-- poolModelOf returns the state of the pool p, installing a new, empty one on
+    first use: p.local is nil in a zero Pool, and only this function writes it,
+    with a compare-and-swap from nil, so that racing first calls of Get and Put
+    agree on one state.
 
-axiom «_».init [GooseExts] [GoGlobalContext] : val
+    go: pool.go:32:6 -/
+noncomputable def poolModelOf.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType poolModel.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType poolModel.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Pool.ty)))) (Var "p"))
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (StructFieldRef Pool.ty go!"local"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p")))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedNil «unsafe».Pointer))) (Val UntypedNil))
+  (Let "$a2" (App (Val (GoInstruction (Convert (go.GoType.PointerType poolModel.ty) «unsafe».Pointer))) (App (Val (GoInstruction (GoAlloc poolModel.ty))) (App (Val (GoInstruction (GoZeroVal poolModel.ty))) (Val #()))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapPointer []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (StructFieldRef Pool.ty go!"local"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.LoadPointer []))) (Val #())) (Var "$a0")))
+  (Let "l" (App (Val (GoInstruction (GoAlloc «unsafe».Pointer))) (App (Val (GoInstruction (GoZeroVal «unsafe».Pointer))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals «unsafe».Pointer))) (Pair (App (Val (GoInstruction (GoLoad «unsafe».Pointer))) (Var "l")) (App (Val (GoInstruction (Convert go.untypedNil «unsafe».Pointer))) (Val UntypedNil))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad «unsafe».Pointer))) (Var "l"))
+  (App (App (Val (GoInstruction (FuncResolve poolModelAt []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType poolModel.ty)))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «unsafe».Pointer))) (Pair (Var "l") (Var "$r0"))))))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "$res0")))))
+
+noncomputable instance info' : PkgInfo pkg_id.sync where
+  pkgImportedPkgs := [pkg_id.sync.atomic, pkg_id.internal.sync, pkg_id.internal.gomodel, pkg_id.internal.race, pkg_id.internal.synctest]
+
+opaque «_».init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (App (Val (package.init pkg_id.sync)) (Lam BAnon
   (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1542,6 +2046,10 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (FuncResolve init.«0» []))) (Val #())) (Val #()))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.sync.atomic.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.internal.sync.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.internal.gomodel.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.internal.race.initialize') (Val #()))))))
   (App (Val doExecute)
@@ -1663,10 +2171,10 @@ attribute [instance] copyChecker.TypeAssumptions.underlying
 
 structure Cond [GooseExts] where
   mk ::
-  noCopy' : _root_.Perennial.sync.noCopy
-  L' : _root_.Perennial.sync.Locker
-  notify' : _root_.Perennial.sync.notifyList
-  checker' : _root_.Perennial.sync.copyChecker
+  noCopy' : noCopy
+  L' : Locker
+  notify' : notifyList
+  checker' : copyChecker
 
 noncomputable instance Cond.zero_val [GooseExts] : ZeroVal Cond :=
   ⟨Cond.mk zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -1691,13 +2199,13 @@ class Cond.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSem
   type_repr : go.TypeReprUnderlying Cond.underlying Cond
   underlying : go.UnderlyingDirectedEq Cond.ty Cond.underlying
   get_noCopy : ∀ (x : Cond), go.IsGoStepPureDetTagged under (StructFieldGet Cond.underlying go!"noCopy") #x (Val #(x.noCopy'))
-  set_noCopy : ∀ (x : Cond) (y : _root_.Perennial.sync.noCopy), go.IsGoStepPureDetTagged under (StructFieldSet Cond.underlying go!"noCopy") (PairV #x #y) (Val #(({ x with noCopy' := y } : Cond)))
+  set_noCopy : ∀ (x : Cond) (y : noCopy), go.IsGoStepPureDetTagged under (StructFieldSet Cond.underlying go!"noCopy") (PairV #x #y) (Val #(({ x with noCopy' := y } : Cond)))
   get_L : ∀ (x : Cond), go.IsGoStepPureDetTagged under (StructFieldGet Cond.underlying go!"L") #x (Val #(x.L'))
-  set_L : ∀ (x : Cond) (y : _root_.Perennial.sync.Locker), go.IsGoStepPureDetTagged under (StructFieldSet Cond.underlying go!"L") (PairV #x #y) (Val #(({ x with L' := y } : Cond)))
+  set_L : ∀ (x : Cond) (y : Locker), go.IsGoStepPureDetTagged under (StructFieldSet Cond.underlying go!"L") (PairV #x #y) (Val #(({ x with L' := y } : Cond)))
   get_notify : ∀ (x : Cond), go.IsGoStepPureDetTagged under (StructFieldGet Cond.underlying go!"notify") #x (Val #(x.notify'))
-  set_notify : ∀ (x : Cond) (y : _root_.Perennial.sync.notifyList), go.IsGoStepPureDetTagged under (StructFieldSet Cond.underlying go!"notify") (PairV #x #y) (Val #(({ x with notify' := y } : Cond)))
+  set_notify : ∀ (x : Cond) (y : notifyList), go.IsGoStepPureDetTagged under (StructFieldSet Cond.underlying go!"notify") (PairV #x #y) (Val #(({ x with notify' := y } : Cond)))
   get_checker : ∀ (x : Cond), go.IsGoStepPureDetTagged under (StructFieldGet Cond.underlying go!"checker") #x (Val #(x.checker'))
-  set_checker : ∀ (x : Cond) (y : _root_.Perennial.sync.copyChecker), go.IsGoStepPureDetTagged under (StructFieldSet Cond.underlying go!"checker") (PairV #x #y) (Val #(({ x with checker' := y } : Cond)))
+  set_checker : ∀ (x : Cond) (y : copyChecker), go.IsGoStepPureDetTagged under (StructFieldSet Cond.underlying go!"checker") (PairV #x #y) (Val #(({ x with checker' := y } : Cond)))
   method_set : go.MethodSetIs Cond.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Cond.ty) [(go!"Broadcast", (some (go.signature.Signature [] false []))), (go!"Signal", (some (go.signature.Signature [] false []))), (go!"Wait", (some (go.signature.Signature [] false [])))]
   ptr_Broadcast_unfold : MethodUnfold (go.GoType.PointerType Cond.ty) go!"Broadcast" Cond.Broadcast.impl
@@ -1720,26 +2228,76 @@ attribute [instance] Cond.TypeAssumptions.type_repr
   Cond.TypeAssumptions.ptr_Signal_unfold
   Cond.TypeAssumptions.ptr_Wait_unfold
 
-axiom Map : Type
-axiom Map.zero_val : ZeroVal Map
-attribute [instance] Map.zero_val
+structure Map [GooseExts] where
+  mk ::
+  «_#0'» : noCopy
+  m' : (_root_.Perennial.internal.sync.HashTrieMap GoInterface GoInterface)
+
+noncomputable instance Map.zero_val [GooseExts] : ZeroVal Map :=
+  ⟨Map.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def Map.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"_#0" noCopy.ty),
+(go.field_decl.FieldDecl go!"m" (_root_.Perennial.internal.sync.HashTrieMap.ty go.any go.any))]
+
+@[irreducible] noncomputable def Map.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  Map.fieldsUnsealed
+
+noncomputable instance equals_unfold_Map [GooseExts] [GoGlobalContext] :
+    EqualsUnfold Map.fields Map.fieldsUnsealed :=
+  ⟨by unfold Map.fields; rfl⟩
+
+@[reducible] noncomputable def Map.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType Map.fields)
 
 class Map.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying Map.underlying Map
   underlying : go.UnderlyingDirectedEq Map.ty Map.underlying
-  isUnderlying : go.IsUnderlying Map.underlying Map.underlying
+  «get__#0» : ∀ (x : Map), go.IsGoStepPureDetTagged under (StructFieldGet Map.underlying go!"_#0") #x (Val #(x.«_#0'»))
+  «set__#0» : ∀ (x : Map) (y : noCopy), go.IsGoStepPureDetTagged under (StructFieldSet Map.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : Map)))
+  get_m : ∀ (x : Map), go.IsGoStepPureDetTagged under (StructFieldGet Map.underlying go!"m") #x (Val #(x.m'))
+  set_m : ∀ (x : Map) (y : (_root_.Perennial.internal.sync.HashTrieMap GoInterface GoInterface)), go.IsGoStepPureDetTagged under (StructFieldSet Map.underlying go!"m") (PairV #x #y) (Val #(({ x with m' := y } : Map)))
   method_set : go.MethodSetIs Map.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Map.ty) [(go!"Clear", (some (go.signature.Signature [] false []))), (go!"CompareAndDelete", (some (go.signature.Signature [go.any, go.any] false [go.bool]))), (go!"CompareAndSwap", (some (go.signature.Signature [go.any, go.any, go.any] false [go.bool]))), (go!"Delete", (some (go.signature.Signature [go.any] false []))), (go!"Load", (some (go.signature.Signature [go.any] false [go.any, go.bool]))), (go!"LoadAndDelete", (some (go.signature.Signature [go.any] false [go.any, go.bool]))), (go!"LoadOrStore", (some (go.signature.Signature [go.any, go.any] false [go.any, go.bool]))), (go!"Range", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [go.any, go.any] false [go.bool]))] false []))), (go!"Store", (some (go.signature.Signature [go.any, go.any] false []))), (go!"Swap", (some (go.signature.Signature [go.any, go.any] false [go.any, go.bool])))]
 
 attribute [instance] Map.TypeAssumptions.type_repr
   Map.TypeAssumptions.underlying
-  Map.TypeAssumptions.isUnderlying
+  Map.TypeAssumptions.«get__#0»
+  Map.TypeAssumptions.«set__#0»
+  Map.TypeAssumptions.get_m
+  Map.TypeAssumptions.set_m
   Map.TypeAssumptions.method_set
   Map.TypeAssumptions.ptr_method_set
+
+structure Mutex [GooseExts] where
+  mk ::
+  «_#0'» : noCopy
+  mu' : _root_.Perennial.internal.sync.Mutex
+
+noncomputable instance Mutex.zero_val [GooseExts] : ZeroVal Mutex :=
+  ⟨Mutex.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def Mutex.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"_#0" noCopy.ty),
+(go.field_decl.FieldDecl go!"mu" _root_.Perennial.internal.sync.Mutex.ty)]
+
+@[irreducible] noncomputable def Mutex.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  Mutex.fieldsUnsealed
+
+noncomputable instance equals_unfold_Mutex [GooseExts] [GoGlobalContext] :
+    EqualsUnfold Mutex.fields Mutex.fieldsUnsealed :=
+  ⟨by unfold Mutex.fields; rfl⟩
+
+@[reducible] noncomputable def Mutex.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType Mutex.fields)
 
 class Mutex.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying Mutex.underlying Mutex
   underlying : go.UnderlyingDirectedEq Mutex.ty Mutex.underlying
+  «get__#0» : ∀ (x : Mutex), go.IsGoStepPureDetTagged under (StructFieldGet Mutex.underlying go!"_#0") #x (Val #(x.«_#0'»))
+  «set__#0» : ∀ (x : Mutex) (y : noCopy), go.IsGoStepPureDetTagged under (StructFieldSet Mutex.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : Mutex)))
+  get_mu : ∀ (x : Mutex), go.IsGoStepPureDetTagged under (StructFieldGet Mutex.underlying go!"mu") #x (Val #(x.mu'))
+  set_mu : ∀ (x : Mutex) (y : _root_.Perennial.internal.sync.Mutex), go.IsGoStepPureDetTagged under (StructFieldSet Mutex.underlying go!"mu") (PairV #x #y) (Val #(({ x with mu' := y } : Mutex)))
   method_set : go.MethodSetIs Mutex.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Mutex.ty) [(go!"Lock", (some (go.signature.Signature [] false []))), (go!"TryLock", (some (go.signature.Signature [] false [go.bool]))), (go!"Unlock", (some (go.signature.Signature [] false [])))]
   ptr_Lock_unfold : MethodUnfold (go.GoType.PointerType Mutex.ty) go!"Lock" Mutex.Lock.impl
@@ -1748,6 +2306,10 @@ class Mutex.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
 
 attribute [instance] Mutex.TypeAssumptions.type_repr
   Mutex.TypeAssumptions.underlying
+  Mutex.TypeAssumptions.«get__#0»
+  Mutex.TypeAssumptions.«set__#0»
+  Mutex.TypeAssumptions.get_mu
+  Mutex.TypeAssumptions.set_mu
   Mutex.TypeAssumptions.method_set
   Mutex.TypeAssumptions.ptr_method_set
   Mutex.TypeAssumptions.ptr_Lock_unfold
@@ -1756,9 +2318,9 @@ attribute [instance] Mutex.TypeAssumptions.type_repr
 
 structure Once [GooseExts] where
   mk ::
-  «_#0'» : _root_.Perennial.sync.noCopy
+  «_#0'» : noCopy
   done' : _root_.Perennial.sync.atomic.Bool'
-  m' : _root_.Perennial.sync.Mutex
+  m' : Mutex
 
 noncomputable instance Once.zero_val [GooseExts] : ZeroVal Once :=
   ⟨Once.mk zeroValDef zeroValDef zeroValDef⟩
@@ -1782,11 +2344,11 @@ class Once.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSem
   type_repr : go.TypeReprUnderlying Once.underlying Once
   underlying : go.UnderlyingDirectedEq Once.ty Once.underlying
   «get__#0» : ∀ (x : Once), go.IsGoStepPureDetTagged under (StructFieldGet Once.underlying go!"_#0") #x (Val #(x.«_#0'»))
-  «set__#0» : ∀ (x : Once) (y : _root_.Perennial.sync.noCopy), go.IsGoStepPureDetTagged under (StructFieldSet Once.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : Once)))
+  «set__#0» : ∀ (x : Once) (y : noCopy), go.IsGoStepPureDetTagged under (StructFieldSet Once.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : Once)))
   get_done : ∀ (x : Once), go.IsGoStepPureDetTagged under (StructFieldGet Once.underlying go!"done") #x (Val #(x.done'))
   set_done : ∀ (x : Once) (y : _root_.Perennial.sync.atomic.Bool'), go.IsGoStepPureDetTagged under (StructFieldSet Once.underlying go!"done") (PairV #x #y) (Val #(({ x with done' := y } : Once)))
   get_m : ∀ (x : Once), go.IsGoStepPureDetTagged under (StructFieldGet Once.underlying go!"m") #x (Val #(x.m'))
-  set_m : ∀ (x : Once) (y : _root_.Perennial.sync.Mutex), go.IsGoStepPureDetTagged under (StructFieldSet Once.underlying go!"m") (PairV #x #y) (Val #(({ x with m' := y } : Once)))
+  set_m : ∀ (x : Once) (y : Mutex), go.IsGoStepPureDetTagged under (StructFieldSet Once.underlying go!"m") (PairV #x #y) (Val #(({ x with m' := y } : Once)))
   method_set : go.MethodSetIs Once.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Once.ty) [(go!"Do", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [] false []))] false []))), (go!"sync.doSlow", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [] false []))] false [])))]
   ptr_Do_unfold : MethodUnfold (go.GoType.PointerType Once.ty) go!"Do" Once.Do.impl
@@ -1807,7 +2369,7 @@ attribute [instance] Once.TypeAssumptions.type_repr
 
 structure Pool [GooseExts] where
   mk ::
-  noCopy' : _root_.Perennial.sync.noCopy
+  noCopy' : noCopy
   local' : Loc
   localSize' : w64
   victim' : Loc
@@ -1839,7 +2401,7 @@ class Pool.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSem
   type_repr : go.TypeReprUnderlying Pool.underlying Pool
   underlying : go.UnderlyingDirectedEq Pool.ty Pool.underlying
   get_noCopy : ∀ (x : Pool), go.IsGoStepPureDetTagged under (StructFieldGet Pool.underlying go!"noCopy") #x (Val #(x.noCopy'))
-  set_noCopy : ∀ (x : Pool) (y : _root_.Perennial.sync.noCopy), go.IsGoStepPureDetTagged under (StructFieldSet Pool.underlying go!"noCopy") (PairV #x #y) (Val #(({ x with noCopy' := y } : Pool)))
+  set_noCopy : ∀ (x : Pool) (y : noCopy), go.IsGoStepPureDetTagged under (StructFieldSet Pool.underlying go!"noCopy") (PairV #x #y) (Val #(({ x with noCopy' := y } : Pool)))
   get_local : ∀ (x : Pool), go.IsGoStepPureDetTagged under (StructFieldGet Pool.underlying go!"local") #x (Val #(x.local'))
   set_local : ∀ (x : Pool) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet Pool.underlying go!"local") (PairV #x #y) (Val #(({ x with local' := y } : Pool)))
   get_localSize : ∀ (x : Pool), go.IsGoStepPureDetTagged under (StructFieldGet Pool.underlying go!"localSize") #x (Val #(x.localSize'))
@@ -1874,8 +2436,10 @@ attribute [instance] Pool.TypeAssumptions.type_repr
   Pool.TypeAssumptions.ptr_Get_unfold
   Pool.TypeAssumptions.ptr_Put_unfold
 
-axiom poolChainElt : Type
-axiom poolChainElt.zero_val : ZeroVal poolChainElt
+opaque poolChainElt.nonempty_type : NonemptyType.{0}
+def poolChainElt : Type := poolChainElt.nonempty_type.type
+instance poolChainElt.nonempty : Nonempty poolChainElt := poolChainElt.nonempty_type.property
+opaque poolChainElt.zero_val : ZeroVal poolChainElt := ⟨Classical.ofNonempty⟩
 attribute [instance] poolChainElt.zero_val
 
 class poolChainElt.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
@@ -1894,7 +2458,7 @@ attribute [instance] poolChainElt.TypeAssumptions.type_repr
 structure poolChain [GooseExts] where
   mk ::
   head' : Loc
-  tail' : (_root_.Perennial.sync.atomic.Pointer _root_.Perennial.sync.poolChainElt)
+  tail' : (_root_.Perennial.sync.atomic.Pointer poolChainElt)
 
 noncomputable instance poolChain.zero_val [GooseExts] : ZeroVal poolChain :=
   ⟨poolChain.mk zeroValDef zeroValDef⟩
@@ -1919,7 +2483,7 @@ class poolChain.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [
   get_head : ∀ (x : poolChain), go.IsGoStepPureDetTagged under (StructFieldGet poolChain.underlying go!"head") #x (Val #(x.head'))
   set_head : ∀ (x : poolChain) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet poolChain.underlying go!"head") (PairV #x #y) (Val #(({ x with head' := y } : poolChain)))
   get_tail : ∀ (x : poolChain), go.IsGoStepPureDetTagged under (StructFieldGet poolChain.underlying go!"tail") #x (Val #(x.tail'))
-  set_tail : ∀ (x : poolChain) (y : (_root_.Perennial.sync.atomic.Pointer _root_.Perennial.sync.poolChainElt)), go.IsGoStepPureDetTagged under (StructFieldSet poolChain.underlying go!"tail") (PairV #x #y) (Val #(({ x with tail' := y } : poolChain)))
+  set_tail : ∀ (x : poolChain) (y : (_root_.Perennial.sync.atomic.Pointer poolChainElt)), go.IsGoStepPureDetTagged under (StructFieldSet poolChain.underlying go!"tail") (PairV #x #y) (Val #(({ x with tail' := y } : poolChain)))
   method_set : go.MethodSetIs poolChain.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType poolChain.ty) [(go!"sync.popHead", (some (go.signature.Signature [] false [go.any, go.bool]))), (go!"sync.popTail", (some (go.signature.Signature [] false [go.any, go.bool]))), (go!"sync.pushHead", (some (go.signature.Signature [go.any] false [])))]
 
@@ -1935,7 +2499,7 @@ attribute [instance] poolChain.TypeAssumptions.type_repr
 structure poolLocalInternal [GooseExts] where
   mk ::
   private' : GoInterface
-  shared' : _root_.Perennial.sync.poolChain
+  shared' : poolChain
 
 noncomputable instance poolLocalInternal.zero_val [GooseExts] : ZeroVal poolLocalInternal :=
   ⟨poolLocalInternal.mk zeroValDef zeroValDef⟩
@@ -1960,7 +2524,7 @@ class poolLocalInternal.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalCo
   get_private : ∀ (x : poolLocalInternal), go.IsGoStepPureDetTagged under (StructFieldGet poolLocalInternal.underlying go!"private") #x (Val #(x.private'))
   set_private : ∀ (x : poolLocalInternal) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet poolLocalInternal.underlying go!"private") (PairV #x #y) (Val #(({ x with private' := y } : poolLocalInternal)))
   get_shared : ∀ (x : poolLocalInternal), go.IsGoStepPureDetTagged under (StructFieldGet poolLocalInternal.underlying go!"shared") #x (Val #(x.shared'))
-  set_shared : ∀ (x : poolLocalInternal) (y : _root_.Perennial.sync.poolChain), go.IsGoStepPureDetTagged under (StructFieldSet poolLocalInternal.underlying go!"shared") (PairV #x #y) (Val #(({ x with shared' := y } : poolLocalInternal)))
+  set_shared : ∀ (x : poolLocalInternal) (y : poolChain), go.IsGoStepPureDetTagged under (StructFieldSet poolLocalInternal.underlying go!"shared") (PairV #x #y) (Val #(({ x with shared' := y } : poolLocalInternal)))
   method_set : go.MethodSetIs poolLocalInternal.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType poolLocalInternal.ty) []
 
@@ -1975,7 +2539,7 @@ attribute [instance] poolLocalInternal.TypeAssumptions.type_repr
 
 structure poolLocal [GooseExts] where
   mk ::
-  poolLocalInternal' : _root_.Perennial.sync.poolLocalInternal
+  poolLocalInternal' : poolLocalInternal
   pad' : (GoArray w8 96)
 
 noncomputable instance poolLocal.zero_val [GooseExts] : ZeroVal poolLocal :=
@@ -1999,7 +2563,7 @@ class poolLocal.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [
   type_repr : go.TypeReprUnderlying poolLocal.underlying poolLocal
   underlying : go.UnderlyingDirectedEq poolLocal.ty poolLocal.underlying
   get_poolLocalInternal : ∀ (x : poolLocal), go.IsGoStepPureDetTagged under (StructFieldGet poolLocal.underlying go!"poolLocalInternal") #x (Val #(x.poolLocalInternal'))
-  set_poolLocalInternal : ∀ (x : poolLocal) (y : _root_.Perennial.sync.poolLocalInternal), go.IsGoStepPureDetTagged under (StructFieldSet poolLocal.underlying go!"poolLocalInternal") (PairV #x #y) (Val #(({ x with poolLocalInternal' := y } : poolLocal)))
+  set_poolLocalInternal : ∀ (x : poolLocal) (y : poolLocalInternal), go.IsGoStepPureDetTagged under (StructFieldSet poolLocal.underlying go!"poolLocalInternal") (PairV #x #y) (Val #(({ x with poolLocalInternal' := y } : poolLocal)))
   get_pad : ∀ (x : poolLocal), go.IsGoStepPureDetTagged under (StructFieldGet poolLocal.underlying go!"pad") #x (Val #(x.pad'))
   set_pad : ∀ (x : poolLocal) (y : (GoArray w8 96)), go.IsGoStepPureDetTagged under (StructFieldSet poolLocal.underlying go!"pad") (PairV #x #y) (Val #(({ x with pad' := y } : poolLocal)))
   method_set : go.MethodSetIs poolLocal.ty []
@@ -2112,7 +2676,7 @@ attribute [instance] dequeueNil.TypeAssumptions.underlying
 
 structure RWMutex [GooseExts] where
   mk ::
-  w' : _root_.Perennial.sync.Mutex
+  w' : Mutex
   writerSem' : w32
   readerSem' : w32
   readerCount' : _root_.Perennial.sync.atomic.Int32
@@ -2142,7 +2706,7 @@ class RWMutex.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [Go
   type_repr : go.TypeReprUnderlying RWMutex.underlying RWMutex
   underlying : go.UnderlyingDirectedEq RWMutex.ty RWMutex.underlying
   get_w : ∀ (x : RWMutex), go.IsGoStepPureDetTagged under (StructFieldGet RWMutex.underlying go!"w") #x (Val #(x.w'))
-  set_w : ∀ (x : RWMutex) (y : _root_.Perennial.sync.Mutex), go.IsGoStepPureDetTagged under (StructFieldSet RWMutex.underlying go!"w") (PairV #x #y) (Val #(({ x with w' := y } : RWMutex)))
+  set_w : ∀ (x : RWMutex) (y : Mutex), go.IsGoStepPureDetTagged under (StructFieldSet RWMutex.underlying go!"w") (PairV #x #y) (Val #(({ x with w' := y } : RWMutex)))
   get_writerSem : ∀ (x : RWMutex), go.IsGoStepPureDetTagged under (StructFieldGet RWMutex.underlying go!"writerSem") #x (Val #(x.writerSem'))
   set_writerSem : ∀ (x : RWMutex) (y : w32), go.IsGoStepPureDetTagged under (StructFieldSet RWMutex.underlying go!"writerSem") (PairV #x #y) (Val #(({ x with writerSem' := y } : RWMutex)))
   get_readerSem : ∀ (x : RWMutex), go.IsGoStepPureDetTagged under (StructFieldGet RWMutex.underlying go!"readerSem") #x (Val #(x.readerSem'))
@@ -2185,7 +2749,7 @@ attribute [instance] RWMutex.TypeAssumptions.type_repr
   RWMutex.TypeAssumptions.ptr_Unlock_unfold
   RWMutex.TypeAssumptions.ptr_rUnlockSlow_unfold
 
-abbrev rlocker [GooseExts] : Type := _root_.Perennial.sync.RWMutex
+abbrev rlocker [GooseExts] : Type := RWMutex
 
 @[reducible] noncomputable def rlocker.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   RWMutex.ty
@@ -2205,7 +2769,7 @@ attribute [instance] rlocker.TypeAssumptions.underlying
 
 structure WaitGroup [GooseExts] where
   mk ::
-  noCopy' : _root_.Perennial.sync.noCopy
+  noCopy' : noCopy
   state' : _root_.Perennial.sync.atomic.Uint64
   sema' : w32
 
@@ -2231,7 +2795,7 @@ class WaitGroup.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [
   type_repr : go.TypeReprUnderlying WaitGroup.underlying WaitGroup
   underlying : go.UnderlyingDirectedEq WaitGroup.ty WaitGroup.underlying
   get_noCopy : ∀ (x : WaitGroup), go.IsGoStepPureDetTagged under (StructFieldGet WaitGroup.underlying go!"noCopy") #x (Val #(x.noCopy'))
-  set_noCopy : ∀ (x : WaitGroup) (y : _root_.Perennial.sync.noCopy), go.IsGoStepPureDetTagged under (StructFieldSet WaitGroup.underlying go!"noCopy") (PairV #x #y) (Val #(({ x with noCopy' := y } : WaitGroup)))
+  set_noCopy : ∀ (x : WaitGroup) (y : noCopy), go.IsGoStepPureDetTagged under (StructFieldSet WaitGroup.underlying go!"noCopy") (PairV #x #y) (Val #(({ x with noCopy' := y } : WaitGroup)))
   get_state : ∀ (x : WaitGroup), go.IsGoStepPureDetTagged under (StructFieldGet WaitGroup.underlying go!"state") #x (Val #(x.state'))
   set_state : ∀ (x : WaitGroup) (y : _root_.Perennial.sync.atomic.Uint64), go.IsGoStepPureDetTagged under (StructFieldSet WaitGroup.underlying go!"state") (PairV #x #y) (Val #(({ x with state' := y } : WaitGroup)))
   get_sema : ∀ (x : WaitGroup), go.IsGoStepPureDetTagged under (StructFieldGet WaitGroup.underlying go!"sema") #x (Val #(x.sema'))
@@ -2258,10 +2822,51 @@ attribute [instance] WaitGroup.TypeAssumptions.type_repr
   WaitGroup.TypeAssumptions.ptr_Go_unfold
   WaitGroup.TypeAssumptions.ptr_Wait_unfold
 
+structure poolModel [GooseExts] where
+  mk ::
+  mu' : Mutex
+  items' : GoSlice
+
+noncomputable instance poolModel.zero_val [GooseExts] : ZeroVal poolModel :=
+  ⟨poolModel.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def poolModel.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"mu" Mutex.ty),
+(go.field_decl.FieldDecl go!"items" (go.GoType.SliceType go.any))]
+
+@[irreducible] noncomputable def poolModel.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  poolModel.fieldsUnsealed
+
+noncomputable instance equals_unfold_poolModel [GooseExts] [GoGlobalContext] :
+    EqualsUnfold poolModel.fields poolModel.fieldsUnsealed :=
+  ⟨by unfold poolModel.fields; rfl⟩
+
+@[reducible] noncomputable def poolModel.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType poolModel.fields)
+
+class poolModel.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying poolModel.underlying poolModel
+  underlying : go.UnderlyingDirectedEq poolModel.ty poolModel.underlying
+  get_mu : ∀ (x : poolModel), go.IsGoStepPureDetTagged under (StructFieldGet poolModel.underlying go!"mu") #x (Val #(x.mu'))
+  set_mu : ∀ (x : poolModel) (y : Mutex), go.IsGoStepPureDetTagged under (StructFieldSet poolModel.underlying go!"mu") (PairV #x #y) (Val #(({ x with mu' := y } : poolModel)))
+  get_items : ∀ (x : poolModel), go.IsGoStepPureDetTagged under (StructFieldGet poolModel.underlying go!"items") #x (Val #(x.items'))
+  set_items : ∀ (x : poolModel) (y : GoSlice), go.IsGoStepPureDetTagged under (StructFieldSet poolModel.underlying go!"items") (PairV #x #y) (Val #(({ x with items' := y } : poolModel)))
+  method_set : go.MethodSetIs poolModel.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType poolModel.ty) []
+
+attribute [instance] poolModel.TypeAssumptions.type_repr
+  poolModel.TypeAssumptions.underlying
+  poolModel.TypeAssumptions.get_mu
+  poolModel.TypeAssumptions.set_mu
+  poolModel.TypeAssumptions.get_items
+  poolModel.TypeAssumptions.set_items
+  poolModel.TypeAssumptions.method_set
+  poolModel.TypeAssumptions.ptr_method_set
+
 structure «struct#27ad43a3» [GooseExts] where
   mk ::
   f' : GoFunc
-  once' : _root_.Perennial.sync.Once
+  once' : Once
   valid' : Bool
   p' : GoInterface
 
@@ -2273,7 +2878,7 @@ class «struct#27ad43a3».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocal
   get_f : ∀ (x : «struct#27ad43a3»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#27ad43a3».underlying go!"f") #x (Val #(x.f'))
   set_f : ∀ (x : «struct#27ad43a3») (y : GoFunc), go.IsGoStepPureDetTagged under (StructFieldSet «struct#27ad43a3».underlying go!"f") (PairV #x #y) (Val #(({ x with f' := y } : «struct#27ad43a3»)))
   get_once : ∀ (x : «struct#27ad43a3»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#27ad43a3».underlying go!"once") #x (Val #(x.once'))
-  set_once : ∀ (x : «struct#27ad43a3») (y : _root_.Perennial.sync.Once), go.IsGoStepPureDetTagged under (StructFieldSet «struct#27ad43a3».underlying go!"once") (PairV #x #y) (Val #(({ x with once' := y } : «struct#27ad43a3»)))
+  set_once : ∀ (x : «struct#27ad43a3») (y : Once), go.IsGoStepPureDetTagged under (StructFieldSet «struct#27ad43a3».underlying go!"once") (PairV #x #y) (Val #(({ x with once' := y } : «struct#27ad43a3»)))
   get_valid : ∀ (x : «struct#27ad43a3»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#27ad43a3».underlying go!"valid") #x (Val #(x.valid'))
   set_valid : ∀ (x : «struct#27ad43a3») (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet «struct#27ad43a3».underlying go!"valid") (PairV #x #y) (Val #(({ x with valid' := y } : «struct#27ad43a3»)))
   get_p : ∀ (x : «struct#27ad43a3»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#27ad43a3».underlying go!"p") #x (Val #(x.p'))
@@ -2289,29 +2894,29 @@ attribute [instance] «struct#27ad43a3».TypeAssumptions.type_repr
   «struct#27ad43a3».TypeAssumptions.get_p
   «struct#27ad43a3».TypeAssumptions.set_p
 
-structure «struct#a4b331e8» [GooseExts] (T : Type) where
+structure «struct#a4b331e8» [GooseExts] («T#tp» : Type) where
   mk ::
   f' : GoFunc
-  once' : _root_.Perennial.sync.Once
+  once' : Once
   valid' : Bool
   p' : GoInterface
-  result' : T
+  result' : «T#tp»
 
-noncomputable instance «struct#a4b331e8».zero_val [GooseExts] {T : Type} [ZeroVal T] : ZeroVal («struct#a4b331e8» T) :=
+noncomputable instance «struct#a4b331e8».zero_val [GooseExts] {«T#tp» : Type} [ZeroVal «T#tp»] : ZeroVal («struct#a4b331e8» «T#tp») :=
   ⟨«struct#a4b331e8».mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
 
 class «struct#a4b331e8».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (T : go.GoType) (T' : Type) [ZeroVal T'] [TypeRepr T T'], go.TypeReprUnderlying («struct#a4b331e8».underlying T) («struct#a4b331e8» T')
-  get_f : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying T) go!"f") #x (Val #(x.f'))
-  set_f : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')) (y : GoFunc), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying T) go!"f") (PairV #x #y) (Val #(({ x with f' := y } : («struct#a4b331e8» T'))))
-  get_once : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying T) go!"once") #x (Val #(x.once'))
-  set_once : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')) (y : _root_.Perennial.sync.Once), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying T) go!"once") (PairV #x #y) (Val #(({ x with once' := y } : («struct#a4b331e8» T'))))
-  get_valid : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying T) go!"valid") #x (Val #(x.valid'))
-  set_valid : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying T) go!"valid") (PairV #x #y) (Val #(({ x with valid' := y } : («struct#a4b331e8» T'))))
-  get_p : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying T) go!"p") #x (Val #(x.p'))
-  set_p : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying T) go!"p") (PairV #x #y) (Val #(({ x with p' := y } : («struct#a4b331e8» T'))))
-  get_result : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying T) go!"result") #x (Val #(x.result'))
-  set_result : ∀ (T : go.GoType) (T' : Type) (x : («struct#a4b331e8» T')) (y : T'), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying T) go!"result") (PairV #x #y) (Val #(({ x with result' := y } : («struct#a4b331e8» T'))))
+  type_repr : ∀ («T#tp» : go.GoType) («T#tp'» : Type) [ZeroVal «T#tp'»] [TypeRepr «T#tp» «T#tp'»], go.TypeReprUnderlying («struct#a4b331e8».underlying «T#tp») («struct#a4b331e8» «T#tp'»)
+  get_f : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying «T#tp») go!"f") #x (Val #(x.f'))
+  set_f : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)) (y : GoFunc), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying «T#tp») go!"f") (PairV #x #y) (Val #(({ x with f' := y } : («struct#a4b331e8» «T#tp'»))))
+  get_once : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying «T#tp») go!"once") #x (Val #(x.once'))
+  set_once : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)) (y : Once), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying «T#tp») go!"once") (PairV #x #y) (Val #(({ x with once' := y } : («struct#a4b331e8» «T#tp'»))))
+  get_valid : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying «T#tp») go!"valid") #x (Val #(x.valid'))
+  set_valid : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying «T#tp») go!"valid") (PairV #x #y) (Val #(({ x with valid' := y } : («struct#a4b331e8» «T#tp'»))))
+  get_p : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying «T#tp») go!"p") #x (Val #(x.p'))
+  set_p : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying «T#tp») go!"p") (PairV #x #y) (Val #(({ x with p' := y } : («struct#a4b331e8» «T#tp'»))))
+  get_result : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#a4b331e8».underlying «T#tp») go!"result") #x (Val #(x.result'))
+  set_result : ∀ («T#tp» : go.GoType) («T#tp'» : Type) (x : («struct#a4b331e8» «T#tp'»)) (y : «T#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet («struct#a4b331e8».underlying «T#tp») go!"result") (PairV #x #y) (Val #(({ x with result' := y } : («struct#a4b331e8» «T#tp'»))))
 
 attribute [instance] «struct#a4b331e8».TypeAssumptions.type_repr
   «struct#a4b331e8».TypeAssumptions.get_f
@@ -2325,32 +2930,32 @@ attribute [instance] «struct#a4b331e8».TypeAssumptions.type_repr
   «struct#a4b331e8».TypeAssumptions.get_result
   «struct#a4b331e8».TypeAssumptions.set_result
 
-structure «struct#3b550fdf» [GooseExts] (T1 T2 : Type) where
+structure «struct#3b550fdf» [GooseExts] («T1#tp» «T2#tp» : Type) where
   mk ::
   f' : GoFunc
-  once' : _root_.Perennial.sync.Once
+  once' : Once
   valid' : Bool
   p' : GoInterface
-  r1' : T1
-  r2' : T2
+  r1' : «T1#tp»
+  r2' : «T2#tp»
 
-noncomputable instance «struct#3b550fdf».zero_val [GooseExts] {T1 T2 : Type} [ZeroVal T1] [ZeroVal T2] : ZeroVal («struct#3b550fdf» T1 T2) :=
+noncomputable instance «struct#3b550fdf».zero_val [GooseExts] {«T1#tp» «T2#tp» : Type} [ZeroVal «T1#tp»] [ZeroVal «T2#tp»] : ZeroVal («struct#3b550fdf» «T1#tp» «T2#tp») :=
   ⟨«struct#3b550fdf».mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
 
 class «struct#3b550fdf».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  type_repr : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) [ZeroVal T1'] [TypeRepr T1 T1'] [ZeroVal T2'] [TypeRepr T2 T2'], go.TypeReprUnderlying («struct#3b550fdf».underlying T1 T2) («struct#3b550fdf» T1' T2')
-  get_f : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"f") #x (Val #(x.f'))
-  set_f : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : GoFunc), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"f") (PairV #x #y) (Val #(({ x with f' := y } : («struct#3b550fdf» T1' T2'))))
-  get_once : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"once") #x (Val #(x.once'))
-  set_once : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : _root_.Perennial.sync.Once), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"once") (PairV #x #y) (Val #(({ x with once' := y } : («struct#3b550fdf» T1' T2'))))
-  get_valid : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"valid") #x (Val #(x.valid'))
-  set_valid : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"valid") (PairV #x #y) (Val #(({ x with valid' := y } : («struct#3b550fdf» T1' T2'))))
-  get_p : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"p") #x (Val #(x.p'))
-  set_p : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"p") (PairV #x #y) (Val #(({ x with p' := y } : («struct#3b550fdf» T1' T2'))))
-  get_r1 : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"r1") #x (Val #(x.r1'))
-  set_r1 : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : T1'), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"r1") (PairV #x #y) (Val #(({ x with r1' := y } : («struct#3b550fdf» T1' T2'))))
-  get_r2 : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying T1 T2) go!"r2") #x (Val #(x.r2'))
-  set_r2 : ∀ (T1 T2 : go.GoType) (T1' T2' : Type) (x : («struct#3b550fdf» T1' T2')) (y : T2'), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying T1 T2) go!"r2") (PairV #x #y) (Val #(({ x with r2' := y } : («struct#3b550fdf» T1' T2'))))
+  type_repr : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) [ZeroVal «T1#tp'»] [TypeRepr «T1#tp» «T1#tp'»] [ZeroVal «T2#tp'»] [TypeRepr «T2#tp» «T2#tp'»], go.TypeReprUnderlying («struct#3b550fdf».underlying «T1#tp» «T2#tp») («struct#3b550fdf» «T1#tp'» «T2#tp'»)
+  get_f : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"f") #x (Val #(x.f'))
+  set_f : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : GoFunc), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"f") (PairV #x #y) (Val #(({ x with f' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
+  get_once : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"once") #x (Val #(x.once'))
+  set_once : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : Once), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"once") (PairV #x #y) (Val #(({ x with once' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
+  get_valid : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"valid") #x (Val #(x.valid'))
+  set_valid : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"valid") (PairV #x #y) (Val #(({ x with valid' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
+  get_p : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"p") #x (Val #(x.p'))
+  set_p : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"p") (PairV #x #y) (Val #(({ x with p' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
+  get_r1 : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r1") #x (Val #(x.r1'))
+  set_r1 : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : «T1#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r1") (PairV #x #y) (Val #(({ x with r1' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
+  get_r2 : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)), go.IsGoStepPureDetTagged under (StructFieldGet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r2") #x (Val #(x.r2'))
+  set_r2 : ∀ («T1#tp» «T2#tp» : go.GoType) («T1#tp'» «T2#tp'» : Type) (x : («struct#3b550fdf» «T1#tp'» «T2#tp'»)) (y : «T2#tp'»), go.IsGoStepPureDetTagged under (StructFieldSet («struct#3b550fdf».underlying «T1#tp» «T2#tp») go!"r2") (PairV #x #y) (Val #(({ x with r2' := y } : («struct#3b550fdf» «T1#tp'» «T2#tp'»))))
 
 attribute [instance] «struct#3b550fdf».TypeAssumptions.type_repr
   «struct#3b550fdf».TypeAssumptions.get_f
@@ -2386,13 +2991,14 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   RWMutex_instance : RWMutex.TypeAssumptions
   rlocker_instance : rlocker.TypeAssumptions
   WaitGroup_instance : WaitGroup.TypeAssumptions
+  poolModel_instance : poolModel.TypeAssumptions
   «struct#27ad43a3_instance» : «struct#27ad43a3».TypeAssumptions
   «struct#a4b331e8_instance» : «struct#a4b331e8».TypeAssumptions
   «struct#3b550fdf_instance» : «struct#3b550fdf».TypeAssumptions
   NewCond_unfold : FuncUnfold NewCond [] NewCond.impl
   OnceFunc_unfold : FuncUnfold OnceFunc [] OnceFunc.impl
-  OnceValue_unfold : ∀ (T : go.GoType), FuncUnfold OnceValue [T] (OnceValue.impl T)
-  OnceValues_unfold : ∀ (T1 T2 : go.GoType), FuncUnfold OnceValues [T1, T2] (OnceValues.impl T1 T2)
+  OnceValue_unfold : ∀ («T#tp» : go.GoType), FuncUnfold OnceValue [«T#tp»] (OnceValue.impl «T#tp»)
+  OnceValues_unfold : ∀ («T1#tp» «T2#tp» : go.GoType), FuncUnfold OnceValues [«T1#tp», «T2#tp»] (OnceValues.impl «T1#tp» «T2#tp»)
   «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
   runtime_registerPoolCleanup_unfold : FuncUnfold runtime_registerPoolCleanup [] runtime_registerPoolCleanup.impl
   runtime_Semacquire_unfold : FuncUnfold runtime_Semacquire [] runtime_Semacquire.impl
@@ -2406,7 +3012,11 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   runtime_notifyListNotifyOne_unfold : FuncUnfold runtime_notifyListNotifyOne [] runtime_notifyListNotifyOne.impl
   runtime_notifyListCheck_unfold : FuncUnfold runtime_notifyListCheck [] runtime_notifyListCheck.impl
   «init.1_unfold» : FuncUnfold init.«1» [] init.«1».impl
+  poolModelOf_unfold : FuncUnfold poolModelOf [] poolModelOf.impl
+  poolModelAt_unfold : FuncUnfold poolModelAt [] poolModelAt.impl
   import_atomic_Assumption : _root_.Perennial.sync.atomic.Assumptions
+  import_sync_Assumption : _root_.Perennial.internal.sync.Assumptions
+  import_gomodel_Assumption : _root_.Perennial.internal.gomodel.Assumptions
   import_race_Assumption : _root_.Perennial.internal.race.Assumptions
   import_synctest_Assumption : _root_.Perennial.internal.synctest.Assumptions
 
@@ -2429,6 +3039,7 @@ attribute [instance] Assumptions.Cond_instance
   Assumptions.RWMutex_instance
   Assumptions.rlocker_instance
   Assumptions.WaitGroup_instance
+  Assumptions.poolModel_instance
   Assumptions.«struct#27ad43a3_instance»
   Assumptions.«struct#a4b331e8_instance»
   Assumptions.«struct#3b550fdf_instance»
@@ -2449,7 +3060,11 @@ attribute [instance] Assumptions.Cond_instance
   Assumptions.runtime_notifyListNotifyOne_unfold
   Assumptions.runtime_notifyListCheck_unfold
   Assumptions.«init.1_unfold»
+  Assumptions.poolModelOf_unfold
+  Assumptions.poolModelAt_unfold
   Assumptions.import_atomic_Assumption
+  Assumptions.import_sync_Assumption
+  Assumptions.import_gomodel_Assumption
   Assumptions.import_race_Assumption
   Assumptions.import_synctest_Assumption
 

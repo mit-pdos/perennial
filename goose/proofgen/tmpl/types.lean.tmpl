@@ -1,18 +1,18 @@
 {{ define "ValueType" -}}
-{{- if .TypeParams }}({{.PkgName}}.{{.Name}} {{- range $param := .TypeParams }} {{$param}}'{{ end -}}){{ else }}{{.PkgName}}.{{.Name}}{{ end -}}
+{{- if .TypeParams }}({{.PkgName}}.{{.Name}} {{- range $param := .TypeParams }} {{tpVal $param}}{{ end -}}){{ else }}{{.PkgName}}.{{.Name}}{{ end -}}
 {{- end -}}
 
 {{ define "GoTypeImpl" -}}
-{{- if .TypeParams }}({{.PkgName}}.{{.ImplName}} {{- range $param := .TypeParams }} {{$param}}{{ end -}}){{ else }}{{.PkgName}}.{{.ImplName}}{{ end -}}
+{{- if .TypeParams }}({{.PkgName}}.{{.ImplName}} {{- range $param := .TypeParams }} {{tpGo $param}}{{ end -}}){{ else }}{{.PkgName}}.{{.ImplName}}{{ end -}}
 {{- end -}}
 
 {{ define "TypedPointstoParams" -}}
-{{- range $param := . -}}{ {{- $param}}' : Type} [TypedPointsto (GF := GF) {{$param}}'] {{ end -}}
+{{- range $param := . -}}{ {{- tpVal $param}} : Type} [TypedPointsto (GF := GF) {{tpVal $param}}] {{ end -}}
 {{- end -}}
 
 {{ define "IntoValParams" -}}
 {{- range $p:= . -}}
-({{$p}} : go.GoType) { {{- $p}}' : Type} [ZeroVal {{$p}}'] [TypedPointsto (GF := GF) {{$p}}'] [IntoValTyped (GF := GF) {{$p}}' {{$p}}] {{ end -}}
+({{tpGo $p}} : go.GoType) { {{- tpVal $p}} : Type} [ZeroVal {{tpVal $p}}] [TypedPointsto (GF := GF) {{tpVal $p}}] [IntoValTyped (GF := GF) {{tpVal $p}} {{tpGo $p}}] {{ end -}}
 {{- end -}}
 
 {{- range $t := .Types -}}

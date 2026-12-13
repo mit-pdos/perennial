@@ -11,7 +11,7 @@ public import Perennial.Ghost.All
 noncomputable section
 
 namespace Perennial
-open Iris BI OFE CMRA ProofMode Iris.Std Iris.Algebra
+open Iris BI OFE ORA ProofMode Iris.Std Iris.Algebra
 
 section global
 variable {GF : BundledGFunctors} [AllG GF]
@@ -90,8 +90,8 @@ variable {GF : BundledGFunctors} [AllG GF]
 variable {A : Type} [UCMRA A] {e : Syntax.Cmra} [H : IsCmra (IProp GF) A e]
 
 instance own_cmra_sep_homomorphism (γ : GName) :
-    Algebra.WeakMonoidHomomorphism (CMRA.op (α := A)) sep
-      UCMRA.unit iprop(emp) BiEntails (own (GF := GF) γ) where
+    Algebra.WeakMonoidHomomorphism (ORA.op (α := A)) sep
+      UORA.unit iprop(emp) BiEntails (own (GF := GF) γ) where
   rel_refl := .rfl
   rel_trans := .trans
   op_proper aa' bb' := sep_congr aa' bb'
@@ -99,8 +99,8 @@ instance own_cmra_sep_homomorphism (γ : GName) :
   map_op := own_op γ _ _
 
 instance own_cmra_sep_entails_homomorphism (γ : GName) :
-    Algebra.MonoidHomomorphism (CMRA.op (α := A)) sep
-      UCMRA.unit iprop(emp) Entails (own (GF := GF) γ) where
+    Algebra.MonoidHomomorphism (ORA.op (α := A)) sep
+      UORA.unit iprop(emp) Entails (own (GF := GF) γ) where
   rel_refl := .rfl
   rel_trans := .trans
   op_proper := sep_mono
@@ -109,21 +109,21 @@ instance own_cmra_sep_entails_homomorphism (γ : GName) :
   map_unit := affine
 
 theorem big_opL_own {B : Type _} (γ : GName) (f : Nat → B → A) (l : List B) (hl : l ≠ []) :
-    own (GF := GF) γ ([^ CMRA.op list] k ↦ x ∈ l, f k x) ⊣⊢ [∗list] k ↦ x ∈ l, own γ (f k x) :=
+    own (GF := GF) γ ([^ ORA.op list] k ↦ x ∈ l, f k x) ⊣⊢ [∗list] k ↦ x ∈ l, own γ (f k x) :=
   Algebra.BigOpL.bigOpL_hom_weak f hl
 
 theorem big_opM_own {K : Type _} {M : Type _ → Type _} {B : Type _} [Std.LawfulFiniteMap M K]
     [DecidableEq K] (γ : GName) (g : K → B → A) (m : M B) (hm : ¬ m = (∅ : M B)) :
-    own (GF := GF) γ ([^ CMRA.op map] k ↦ x ∈ m, g k x) ⊣⊢ [∗map] k ↦ x ∈ m, own γ (g k x) :=
+    own (GF := GF) γ ([^ ORA.op map] k ↦ x ∈ m, g k x) ⊣⊢ [∗map] k ↦ x ∈ m, own γ (g k x) :=
   Algebra.BigOpM.bigOpM_weak_hom g m (fun he => hm he)
 
 theorem big_opL_own_1 {B : Type _} (γ : GName) (f : Nat → B → A) (l : List B) :
-    own (GF := GF) γ ([^ CMRA.op list] k ↦ x ∈ l, f k x) ⊢ [∗list] k ↦ x ∈ l, own γ (f k x) :=
+    own (GF := GF) γ ([^ ORA.op list] k ↦ x ∈ l, f k x) ⊢ [∗list] k ↦ x ∈ l, own γ (f k x) :=
   Algebra.BigOpL.bigOpL_hom f l
 
 theorem big_opM_own_1 {K : Type _} {M : Type _ → Type _} {B : Type _} [Std.LawfulFiniteMap M K]
     (γ : GName) (g : K → B → A) (m : M B) :
-    own (GF := GF) γ ([^ CMRA.op map] k ↦ x ∈ m, g k x) ⊢ [∗map] k ↦ x ∈ m, own γ (g k x) :=
+    own (GF := GF) γ ([^ ORA.op map] k ↦ x ∈ m, g k x) ⊢ [∗map] k ↦ x ∈ m, own γ (g k x) :=
   Algebra.BigOpM.bigOpM_hom g m
 
 end big_op_instances
@@ -143,7 +143,7 @@ instance into_and_own {γ} {a b1 b2 : A} [h : IsOp .split a b1 b2] :
     IntoAnd false (own (GF := GF) γ a) (own γ b1) (own γ b2) where
   into_and := by
     rw [h.is_op]
-    exact and_intro (own_mono γ _ _ ⟨b2, rfl⟩) (own_mono γ _ _ ⟨b1, CMRA.comm⟩)
+    exact and_intro (own_mono γ _ _ ⟨b2, rfl⟩) (own_mono γ _ _ ⟨b1, ORA.comm⟩)
 
 set_option synthInstance.checkSynthOrder false in
 instance from_sep_own {γ} {a b1 b2 : A} [h : IsOp .split a b1 b2] :

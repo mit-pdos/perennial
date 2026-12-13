@@ -1,5 +1,6 @@
 translate = [
   "!*",
+  "Is",
   "Unwrap",
   "New",
   "AsType",
@@ -7,13 +8,20 @@ translate = [
   "errorString*",
   "ErrUnsupported",
   "is",
+  "Join",
+  "As",
+  "as",
+  "errorType",
 ]
-# `Is` calls `reflectlite.TypeOf(target).Comparable()` (`internal/reflectlite` is not
-# translated): a model in TrustedCode/errors.lean, with that call replaced by `true`
-# (documented there: the model is stuck where Go skips comparing an uncomparable target).
-# `errorType` holds a runtime type descriptor (TrustedCode/errors.lean).
-trusted = ["Is", "errorType"]
-imports = ["!*"]
+
+imports = ["!*", "internal/reflectlite"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true
+
+# `Is` calls `reflectlite.TypeOf(target).Comparable()`, which the model of internal/reflectlite
+# does not model: a Go model (goose/model/overlay/errors) with that call replaced by `true`
+# (documented there: the model is stuck where Go skips comparing an uncomparable target).
+[model]
+dir = "goose/model/overlay/errors"
+replaces = ["Is"]

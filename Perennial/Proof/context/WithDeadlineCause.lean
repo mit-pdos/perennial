@@ -35,6 +35,7 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt]
 variable [go_gctx : GoGlobalContext]
 variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
@@ -84,7 +85,7 @@ theorem context.WithDeadlineCause.wp_proof
     case true =>
       wp_auto
       wp_apply wp_WithCancel_any parent parent_desc $$ [$Hctx]
-        as %ctx' %γ' %cancel ⟨#Hcancel, #Hctx'⟩
+        as %ctx' %γ' %cancel ⟨#Hcancel, #Hctx', #Hvf⟩
       have heq : ({ parent_desc with PDone := iprop(True), Done_gn := γ' } : ContextDesc (IProp GF)) =
           { parent_desc with Deadline := some cur, PDone := iprop(True), Done_gn := γ' } := by
         cases parent_desc; simp only at hdl; subst hdl; rfl
@@ -99,7 +100,9 @@ theorem context.WithDeadlineCause.wp_proof
         iapply Hcancel
         · imodintro; itrivial
         inext; iintro -; iapply HΦ' $$ []; itrivial
+      isplitl []
       · iexact Hctx'
+      · iexact Hvf
     all_goals
       wp_auto
       iStructNamedPrefix «$r0» "T"
@@ -114,7 +117,8 @@ theorem context.WithDeadlineCause.wp_proof
       wp_apply wp_propagateCancel_any (tcc «$r0_ptr») parent parent_desc _ $$ [$Hf $Hctx $Hk] as Hf
       ipersist Hf
       ihave #Hc' := isCancelCtxOfR_of _ _ _ _ $$ Hc
-      wp_apply wp_Until as %dur -
+      imod machineClockLb_min (L := hG.goose_localGS) with #Hclk0
+      wp_apply (wp_Until _) $$ [$Hclk0] as %dur -
       wp_if_destruct
       · wp_apply wp_timerCtx_cancel «$r0_ptr» γ true dexc cause hdexc $$ [$Hc $HceD] as -
         · simp only [↓reduceIte]
@@ -131,8 +135,10 @@ theorem context.WithDeadlineCause.wp_proof
             as -
           · simp only [Bool.false_eq_true, ↓reduceIte]; itrivial
           iapply HΦ' $$ []; itrivial
+        isplitl []
         · iapply isContext_timerCtx «$r0_ptr» γ d _ rfl rfl rfl
           iframe #
+        · iapply ctxValueFrom_timer «$r0_ptr» parent; iexact Hf
       · ihave #Hc2 := Hc
         iunfold isCancelCtxOfR at Hc2
         icases Hc2 with ⟨#Hmu, -, -⟩
@@ -169,8 +175,10 @@ theorem context.WithDeadlineCause.wp_proof
               iexists parent; iframe #
               unfold isParentCtx; iright; iexists parent_desc; iframe #
             iapply HΦ' $$ []; itrivial
+          isplitl []
           · iapply isContext_timerCtx «$r0_ptr» γ d _ rfl rfl rfl
             iframe #
+          · iapply ctxValueFrom_timer «$r0_ptr» parent; iexact Hf
         | ok ie =>
           wp_auto
           wp_apply wp_Unlock $$ [$Hmu $Hlocked Hchildren Hcause Hcl Hod Htm0 Htm0r]
@@ -189,8 +197,10 @@ theorem context.WithDeadlineCause.wp_proof
               iexists parent; iframe #
               unfold isParentCtx; iright; iexists parent_desc; iframe #
             iapply HΦ' $$ []; itrivial
+          isplitl []
           · iapply isContext_timerCtx «$r0_ptr» γ d _ rfl rfl rfl
             iframe #
+          · iapply ctxValueFrom_timer «$r0_ptr» parent; iexact Hf
   | none =>
     dsimp only [Option.getD]
     wp_auto
@@ -206,7 +216,8 @@ theorem context.WithDeadlineCause.wp_proof
     wp_apply wp_propagateCancel_any (tcc «$r0_ptr») parent parent_desc _ $$ [$Hf $Hctx $Hk] as Hf
     ipersist Hf
     ihave #Hc' := isCancelCtxOfR_of _ _ _ _ $$ Hc
-    wp_apply wp_Until as %dur -
+    imod machineClockLb_min (L := hG.goose_localGS) with #Hclk0
+    wp_apply (wp_Until _) $$ [$Hclk0] as %dur -
     wp_if_destruct
     · wp_apply wp_timerCtx_cancel «$r0_ptr» γ true dexc cause hdexc $$ [$Hc $HceD] as -
       · simp only [↓reduceIte]
@@ -223,8 +234,10 @@ theorem context.WithDeadlineCause.wp_proof
           as -
         · simp only [Bool.false_eq_true, ↓reduceIte]; itrivial
         iapply HΦ' $$ []; itrivial
+      isplitl []
       · iapply isContext_timerCtx «$r0_ptr» γ d _ rfl rfl rfl
         iframe #
+      · iapply ctxValueFrom_timer «$r0_ptr» parent; iexact Hf
     · ihave #Hc2 := Hc
       iunfold isCancelCtxOfR at Hc2
       icases Hc2 with ⟨#Hmu, -, -⟩
@@ -261,8 +274,10 @@ theorem context.WithDeadlineCause.wp_proof
             iexists parent; iframe #
             unfold isParentCtx; iright; iexists parent_desc; iframe #
           iapply HΦ' $$ []; itrivial
+        isplitl []
         · iapply isContext_timerCtx «$r0_ptr» γ d _ rfl rfl rfl
           iframe #
+        · iapply ctxValueFrom_timer «$r0_ptr» parent; iexact Hf
       | ok ie =>
         wp_auto
         wp_apply wp_Unlock $$ [$Hmu $Hlocked Hchildren Hcause Hcl Hod Htm0 Htm0r]
@@ -281,8 +296,10 @@ theorem context.WithDeadlineCause.wp_proof
             iexists parent; iframe #
             unfold isParentCtx; iright; iexists parent_desc; iframe #
           iapply HΦ' $$ []; itrivial
+        isplitl []
         · iapply isContext_timerCtx «$r0_ptr» γ d _ rfl rfl rfl
           iframe #
+        · iapply ctxValueFrom_timer «$r0_ptr» parent; iexact Hf
 
 end proof
 

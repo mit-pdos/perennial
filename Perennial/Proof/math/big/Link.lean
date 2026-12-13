@@ -34,7 +34,7 @@ theorem math.big.Int.wp_Int64 : math.big.Int.Int64.spec (GF := GF) (hG := hG) :=
 theorem math.big.wp_NewInt : math.big.NewInt.spec (GF := GF) (hG := hG) :=
   math.big.NewInt.wp_proof
 
-theorem math.big.wp_initialize' : math.big.initialize'.spec (GF := GF) (hG := hG) :=
+theorem math.big.wp_initialize' [HasExt reflectExt] : math.big.initialize'.spec (GF := GF) (hG := hG) :=
   math.big.initialize'.wp_proof fmt.wp_initialize' errors.wp_initialize' errors.wp_New
 
 end link

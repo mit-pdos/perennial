@@ -21,7 +21,7 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : internal.oserror.Assumptions]
 
-theorem internal.oserror.wp_initialize' : internal.oserror.initialize'.spec (GF := GF) (hG := hG) :=
+theorem internal.oserror.wp_initialize' [HasExt reflectExt] : internal.oserror.initialize'.spec (GF := GF) (hG := hG) :=
   internal.oserror.initialize'.wp_proof errors.wp_initialize'
 
 end link

@@ -8,11 +8,28 @@ module
 public import Perennial.Proof.errors.Link
 public import Perennial.Proof.internal.strconv.Link
 public import Perennial.Proof.internal.stringslite.Link
+public import Perennial.Proof.strconv.AppendQuote
+public import Perennial.Proof.strconv.Atoi
+public import Perennial.Proof.strconv.FormatBool
+public import Perennial.Proof.strconv.FormatInt
+public import Perennial.Proof.strconv.FormatUint
+public import Perennial.Proof.strconv.IsPrint
+public import Perennial.Proof.strconv.Itoa
+public import Perennial.Proof.strconv.NumError__Error
+public import Perennial.Proof.strconv.NumError__Unwrap
+public import Perennial.Proof.strconv.ParseBool
+public import Perennial.Proof.strconv.ParseInt
 public import Perennial.Proof.strconv.ParseUint
+public import Perennial.Proof.strconv.Quote
+public import Perennial.Proof.strconv.appendEscapedRune
+public import Perennial.Proof.strconv.appendQuotedWith
+public import Perennial.Proof.strconv.bsearch
 public import Perennial.Proof.strconv.initialize
+public import Perennial.Proof.strconv.quoteWith
 public import Perennial.Proof.strconv.rangeError
 public import Perennial.Proof.strconv.syntaxError
 public import Perennial.Proof.strconv.toError
+public import Perennial.Proof.unicode.utf8.Link
 
 @[expose] public section
 
@@ -27,6 +44,21 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : strconv.Assumptions]
 
+theorem strconv.wp_bsearch : strconv.bsearch.spec (GF := GF) (hG := hG) :=
+  strconv.bsearch.wp_proof
+
+theorem strconv.wp_IsPrint : strconv.IsPrint.spec (GF := GF) (hG := hG) :=
+  strconv.IsPrint.wp_proof strconv.wp_bsearch
+
+theorem strconv.wp_appendEscapedRune : strconv.appendEscapedRune.spec (GF := GF) (hG := hG) :=
+  strconv.appendEscapedRune.wp_proof strconv.wp_IsPrint unicode.utf8.wp_AppendRune unicode.utf8.wp_ValidRune
+
+theorem strconv.wp_appendQuotedWith : strconv.appendQuotedWith.spec (GF := GF) (hG := hG) :=
+  strconv.appendQuotedWith.wp_proof strconv.wp_appendEscapedRune unicode.utf8.wp_DecodeRuneInString
+
+theorem strconv.wp_AppendQuote : strconv.AppendQuote.spec (GF := GF) (hG := hG) :=
+  strconv.AppendQuote.wp_proof strconv.wp_appendQuotedWith
+
 theorem strconv.wp_syntaxError : strconv.syntaxError.spec (GF := GF) (hG := hG) :=
   strconv.syntaxError.wp_proof internal.stringslite.wp_Clone
 
@@ -36,11 +68,44 @@ theorem strconv.wp_rangeError : strconv.rangeError.spec (GF := GF) (hG := hG) :=
 theorem strconv.wp_toError : strconv.toError.spec (GF := GF) (hG := hG) :=
   strconv.toError.wp_proof strconv.wp_syntaxError strconv.wp_rangeError
 
+theorem strconv.wp_Atoi : strconv.Atoi.spec (GF := GF) (hG := hG) :=
+  strconv.Atoi.wp_proof internal.strconv.wp_Atoi strconv.wp_toError
+
+theorem strconv.wp_FormatBool : strconv.FormatBool.spec (GF := GF) (hG := hG) :=
+  strconv.FormatBool.wp_proof internal.strconv.wp_FormatBool
+
+theorem strconv.wp_FormatInt : strconv.FormatInt.spec (GF := GF) (hG := hG) :=
+  strconv.FormatInt.wp_proof internal.strconv.wp_FormatInt
+
+theorem strconv.wp_FormatUint : strconv.FormatUint.spec (GF := GF) (hG := hG) :=
+  strconv.FormatUint.wp_proof internal.strconv.wp_FormatUint
+
+theorem strconv.wp_Itoa : strconv.Itoa.spec (GF := GF) (hG := hG) :=
+  strconv.Itoa.wp_proof internal.strconv.wp_Itoa
+
+theorem strconv.wp_quoteWith : strconv.quoteWith.spec (GF := GF) (hG := hG) :=
+  strconv.quoteWith.wp_proof strconv.wp_appendQuotedWith
+
+theorem strconv.wp_Quote : strconv.Quote.spec (GF := GF) (hG := hG) :=
+  strconv.Quote.wp_proof strconv.wp_quoteWith
+
+theorem strconv.NumError.wp_Error : strconv.NumError.Error.spec (GF := GF) (hG := hG) :=
+  strconv.NumError.Error.wp_proof strconv.wp_Quote
+
+theorem strconv.NumError.wp_Unwrap : strconv.NumError.Unwrap.spec (GF := GF) (hG := hG) :=
+  strconv.NumError.Unwrap.wp_proof
+
+theorem strconv.wp_ParseBool : strconv.ParseBool.spec (GF := GF) (hG := hG) :=
+  strconv.ParseBool.wp_proof internal.strconv.wp_ParseBool strconv.wp_toError
+
+theorem strconv.wp_ParseInt : strconv.ParseInt.spec (GF := GF) (hG := hG) :=
+  strconv.ParseInt.wp_proof internal.strconv.wp_ParseInt strconv.wp_toError
+
 theorem strconv.wp_ParseUint : strconv.ParseUint.spec (GF := GF) (hG := hG) :=
   strconv.ParseUint.wp_proof internal.strconv.wp_ParseUint strconv.wp_toError
 
-theorem strconv.wp_initialize' : strconv.initialize'.spec (GF := GF) (hG := hG) :=
-  strconv.initialize'.wp_proof errors.wp_initialize' internal.strconv.wp_initialize' internal.stringslite.wp_initialize'
+theorem strconv.wp_initialize' [HasExt reflectExt] : strconv.initialize'.spec (GF := GF) (hG := hG) :=
+  strconv.initialize'.wp_proof errors.wp_initialize' internal.strconv.wp_initialize' internal.stringslite.wp_initialize' unicode.utf8.wp_initialize'
 
 end link
 

@@ -40,7 +40,7 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.channel.workq.Assumptions]
 
-theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.workq.wp_initialize' : github_com.mit_pdos.perennial.goose.testdata.examples.channel.workq.initialize'.spec (GF := GF) (hG := hG) :=
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.workq.wp_initialize' [HasExt reflectExt] : github_com.mit_pdos.perennial.goose.testdata.examples.channel.workq.initialize'.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.channel.workq.initialize'.wp_proof sync.atomic.wp_initialize' strings.wp_initialize'
 
 end link

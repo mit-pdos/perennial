@@ -1,0 +1,4 @@
+# internal/testlog: what `os.Exit` and `os.Getenv` call, `PanicOnExit0` and `Getenv` (over `Logger`),
+# and the variables they read.
+translate = ["!*", "PanicOnExit0", "panicOnExit0", "Getenv", "Logger", "logger", "Interface"]
+imports = ["!*", "sync", "sync/atomic"]

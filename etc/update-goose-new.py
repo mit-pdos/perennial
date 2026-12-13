@@ -25,6 +25,25 @@ def create_proj(name=None, repo=None, pkgs=None):
     return Proj(name, repo, pkgs)
 
 
+# The Go toolchain Perennial's translations are generated with: the standard
+# library goose translates is this toolchain's GOROOT, so another version gives
+# other output (and go1.26.0's go list does not find internal/gomodel, a
+# standard-library package only an overlay adds).
+GO_VERSION = "go1.26.11"
+
+
+def check_go_version():
+    try:
+        out = subprocess.run(["go", "env", "GOVERSION"], capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError) as e:
+        sys.exit(f"update-goose-new: cannot run go: {e}")
+    if out != GO_VERSION:
+        sys.exit(
+            f"update-goose-new: the go on PATH is {out}; Perennial's translations are generated "
+            f"with {GO_VERSION} (put it first on PATH, with GOTOOLCHAIN=local), or pass --any-go"
+        )
+
+
 # define the supported projects
 projs = [
     create_proj(repo="goose-lang/std"),
@@ -106,6 +125,18 @@ def main():
         action="store_true",
     )
     parser.add_argument(
+        "--no-skiplint",
+        help="do not run goose's skiplint (a best-effort lint of the goose configs' skip "
+        "entries, run after translating; its warnings never fail the update)",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--any-go",
+        help=f"run with whatever go is on PATH, not only {GO_VERSION} (the output then differs "
+        "wherever the standard library does)",
+        action="store_true",
+    )
+    parser.add_argument(
         "--goose-examples",
         help="also translate tests in Goose",
         action="store_true",
@@ -116,8 +147,18 @@ def main():
         action="store_true",
     )
     parser.add_argument(
+        "--proph",
+        help="translate proph, Perennial's package of prophecy variables (its own module, in proph/)",
+        action="store_true",
+    )
+    parser.add_argument(
         "--std-lib",
         help="translate (parts of) Go standard library",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--gokv",
+        help="translate gokv's grove_ffi, vendored in goose/testdata/gokv",
         action="store_true",
     )
     for proj in projs:
@@ -129,11 +170,16 @@ def main():
         )
 
     args = parser.parse_args()
+    # (--modelcheck writes nothing, and etc/land.sh runs it with the go it finds)
+    if not args.any_go and not args.dry_run and not args.modelcheck:
+        check_go_version()
 
     if args.all:
         setattr(args, "std_lib", True)
         setattr(args, "models", True)
+        setattr(args, "proph", True)
         setattr(args, "goose_examples", True)
+        setattr(args, "gokv", True)
         for proj in projs:
             proj_path = path.join(args.all, proj.name)
             proj_arg = proj.name.replace("-", "_")
@@ -188,16 +234,45 @@ def main():
             check=True,
         )
 
-    def run_goose(src_path, *pkgs, extra_args=None):
+    # skiplint (goose/cmd/skiplint): separate from the translator, which neither
+    # runs it nor depends on it; its warnings are printed at the end
+    skiplint_warnings = []
+    skiplint_bin = None
+    if not args.modelcheck and not args.no_skiplint and not args.dry_run:
+        skiplint_dir = tempfile.mkdtemp(prefix="skiplint-")
+        atexit.register(shutil.rmtree, skiplint_dir, ignore_errors=True)
+        skiplint_bin = path.join(skiplint_dir, "skiplint")
+        subprocess.run(
+            ["go", "build", "-o", skiplint_bin, "./goose/cmd/skiplint"],
+            cwd=perennial_dir,
+            check=True,
+        )
+
+    def run_skiplint(src_path, pkgs, tag_args):
+        if skiplint_bin is None:
+            return
+        cmd = [skiplint_bin, "-configdir", code_dir, "-dir", src_path] + tag_args + pkgs
+        if args.verbose:
+            print(" ".join(cmd))
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        skiplint_warnings.extend(r.stdout.splitlines())
+        if r.returncode != 0:
+            skiplint_warnings.append(
+                f"skiplint did not run on {src_path}: {' '.join(pkgs)}: {r.stderr.strip()}"
+            )
+
+    def run_goose(src_path, *pkgs, tags=None):
         if src_path is None:
             return
         if not pkgs:
             pkgs = ["."]
         else:
             pkgs = list(pkgs)
+        # goose, proofgen, modelcheck and skiplint must load a package with the same tags
+        tag_args = ["-tags", ",".join(tags)] if tags else []
 
         if args.modelcheck:
-            cmd = [modelcheck_bin, "-configdir", code_dir, "-dir", src_path] + pkgs
+            cmd = [modelcheck_bin, "-configdir", code_dir, "-dir", src_path] + tag_args + pkgs
             if args.dry_run or args.verbose:
                 print(" ".join(cmd))
             if not args.dry_run and subprocess.run(cmd).returncode != 0:
@@ -219,8 +294,10 @@ def main():
                 "-dir",
                 src_path,
             ]
+            + tag_args
             + pkgs
         )
+        run_skiplint(src_path, pkgs, tag_args)
 
         proofgen_bin = path.join(gopath, "bin", "proofgen")
 
@@ -234,6 +311,7 @@ def main():
                 "-dir",
                 src_path,
             ]
+            + tag_args
             + pkgs
         )
 
@@ -243,20 +321,38 @@ def main():
     if args.goose_examples:
         run_goose(
             path.join(goose_dir, "testdata/examples"),
+            "./cryptorand",
             "./filteredimport",
+            "./skipvars",
             "./semantics",
             "./unittest/...",
             "./channel/...",
             "./crashfs/...",
             "./netfs/...",
+            "./grovefile/...",
             "./unsafememory/...",
+            "./xpkgalias/...",
+            "./modeloverlay",
+            "./modelwhole",
         )
+
+    # goose/testdata/gokv is loaded through the examples module, which replaces
+    # github.com/mit-pdos/gokv by it
+    if args.gokv:
+        run_goose(path.join(goose_dir, "testdata/examples"), "github.com/mit-pdos/gokv/grove_ffi")
 
     if args.models:
         run_goose(goose_dir, "./model/channel")
         run_goose(goose_dir, "./model/strings")
-        run_goose(goose_dir, "./model/pool")
 
+    if args.proph:
+        run_goose(path.join(perennial_dir, "proph"))
+
+    # The standard library is translated with the build tag purego, which selects the
+    # pure-Go implementations of the crypto packages (crypto/sha1's blockGeneric, where
+    # the default build has assembly); it changes no other package. Build tags are
+    # those of a whole build: results are about programs built with -tags purego.
+    std_tags = ["purego"]
     if args.std_lib:
         run_goose(
             goose_dir,
@@ -266,7 +362,18 @@ def main():
             "cmp",
             "unsafe",
             "crypto/ed25519",
+            "crypto/fips140",
+            "crypto/internal/boring",
+            "crypto/internal/boring/sig",
+            "crypto/internal/fips140",
+            "crypto/internal/fips140/drbg",
+            "crypto/internal/fips140deps/godebug",
+            "crypto/internal/fips140only",
+            "crypto/internal/rand",
+            "crypto/internal/sysrand",
             "crypto/rand",
+            "crypto/sha1",
+            "hash",
             "errors",
             "io",
             "io/fs",
@@ -274,6 +381,7 @@ def main():
             "internal/poll",
             "internal/syscall/unix",
             "iter",
+            "maps",
             "math",
             "math/big",
             "math/rand",
@@ -283,19 +391,32 @@ def main():
             "sort",
             "slices",
             "reflect",
+            "internal/abi",
+            "internal/reflectlite",
             "strconv",
             "internal/strconv",
             "internal/stringslite",
+            "internal/bytealg",
+            "internal/byteorder",
             "strings",
+            "unicode",
+            "unicode/utf8",
             "sync",
             "sync/atomic",
             "syscall",
             "internal/synctest",
+            "internal/testlog",
             "internal/race",
+            "internal/sync",
             "time",
             "fmt",
             "log",
             "encoding/binary",
+            # added by their Go model overlays (Perennial/Code/internal/gomodel.toml,
+            # Perennial/Code/internal/reflectcore.toml)
+            "internal/gomodel",
+            "internal/reflectcore",
+            tags=std_tags,
         )
 
     for proj in projs:
@@ -306,8 +427,12 @@ def main():
     # packages whose types (only) are translated, so that the types of the
     # packages above that refer to them can be translated
     if args.std_lib:
-        run_goose(goose_dir, "internal/runtime/atomic", "internal/runtime/sys")
+        run_goose(goose_dir, "internal/runtime/atomic", "internal/runtime/sys", tags=std_tags)
     pm.wait_all()
+    if skiplint_warnings:
+        print("skiplint (best-effort; every skip reason is still reviewed):", file=sys.stderr)
+        for w in skiplint_warnings:
+            print("  " + w, file=sys.stderr)
     if modelcheck_failures:
         print("modelcheck reported code the semantics models incorrectly in:", file=sys.stderr)
         for f in modelcheck_failures:

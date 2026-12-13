@@ -62,6 +62,7 @@ var primedNames = map[string]bool{
 	"KeyField":            true,
 	"KeyExpression":       true,
 	"KeyInteger":          true,
+	"KeyLiteralValue":     true,
 	"FuncResolve":         true,
 	"MethodResolve":       true,
 	"StructFieldGet":      true,
@@ -97,6 +98,27 @@ func ToIdent(s string) string {
 		return s + "'"
 	}
 	return s
+}
+
+// TypeParamName is the Lean name of the i-th type parameter of a list,
+// declared as p: "p#tp", and a blank parameter "_#tp<i>". A Lean name with
+// "#" is no Go identifier, nor any name goose writes but a type parameter's
+// (a blank struct field's projection is "_#<i>"), so a type parameter's
+// binders, LeanIdent of this name and of TypeParamValue of it, capture
+// nothing in the declarations they scope over: not the declaration's own
+// name, a field projection, a package-level name or a framework name such as
+// Loc or GoSlice (#724, #726).
+func TypeParamName(p string, i int) string {
+	if p == "_" {
+		return "_#tp" + fmt.Sprint(i)
+	}
+	return p + "#tp"
+}
+
+// TypeParamValue is the name of the Type binder of a type parameter whose
+// go.GoType binder is named p (a TypeParamName).
+func TypeParamValue(p string) string {
+	return ToIdent(p) + "'"
 }
 
 // TermIdent is a possibly qualified identifier of a Lean term (renamed away
@@ -166,6 +188,23 @@ type BreakExpr struct{}
 // break out of it: a break outcome becomes a normal one.
 type CatchBreakExpr struct {
 	Body Expr
+}
+
+// BreakToExpr is `break Label`, ContinueToExpr is `continue Label`.
+type BreakToExpr struct {
+	Label string
+}
+
+type ContinueToExpr struct {
+	Label string
+}
+
+// CatchLabelExpr runs the body of a loop, or a switch or select statement
+// (Body), labeled Label: a `break Label` outcome becomes a break, and a
+// `continue Label` outcome a continue.
+type CatchLabelExpr struct {
+	Label string
+	Body  Expr
 }
 
 type ReturnExpr struct {
@@ -417,9 +456,12 @@ type FuncDecl struct {
 	// Method receiver name (nil if not a method)
 	RecvArg  *Binder
 	TypeArgs []TermIdent
-	Args     []Binder
-	Body     Expr
-	Comment  string
+	// the function takes the cell recover() reads as a parameter `$recover`,
+	// after the receiver
+	RecoverArg bool
+	Args       []Binder
+	Body       Expr
+	Comment    string
 }
 
 type ConstDecl struct {

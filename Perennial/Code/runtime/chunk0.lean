@@ -3,6 +3,7 @@ module
 
 public import Perennial.Code.internal.runtime.sys
 public import Perennial.Code.internal.runtime.atomic
+public import Perennial.Code.internal.gomodel
 public import Perennial.Golang.Defn
 public import Perennial.TrustedCode.runtime
 
@@ -1103,6 +1104,11 @@ noncomputable def perThreadSyscallArgs.ty [GooseExts] [GoGlobalContext] : go.GoT
 
 attribute [irreducible] perThreadSyscallArgs.ty
 
+noncomputable def kernelVersion.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"runtime.kernelVersion" [])
+
+attribute [irreducible] kernelVersion.ty
+
 noncomputable def sigset.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"runtime.sigset" [])
 
@@ -1993,1696 +1999,1692 @@ noncomputable instance «equals_unfold_struct#1768b3d4» [GooseExts] [GoGlobalCo
 @[reducible] noncomputable def «struct#1768b3d4».underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType «struct#1768b3d4».fields)
 
-axiom hchan.underlying [GooseExts] [GoGlobalContext] : go.GoType
-
 @[reducible] noncomputable def dlogger.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   dloggerFake.ty
 
-axiom TypeAssertionError.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque boundsError.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom boundsError.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque linknameIter.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom typeCacheBucket.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque workType.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom itabTableType.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque gcControllerState.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom linknameIter.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque mheap.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom typePointers.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque ptabEntry.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom finalizer.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque m.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom workType.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque _func.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom gcControllerState.underlying [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def itab.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.ITab" [])
 
-axiom mheap.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque pcHeader.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom mspan.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque srcFunc.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom specialfinalizer.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque inlinedCall.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom specialCheckFinalizer.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque unwinder.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom ptabEntry.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque traceWriter.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom iface.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque traceMap.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom eface.underlying [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def nameOff.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.NameOff" [])
 
-axiom m.underlying [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def typeOff.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.TypeOff" [])
 
-axiom _func.underlying [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def textOff.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.TextOff" [])
 
-axiom itab [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def _type.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.Type" [])
 
-axiom pcHeader.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque rtype.underlying [GooseExts] [GoGlobalContext] : go.GoType
 
-axiom moduledata.underlying [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def uncommontype.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.UncommonType" [])
 
-axiom srcFunc.underlying [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def interfacetype.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.InterfaceType" [])
 
-axiom inlinedCall.underlying [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def arraytype.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.ArrayType" [])
 
-axiom unwinder.underlying [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def chantype.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.ChanType" [])
 
-axiom traceWriter.underlying [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def slicetype.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.SliceType" [])
 
-axiom traceMap.underlying [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def functype.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.FuncType" [])
 
-axiom nameOff [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def ptrtype.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.PtrType" [])
 
-axiom typeOff [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def name.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.Name" [])
 
-axiom textOff [GooseExts] [GoGlobalContext] : go.GoType
+@[reducible] noncomputable def structtype.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"internal/abi.StructType" [])
 
-axiom _type [GooseExts] [GoGlobalContext] : go.GoType
+opaque hashSize [GooseExts] [GoGlobalContext] : val
 
-axiom rtype.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque c0 [GooseExts] [GoGlobalContext] : val
 
-axiom uncommontype [GooseExts] [GoGlobalContext] : go.GoType
+opaque c1 [GooseExts] [GoGlobalContext] : val
 
-axiom interfacetype [GooseExts] [GoGlobalContext] : go.GoType
+opaque hashRandomBytes [GooseExts] [GoGlobalContext] : val
 
-axiom arraytype [GooseExts] [GoGlobalContext] : go.GoType
+opaque userArenaChunkBytesMax [GooseExts] [GoGlobalContext] : val
 
-axiom chantype [GooseExts] [GoGlobalContext] : go.GoType
+opaque userArenaChunkBytes [GooseExts] [GoGlobalContext] : val
 
-axiom slicetype [GooseExts] [GoGlobalContext] : go.GoType
+opaque userArenaChunkPages [GooseExts] [GoGlobalContext] : val
 
-axiom functype [GooseExts] [GoGlobalContext] : go.GoType
+opaque userArenaChunkMaxAllocBytes [GooseExts] [GoGlobalContext] : val
 
-axiom ptrtype [GooseExts] [GoGlobalContext] : go.GoType
+opaque asanenabled [GooseExts] [GoGlobalContext] : val
 
-axiom name [GooseExts] [GoGlobalContext] : go.GoType
+opaque asanenabledBit [GooseExts] [GoGlobalContext] : val
 
-axiom structtype [GooseExts] [GoGlobalContext] : go.GoType
+opaque cgoCheckPointerFail [GooseExts] [GoGlobalContext] : val
 
-axiom _typePair.underlying [GooseExts] [GoGlobalContext] : go.GoType
+opaque cgoResultFail [GooseExts] [GoGlobalContext] : val
 
-axiom hashSize [GooseExts] [GoGlobalContext] : val
+opaque cgoWriteBarrierFail [GooseExts] [GoGlobalContext] : val
 
-axiom c0 [GooseExts] [GoGlobalContext] : val
+opaque maxAlign [GooseExts] [GoGlobalContext] : val
 
-axiom c1 [GooseExts] [GoGlobalContext] : val
+opaque hchanSize [GooseExts] [GoGlobalContext] : val
 
-axiom hashRandomBytes [GooseExts] [GoGlobalContext] : val
+opaque debugChan [GooseExts] [GoGlobalContext] : val
 
-axiom userArenaChunkBytesMax [GooseExts] [GoGlobalContext] : val
+opaque Compiler [GooseExts] [GoGlobalContext] : val
 
-axiom userArenaChunkBytes [GooseExts] [GoGlobalContext] : val
+opaque offsetX86HasAVX [GooseExts] [GoGlobalContext] : val
 
-axiom userArenaChunkPages [GooseExts] [GoGlobalContext] : val
+opaque offsetX86HasAVX2 [GooseExts] [GoGlobalContext] : val
 
-axiom userArenaChunkMaxAllocBytes [GooseExts] [GoGlobalContext] : val
+opaque offsetX86HasAVX512 [GooseExts] [GoGlobalContext] : val
 
-axiom asanenabled [GooseExts] [GoGlobalContext] : val
+opaque offsetX86HasERMS [GooseExts] [GoGlobalContext] : val
 
-axiom asanenabledBit [GooseExts] [GoGlobalContext] : val
+opaque offsetX86HasRDTSCP [GooseExts] [GoGlobalContext] : val
 
-axiom cgoCheckPointerFail [GooseExts] [GoGlobalContext] : val
+opaque offsetARMHasIDIVA [GooseExts] [GoGlobalContext] : val
 
-axiom cgoResultFail [GooseExts] [GoGlobalContext] : val
+opaque offsetMIPS64XHasMSA [GooseExts] [GoGlobalContext] : val
 
-axiom cgoWriteBarrierFail [GooseExts] [GoGlobalContext] : val
+opaque offsetLOONG64HasLSX [GooseExts] [GoGlobalContext] : val
 
-axiom maxAlign [GooseExts] [GoGlobalContext] : val
+opaque offsetLOONG64HasLASX [GooseExts] [GoGlobalContext] : val
 
-axiom hchanSize [GooseExts] [GoGlobalContext] : val
+opaque avxSupported [GooseExts] [GoGlobalContext] : val
 
-axiom debugChan [GooseExts] [GoGlobalContext] : val
+opaque repmovsPreferred [GooseExts] [GoGlobalContext] : val
 
-axiom Compiler [GooseExts] [GoGlobalContext] : val
+opaque maxCPUProfStack [GooseExts] [GoGlobalContext] : val
 
-axiom offsetX86HasAVX [GooseExts] [GoGlobalContext] : val
+opaque profBufWordCount [GooseExts] [GoGlobalContext] : val
 
-axiom offsetX86HasAVX2 [GooseExts] [GoGlobalContext] : val
+opaque profBufTagCount [GooseExts] [GoGlobalContext] : val
 
-axiom offsetX86HasAVX512 [GooseExts] [GoGlobalContext] : val
+opaque canCreateFile [GooseExts] [GoGlobalContext] : val
 
-axiom offsetX86HasERMS [GooseExts] [GoGlobalContext] : val
+opaque debugCallSystemStack [GooseExts] [GoGlobalContext] : val
 
-axiom offsetX86HasRDTSCP [GooseExts] [GoGlobalContext] : val
+opaque debugCallUnknownFunc [GooseExts] [GoGlobalContext] : val
 
-axiom offsetARMHasIDIVA [GooseExts] [GoGlobalContext] : val
+opaque debugCallRuntime [GooseExts] [GoGlobalContext] : val
 
-axiom offsetMIPS64XHasMSA [GooseExts] [GoGlobalContext] : val
+opaque debugCallUnsafePoint [GooseExts] [GoGlobalContext] : val
 
-axiom offsetLOONG64HasLSX [GooseExts] [GoGlobalContext] : val
+opaque debugLogBytes [GooseExts] [GoGlobalContext] : val
 
-axiom offsetLOONG64HasLASX [GooseExts] [GoGlobalContext] : val
+opaque debugLogStringLimit [GooseExts] [GoGlobalContext] : val
 
-axiom avxSupported [GooseExts] [GoGlobalContext] : val
+opaque debugLogUnknown [GooseExts] [GoGlobalContext] : val
 
-axiom repmovsPreferred [GooseExts] [GoGlobalContext] : val
+opaque debugLogBoolTrue [GooseExts] [GoGlobalContext] : val
 
-axiom maxCPUProfStack [GooseExts] [GoGlobalContext] : val
+opaque debugLogBoolFalse [GooseExts] [GoGlobalContext] : val
 
-axiom profBufWordCount [GooseExts] [GoGlobalContext] : val
+opaque debugLogInt [GooseExts] [GoGlobalContext] : val
 
-axiom profBufTagCount [GooseExts] [GoGlobalContext] : val
+opaque debugLogUint [GooseExts] [GoGlobalContext] : val
 
-axiom canCreateFile [GooseExts] [GoGlobalContext] : val
+opaque debugLogHex [GooseExts] [GoGlobalContext] : val
 
-axiom debugCallSystemStack [GooseExts] [GoGlobalContext] : val
+opaque debugLogPtr [GooseExts] [GoGlobalContext] : val
 
-axiom debugCallUnknownFunc [GooseExts] [GoGlobalContext] : val
+opaque debugLogString [GooseExts] [GoGlobalContext] : val
 
-axiom debugCallRuntime [GooseExts] [GoGlobalContext] : val
+opaque debugLogConstString [GooseExts] [GoGlobalContext] : val
 
-axiom debugCallUnsafePoint [GooseExts] [GoGlobalContext] : val
+opaque debugLogHexdump [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogBytes [GooseExts] [GoGlobalContext] : val
+opaque debugLogOverflow [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogStringLimit [GooseExts] [GoGlobalContext] : val
+opaque debugLogPC [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogUnknown [GooseExts] [GoGlobalContext] : val
+opaque debugLogTraceback [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogBoolTrue [GooseExts] [GoGlobalContext] : val
+opaque debugLogHeaderSize [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogBoolFalse [GooseExts] [GoGlobalContext] : val
+opaque debugLogSyncSize [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogInt [GooseExts] [GoGlobalContext] : val
+opaque dlogEnabled [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogUint [GooseExts] [GoGlobalContext] : val
+opaque _EINTR [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogHex [GooseExts] [GoGlobalContext] : val
+opaque _EAGAIN [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogPtr [GooseExts] [GoGlobalContext] : val
+opaque _ENOMEM [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogString [GooseExts] [GoGlobalContext] : val
+opaque _ENOSYS [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogConstString [GooseExts] [GoGlobalContext] : val
+opaque _PROT_NONE [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogHexdump [GooseExts] [GoGlobalContext] : val
+opaque _PROT_READ [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogOverflow [GooseExts] [GoGlobalContext] : val
+opaque _PROT_WRITE [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogPC [GooseExts] [GoGlobalContext] : val
+opaque _PROT_EXEC [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogTraceback [GooseExts] [GoGlobalContext] : val
+opaque _MAP_ANON [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogHeaderSize [GooseExts] [GoGlobalContext] : val
+opaque _MAP_PRIVATE [GooseExts] [GoGlobalContext] : val
 
-axiom debugLogSyncSize [GooseExts] [GoGlobalContext] : val
+opaque _MAP_FIXED [GooseExts] [GoGlobalContext] : val
 
-axiom dlogEnabled [GooseExts] [GoGlobalContext] : val
+opaque _MADV_DONTNEED [GooseExts] [GoGlobalContext] : val
 
-axiom _EINTR [GooseExts] [GoGlobalContext] : val
+opaque _MADV_FREE [GooseExts] [GoGlobalContext] : val
 
-axiom _EAGAIN [GooseExts] [GoGlobalContext] : val
+opaque _MADV_HUGEPAGE [GooseExts] [GoGlobalContext] : val
 
-axiom _ENOMEM [GooseExts] [GoGlobalContext] : val
+opaque _MADV_NOHUGEPAGE [GooseExts] [GoGlobalContext] : val
 
-axiom _ENOSYS [GooseExts] [GoGlobalContext] : val
+opaque _MADV_COLLAPSE [GooseExts] [GoGlobalContext] : val
 
-axiom _PROT_NONE [GooseExts] [GoGlobalContext] : val
+opaque _SA_RESTART [GooseExts] [GoGlobalContext] : val
 
-axiom _PROT_READ [GooseExts] [GoGlobalContext] : val
+opaque _SA_ONSTACK [GooseExts] [GoGlobalContext] : val
 
-axiom _PROT_WRITE [GooseExts] [GoGlobalContext] : val
+opaque _SA_RESTORER [GooseExts] [GoGlobalContext] : val
 
-axiom _PROT_EXEC [GooseExts] [GoGlobalContext] : val
+opaque _SA_SIGINFO [GooseExts] [GoGlobalContext] : val
 
-axiom _MAP_ANON [GooseExts] [GoGlobalContext] : val
+opaque _SI_KERNEL [GooseExts] [GoGlobalContext] : val
 
-axiom _MAP_PRIVATE [GooseExts] [GoGlobalContext] : val
+opaque _SI_TIMER [GooseExts] [GoGlobalContext] : val
 
-axiom _MAP_FIXED [GooseExts] [GoGlobalContext] : val
+opaque _SIGHUP [GooseExts] [GoGlobalContext] : val
 
-axiom _MADV_DONTNEED [GooseExts] [GoGlobalContext] : val
+opaque _SIGINT [GooseExts] [GoGlobalContext] : val
 
-axiom _MADV_FREE [GooseExts] [GoGlobalContext] : val
+opaque _SIGQUIT [GooseExts] [GoGlobalContext] : val
 
-axiom _MADV_HUGEPAGE [GooseExts] [GoGlobalContext] : val
+opaque _SIGILL [GooseExts] [GoGlobalContext] : val
 
-axiom _MADV_NOHUGEPAGE [GooseExts] [GoGlobalContext] : val
+opaque _SIGTRAP [GooseExts] [GoGlobalContext] : val
 
-axiom _MADV_COLLAPSE [GooseExts] [GoGlobalContext] : val
+opaque _SIGABRT [GooseExts] [GoGlobalContext] : val
 
-axiom _SA_RESTART [GooseExts] [GoGlobalContext] : val
+opaque _SIGBUS [GooseExts] [GoGlobalContext] : val
 
-axiom _SA_ONSTACK [GooseExts] [GoGlobalContext] : val
+opaque _SIGFPE [GooseExts] [GoGlobalContext] : val
 
-axiom _SA_RESTORER [GooseExts] [GoGlobalContext] : val
+opaque _SIGKILL [GooseExts] [GoGlobalContext] : val
 
-axiom _SA_SIGINFO [GooseExts] [GoGlobalContext] : val
+opaque _SIGUSR1 [GooseExts] [GoGlobalContext] : val
 
-axiom _SI_KERNEL [GooseExts] [GoGlobalContext] : val
+opaque _SIGSEGV [GooseExts] [GoGlobalContext] : val
 
-axiom _SI_TIMER [GooseExts] [GoGlobalContext] : val
+opaque _SIGUSR2 [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGHUP [GooseExts] [GoGlobalContext] : val
+opaque _SIGPIPE [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGINT [GooseExts] [GoGlobalContext] : val
+opaque _SIGALRM [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGQUIT [GooseExts] [GoGlobalContext] : val
+opaque _SIGSTKFLT [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGILL [GooseExts] [GoGlobalContext] : val
+opaque _SIGCHLD [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGTRAP [GooseExts] [GoGlobalContext] : val
+opaque _SIGCONT [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGABRT [GooseExts] [GoGlobalContext] : val
+opaque _SIGSTOP [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGBUS [GooseExts] [GoGlobalContext] : val
+opaque _SIGTSTP [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGFPE [GooseExts] [GoGlobalContext] : val
+opaque _SIGTTIN [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGKILL [GooseExts] [GoGlobalContext] : val
+opaque _SIGTTOU [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGUSR1 [GooseExts] [GoGlobalContext] : val
+opaque _SIGURG [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGSEGV [GooseExts] [GoGlobalContext] : val
+opaque _SIGXCPU [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGUSR2 [GooseExts] [GoGlobalContext] : val
+opaque _SIGXFSZ [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGPIPE [GooseExts] [GoGlobalContext] : val
+opaque _SIGVTALRM [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGALRM [GooseExts] [GoGlobalContext] : val
+opaque _SIGPROF [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGSTKFLT [GooseExts] [GoGlobalContext] : val
+opaque _SIGWINCH [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGCHLD [GooseExts] [GoGlobalContext] : val
+opaque _SIGIO [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGCONT [GooseExts] [GoGlobalContext] : val
+opaque _SIGPWR [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGSTOP [GooseExts] [GoGlobalContext] : val
+opaque _SIGSYS [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGTSTP [GooseExts] [GoGlobalContext] : val
+opaque _SIGRTMIN [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGTTIN [GooseExts] [GoGlobalContext] : val
+opaque _FPE_INTDIV [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGTTOU [GooseExts] [GoGlobalContext] : val
+opaque _FPE_INTOVF [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGURG [GooseExts] [GoGlobalContext] : val
+opaque _FPE_FLTDIV [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGXCPU [GooseExts] [GoGlobalContext] : val
+opaque _FPE_FLTOVF [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGXFSZ [GooseExts] [GoGlobalContext] : val
+opaque _FPE_FLTUND [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGVTALRM [GooseExts] [GoGlobalContext] : val
+opaque _FPE_FLTRES [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGPROF [GooseExts] [GoGlobalContext] : val
+opaque _FPE_FLTINV [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGWINCH [GooseExts] [GoGlobalContext] : val
+opaque _FPE_FLTSUB [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGIO [GooseExts] [GoGlobalContext] : val
+opaque _BUS_ADRALN [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGPWR [GooseExts] [GoGlobalContext] : val
+opaque _BUS_ADRERR [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGSYS [GooseExts] [GoGlobalContext] : val
+opaque _BUS_OBJERR [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGRTMIN [GooseExts] [GoGlobalContext] : val
+opaque _SEGV_MAPERR [GooseExts] [GoGlobalContext] : val
 
-axiom _FPE_INTDIV [GooseExts] [GoGlobalContext] : val
+opaque _SEGV_ACCERR [GooseExts] [GoGlobalContext] : val
 
-axiom _FPE_INTOVF [GooseExts] [GoGlobalContext] : val
+opaque _ITIMER_REAL [GooseExts] [GoGlobalContext] : val
 
-axiom _FPE_FLTDIV [GooseExts] [GoGlobalContext] : val
+opaque _ITIMER_VIRTUAL [GooseExts] [GoGlobalContext] : val
 
-axiom _FPE_FLTOVF [GooseExts] [GoGlobalContext] : val
+opaque _ITIMER_PROF [GooseExts] [GoGlobalContext] : val
 
-axiom _FPE_FLTUND [GooseExts] [GoGlobalContext] : val
+opaque _CLOCK_THREAD_CPUTIME_ID [GooseExts] [GoGlobalContext] : val
 
-axiom _FPE_FLTRES [GooseExts] [GoGlobalContext] : val
+opaque _SIGEV_THREAD_ID [GooseExts] [GoGlobalContext] : val
 
-axiom _FPE_FLTINV [GooseExts] [GoGlobalContext] : val
+opaque _AF_UNIX [GooseExts] [GoGlobalContext] : val
 
-axiom _FPE_FLTSUB [GooseExts] [GoGlobalContext] : val
+opaque _SOCK_DGRAM [GooseExts] [GoGlobalContext] : val
 
-axiom _BUS_ADRALN [GooseExts] [GoGlobalContext] : val
+opaque _O_RDONLY [GooseExts] [GoGlobalContext] : val
 
-axiom _BUS_ADRERR [GooseExts] [GoGlobalContext] : val
+opaque _O_WRONLY [GooseExts] [GoGlobalContext] : val
 
-axiom _BUS_OBJERR [GooseExts] [GoGlobalContext] : val
+opaque _O_CREAT [GooseExts] [GoGlobalContext] : val
 
-axiom _SEGV_MAPERR [GooseExts] [GoGlobalContext] : val
+opaque _O_TRUNC [GooseExts] [GoGlobalContext] : val
 
-axiom _SEGV_ACCERR [GooseExts] [GoGlobalContext] : val
+opaque _O_NONBLOCK [GooseExts] [GoGlobalContext] : val
 
-axiom _ITIMER_REAL [GooseExts] [GoGlobalContext] : val
+opaque _O_CLOEXEC [GooseExts] [GoGlobalContext] : val
 
-axiom _ITIMER_VIRTUAL [GooseExts] [GoGlobalContext] : val
+opaque GOOS [GooseExts] [GoGlobalContext] : val
 
-axiom _ITIMER_PROF [GooseExts] [GoGlobalContext] : val
+opaque GOARCH [GooseExts] [GoGlobalContext] : val
 
-axiom _CLOCK_THREAD_CPUTIME_ID [GooseExts] [GoGlobalContext] : val
+opaque fastlogNumBits [GooseExts] [GoGlobalContext] : val
 
-axiom _SIGEV_THREAD_ID [GooseExts] [GoGlobalContext] : val
+opaque float64Mask [GooseExts] [GoGlobalContext] : val
 
-axiom _AF_UNIX [GooseExts] [GoGlobalContext] : val
+opaque float64Shift [GooseExts] [GoGlobalContext] : val
 
-axiom _SOCK_DGRAM [GooseExts] [GoGlobalContext] : val
+opaque float64Bias [GooseExts] [GoGlobalContext] : val
 
-axiom _O_RDONLY [GooseExts] [GoGlobalContext] : val
+opaque m5 [GooseExts] [GoGlobalContext] : val
 
-axiom _O_WRONLY [GooseExts] [GoGlobalContext] : val
+opaque fieldKindEol [GooseExts] [GoGlobalContext] : val
 
-axiom _O_CREAT [GooseExts] [GoGlobalContext] : val
+opaque fieldKindPtr [GooseExts] [GoGlobalContext] : val
 
-axiom _O_TRUNC [GooseExts] [GoGlobalContext] : val
+opaque fieldKindIface [GooseExts] [GoGlobalContext] : val
 
-axiom _O_NONBLOCK [GooseExts] [GoGlobalContext] : val
+opaque fieldKindEface [GooseExts] [GoGlobalContext] : val
 
-axiom _O_CLOEXEC [GooseExts] [GoGlobalContext] : val
+opaque tagEOF [GooseExts] [GoGlobalContext] : val
 
-axiom GOOS [GooseExts] [GoGlobalContext] : val
+opaque tagObject [GooseExts] [GoGlobalContext] : val
 
-axiom GOARCH [GooseExts] [GoGlobalContext] : val
+opaque tagOtherRoot [GooseExts] [GoGlobalContext] : val
 
-axiom fastlogNumBits [GooseExts] [GoGlobalContext] : val
+opaque tagType [GooseExts] [GoGlobalContext] : val
 
-axiom float64Mask [GooseExts] [GoGlobalContext] : val
+opaque tagGoroutine [GooseExts] [GoGlobalContext] : val
 
-axiom float64Shift [GooseExts] [GoGlobalContext] : val
+opaque tagStackFrame [GooseExts] [GoGlobalContext] : val
 
-axiom float64Bias [GooseExts] [GoGlobalContext] : val
+opaque tagParams [GooseExts] [GoGlobalContext] : val
 
-axiom m5 [GooseExts] [GoGlobalContext] : val
+opaque tagFinalizer [GooseExts] [GoGlobalContext] : val
 
-axiom fieldKindEol [GooseExts] [GoGlobalContext] : val
+opaque tagItab [GooseExts] [GoGlobalContext] : val
 
-axiom fieldKindPtr [GooseExts] [GoGlobalContext] : val
+opaque tagOSThread [GooseExts] [GoGlobalContext] : val
 
-axiom fieldKindIface [GooseExts] [GoGlobalContext] : val
+opaque tagMemStats [GooseExts] [GoGlobalContext] : val
 
-axiom fieldKindEface [GooseExts] [GoGlobalContext] : val
+opaque tagQueuedFinalizer [GooseExts] [GoGlobalContext] : val
 
-axiom tagEOF [GooseExts] [GoGlobalContext] : val
+opaque tagData [GooseExts] [GoGlobalContext] : val
 
-axiom tagObject [GooseExts] [GoGlobalContext] : val
+opaque tagBSS [GooseExts] [GoGlobalContext] : val
 
-axiom tagOtherRoot [GooseExts] [GoGlobalContext] : val
+opaque tagDefer [GooseExts] [GoGlobalContext] : val
 
-axiom tagType [GooseExts] [GoGlobalContext] : val
+opaque tagPanic [GooseExts] [GoGlobalContext] : val
 
-axiom tagGoroutine [GooseExts] [GoGlobalContext] : val
+opaque tagMemProf [GooseExts] [GoGlobalContext] : val
 
-axiom tagStackFrame [GooseExts] [GoGlobalContext] : val
+opaque tagAllocSample [GooseExts] [GoGlobalContext] : val
 
-axiom tagParams [GooseExts] [GoGlobalContext] : val
+opaque bufSize [GooseExts] [GoGlobalContext] : val
 
-axiom tagFinalizer [GooseExts] [GoGlobalContext] : val
+opaque typeCacheBuckets [GooseExts] [GoGlobalContext] : val
 
-axiom tagItab [GooseExts] [GoGlobalContext] : val
+opaque typeCacheAssoc [GooseExts] [GoGlobalContext] : val
 
-axiom tagOSThread [GooseExts] [GoGlobalContext] : val
+opaque timeHistMinBucketBits [GooseExts] [GoGlobalContext] : val
 
-axiom tagMemStats [GooseExts] [GoGlobalContext] : val
+opaque timeHistMaxBucketBits [GooseExts] [GoGlobalContext] : val
 
-axiom tagQueuedFinalizer [GooseExts] [GoGlobalContext] : val
+opaque timeHistSubBucketBits [GooseExts] [GoGlobalContext] : val
 
-axiom tagData [GooseExts] [GoGlobalContext] : val
+opaque timeHistNumSubBuckets [GooseExts] [GoGlobalContext] : val
 
-axiom tagBSS [GooseExts] [GoGlobalContext] : val
+opaque timeHistNumBuckets [GooseExts] [GoGlobalContext] : val
 
-axiom tagDefer [GooseExts] [GoGlobalContext] : val
+opaque timeHistTotalBuckets [GooseExts] [GoGlobalContext] : val
 
-axiom tagPanic [GooseExts] [GoGlobalContext] : val
+opaque fInf [GooseExts] [GoGlobalContext] : val
 
-axiom tagMemProf [GooseExts] [GoGlobalContext] : val
+opaque fNegInf [GooseExts] [GoGlobalContext] : val
 
-axiom tagAllocSample [GooseExts] [GoGlobalContext] : val
+opaque itabInitSize [GooseExts] [GoGlobalContext] : val
 
-axiom bufSize [GooseExts] [GoGlobalContext] : val
+opaque active_spin [GooseExts] [GoGlobalContext] : val
 
-axiom typeCacheBuckets [GooseExts] [GoGlobalContext] : val
+opaque active_spin_cnt [GooseExts] [GoGlobalContext] : val
 
-axiom typeCacheAssoc [GooseExts] [GoGlobalContext] : val
+opaque mutexLocked [GooseExts] [GoGlobalContext] : val
 
-axiom timeHistMinBucketBits [GooseExts] [GoGlobalContext] : val
+opaque mutexSleeping [GooseExts] [GoGlobalContext] : val
 
-axiom timeHistMaxBucketBits [GooseExts] [GoGlobalContext] : val
+opaque mutexSpinning [GooseExts] [GoGlobalContext] : val
 
-axiom timeHistSubBucketBits [GooseExts] [GoGlobalContext] : val
+opaque mutexStackLocked [GooseExts] [GoGlobalContext] : val
 
-axiom timeHistNumSubBuckets [GooseExts] [GoGlobalContext] : val
+opaque mutexMMask [GooseExts] [GoGlobalContext] : val
 
-axiom timeHistNumBuckets [GooseExts] [GoGlobalContext] : val
+opaque mutexMOffset [GooseExts] [GoGlobalContext] : val
 
-axiom timeHistTotalBuckets [GooseExts] [GoGlobalContext] : val
+opaque mutexActiveSpinCount [GooseExts] [GoGlobalContext] : val
 
-axiom fInf [GooseExts] [GoGlobalContext] : val
+opaque mutexActiveSpinSize [GooseExts] [GoGlobalContext] : val
 
-axiom fNegInf [GooseExts] [GoGlobalContext] : val
+opaque mutexPassiveSpinCount [GooseExts] [GoGlobalContext] : val
 
-axiom itabInitSize [GooseExts] [GoGlobalContext] : val
+opaque mutexTailWakePeriod [GooseExts] [GoGlobalContext] : val
 
-axiom active_spin [GooseExts] [GoGlobalContext] : val
+opaque lockRankUnknown [GooseExts] [GoGlobalContext] : val
 
-axiom active_spin_cnt [GooseExts] [GoGlobalContext] : val
+opaque lockRankSysmon [GooseExts] [GoGlobalContext] : val
 
-axiom mutexLocked [GooseExts] [GoGlobalContext] : val
+opaque lockRankScavenge [GooseExts] [GoGlobalContext] : val
 
-axiom mutexSleeping [GooseExts] [GoGlobalContext] : val
+opaque lockRankForcegc [GooseExts] [GoGlobalContext] : val
 
-axiom mutexSpinning [GooseExts] [GoGlobalContext] : val
+opaque lockRankComputeMaxProcs [GooseExts] [GoGlobalContext] : val
 
-axiom mutexStackLocked [GooseExts] [GoGlobalContext] : val
+opaque lockRankUpdateMaxProcsG [GooseExts] [GoGlobalContext] : val
 
-axiom mutexMMask [GooseExts] [GoGlobalContext] : val
+opaque lockRankDefer [GooseExts] [GoGlobalContext] : val
 
-axiom mutexMOffset [GooseExts] [GoGlobalContext] : val
+opaque lockRankSweepWaiters [GooseExts] [GoGlobalContext] : val
 
-axiom mutexActiveSpinCount [GooseExts] [GoGlobalContext] : val
+opaque lockRankAssistQueue [GooseExts] [GoGlobalContext] : val
 
-axiom mutexActiveSpinSize [GooseExts] [GoGlobalContext] : val
+opaque lockRankStrongFromWeakQueue [GooseExts] [GoGlobalContext] : val
 
-axiom mutexPassiveSpinCount [GooseExts] [GoGlobalContext] : val
+opaque lockRankCleanupQueue [GooseExts] [GoGlobalContext] : val
 
-axiom mutexTailWakePeriod [GooseExts] [GoGlobalContext] : val
+opaque lockRankSweep [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankUnknown [GooseExts] [GoGlobalContext] : val
+opaque lockRankTestR [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankSysmon [GooseExts] [GoGlobalContext] : val
+opaque lockRankTestW [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankScavenge [GooseExts] [GoGlobalContext] : val
+opaque lockRankVgetrandom [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankForcegc [GooseExts] [GoGlobalContext] : val
+opaque lockRankTimerSend [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankComputeMaxProcs [GooseExts] [GoGlobalContext] : val
+opaque lockRankAllocmW [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankUpdateMaxProcsG [GooseExts] [GoGlobalContext] : val
+opaque lockRankExecW [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankDefer [GooseExts] [GoGlobalContext] : val
+opaque lockRankCpuprof [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankSweepWaiters [GooseExts] [GoGlobalContext] : val
+opaque lockRankPollCache [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankAssistQueue [GooseExts] [GoGlobalContext] : val
+opaque lockRankPollDesc [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankStrongFromWeakQueue [GooseExts] [GoGlobalContext] : val
+opaque lockRankWakeableSleep [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankCleanupQueue [GooseExts] [GoGlobalContext] : val
+opaque lockRankHchan [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankSweep [GooseExts] [GoGlobalContext] : val
+opaque lockRankAllocmR [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankTestR [GooseExts] [GoGlobalContext] : val
+opaque lockRankExecR [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankTestW [GooseExts] [GoGlobalContext] : val
+opaque lockRankSched [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankVgetrandom [GooseExts] [GoGlobalContext] : val
+opaque lockRankAllg [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankTimerSend [GooseExts] [GoGlobalContext] : val
+opaque lockRankAllp [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankAllocmW [GooseExts] [GoGlobalContext] : val
+opaque lockRankNotifyList [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankExecW [GooseExts] [GoGlobalContext] : val
+opaque lockRankSudog [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankCpuprof [GooseExts] [GoGlobalContext] : val
+opaque lockRankTimers [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankPollCache [GooseExts] [GoGlobalContext] : val
+opaque lockRankTimer [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankPollDesc [GooseExts] [GoGlobalContext] : val
+opaque lockRankNetpollInit [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankWakeableSleep [GooseExts] [GoGlobalContext] : val
+opaque lockRankRoot [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankHchan [GooseExts] [GoGlobalContext] : val
+opaque lockRankItab [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankAllocmR [GooseExts] [GoGlobalContext] : val
+opaque lockRankReflectOffs [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankExecR [GooseExts] [GoGlobalContext] : val
+opaque lockRankSynctest [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankSched [GooseExts] [GoGlobalContext] : val
+opaque lockRankUserArenaState [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankAllg [GooseExts] [GoGlobalContext] : val
+opaque lockRankTraceBuf [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankAllp [GooseExts] [GoGlobalContext] : val
+opaque lockRankTraceStrings [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankNotifyList [GooseExts] [GoGlobalContext] : val
+opaque lockRankFin [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankSudog [GooseExts] [GoGlobalContext] : val
+opaque lockRankSpanSetSpine [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankTimers [GooseExts] [GoGlobalContext] : val
+opaque lockRankMspanSpecial [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankTimer [GooseExts] [GoGlobalContext] : val
+opaque lockRankTraceTypeTab [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankNetpollInit [GooseExts] [GoGlobalContext] : val
+opaque lockRankGcBitsArenas [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankRoot [GooseExts] [GoGlobalContext] : val
+opaque lockRankProfInsert [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankItab [GooseExts] [GoGlobalContext] : val
+opaque lockRankProfBlock [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankReflectOffs [GooseExts] [GoGlobalContext] : val
+opaque lockRankProfMemActive [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankSynctest [GooseExts] [GoGlobalContext] : val
+opaque lockRankProfMemFuture [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankUserArenaState [GooseExts] [GoGlobalContext] : val
+opaque lockRankGscan [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankTraceBuf [GooseExts] [GoGlobalContext] : val
+opaque lockRankStackpool [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankTraceStrings [GooseExts] [GoGlobalContext] : val
+opaque lockRankStackLarge [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankFin [GooseExts] [GoGlobalContext] : val
+opaque lockRankHchanLeaf [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankSpanSetSpine [GooseExts] [GoGlobalContext] : val
+opaque lockRankWbufSpans [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankMspanSpecial [GooseExts] [GoGlobalContext] : val
+opaque lockRankXRegAlloc [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankTraceTypeTab [GooseExts] [GoGlobalContext] : val
+opaque lockRankSpanSPMCs [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankGcBitsArenas [GooseExts] [GoGlobalContext] : val
+opaque lockRankMheap [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankProfInsert [GooseExts] [GoGlobalContext] : val
+opaque lockRankMheapSpecial [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankProfBlock [GooseExts] [GoGlobalContext] : val
+opaque lockRankGlobalAlloc [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankProfMemActive [GooseExts] [GoGlobalContext] : val
+opaque lockRankTrace [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankProfMemFuture [GooseExts] [GoGlobalContext] : val
+opaque lockRankTraceStackTab [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankGscan [GooseExts] [GoGlobalContext] : val
+opaque lockRankPanic [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankStackpool [GooseExts] [GoGlobalContext] : val
+opaque lockRankDeadlock [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankStackLarge [GooseExts] [GoGlobalContext] : val
+opaque lockRankRaceFini [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankHchanLeaf [GooseExts] [GoGlobalContext] : val
+opaque lockRankAllocmRInternal [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankWbufSpans [GooseExts] [GoGlobalContext] : val
+opaque lockRankExecRInternal [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankXRegAlloc [GooseExts] [GoGlobalContext] : val
+opaque lockRankTestRInternal [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankSpanSPMCs [GooseExts] [GoGlobalContext] : val
+opaque lockRankLeafRank [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankMheap [GooseExts] [GoGlobalContext] : val
+opaque staticLockRanking [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankMheapSpecial [GooseExts] [GoGlobalContext] : val
+opaque maxTinySize [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankGlobalAlloc [GooseExts] [GoGlobalContext] : val
+opaque tinySizeClass [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankTrace [GooseExts] [GoGlobalContext] : val
+opaque maxSmallSize [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankTraceStackTab [GooseExts] [GoGlobalContext] : val
+opaque pageSize [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankPanic [GooseExts] [GoGlobalContext] : val
+opaque pageMask [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankDeadlock [GooseExts] [GoGlobalContext] : val
+opaque _PageSize [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankRaceFini [GooseExts] [GoGlobalContext] : val
+opaque minSizeForMallocHeader [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankAllocmRInternal [GooseExts] [GoGlobalContext] : val
+opaque mallocHeaderSize [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankExecRInternal [GooseExts] [GoGlobalContext] : val
+opaque _64bit [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankTestRInternal [GooseExts] [GoGlobalContext] : val
+opaque _TinySize [GooseExts] [GoGlobalContext] : val
 
-axiom lockRankLeafRank [GooseExts] [GoGlobalContext] : val
+opaque _TinySizeClass [GooseExts] [GoGlobalContext] : val
 
-axiom staticLockRanking [GooseExts] [GoGlobalContext] : val
+opaque _FixAllocChunk [GooseExts] [GoGlobalContext] : val
 
-axiom maxTinySize [GooseExts] [GoGlobalContext] : val
+opaque _StackCacheSize [GooseExts] [GoGlobalContext] : val
 
-axiom tinySizeClass [GooseExts] [GoGlobalContext] : val
+opaque _NumStackOrders [GooseExts] [GoGlobalContext] : val
 
-axiom maxSmallSize [GooseExts] [GoGlobalContext] : val
+opaque heapAddrBits [GooseExts] [GoGlobalContext] : val
 
-axiom pageSize [GooseExts] [GoGlobalContext] : val
+opaque maxAlloc [GooseExts] [GoGlobalContext] : val
 
-axiom pageMask [GooseExts] [GoGlobalContext] : val
+opaque heapArenaBytes [GooseExts] [GoGlobalContext] : val
 
-axiom _PageSize [GooseExts] [GoGlobalContext] : val
+opaque heapArenaWords [GooseExts] [GoGlobalContext] : val
 
-axiom minSizeForMallocHeader [GooseExts] [GoGlobalContext] : val
+opaque logHeapArenaBytes [GooseExts] [GoGlobalContext] : val
 
-axiom mallocHeaderSize [GooseExts] [GoGlobalContext] : val
+opaque heapArenaBitmapWords [GooseExts] [GoGlobalContext] : val
 
-axiom _64bit [GooseExts] [GoGlobalContext] : val
+opaque pagesPerArena [GooseExts] [GoGlobalContext] : val
 
-axiom _TinySize [GooseExts] [GoGlobalContext] : val
+opaque arenaL1Bits [GooseExts] [GoGlobalContext] : val
 
-axiom _TinySizeClass [GooseExts] [GoGlobalContext] : val
+opaque arenaL2Bits [GooseExts] [GoGlobalContext] : val
 
-axiom _FixAllocChunk [GooseExts] [GoGlobalContext] : val
+opaque arenaL1Shift [GooseExts] [GoGlobalContext] : val
 
-axiom _StackCacheSize [GooseExts] [GoGlobalContext] : val
+opaque arenaBits [GooseExts] [GoGlobalContext] : val
 
-axiom _NumStackOrders [GooseExts] [GoGlobalContext] : val
+opaque arenaBaseOffset [GooseExts] [GoGlobalContext] : val
 
-axiom heapAddrBits [GooseExts] [GoGlobalContext] : val
+opaque arenaBaseOffsetUintptr [GooseExts] [GoGlobalContext] : val
 
-axiom maxAlloc [GooseExts] [GoGlobalContext] : val
+opaque _MaxGcproc [GooseExts] [GoGlobalContext] : val
 
-axiom heapArenaBytes [GooseExts] [GoGlobalContext] : val
+opaque minLegalPointer [GooseExts] [GoGlobalContext] : val
 
-axiom heapArenaWords [GooseExts] [GoGlobalContext] : val
+opaque minHeapForMetadataHugePages [GooseExts] [GoGlobalContext] : val
 
-axiom logHeapArenaBytes [GooseExts] [GoGlobalContext] : val
+opaque randomizeHeapBase [GooseExts] [GoGlobalContext] : val
 
-axiom heapArenaBitmapWords [GooseExts] [GoGlobalContext] : val
+opaque randHeapBasePrefixMask [GooseExts] [GoGlobalContext] : val
 
-axiom pagesPerArena [GooseExts] [GoGlobalContext] : val
+opaque doubleCheckMalloc [GooseExts] [GoGlobalContext] : val
 
-axiom arenaL1Bits [GooseExts] [GoGlobalContext] : val
+opaque sizeSpecializedMallocEnabled [GooseExts] [GoGlobalContext] : val
 
-axiom arenaL2Bits [GooseExts] [GoGlobalContext] : val
+opaque runtimeFreegcEnabled [GooseExts] [GoGlobalContext] : val
 
-axiom arenaL1Shift [GooseExts] [GoGlobalContext] : val
+opaque doubleCheckReusable [GooseExts] [GoGlobalContext] : val
 
-axiom arenaBits [GooseExts] [GoGlobalContext] : val
+opaque debugReusableLog [GooseExts] [GoGlobalContext] : val
 
-axiom arenaBaseOffset [GooseExts] [GoGlobalContext] : val
+opaque persistentChunkSize [GooseExts] [GoGlobalContext] : val
 
-axiom arenaBaseOffsetUintptr [GooseExts] [GoGlobalContext] : val
+opaque elemsize_ [GooseExts] [GoGlobalContext] : val
 
-axiom _MaxGcproc [GooseExts] [GoGlobalContext] : val
+opaque sizeclass_ [GooseExts] [GoGlobalContext] : val
 
-axiom minLegalPointer [GooseExts] [GoGlobalContext] : val
+opaque noscanint_ [GooseExts] [GoGlobalContext] : val
 
-axiom minHeapForMetadataHugePages [GooseExts] [GoGlobalContext] : val
+opaque size_ [GooseExts] [GoGlobalContext] : val
 
-axiom randomizeHeapBase [GooseExts] [GoGlobalContext] : val
+opaque isTiny_ [GooseExts] [GoGlobalContext] : val
 
-axiom randHeapBasePrefixMask [GooseExts] [GoGlobalContext] : val
+opaque loadFactorNum [GooseExts] [GoGlobalContext] : val
 
-axiom doubleCheckMalloc [GooseExts] [GoGlobalContext] : val
+opaque loadFactorDen [GooseExts] [GoGlobalContext] : val
 
-axiom sizeSpecializedMallocEnabled [GooseExts] [GoGlobalContext] : val
+opaque doubleCheckHeapSetType [GooseExts] [GoGlobalContext] : val
 
-axiom runtimeFreegcEnabled [GooseExts] [GoGlobalContext] : val
+opaque clobberdeadPtr [GooseExts] [GoGlobalContext] : val
 
-axiom doubleCheckReusable [GooseExts] [GoGlobalContext] : val
+opaque ptrBits [GooseExts] [GoGlobalContext] : val
 
-axiom debugReusableLog [GooseExts] [GoGlobalContext] : val
+opaque cleanupBlockSize [GooseExts] [GoGlobalContext] : val
 
-axiom persistentChunkSize [GooseExts] [GoGlobalContext] : val
+opaque _EACCES [GooseExts] [GoGlobalContext] : val
 
-axiom elemsize_ [GooseExts] [GoGlobalContext] : val
+opaque _EINVAL [GooseExts] [GoGlobalContext] : val
 
-axiom sizeclass_ [GooseExts] [GoGlobalContext] : val
+opaque madviseUnsupported [GooseExts] [GoGlobalContext] : val
 
-axiom noscanint_ [GooseExts] [GoGlobalContext] : val
+opaque isSbrkPlatform [GooseExts] [GoGlobalContext] : val
 
-axiom size_ [GooseExts] [GoGlobalContext] : val
+opaque heapStatsDep [GooseExts] [GoGlobalContext] : val
 
-axiom isTiny_ [GooseExts] [GoGlobalContext] : val
+opaque sysStatsDep [GooseExts] [GoGlobalContext] : val
 
-axiom loadFactorNum [GooseExts] [GoGlobalContext] : val
+opaque cpuStatsDep [GooseExts] [GoGlobalContext] : val
 
-axiom loadFactorDen [GooseExts] [GoGlobalContext] : val
+opaque gcStatsDep [GooseExts] [GoGlobalContext] : val
 
-axiom doubleCheckHeapSetType [GooseExts] [GoGlobalContext] : val
+opaque finalStatsDep [GooseExts] [GoGlobalContext] : val
 
-axiom clobberdeadPtr [GooseExts] [GoGlobalContext] : val
+opaque schedStatsDep [GooseExts] [GoGlobalContext] : val
 
-axiom ptrBits [GooseExts] [GoGlobalContext] : val
+opaque numStatsDeps [GooseExts] [GoGlobalContext] : val
 
-axiom cleanupBlockSize [GooseExts] [GoGlobalContext] : val
+opaque metricKindBad [GooseExts] [GoGlobalContext] : val
 
-axiom _EACCES [GooseExts] [GoGlobalContext] : val
+opaque metricKindUint64 [GooseExts] [GoGlobalContext] : val
 
-axiom _EINVAL [GooseExts] [GoGlobalContext] : val
+opaque metricKindFloat64 [GooseExts] [GoGlobalContext] : val
 
-axiom madviseUnsupported [GooseExts] [GoGlobalContext] : val
+opaque metricKindFloat64Histogram [GooseExts] [GoGlobalContext] : val
 
-axiom isSbrkPlatform [GooseExts] [GoGlobalContext] : val
+opaque finBlockSize [GooseExts] [GoGlobalContext] : val
 
-axiom heapStatsDep [GooseExts] [GoGlobalContext] : val
+opaque fingUninitialized [GooseExts] [GoGlobalContext] : val
 
-axiom sysStatsDep [GooseExts] [GoGlobalContext] : val
+opaque fingCreated [GooseExts] [GoGlobalContext] : val
 
-axiom cpuStatsDep [GooseExts] [GoGlobalContext] : val
+opaque fingRunningFinalizer [GooseExts] [GoGlobalContext] : val
 
-axiom gcStatsDep [GooseExts] [GoGlobalContext] : val
+opaque fingWait [GooseExts] [GoGlobalContext] : val
 
-axiom finalStatsDep [GooseExts] [GoGlobalContext] : val
+opaque fingWake [GooseExts] [GoGlobalContext] : val
 
-axiom schedStatsDep [GooseExts] [GoGlobalContext] : val
+opaque _DebugGC [GooseExts] [GoGlobalContext] : val
 
-axiom numStatsDeps [GooseExts] [GoGlobalContext] : val
+opaque concurrentSweep [GooseExts] [GoGlobalContext] : val
 
-axiom metricKindBad [GooseExts] [GoGlobalContext] : val
+opaque debugScanConservative [GooseExts] [GoGlobalContext] : val
 
-axiom metricKindUint64 [GooseExts] [GoGlobalContext] : val
+opaque sweepMinHeapDistance [GooseExts] [GoGlobalContext] : val
 
-axiom metricKindFloat64 [GooseExts] [GoGlobalContext] : val
+opaque _GCoff [GooseExts] [GoGlobalContext] : val
 
-axiom metricKindFloat64Histogram [GooseExts] [GoGlobalContext] : val
+opaque _GCmark [GooseExts] [GoGlobalContext] : val
 
-axiom finBlockSize [GooseExts] [GoGlobalContext] : val
+opaque _GCmarktermination [GooseExts] [GoGlobalContext] : val
 
-axiom fingUninitialized [GooseExts] [GoGlobalContext] : val
+opaque gcMarkWorkerNotWorker [GooseExts] [GoGlobalContext] : val
 
-axiom fingCreated [GooseExts] [GoGlobalContext] : val
+opaque gcMarkWorkerDedicatedMode [GooseExts] [GoGlobalContext] : val
 
-axiom fingRunningFinalizer [GooseExts] [GoGlobalContext] : val
+opaque gcMarkWorkerFractionalMode [GooseExts] [GoGlobalContext] : val
 
-axiom fingWait [GooseExts] [GoGlobalContext] : val
+opaque gcMarkWorkerIdleMode [GooseExts] [GoGlobalContext] : val
 
-axiom fingWake [GooseExts] [GoGlobalContext] : val
+opaque gcBackgroundMode [GooseExts] [GoGlobalContext] : val
 
-axiom _DebugGC [GooseExts] [GoGlobalContext] : val
+opaque gcForceMode [GooseExts] [GoGlobalContext] : val
 
-axiom concurrentSweep [GooseExts] [GoGlobalContext] : val
+opaque gcForceBlockMode [GooseExts] [GoGlobalContext] : val
 
-axiom debugScanConservative [GooseExts] [GoGlobalContext] : val
+opaque gcTriggerHeap [GooseExts] [GoGlobalContext] : val
 
-axiom sweepMinHeapDistance [GooseExts] [GoGlobalContext] : val
+opaque gcTriggerTime [GooseExts] [GoGlobalContext] : val
 
-axiom _GCoff [GooseExts] [GoGlobalContext] : val
+opaque gcTriggerCycle [GooseExts] [GoGlobalContext] : val
 
-axiom _GCmark [GooseExts] [GoGlobalContext] : val
+opaque gcBgMarkWorkerNodeRedZoneSize [GooseExts] [GoGlobalContext] : val
 
-axiom _GCmarktermination [GooseExts] [GoGlobalContext] : val
+opaque gcCPULimiterUpdatePeriod [GooseExts] [GoGlobalContext] : val
 
-axiom gcMarkWorkerNotWorker [GooseExts] [GoGlobalContext] : val
+opaque capacityPerProc [GooseExts] [GoGlobalContext] : val
 
-axiom gcMarkWorkerDedicatedMode [GooseExts] [GoGlobalContext] : val
+opaque limiterEventNone [GooseExts] [GoGlobalContext] : val
 
-axiom gcMarkWorkerFractionalMode [GooseExts] [GoGlobalContext] : val
+opaque limiterEventIdleMarkWork [GooseExts] [GoGlobalContext] : val
 
-axiom gcMarkWorkerIdleMode [GooseExts] [GoGlobalContext] : val
+opaque limiterEventMarkAssist [GooseExts] [GoGlobalContext] : val
 
-axiom gcBackgroundMode [GooseExts] [GoGlobalContext] : val
+opaque limiterEventScavengeAssist [GooseExts] [GoGlobalContext] : val
 
-axiom gcForceMode [GooseExts] [GoGlobalContext] : val
+opaque limiterEventIdle [GooseExts] [GoGlobalContext] : val
 
-axiom gcForceBlockMode [GooseExts] [GoGlobalContext] : val
+opaque limiterEventBits [GooseExts] [GoGlobalContext] : val
 
-axiom gcTriggerHeap [GooseExts] [GoGlobalContext] : val
+opaque limiterEventTypeMask [GooseExts] [GoGlobalContext] : val
 
-axiom gcTriggerTime [GooseExts] [GoGlobalContext] : val
+opaque limiterEventStampNone [GooseExts] [GoGlobalContext] : val
 
-axiom gcTriggerCycle [GooseExts] [GoGlobalContext] : val
+opaque fixedRootFinalizers [GooseExts] [GoGlobalContext] : val
 
-axiom gcBgMarkWorkerNodeRedZoneSize [GooseExts] [GoGlobalContext] : val
+opaque fixedRootFreeGStacks [GooseExts] [GoGlobalContext] : val
 
-axiom gcCPULimiterUpdatePeriod [GooseExts] [GoGlobalContext] : val
+opaque fixedRootCleanups [GooseExts] [GoGlobalContext] : val
 
-axiom capacityPerProc [GooseExts] [GoGlobalContext] : val
+opaque fixedRootCount [GooseExts] [GoGlobalContext] : val
 
-axiom limiterEventNone [GooseExts] [GoGlobalContext] : val
+opaque rootBlockBytes [GooseExts] [GoGlobalContext] : val
 
-axiom limiterEventIdleMarkWork [GooseExts] [GoGlobalContext] : val
+opaque maxObletBytes [GooseExts] [GoGlobalContext] : val
 
-axiom limiterEventMarkAssist [GooseExts] [GoGlobalContext] : val
+opaque drainCheckThreshold [GooseExts] [GoGlobalContext] : val
 
-axiom limiterEventScavengeAssist [GooseExts] [GoGlobalContext] : val
+opaque pagesPerSpanRoot [GooseExts] [GoGlobalContext] : val
 
-axiom limiterEventIdle [GooseExts] [GoGlobalContext] : val
+opaque gcDrainUntilPreempt [GooseExts] [GoGlobalContext] : val
 
-axiom limiterEventBits [GooseExts] [GoGlobalContext] : val
+opaque gcDrainFlushBgCredit [GooseExts] [GoGlobalContext] : val
 
-axiom limiterEventTypeMask [GooseExts] [GoGlobalContext] : val
+opaque gcDrainIdle [GooseExts] [GoGlobalContext] : val
 
-axiom limiterEventStampNone [GooseExts] [GoGlobalContext] : val
+opaque gcDrainFractional [GooseExts] [GoGlobalContext] : val
 
-axiom fixedRootFinalizers [GooseExts] [GoGlobalContext] : val
+opaque doubleCheckGreenTea [GooseExts] [GoGlobalContext] : val
 
-axiom fixedRootFreeGStacks [GooseExts] [GoGlobalContext] : val
+opaque spanScanUnowned [GooseExts] [GoGlobalContext] : val
 
-axiom fixedRootCleanups [GooseExts] [GoGlobalContext] : val
+opaque spanScanOneMark [GooseExts] [GoGlobalContext] : val
 
-axiom fixedRootCount [GooseExts] [GoGlobalContext] : val
+opaque spanScanManyMark [GooseExts] [GoGlobalContext] : val
 
-axiom rootBlockBytes [GooseExts] [GoGlobalContext] : val
+opaque gcGoalUtilization [GooseExts] [GoGlobalContext] : val
 
-axiom maxObletBytes [GooseExts] [GoGlobalContext] : val
+opaque gcBackgroundUtilization [GooseExts] [GoGlobalContext] : val
 
-axiom drainCheckThreshold [GooseExts] [GoGlobalContext] : val
+opaque gcCreditSlack [GooseExts] [GoGlobalContext] : val
 
-axiom pagesPerSpanRoot [GooseExts] [GoGlobalContext] : val
+opaque gcAssistTimeSlack [GooseExts] [GoGlobalContext] : val
 
-axiom gcDrainUntilPreempt [GooseExts] [GoGlobalContext] : val
+opaque gcOverAssistWork [GooseExts] [GoGlobalContext] : val
 
-axiom gcDrainFlushBgCredit [GooseExts] [GoGlobalContext] : val
+opaque defaultHeapMinimum [GooseExts] [GoGlobalContext] : val
 
-axiom gcDrainIdle [GooseExts] [GoGlobalContext] : val
+opaque maxStackScanSlack [GooseExts] [GoGlobalContext] : val
 
-axiom gcDrainFractional [GooseExts] [GoGlobalContext] : val
+opaque memoryLimitMinHeapGoalHeadroom [GooseExts] [GoGlobalContext] : val
 
-axiom doubleCheckGreenTea [GooseExts] [GoGlobalContext] : val
+opaque memoryLimitHeapGoalHeadroomPercent [GooseExts] [GoGlobalContext] : val
 
-axiom spanScanUnowned [GooseExts] [GoGlobalContext] : val
+opaque triggerRatioDen [GooseExts] [GoGlobalContext] : val
 
-axiom spanScanOneMark [GooseExts] [GoGlobalContext] : val
+opaque minTriggerRatioNum [GooseExts] [GoGlobalContext] : val
 
-axiom spanScanManyMark [GooseExts] [GoGlobalContext] : val
+opaque maxTriggerRatioNum [GooseExts] [GoGlobalContext] : val
 
-axiom gcGoalUtilization [GooseExts] [GoGlobalContext] : val
+opaque scavengePercent [GooseExts] [GoGlobalContext] : val
 
-axiom gcBackgroundUtilization [GooseExts] [GoGlobalContext] : val
+opaque retainExtraPercent [GooseExts] [GoGlobalContext] : val
 
-axiom gcCreditSlack [GooseExts] [GoGlobalContext] : val
+opaque reduceExtraPercent [GooseExts] [GoGlobalContext] : val
 
-axiom gcAssistTimeSlack [GooseExts] [GoGlobalContext] : val
+opaque maxPagesPerPhysPage [GooseExts] [GoGlobalContext] : val
 
-axiom gcOverAssistWork [GooseExts] [GoGlobalContext] : val
+opaque scavengeCostRatio [GooseExts] [GoGlobalContext] : val
 
-axiom defaultHeapMinimum [GooseExts] [GoGlobalContext] : val
+opaque scavChunkHiOccFrac [GooseExts] [GoGlobalContext] : val
 
-axiom maxStackScanSlack [GooseExts] [GoGlobalContext] : val
+opaque scavChunkHiOccPages [GooseExts] [GoGlobalContext] : val
 
-axiom memoryLimitMinHeapGoalHeadroom [GooseExts] [GoGlobalContext] : val
+opaque startingScavSleepRatio [GooseExts] [GoGlobalContext] : val
 
-axiom memoryLimitHeapGoalHeadroomPercent [GooseExts] [GoGlobalContext] : val
+opaque minScavWorkTime [GooseExts] [GoGlobalContext] : val
 
-axiom triggerRatioDen [GooseExts] [GoGlobalContext] : val
+opaque scavChunkHasFree [GooseExts] [GoGlobalContext] : val
 
-axiom minTriggerRatioNum [GooseExts] [GoGlobalContext] : val
+opaque scavChunkMaxFlags [GooseExts] [GoGlobalContext] : val
 
-axiom maxTriggerRatioNum [GooseExts] [GoGlobalContext] : val
+opaque scavChunkFlagsMask [GooseExts] [GoGlobalContext] : val
 
-axiom scavengePercent [GooseExts] [GoGlobalContext] : val
+opaque logScavChunkInUseMax [GooseExts] [GoGlobalContext] : val
 
-axiom retainExtraPercent [GooseExts] [GoGlobalContext] : val
+opaque scavChunkInUseMask [GooseExts] [GoGlobalContext] : val
 
-axiom reduceExtraPercent [GooseExts] [GoGlobalContext] : val
+opaque stackTraceDebug [GooseExts] [GoGlobalContext] : val
 
-axiom maxPagesPerPhysPage [GooseExts] [GoGlobalContext] : val
+opaque numSweepClasses [GooseExts] [GoGlobalContext] : val
 
-axiom scavengeCostRatio [GooseExts] [GoGlobalContext] : val
+opaque sweepClassDone [GooseExts] [GoGlobalContext] : val
 
-axiom scavChunkHiOccFrac [GooseExts] [GoGlobalContext] : val
+opaque sweepDrainedMask [GooseExts] [GoGlobalContext] : val
 
-axiom scavChunkHiOccPages [GooseExts] [GoGlobalContext] : val
+opaque _WorkbufSize [GooseExts] [GoGlobalContext] : val
 
-axiom startingScavSleepRatio [GooseExts] [GoGlobalContext] : val
+opaque workbufAlloc [GooseExts] [GoGlobalContext] : val
 
-axiom minScavWorkTime [GooseExts] [GoGlobalContext] : val
+opaque minPhysPageSize [GooseExts] [GoGlobalContext] : val
 
-axiom scavChunkHasFree [GooseExts] [GoGlobalContext] : val
+opaque maxPhysPageSize [GooseExts] [GoGlobalContext] : val
 
-axiom scavChunkMaxFlags [GooseExts] [GoGlobalContext] : val
+opaque maxPhysHugePageSize [GooseExts] [GoGlobalContext] : val
 
-axiom scavChunkFlagsMask [GooseExts] [GoGlobalContext] : val
+opaque pagesPerReclaimerChunk [GooseExts] [GoGlobalContext] : val
 
-axiom logScavChunkInUseMax [GooseExts] [GoGlobalContext] : val
+opaque physPageAlignedStacks [GooseExts] [GoGlobalContext] : val
 
-axiom scavChunkInUseMask [GooseExts] [GoGlobalContext] : val
+opaque mSpanDead [GooseExts] [GoGlobalContext] : val
 
-axiom stackTraceDebug [GooseExts] [GoGlobalContext] : val
+opaque mSpanInUse [GooseExts] [GoGlobalContext] : val
 
-axiom numSweepClasses [GooseExts] [GoGlobalContext] : val
+opaque mSpanManual [GooseExts] [GoGlobalContext] : val
 
-axiom sweepClassDone [GooseExts] [GoGlobalContext] : val
+opaque numSpanClasses [GooseExts] [GoGlobalContext] : val
 
-axiom sweepDrainedMask [GooseExts] [GoGlobalContext] : val
+opaque tinySpanClass [GooseExts] [GoGlobalContext] : val
 
-axiom _WorkbufSize [GooseExts] [GoGlobalContext] : val
+opaque spanAllocHeap [GooseExts] [GoGlobalContext] : val
 
-axiom workbufAlloc [GooseExts] [GoGlobalContext] : val
+opaque spanAllocStack [GooseExts] [GoGlobalContext] : val
 
-axiom minPhysPageSize [GooseExts] [GoGlobalContext] : val
+opaque spanAllocWorkBuf [GooseExts] [GoGlobalContext] : val
 
-axiom maxPhysPageSize [GooseExts] [GoGlobalContext] : val
+opaque _KindSpecialTinyBlock [GooseExts] [GoGlobalContext] : val
 
-axiom maxPhysHugePageSize [GooseExts] [GoGlobalContext] : val
+opaque _KindSpecialFinalizer [GooseExts] [GoGlobalContext] : val
 
-axiom pagesPerReclaimerChunk [GooseExts] [GoGlobalContext] : val
+opaque _KindSpecialWeakHandle [GooseExts] [GoGlobalContext] : val
 
-axiom physPageAlignedStacks [GooseExts] [GoGlobalContext] : val
+opaque _KindSpecialProfile [GooseExts] [GoGlobalContext] : val
 
-axiom mSpanDead [GooseExts] [GoGlobalContext] : val
+opaque _KindSpecialReachable [GooseExts] [GoGlobalContext] : val
 
-axiom mSpanInUse [GooseExts] [GoGlobalContext] : val
+opaque _KindSpecialPinCounter [GooseExts] [GoGlobalContext] : val
 
-axiom mSpanManual [GooseExts] [GoGlobalContext] : val
+opaque _KindSpecialCleanup [GooseExts] [GoGlobalContext] : val
 
-axiom numSpanClasses [GooseExts] [GoGlobalContext] : val
+opaque _KindSpecialCheckFinalizer [GooseExts] [GoGlobalContext] : val
 
-axiom tinySpanClass [GooseExts] [GoGlobalContext] : val
+opaque _KindSpecialBubble [GooseExts] [GoGlobalContext] : val
 
-axiom spanAllocHeap [GooseExts] [GoGlobalContext] : val
+opaque _KindSpecialSecret [GooseExts] [GoGlobalContext] : val
 
-axiom spanAllocStack [GooseExts] [GoGlobalContext] : val
+opaque gcBitsChunkBytes [GooseExts] [GoGlobalContext] : val
 
-axiom spanAllocWorkBuf [GooseExts] [GoGlobalContext] : val
+opaque gcBitsHeaderBytes [GooseExts] [GoGlobalContext] : val
 
-axiom _KindSpecialTinyBlock [GooseExts] [GoGlobalContext] : val
+opaque pallocChunkPages [GooseExts] [GoGlobalContext] : val
 
-axiom _KindSpecialFinalizer [GooseExts] [GoGlobalContext] : val
+opaque pallocChunkBytes [GooseExts] [GoGlobalContext] : val
 
-axiom _KindSpecialWeakHandle [GooseExts] [GoGlobalContext] : val
+opaque logPallocChunkPages [GooseExts] [GoGlobalContext] : val
 
-axiom _KindSpecialProfile [GooseExts] [GoGlobalContext] : val
+opaque logPallocChunkBytes [GooseExts] [GoGlobalContext] : val
 
-axiom _KindSpecialReachable [GooseExts] [GoGlobalContext] : val
+opaque summaryLevelBits [GooseExts] [GoGlobalContext] : val
 
-axiom _KindSpecialPinCounter [GooseExts] [GoGlobalContext] : val
+opaque summaryL0Bits [GooseExts] [GoGlobalContext] : val
 
-axiom _KindSpecialCleanup [GooseExts] [GoGlobalContext] : val
+opaque pallocChunksL2Bits [GooseExts] [GoGlobalContext] : val
 
-axiom _KindSpecialCheckFinalizer [GooseExts] [GoGlobalContext] : val
+opaque pallocChunksL1Shift [GooseExts] [GoGlobalContext] : val
 
-axiom _KindSpecialBubble [GooseExts] [GoGlobalContext] : val
+opaque vmaNamePageAllocIndex [GooseExts] [GoGlobalContext] : val
 
-axiom _KindSpecialSecret [GooseExts] [GoGlobalContext] : val
+opaque pallocSumBytes [GooseExts] [GoGlobalContext] : val
 
-axiom gcBitsChunkBytes [GooseExts] [GoGlobalContext] : val
+opaque maxPackedValue [GooseExts] [GoGlobalContext] : val
 
-axiom gcBitsHeaderBytes [GooseExts] [GoGlobalContext] : val
+opaque logMaxPackedValue [GooseExts] [GoGlobalContext] : val
 
-axiom pallocChunkPages [GooseExts] [GoGlobalContext] : val
+opaque freeChunkSum [GooseExts] [GoGlobalContext] : val
 
-axiom pallocChunkBytes [GooseExts] [GoGlobalContext] : val
+opaque summaryLevels [GooseExts] [GoGlobalContext] : val
 
-axiom logPallocChunkPages [GooseExts] [GoGlobalContext] : val
+opaque pageAlloc32Bit [GooseExts] [GoGlobalContext] : val
 
-axiom logPallocChunkBytes [GooseExts] [GoGlobalContext] : val
+opaque pageAlloc64Bit [GooseExts] [GoGlobalContext] : val
 
-axiom summaryLevelBits [GooseExts] [GoGlobalContext] : val
+opaque pallocChunksL1Bits [GooseExts] [GoGlobalContext] : val
 
-axiom summaryL0Bits [GooseExts] [GoGlobalContext] : val
+opaque pageCachePages [GooseExts] [GoGlobalContext] : val
 
-axiom pallocChunksL2Bits [GooseExts] [GoGlobalContext] : val
+opaque memProfile [GooseExts] [GoGlobalContext] : val
 
-axiom pallocChunksL1Shift [GooseExts] [GoGlobalContext] : val
+opaque blockProfile [GooseExts] [GoGlobalContext] : val
 
-axiom vmaNamePageAllocIndex [GooseExts] [GoGlobalContext] : val
+opaque mutexProfile [GooseExts] [GoGlobalContext] : val
 
-axiom pallocSumBytes [GooseExts] [GoGlobalContext] : val
+opaque buckHashSize [GooseExts] [GoGlobalContext] : val
 
-axiom maxPackedValue [GooseExts] [GoGlobalContext] : val
+opaque maxSkip [GooseExts] [GoGlobalContext] : val
 
-axiom logMaxPackedValue [GooseExts] [GoGlobalContext] : val
+opaque maxProfStackDepth [GooseExts] [GoGlobalContext] : val
 
-axiom freeChunkSum [GooseExts] [GoGlobalContext] : val
+opaque mProfCycleWrap [GooseExts] [GoGlobalContext] : val
 
-axiom summaryLevels [GooseExts] [GoGlobalContext] : val
+opaque goroutineProfileAbsent [GooseExts] [GoGlobalContext] : val
 
-axiom pageAlloc32Bit [GooseExts] [GoGlobalContext] : val
+opaque goroutineProfileInProgress [GooseExts] [GoGlobalContext] : val
 
-axiom pageAlloc64Bit [GooseExts] [GoGlobalContext] : val
+opaque goroutineProfileSatisfied [GooseExts] [GoGlobalContext] : val
 
-axiom pallocChunksL1Bits [GooseExts] [GoGlobalContext] : val
+opaque msanenabled [GooseExts] [GoGlobalContext] : val
 
-axiom pageCachePages [GooseExts] [GoGlobalContext] : val
+opaque spanSetBlockEntries [GooseExts] [GoGlobalContext] : val
 
-axiom memProfile [GooseExts] [GoGlobalContext] : val
+opaque spanSetInitSpineCap [GooseExts] [GoGlobalContext] : val
 
-axiom blockProfile [GooseExts] [GoGlobalContext] : val
+opaque testSmallBuf [GooseExts] [GoGlobalContext] : val
 
-axiom mutexProfile [GooseExts] [GoGlobalContext] : val
+opaque wbBufEntries [GooseExts] [GoGlobalContext] : val
 
-axiom buckHashSize [GooseExts] [GoGlobalContext] : val
+opaque wbMaxEntriesPerCall [GooseExts] [GoGlobalContext] : val
 
-axiom maxSkip [GooseExts] [GoGlobalContext] : val
+opaque pollNoError [GooseExts] [GoGlobalContext] : val
 
-axiom maxProfStackDepth [GooseExts] [GoGlobalContext] : val
+opaque pollErrClosing [GooseExts] [GoGlobalContext] : val
 
-axiom mProfCycleWrap [GooseExts] [GoGlobalContext] : val
+opaque pollErrTimeout [GooseExts] [GoGlobalContext] : val
 
-axiom goroutineProfileAbsent [GooseExts] [GoGlobalContext] : val
+opaque pollErrNotPollable [GooseExts] [GoGlobalContext] : val
 
-axiom goroutineProfileInProgress [GooseExts] [GoGlobalContext] : val
+opaque pdNil [GooseExts] [GoGlobalContext] : val
 
-axiom goroutineProfileSatisfied [GooseExts] [GoGlobalContext] : val
+opaque pdReady [GooseExts] [GoGlobalContext] : val
 
-axiom msanenabled [GooseExts] [GoGlobalContext] : val
+opaque pdWait [GooseExts] [GoGlobalContext] : val
 
-axiom spanSetBlockEntries [GooseExts] [GoGlobalContext] : val
+opaque pollBlockSize [GooseExts] [GoGlobalContext] : val
 
-axiom spanSetInitSpineCap [GooseExts] [GoGlobalContext] : val
+opaque pollClosing [GooseExts] [GoGlobalContext] : val
 
-axiom testSmallBuf [GooseExts] [GoGlobalContext] : val
+opaque pollEventErr [GooseExts] [GoGlobalContext] : val
 
-axiom wbBufEntries [GooseExts] [GoGlobalContext] : val
+opaque pollExpiredReadDeadline [GooseExts] [GoGlobalContext] : val
 
-axiom wbMaxEntriesPerCall [GooseExts] [GoGlobalContext] : val
+opaque pollExpiredWriteDeadline [GooseExts] [GoGlobalContext] : val
 
-axiom pollNoError [GooseExts] [GoGlobalContext] : val
+opaque pollFDSeq [GooseExts] [GoGlobalContext] : val
 
-axiom pollErrClosing [GooseExts] [GoGlobalContext] : val
+opaque pollFDSeqBits [GooseExts] [GoGlobalContext] : val
 
-axiom pollErrTimeout [GooseExts] [GoGlobalContext] : val
+opaque pollFDSeqMask [GooseExts] [GoGlobalContext] : val
 
-axiom pollErrNotPollable [GooseExts] [GoGlobalContext] : val
+opaque osRelaxMinNS [GooseExts] [GoGlobalContext] : val
 
-axiom pdNil [GooseExts] [GoGlobalContext] : val
+opaque sigPerThreadSyscall [GooseExts] [GoGlobalContext] : val
 
-axiom pdReady [GooseExts] [GoGlobalContext] : val
+opaque _FUTEX_PRIVATE_FLAG [GooseExts] [GoGlobalContext] : val
 
-axiom pdWait [GooseExts] [GoGlobalContext] : val
+opaque _FUTEX_WAIT_PRIVATE [GooseExts] [GoGlobalContext] : val
 
-axiom pollBlockSize [GooseExts] [GoGlobalContext] : val
+opaque _FUTEX_WAKE_PRIVATE [GooseExts] [GoGlobalContext] : val
 
-axiom pollClosing [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_VM [GooseExts] [GoGlobalContext] : val
 
-axiom pollEventErr [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_FS [GooseExts] [GoGlobalContext] : val
 
-axiom pollExpiredReadDeadline [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_FILES [GooseExts] [GoGlobalContext] : val
 
-axiom pollExpiredWriteDeadline [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_SIGHAND [GooseExts] [GoGlobalContext] : val
 
-axiom pollFDSeq [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_PTRACE [GooseExts] [GoGlobalContext] : val
 
-axiom pollFDSeqBits [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_VFORK [GooseExts] [GoGlobalContext] : val
 
-axiom pollFDSeqMask [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_PARENT [GooseExts] [GoGlobalContext] : val
 
-axiom osRelaxMinNS [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_THREAD [GooseExts] [GoGlobalContext] : val
 
-axiom sigPerThreadSyscall [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_NEWNS [GooseExts] [GoGlobalContext] : val
 
-axiom _FUTEX_PRIVATE_FLAG [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_SYSVSEM [GooseExts] [GoGlobalContext] : val
 
-axiom _FUTEX_WAIT_PRIVATE [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_SETTLS [GooseExts] [GoGlobalContext] : val
 
-axiom _FUTEX_WAKE_PRIVATE [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_PARENT_SETTID [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_VM [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_CHILD_CLEARTID [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_FS [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_UNTRACED [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_FILES [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_CHILD_SETTID [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_SIGHAND [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_STOPPED [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_PTRACE [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_NEWUTS [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_VFORK [GooseExts] [GoGlobalContext] : val
+opaque _CLONE_NEWIPC [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_PARENT [GooseExts] [GoGlobalContext] : val
+opaque cloneFlags [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_THREAD [GooseExts] [GoGlobalContext] : val
+opaque _AT_NULL [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_NEWNS [GooseExts] [GoGlobalContext] : val
+opaque _AT_PAGESZ [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_SYSVSEM [GooseExts] [GoGlobalContext] : val
+opaque _AT_PLATFORM [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_SETTLS [GooseExts] [GoGlobalContext] : val
+opaque _AT_HWCAP [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_PARENT_SETTID [GooseExts] [GoGlobalContext] : val
+opaque _AT_SECURE [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_CHILD_CLEARTID [GooseExts] [GoGlobalContext] : val
+opaque _AT_RANDOM [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_UNTRACED [GooseExts] [GoGlobalContext] : val
+opaque _AT_HWCAP2 [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_CHILD_SETTID [GooseExts] [GoGlobalContext] : val
+opaque _si_max_size [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_STOPPED [GooseExts] [GoGlobalContext] : val
+opaque _sigev_max_size [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_NEWUTS [GooseExts] [GoGlobalContext] : val
+opaque _SI_USER [GooseExts] [GoGlobalContext] : val
 
-axiom _CLONE_NEWIPC [GooseExts] [GoGlobalContext] : val
+opaque _SI_TKILL [GooseExts] [GoGlobalContext] : val
 
-axiom cloneFlags [GooseExts] [GoGlobalContext] : val
+opaque _SYS_SECCOMP [GooseExts] [GoGlobalContext] : val
 
-axiom _AT_NULL [GooseExts] [GoGlobalContext] : val
+opaque _SS_DISABLE [GooseExts] [GoGlobalContext] : val
 
-axiom _AT_PAGESZ [GooseExts] [GoGlobalContext] : val
+opaque _NSIG [GooseExts] [GoGlobalContext] : val
 
-axiom _AT_PLATFORM [GooseExts] [GoGlobalContext] : val
+opaque _SIG_BLOCK [GooseExts] [GoGlobalContext] : val
 
-axiom _AT_HWCAP [GooseExts] [GoGlobalContext] : val
+opaque _SIG_UNBLOCK [GooseExts] [GoGlobalContext] : val
 
-axiom _AT_SECURE [GooseExts] [GoGlobalContext] : val
+opaque _SIG_SETMASK [GooseExts] [GoGlobalContext] : val
 
-axiom _AT_RANDOM [GooseExts] [GoGlobalContext] : val
+opaque _F_SETFD [GooseExts] [GoGlobalContext] : val
 
-axiom _AT_HWCAP2 [GooseExts] [GoGlobalContext] : val
+opaque _FD_CLOEXEC [GooseExts] [GoGlobalContext] : val
 
-axiom _si_max_size [GooseExts] [GoGlobalContext] : val
+opaque throwTypeNone [GooseExts] [GoGlobalContext] : val
 
-axiom _sigev_max_size [GooseExts] [GoGlobalContext] : val
+opaque throwTypeUser [GooseExts] [GoGlobalContext] : val
 
-axiom _SI_USER [GooseExts] [GoGlobalContext] : val
+opaque throwTypeRuntime [GooseExts] [GoGlobalContext] : val
 
-axiom _SI_TKILL [GooseExts] [GoGlobalContext] : val
+opaque pinnerSize [GooseExts] [GoGlobalContext] : val
 
-axiom _SYS_SECCOMP [GooseExts] [GoGlobalContext] : val
+opaque pinnerRefStoreSize [GooseExts] [GoGlobalContext] : val
 
-axiom _SS_DISABLE [GooseExts] [GoGlobalContext] : val
+opaque float64Bytes [GooseExts] [GoGlobalContext] : val
 
-axiom _NSIG [GooseExts] [GoGlobalContext] : val
+opaque float32Bytes [GooseExts] [GoGlobalContext] : val
 
-axiom _SIG_BLOCK [GooseExts] [GoGlobalContext] : val
+opaque complex128Bytes [GooseExts] [GoGlobalContext] : val
 
-axiom _SIG_UNBLOCK [GooseExts] [GoGlobalContext] : val
+opaque complex64Bytes [GooseExts] [GoGlobalContext] : val
 
-axiom _SIG_SETMASK [GooseExts] [GoGlobalContext] : val
+opaque crashStackImplemented [GooseExts] [GoGlobalContext] : val
 
-axiom _F_SETFD [GooseExts] [GoGlobalContext] : val
+opaque _GoidCacheBatch [GooseExts] [GoGlobalContext] : val
 
-axiom _FD_CLOEXEC [GooseExts] [GoGlobalContext] : val
+opaque osHasLowResTimer [GooseExts] [GoGlobalContext] : val
 
-axiom throwTypeNone [GooseExts] [GoGlobalContext] : val
+opaque osHasLowResClockInt [GooseExts] [GoGlobalContext] : val
 
-axiom throwTypeUser [GooseExts] [GoGlobalContext] : val
+opaque osHasLowResClock [GooseExts] [GoGlobalContext] : val
 
-axiom throwTypeRuntime [GooseExts] [GoGlobalContext] : val
+opaque freezeStopWait [GooseExts] [GoGlobalContext] : val
 
-axiom pinnerSize [GooseExts] [GoGlobalContext] : val
+opaque stwUnknown [GooseExts] [GoGlobalContext] : val
 
-axiom pinnerRefStoreSize [GooseExts] [GoGlobalContext] : val
+opaque stwGCMarkTerm [GooseExts] [GoGlobalContext] : val
 
-axiom crashStackImplemented [GooseExts] [GoGlobalContext] : val
+opaque stwGCSweepTerm [GooseExts] [GoGlobalContext] : val
 
-axiom _GoidCacheBatch [GooseExts] [GoGlobalContext] : val
+opaque stwWriteHeapDump [GooseExts] [GoGlobalContext] : val
 
-axiom osHasLowResTimer [GooseExts] [GoGlobalContext] : val
+opaque stwGoroutineProfile [GooseExts] [GoGlobalContext] : val
 
-axiom osHasLowResClockInt [GooseExts] [GoGlobalContext] : val
+opaque stwGoroutineProfileCleanup [GooseExts] [GoGlobalContext] : val
 
-axiom osHasLowResClock [GooseExts] [GoGlobalContext] : val
+opaque stwAllGoroutinesStack [GooseExts] [GoGlobalContext] : val
 
-axiom freezeStopWait [GooseExts] [GoGlobalContext] : val
+opaque stwReadMemStats [GooseExts] [GoGlobalContext] : val
 
-axiom stwUnknown [GooseExts] [GoGlobalContext] : val
+opaque stwAllThreadsSyscall [GooseExts] [GoGlobalContext] : val
 
-axiom stwGCMarkTerm [GooseExts] [GoGlobalContext] : val
+opaque stwGOMAXPROCS [GooseExts] [GoGlobalContext] : val
 
-axiom stwGCSweepTerm [GooseExts] [GoGlobalContext] : val
+opaque stwStartTrace [GooseExts] [GoGlobalContext] : val
 
-axiom stwWriteHeapDump [GooseExts] [GoGlobalContext] : val
+opaque stwStopTrace [GooseExts] [GoGlobalContext] : val
 
-axiom stwGoroutineProfile [GooseExts] [GoGlobalContext] : val
+opaque stwForTestCountPagesInUse [GooseExts] [GoGlobalContext] : val
 
-axiom stwGoroutineProfileCleanup [GooseExts] [GoGlobalContext] : val
+opaque stwForTestReadMetricsSlow [GooseExts] [GoGlobalContext] : val
 
-axiom stwAllGoroutinesStack [GooseExts] [GoGlobalContext] : val
+opaque stwForTestReadMemStatsSlow [GooseExts] [GoGlobalContext] : val
 
-axiom stwReadMemStats [GooseExts] [GoGlobalContext] : val
+opaque stwForTestPageCachePagesLeaked [GooseExts] [GoGlobalContext] : val
 
-axiom stwAllThreadsSyscall [GooseExts] [GoGlobalContext] : val
+opaque stwForTestResetDebugLog [GooseExts] [GoGlobalContext] : val
 
-axiom stwGOMAXPROCS [GooseExts] [GoGlobalContext] : val
+opaque failthreadcreate [GooseExts] [GoGlobalContext] : val
 
-axiom stwStartTrace [GooseExts] [GoGlobalContext] : val
+opaque failallocatestack [GooseExts] [GoGlobalContext] : val
 
-axiom stwStopTrace [GooseExts] [GoGlobalContext] : val
+opaque debugExtendGrunningNoP [GooseExts] [GoGlobalContext] : val
 
-axiom stwForTestCountPagesInUse [GooseExts] [GoGlobalContext] : val
+opaque haveSysmon [GooseExts] [GoGlobalContext] : val
 
-axiom stwForTestReadMetricsSlow [GooseExts] [GoGlobalContext] : val
+opaque forcePreemptNS [GooseExts] [GoGlobalContext] : val
 
-axiom stwForTestReadMemStatsSlow [GooseExts] [GoGlobalContext] : val
+opaque randomizeScheduler [GooseExts] [GoGlobalContext] : val
 
-axiom stwForTestPageCachePagesLeaked [GooseExts] [GoGlobalContext] : val
+opaque profReaderSleeping [GooseExts] [GoGlobalContext] : val
 
-axiom stwForTestResetDebugLog [GooseExts] [GoGlobalContext] : val
+opaque profWriteExtra [GooseExts] [GoGlobalContext] : val
 
-axiom failthreadcreate [GooseExts] [GoGlobalContext] : val
+opaque profBufBlocking [GooseExts] [GoGlobalContext] : val
 
-axiom failallocatestack [GooseExts] [GoGlobalContext] : val
+opaque profBufNonBlocking [GooseExts] [GoGlobalContext] : val
 
-axiom debugExtendGrunningNoP [GooseExts] [GoGlobalContext] : val
+opaque raceenabled [GooseExts] [GoGlobalContext] : val
 
-axiom haveSysmon [GooseExts] [GoGlobalContext] : val
+opaque minTimeForTicksPerSecond [GooseExts] [GoGlobalContext] : val
 
-axiom forcePreemptNS [GooseExts] [GoGlobalContext] : val
+opaque tracebackCrash [GooseExts] [GoGlobalContext] : val
 
-axiom randomizeScheduler [GooseExts] [GoGlobalContext] : val
+opaque tracebackAll [GooseExts] [GoGlobalContext] : val
 
-axiom profReaderSleeping [GooseExts] [GoGlobalContext] : val
+opaque tracebackShift [GooseExts] [GoGlobalContext] : val
 
-axiom profWriteExtra [GooseExts] [GoGlobalContext] : val
+opaque _Gidle [GooseExts] [GoGlobalContext] : val
 
-axiom profBufBlocking [GooseExts] [GoGlobalContext] : val
+opaque _Grunnable [GooseExts] [GoGlobalContext] : val
 
-axiom profBufNonBlocking [GooseExts] [GoGlobalContext] : val
+opaque _Grunning [GooseExts] [GoGlobalContext] : val
 
-axiom raceenabled [GooseExts] [GoGlobalContext] : val
+opaque _Gsyscall [GooseExts] [GoGlobalContext] : val
 
-axiom minTimeForTicksPerSecond [GooseExts] [GoGlobalContext] : val
+opaque _Gwaiting [GooseExts] [GoGlobalContext] : val
 
-axiom tracebackCrash [GooseExts] [GoGlobalContext] : val
+opaque _Gmoribund_unused [GooseExts] [GoGlobalContext] : val
 
-axiom tracebackAll [GooseExts] [GoGlobalContext] : val
+opaque _Gdead [GooseExts] [GoGlobalContext] : val
 
-axiom tracebackShift [GooseExts] [GoGlobalContext] : val
+opaque _Genqueue_unused [GooseExts] [GoGlobalContext] : val
 
-axiom _Gidle [GooseExts] [GoGlobalContext] : val
+opaque _Gcopystack [GooseExts] [GoGlobalContext] : val
 
-axiom _Grunnable [GooseExts] [GoGlobalContext] : val
+opaque _Gpreempted [GooseExts] [GoGlobalContext] : val
 
-axiom _Grunning [GooseExts] [GoGlobalContext] : val
+opaque _Gleaked [GooseExts] [GoGlobalContext] : val
 
-axiom _Gsyscall [GooseExts] [GoGlobalContext] : val
+opaque _Gdeadextra [GooseExts] [GoGlobalContext] : val
 
-axiom _Gwaiting [GooseExts] [GoGlobalContext] : val
+opaque _Gscan [GooseExts] [GoGlobalContext] : val
 
-axiom _Gmoribund_unused [GooseExts] [GoGlobalContext] : val
+opaque _Gscanrunnable [GooseExts] [GoGlobalContext] : val
 
-axiom _Gdead [GooseExts] [GoGlobalContext] : val
+opaque _Gscanrunning [GooseExts] [GoGlobalContext] : val
 
-axiom _Genqueue_unused [GooseExts] [GoGlobalContext] : val
+opaque _Gscansyscall [GooseExts] [GoGlobalContext] : val
 
-axiom _Gcopystack [GooseExts] [GoGlobalContext] : val
+opaque _Gscanwaiting [GooseExts] [GoGlobalContext] : val
 
-axiom _Gpreempted [GooseExts] [GoGlobalContext] : val
+opaque _Gscanpreempted [GooseExts] [GoGlobalContext] : val
 
-axiom _Gleaked [GooseExts] [GoGlobalContext] : val
+opaque _Gscanleaked [GooseExts] [GoGlobalContext] : val
 
-axiom _Gdeadextra [GooseExts] [GoGlobalContext] : val
+opaque _Gscandeadextra [GooseExts] [GoGlobalContext] : val
 
-axiom _Gscan [GooseExts] [GoGlobalContext] : val
+opaque _Pidle [GooseExts] [GoGlobalContext] : val
 
-axiom _Gscanrunnable [GooseExts] [GoGlobalContext] : val
+opaque _Prunning [GooseExts] [GoGlobalContext] : val
 
-axiom _Gscanrunning [GooseExts] [GoGlobalContext] : val
+opaque _Psyscall_unused [GooseExts] [GoGlobalContext] : val
 
-axiom _Gscansyscall [GooseExts] [GoGlobalContext] : val
+opaque _Pgcstop [GooseExts] [GoGlobalContext] : val
 
-axiom _Gscanwaiting [GooseExts] [GoGlobalContext] : val
+opaque _Pdead [GooseExts] [GoGlobalContext] : val
 
-axiom _Gscanpreempted [GooseExts] [GoGlobalContext] : val
+opaque gTrackingPeriod [GooseExts] [GoGlobalContext] : val
 
-axiom _Gscanleaked [GooseExts] [GoGlobalContext] : val
+opaque tlsSlots [GooseExts] [GoGlobalContext] : val
 
-axiom _Gscandeadextra [GooseExts] [GoGlobalContext] : val
+opaque tlsSize [GooseExts] [GoGlobalContext] : val
 
-axiom _Pidle [GooseExts] [GoGlobalContext] : val
+opaque freeMStack [GooseExts] [GoGlobalContext] : val
 
-axiom _Prunning [GooseExts] [GoGlobalContext] : val
+opaque freeMRef [GooseExts] [GoGlobalContext] : val
 
-axiom _Psyscall_unused [GooseExts] [GoGlobalContext] : val
+opaque freeMWait [GooseExts] [GoGlobalContext] : val
 
-axiom _Pgcstop [GooseExts] [GoGlobalContext] : val
+opaque mRedZoneSize [GooseExts] [GoGlobalContext] : val
 
-axiom _Pdead [GooseExts] [GoGlobalContext] : val
+opaque _SigNotify [GooseExts] [GoGlobalContext] : val
 
-axiom gTrackingPeriod [GooseExts] [GoGlobalContext] : val
+opaque _SigKill [GooseExts] [GoGlobalContext] : val
 
-axiom tlsSlots [GooseExts] [GoGlobalContext] : val
+opaque _SigThrow [GooseExts] [GoGlobalContext] : val
 
-axiom tlsSize [GooseExts] [GoGlobalContext] : val
+opaque _SigPanic [GooseExts] [GoGlobalContext] : val
 
-axiom freeMStack [GooseExts] [GoGlobalContext] : val
+opaque _SigDefault [GooseExts] [GoGlobalContext] : val
 
-axiom freeMRef [GooseExts] [GoGlobalContext] : val
+opaque _SigGoExit [GooseExts] [GoGlobalContext] : val
 
-axiom freeMWait [GooseExts] [GoGlobalContext] : val
+opaque _SigSetStack [GooseExts] [GoGlobalContext] : val
 
-axiom mRedZoneSize [GooseExts] [GoGlobalContext] : val
+opaque _SigUnblock [GooseExts] [GoGlobalContext] : val
 
-axiom _SigNotify [GooseExts] [GoGlobalContext] : val
+opaque _SigIgn [GooseExts] [GoGlobalContext] : val
 
-axiom _SigKill [GooseExts] [GoGlobalContext] : val
+opaque waitReasonZero [GooseExts] [GoGlobalContext] : val
 
-axiom _SigThrow [GooseExts] [GoGlobalContext] : val
+opaque waitReasonGCAssistMarking [GooseExts] [GoGlobalContext] : val
 
-axiom _SigPanic [GooseExts] [GoGlobalContext] : val
+opaque waitReasonIOWait [GooseExts] [GoGlobalContext] : val
 
-axiom _SigDefault [GooseExts] [GoGlobalContext] : val
+opaque waitReasonDumpingHeap [GooseExts] [GoGlobalContext] : val
 
-axiom _SigGoExit [GooseExts] [GoGlobalContext] : val
+opaque waitReasonGarbageCollection [GooseExts] [GoGlobalContext] : val
 
-axiom _SigSetStack [GooseExts] [GoGlobalContext] : val
+opaque waitReasonGarbageCollectionScan [GooseExts] [GoGlobalContext] : val
 
-axiom _SigUnblock [GooseExts] [GoGlobalContext] : val
+opaque waitReasonPanicWait [GooseExts] [GoGlobalContext] : val
 
-axiom _SigIgn [GooseExts] [GoGlobalContext] : val
+opaque waitReasonGCAssistWait [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonZero [GooseExts] [GoGlobalContext] : val
+opaque waitReasonGCSweepWait [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonGCAssistMarking [GooseExts] [GoGlobalContext] : val
+opaque waitReasonGCScavengeWait [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonIOWait [GooseExts] [GoGlobalContext] : val
+opaque waitReasonFinalizerWait [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonDumpingHeap [GooseExts] [GoGlobalContext] : val
+opaque waitReasonForceGCIdle [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonGarbageCollection [GooseExts] [GoGlobalContext] : val
+opaque waitReasonUpdateGOMAXPROCSIdle [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonGarbageCollectionScan [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSemacquire [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonPanicWait [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSleep [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonGCAssistWait [GooseExts] [GoGlobalContext] : val
+opaque waitReasonChanReceiveNilChan [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonGCSweepWait [GooseExts] [GoGlobalContext] : val
+opaque waitReasonChanSendNilChan [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonGCScavengeWait [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSelectNoCases [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonFinalizerWait [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSelect [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonForceGCIdle [GooseExts] [GoGlobalContext] : val
+opaque waitReasonChanReceive [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonUpdateGOMAXPROCSIdle [GooseExts] [GoGlobalContext] : val
+opaque waitReasonChanSend [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSemacquire [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSyncCondWait [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSleep [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSyncMutexLock [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonChanReceiveNilChan [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSyncRWMutexRLock [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonChanSendNilChan [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSyncRWMutexLock [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSelectNoCases [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSyncWaitGroupWait [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSelect [GooseExts] [GoGlobalContext] : val
+opaque waitReasonTraceReaderBlocked [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonChanReceive [GooseExts] [GoGlobalContext] : val
+opaque waitReasonWaitForGCCycle [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonChanSend [GooseExts] [GoGlobalContext] : val
+opaque waitReasonGCWorkerIdle [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSyncCondWait [GooseExts] [GoGlobalContext] : val
+opaque waitReasonGCWorkerActive [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSyncMutexLock [GooseExts] [GoGlobalContext] : val
+opaque waitReasonPreempted [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSyncRWMutexRLock [GooseExts] [GoGlobalContext] : val
+opaque waitReasonDebugCall [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSyncRWMutexLock [GooseExts] [GoGlobalContext] : val
+opaque waitReasonGCMarkTermination [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSyncWaitGroupWait [GooseExts] [GoGlobalContext] : val
+opaque waitReasonStoppingTheWorld [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonTraceReaderBlocked [GooseExts] [GoGlobalContext] : val
+opaque waitReasonFlushProcCaches [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonWaitForGCCycle [GooseExts] [GoGlobalContext] : val
+opaque waitReasonTraceGoroutineStatus [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonGCWorkerIdle [GooseExts] [GoGlobalContext] : val
+opaque waitReasonTraceProcStatus [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonGCWorkerActive [GooseExts] [GoGlobalContext] : val
+opaque waitReasonPageTraceFlush [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonPreempted [GooseExts] [GoGlobalContext] : val
+opaque waitReasonCoroutine [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonDebugCall [GooseExts] [GoGlobalContext] : val
+opaque waitReasonGCWeakToStrongWait [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonGCMarkTermination [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSynctestRun [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonStoppingTheWorld [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSynctestWait [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonFlushProcCaches [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSynctestChanReceive [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonTraceGoroutineStatus [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSynctestChanSend [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonTraceProcStatus [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSynctestSelect [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonPageTraceFlush [GooseExts] [GoGlobalContext] : val
+opaque waitReasonSynctestWaitGroupWait [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonCoroutine [GooseExts] [GoGlobalContext] : val
+opaque waitReasonCleanupWait [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonGCWeakToStrongWait [GooseExts] [GoGlobalContext] : val
+opaque framepointer_enabled [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSynctestRun [GooseExts] [GoGlobalContext] : val
+opaque rwmutexMaxReaders [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSynctestWait [GooseExts] [GoGlobalContext] : val
+opaque debugSelect [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSynctestChanReceive [GooseExts] [GoGlobalContext] : val
+opaque selectSend [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSynctestChanSend [GooseExts] [GoGlobalContext] : val
+opaque selectRecv [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSynctestSelect [GooseExts] [GoGlobalContext] : val
+opaque selectDefault [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonSynctestWaitGroupWait [GooseExts] [GoGlobalContext] : val
+opaque semTabSize [GooseExts] [GoGlobalContext] : val
 
-axiom waitReasonCleanupWait [GooseExts] [GoGlobalContext] : val
+opaque semaBlockProfile [GooseExts] [GoGlobalContext] : val
 
-axiom framepointer_enabled [GooseExts] [GoGlobalContext] : val
+opaque semaMutexProfile [GooseExts] [GoGlobalContext] : val
 
-axiom rwmutexMaxReaders [GooseExts] [GoGlobalContext] : val
+opaque _SIG_DFL [GooseExts] [GoGlobalContext] : val
 
-axiom debugSelect [GooseExts] [GoGlobalContext] : val
+opaque _SIG_IGN [GooseExts] [GoGlobalContext] : val
 
-axiom selectSend [GooseExts] [GoGlobalContext] : val
+opaque sigPreempt [GooseExts] [GoGlobalContext] : val
 
-axiom selectRecv [GooseExts] [GoGlobalContext] : val
+opaque preemptMSupported [GooseExts] [GoGlobalContext] : val
 
-axiom selectDefault [GooseExts] [GoGlobalContext] : val
+opaque sigIdle [GooseExts] [GoGlobalContext] : val
 
-axiom semTabSize [GooseExts] [GoGlobalContext] : val
+opaque sigReceiving [GooseExts] [GoGlobalContext] : val
 
-axiom semaBlockProfile [GooseExts] [GoGlobalContext] : val
+opaque sigSending [GooseExts] [GoGlobalContext] : val
 
-axiom semaMutexProfile [GooseExts] [GoGlobalContext] : val
+opaque mantbits64 [GooseExts] [GoGlobalContext] : val
 
-axiom _SIG_DFL [GooseExts] [GoGlobalContext] : val
+opaque expbits64 [GooseExts] [GoGlobalContext] : val
 
-axiom _SIG_IGN [GooseExts] [GoGlobalContext] : val
+opaque bias64 [GooseExts] [GoGlobalContext] : val
 
-axiom sigPreempt [GooseExts] [GoGlobalContext] : val
+opaque nan64 [GooseExts] [GoGlobalContext] : val
 
-axiom preemptMSupported [GooseExts] [GoGlobalContext] : val
+opaque inf64 [GooseExts] [GoGlobalContext] : val
 
-axiom sigIdle [GooseExts] [GoGlobalContext] : val
+opaque neg64 [GooseExts] [GoGlobalContext] : val
 
-axiom sigReceiving [GooseExts] [GoGlobalContext] : val
+opaque mantbits32 [GooseExts] [GoGlobalContext] : val
 
-axiom sigSending [GooseExts] [GoGlobalContext] : val
+opaque expbits32 [GooseExts] [GoGlobalContext] : val
 
-axiom mantbits64 [GooseExts] [GoGlobalContext] : val
+opaque bias32 [GooseExts] [GoGlobalContext] : val
 
-axiom expbits64 [GooseExts] [GoGlobalContext] : val
+opaque nan32 [GooseExts] [GoGlobalContext] : val
 
-axiom bias64 [GooseExts] [GoGlobalContext] : val
+opaque inf32 [GooseExts] [GoGlobalContext] : val
 
-axiom nan64 [GooseExts] [GoGlobalContext] : val
+opaque neg32 [GooseExts] [GoGlobalContext] : val
 
-axiom inf64 [GooseExts] [GoGlobalContext] : val
+opaque stackSystem [GooseExts] [GoGlobalContext] : val
 
-axiom neg64 [GooseExts] [GoGlobalContext] : val
+opaque stackMin [GooseExts] [GoGlobalContext] : val
 
-axiom mantbits32 [GooseExts] [GoGlobalContext] : val
+opaque fixedStack0 [GooseExts] [GoGlobalContext] : val
 
-axiom expbits32 [GooseExts] [GoGlobalContext] : val
+opaque fixedStack1 [GooseExts] [GoGlobalContext] : val
 
-axiom bias32 [GooseExts] [GoGlobalContext] : val
+opaque fixedStack2 [GooseExts] [GoGlobalContext] : val
 
-axiom nan32 [GooseExts] [GoGlobalContext] : val
+opaque fixedStack3 [GooseExts] [GoGlobalContext] : val
 
-axiom inf32 [GooseExts] [GoGlobalContext] : val
+opaque fixedStack4 [GooseExts] [GoGlobalContext] : val
 
-axiom neg32 [GooseExts] [GoGlobalContext] : val
+opaque fixedStack5 [GooseExts] [GoGlobalContext] : val
 
-axiom stackSystem [GooseExts] [GoGlobalContext] : val
+opaque fixedStack6 [GooseExts] [GoGlobalContext] : val
 
-axiom stackMin [GooseExts] [GoGlobalContext] : val
+opaque fixedStack [GooseExts] [GoGlobalContext] : val
 
-axiom fixedStack0 [GooseExts] [GoGlobalContext] : val
+opaque stackNosplit [GooseExts] [GoGlobalContext] : val
 
-axiom fixedStack1 [GooseExts] [GoGlobalContext] : val
+opaque stackGuard [GooseExts] [GoGlobalContext] : val
 
-axiom fixedStack2 [GooseExts] [GoGlobalContext] : val
+opaque stackDebug [GooseExts] [GoGlobalContext] : val
 
-axiom fixedStack3 [GooseExts] [GoGlobalContext] : val
+opaque stackFromSystem [GooseExts] [GoGlobalContext] : val
 
-axiom fixedStack4 [GooseExts] [GoGlobalContext] : val
+opaque stackFaultOnFree [GooseExts] [GoGlobalContext] : val
 
-axiom fixedStack5 [GooseExts] [GoGlobalContext] : val
+opaque stackNoCache [GooseExts] [GoGlobalContext] : val
 
-axiom fixedStack6 [GooseExts] [GoGlobalContext] : val
+opaque debugCheckBP [GooseExts] [GoGlobalContext] : val
 
-axiom fixedStack [GooseExts] [GoGlobalContext] : val
+opaque uintptrMask [GooseExts] [GoGlobalContext] : val
 
-axiom stackNosplit [GooseExts] [GoGlobalContext] : val
+opaque stackPreempt [GooseExts] [GoGlobalContext] : val
 
-axiom stackGuard [GooseExts] [GoGlobalContext] : val
+opaque stackFork [GooseExts] [GoGlobalContext] : val
 
-axiom stackDebug [GooseExts] [GoGlobalContext] : val
+opaque stackForceMove [GooseExts] [GoGlobalContext] : val
 
-axiom stackFromSystem [GooseExts] [GoGlobalContext] : val
+opaque stackPoisonMin [GooseExts] [GoGlobalContext] : val
 
-axiom stackFaultOnFree [GooseExts] [GoGlobalContext] : val
+opaque tmpStringBufSize [GooseExts] [GoGlobalContext] : val
 
-axiom stackNoCache [GooseExts] [GoGlobalContext] : val
+opaque hashLoad [GooseExts] [GoGlobalContext] : val
 
-axiom debugCheckBP [GooseExts] [GoGlobalContext] : val
+opaque debugPcln [GooseExts] [GoGlobalContext] : val
 
-axiom uintptrMask [GooseExts] [GoGlobalContext] : val
+opaque bubbleAssocUnbubbled [GooseExts] [GoGlobalContext] : val
 
-axiom stackPreempt [GooseExts] [GoGlobalContext] : val
+opaque bubbleAssocCurrentBubble [GooseExts] [GoGlobalContext] : val
 
-axiom stackFork [GooseExts] [GoGlobalContext] : val
+opaque bubbleAssocOtherBubble [GooseExts] [GoGlobalContext] : val
 
-axiom stackForceMove [GooseExts] [GoGlobalContext] : val
+opaque minTagBits [GooseExts] [GoGlobalContext] : val
 
-axiom stackPoisonMin [GooseExts] [GoGlobalContext] : val
+opaque tagAlignBits [GooseExts] [GoGlobalContext] : val
 
-axiom tmpStringBufSize [GooseExts] [GoGlobalContext] : val
+opaque tagAlign [GooseExts] [GoGlobalContext] : val
 
-axiom hashLoad [GooseExts] [GoGlobalContext] : val
+opaque defaultAddrBits [GooseExts] [GoGlobalContext] : val
 
-axiom debugPcln [GooseExts] [GoGlobalContext] : val
+opaque aixAddrBits [GooseExts] [GoGlobalContext] : val
 
-axiom bubbleAssocUnbubbled [GooseExts] [GoGlobalContext] : val
+opaque freebsdAmd64AddrBits [GooseExts] [GoGlobalContext] : val
 
-axiom bubbleAssocCurrentBubble [GooseExts] [GoGlobalContext] : val
+opaque riscv64AddrBits [GooseExts] [GoGlobalContext] : val
 
-axiom bubbleAssocOtherBubble [GooseExts] [GoGlobalContext] : val
+opaque addrBits [GooseExts] [GoGlobalContext] : val
 
-axiom minTagBits [GooseExts] [GoGlobalContext] : val
+opaque tagBits [GooseExts] [GoGlobalContext] : val
 
-axiom tagAlignBits [GooseExts] [GoGlobalContext] : val
+opaque timerHeaped [GooseExts] [GoGlobalContext] : val
 
-axiom tagAlign [GooseExts] [GoGlobalContext] : val
+opaque timerModified [GooseExts] [GoGlobalContext] : val
 
-axiom defaultAddrBits [GooseExts] [GoGlobalContext] : val
+opaque timerZombie [GooseExts] [GoGlobalContext] : val
 
-axiom aixAddrBits [GooseExts] [GoGlobalContext] : val
+opaque timerDebug [GooseExts] [GoGlobalContext] : val
 
-axiom freebsdAmd64AddrBits [GooseExts] [GoGlobalContext] : val
+opaque maxWhen [GooseExts] [GoGlobalContext] : val
 
-axiom riscv64AddrBits [GooseExts] [GoGlobalContext] : val
+opaque verifyTimers [GooseExts] [GoGlobalContext] : val
 
-axiom addrBits [GooseExts] [GoGlobalContext] : val
+opaque timerHeapN [GooseExts] [GoGlobalContext] : val
 
-axiom tagBits [GooseExts] [GoGlobalContext] : val
+opaque defaultTraceAdvancePeriod [GooseExts] [GoGlobalContext] : val
 
-axiom timerHeaped [GooseExts] [GoGlobalContext] : val
+opaque traceAllocFreeTypesBatch [GooseExts] [GoGlobalContext] : val
 
-axiom timerModified [GooseExts] [GoGlobalContext] : val
+opaque traceAllocFreeInfoBatch [GooseExts] [GoGlobalContext] : val
 
-axiom timerZombie [GooseExts] [GoGlobalContext] : val
+opaque usesLR [GooseExts] [GoGlobalContext] : val
 
-axiom timerDebug [GooseExts] [GoGlobalContext] : val
+opaque tracebackInnerFrames [GooseExts] [GoGlobalContext] : val
 
-axiom maxWhen [GooseExts] [GoGlobalContext] : val
+opaque tracebackOuterFrames [GooseExts] [GoGlobalContext] : val
 
-axiom verifyTimers [GooseExts] [GoGlobalContext] : val
+opaque unwindPrintErrors [GooseExts] [GoGlobalContext] : val
 
-axiom timerHeapN [GooseExts] [GoGlobalContext] : val
+opaque unwindSilentErrors [GooseExts] [GoGlobalContext] : val
 
-axiom defaultTraceAdvancePeriod [GooseExts] [GoGlobalContext] : val
+opaque unwindTrap [GooseExts] [GoGlobalContext] : val
 
-axiom traceAllocFreeTypesBatch [GooseExts] [GoGlobalContext] : val
+opaque unwindJumpStack [GooseExts] [GoGlobalContext] : val
 
-axiom traceAllocFreeInfoBatch [GooseExts] [GoGlobalContext] : val
+opaque traceBytesPerNumber [GooseExts] [GoGlobalContext] : val
 
-axiom usesLR [GooseExts] [GoGlobalContext] : val
+opaque traceRegionAllocBlockData [GooseExts] [GoGlobalContext] : val
 
-axiom tracebackInnerFrames [GooseExts] [GoGlobalContext] : val
+opaque traceBlockGeneric [GooseExts] [GoGlobalContext] : val
 
-axiom tracebackOuterFrames [GooseExts] [GoGlobalContext] : val
+opaque traceBlockForever [GooseExts] [GoGlobalContext] : val
 
-axiom unwindPrintErrors [GooseExts] [GoGlobalContext] : val
+opaque traceBlockNet [GooseExts] [GoGlobalContext] : val
 
-axiom unwindSilentErrors [GooseExts] [GoGlobalContext] : val
+opaque traceBlockSelect [GooseExts] [GoGlobalContext] : val
 
-axiom unwindTrap [GooseExts] [GoGlobalContext] : val
+opaque traceBlockCondWait [GooseExts] [GoGlobalContext] : val
 
-axiom unwindJumpStack [GooseExts] [GoGlobalContext] : val
+opaque traceBlockSync [GooseExts] [GoGlobalContext] : val
 
-axiom traceBytesPerNumber [GooseExts] [GoGlobalContext] : val
+opaque traceBlockChanSend [GooseExts] [GoGlobalContext] : val
 
-axiom traceRegionAllocBlockData [GooseExts] [GoGlobalContext] : val
+opaque traceBlockChanRecv [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockGeneric [GooseExts] [GoGlobalContext] : val
+opaque traceBlockGCMarkAssist [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockForever [GooseExts] [GoGlobalContext] : val
+opaque traceBlockGCSweep [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockNet [GooseExts] [GoGlobalContext] : val
+opaque traceBlockSystemGoroutine [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockSelect [GooseExts] [GoGlobalContext] : val
+opaque traceBlockPreempted [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockCondWait [GooseExts] [GoGlobalContext] : val
+opaque traceBlockDebugCall [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockSync [GooseExts] [GoGlobalContext] : val
+opaque traceBlockUntilGCEnds [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockChanSend [GooseExts] [GoGlobalContext] : val
+opaque traceBlockSleep [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockChanRecv [GooseExts] [GoGlobalContext] : val
+opaque traceBlockGCWeakToStrongWait [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockGCMarkAssist [GooseExts] [GoGlobalContext] : val
+opaque traceBlockSynctest [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockGCSweep [GooseExts] [GoGlobalContext] : val
+opaque traceGoStopGeneric [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockSystemGoroutine [GooseExts] [GoGlobalContext] : val
+opaque traceGoStopGoSched [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockPreempted [GooseExts] [GoGlobalContext] : val
+opaque traceGoStopPreempted [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockDebugCall [GooseExts] [GoGlobalContext] : val
+opaque debugTraceReentrancy [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockUntilGCEnds [GooseExts] [GoGlobalContext] : val
+opaque logicalStackSentinel [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockSleep [GooseExts] [GoGlobalContext] : val
+opaque traceTimeDiv [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockGCWeakToStrongWait [GooseExts] [GoGlobalContext] : val
+opaque runeError [GooseExts] [GoGlobalContext] : val
 
-axiom traceBlockSynctest [GooseExts] [GoGlobalContext] : val
+opaque runeSelf [GooseExts] [GoGlobalContext] : val
 
-axiom traceGoStopGeneric [GooseExts] [GoGlobalContext] : val
+opaque maxRune [GooseExts] [GoGlobalContext] : val
 
-axiom traceGoStopGoSched [GooseExts] [GoGlobalContext] : val
+opaque surrogateMin [GooseExts] [GoGlobalContext] : val
 
-axiom traceGoStopPreempted [GooseExts] [GoGlobalContext] : val
+opaque surrogateMax [GooseExts] [GoGlobalContext] : val
 
-axiom debugTraceReentrancy [GooseExts] [GoGlobalContext] : val
+opaque t1 [GooseExts] [GoGlobalContext] : val
 
-axiom logicalStackSentinel [GooseExts] [GoGlobalContext] : val
+opaque tx [GooseExts] [GoGlobalContext] : val
 
-axiom traceTimeDiv [GooseExts] [GoGlobalContext] : val
+opaque t2 [GooseExts] [GoGlobalContext] : val
 
-axiom runeError [GooseExts] [GoGlobalContext] : val
+opaque t3 [GooseExts] [GoGlobalContext] : val
 
-axiom runeSelf [GooseExts] [GoGlobalContext] : val
+opaque t4 [GooseExts] [GoGlobalContext] : val
 
-axiom maxRune [GooseExts] [GoGlobalContext] : val
+opaque t5 [GooseExts] [GoGlobalContext] : val
 
-axiom surrogateMin [GooseExts] [GoGlobalContext] : val
+opaque maskx [GooseExts] [GoGlobalContext] : val
 
-axiom surrogateMax [GooseExts] [GoGlobalContext] : val
+opaque mask2 [GooseExts] [GoGlobalContext] : val
 
-axiom t1 [GooseExts] [GoGlobalContext] : val
+opaque mask3 [GooseExts] [GoGlobalContext] : val
 
-axiom tx [GooseExts] [GoGlobalContext] : val
+opaque mask4 [GooseExts] [GoGlobalContext] : val
 
-axiom t2 [GooseExts] [GoGlobalContext] : val
+opaque rune1Max [GooseExts] [GoGlobalContext] : val
 
-axiom t3 [GooseExts] [GoGlobalContext] : val
+opaque rune2Max [GooseExts] [GoGlobalContext] : val
 
-axiom t4 [GooseExts] [GoGlobalContext] : val
+opaque rune3Max [GooseExts] [GoGlobalContext] : val
 
-axiom t5 [GooseExts] [GoGlobalContext] : val
+opaque locb [GooseExts] [GoGlobalContext] : val
 
-axiom maskx [GooseExts] [GoGlobalContext] : val
+opaque hicb [GooseExts] [GoGlobalContext] : val
 
-axiom mask2 [GooseExts] [GoGlobalContext] : val
+opaque valgrindenabled [GooseExts] [GoGlobalContext] : val
 
-axiom mask3 [GooseExts] [GoGlobalContext] : val
+opaque _AT_SYSINFO_EHDR [GooseExts] [GoGlobalContext] : val
 
-axiom mask4 [GooseExts] [GoGlobalContext] : val
+opaque _PT_LOAD [GooseExts] [GoGlobalContext] : val
 
-axiom rune1Max [GooseExts] [GoGlobalContext] : val
+opaque _PT_DYNAMIC [GooseExts] [GoGlobalContext] : val
 
-axiom rune2Max [GooseExts] [GoGlobalContext] : val
+opaque _DT_NULL [GooseExts] [GoGlobalContext] : val
 
-axiom rune3Max [GooseExts] [GoGlobalContext] : val
+opaque _DT_HASH [GooseExts] [GoGlobalContext] : val
 
-axiom locb [GooseExts] [GoGlobalContext] : val
+opaque _DT_STRTAB [GooseExts] [GoGlobalContext] : val
 
-axiom hicb [GooseExts] [GoGlobalContext] : val
+opaque _DT_SYMTAB [GooseExts] [GoGlobalContext] : val
 
-axiom valgrindenabled [GooseExts] [GoGlobalContext] : val
+opaque _DT_GNU_HASH [GooseExts] [GoGlobalContext] : val
 
-axiom _AT_SYSINFO_EHDR [GooseExts] [GoGlobalContext] : val
+opaque _DT_VERSYM [GooseExts] [GoGlobalContext] : val
 
-axiom _PT_LOAD [GooseExts] [GoGlobalContext] : val
+opaque _DT_VERDEF [GooseExts] [GoGlobalContext] : val
 
-axiom _PT_DYNAMIC [GooseExts] [GoGlobalContext] : val
+opaque _VER_FLG_BASE [GooseExts] [GoGlobalContext] : val
 
-axiom _DT_NULL [GooseExts] [GoGlobalContext] : val
+opaque _SHN_UNDEF [GooseExts] [GoGlobalContext] : val
 
-axiom _DT_HASH [GooseExts] [GoGlobalContext] : val
+opaque _SHT_DYNSYM [GooseExts] [GoGlobalContext] : val
 
-axiom _DT_STRTAB [GooseExts] [GoGlobalContext] : val
+opaque _STT_FUNC [GooseExts] [GoGlobalContext] : val
 
-axiom _DT_SYMTAB [GooseExts] [GoGlobalContext] : val
+opaque _STT_NOTYPE [GooseExts] [GoGlobalContext] : val
 
-axiom _DT_GNU_HASH [GooseExts] [GoGlobalContext] : val
+opaque _STB_GLOBAL [GooseExts] [GoGlobalContext] : val
 
-axiom _DT_VERSYM [GooseExts] [GoGlobalContext] : val
+opaque _STB_WEAK [GooseExts] [GoGlobalContext] : val
 
-axiom _DT_VERDEF [GooseExts] [GoGlobalContext] : val
+opaque _EI_NIDENT [GooseExts] [GoGlobalContext] : val
 
-axiom _VER_FLG_BASE [GooseExts] [GoGlobalContext] : val
+opaque vdsoSymTabSize [GooseExts] [GoGlobalContext] : val
 
-axiom _SHN_UNDEF [GooseExts] [GoGlobalContext] : val
+opaque vdsoDynSize [GooseExts] [GoGlobalContext] : val
 
-axiom _SHT_DYNSYM [GooseExts] [GoGlobalContext] : val
+opaque vdsoSymStringsSize [GooseExts] [GoGlobalContext] : val
 
-axiom _STT_FUNC [GooseExts] [GoGlobalContext] : val
+opaque vdsoVerSymSize [GooseExts] [GoGlobalContext] : val
 
-axiom _STT_NOTYPE [GooseExts] [GoGlobalContext] : val
+opaque vdsoHashSize [GooseExts] [GoGlobalContext] : val
 
-axiom _STB_GLOBAL [GooseExts] [GoGlobalContext] : val
+opaque vdsoBloomSizeScale [GooseExts] [GoGlobalContext] : val
 
-axiom _STB_WEAK [GooseExts] [GoGlobalContext] : val
-
-axiom _EI_NIDENT [GooseExts] [GoGlobalContext] : val
-
-axiom vdsoSymTabSize [GooseExts] [GoGlobalContext] : val
-
-axiom vdsoDynSize [GooseExts] [GoGlobalContext] : val
-
-axiom vdsoSymStringsSize [GooseExts] [GoGlobalContext] : val
-
-axiom vdsoVerSymSize [GooseExts] [GoGlobalContext] : val
-
-axiom vdsoHashSize [GooseExts] [GoGlobalContext] : val
-
-axiom vdsoBloomSizeScale [GooseExts] [GoGlobalContext] : val
-
-axiom vdsoArrayMax [GooseExts] [GoGlobalContext] : val
+opaque vdsoArrayMax [GooseExts] [GoGlobalContext] : val
 
 noncomputable def useAeshash [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.useAeshash"
@@ -3744,11 +3746,6 @@ noncomputable def cgoHasExtraM [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def cgoAlwaysFalse [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.cgoAlwaysFalse"
 
-noncomputable def cgo_yield [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.cgo_yield"
-
-axiom cgo_yield.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def _cgo_mmap [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime._cgo_mmap"
 
@@ -3775,11 +3772,6 @@ noncomputable def cgroupCPU [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def containermaxprocsNonDefault [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.containermaxprocsNonDefault"
-
-noncomputable def containermaxprocs [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.containermaxprocs"
-
-axiom containermaxprocs.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def x86HasAVX [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.x86HasAVX"
@@ -3817,11 +3809,6 @@ noncomputable def memmoveBits [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def cpuprof [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.cpuprof"
 
-noncomputable def debugPinnerKeepUnpin [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.debugPinnerKeepUnpin"
-
-axiom debugPinnerKeepUnpin.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def allDloggers [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.allDloggers"
 
@@ -3831,31 +3818,11 @@ noncomputable def _cgo_setenv [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def _cgo_unsetenv [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime._cgo_unsetenv"
 
-noncomputable def boundsErrorFmts [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.boundsErrorFmts"
-
-axiom boundsErrorFmts.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def boundsNegErrorFmts [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.boundsNegErrorFmts"
-
-axiom boundsNegErrorFmts.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def defaultGOROOT [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.defaultGOROOT"
 
 noncomputable def buildVersion [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.buildVersion"
-
-noncomputable def fastlog2Table [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.fastlog2Table"
-
-axiom fastlog2Table.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def inf [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.inf"
-
-axiom inf.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def dumpfd [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.dumpfd"
@@ -3875,96 +3842,11 @@ noncomputable def typecache [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def freemark [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.freemark"
 
-noncomputable def dumphdr [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.dumphdr"
-
-axiom dumphdr.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def itabLock [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.itabLock"
 
-noncomputable def itabTable [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.itabTable"
-
-axiom itabTable.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def itabTableInit [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.itabTableInit"
-
-axiom itabTableInit.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def uint16Eface [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.uint16Eface"
-
-axiom uint16Eface.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def uint32Eface [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.uint32Eface"
-
-axiom uint32Eface.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def uint64Eface [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.uint64Eface"
-
-axiom uint64Eface.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def stringEface [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.stringEface"
-
-axiom stringEface.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def sliceEface [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.sliceEface"
-
-axiom sliceEface.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def uint16Type [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.uint16Type"
-
-axiom uint16Type.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def uint32Type [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.uint32Type"
-
-axiom uint32Type.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def uint64Type [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.uint64Type"
-
-axiom uint64Type.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def stringType [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.stringType"
-
-axiom stringType.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def sliceType [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.sliceType"
-
-axiom sliceType.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def emptyTypeAssertCache [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.emptyTypeAssertCache"
-
-axiom emptyTypeAssertCache.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def emptyInterfaceSwitchCache [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.emptyInterfaceSwitchCache"
-
-axiom emptyInterfaceSwitchCache.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def staticuint64s [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.staticuint64s"
-
-noncomputable def lockNames [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.lockNames"
-
-axiom lockNames.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def lockPartialOrder [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.lockPartialOrder"
-
-axiom lockPartialOrder.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def physPageSize [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.physPageSize"
@@ -3990,52 +3872,17 @@ noncomputable def globalAlloc [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def persistentChunks [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.persistentChunks"
 
-noncomputable def mallocScanTable [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.mallocScanTable"
-
-axiom mallocScanTable.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def mallocNoScanTable [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.mallocNoScanTable"
-
-axiom mallocNoScanTable.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def maps_errNilAssign [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.maps_errNilAssign"
-
-axiom maps_errNilAssign.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def debugPtrmask [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.debugPtrmask"
 
 noncomputable def emptymspan [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.emptymspan"
 
-noncomputable def useCheckmark [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.useCheckmark"
-
-axiom useCheckmark.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def cleanupFnPtrMask [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.cleanupFnPtrMask"
-
-axiom cleanupFnPtrMask.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def cleanupBlockPtrMask [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.cleanupBlockPtrMask"
 
 noncomputable def gcCleanups [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.gcCleanups"
-
-noncomputable def adviseUnused [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.adviseUnused"
-
-axiom adviseUnused.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def metricsSema [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.metricsSema"
-
-axiom metricsSema.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def metricsInit [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.metricsInit"
@@ -4079,11 +3926,6 @@ noncomputable def finexecuted [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def allfin [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.allfin"
 
-noncomputable def finalizer1 [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.finalizer1"
-
-axiom finalizer1.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def gcphase [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.gcphase"
 
@@ -4092,11 +3934,6 @@ noncomputable def writeBarrier [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def gcBlackenEnabled [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.gcBlackenEnabled"
-
-noncomputable def gcMarkWorkerModeStrings [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.gcMarkWorkerModeStrings"
-
-axiom gcMarkWorkerModeStrings.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def work [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.work"
@@ -4116,11 +3953,6 @@ noncomputable def boringCaches [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def gcCPULimiter [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.gcCPULimiter"
 
-noncomputable def oneptrmask [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.oneptrmask"
-
-axiom oneptrmask.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def gcController [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.gcController"
 
@@ -4136,28 +3968,8 @@ noncomputable def sweep [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def mheap_ [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.mheap_"
 
-noncomputable def mSpanStateNames [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.mSpanStateNames"
-
-axiom mSpanStateNames.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def gcBitsArenas [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.gcBitsArenas"
-
-noncomputable def levelBits [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.levelBits"
-
-axiom levelBits.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def levelShift [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.levelShift"
-
-axiom levelShift.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def levelLogPages [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.levelLogPages"
-
-axiom levelLogPages.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def profInsertLock [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.profInsertLock"
@@ -4192,39 +4004,14 @@ noncomputable def blockprofilerate [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def mutexprofilerate [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.mutexprofilerate"
 
-noncomputable def MemProfileRate [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.MemProfileRate"
-
-axiom MemProfileRate.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def disableMemoryProfiling [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.disableMemoryProfiling"
-
-noncomputable def goroutineProfile [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.goroutineProfile"
-
-axiom goroutineProfile.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def minOffAddr [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.minOffAddr"
-
-axiom minOffAddr.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def maxOffAddr [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.maxOffAddr"
-
-axiom maxOffAddr.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def spanSetBlockPool [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.spanSetBlockPool"
 
 noncomputable def memstats [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.memstats"
-
-noncomputable def doubleCheckReadMemStats [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.doubleCheckReadMemStats"
-
-axiom doubleCheckReadMemStats.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def netpollInitLock [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.netpollInitLock"
@@ -4238,36 +4025,11 @@ noncomputable def pollcache [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def netpollWaiters [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.netpollWaiters"
 
-noncomputable def pdEface [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.pdEface"
-
-axiom pdEface.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def pdType [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.pdType"
-
-axiom pdType.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def epfd [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.epfd"
-
-axiom epfd.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def netpollEventFd [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.netpollEventFd"
 
 noncomputable def netpollWakeSig [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.netpollWakeSig"
-
-noncomputable def haveHighResSleep [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.haveHighResSleep"
-
-axiom haveHighResSleep.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def procAuxv [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.procAuxv"
-
-axiom procAuxv.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def addrspace_vec [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.addrspace_vec"
@@ -4278,78 +4040,8 @@ noncomputable def auxvreadbuf [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def secureMode [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.secureMode"
 
-noncomputable def sysTHPSizePath [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.sysTHPSizePath"
-
-axiom sysTHPSizePath.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def urandom_dev [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.urandom_dev"
-
-axiom urandom_dev.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def perThreadSyscall [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.perThreadSyscall"
-
-noncomputable def sigset_all [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.sigset_all"
-
-axiom sigset_all.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def shiftError [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.shiftError"
-
-axiom shiftError.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def divideError [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.divideError"
-
-axiom divideError.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def overflowError [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.overflowError"
-
-axiom overflowError.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def floatError [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.floatError"
-
-axiom floatError.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def memoryError [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.memoryError"
-
-axiom memoryError.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def simdImmError [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.simdImmError"
-
-axiom simdImmError.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def rangeDoneError [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.rangeDoneError"
-
-axiom rangeDoneError.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def rangePanicError [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.rangePanicError"
-
-axiom rangePanicError.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def rangeExhaustedError [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.rangeExhaustedError"
-
-axiom rangeExhaustedError.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def rangeMissingPanicError [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.rangeMissingPanicError"
-
-axiom rangeMissingPanicError.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def panicnil [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.panicnil"
-
-axiom panicnil.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def runningPanicDefers [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.runningPanicDefers"
@@ -4366,16 +4058,6 @@ noncomputable def didothers [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def deadlock [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.deadlock"
 
-noncomputable def pinnerLeakPanic [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.pinnerLeakPanic"
-
-axiom pinnerLeakPanic.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def asyncPreemptStack [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.asyncPreemptStack"
-
-axiom asyncPreemptStack.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def xRegAlloc [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.xRegAlloc"
 
@@ -4387,11 +4069,6 @@ noncomputable def printBacklogIndex [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def debuglock [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.debuglock"
-
-noncomputable def minhexdigits [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.minhexdigits"
-
-axiom minhexdigits.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def modinfo [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.modinfo"
@@ -4447,28 +4124,8 @@ noncomputable def allgptr [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def freezing [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.freezing"
 
-noncomputable def casgstatusAlwaysTrack [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.casgstatusAlwaysTrack"
-
-axiom casgstatusAlwaysTrack.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def stwReasonStrings [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.stwReasonStrings"
-
-axiom stwReasonStrings.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def stopTheWorldContext [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.stopTheWorldContext"
-
-noncomputable def worldsema [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.worldsema"
-
-axiom worldsema.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def gcsema [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.gcsema"
-
-axiom gcsema.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def cgoThreadStart [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.cgoThreadStart"
@@ -4503,18 +4160,8 @@ noncomputable def pendingPreemptSignals [GooseExts] [GoGlobalContext] : GoString
 noncomputable def prof [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.prof"
 
-noncomputable def forcegcperiod [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.forcegcperiod"
-
-axiom forcegcperiod.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def starttime [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.starttime"
-
-noncomputable def updatemaxprocs [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.updatemaxprocs"
-
-axiom updatemaxprocs.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def updateMaxProcsG [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.updateMaxProcsG"
@@ -4573,11 +4220,6 @@ noncomputable def auxv [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def zeroVal [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.zeroVal"
 
-noncomputable def traceback_cache [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.traceback_cache"
-
-axiom traceback_cache.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def traceback_env [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.traceback_env"
 
@@ -4595,26 +4237,6 @@ noncomputable def test_x64 [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def debug [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.debug"
-
-noncomputable def dbgvars [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.dbgvars"
-
-axiom dbgvars.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def waitReasonStrings [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.waitReasonStrings"
-
-axiom waitReasonStrings.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def isWaitingForSuspendG [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.isWaitingForSuspendG"
-
-axiom isWaitingForSuspendG.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def isIdleInSynctest [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.isIdleInSynctest"
-
-axiom isIdleInSynctest.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def allm [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.allm"
@@ -4673,16 +4295,6 @@ noncomputable def isarchive [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def _cgo_clearenv [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime._cgo_clearenv"
 
-noncomputable def chansendpc [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.chansendpc"
-
-axiom chansendpc.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def chanrecvpc [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.chanrecvpc"
-
-axiom chanrecvpc.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def semtable [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.semtable"
 
@@ -4713,11 +4325,6 @@ noncomputable def sigprofCallers [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def sigprofCallersUse [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.sigprofCallersUse"
 
-noncomputable def adjustSignalStack2Indirect [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.adjustSignalStack2Indirect"
-
-axiom adjustSignalStack2Indirect.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def crashing [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.crashing"
 
@@ -4730,23 +4337,8 @@ noncomputable def testSigusr1 [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def sigsysIgnored [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.sigsysIgnored"
 
-noncomputable def sigsetAllExiting [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.sigsetAllExiting"
-
-axiom sigsetAllExiting.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def sig [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.sig"
-
-noncomputable def sigtable [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.sigtable"
-
-axiom sigtable.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def stackPoisonCopy [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.stackPoisonCopy"
-
-axiom stackPoisonCopy.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def stackpool [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.stackpool"
@@ -4754,33 +4346,8 @@ noncomputable def stackpool [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def stackLarge [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.stackLarge"
 
-noncomputable def maxstacksize [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.maxstacksize"
-
-axiom maxstacksize.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def maxstackceiling [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.maxstackceiling"
-
-axiom maxstackceiling.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def ptrnames [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.ptrnames"
-
-axiom ptrnames.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def startingStackSize [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.startingStackSize"
-
-axiom startingStackSize.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def methodValueCallFrameObjs [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.methodValueCallFrameObjs"
-
-noncomputable def intArgRegs [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.intArgRegs"
-
-axiom intArgRegs.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def pinnedTypemaps [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.pinnedTypemaps"
@@ -4809,23 +4376,8 @@ noncomputable def overrideWrite [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def trace [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.trace"
 
-noncomputable def traceAdvanceSema [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.traceAdvanceSema"
-
-axiom traceAdvanceSema.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def traceShutdownSema [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.traceShutdownSema"
-
-axiom traceShutdownSema.init [GooseExts] [GoGlobalContext] : val
-
 noncomputable def traceAdvancer [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.traceAdvancer"
-
-noncomputable def gStatusStrings [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.gStatusStrings"
-
-axiom gStatusStrings.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def cgoTraceback [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.cgoTraceback"
@@ -4835,16 +4387,6 @@ noncomputable def cgoContext [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def cgoSymbolizer [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.cgoSymbolizer"
-
-noncomputable def traceBlockReasonStrings [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.traceBlockReasonStrings"
-
-axiom traceBlockReasonStrings.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def traceGoStopReasonStrings [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.traceGoStopReasonStrings"
-
-axiom traceGoStopReasonStrings.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def inProgress [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.inProgress"
@@ -4857,16 +4399,6 @@ noncomputable def vdsoLoadStart [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def vdsoLoadEnd [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.vdsoLoadEnd"
-
-noncomputable def vdsoLinuxVersion [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.vdsoLinuxVersion"
-
-axiom vdsoLinuxVersion.init [GooseExts] [GoGlobalContext] : val
-
-noncomputable def vdsoSymbolKeys [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.vdsoSymbolKeys"
-
-axiom vdsoSymbolKeys.init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def vdsoGettimeofdaySym [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.vdsoGettimeofdaySym"
@@ -5885,9 +5417,6 @@ noncomputable def nextHeapRandBits [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def mallocinit [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.mallocinit"
 
-noncomputable def sysReserveAligned [GooseExts] [GoGlobalContext] : GoString :=
-  go!"runtime.sysReserveAligned"
-
 noncomputable def nextFreeFast [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.nextFreeFast"
 
@@ -6556,6 +6085,12 @@ noncomputable def sysFault [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def sysReserve [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.sysReserve"
+
+noncomputable def sysReserveAligned [GooseExts] [GoGlobalContext] : GoString :=
+  go!"runtime.sysReserveAligned"
+
+noncomputable def sysUnreserve [GooseExts] [GoGlobalContext] : GoString :=
+  go!"runtime.sysUnreserve"
 
 noncomputable def sysMap [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.sysMap"
@@ -7424,6 +6959,12 @@ noncomputable def netpollAnyWaiters [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def netpollAdjustWaiters [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.netpollAdjustWaiters"
 
+noncomputable def netpollPackData [GooseExts] [GoGlobalContext] : GoString :=
+  go!"runtime.netpollPackData"
+
+noncomputable def netpollUnpackData [GooseExts] [GoGlobalContext] : GoString :=
+  go!"runtime.netpollUnpackData"
+
 noncomputable def netpollinit [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.netpollinit"
 
@@ -7603,6 +7144,15 @@ noncomputable def runPerThreadSyscall [GooseExts] [GoGlobalContext] : GoString :
 
 noncomputable def mprotect [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.mprotect"
+
+noncomputable def getKernelVersion [GooseExts] [GoGlobalContext] : GoString :=
+  go!"runtime.getKernelVersion"
+
+noncomputable def parseRelease [GooseExts] [GoGlobalContext] : GoString :=
+  go!"runtime.parseRelease"
+
+noncomputable def configure64bitsTimeOn32BitsArchitectures [GooseExts] [GoGlobalContext] : GoString :=
+  go!"runtime.configure64bitsTimeOn32BitsArchitectures"
 
 noncomputable def futex [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.futex"
@@ -10148,6 +9698,9 @@ noncomputable def traceGoroutineStackID [GooseExts] [GoGlobalContext] : GoString
 noncomputable def traceCompressStackSize [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.traceCompressStackSize"
 
+noncomputable def isInjectedCall [GooseExts] [GoGlobalContext] : GoString :=
+  go!"runtime.isInjectedCall"
+
 noncomputable def tracebackPCs [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.tracebackPCs"
 
@@ -10511,107 +10064,997 @@ noncomputable def vgetrandom [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def writeErr [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.writeErr"
 
-noncomputable instance info' : PkgInfo pkg_id.runtime where
-  pkgImportedPkgs := [pkg_id.internal.runtime.sys, pkg_id.internal.runtime.atomic]
+noncomputable def callersModel [GooseExts] [GoGlobalContext] : GoString :=
+  go!"runtime.callersModel"
 
-axiom «_».init [GooseExts] [GoGlobalContext] : val
+/-- Caller reports file and line number information about function invocations on
+    the calling goroutine's stack. The argument skip is the number of stack frames
+    to ascend, with 0 identifying the caller of Caller. (For historical reasons the
+    meaning of skip differs between Caller and [Callers].) The return values report
+    the program counter, the file name (using forward slashes as path separator, even
+    on Windows), and the line number within the file of the corresponding call.
+    The boolean ok is false if it was not possible to recover the information.
+
+    go: extern.go:309:6 -/
+noncomputable def Caller.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "skip"
+  (Let "pc" (App (Val (GoInstruction (GoAlloc go.uintptr))) (App (Val (GoInstruction (GoZeroVal go.uintptr))) (Val #())))
+  (Let "$res0" (Var "pc")
+  (Let "file" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Let "$res1" (Var "file")
+  (Let "line" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res2" (Var "line")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res3" (Var "ok")
+  (Seq (App (Val exceptionDo)
+  (Let "skip" (App (Val (GoInstruction (GoAlloc go.int))) (Var "skip"))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.SliceType go.uintptr)]))) (Val #())) (Val #(W64 1)))
+  (Let "rpc" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.uintptr)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.uintptr)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "skip")) (Val #(W64 1))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uintptr)))) (Var "rpc"))
+  (App (App (App (Val (GoInstruction (FuncResolve callers []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Frames.ty) go!"Next"))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uintptr)))) (Var "rpc"))
+  (App (App (Val (GoInstruction (FuncResolve CallersFrames []))) (Val #())) (Var "$a0")))) (Val #()))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "frame" (App (Val (GoInstruction (GoAlloc Frame.ty))) (App (Val (GoInstruction (GoZeroVal Frame.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uintptr))) (App (Val (GoInstruction (StructFieldRef Frame.ty go!"PC"))) (Var "frame")))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad go.string))) (App (Val (GoInstruction (StructFieldRef Frame.ty go!"File"))) (Var "frame")))
+  (Let "$r2" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef Frame.ty go!"Line"))) (Var "frame")))
+  (Let "$r3" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uintptr))) (Pair (App (Val (GoInstruction (GoLoad go.uintptr))) (App (Val (GoInstruction (StructFieldRef Frame.ty go!"PC"))) (Var "frame"))) (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res3") (Var "$r3")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uintptr))) (Pair (Var "$res0") (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (Var "$r1")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Frame.ty))) (Pair (Var "frame") (Var "$r0")))))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 1)))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.uintptr)))) (Pair (Var "rpc") (Var "$r0")))))))))
+  (Pair (Pair (Pair (App (Val (GoInstruction (GoLoad go.uintptr))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.string))) (Var "$res1"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "$res2"))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res3")))))))))))))
+
+/-- Callers fills the slice pc with the return program counters of function invocations
+    on the calling goroutine's stack. The argument skip is the number of stack frames
+    to skip before recording in pc, with 0 identifying the frame for Callers itself and
+    1 identifying the caller of Callers.
+    It returns the number of entries written to pc.
+
+    To translate these PCs into symbolic information such as function
+    names and line numbers, use [CallersFrames]. CallersFrames accounts
+    for inlined functions and adjusts the return program counters into
+    call program counters. Iterating over the returned slice of PCs
+    directly is discouraged, as is using [FuncForPC] on any of the
+    returned PCs, since these cannot account for inlining or return
+    program counter adjustment.
+
+    go: extern.go:332:6 -/
+noncomputable def Callers.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "skip"
+  (Lam "pc"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "pc" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.uintptr)))) (Var "pc"))
+  (Let "skip" (App (Val (GoInstruction (GoAlloc go.int))) (Var "skip"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "skip"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uintptr)))) (Var "pc"))
+  (App (App (App (Val (GoInstruction (FuncResolve callers []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uintptr)))) (Var "pc"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.uintptr)]))) (Val #())) (Var "$a0"))) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 0))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
+/-- Version returns the Go tree's version string.
+    It is either the commit hash and date at the time of the build or,
+    when possible, a release tag like "go1.3".
+
+    go: extern.go:373:6 -/
+noncomputable def Version.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.string))) (App (Val (GoInstruction (GlobalVarAddr buildVersion))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")))))
+
+/-- CallersFrames takes a slice of PC values returned by [Callers] and
+    prepares to return function/file/line information.
+    Do not change the slice until you are done with the [Frames].
+
+    go: symtab.go:80:6 -/
+noncomputable def CallersFrames.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "callers"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Frames.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Frames.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "callers" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.uintptr)))) (Var "callers"))
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc Frames.ty))) (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uintptr)))) (Var "callers"))
+  (App (Val (GoInstruction (CompositeLiteral Frames.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"callers")) (ElementExpression (go.GoType.SliceType go.uintptr) (Var "$v0")))]))))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Frames.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Frames.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (StructFieldRef Frames.ty go!"frameStore"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Frames.ty)))) (Var "f")))
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 2 Frame.ty)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Frames.ty)))) (Var "f"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Frames.ty)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType Frame.ty)))) (Pair (App (Val (GoInstruction (StructFieldRef Frames.ty go!"frames"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Frames.ty)))) (Var "f"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Frames.ty)))) (Pair (Var "f") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Frames.ty)))) (Var "$res0")))))
+
+/-- MODEL: ci.Next() is the next frame of the program counters ci.callers,
+    symbolized through the binary's tables (findfunc, the inlining tree, the
+    cgo symbolizer; goose: "inc or dec statement with unsupported type
+    uintptr", symtab.go:131), and whether another one follows. Go reads and
+    writes *ci, so a nil ci panics (nil dereference) and a concurrent call on
+    the same Frames races; the model's load and store of ci.callers do both.
+    The model stores ci.callers on every call, also on an exhausted Frames,
+    where Go only reads *ci: two concurrent Next calls on an exhausted Frames
+    race in the model and not in Go (extra behaviour, the safe direction: a
+    race is stuck in GooseLang, so a proof must exclude it). The model leaves *ci unchanged, where Go advances it, which no caller
+    observes (the fields are unexported). It does not read the words
+    ci.callers points to, which Go does (ci.callers[0]): a concurrent write to
+    them races in Go and not in the model, but Go reads them only to look them
+    up (any value gives some frames, a garbage one is skipped), and the model's
+    frames are arbitrary anyway, so no outcome of that race is missing.
+    Every exported field of the frame and more is arbitrary, a superset of
+    what Go returns (goose/model/runtime/callers_test.go: a nil Func for a frame
+    of a function inlined into its caller, Function/File/Line of the call
+    sites, the zero frame with more false once the frames are exhausted). A
+    non-nil Func is new(Func): Func is zero-size, and the semantics allocates a
+    zero-size value at an arbitrary non-null address that owns no memory, so
+    two results can be equal or not and a proof can read nothing through it, as
+    with Go's pointers into the binary's tables. startLine and Entry are
+    arbitrary too; funcInfo stays zero (unexported, read only by the runtime).
+
+    go: symtab.go:32:19 -/
+noncomputable def Frames.Next.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "ci"
+  (Lam BAnon
+  (Let "frame" (App (Val (GoInstruction (GoAlloc Frame.ty))) (App (Val (GoInstruction (GoZeroVal Frame.ty))) (Val #())))
+  (Let "$res0" (Var "frame")
+  (Let "more" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "more")
+  (Seq (App (Val exceptionDo)
+  (Let "ci" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Frames.ty)))) (Var "ci"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uintptr)))) (App (Val (GoInstruction (StructFieldRef Frames.ty go!"callers"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Frames.ty)))) (Var "ci"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uintptr))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseString []))) (Val #())) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseString []))) (Val #())) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uintptr))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "more") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uintptr))) (Pair (App (Val (GoInstruction (StructFieldRef Frame.ty go!"Entry"))) (Var "frame")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef Frame.ty go!"startLine"))) (Var "frame")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef Frame.ty go!"Line"))) (Var "frame")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (App (Val (GoInstruction (StructFieldRef Frame.ty go!"File"))) (Var "frame")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (App (Val (GoInstruction (StructFieldRef Frame.ty go!"Function"))) (Var "frame")) (Var "$r0"))))))))
+  (If (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc Func.ty))) (App (Val (GoInstruction (GoZeroVal Func.ty))) (Val #())))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Func.ty)))) (Pair (App (Val (GoInstruction (StructFieldRef Frame.ty go!"Func"))) (Var "frame")) (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uintptr))) (Pair (App (Val (GoInstruction (StructFieldRef Frame.ty go!"PC"))) (Var "frame")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.uintptr)))) (Pair (App (Val (GoInstruction (StructFieldRef Frames.ty go!"callers"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Frames.ty)))) (Var "ci"))) (Var "$r0"))))))))
+  (Pair (App (Val (GoInstruction (GoLoad Frame.ty))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1"))))))))))
+
+/-- MODEL: callersModel(skip, pcbuf) is the model of callers(skip, pcbuf), which
+    Callers calls: Go walks the calling
+    goroutine's stack (getg, sys.GetCallerPC/GetCallerSP, compiler intrinsics
+    with no Go body, and the unwinder over the binary's tables) and writes the
+    return program counters of the frames after the first skip into pcbuf[0],
+    pcbuf[1], ..., stopping at the end of the stack or of pcbuf, and returns how
+    many it wrote (tracebackPCs writes pcBuf[n] only for n < len(pcBuf)). It
+    cannot panic: a skip past the stack's depth, or negative, writes fewer
+    entries or the whole buffer. The model writes some prefix of pcbuf with
+    arbitrary words and returns its length, every n from 0 to
+    min(len(pcbuf), 2^40-1). The bound is the model assumption that a stack has
+    fewer than 2^39 frames (README.md, "Model assumption (stack depth)";
+    Perennial/TrustedCode/runtime.lean, callers.impl), so that a caller growing
+    its buffer until it is not filled (zap's stacktrace.Capture) stops. (Go: n
+    < len(pcbuf) when the stack is shallower, 0 when skip is past it,
+    len(pcbuf) when the buffer is too short: goose/model/runtime/callers_test.go).
+    It writes the cells one at a time, as Go does, so a concurrent access to
+    pcbuf races in the model as in Go. (Not a replacement of callers: under gc,
+    gomodel.Choose is false, so this body writes nothing, and the testing
+    package panics when callers finds no frame.)
+
+    go: traceback.go:30:6 -/
+noncomputable def callersModel.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "skip"
+  (Lam "pcbuf"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "pcbuf" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.uintptr)))) (Var "pcbuf"))
+  (Let "skip" (App (Val (GoInstruction (GoAlloc go.int))) (Var "skip"))
+  (Let "$r0" (Val #(W64 0))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (If (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uintptr)))) (Var "pcbuf"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.uintptr)]))) (Val #())) (Var "$a0"))))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 1099511627775)))) (Val #false)) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #())) (Val #false)))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uintptr))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uintptr))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uintptr)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uintptr)))) (Var "pcbuf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))) (Var "$r0"))))))))
+  (Lam BAnon
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
+/-- The package variables goose does not translate (the `skip` entries of the package's
+goose config): no Lean name, allocation or initialization step, so no translated code names
+them. Trusted: not running each one's Go initializer is unobservable (it terminates, cannot
+panic, and has no effect beyond the variable), for the reason given.
+
+- `cgo_yield` (`var cgo_yield = &_cgo_yield`): Addresses of other runtime variables, taken but not written (cgo.go `&_cgo_yield`; iface.go
+`&itabTableInit`; runtime1.go, a slice of `&dbgVar{name: "...", value: &debug.f}` or `atomic:
+&debug.f`, one per `GODEBUG` setting, of the fields of `debug`; vdso_linux_amd64.go, a slice of
+`vdsoSymbolKey{"__vdso_...", hash, gnuHash, &vdsoXSym}`): an address-of and composite literals of
+constants (the slices allocate), no calls, so each initializer terminates, cannot panic and has no
+effect beyond its variable. Read only by untranslated runtime code (`findRunnable`, `sighandler` and
+`sysmon`; `getitab`, `itabAdd`; `parsegodebug`, `parseRuntimeDebugVars`, `reparsedebugvars`;
+`vdsoParseSymbols`).
+- `containermaxprocs` (`var containermaxprocs = &godebugInc{name: "containermaxprocs"}`): `&godebugInc{name: "..."}` (cgroup_linux.go, proc.go, panic.go): allocates a `godebugInc` (`name
+string; inc atomic.Pointer[func()]`) holding a constant, with no calls, so each initializer terminates,
+cannot panic and has no effect beyond its variable. Read only by untranslated runtime code
+(`defaultGOMAXPROCSInit`, `defaultGOMAXPROCSUpdateEnable`, `sysmon`, `gopanic`'s `panic(nil)` check).
+- `debugPinnerKeepUnpin` (`var debugPinnerKeepUnpin bool = false`): Boolean constants (debug.go, mcheckmark.go, mstats.go, proc.go, nonwindows_stub.go): each initializer
+stores `false` or `true`, so it terminates, cannot panic and has no effect beyond its variable. Read
+only by untranslated runtime code (`debugPinnerV1`; the GC's checkmark mode, `greyobject` and others;
+`readmemstats_m`; `casgstatus`; `haveHighResSleep` by nothing on linux, and by tests through its
+`go:linkname`).
+- `boundsErrorFmts` (`var boundsErrorFmts = [...]string{ abi.BoundsIndex: "index out of range [%x] with length %y", abi.BoundsSliceAlen: "slic … [sha256:d4f1dda6e1b0889b]`): Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,
+runtime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which
+the compiler checks): each initializer stores constants (a slice literal allocates its backing array),
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated
+runtime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,
+`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,
+`adjustpointers`, `goroutineheader`, `traceStack`).
+- `boundsNegErrorFmts` (`var boundsNegErrorFmts = [...]string{ abi.BoundsIndex: "index out of range [%x]", abi.BoundsSliceAlen: "slice bounds out … [sha256:c0e13bdeb23e1a00]`): Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,
+runtime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which
+the compiler checks): each initializer stores constants (a slice literal allocates its backing array),
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated
+runtime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,
+`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,
+`adjustpointers`, `goroutineheader`, `traceStack`).
+- `fastlog2Table` (`var fastlog2Table = [1<<fastlogNumBits + 1]float64{ 0, 0.0443941193584535, 0.08746284125033943, 0.12928301694496647, 0.1 … [sha256:7c02404727bcfe1b]`): Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,
+lockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have
+the constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed
+by constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has
+no effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank
+checker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the
+stack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).
+- `inf` (`var inf = float64frombits(0x7FF0000000000000)`): `float64frombits(0x7FF0000000000000)` (float.go): `float64frombits(b)` is `*(*float64)(unsafe.Pointer(&b))`,
+a reinterpretation of its argument's bits, so the initializer terminates, cannot panic and has no
+effect beyond the variable. Read only by the untranslated `complex128div`.
+- `dumphdr` (`var dumphdr = []byte("go1.7 heap dump\n")`): `[]byte` conversions of string constants (heapdump.go, os_linux.go: the heap dump's header, the
+NUL-terminated paths of `/proc/self/auxv`, of the transparent-huge-page size and of `/dev/urandom`): each
+allocates and fills a byte slice, so it terminates, cannot panic and has no effect beyond its variable. Read only
+by untranslated runtime code (`mdump`, `sysargs`, `getHugePageSize`, `readRandom`).
+- `itabTable` (`var itabTable = &itabTableInit // pointer to current table`): Addresses of other runtime variables, taken but not written (cgo.go `&_cgo_yield`; iface.go
+`&itabTableInit`; runtime1.go, a slice of `&dbgVar{name: "...", value: &debug.f}` or `atomic:
+&debug.f`, one per `GODEBUG` setting, of the fields of `debug`; vdso_linux_amd64.go, a slice of
+`vdsoSymbolKey{"__vdso_...", hash, gnuHash, &vdsoXSym}`): an address-of and composite literals of
+constants (the slices allocate), no calls, so each initializer terminates, cannot panic and has no
+effect beyond its variable. Read only by untranslated runtime code (`findRunnable`, `sighandler` and
+`sysmon`; `getitab`, `itabAdd`; `parsegodebug`, `parseRuntimeDebugVars`, `reparsedebugvars`;
+`vdsoParseSymbols`).
+- `itabTableInit` (`var itabTableInit = itabTableType{size: itabInitSize} // starter table`): Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go
+`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,
+vdso_linux_amd64.go `vdsoVersionKey{"LINUX_2.6", 0x3ae75f6}`, iface.go `itabTableType{size:
+itabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's
+anonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect
+beyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page
+allocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch
+caches; `doRecordGoroutineProfile`, `newproc1`).
+- `uint16Eface` (`var uint16Eface any = uint16InterfacePtr(0)`): Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant
+to a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no
+calls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only
+by the initializers of `uint16Type`, ..., `pdType`, also skipped.
+- `uint32Eface` (`var uint32Eface any = uint32InterfacePtr(0)`): Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant
+to a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no
+calls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only
+by the initializers of `uint16Type`, ..., `pdType`, also skipped.
+- `uint64Eface` (`var uint64Eface any = uint64InterfacePtr(0)`): Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant
+to a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no
+calls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only
+by the initializers of `uint16Type`, ..., `pdType`, also skipped.
+- `stringEface` (`var stringEface any = stringInterfacePtr("")`): Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant
+to a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no
+calls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only
+by the initializers of `uint16Type`, ..., `pdType`, also skipped.
+- `sliceEface` (`var sliceEface any = sliceInterfacePtr(nil)`): Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant
+to a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no
+calls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only
+by the initializers of `uint16Type`, ..., `pdType`, also skipped.
+- `uint16Type` (`var uint16Type *_type = efaceOf(&uint16Eface)._type`): `efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is
+`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface
+variable (also skipped; the address is only reinterpreted, not kept or written): it terminates,
+cannot panic and has no effect beyond its variable. Read only
+by the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code
+calls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.
+- `uint32Type` (`var uint32Type *_type = efaceOf(&uint32Eface)._type`): `efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is
+`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface
+variable (also skipped; the address is only reinterpreted, not kept or written): it terminates,
+cannot panic and has no effect beyond its variable. Read only
+by the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code
+calls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.
+- `uint64Type` (`var uint64Type *_type = efaceOf(&uint64Eface)._type`): `efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is
+`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface
+variable (also skipped; the address is only reinterpreted, not kept or written): it terminates,
+cannot panic and has no effect beyond its variable. Read only
+by the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code
+calls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.
+- `stringType` (`var stringType *_type = efaceOf(&stringEface)._type`): `efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is
+`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface
+variable (also skipped; the address is only reinterpreted, not kept or written): it terminates,
+cannot panic and has no effect beyond its variable. Read only
+by the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code
+calls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.
+- `sliceType` (`var sliceType *_type = efaceOf(&sliceEface)._type`): `efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is
+`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface
+variable (also skipped; the address is only reinterpreted, not kept or written): it terminates,
+cannot panic and has no effect beyond its variable. Read only
+by the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code
+calls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.
+- `emptyTypeAssertCache` (`var emptyTypeAssertCache = abi.TypeAssertCache{Mask: 0}`): Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go
+`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,
+vdso_linux_amd64.go `vdsoVersionKey{"LINUX_2.6", 0x3ae75f6}`, iface.go `itabTableType{size:
+itabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's
+anonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect
+beyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page
+allocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch
+caches; `doRecordGoroutineProfile`, `newproc1`).
+- `emptyInterfaceSwitchCache` (`var emptyInterfaceSwitchCache = abi.InterfaceSwitchCache{Mask: 0}`): Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go
+`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,
+vdso_linux_amd64.go `vdsoVersionKey{"LINUX_2.6", 0x3ae75f6}`, iface.go `itabTableType{size:
+itabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's
+anonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect
+beyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page
+allocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch
+caches; `doRecordGoroutineProfile`, `newproc1`).
+- `lockNames` (`var lockNames = []string{ lockRankSysmon: "sysmon", lockRankScavenge: "scavenge", lockRankForcegc: "forcegc", lockRankCo … [sha256:8dfbcca011e54da3]`): Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,
+runtime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which
+the compiler checks): each initializer stores constants (a slice literal allocates its backing array),
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated
+runtime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,
+`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,
+`adjustpointers`, `goroutineheader`, `traceStack`).
+- `lockPartialOrder` (`var lockPartialOrder [][]lockRank = [][]lockRank{ lockRankSysmon: {}, lockRankScavenge: {lockRankSysmon}, lockRankForceg … [sha256:9a7ce940a99742fa]`): Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,
+lockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have
+the constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed
+by constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has
+no effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank
+checker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the
+stack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).
+- `mallocScanTable` (`var mallocScanTable = [513]func(size uintptr, typ *_type, needzero bool) unsafe.Pointer{ mallocPanic, mallocgcSmallScanN … [sha256:9e1ffb33c7f15ba5]`): Function values, not called by the initializers (pinner.go, a closure `func() { panic(...) }`;
+signal_unix.go `adjustSignalStack2`; malloc_tables_generated.go, arrays of 513 references to the
+`mallocgc*` size-class functions and `mallocPanic`): no calls, so each initializer terminates, cannot
+panic and has no effect beyond its variable. Read only by untranslated runtime code (`Pinner.Pin`,
+`adjustSignalStack`, `mallocgc`).
+- `mallocNoScanTable` (`var mallocNoScanTable = [513]func(size uintptr, typ *_type, needzero bool) unsafe.Pointer{ mallocPanic, mallocgcTinySize … [sha256:8151fb3f73227132]`): Function values, not called by the initializers (pinner.go, a closure `func() { panic(...) }`;
+signal_unix.go `adjustSignalStack2`; malloc_tables_generated.go, arrays of 513 references to the
+`mallocgc*` size-class functions and `mallocPanic`): no calls, so each initializer terminates, cannot
+panic and has no effect beyond its variable. Read only by untranslated runtime code (`Pinner.Pin`,
+`adjustSignalStack`, `mallocgc`).
+- `maps_errNilAssign` (`var maps_errNilAssign error = plainError("assignment to entry in nil map")`): `plainError("assignment to entry in nil map")` (map.go): a conversion of a string constant to
+`plainError` and then to `error`, no calls, so the initializer terminates, cannot panic and has no
+effect beyond the variable. It is pushed by `go:linkname` as `internal/runtime/maps.errNilAssign`,
+read only by that package's map assignment, which is not translated (the model's maps are its
+semantics').
+- `useCheckmark` (`var useCheckmark = false`): Boolean constants (debug.go, mcheckmark.go, mstats.go, proc.go, nonwindows_stub.go): each initializer
+stores `false` or `true`, so it terminates, cannot panic and has no effect beyond its variable. Read
+only by untranslated runtime code (`debugPinnerV1`; the GC's checkmark mode, `greyobject` and others;
+`readmemstats_m`; `casgstatus`; `haveHighResSleep` by nothing on linux, and by tests through its
+`go:linkname`).
+- `cleanupFnPtrMask` (`var cleanupFnPtrMask = [...]uint8{0b111}`): Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,
+lockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have
+the constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed
+by constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has
+no effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank
+checker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the
+stack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).
+- `adviseUnused` (`var adviseUnused = uint32(_MADV_FREE)`): Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,
+preempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,
+stack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime
+code (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;
+`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).
+`MemProfileRate` is exported, but no translated code reads or writes it.
+- `metricsSema` (`var // metrics is a map of runtime/metrics keys to data used by the runtime // to sample each metric's value. metricsIni … [sha256:44749ff25d35e8e1]`): Semaphores' initial counts (metrics.go, proc.go, trace.go): `uint32 = 1`, constants, so each initializer
+terminates, cannot panic and has no effect beyond its variable. Read only by the untranslated
+runtime's `semacquire`/`semrelease` callers (`metricsLock`, `stopTheWorld`, `gcStart`, `traceAdvance`,
+`StartTrace`, ...).
+- `finalizer1` (`var finalizer1 = [...]byte{ 1<<0 | 1<<1 | 0<<2 | 1<<3 | 1<<4 | 1<<5 | 1<<6 | 0<<7, 1<<0 | 1<<1 | 1<<2 | 1<<3 | 0<<4 | 1< … [sha256:1cd5e9563de74757]`): Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,
+lockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have
+the constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed
+by constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has
+no effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank
+checker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the
+stack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).
+- `gcMarkWorkerModeStrings` (`var gcMarkWorkerModeStrings = [...]string{ "Not worker", "GC (dedicated)", "GC (fractional)", "GC (idle)", }`): Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,
+runtime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which
+the compiler checks): each initializer stores constants (a slice literal allocates its backing array),
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated
+runtime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,
+`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,
+`adjustpointers`, `goroutineheader`, `traceStack`).
+- `oneptrmask` (`var oneptrmask = [...]uint8{1}`): Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,
+lockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have
+the constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed
+by constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has
+no effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank
+checker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the
+stack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).
+- `mSpanStateNames` (`var mSpanStateNames = []string{ "mSpanDead", "mSpanInUse", "mSpanManual", }`): Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,
+runtime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which
+the compiler checks): each initializer stores constants (a slice literal allocates its backing array),
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated
+runtime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,
+`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,
+`adjustpointers`, `goroutineheader`, `traceStack`).
+- `levelBits` (`var levelBits = [summaryLevels]uint{ summaryL0Bits, summaryLevelBits, summaryLevelBits, summaryLevelBits, summaryLevelBi … [sha256:bb78dc84b1c2f7e4]`): Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,
+lockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have
+the constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed
+by constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has
+no effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank
+checker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the
+stack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).
+- `levelShift` (`var levelShift = [summaryLevels]uint{ heapAddrBits - summaryL0Bits, heapAddrBits - summaryL0Bits - 1*summaryLevelBits, h … [sha256:c812d61ba92c2cb9]`): Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,
+lockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have
+the constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed
+by constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has
+no effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank
+checker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the
+stack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).
+- `levelLogPages` (`var levelLogPages = [summaryLevels]uint{ logPallocChunkPages + 4*summaryLevelBits, logPallocChunkPages + 3*summaryLevelB … [sha256:8b6ba1035b99e1ea]`): Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,
+lockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have
+the constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed
+by constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has
+no effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank
+checker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the
+stack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).
+- `MemProfileRate` (`var MemProfileRate int = 512 * 1024`): Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,
+preempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,
+stack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime
+code (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;
+`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).
+`MemProfileRate` is exported, but no translated code reads or writes it.
+- `goroutineProfile` (`var goroutineProfile = struct { sema uint32 active bool offset atomic.Int64 records []profilerecord.StackRecord labels [ … [sha256:f7189ecfc251e1f2]`): Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go
+`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,
+vdso_linux_amd64.go `vdsoVersionKey{"LINUX_2.6", 0x3ae75f6}`, iface.go `itabTableType{size:
+itabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's
+anonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect
+beyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page
+allocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch
+caches; `doRecordGoroutineProfile`, `newproc1`).
+- `minOffAddr` (`var // minOffAddr is the minimum address in the offset space, and // it corresponds to the virtual address arenaBaseOffs … [sha256:b74bbf39b9f3c484]`): Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go
+`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,
+vdso_linux_amd64.go `vdsoVersionKey{"LINUX_2.6", 0x3ae75f6}`, iface.go `itabTableType{size:
+itabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's
+anonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect
+beyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page
+allocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch
+caches; `doRecordGoroutineProfile`, `newproc1`).
+- `maxOffAddr` (`var // maxOffAddr is the maximum address in the offset address // space. It corresponds to the highest virtual address r … [sha256:6a815737c4f68948]`): Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go
+`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,
+vdso_linux_amd64.go `vdsoVersionKey{"LINUX_2.6", 0x3ae75f6}`, iface.go `itabTableType{size:
+itabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's
+anonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect
+beyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page
+allocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch
+caches; `doRecordGoroutineProfile`, `newproc1`).
+- `doubleCheckReadMemStats` (`var doubleCheckReadMemStats = false`): Boolean constants (debug.go, mcheckmark.go, mstats.go, proc.go, nonwindows_stub.go): each initializer
+stores `false` or `true`, so it terminates, cannot panic and has no effect beyond its variable. Read
+only by untranslated runtime code (`debugPinnerV1`; the GC's checkmark mode, `greyobject` and others;
+`readmemstats_m`; `casgstatus`; `haveHighResSleep` by nothing on linux, and by tests through its
+`go:linkname`).
+- `pdEface` (`var pdEface any = (*pollDesc)(nil)`): Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant
+to a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no
+calls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only
+by the initializers of `uint16Type`, ..., `pdType`, also skipped.
+- `pdType` (`var pdType *_type = efaceOf(&pdEface)._type`): `efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is
+`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface
+variable (also skipped; the address is only reinterpreted, not kept or written): it terminates,
+cannot panic and has no effect beyond its variable. Read only
+by the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code
+calls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.
+- `epfd` (`var epfd int32 = -1 // epoll descriptor`): Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,
+preempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,
+stack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime
+code (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;
+`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).
+`MemProfileRate` is exported, but no translated code reads or writes it.
+- `haveHighResSleep` (`var haveHighResSleep = true`): Boolean constants (debug.go, mcheckmark.go, mstats.go, proc.go, nonwindows_stub.go): each initializer
+stores `false` or `true`, so it terminates, cannot panic and has no effect beyond its variable. Read
+only by untranslated runtime code (`debugPinnerV1`; the GC's checkmark mode, `greyobject` and others;
+`readmemstats_m`; `casgstatus`; `haveHighResSleep` by nothing on linux, and by tests through its
+`go:linkname`).
+- `procAuxv` (`var procAuxv = []byte("/proc/self/auxv\x00")`): `[]byte` conversions of string constants (heapdump.go, os_linux.go: the heap dump's header, the
+NUL-terminated paths of `/proc/self/auxv`, of the transparent-huge-page size and of `/dev/urandom`): each
+allocates and fills a byte slice, so it terminates, cannot panic and has no effect beyond its variable. Read only
+by untranslated runtime code (`mdump`, `sysargs`, `getHugePageSize`, `readRandom`).
+- `sysTHPSizePath` (`var sysTHPSizePath = []byte("/sys/kernel/mm/transparent_hugepage/hpage_pmd_size\x00")`): `[]byte` conversions of string constants (heapdump.go, os_linux.go: the heap dump's header, the
+NUL-terminated paths of `/proc/self/auxv`, of the transparent-huge-page size and of `/dev/urandom`): each
+allocates and fills a byte slice, so it terminates, cannot panic and has no effect beyond its variable. Read only
+by untranslated runtime code (`mdump`, `sysargs`, `getHugePageSize`, `readRandom`).
+- `urandom_dev` (`var urandom_dev = []byte("/dev/urandom\x00")`): `[]byte` conversions of string constants (heapdump.go, os_linux.go: the heap dump's header, the
+NUL-terminated paths of `/proc/self/auxv`, of the transparent-huge-page size and of `/dev/urandom`): each
+allocates and fills a byte slice, so it terminates, cannot panic and has no effect beyond its variable. Read only
+by untranslated runtime code (`mdump`, `sysargs`, `getHugePageSize`, `readRandom`).
+- `sigset_all` (`var sigset_all = sigset{^uint32(0), ^uint32(0)}`): Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go
+`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,
+vdso_linux_amd64.go `vdsoVersionKey{"LINUX_2.6", 0x3ae75f6}`, iface.go `itabTableType{size:
+itabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's
+anonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect
+beyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page
+allocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch
+caches; `doRecordGoroutineProfile`, `newproc1`).
+- `shiftError` (`var shiftError = error(errorString("negative shift amount"))`): The runtime's error values (panic.go): `error(errorString("..."))`, a string constant converted to
+`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic
+and has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,
+`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code
+calls; the model raises those panics in its semantics. `divideError` and `overflowError` are also
+pulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own
+`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches
+only runtime's).
+- `divideError` (`var divideError = error(errorString("integer divide by zero"))`): The runtime's error values (panic.go): `error(errorString("..."))`, a string constant converted to
+`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic
+and has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,
+`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code
+calls; the model raises those panics in its semantics. `divideError` and `overflowError` are also
+pulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own
+`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches
+only runtime's).
+- `overflowError` (`var overflowError = error(errorString("integer overflow"))`): The runtime's error values (panic.go): `error(errorString("..."))`, a string constant converted to
+`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic
+and has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,
+`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code
+calls; the model raises those panics in its semantics. `divideError` and `overflowError` are also
+pulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own
+`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches
+only runtime's).
+- `floatError` (`var floatError = error(errorString("floating point error"))`): The runtime's error values (panic.go): `error(errorString("..."))`, a string constant converted to
+`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic
+and has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,
+`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code
+calls; the model raises those panics in its semantics. `divideError` and `overflowError` are also
+pulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own
+`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches
+only runtime's).
+- `memoryError` (`var memoryError = error(errorString("invalid memory address or nil pointer dereference"))`): The runtime's error values (panic.go): `error(errorString("..."))`, a string constant converted to
+`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic
+and has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,
+`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code
+calls; the model raises those panics in its semantics. `divideError` and `overflowError` are also
+pulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own
+`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches
+only runtime's).
+- `simdImmError` (`var simdImmError = error(errorString("out-of-range immediate for simd intrinsic"))`): The runtime's error values (panic.go): `error(errorString("..."))`, a string constant converted to
+`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic
+and has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,
+`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code
+calls; the model raises those panics in its semantics. `divideError` and `overflowError` are also
+pulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own
+`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches
+only runtime's).
+- `rangeDoneError` (`var rangeDoneError = error(errorString("range function continued iteration after function for loop body returned false") … [sha256:4780dc43052aac34]`): The runtime's error values (panic.go): `error(errorString("..."))`, a string constant converted to
+`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic
+and has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,
+`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code
+calls; the model raises those panics in its semantics. `divideError` and `overflowError` are also
+pulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own
+`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches
+only runtime's).
+- `rangePanicError` (`var rangePanicError = error(errorString("range function continued iteration after loop body panic"))`): The runtime's error values (panic.go): `error(errorString("..."))`, a string constant converted to
+`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic
+and has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,
+`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code
+calls; the model raises those panics in its semantics. `divideError` and `overflowError` are also
+pulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own
+`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches
+only runtime's).
+- `rangeExhaustedError` (`var rangeExhaustedError = error(errorString("range function continued iteration after whole loop exit"))`): The runtime's error values (panic.go): `error(errorString("..."))`, a string constant converted to
+`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic
+and has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,
+`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code
+calls; the model raises those panics in its semantics. `divideError` and `overflowError` are also
+pulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own
+`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches
+only runtime's).
+- `rangeMissingPanicError` (`var rangeMissingPanicError = error(errorString("range function recovered a loop body panic and did not resume panicking" … [sha256:13d82f8de0fd1129]`): The runtime's error values (panic.go): `error(errorString("..."))`, a string constant converted to
+`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic
+and has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,
+`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code
+calls; the model raises those panics in its semantics. `divideError` and `overflowError` are also
+pulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own
+`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches
+only runtime's).
+- `panicnil` (`var panicnil = &godebugInc{name: "panicnil"}`): `&godebugInc{name: "..."}` (cgroup_linux.go, proc.go, panic.go): allocates a `godebugInc` (`name
+string; inc atomic.Pointer[func()]`) holding a constant, with no calls, so each initializer terminates,
+cannot panic and has no effect beyond its variable. Read only by untranslated runtime code
+(`defaultGOMAXPROCSInit`, `defaultGOMAXPROCSUpdateEnable`, `sysmon`, `gopanic`'s `panic(nil)` check).
+- `pinnerLeakPanic` (`var pinnerLeakPanic = func() { panic(errorString("runtime.Pinner: found leaking pinned pointer; forgot to call Unpin()?" … [sha256:a44990ffb51df8ea]`): Function values, not called by the initializers (pinner.go, a closure `func() { panic(...) }`;
+signal_unix.go `adjustSignalStack2`; malloc_tables_generated.go, arrays of 513 references to the
+`mallocgc*` size-class functions and `mallocPanic`): no calls, so each initializer terminates, cannot
+panic and has no effect beyond its variable. Read only by untranslated runtime code (`Pinner.Pin`,
+`adjustSignalStack`, `mallocgc`).
+- `asyncPreemptStack` (`var asyncPreemptStack = ^uintptr(0)`): Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,
+preempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,
+stack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime
+code (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;
+`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).
+`MemProfileRate` is exported, but no translated code reads or writes it.
+- `minhexdigits` (`var minhexdigits = 0 // protected by printlock`): Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,
+preempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,
+stack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime
+code (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;
+`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).
+`MemProfileRate` is exported, but no translated code reads or writes it.
+- `casgstatusAlwaysTrack` (`var casgstatusAlwaysTrack = false`): Boolean constants (debug.go, mcheckmark.go, mstats.go, proc.go, nonwindows_stub.go): each initializer
+stores `false` or `true`, so it terminates, cannot panic and has no effect beyond its variable. Read
+only by untranslated runtime code (`debugPinnerV1`; the GC's checkmark mode, `greyobject` and others;
+`readmemstats_m`; `casgstatus`; `haveHighResSleep` by nothing on linux, and by tests through its
+`go:linkname`).
+- `stwReasonStrings` (`var stwReasonStrings = [...]string{ stwUnknown: "unknown", stwGCMarkTerm: "GC mark termination", stwGCSweepTerm: "GC swe … [sha256:d1791f4c94bd53c4]`): Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,
+runtime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which
+the compiler checks): each initializer stores constants (a slice literal allocates its backing array),
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated
+runtime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,
+`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,
+`adjustpointers`, `goroutineheader`, `traceStack`).
+- `worldsema` (`var worldsema uint32 = 1`): Semaphores' initial counts (metrics.go, proc.go, trace.go): `uint32 = 1`, constants, so each initializer
+terminates, cannot panic and has no effect beyond its variable. Read only by the untranslated
+runtime's `semacquire`/`semrelease` callers (`metricsLock`, `stopTheWorld`, `gcStart`, `traceAdvance`,
+`StartTrace`, ...).
+- `gcsema` (`var gcsema uint32 = 1`): Semaphores' initial counts (metrics.go, proc.go, trace.go): `uint32 = 1`, constants, so each initializer
+terminates, cannot panic and has no effect beyond its variable. Read only by the untranslated
+runtime's `semacquire`/`semrelease` callers (`metricsLock`, `stopTheWorld`, `gcStart`, `traceAdvance`,
+`StartTrace`, ...).
+- `forcegcperiod` (`var forcegcperiod int64 = 2 * 60 * 1e9`): Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,
+preempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,
+stack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime
+code (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;
+`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).
+`MemProfileRate` is exported, but no translated code reads or writes it.
+- `updatemaxprocs` (`var // GOMAXPROCS update godebug metric. Incremented if automatic // GOMAXPROCS updates actually change the value of GOM … [sha256:488782220046cfe4]`): `&godebugInc{name: "..."}` (cgroup_linux.go, proc.go, panic.go): allocates a `godebugInc` (`name
+string; inc atomic.Pointer[func()]`) holding a constant, with no calls, so each initializer terminates,
+cannot panic and has no effect beyond its variable. Read only by untranslated runtime code
+(`defaultGOMAXPROCSInit`, `defaultGOMAXPROCSUpdateEnable`, `sysmon`, `gopanic`'s `panic(nil)` check).
+- `traceback_cache` (`var traceback_cache uint32 = 2 << tracebackShift`): Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,
+preempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,
+stack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime
+code (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;
+`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).
+`MemProfileRate` is exported, but no translated code reads or writes it.
+- `dbgvars` (`var dbgvars = []*dbgVar{ {name: "adaptivestackstart", value: &debug.adaptivestackstart}, {name: "asyncpreemptoff", value … [sha256:b6f6446a7430a7ea]`): Addresses of other runtime variables, taken but not written (cgo.go `&_cgo_yield`; iface.go
+`&itabTableInit`; runtime1.go, a slice of `&dbgVar{name: "...", value: &debug.f}` or `atomic:
+&debug.f`, one per `GODEBUG` setting, of the fields of `debug`; vdso_linux_amd64.go, a slice of
+`vdsoSymbolKey{"__vdso_...", hash, gnuHash, &vdsoXSym}`): an address-of and composite literals of
+constants (the slices allocate), no calls, so each initializer terminates, cannot panic and has no
+effect beyond its variable. Read only by untranslated runtime code (`findRunnable`, `sighandler` and
+`sysmon`; `getitab`, `itabAdd`; `parsegodebug`, `parseRuntimeDebugVars`, `reparsedebugvars`;
+`vdsoParseSymbols`).
+- `waitReasonStrings` (`var waitReasonStrings = [...]string{ waitReasonZero: "", waitReasonGCAssistMarking: "GC assist marking", waitReasonIOWai … [sha256:828852b4b5618451]`): Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,
+runtime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which
+the compiler checks): each initializer stores constants (a slice literal allocates its backing array),
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated
+runtime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,
+`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,
+`adjustpointers`, `goroutineheader`, `traceStack`).
+- `isWaitingForSuspendG` (`var isWaitingForSuspendG = [len(waitReasonStrings)]bool{ waitReasonStoppingTheWorld: true, waitReasonGCMarkTermination:  … [sha256:fab7d55e7dacb375]`): Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,
+lockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have
+the constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed
+by constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has
+no effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank
+checker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the
+stack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).
+- `isIdleInSynctest` (`var isIdleInSynctest = [len(waitReasonStrings)]bool{ waitReasonChanReceiveNilChan: true, waitReasonChanSendNilChan: true … [sha256:38f219ba14402321]`): Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,
+lockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have
+the constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed
+by constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has
+no effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank
+checker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the
+stack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).
+- `chansendpc` (`var chansendpc = abi.FuncPCABIInternal(chansend)`): `abi.FuncPCABIInternal(chansend)`, `abi.FuncPCABIInternal(chanrecv)` (select.go): a compiler intrinsic
+that evaluates to the entry address of a function, so each initializer terminates, cannot panic and has
+no effect beyond its variable. Read only by the untranslated `selectgo` (race detector hooks); the model's
+`select` is its semantics'.
+- `chanrecvpc` (`var chanrecvpc = abi.FuncPCABIInternal(chanrecv)`): `abi.FuncPCABIInternal(chansend)`, `abi.FuncPCABIInternal(chanrecv)` (select.go): a compiler intrinsic
+that evaluates to the entry address of a function, so each initializer terminates, cannot panic and has
+no effect beyond its variable. Read only by the untranslated `selectgo` (race detector hooks); the model's
+`select` is its semantics'.
+- `adjustSignalStack2Indirect` (`var adjustSignalStack2Indirect = adjustSignalStack2`): Function values, not called by the initializers (pinner.go, a closure `func() { panic(...) }`;
+signal_unix.go `adjustSignalStack2`; malloc_tables_generated.go, arrays of 513 references to the
+`mallocgc*` size-class functions and `mallocPanic`): no calls, so each initializer terminates, cannot
+panic and has no effect beyond its variable. Read only by untranslated runtime code (`Pinner.Pin`,
+`adjustSignalStack`, `mallocgc`).
+- `sigsetAllExiting` (`var sigsetAllExiting = func() sigset { res := sigset_all if GOOS == "linux" && iscgo { sigdelset(&res, 32) sigdelset(&re … [sha256:2bf0828d4b932a34]`): `func() sigset { res := sigset_all; if GOOS == "linux" && iscgo { sigdelset(&res, 32); sigdelset(&res, 33);
+sigdelset(&res, 34) }; return res }()` (signal_unix.go): loads `sigset_all` (also skipped) and `iscgo`,
+and `sigdelset(mask, i)` (os_linux_generic.go) is `(*mask)[(i-1)/32] &^= 1 << ((uint32(i) - 1) & 31)`, in
+bounds of the two-word `sigset` for `i` in 32..34, on the local copy: so the initializer terminates,
+cannot panic and has no effect beyond the variable. Read only by the untranslated `sigblock`.
+- `sigtable` (`var sigtable = [...]sigTabT{ {0, "SIGNONE: no trap"}, {_SigNotify + _SigKill, "SIGHUP: terminal line hangup"}, {_SigNoti … [sha256:009895bc2ad7e141]`): Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,
+lockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have
+the constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed
+by constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has
+no effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank
+checker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the
+stack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).
+- `stackPoisonCopy` (`var stackPoisonCopy = 0 // fill stack that should not be accessed with garbage, to detect bad dereferences during copy`): Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,
+preempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,
+stack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime
+code (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;
+`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).
+`MemProfileRate` is exported, but no translated code reads or writes it.
+- `maxstacksize` (`var maxstacksize uintptr = 1 << 20 // enough until runtime.main sets it for real`): Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,
+preempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,
+stack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime
+code (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;
+`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).
+`MemProfileRate` is exported, but no translated code reads or writes it.
+- `maxstackceiling` (`var maxstackceiling = maxstacksize`): `maxstackceiling = maxstacksize` (stack.go): a load of the constant-initialized `maxstacksize`
+(also skipped), so it terminates, cannot panic and has no effect beyond the variable. Read only by
+the untranslated `newstack` and `main`.
+- `ptrnames` (`var ptrnames = []string{ 0: "scalar", 1: "ptr", }`): Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,
+runtime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which
+the compiler checks): each initializer stores constants (a slice literal allocates its backing array),
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated
+runtime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,
+`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,
+`adjustpointers`, `goroutineheader`, `traceStack`).
+- `startingStackSize` (`var startingStackSize uint32 = fixedStack`): Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,
+preempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,
+stack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime
+code (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;
+`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).
+`MemProfileRate` is exported, but no translated code reads or writes it.
+- `intArgRegs` (`var intArgRegs = abi.IntArgRegs`): Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,
+preempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,
+stack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime
+code (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;
+`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).
+`MemProfileRate` is exported, but no translated code reads or writes it.
+- `traceAdvanceSema` (`var traceAdvanceSema uint32 = 1`): Semaphores' initial counts (metrics.go, proc.go, trace.go): `uint32 = 1`, constants, so each initializer
+terminates, cannot panic and has no effect beyond its variable. Read only by the untranslated
+runtime's `semacquire`/`semrelease` callers (`metricsLock`, `stopTheWorld`, `gcStart`, `traceAdvance`,
+`StartTrace`, ...).
+- `traceShutdownSema` (`var traceShutdownSema uint32 = 1`): Semaphores' initial counts (metrics.go, proc.go, trace.go): `uint32 = 1`, constants, so each initializer
+terminates, cannot panic and has no effect beyond its variable. Read only by the untranslated
+runtime's `semacquire`/`semrelease` callers (`metricsLock`, `stopTheWorld`, `gcStart`, `traceAdvance`,
+`StartTrace`, ...).
+- `gStatusStrings` (`var gStatusStrings = [...]string{ _Gidle: "idle", _Grunnable: "runnable", _Grunning: "running", _Gsyscall: "syscall", _G … [sha256:27d576bbfc7e9d9c]`): Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,
+runtime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which
+the compiler checks): each initializer stores constants (a slice literal allocates its backing array),
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated
+runtime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,
+`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,
+`adjustpointers`, `goroutineheader`, `traceStack`).
+- `traceBlockReasonStrings` (`var traceBlockReasonStrings = [...]string{ traceBlockGeneric: "unspecified", traceBlockForever: "forever", traceBlockNet … [sha256:172bf279724c4cee]`): Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,
+runtime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which
+the compiler checks): each initializer stores constants (a slice literal allocates its backing array),
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated
+runtime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,
+`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,
+`adjustpointers`, `goroutineheader`, `traceStack`).
+- `traceGoStopReasonStrings` (`var traceGoStopReasonStrings = [...]string{ traceGoStopGeneric: "unspecified", traceGoStopGoSched: "runtime.Gosched", tr … [sha256:206baef04dd27345]`): Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,
+runtime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which
+the compiler checks): each initializer stores constants (a slice literal allocates its backing array),
+so it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated
+runtime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,
+`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,
+`adjustpointers`, `goroutineheader`, `traceStack`).
+- `vdsoLinuxVersion` (`var vdsoLinuxVersion = vdsoVersionKey{"LINUX_2.6", 0x3ae75f6}`): Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go
+`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,
+vdso_linux_amd64.go `vdsoVersionKey{"LINUX_2.6", 0x3ae75f6}`, iface.go `itabTableType{size:
+itabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's
+anonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect
+beyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page
+allocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch
+caches; `doRecordGoroutineProfile`, `newproc1`).
+- `vdsoSymbolKeys` (`var vdsoSymbolKeys = []vdsoSymbolKey{ {"__vdso_gettimeofday", 0x315ca59, 0xb01bca00, &vdsoGettimeofdaySym}, {"__vdso_clo … [sha256:e990f76e9e0cbc41]`): Addresses of other runtime variables, taken but not written (cgo.go `&_cgo_yield`; iface.go
+`&itabTableInit`; runtime1.go, a slice of `&dbgVar{name: "...", value: &debug.f}` or `atomic:
+&debug.f`, one per `GODEBUG` setting, of the fields of `debug`; vdso_linux_amd64.go, a slice of
+`vdsoSymbolKey{"__vdso_...", hash, gnuHash, &vdsoXSym}`): an address-of and composite literals of
+constants (the slices allocate), no calls, so each initializer terminates, cannot panic and has no
+effect beyond its variable. Read only by untranslated runtime code (`findRunnable`, `sighandler` and
+`sysmon`; `getitab`, `itabAdd`; `parsegodebug`, `parseRuntimeDebugVars`, `reparsedebugvars`;
+`vdsoParseSymbols`).
+-/
+noncomputable def skipped' : List go.SkippedVar := [
+  ⟨"runtime.cgo_yield", "Addresses of other runtime variables, taken but not written (cgo.go `&_cgo_yield`; iface.go\n`&itabTableInit`; runtime1.go, a slice of `&dbgVar{name: \"...\", value: &debug.f}` or `atomic:\n&debug.f`, one per `GODEBUG` setting, of the fields of `debug`; vdso_linux_amd64.go, a slice of\n`vdsoSymbolKey{\"__vdso_...\", hash, gnuHash, &vdsoXSym}`): an address-of and composite literals of\nconstants (the slices allocate), no calls, so each initializer terminates, cannot panic and has no\neffect beyond its variable. Read only by untranslated runtime code (`findRunnable`, `sighandler` and\n`sysmon`; `getitab`, `itabAdd`; `parsegodebug`, `parseRuntimeDebugVars`, `reparsedebugvars`;\n`vdsoParseSymbols`).", "var cgo_yield = &_cgo_yield"⟩,
+  ⟨"runtime.containermaxprocs", "`&godebugInc{name: \"...\"}` (cgroup_linux.go, proc.go, panic.go): allocates a `godebugInc` (`name\nstring; inc atomic.Pointer[func()]`) holding a constant, with no calls, so each initializer terminates,\ncannot panic and has no effect beyond its variable. Read only by untranslated runtime code\n(`defaultGOMAXPROCSInit`, `defaultGOMAXPROCSUpdateEnable`, `sysmon`, `gopanic`'s `panic(nil)` check).", "var containermaxprocs = &godebugInc{name: \"containermaxprocs\"}"⟩,
+  ⟨"runtime.debugPinnerKeepUnpin", "Boolean constants (debug.go, mcheckmark.go, mstats.go, proc.go, nonwindows_stub.go): each initializer\nstores `false` or `true`, so it terminates, cannot panic and has no effect beyond its variable. Read\nonly by untranslated runtime code (`debugPinnerV1`; the GC's checkmark mode, `greyobject` and others;\n`readmemstats_m`; `casgstatus`; `haveHighResSleep` by nothing on linux, and by tests through its\n`go:linkname`).", "var debugPinnerKeepUnpin bool = false"⟩,
+  ⟨"runtime.boundsErrorFmts", "Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,\nruntime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which\nthe compiler checks): each initializer stores constants (a slice literal allocates its backing array),\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated\nruntime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,\n`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,\n`adjustpointers`, `goroutineheader`, `traceStack`).", "var boundsErrorFmts = [...]string{ abi.BoundsIndex: \"index out of range [%x] with length %y\", abi.BoundsSliceAlen: \"slic … [sha256:d4f1dda6e1b0889b]"⟩,
+  ⟨"runtime.boundsNegErrorFmts", "Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,\nruntime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which\nthe compiler checks): each initializer stores constants (a slice literal allocates its backing array),\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated\nruntime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,\n`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,\n`adjustpointers`, `goroutineheader`, `traceStack`).", "var boundsNegErrorFmts = [...]string{ abi.BoundsIndex: \"index out of range [%x]\", abi.BoundsSliceAlen: \"slice bounds out … [sha256:c0e13bdeb23e1a00]"⟩,
+  ⟨"runtime.fastlog2Table", "Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,\nlockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have\nthe constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed\nby constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has\nno effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank\nchecker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the\nstack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).", "var fastlog2Table = [1<<fastlogNumBits + 1]float64{ 0, 0.0443941193584535, 0.08746284125033943, 0.12928301694496647, 0.1 … [sha256:7c02404727bcfe1b]"⟩,
+  ⟨"runtime.inf", "`float64frombits(0x7FF0000000000000)` (float.go): `float64frombits(b)` is `*(*float64)(unsafe.Pointer(&b))`,\na reinterpretation of its argument's bits, so the initializer terminates, cannot panic and has no\neffect beyond the variable. Read only by the untranslated `complex128div`.", "var inf = float64frombits(0x7FF0000000000000)"⟩,
+  ⟨"runtime.dumphdr", "`[]byte` conversions of string constants (heapdump.go, os_linux.go: the heap dump's header, the\nNUL-terminated paths of `/proc/self/auxv`, of the transparent-huge-page size and of `/dev/urandom`): each\nallocates and fills a byte slice, so it terminates, cannot panic and has no effect beyond its variable. Read only\nby untranslated runtime code (`mdump`, `sysargs`, `getHugePageSize`, `readRandom`).", "var dumphdr = []byte(\"go1.7 heap dump\\n\")"⟩,
+  ⟨"runtime.itabTable", "Addresses of other runtime variables, taken but not written (cgo.go `&_cgo_yield`; iface.go\n`&itabTableInit`; runtime1.go, a slice of `&dbgVar{name: \"...\", value: &debug.f}` or `atomic:\n&debug.f`, one per `GODEBUG` setting, of the fields of `debug`; vdso_linux_amd64.go, a slice of\n`vdsoSymbolKey{\"__vdso_...\", hash, gnuHash, &vdsoXSym}`): an address-of and composite literals of\nconstants (the slices allocate), no calls, so each initializer terminates, cannot panic and has no\neffect beyond its variable. Read only by untranslated runtime code (`findRunnable`, `sighandler` and\n`sysmon`; `getitab`, `itabAdd`; `parsegodebug`, `parseRuntimeDebugVars`, `reparsedebugvars`;\n`vdsoParseSymbols`).", "var itabTable = &itabTableInit // pointer to current table"⟩,
+  ⟨"runtime.itabTableInit", "Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go\n`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,\nvdso_linux_amd64.go `vdsoVersionKey{\"LINUX_2.6\", 0x3ae75f6}`, iface.go `itabTableType{size:\nitabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's\nanonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect\nbeyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page\nallocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch\ncaches; `doRecordGoroutineProfile`, `newproc1`).", "var itabTableInit = itabTableType{size: itabInitSize} // starter table"⟩,
+  ⟨"runtime.uint16Eface", "Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant\nto a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no\ncalls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only\nby the initializers of `uint16Type`, ..., `pdType`, also skipped.", "var uint16Eface any = uint16InterfacePtr(0)"⟩,
+  ⟨"runtime.uint32Eface", "Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant\nto a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no\ncalls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only\nby the initializers of `uint16Type`, ..., `pdType`, also skipped.", "var uint32Eface any = uint32InterfacePtr(0)"⟩,
+  ⟨"runtime.uint64Eface", "Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant\nto a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no\ncalls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only\nby the initializers of `uint16Type`, ..., `pdType`, also skipped.", "var uint64Eface any = uint64InterfacePtr(0)"⟩,
+  ⟨"runtime.stringEface", "Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant\nto a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no\ncalls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only\nby the initializers of `uint16Type`, ..., `pdType`, also skipped.", "var stringEface any = stringInterfacePtr(\"\")"⟩,
+  ⟨"runtime.sliceEface", "Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant\nto a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no\ncalls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only\nby the initializers of `uint16Type`, ..., `pdType`, also skipped.", "var sliceEface any = sliceInterfacePtr(nil)"⟩,
+  ⟨"runtime.uint16Type", "`efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is\n`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface\nvariable (also skipped; the address is only reinterpreted, not kept or written): it terminates,\ncannot panic and has no effect beyond its variable. Read only\nby the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code\ncalls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.", "var uint16Type *_type = efaceOf(&uint16Eface)._type"⟩,
+  ⟨"runtime.uint32Type", "`efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is\n`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface\nvariable (also skipped; the address is only reinterpreted, not kept or written): it terminates,\ncannot panic and has no effect beyond its variable. Read only\nby the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code\ncalls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.", "var uint32Type *_type = efaceOf(&uint32Eface)._type"⟩,
+  ⟨"runtime.uint64Type", "`efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is\n`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface\nvariable (also skipped; the address is only reinterpreted, not kept or written): it terminates,\ncannot panic and has no effect beyond its variable. Read only\nby the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code\ncalls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.", "var uint64Type *_type = efaceOf(&uint64Eface)._type"⟩,
+  ⟨"runtime.stringType", "`efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is\n`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface\nvariable (also skipped; the address is only reinterpreted, not kept or written): it terminates,\ncannot panic and has no effect beyond its variable. Read only\nby the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code\ncalls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.", "var stringType *_type = efaceOf(&stringEface)._type"⟩,
+  ⟨"runtime.sliceType", "`efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is\n`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface\nvariable (also skipped; the address is only reinterpreted, not kept or written): it terminates,\ncannot panic and has no effect beyond its variable. Read only\nby the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code\ncalls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.", "var sliceType *_type = efaceOf(&sliceEface)._type"⟩,
+  ⟨"runtime.emptyTypeAssertCache", "Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go\n`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,\nvdso_linux_amd64.go `vdsoVersionKey{\"LINUX_2.6\", 0x3ae75f6}`, iface.go `itabTableType{size:\nitabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's\nanonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect\nbeyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page\nallocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch\ncaches; `doRecordGoroutineProfile`, `newproc1`).", "var emptyTypeAssertCache = abi.TypeAssertCache{Mask: 0}"⟩,
+  ⟨"runtime.emptyInterfaceSwitchCache", "Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go\n`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,\nvdso_linux_amd64.go `vdsoVersionKey{\"LINUX_2.6\", 0x3ae75f6}`, iface.go `itabTableType{size:\nitabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's\nanonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect\nbeyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page\nallocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch\ncaches; `doRecordGoroutineProfile`, `newproc1`).", "var emptyInterfaceSwitchCache = abi.InterfaceSwitchCache{Mask: 0}"⟩,
+  ⟨"runtime.lockNames", "Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,\nruntime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which\nthe compiler checks): each initializer stores constants (a slice literal allocates its backing array),\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated\nruntime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,\n`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,\n`adjustpointers`, `goroutineheader`, `traceStack`).", "var lockNames = []string{ lockRankSysmon: \"sysmon\", lockRankScavenge: \"scavenge\", lockRankForcegc: \"forcegc\", lockRankCo … [sha256:8dfbcca011e54da3]"⟩,
+  ⟨"runtime.lockPartialOrder", "Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,\nlockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have\nthe constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed\nby constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has\nno effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank\nchecker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the\nstack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).", "var lockPartialOrder [][]lockRank = [][]lockRank{ lockRankSysmon: {}, lockRankScavenge: {lockRankSysmon}, lockRankForceg … [sha256:9a7ce940a99742fa]"⟩,
+  ⟨"runtime.mallocScanTable", "Function values, not called by the initializers (pinner.go, a closure `func() { panic(...) }`;\nsignal_unix.go `adjustSignalStack2`; malloc_tables_generated.go, arrays of 513 references to the\n`mallocgc*` size-class functions and `mallocPanic`): no calls, so each initializer terminates, cannot\npanic and has no effect beyond its variable. Read only by untranslated runtime code (`Pinner.Pin`,\n`adjustSignalStack`, `mallocgc`).", "var mallocScanTable = [513]func(size uintptr, typ *_type, needzero bool) unsafe.Pointer{ mallocPanic, mallocgcSmallScanN … [sha256:9e1ffb33c7f15ba5]"⟩,
+  ⟨"runtime.mallocNoScanTable", "Function values, not called by the initializers (pinner.go, a closure `func() { panic(...) }`;\nsignal_unix.go `adjustSignalStack2`; malloc_tables_generated.go, arrays of 513 references to the\n`mallocgc*` size-class functions and `mallocPanic`): no calls, so each initializer terminates, cannot\npanic and has no effect beyond its variable. Read only by untranslated runtime code (`Pinner.Pin`,\n`adjustSignalStack`, `mallocgc`).", "var mallocNoScanTable = [513]func(size uintptr, typ *_type, needzero bool) unsafe.Pointer{ mallocPanic, mallocgcTinySize … [sha256:8151fb3f73227132]"⟩,
+  ⟨"runtime.maps_errNilAssign", "`plainError(\"assignment to entry in nil map\")` (map.go): a conversion of a string constant to\n`plainError` and then to `error`, no calls, so the initializer terminates, cannot panic and has no\neffect beyond the variable. It is pushed by `go:linkname` as `internal/runtime/maps.errNilAssign`,\nread only by that package's map assignment, which is not translated (the model's maps are its\nsemantics').", "var maps_errNilAssign error = plainError(\"assignment to entry in nil map\")"⟩,
+  ⟨"runtime.useCheckmark", "Boolean constants (debug.go, mcheckmark.go, mstats.go, proc.go, nonwindows_stub.go): each initializer\nstores `false` or `true`, so it terminates, cannot panic and has no effect beyond its variable. Read\nonly by untranslated runtime code (`debugPinnerV1`; the GC's checkmark mode, `greyobject` and others;\n`readmemstats_m`; `casgstatus`; `haveHighResSleep` by nothing on linux, and by tests through its\n`go:linkname`).", "var useCheckmark = false"⟩,
+  ⟨"runtime.cleanupFnPtrMask", "Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,\nlockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have\nthe constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed\nby constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has\nno effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank\nchecker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the\nstack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).", "var cleanupFnPtrMask = [...]uint8{0b111}"⟩,
+  ⟨"runtime.adviseUnused", "Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,\npreempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,\nstack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime\ncode (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;\n`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).\n`MemProfileRate` is exported, but no translated code reads or writes it.", "var adviseUnused = uint32(_MADV_FREE)"⟩,
+  ⟨"runtime.metricsSema", "Semaphores' initial counts (metrics.go, proc.go, trace.go): `uint32 = 1`, constants, so each initializer\nterminates, cannot panic and has no effect beyond its variable. Read only by the untranslated\nruntime's `semacquire`/`semrelease` callers (`metricsLock`, `stopTheWorld`, `gcStart`, `traceAdvance`,\n`StartTrace`, ...).", "var // metrics is a map of runtime/metrics keys to data used by the runtime // to sample each metric's value. metricsIni … [sha256:44749ff25d35e8e1]"⟩,
+  ⟨"runtime.finalizer1", "Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,\nlockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have\nthe constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed\nby constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has\nno effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank\nchecker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the\nstack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).", "var finalizer1 = [...]byte{ 1<<0 | 1<<1 | 0<<2 | 1<<3 | 1<<4 | 1<<5 | 1<<6 | 0<<7, 1<<0 | 1<<1 | 1<<2 | 1<<3 | 0<<4 | 1< … [sha256:1cd5e9563de74757]"⟩,
+  ⟨"runtime.gcMarkWorkerModeStrings", "Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,\nruntime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which\nthe compiler checks): each initializer stores constants (a slice literal allocates its backing array),\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated\nruntime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,\n`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,\n`adjustpointers`, `goroutineheader`, `traceStack`).", "var gcMarkWorkerModeStrings = [...]string{ \"Not worker\", \"GC (dedicated)\", \"GC (fractional)\", \"GC (idle)\", }"⟩,
+  ⟨"runtime.oneptrmask", "Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,\nlockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have\nthe constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed\nby constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has\nno effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank\nchecker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the\nstack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).", "var oneptrmask = [...]uint8{1}"⟩,
+  ⟨"runtime.mSpanStateNames", "Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,\nruntime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which\nthe compiler checks): each initializer stores constants (a slice literal allocates its backing array),\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated\nruntime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,\n`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,\n`adjustpointers`, `goroutineheader`, `traceStack`).", "var mSpanStateNames = []string{ \"mSpanDead\", \"mSpanInUse\", \"mSpanManual\", }"⟩,
+  ⟨"runtime.levelBits", "Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,\nlockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have\nthe constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed\nby constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has\nno effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank\nchecker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the\nstack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).", "var levelBits = [summaryLevels]uint{ summaryL0Bits, summaryLevelBits, summaryLevelBits, summaryLevelBits, summaryLevelBi … [sha256:bb78dc84b1c2f7e4]"⟩,
+  ⟨"runtime.levelShift", "Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,\nlockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have\nthe constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed\nby constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has\nno effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank\nchecker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the\nstack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).", "var levelShift = [summaryLevels]uint{ heapAddrBits - summaryL0Bits, heapAddrBits - summaryL0Bits - 1*summaryLevelBits, h … [sha256:c812d61ba92c2cb9]"⟩,
+  ⟨"runtime.levelLogPages", "Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,\nlockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have\nthe constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed\nby constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has\nno effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank\nchecker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the\nstack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).", "var levelLogPages = [summaryLevels]uint{ logPallocChunkPages + 4*summaryLevelBits, logPallocChunkPages + 3*summaryLevelB … [sha256:8b6ba1035b99e1ea]"⟩,
+  ⟨"runtime.MemProfileRate", "Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,\npreempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,\nstack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime\ncode (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;\n`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).\n`MemProfileRate` is exported, but no translated code reads or writes it.", "var MemProfileRate int = 512 * 1024"⟩,
+  ⟨"runtime.goroutineProfile", "Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go\n`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,\nvdso_linux_amd64.go `vdsoVersionKey{\"LINUX_2.6\", 0x3ae75f6}`, iface.go `itabTableType{size:\nitabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's\nanonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect\nbeyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page\nallocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch\ncaches; `doRecordGoroutineProfile`, `newproc1`).", "var goroutineProfile = struct { sema uint32 active bool offset atomic.Int64 records []profilerecord.StackRecord labels [ … [sha256:f7189ecfc251e1f2]"⟩,
+  ⟨"runtime.minOffAddr", "Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go\n`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,\nvdso_linux_amd64.go `vdsoVersionKey{\"LINUX_2.6\", 0x3ae75f6}`, iface.go `itabTableType{size:\nitabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's\nanonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect\nbeyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page\nallocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch\ncaches; `doRecordGoroutineProfile`, `newproc1`).", "var // minOffAddr is the minimum address in the offset space, and // it corresponds to the virtual address arenaBaseOffs … [sha256:b74bbf39b9f3c484]"⟩,
+  ⟨"runtime.maxOffAddr", "Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go\n`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,\nvdso_linux_amd64.go `vdsoVersionKey{\"LINUX_2.6\", 0x3ae75f6}`, iface.go `itabTableType{size:\nitabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's\nanonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect\nbeyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page\nallocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch\ncaches; `doRecordGoroutineProfile`, `newproc1`).", "var // maxOffAddr is the maximum address in the offset address // space. It corresponds to the highest virtual address r … [sha256:6a815737c4f68948]"⟩,
+  ⟨"runtime.doubleCheckReadMemStats", "Boolean constants (debug.go, mcheckmark.go, mstats.go, proc.go, nonwindows_stub.go): each initializer\nstores `false` or `true`, so it terminates, cannot panic and has no effect beyond its variable. Read\nonly by untranslated runtime code (`debugPinnerV1`; the GC's checkmark mode, `greyobject` and others;\n`readmemstats_m`; `casgstatus`; `haveHighResSleep` by nothing on linux, and by tests through its\n`go:linkname`).", "var doubleCheckReadMemStats = false"⟩,
+  ⟨"runtime.pdEface", "Interface values of constants (iface.go `uint16InterfacePtr(0)` and the like, conversions of a constant\nto a defined integer, string or slice type; netpoll.go `(*pollDesc)(nil)`), converted to `any`: no\ncalls, so each initializer terminates, cannot panic and has no effect beyond its variable. Read only\nby the initializers of `uint16Type`, ..., `pdType`, also skipped.", "var pdEface any = (*pollDesc)(nil)"⟩,
+  ⟨"runtime.pdType", "`efaceOf(&uint16Eface)._type` and the like (iface.go, netpoll.go): `efaceOf(ep)` is\n`(*eface)(unsafe.Pointer(ep))`, so each initializer loads the type word of an initialized interface\nvariable (also skipped; the address is only reinterpreted, not kept or written): it terminates,\ncannot panic and has no effect beyond its variable. Read only\nby the untranslated `convT16`, `convT32`, `convT64`, `convTstring`, `convTslice` (which compiled code\ncalls for conversions to interfaces, which the model gives its semantics) and `pollDesc.makeArg`.", "var pdType *_type = efaceOf(&pdEface)._type"⟩,
+  ⟨"runtime.epfd", "Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,\npreempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,\nstack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime\ncode (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;\n`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).\n`MemProfileRate` is exported, but no translated code reads or writes it.", "var epfd int32 = -1 // epoll descriptor"⟩,
+  ⟨"runtime.haveHighResSleep", "Boolean constants (debug.go, mcheckmark.go, mstats.go, proc.go, nonwindows_stub.go): each initializer\nstores `false` or `true`, so it terminates, cannot panic and has no effect beyond its variable. Read\nonly by untranslated runtime code (`debugPinnerV1`; the GC's checkmark mode, `greyobject` and others;\n`readmemstats_m`; `casgstatus`; `haveHighResSleep` by nothing on linux, and by tests through its\n`go:linkname`).", "var haveHighResSleep = true"⟩,
+  ⟨"runtime.procAuxv", "`[]byte` conversions of string constants (heapdump.go, os_linux.go: the heap dump's header, the\nNUL-terminated paths of `/proc/self/auxv`, of the transparent-huge-page size and of `/dev/urandom`): each\nallocates and fills a byte slice, so it terminates, cannot panic and has no effect beyond its variable. Read only\nby untranslated runtime code (`mdump`, `sysargs`, `getHugePageSize`, `readRandom`).", "var procAuxv = []byte(\"/proc/self/auxv\\x00\")"⟩,
+  ⟨"runtime.sysTHPSizePath", "`[]byte` conversions of string constants (heapdump.go, os_linux.go: the heap dump's header, the\nNUL-terminated paths of `/proc/self/auxv`, of the transparent-huge-page size and of `/dev/urandom`): each\nallocates and fills a byte slice, so it terminates, cannot panic and has no effect beyond its variable. Read only\nby untranslated runtime code (`mdump`, `sysargs`, `getHugePageSize`, `readRandom`).", "var sysTHPSizePath = []byte(\"/sys/kernel/mm/transparent_hugepage/hpage_pmd_size\\x00\")"⟩,
+  ⟨"runtime.urandom_dev", "`[]byte` conversions of string constants (heapdump.go, os_linux.go: the heap dump's header, the\nNUL-terminated paths of `/proc/self/auxv`, of the transparent-huge-page size and of `/dev/urandom`): each\nallocates and fills a byte slice, so it terminates, cannot panic and has no effect beyond its variable. Read only\nby untranslated runtime code (`mdump`, `sysargs`, `getHugePageSize`, `readRandom`).", "var urandom_dev = []byte(\"/dev/urandom\\x00\")"⟩,
+  ⟨"runtime.sigset_all", "Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go\n`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,\nvdso_linux_amd64.go `vdsoVersionKey{\"LINUX_2.6\", 0x3ae75f6}`, iface.go `itabTableType{size:\nitabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's\nanonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect\nbeyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page\nallocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch\ncaches; `doRecordGoroutineProfile`, `newproc1`).", "var sigset_all = sigset{^uint32(0), ^uint32(0)}"⟩,
+  ⟨"runtime.shiftError", "The runtime's error values (panic.go): `error(errorString(\"...\"))`, a string constant converted to\n`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic\nand has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,\n`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code\ncalls; the model raises those panics in its semantics. `divideError` and `overflowError` are also\npulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own\n`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches\nonly runtime's).", "var shiftError = error(errorString(\"negative shift amount\"))"⟩,
+  ⟨"runtime.divideError", "The runtime's error values (panic.go): `error(errorString(\"...\"))`, a string constant converted to\n`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic\nand has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,\n`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code\ncalls; the model raises those panics in its semantics. `divideError` and `overflowError` are also\npulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own\n`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches\nonly runtime's).", "var divideError = error(errorString(\"integer divide by zero\"))"⟩,
+  ⟨"runtime.overflowError", "The runtime's error values (panic.go): `error(errorString(\"...\"))`, a string constant converted to\n`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic\nand has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,\n`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code\ncalls; the model raises those panics in its semantics. `divideError` and `overflowError` are also\npulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own\n`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches\nonly runtime's).", "var overflowError = error(errorString(\"integer overflow\"))"⟩,
+  ⟨"runtime.floatError", "The runtime's error values (panic.go): `error(errorString(\"...\"))`, a string constant converted to\n`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic\nand has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,\n`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code\ncalls; the model raises those panics in its semantics. `divideError` and `overflowError` are also\npulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own\n`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches\nonly runtime's).", "var floatError = error(errorString(\"floating point error\"))"⟩,
+  ⟨"runtime.memoryError", "The runtime's error values (panic.go): `error(errorString(\"...\"))`, a string constant converted to\n`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic\nand has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,\n`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code\ncalls; the model raises those panics in its semantics. `divideError` and `overflowError` are also\npulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own\n`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches\nonly runtime's).", "var memoryError = error(errorString(\"invalid memory address or nil pointer dereference\"))"⟩,
+  ⟨"runtime.simdImmError", "The runtime's error values (panic.go): `error(errorString(\"...\"))`, a string constant converted to\n`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic\nand has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,\n`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code\ncalls; the model raises those panics in its semantics. `divideError` and `overflowError` are also\npulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own\n`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches\nonly runtime's).", "var simdImmError = error(errorString(\"out-of-range immediate for simd intrinsic\"))"⟩,
+  ⟨"runtime.rangeDoneError", "The runtime's error values (panic.go): `error(errorString(\"...\"))`, a string constant converted to\n`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic\nand has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,\n`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code\ncalls; the model raises those panics in its semantics. `divideError` and `overflowError` are also\npulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own\n`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches\nonly runtime's).", "var rangeDoneError = error(errorString(\"range function continued iteration after function for loop body returned false\") … [sha256:4780dc43052aac34]"⟩,
+  ⟨"runtime.rangePanicError", "The runtime's error values (panic.go): `error(errorString(\"...\"))`, a string constant converted to\n`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic\nand has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,\n`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code\ncalls; the model raises those panics in its semantics. `divideError` and `overflowError` are also\npulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own\n`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches\nonly runtime's).", "var rangePanicError = error(errorString(\"range function continued iteration after loop body panic\"))"⟩,
+  ⟨"runtime.rangeExhaustedError", "The runtime's error values (panic.go): `error(errorString(\"...\"))`, a string constant converted to\n`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic\nand has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,\n`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code\ncalls; the model raises those panics in its semantics. `divideError` and `overflowError` are also\npulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own\n`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches\nonly runtime's).", "var rangeExhaustedError = error(errorString(\"range function continued iteration after whole loop exit\"))"⟩,
+  ⟨"runtime.rangeMissingPanicError", "The runtime's error values (panic.go): `error(errorString(\"...\"))`, a string constant converted to\n`errorString` and then to an interface, with no calls, so each initializer terminates, cannot panic\nand has no effect beyond its variable. Read only by the untranslated `panicshift`, `panicdivide`,\n`panicoverflow`, `panicfloat`, `panicmem`, `panicSimdImm` and `panicrangestate`, which compiled code\ncalls; the model raises those panics in its semantics. `divideError` and `overflowError` are also\npulled by `math/bits` (`go:linkname`, bits_errors.go), whose translation declares and allocates its own\n`math/bits.divideError`/`overflowError` (at their zero value: unchanged by this skip, which touches\nonly runtime's).", "var rangeMissingPanicError = error(errorString(\"range function recovered a loop body panic and did not resume panicking\" … [sha256:13d82f8de0fd1129]"⟩,
+  ⟨"runtime.panicnil", "`&godebugInc{name: \"...\"}` (cgroup_linux.go, proc.go, panic.go): allocates a `godebugInc` (`name\nstring; inc atomic.Pointer[func()]`) holding a constant, with no calls, so each initializer terminates,\ncannot panic and has no effect beyond its variable. Read only by untranslated runtime code\n(`defaultGOMAXPROCSInit`, `defaultGOMAXPROCSUpdateEnable`, `sysmon`, `gopanic`'s `panic(nil)` check).", "var panicnil = &godebugInc{name: \"panicnil\"}"⟩,
+  ⟨"runtime.pinnerLeakPanic", "Function values, not called by the initializers (pinner.go, a closure `func() { panic(...) }`;\nsignal_unix.go `adjustSignalStack2`; malloc_tables_generated.go, arrays of 513 references to the\n`mallocgc*` size-class functions and `mallocPanic`): no calls, so each initializer terminates, cannot\npanic and has no effect beyond its variable. Read only by untranslated runtime code (`Pinner.Pin`,\n`adjustSignalStack`, `mallocgc`).", "var pinnerLeakPanic = func() { panic(errorString(\"runtime.Pinner: found leaking pinned pointer; forgot to call Unpin()?\" … [sha256:a44990ffb51df8ea]"⟩,
+  ⟨"runtime.asyncPreemptStack", "Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,\npreempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,\nstack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime\ncode (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;\n`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).\n`MemProfileRate` is exported, but no translated code reads or writes it.", "var asyncPreemptStack = ^uintptr(0)"⟩,
+  ⟨"runtime.minhexdigits", "Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,\npreempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,\nstack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime\ncode (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;\n`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).\n`MemProfileRate` is exported, but no translated code reads or writes it.", "var minhexdigits = 0 // protected by printlock"⟩,
+  ⟨"runtime.casgstatusAlwaysTrack", "Boolean constants (debug.go, mcheckmark.go, mstats.go, proc.go, nonwindows_stub.go): each initializer\nstores `false` or `true`, so it terminates, cannot panic and has no effect beyond its variable. Read\nonly by untranslated runtime code (`debugPinnerV1`; the GC's checkmark mode, `greyobject` and others;\n`readmemstats_m`; `casgstatus`; `haveHighResSleep` by nothing on linux, and by tests through its\n`go:linkname`).", "var casgstatusAlwaysTrack = false"⟩,
+  ⟨"runtime.stwReasonStrings", "Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,\nruntime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which\nthe compiler checks): each initializer stores constants (a slice literal allocates its backing array),\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated\nruntime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,\n`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,\n`adjustpointers`, `goroutineheader`, `traceStack`).", "var stwReasonStrings = [...]string{ stwUnknown: \"unknown\", stwGCMarkTerm: \"GC mark termination\", stwGCSweepTerm: \"GC swe … [sha256:d1791f4c94bd53c4]"⟩,
+  ⟨"runtime.worldsema", "Semaphores' initial counts (metrics.go, proc.go, trace.go): `uint32 = 1`, constants, so each initializer\nterminates, cannot panic and has no effect beyond its variable. Read only by the untranslated\nruntime's `semacquire`/`semrelease` callers (`metricsLock`, `stopTheWorld`, `gcStart`, `traceAdvance`,\n`StartTrace`, ...).", "var worldsema uint32 = 1"⟩,
+  ⟨"runtime.gcsema", "Semaphores' initial counts (metrics.go, proc.go, trace.go): `uint32 = 1`, constants, so each initializer\nterminates, cannot panic and has no effect beyond its variable. Read only by the untranslated\nruntime's `semacquire`/`semrelease` callers (`metricsLock`, `stopTheWorld`, `gcStart`, `traceAdvance`,\n`StartTrace`, ...).", "var gcsema uint32 = 1"⟩,
+  ⟨"runtime.forcegcperiod", "Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,\npreempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,\nstack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime\ncode (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;\n`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).\n`MemProfileRate` is exported, but no translated code reads or writes it.", "var forcegcperiod int64 = 2 * 60 * 1e9"⟩,
+  ⟨"runtime.updatemaxprocs", "`&godebugInc{name: \"...\"}` (cgroup_linux.go, proc.go, panic.go): allocates a `godebugInc` (`name\nstring; inc atomic.Pointer[func()]`) holding a constant, with no calls, so each initializer terminates,\ncannot panic and has no effect beyond its variable. Read only by untranslated runtime code\n(`defaultGOMAXPROCSInit`, `defaultGOMAXPROCSUpdateEnable`, `sysmon`, `gopanic`'s `panic(nil)` check).", "var // GOMAXPROCS update godebug metric. Incremented if automatic // GOMAXPROCS updates actually change the value of GOM … [sha256:488782220046cfe4]"⟩,
+  ⟨"runtime.traceback_cache", "Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,\npreempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,\nstack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime\ncode (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;\n`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).\n`MemProfileRate` is exported, but no translated code reads or writes it.", "var traceback_cache uint32 = 2 << tracebackShift"⟩,
+  ⟨"runtime.dbgvars", "Addresses of other runtime variables, taken but not written (cgo.go `&_cgo_yield`; iface.go\n`&itabTableInit`; runtime1.go, a slice of `&dbgVar{name: \"...\", value: &debug.f}` or `atomic:\n&debug.f`, one per `GODEBUG` setting, of the fields of `debug`; vdso_linux_amd64.go, a slice of\n`vdsoSymbolKey{\"__vdso_...\", hash, gnuHash, &vdsoXSym}`): an address-of and composite literals of\nconstants (the slices allocate), no calls, so each initializer terminates, cannot panic and has no\neffect beyond its variable. Read only by untranslated runtime code (`findRunnable`, `sighandler` and\n`sysmon`; `getitab`, `itabAdd`; `parsegodebug`, `parseRuntimeDebugVars`, `reparsedebugvars`;\n`vdsoParseSymbols`).", "var dbgvars = []*dbgVar{ {name: \"adaptivestackstart\", value: &debug.adaptivestackstart}, {name: \"asyncpreemptoff\", value … [sha256:b6f6446a7430a7ea]"⟩,
+  ⟨"runtime.waitReasonStrings", "Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,\nruntime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which\nthe compiler checks): each initializer stores constants (a slice literal allocates its backing array),\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated\nruntime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,\n`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,\n`adjustpointers`, `goroutineheader`, `traceStack`).", "var waitReasonStrings = [...]string{ waitReasonZero: \"\", waitReasonGCAssistMarking: \"GC assist marking\", waitReasonIOWai … [sha256:828852b4b5618451]"⟩,
+  ⟨"runtime.isWaitingForSuspendG", "Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,\nlockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have\nthe constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed\nby constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has\nno effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank\nchecker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the\nstack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).", "var isWaitingForSuspendG = [len(waitReasonStrings)]bool{ waitReasonStoppingTheWorld: true, waitReasonGCMarkTermination:  … [sha256:fab7d55e7dacb375]"⟩,
+  ⟨"runtime.isIdleInSynctest", "Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,\nlockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have\nthe constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed\nby constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has\nno effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank\nchecker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the\nstack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).", "var isIdleInSynctest = [len(waitReasonStrings)]bool{ waitReasonChanReceiveNilChan: true, waitReasonChanSendNilChan: true … [sha256:38f219ba14402321]"⟩,
+  ⟨"runtime.chansendpc", "`abi.FuncPCABIInternal(chansend)`, `abi.FuncPCABIInternal(chanrecv)` (select.go): a compiler intrinsic\nthat evaluates to the entry address of a function, so each initializer terminates, cannot panic and has\nno effect beyond its variable. Read only by the untranslated `selectgo` (race detector hooks); the model's\n`select` is its semantics'.", "var chansendpc = abi.FuncPCABIInternal(chansend)"⟩,
+  ⟨"runtime.chanrecvpc", "`abi.FuncPCABIInternal(chansend)`, `abi.FuncPCABIInternal(chanrecv)` (select.go): a compiler intrinsic\nthat evaluates to the entry address of a function, so each initializer terminates, cannot panic and has\nno effect beyond its variable. Read only by the untranslated `selectgo` (race detector hooks); the model's\n`select` is its semantics'.", "var chanrecvpc = abi.FuncPCABIInternal(chanrecv)"⟩,
+  ⟨"runtime.adjustSignalStack2Indirect", "Function values, not called by the initializers (pinner.go, a closure `func() { panic(...) }`;\nsignal_unix.go `adjustSignalStack2`; malloc_tables_generated.go, arrays of 513 references to the\n`mallocgc*` size-class functions and `mallocPanic`): no calls, so each initializer terminates, cannot\npanic and has no effect beyond its variable. Read only by untranslated runtime code (`Pinner.Pin`,\n`adjustSignalStack`, `mallocgc`).", "var adjustSignalStack2Indirect = adjustSignalStack2"⟩,
+  ⟨"runtime.sigsetAllExiting", "`func() sigset { res := sigset_all; if GOOS == \"linux\" && iscgo { sigdelset(&res, 32); sigdelset(&res, 33);\nsigdelset(&res, 34) }; return res }()` (signal_unix.go): loads `sigset_all` (also skipped) and `iscgo`,\nand `sigdelset(mask, i)` (os_linux_generic.go) is `(*mask)[(i-1)/32] &^= 1 << ((uint32(i) - 1) & 31)`, in\nbounds of the two-word `sigset` for `i` in 32..34, on the local copy: so the initializer terminates,\ncannot panic and has no effect beyond the variable. Read only by the untranslated `sigblock`.", "var sigsetAllExiting = func() sigset { res := sigset_all if GOOS == \"linux\" && iscgo { sigdelset(&res, 32) sigdelset(&re … [sha256:2bf0828d4b932a34]"⟩,
+  ⟨"runtime.sigtable", "Tables of numeric, boolean or struct constants, array or slice literals (fastlog2table.go,\nlockrank.go, mcleanup.go, mfinal.go, mgcmark.go, mpagealloc_64bit.go, runtime2.go, whose arrays have\nthe constant length `len(waitReasonStrings)`, sigtab_linux_generic.go's `sigTabT{flags, name}`): keyed\nby constant indices, no calls, so each initializer stores constants, terminates, cannot panic and has\nno effect beyond its variable. Read only by untranslated runtime code (`fastlog2`, the lock-rank\nchecker, `gcScanCleanup`, `queuefinalizer`, `scanstack`, the page allocator, `casgstatus` and the\nstack shrinker, `goroutineheader`, the signal handling `initsig`, `sighandler`, ...).", "var sigtable = [...]sigTabT{ {0, \"SIGNONE: no trap\"}, {_SigNotify + _SigKill, \"SIGHUP: terminal line hangup\"}, {_SigNoti … [sha256:009895bc2ad7e141]"⟩,
+  ⟨"runtime.stackPoisonCopy", "Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,\npreempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,\nstack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime\ncode (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;\n`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).\n`MemProfileRate` is exported, but no translated code reads or writes it.", "var stackPoisonCopy = 0 // fill stack that should not be accessed with garbage, to detect bad dereferences during copy"⟩,
+  ⟨"runtime.maxstacksize", "Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,\npreempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,\nstack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime\ncode (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;\n`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).\n`MemProfileRate` is exported, but no translated code reads or writes it.", "var maxstacksize uintptr = 1 << 20 // enough until runtime.main sets it for real"⟩,
+  ⟨"runtime.maxstackceiling", "`maxstackceiling = maxstacksize` (stack.go): a load of the constant-initialized `maxstacksize`\n(also skipped), so it terminates, cannot panic and has no effect beyond the variable. Read only by\nthe untranslated `newstack` and `main`.", "var maxstackceiling = maxstacksize"⟩,
+  ⟨"runtime.ptrnames", "Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,\nruntime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which\nthe compiler checks): each initializer stores constants (a slice literal allocates its backing array),\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated\nruntime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,\n`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,\n`adjustpointers`, `goroutineheader`, `traceStack`).", "var ptrnames = []string{ 0: \"scalar\", 1: \"ptr\", }"⟩,
+  ⟨"runtime.startingStackSize", "Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,\npreempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,\nstack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime\ncode (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;\n`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).\n`MemProfileRate` is exported, but no translated code reads or writes it.", "var startingStackSize uint32 = fixedStack"⟩,
+  ⟨"runtime.intArgRegs", "Integer constants (mem_linux.go `uint32(_MADV_FREE)`, mprof.go `512 * 1024`, netpoll_epoll.go `-1`,\npreempt.go `^uintptr(0)`, print.go `0`, proc.go `2 * 60 * 1e9`, runtime1.go `2 << tracebackShift`,\nstack.go `0`, `1 << 20`, `fixedStack`, stubs.go `abi.IntArgRegs`): each initializer stores a constant,\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated runtime\ncode (`sysUnusedOS`; the allocator's sampling, `mallocgc*`; the poller `netpoll*`; `isAsyncSafePoint`;\n`printhex`; `sysmon`; `gotraceback`; `copystack`; `newstack`, `main`; `gfget`; `runFinalizers`).\n`MemProfileRate` is exported, but no translated code reads or writes it.", "var intArgRegs = abi.IntArgRegs"⟩,
+  ⟨"runtime.traceAdvanceSema", "Semaphores' initial counts (metrics.go, proc.go, trace.go): `uint32 = 1`, constants, so each initializer\nterminates, cannot panic and has no effect beyond its variable. Read only by the untranslated\nruntime's `semacquire`/`semrelease` callers (`metricsLock`, `stopTheWorld`, `gcStart`, `traceAdvance`,\n`StartTrace`, ...).", "var traceAdvanceSema uint32 = 1"⟩,
+  ⟨"runtime.traceShutdownSema", "Semaphores' initial counts (metrics.go, proc.go, trace.go): `uint32 = 1`, constants, so each initializer\nterminates, cannot panic and has no effect beyond its variable. Read only by the untranslated\nruntime's `semacquire`/`semrelease` callers (`metricsLock`, `stopTheWorld`, `gcStart`, `traceAdvance`,\n`StartTrace`, ...).", "var traceShutdownSema uint32 = 1"⟩,
+  ⟨"runtime.gStatusStrings", "Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,\nruntime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which\nthe compiler checks): each initializer stores constants (a slice literal allocates its backing array),\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated\nruntime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,\n`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,\n`adjustpointers`, `goroutineheader`, `traceStack`).", "var gStatusStrings = [...]string{ _Gidle: \"idle\", _Grunnable: \"runnable\", _Grunning: \"running\", _Gsyscall: \"syscall\", _G … [sha256:27d576bbfc7e9d9c]"⟩,
+  ⟨"runtime.traceBlockReasonStrings", "Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,\nruntime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which\nthe compiler checks): each initializer stores constants (a slice literal allocates its backing array),\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated\nruntime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,\n`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,\n`adjustpointers`, `goroutineheader`, `traceStack`).", "var traceBlockReasonStrings = [...]string{ traceBlockGeneric: \"unspecified\", traceBlockForever: \"forever\", traceBlockNet … [sha256:172bf279724c4cee]"⟩,
+  ⟨"runtime.traceGoStopReasonStrings", "Tables of string constants, array or slice literals (error.go, lockrank.go, mgc.go, mheap.go, proc.go,\nruntime2.go, stack.go, traceback.go, traceruntime.go; their keyed elements are constant indices, which\nthe compiler checks): each initializer stores constants (a slice literal allocates its backing array),\nso it terminates, cannot panic and has no effect beyond its variable. Read only by untranslated\nruntime code that prints or names runtime states (`boundsError.Error`, `lockRank.String`,\n`traceRegisterLabelsAndReasons`, `gcDumpObject`, `stwReason.String`, `waitReason.String`,\n`adjustpointers`, `goroutineheader`, `traceStack`).", "var traceGoStopReasonStrings = [...]string{ traceGoStopGeneric: \"unspecified\", traceGoStopGoSched: \"runtime.Gosched\", tr … [sha256:206baef04dd27345]"⟩,
+  ⟨"runtime.vdsoLinuxVersion", "Composite literals of constants (os_linux_generic.go `sigset{^uint32(0), ^uint32(0)}`, mranges.go\n`offAddr{arenaBaseOffset}` and `offAddr{(((1 << heapAddrBits) - 1) + arenaBaseOffset) & uintptrMask}`,\nvdso_linux_amd64.go `vdsoVersionKey{\"LINUX_2.6\", 0x3ae75f6}`, iface.go `itabTableType{size:\nitabInitSize}`, `abi.TypeAssertCache{Mask: 0}`, `abi.InterfaceSwitchCache{Mask: 0}`, mprof.go's\nanonymous struct `{sema: 1}`): no calls, so each initializer terminates, cannot panic and has no effect\nbeyond its variable. Read only by untranslated runtime code (`sigblock`, `newosproc`; the page\nallocator `pageAlloc.*`, `scavengeIndex.*`; `vdsoauxv`; the skipped `itabTable`; the compiler's type-switch\ncaches; `doRecordGoroutineProfile`, `newproc1`).", "var vdsoLinuxVersion = vdsoVersionKey{\"LINUX_2.6\", 0x3ae75f6}"⟩,
+  ⟨"runtime.vdsoSymbolKeys", "Addresses of other runtime variables, taken but not written (cgo.go `&_cgo_yield`; iface.go\n`&itabTableInit`; runtime1.go, a slice of `&dbgVar{name: \"...\", value: &debug.f}` or `atomic:\n&debug.f`, one per `GODEBUG` setting, of the fields of `debug`; vdso_linux_amd64.go, a slice of\n`vdsoSymbolKey{\"__vdso_...\", hash, gnuHash, &vdsoXSym}`): an address-of and composite literals of\nconstants (the slices allocate), no calls, so each initializer terminates, cannot panic and has no\neffect beyond its variable. Read only by untranslated runtime code (`findRunnable`, `sighandler` and\n`sysmon`; `getitab`, `itabAdd`; `parsegodebug`, `parseRuntimeDebugVars`, `reparsedebugvars`;\n`vdsoParseSymbols`).", "var vdsoSymbolKeys = []vdsoSymbolKey{ {\"__vdso_gettimeofday\", 0x315ca59, 0xb01bca00, &vdsoGettimeofdaySym}, {\"__vdso_clo … [sha256:e990f76e9e0cbc41]"⟩]
+
+noncomputable instance info' : PkgInfo pkg_id.runtime where
+  pkgImportedPkgs := [pkg_id.internal.runtime.sys, pkg_id.internal.runtime.atomic, pkg_id.internal.gomodel]
+
+opaque «_».init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (App (Val (package.init pkg_id.runtime)) (Lam BAnon
   (App (Val exceptionDo)
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -10643,197 +11086,13 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (App (Val (GoInstruction (FuncResolve init.«0» []))) (Val #())) (Val #()))))))
   (App (Val doExecute)
-  (App (Val vdsoSymbolKeys.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val vdsoLinuxVersion.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val adjustSignalStack2Indirect.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val chanrecvpc.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val chansendpc.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val mallocNoScanTable.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val mallocScanTable.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val traceGoStopReasonStrings.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val traceBlockReasonStrings.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val gStatusStrings.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val traceShutdownSema.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val traceAdvanceSema.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val intArgRegs.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val startingStackSize.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val ptrnames.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val maxstackceiling.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val maxstacksize.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val stackPoisonCopy.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val sigtable.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val sigsetAllExiting.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val isIdleInSynctest.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val isWaitingForSuspendG.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val waitReasonStrings.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val dbgvars.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val traceback_cache.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val updatemaxprocs.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val forcegcperiod.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val gcsema.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val worldsema.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val stwReasonStrings.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val casgstatusAlwaysTrack.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val minhexdigits.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val asyncPreemptStack.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val pinnerLeakPanic.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val panicnil.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val rangeMissingPanicError.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val rangeExhaustedError.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val rangePanicError.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val rangeDoneError.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val simdImmError.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val memoryError.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val floatError.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val overflowError.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val divideError.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val shiftError.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val sigset_all.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val urandom_dev.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val sysTHPSizePath.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val procAuxv.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val haveHighResSleep.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val epfd.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val pdType.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val pdEface.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val doubleCheckReadMemStats.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val maxOffAddr.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val minOffAddr.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val goroutineProfile.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val MemProfileRate.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val levelLogPages.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val levelShift.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val levelBits.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val mSpanStateNames.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val oneptrmask.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val gcMarkWorkerModeStrings.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val finalizer1.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val metricsSema.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val adviseUnused.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val cleanupFnPtrMask.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val useCheckmark.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val maps_errNilAssign.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val lockPartialOrder.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val lockNames.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val emptyInterfaceSwitchCache.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val emptyTypeAssertCache.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val sliceType.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val stringType.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val uint64Type.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val uint32Type.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val uint16Type.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val sliceEface.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val stringEface.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val uint64Eface.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val uint32Eface.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val uint16Eface.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val itabTable.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val itabTableInit.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val dumphdr.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val inf.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val fastlog2Table.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val boundsNegErrorFmts.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val boundsErrorFmts.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val debugPinnerKeepUnpin.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val containermaxprocs.init) (Val #()))))))
-  (App (Val doExecute)
-  (App (Val cgo_yield.init) (Val #()))))))
-  (App (Val doExecute)
   (App (Val _root_.Perennial.internal.runtime.sys.initialize') (Val #()))))))
   (App (Val doExecute)
-  (App (Val _root_.Perennial.internal.runtime.atomic.initialize') (Val #()))))))))
+  (App (Val _root_.Perennial.internal.runtime.atomic.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.internal.gomodel.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val buildVersion.init) (Val #()))))))))
 
 structure userArena [GooseExts] where
   mk ::
@@ -10941,10 +11200,6 @@ abbrev cgoErrorMsg [GooseExts] : Type := w64
 @[reducible] noncomputable def cgoErrorMsg.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   go.int
 
-axiom hchan : Type
-axiom hchan.zero_val : ZeroVal hchan
-attribute [instance] hchan.zero_val
-
 structure waitq [GooseExts] where
   mk ::
   first' : Loc
@@ -10967,6 +11222,91 @@ noncomputable instance equals_unfold_waitq [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def waitq.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType waitq.fields)
 
+structure lockRankStruct [GooseExts] where
+  mk ::
+
+noncomputable instance lockRankStruct.zero_val [GooseExts] : ZeroVal lockRankStruct :=
+  ⟨lockRankStruct.mk⟩
+
+@[reducible] noncomputable def lockRankStruct.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  []
+
+@[irreducible] noncomputable def lockRankStruct.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  lockRankStruct.fieldsUnsealed
+
+noncomputable instance equals_unfold_lockRankStruct [GooseExts] [GoGlobalContext] :
+    EqualsUnfold lockRankStruct.fields lockRankStruct.fieldsUnsealed :=
+  ⟨by unfold lockRankStruct.fields; rfl⟩
+
+@[reducible] noncomputable def lockRankStruct.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType lockRankStruct.fields)
+
+structure mutex [GooseExts] where
+  mk ::
+  lockRankStruct' : lockRankStruct
+  key' : w64
+
+noncomputable instance mutex.zero_val [GooseExts] : ZeroVal mutex :=
+  ⟨mutex.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def mutex.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.EmbeddedField go!"lockRankStruct" lockRankStruct.ty),
+(go.field_decl.FieldDecl go!"key" go.uintptr)]
+
+@[irreducible] noncomputable def mutex.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  mutex.fieldsUnsealed
+
+noncomputable instance equals_unfold_mutex [GooseExts] [GoGlobalContext] :
+    EqualsUnfold mutex.fields mutex.fieldsUnsealed :=
+  ⟨by unfold mutex.fields; rfl⟩
+
+@[reducible] noncomputable def mutex.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType mutex.fields)
+
+structure hchan [GooseExts] where
+  mk ::
+  qcount' : w64
+  dataqsiz' : w64
+  buf' : Loc
+  elemsize' : w16
+  closed' : w32
+  timer' : Loc
+  elemtype' : Loc
+  sendx' : w64
+  recvx' : w64
+  recvq' : waitq
+  sendq' : waitq
+  bubble' : Loc
+  lock' : mutex
+
+noncomputable instance hchan.zero_val [GooseExts] : ZeroVal hchan :=
+  ⟨hchan.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def hchan.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"qcount" go.uint),
+(go.field_decl.FieldDecl go!"dataqsiz" go.uint),
+(go.field_decl.FieldDecl go!"buf" «unsafe».Pointer),
+(go.field_decl.FieldDecl go!"elemsize" go.uint16),
+(go.field_decl.FieldDecl go!"closed" go.uint32),
+(go.field_decl.FieldDecl go!"timer" (go.GoType.PointerType timer.ty)),
+(go.field_decl.FieldDecl go!"elemtype" (go.GoType.PointerType _type.ty)),
+(go.field_decl.FieldDecl go!"sendx" go.uint),
+(go.field_decl.FieldDecl go!"recvx" go.uint),
+(go.field_decl.FieldDecl go!"recvq" waitq.ty),
+(go.field_decl.FieldDecl go!"sendq" waitq.ty),
+(go.field_decl.FieldDecl go!"bubble" (go.GoType.PointerType synctestBubble.ty)),
+(go.field_decl.FieldDecl go!"lock" mutex.ty)]
+
+@[irreducible] noncomputable def hchan.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  hchan.fieldsUnsealed
+
+noncomputable instance equals_unfold_hchan [GooseExts] [GoGlobalContext] :
+    EqualsUnfold hchan.fields hchan.fieldsUnsealed :=
+  ⟨by unfold hchan.fields; rfl⟩
+
+@[reducible] noncomputable def hchan.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType hchan.fields)
+
 abbrev guintptr [GooseExts] : Type := w64
 
 @[reducible] noncomputable def guintptr.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
@@ -10974,7 +11314,7 @@ abbrev guintptr [GooseExts] : Type := w64
 
 structure coro [GooseExts] where
   mk ::
-  gp' : _root_.Perennial.runtime.guintptr
+  gp' : guintptr
   f' : GoFunc
   mp' : Loc
   lockedExt' : w32
@@ -11000,50 +11340,9 @@ noncomputable instance equals_unfold_coro [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def coro.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType coro.fields)
 
-structure lockRankStruct [GooseExts] where
-  mk ::
-
-noncomputable instance lockRankStruct.zero_val [GooseExts] : ZeroVal lockRankStruct :=
-  ⟨lockRankStruct.mk⟩
-
-@[reducible] noncomputable def lockRankStruct.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
-  []
-
-@[irreducible] noncomputable def lockRankStruct.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
-  lockRankStruct.fieldsUnsealed
-
-noncomputable instance equals_unfold_lockRankStruct [GooseExts] [GoGlobalContext] :
-    EqualsUnfold lockRankStruct.fields lockRankStruct.fieldsUnsealed :=
-  ⟨by unfold lockRankStruct.fields; rfl⟩
-
-@[reducible] noncomputable def lockRankStruct.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
-  (go.GoType.StructType lockRankStruct.fields)
-
-structure mutex [GooseExts] where
-  mk ::
-  lockRankStruct' : _root_.Perennial.runtime.lockRankStruct
-  key' : w64
-
-noncomputable instance mutex.zero_val [GooseExts] : ZeroVal mutex :=
-  ⟨mutex.mk zeroValDef zeroValDef⟩
-
-@[reducible] noncomputable def mutex.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
-  [(go.field_decl.EmbeddedField go!"lockRankStruct" lockRankStruct.ty),
-(go.field_decl.FieldDecl go!"key" go.uintptr)]
-
-@[irreducible] noncomputable def mutex.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
-  mutex.fieldsUnsealed
-
-noncomputable instance equals_unfold_mutex [GooseExts] [GoGlobalContext] :
-    EqualsUnfold mutex.fields mutex.fieldsUnsealed :=
-  ⟨by unfold mutex.fields; rfl⟩
-
-@[reducible] noncomputable def mutex.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
-  (go.GoType.StructType mutex.fields)
-
 structure cpuProfile [GooseExts] where
   mk ::
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   on' : Bool
   log' : Loc
   extra' : (GoArray w64 1000)
@@ -11149,10 +11448,10 @@ structure debugLogWriter [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
   write' : w64
-  data' : _root_.Perennial.runtime.debugLogBuf
+  data' : debugLogBuf
   tick' : w64
   nano' : w64
-  r' : _root_.Perennial.runtime.debugLogReader
+  r' : debugLogReader
   buf' : (GoArray w8 10)
 
 noncomputable instance debugLogWriter.zero_val [GooseExts] : ZeroVal debugLogWriter :=
@@ -11180,7 +11479,7 @@ noncomputable instance equals_unfold_debugLogWriter [GooseExts] [GoGlobalContext
 structure dloggerImpl [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  w' : _root_.Perennial.runtime.debugLogWriter
+  w' : debugLogWriter
   allLink' : Loc
   owned' : _root_.Perennial.internal.runtime.atomic.Uint32
 
@@ -11339,7 +11638,7 @@ noncomputable instance equals_unfold_siginfoFields [GooseExts] [GoGlobalContext]
 
 structure siginfo [GooseExts] where
   mk ::
-  siginfoFields' : _root_.Perennial.runtime.siginfoFields
+  siginfoFields' : siginfoFields
   «_#1'» : (GoArray w8 104)
 
 noncomputable instance siginfo.zero_val [GooseExts] : ZeroVal siginfo :=
@@ -11361,8 +11660,8 @@ noncomputable instance equals_unfold_siginfo [GooseExts] [GoGlobalContext] :
 
 structure itimerspec [GooseExts] where
   mk ::
-  it_interval' : _root_.Perennial.runtime.timespec
-  it_value' : _root_.Perennial.runtime.timespec
+  it_interval' : timespec
+  it_value' : timespec
 
 noncomputable instance itimerspec.zero_val [GooseExts] : ZeroVal itimerspec :=
   ⟨itimerspec.mk zeroValDef zeroValDef⟩
@@ -11383,8 +11682,8 @@ noncomputable instance equals_unfold_itimerspec [GooseExts] [GoGlobalContext] :
 
 structure itimerval [GooseExts] where
   mk ::
-  it_interval' : _root_.Perennial.runtime.timeval
-  it_value' : _root_.Perennial.runtime.timeval
+  it_interval' : timeval
+  it_value' : timeval
 
 noncomputable instance itimerval.zero_val [GooseExts] : ZeroVal itimerval :=
   ⟨itimerval.mk zeroValDef zeroValDef⟩
@@ -11431,7 +11730,7 @@ noncomputable instance equals_unfold_sigeventFields [GooseExts] [GoGlobalContext
 
 structure sigevent [GooseExts] where
   mk ::
-  sigeventFields' : _root_.Perennial.runtime.sigeventFields
+  sigeventFields' : sigeventFields
   «_#1'» : (GoArray w8 40)
 
 noncomputable instance sigevent.zero_val [GooseExts] : ZeroVal sigevent :=
@@ -11525,8 +11824,8 @@ structure fpstate [GooseExts] where
   rdp' : w64
   mxcsr' : w32
   mxcr_mask' : w32
-  _st' : (GoArray _root_.Perennial.runtime.fpxreg 8)
-  _xmm' : (GoArray _root_.Perennial.runtime.xmmreg 16)
+  _st' : (GoArray fpxreg 8)
+  _xmm' : (GoArray xmmreg 16)
   padding' : (GoArray w32 24)
 
 noncomputable instance fpstate.zero_val [GooseExts] : ZeroVal fpstate :=
@@ -11609,8 +11908,8 @@ structure fpstate1 [GooseExts] where
   rdp' : w64
   mxcsr' : w32
   mxcr_mask' : w32
-  _st' : (GoArray _root_.Perennial.runtime.fpxreg1 8)
-  _xmm' : (GoArray _root_.Perennial.runtime.xmmreg1 16)
+  _st' : (GoArray fpxreg1 8)
+  _xmm' : (GoArray xmmreg1 16)
   padding' : (GoArray w32 24)
 
 noncomputable instance fpstate1.zero_val [GooseExts] : ZeroVal fpstate1 :=
@@ -11715,10 +12014,10 @@ structure ucontext [GooseExts] where
   mk ::
   uc_flags' : w64
   uc_link' : Loc
-  uc_stack' : _root_.Perennial.runtime.stackt
-  uc_mcontext' : _root_.Perennial.runtime.mcontext
-  uc_sigmask' : _root_.Perennial.runtime.usigset
-  __fpregs_mem' : _root_.Perennial.runtime.fpstate
+  uc_stack' : stackt
+  uc_mcontext' : mcontext
+  uc_sigmask' : usigset
+  __fpregs_mem' : fpstate
 
 noncomputable instance ucontext.zero_val [GooseExts] : ZeroVal ucontext :=
   ⟨ucontext.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -11842,9 +12141,31 @@ abbrev Error [GooseExts] : Type := GoInterface
 @[reducible] noncomputable def Error.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.InterfaceType [(go.InterfaceElem.MethodElem go!"Error" (go.signature.Signature [] false [go.string])), (go.InterfaceElem.MethodElem go!"RuntimeError" (go.signature.Signature [] false []))])
 
-axiom TypeAssertionError : Type
-axiom TypeAssertionError.zero_val : ZeroVal TypeAssertionError
-attribute [instance] TypeAssertionError.zero_val
+structure TypeAssertionError [GooseExts] where
+  mk ::
+  _interface' : Loc
+  concrete' : Loc
+  asserted' : Loc
+  missingMethod' : GoString
+
+noncomputable instance TypeAssertionError.zero_val [GooseExts] : ZeroVal TypeAssertionError :=
+  ⟨TypeAssertionError.mk zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def TypeAssertionError.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"_interface" (go.GoType.PointerType _type.ty)),
+(go.field_decl.FieldDecl go!"concrete" (go.GoType.PointerType _type.ty)),
+(go.field_decl.FieldDecl go!"asserted" (go.GoType.PointerType _type.ty)),
+(go.field_decl.FieldDecl go!"missingMethod" go.string)]
+
+@[irreducible] noncomputable def TypeAssertionError.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  TypeAssertionError.fieldsUnsealed
+
+noncomputable instance equals_unfold_TypeAssertionError [GooseExts] [GoGlobalContext] :
+    EqualsUnfold TypeAssertionError.fields TypeAssertionError.fieldsUnsealed :=
+  ⟨by unfold TypeAssertionError.fields; rfl⟩
+
+@[reducible] noncomputable def TypeAssertionError.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType TypeAssertionError.fields)
 
 abbrev errorString [GooseExts] : Type := GoString
 
@@ -11878,8 +12199,10 @@ abbrev plainError [GooseExts] : Type := GoString
 @[reducible] noncomputable def plainError.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   go.string
 
-axiom boundsError : Type
-axiom boundsError.zero_val : ZeroVal boundsError
+opaque boundsError.nonempty_type : NonemptyType.{0}
+def boundsError : Type := boundsError.nonempty_type.type
+instance boundsError.nonempty : Nonempty boundsError := boundsError.nonempty_type.property
+opaque boundsError.zero_val : ZeroVal boundsError := ⟨Classical.ofNonempty⟩
 attribute [instance] boundsError.zero_val
 
 abbrev stringer [GooseExts] : Type := GoInterface
@@ -11887,9 +12210,25 @@ abbrev stringer [GooseExts] : Type := GoInterface
 @[reducible] noncomputable def stringer.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.InterfaceType [(go.InterfaceElem.MethodElem go!"String" (go.signature.Signature [] false [go.string]))])
 
-axiom typeCacheBucket : Type
-axiom typeCacheBucket.zero_val : ZeroVal typeCacheBucket
-attribute [instance] typeCacheBucket.zero_val
+structure typeCacheBucket [GooseExts] where
+  mk ::
+  t' : (GoArray Loc 4)
+
+noncomputable instance typeCacheBucket.zero_val [GooseExts] : ZeroVal typeCacheBucket :=
+  ⟨typeCacheBucket.mk zeroValDef⟩
+
+@[reducible] noncomputable def typeCacheBucket.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"t" (go.GoType.ArrayType 4 (go.GoType.PointerType _type.ty)))]
+
+@[irreducible] noncomputable def typeCacheBucket.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  typeCacheBucket.fieldsUnsealed
+
+noncomputable instance equals_unfold_typeCacheBucket [GooseExts] [GoGlobalContext] :
+    EqualsUnfold typeCacheBucket.fields typeCacheBucket.fieldsUnsealed :=
+  ⟨by unfold typeCacheBucket.fields; rfl⟩
+
+@[reducible] noncomputable def typeCacheBucket.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType typeCacheBucket.fields)
 
 structure bitvector [GooseExts] where
   mk ::
@@ -11917,7 +12256,7 @@ structure childInfo [GooseExts] where
   mk ::
   argoff' : w64
   arglen' : w64
-  args' : _root_.Perennial.runtime.bitvector
+  args' : bitvector
   sp' : Loc
   depth' : w64
 
@@ -12021,9 +12360,29 @@ noncomputable instance equals_unfold_timeHistogram [GooseExts] [GoGlobalContext]
 @[reducible] noncomputable def timeHistogram.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType timeHistogram.fields)
 
-axiom itabTableType : Type
-axiom itabTableType.zero_val : ZeroVal itabTableType
-attribute [instance] itabTableType.zero_val
+structure itabTableType [GooseExts] where
+  mk ::
+  size' : w64
+  count' : w64
+  entries' : (GoArray Loc 512)
+
+noncomputable instance itabTableType.zero_val [GooseExts] : ZeroVal itabTableType :=
+  ⟨itabTableType.mk zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def itabTableType.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"size" go.uintptr),
+(go.field_decl.FieldDecl go!"count" go.uintptr),
+(go.field_decl.FieldDecl go!"entries" (go.GoType.ArrayType 512 (go.GoType.PointerType itab.ty)))]
+
+@[irreducible] noncomputable def itabTableType.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  itabTableType.fieldsUnsealed
+
+noncomputable instance equals_unfold_itabTableType [GooseExts] [GoGlobalContext] :
+    EqualsUnfold itabTableType.fields itabTableType.fieldsUnsealed :=
+  ⟨by unfold itabTableType.fields; rfl⟩
+
+@[reducible] noncomputable def itabTableType.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType itabTableType.fields)
 
 abbrev uint16InterfacePtr [GooseExts] : Type := w16
 
@@ -12055,8 +12414,10 @@ abbrev lfstack [GooseExts] : Type := w64
 @[reducible] noncomputable def lfstack.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   go.uint64
 
-axiom linknameIter : Type
-axiom linknameIter.zero_val : ZeroVal linknameIter
+opaque linknameIter.nonempty_type : NonemptyType.{0}
+def linknameIter : Type := linknameIter.nonempty_type.type
+instance linknameIter.nonempty : Nonempty linknameIter := linknameIter.nonempty_type.property
+opaque linknameIter.zero_val : ZeroVal linknameIter := ⟨Classical.ofNonempty⟩
 attribute [instance] linknameIter.zero_val
 
 structure listHead [GooseExts] where
@@ -12158,7 +12519,7 @@ abbrev muintptr [GooseExts] : Type := w64
 
 structure mWaitList [GooseExts] where
   mk ::
-  next' : _root_.Perennial.runtime.muintptr
+  next' : muintptr
   startTicks' : w64
 
 noncomputable instance mWaitList.zero_val [GooseExts] : ZeroVal mWaitList :=
@@ -12251,9 +12612,31 @@ noncomputable instance equals_unfold_notInHeap [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def notInHeap.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType notInHeap.fields)
 
-axiom typePointers : Type
-axiom typePointers.zero_val : ZeroVal typePointers
-attribute [instance] typePointers.zero_val
+structure typePointers [GooseExts] where
+  mk ::
+  elem' : w64
+  addr' : w64
+  mask' : w64
+  typ' : Loc
+
+noncomputable instance typePointers.zero_val [GooseExts] : ZeroVal typePointers :=
+  ⟨typePointers.mk zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def typePointers.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"elem" go.uintptr),
+(go.field_decl.FieldDecl go!"addr" go.uintptr),
+(go.field_decl.FieldDecl go!"mask" go.uintptr),
+(go.field_decl.FieldDecl go!"typ" (go.GoType.PointerType _type.ty))]
+
+@[irreducible] noncomputable def typePointers.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  typePointers.fieldsUnsealed
+
+noncomputable instance equals_unfold_typePointers [GooseExts] [GoGlobalContext] :
+    EqualsUnfold typePointers.fields typePointers.fieldsUnsealed :=
+  ⟨by unfold typePointers.fields; rfl⟩
+
+@[reducible] noncomputable def typePointers.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType typePointers.fields)
 
 structure markBits [GooseExts] where
   mk ::
@@ -12286,7 +12669,7 @@ abbrev gclinkptr [GooseExts] : Type := w64
 
 structure stackfreelist [GooseExts] where
   mk ::
-  list' : _root_.Perennial.runtime.gclinkptr
+  list' : gclinkptr
   size' : w64
 
 noncomputable instance stackfreelist.zero_val [GooseExts] : ZeroVal stackfreelist :=
@@ -12316,8 +12699,8 @@ structure mcache [GooseExts] where
   tinyoffset' : w64
   tinyAllocs' : w64
   alloc' : (GoArray Loc 136)
-  reusableNoscan' : (GoArray _root_.Perennial.runtime.gclinkptr 136)
-  stackcache' : (GoArray _root_.Perennial.runtime.stackfreelist 4)
+  reusableNoscan' : (GoArray gclinkptr 136)
+  stackcache' : (GoArray stackfreelist 4)
   flushGen' : _root_.Perennial.internal.runtime.atomic.Uint32
 
 noncomputable instance mcache.zero_val [GooseExts] : ZeroVal mcache :=
@@ -12348,7 +12731,7 @@ noncomputable instance equals_unfold_mcache [GooseExts] [GoGlobalContext] :
 
 structure gclink [GooseExts] where
   mk ::
-  next' : _root_.Perennial.runtime.gclinkptr
+  next' : gclinkptr
 
 noncomputable instance gclink.zero_val [GooseExts] : ZeroVal gclink :=
   ⟨gclink.mk zeroValDef⟩
@@ -12413,11 +12796,11 @@ noncomputable instance equals_unfold_atomicHeadTailIndex [GooseExts] [GoGlobalCo
 
 structure spanSet [GooseExts] where
   mk ::
-  spineLock' : _root_.Perennial.runtime.mutex
-  spine' : _root_.Perennial.runtime.atomicSpanSetSpinePointer
+  spineLock' : mutex
+  spine' : atomicSpanSetSpinePointer
   spineLen' : _root_.Perennial.internal.runtime.atomic.Uintptr
   spineCap' : w64
-  index' : _root_.Perennial.runtime.atomicHeadTailIndex
+  index' : atomicHeadTailIndex
 
 noncomputable instance spanSet.zero_val [GooseExts] : ZeroVal spanSet :=
   ⟨spanSet.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -12442,9 +12825,9 @@ noncomputable instance equals_unfold_spanSet [GooseExts] [GoGlobalContext] :
 structure mcentral [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  spanclass' : _root_.Perennial.runtime.spanClass
-  partial' : (GoArray _root_.Perennial.runtime.spanSet 2)
-  full' : (GoArray _root_.Perennial.runtime.spanSet 2)
+  spanclass' : spanClass
+  partial' : (GoArray spanSet 2)
+  full' : (GoArray spanSet 2)
 
 noncomputable instance mcentral.zero_val [GooseExts] : ZeroVal mcentral :=
   ⟨mcentral.mk zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -12534,7 +12917,7 @@ noncomputable instance equals_unfold_lfnode [GooseExts] [GoGlobalContext] :
 structure cleanupBlockHeader [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  lfnode' : _root_.Perennial.runtime.lfnode
+  lfnode' : lfnode
   alllink' : Loc
   n' : w32
 
@@ -12583,8 +12966,8 @@ noncomputable instance equals_unfold_cleanupFn [GooseExts] [GoGlobalContext] :
 
 structure cleanupBlock [GooseExts] where
   mk ::
-  cleanupBlockHeader' : _root_.Perennial.runtime.cleanupBlockHeader
-  cleanups' : (GoArray _root_.Perennial.runtime.cleanupFn 20)
+  cleanupBlockHeader' : cleanupBlockHeader
+  cleanups' : (GoArray cleanupFn 20)
 
 noncomputable instance cleanupBlock.zero_val [GooseExts] : ZeroVal cleanupBlock :=
   ⟨cleanupBlock.mk zeroValDef zeroValDef⟩
@@ -12605,7 +12988,7 @@ noncomputable instance equals_unfold_cleanupBlock [GooseExts] [GoGlobalContext] 
 
 structure gList [GooseExts] where
   mk ::
-  head' : _root_.Perennial.runtime.guintptr
+  head' : guintptr
   size' : w32
 
 noncomputable instance gList.zero_val [GooseExts] : ZeroVal gList :=
@@ -12627,16 +13010,16 @@ noncomputable instance equals_unfold_gList [GooseExts] [GoGlobalContext] :
 
 structure cleanupQueue [GooseExts] where
   mk ::
-  full' : _root_.Perennial.runtime.lfstack
+  full' : lfstack
   workUnits' : _root_.Perennial.internal.runtime.atomic.Uint64
   «_#2'» : (GoArray w8 48)
-  free' : _root_.Perennial.runtime.lfstack
+  free' : lfstack
   flushed' : _root_.Perennial.internal.runtime.atomic.Bool'
   «_#5'» : (GoArray w8 55)
   all' : _root_.Perennial.internal.runtime.atomic.UnsafePointer
   «_#7'» : (GoArray w8 56)
-  lock' : _root_.Perennial.runtime.mutex
-  sleeping' : _root_.Perennial.runtime.gList
+  lock' : mutex
+  sleeping' : gList
   asleep' : _root_.Perennial.internal.runtime.atomic.Uint32
   running' : _root_.Perennial.internal.runtime.atomic.Uint32
   ng' : _root_.Perennial.internal.runtime.atomic.Uint32
@@ -12682,7 +13065,7 @@ abbrev statDepSet [GooseExts] : Type := (GoArray w64 1)
 
 structure metricData [GooseExts] where
   mk ::
-  deps' : _root_.Perennial.runtime.statDepSet
+  deps' : statDepSet
   compute' : GoFunc
 
 noncomputable instance metricData.zero_val [GooseExts] : ZeroVal metricData :=
@@ -12756,7 +13139,7 @@ noncomputable instance equals_unfold_heapStatsDelta [GooseExts] [GoGlobalContext
 
 structure heapStatsAggregate [GooseExts] where
   mk ::
-  heapStatsDelta' : _root_.Perennial.runtime.heapStatsDelta
+  heapStatsDelta' : heapStatsDelta
   inObjects' : w64
   numObjects' : w64
   totalAllocated' : w64
@@ -12868,7 +13251,7 @@ noncomputable instance equals_unfold_cpuStats [GooseExts] [GoGlobalContext] :
 
 structure cpuStatsAggregate [GooseExts] where
   mk ::
-  cpuStats' : _root_.Perennial.runtime.cpuStats
+  cpuStats' : cpuStats
 
 noncomputable instance cpuStatsAggregate.zero_val [GooseExts] : ZeroVal cpuStatsAggregate :=
   ⟨cpuStatsAggregate.mk zeroValDef⟩
@@ -12972,13 +13355,13 @@ noncomputable instance equals_unfold_schedStatsAggregate [GooseExts] [GoGlobalCo
 
 structure statAggregate [GooseExts] where
   mk ::
-  ensured' : _root_.Perennial.runtime.statDepSet
-  heapStats' : _root_.Perennial.runtime.heapStatsAggregate
-  sysStats' : _root_.Perennial.runtime.sysStatsAggregate
-  cpuStats' : _root_.Perennial.runtime.cpuStatsAggregate
-  gcStats' : _root_.Perennial.runtime.gcStatsAggregate
-  finalStats' : _root_.Perennial.runtime.finalStatsAggregate
-  schedStats' : _root_.Perennial.runtime.schedStatsAggregate
+  ensured' : statDepSet
+  heapStats' : heapStatsAggregate
+  sysStats' : sysStatsAggregate
+  cpuStats' : cpuStatsAggregate
+  gcStats' : gcStatsAggregate
+  finalStats' : finalStatsAggregate
+  schedStats' : schedStatsAggregate
 
 noncomputable instance statAggregate.zero_val [GooseExts] : ZeroVal statAggregate :=
   ⟨statAggregate.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -13009,7 +13392,7 @@ abbrev metricKind [GooseExts] : Type := w64
 
 structure metricValue [GooseExts] where
   mk ::
-  kind' : _root_.Perennial.runtime.metricKind
+  kind' : metricKind
   scalar' : w64
   pointer' : Loc
 
@@ -13034,7 +13417,7 @@ noncomputable instance equals_unfold_metricValue [GooseExts] [GoGlobalContext] :
 structure metricSample [GooseExts] where
   mk ::
   name' : GoString
-  value' : _root_.Perennial.runtime.metricValue
+  value' : metricValue
 
 noncomputable instance metricSample.zero_val [GooseExts] : ZeroVal metricSample :=
   ⟨metricSample.mk zeroValDef zeroValDef⟩
@@ -13078,7 +13461,7 @@ noncomputable instance equals_unfold_metricFloat64Histogram [GooseExts] [GoGloba
 structure metricName [GooseExts] where
   mk ::
   name' : GoString
-  kind' : _root_.Perennial.runtime.metricKind
+  kind' : metricKind
 
 noncomputable instance metricName.zero_val [GooseExts] : ZeroVal metricName :=
   ⟨metricName.mk zeroValDef zeroValDef⟩
@@ -13097,9 +13480,33 @@ noncomputable instance equals_unfold_metricName [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def metricName.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType metricName.fields)
 
-axiom finalizer : Type
-axiom finalizer.zero_val : ZeroVal finalizer
-attribute [instance] finalizer.zero_val
+structure finalizer [GooseExts] where
+  mk ::
+  fn' : Loc
+  arg' : Loc
+  nret' : w64
+  fint' : Loc
+  ot' : Loc
+
+noncomputable instance finalizer.zero_val [GooseExts] : ZeroVal finalizer :=
+  ⟨finalizer.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def finalizer.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"fn" (go.GoType.PointerType funcval.ty)),
+(go.field_decl.FieldDecl go!"arg" «unsafe».Pointer),
+(go.field_decl.FieldDecl go!"nret" go.uintptr),
+(go.field_decl.FieldDecl go!"fint" (go.GoType.PointerType _type.ty)),
+(go.field_decl.FieldDecl go!"ot" (go.GoType.PointerType ptrtype.ty))]
+
+@[irreducible] noncomputable def finalizer.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  finalizer.fieldsUnsealed
+
+noncomputable instance equals_unfold_finalizer [GooseExts] [GoGlobalContext] :
+    EqualsUnfold finalizer.fields finalizer.fieldsUnsealed :=
+  ⟨by unfold finalizer.fields; rfl⟩
+
+@[reducible] noncomputable def finalizer.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType finalizer.fields)
 
 structure finBlock [GooseExts] where
   mk ::
@@ -13108,7 +13515,7 @@ structure finBlock [GooseExts] where
   next' : Loc
   cnt' : w32
   «_#4'» : w32
-  fin' : (GoArray _root_.Perennial.runtime.finalizer 101)
+  fin' : (GoArray finalizer 101)
 
 noncomputable instance finBlock.zero_val [GooseExts] : ZeroVal finBlock :=
   ⟨finBlock.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -13196,8 +13603,10 @@ abbrev gcMarkWorkerMode [GooseExts] : Type := w64
 @[reducible] noncomputable def gcMarkWorkerMode.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   go.int
 
-axiom workType : Type
-axiom workType.zero_val : ZeroVal workType
+opaque workType.nonempty_type : NonemptyType.{0}
+def workType : Type := workType.nonempty_type.type
+instance workType.nonempty : Nonempty workType := workType.nonempty_type.property
+opaque workType.zero_val : ZeroVal workType := ⟨Classical.ofNonempty⟩
 attribute [instance] workType.zero_val
 
 abbrev gcMode [GooseExts] : Type := w64
@@ -13212,7 +13621,7 @@ abbrev gcTriggerKind [GooseExts] : Type := w64
 
 structure gcTrigger [GooseExts] where
   mk ::
-  kind' : _root_.Perennial.runtime.gcTriggerKind
+  kind' : gcTriggerKind
   now' : w64
   n' : w32
 
@@ -13236,9 +13645,9 @@ noncomputable instance equals_unfold_gcTrigger [GooseExts] [GoGlobalContext] :
 
 structure gcBgMarkWorkerNode [GooseExts] where
   mk ::
-  node' : _root_.Perennial.runtime.lfnode
-  gp' : _root_.Perennial.runtime.guintptr
-  m' : _root_.Perennial.runtime.muintptr
+  node' : lfnode
+  gp' : guintptr
+  m' : muintptr
 
 noncomputable instance gcBgMarkWorkerNode.zero_val [GooseExts] : ZeroVal gcBgMarkWorkerNode :=
   ⟨gcBgMarkWorkerNode.mk zeroValDef zeroValDef zeroValDef⟩
@@ -13260,7 +13669,7 @@ noncomputable instance equals_unfold_gcBgMarkWorkerNode [GooseExts] [GoGlobalCon
 
 structure gcBgMarkWorkerNodePadded [GooseExts] where
   mk ::
-  gcBgMarkWorkerNode' : _root_.Perennial.runtime.gcBgMarkWorkerNode
+  gcBgMarkWorkerNode' : gcBgMarkWorkerNode
   pad' : (GoArray w8 480)
 
 noncomputable instance gcBgMarkWorkerNodePadded.zero_val [GooseExts] : ZeroVal gcBgMarkWorkerNodePadded :=
@@ -13375,9 +13784,9 @@ abbrev spanScanOwnership [GooseExts] : Type := w8
 structure spanInlineMarkBits [GooseExts] where
   mk ::
   scans' : (GoArray w8 63)
-  owned' : _root_.Perennial.runtime.spanScanOwnership
+  owned' : spanScanOwnership
   marks' : (GoArray w8 63)
-  class' : _root_.Perennial.runtime.spanClass
+  class' : spanClass
 
 noncomputable instance spanInlineMarkBits.zero_val [GooseExts] : ZeroVal spanInlineMarkBits :=
   ⟨spanInlineMarkBits.mk zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -13415,7 +13824,7 @@ structure spanQueue [GooseExts] where
   mk ::
   head' : w32
   tail' : w32
-  ring' : (GoArray _root_.Perennial.runtime.objptr 256)
+  ring' : (GoArray objptr 256)
   putsSinceDrain' : w64
   chain' : «struct#1e853569»
 
@@ -13442,7 +13851,7 @@ noncomputable instance equals_unfold_spanQueue [GooseExts] [GoGlobalContext] :
 structure spanSPMC [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  allnode' : _root_.Perennial.runtime.listNodeManual
+  allnode' : listNodeManual
   dead' : _root_.Perennial.internal.runtime.atomic.Bool'
   prev' : _root_.Perennial.internal.runtime.atomic.UnsafePointer
   head' : _root_.Perennial.internal.runtime.atomic.Uint32
@@ -13501,8 +13910,10 @@ noncomputable instance equals_unfold_sizeClassScanStats [GooseExts] [GoGlobalCon
 @[reducible] noncomputable def sizeClassScanStats.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType sizeClassScanStats.fields)
 
-axiom gcControllerState : Type
-axiom gcControllerState.zero_val : ZeroVal gcControllerState
+opaque gcControllerState.nonempty_type : NonemptyType.{0}
+def gcControllerState : Type := gcControllerState.nonempty_type.type
+instance gcControllerState.nonempty : Nonempty gcControllerState := gcControllerState.nonempty_type.property
+opaque gcControllerState.zero_val : ZeroVal gcControllerState := ⟨Classical.ofNonempty⟩
 attribute [instance] gcControllerState.zero_val
 
 structure piController [GooseExts] where
@@ -13541,7 +13952,7 @@ noncomputable instance equals_unfold_piController [GooseExts] [GoGlobalContext] 
 
 structure scavengerState [GooseExts] where
   mk ::
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   g' : Loc
   timer' : Loc
   sysmonWake' : _root_.Perennial.internal.runtime.atomic.Uint32
@@ -13549,7 +13960,7 @@ structure scavengerState [GooseExts] where
   printControllerReset' : Bool
   targetCPUFraction' : w64
   sleepRatio' : w64
-  sleepController' : _root_.Perennial.runtime.piController
+  sleepController' : piController
   controllerCooldown' : w64
   sleepStub' : GoFunc
   scavenge' : GoFunc
@@ -13631,9 +14042,9 @@ structure scavengeIndex [GooseExts] where
   min' : _root_.Perennial.internal.runtime.atomic.Uintptr
   max' : _root_.Perennial.internal.runtime.atomic.Uintptr
   minHeapIdx' : _root_.Perennial.internal.runtime.atomic.Uintptr
-  searchAddrBg' : _root_.Perennial.runtime.atomicOffAddr
-  searchAddrForce' : _root_.Perennial.runtime.atomicOffAddr
-  freeHWM' : _root_.Perennial.runtime.offAddr
+  searchAddrBg' : atomicOffAddr
+  searchAddrForce' : atomicOffAddr
+  freeHWM' : offAddr
   gen' : w32
   test' : Bool
 
@@ -13691,7 +14102,7 @@ structure scavChunkData [GooseExts] where
   inUse' : w16
   lastInUse' : w16
   gen' : w32
-  scavChunkFlags' : _root_.Perennial.runtime.scavChunkFlags
+  scavChunkFlags' : scavChunkFlags
 
 noncomputable instance scavChunkData.zero_val [GooseExts] : ZeroVal scavChunkData :=
   ⟨scavChunkData.mk zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -13714,7 +14125,7 @@ noncomputable instance equals_unfold_scavChunkData [GooseExts] [GoGlobalContext]
 
 structure workbufhdr [GooseExts] where
   mk ::
-  node' : _root_.Perennial.runtime.lfnode
+  node' : lfnode
   nobj' : w64
 
 noncomputable instance workbufhdr.zero_val [GooseExts] : ZeroVal workbufhdr :=
@@ -13737,7 +14148,7 @@ noncomputable instance equals_unfold_workbufhdr [GooseExts] [GoGlobalContext] :
 structure stackWorkBufHdr [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  workbufhdr' : _root_.Perennial.runtime.workbufhdr
+  workbufhdr' : workbufhdr
   next' : Loc
 
 noncomputable instance stackWorkBufHdr.zero_val [GooseExts] : ZeroVal stackWorkBufHdr :=
@@ -13761,7 +14172,7 @@ noncomputable instance equals_unfold_stackWorkBufHdr [GooseExts] [GoGlobalContex
 structure stackWorkBuf [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  stackWorkBufHdr' : _root_.Perennial.runtime.stackWorkBufHdr
+  stackWorkBufHdr' : stackWorkBufHdr
   obj' : (GoArray w64 252)
 
 noncomputable instance stackWorkBuf.zero_val [GooseExts] : ZeroVal stackWorkBuf :=
@@ -13785,7 +14196,7 @@ noncomputable instance equals_unfold_stackWorkBuf [GooseExts] [GoGlobalContext] 
 structure stackObjectBufHdr [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  workbufhdr' : _root_.Perennial.runtime.workbufhdr
+  workbufhdr' : workbufhdr
   next' : Loc
 
 noncomputable instance stackObjectBufHdr.zero_val [GooseExts] : ZeroVal stackObjectBufHdr :=
@@ -13839,8 +14250,8 @@ noncomputable instance equals_unfold_stackObject [GooseExts] [GoGlobalContext] :
 structure stackObjectBuf [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  stackObjectBufHdr' : _root_.Perennial.runtime.stackObjectBufHdr
-  obj' : (GoArray _root_.Perennial.runtime.stackObject 63)
+  stackObjectBufHdr' : stackObjectBufHdr
+  obj' : (GoArray stackObject 63)
 
 noncomputable instance stackObjectBuf.zero_val [GooseExts] : ZeroVal stackObjectBuf :=
   ⟨stackObjectBuf.mk zeroValDef zeroValDef zeroValDef⟩
@@ -13884,7 +14295,7 @@ noncomputable instance equals_unfold_stack [GooseExts] [GoGlobalContext] :
 
 structure stackScanState [GooseExts] where
   mk ::
-  stack' : _root_.Perennial.runtime.stack
+  stack' : stack
   conservative' : Bool
   buf' : Loc
   freeBuf' : Loc
@@ -13945,11 +14356,11 @@ abbrev sweepClass [GooseExts] : Type := w32
 
 structure sweepdata [GooseExts] where
   mk ::
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   g' : Loc
   parked' : Bool
-  active' : _root_.Perennial.runtime.activeSweep
-  centralIndex' : _root_.Perennial.runtime.sweepClass
+  active' : activeSweep
+  centralIndex' : sweepClass
 
 noncomputable instance sweepdata.zero_val [GooseExts] : ZeroVal sweepdata :=
   ⟨sweepdata.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -14018,13 +14429,13 @@ structure gcWork [GooseExts] where
   id' : w32
   wbuf1' : Loc
   wbuf2' : Loc
-  spanq' : _root_.Perennial.runtime.spanQueue
+  spanq' : spanQueue
   ptrBuf' : Loc
   bytesMarked' : w64
   heapScanWork' : w64
   flushedWork' : Bool
   mayNeedWorker' : Bool
-  stats' : (GoArray _root_.Perennial.runtime.sizeClassScanStats 68)
+  stats' : (GoArray sizeClassScanStats 68)
 
 noncomputable instance gcWork.zero_val [GooseExts] : ZeroVal gcWork :=
   ⟨gcWork.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -14054,7 +14465,7 @@ noncomputable instance equals_unfold_gcWork [GooseExts] [GoGlobalContext] :
 structure workbuf [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  workbufhdr' : _root_.Perennial.runtime.workbufhdr
+  workbufhdr' : workbufhdr
   obj' : (GoArray w64 253)
 
 noncomputable instance workbuf.zero_val [GooseExts] : ZeroVal workbuf :=
@@ -14075,8 +14486,10 @@ noncomputable instance equals_unfold_workbuf [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def workbuf.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType workbuf.fields)
 
-axiom mheap : Type
-axiom mheap.zero_val : ZeroVal mheap
+opaque mheap.nonempty_type : NonemptyType.{0}
+def mheap : Type := mheap.nonempty_type.type
+instance mheap.nonempty : Nonempty mheap := mheap.nonempty_type.property
+opaque mheap.zero_val : ZeroVal mheap := ⟨Classical.ofNonempty⟩
 attribute [instance] mheap.zero_val
 
 structure heapArena [GooseExts] where
@@ -14164,9 +14577,101 @@ noncomputable instance equals_unfold_mSpanStateBox [GooseExts] [GoGlobalContext]
 @[reducible] noncomputable def mSpanStateBox.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType mSpanStateBox.fields)
 
-axiom mspan : Type
-axiom mspan.zero_val : ZeroVal mspan
-attribute [instance] mspan.zero_val
+structure addrRange [GooseExts] where
+  mk ::
+  base' : offAddr
+  limit' : offAddr
+
+noncomputable instance addrRange.zero_val [GooseExts] : ZeroVal addrRange :=
+  ⟨addrRange.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def addrRange.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"base" offAddr.ty),
+(go.field_decl.FieldDecl go!"limit" offAddr.ty)]
+
+@[irreducible] noncomputable def addrRange.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  addrRange.fieldsUnsealed
+
+noncomputable instance equals_unfold_addrRange [GooseExts] [GoGlobalContext] :
+    EqualsUnfold addrRange.fields addrRange.fieldsUnsealed :=
+  ⟨by unfold addrRange.fields; rfl⟩
+
+@[reducible] noncomputable def addrRange.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType addrRange.fields)
+
+structure mspan [GooseExts] where
+  mk ::
+  «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
+  next' : Loc
+  prev' : Loc
+  list' : Loc
+  startAddr' : w64
+  npages' : w64
+  manualFreeList' : gclinkptr
+  freeindex' : w16
+  nelems' : w16
+  freeIndexForScan' : w16
+  allocCache' : w64
+  allocBits' : Loc
+  gcmarkBits' : Loc
+  pinnerBits' : Loc
+  sweepgen' : w32
+  divMul' : w32
+  allocCount' : w16
+  spanclass' : spanClass
+  state' : mSpanStateBox
+  needzero' : w8
+  isUserArenaChunk' : Bool
+  allocCountBeforeCache' : w16
+  elemsize' : w64
+  limit' : w64
+  speciallock' : mutex
+  specials' : Loc
+  userArenaChunkFree' : addrRange
+  largeType' : Loc
+
+noncomputable instance mspan.zero_val [GooseExts] : ZeroVal mspan :=
+  ⟨mspan.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def mspan.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"_#0" _root_.Perennial.internal.runtime.sys.NotInHeap.ty),
+(go.field_decl.FieldDecl go!"next" (go.GoType.PointerType mspan.ty)),
+(go.field_decl.FieldDecl go!"prev" (go.GoType.PointerType mspan.ty)),
+(go.field_decl.FieldDecl go!"list" (go.GoType.PointerType mSpanList.ty)),
+(go.field_decl.FieldDecl go!"startAddr" go.uintptr),
+(go.field_decl.FieldDecl go!"npages" go.uintptr),
+(go.field_decl.FieldDecl go!"manualFreeList" gclinkptr.ty),
+(go.field_decl.FieldDecl go!"freeindex" go.uint16),
+(go.field_decl.FieldDecl go!"nelems" go.uint16),
+(go.field_decl.FieldDecl go!"freeIndexForScan" go.uint16),
+(go.field_decl.FieldDecl go!"allocCache" go.uint64),
+(go.field_decl.FieldDecl go!"allocBits" (go.GoType.PointerType gcBits.ty)),
+(go.field_decl.FieldDecl go!"gcmarkBits" (go.GoType.PointerType gcBits.ty)),
+(go.field_decl.FieldDecl go!"pinnerBits" (go.GoType.PointerType gcBits.ty)),
+(go.field_decl.FieldDecl go!"sweepgen" go.uint32),
+(go.field_decl.FieldDecl go!"divMul" go.uint32),
+(go.field_decl.FieldDecl go!"allocCount" go.uint16),
+(go.field_decl.FieldDecl go!"spanclass" spanClass.ty),
+(go.field_decl.FieldDecl go!"state" mSpanStateBox.ty),
+(go.field_decl.FieldDecl go!"needzero" go.uint8),
+(go.field_decl.FieldDecl go!"isUserArenaChunk" go.bool),
+(go.field_decl.FieldDecl go!"allocCountBeforeCache" go.uint16),
+(go.field_decl.FieldDecl go!"elemsize" go.uintptr),
+(go.field_decl.FieldDecl go!"limit" go.uintptr),
+(go.field_decl.FieldDecl go!"speciallock" mutex.ty),
+(go.field_decl.FieldDecl go!"specials" (go.GoType.PointerType special.ty)),
+(go.field_decl.FieldDecl go!"userArenaChunkFree" addrRange.ty),
+(go.field_decl.FieldDecl go!"largeType" (go.GoType.PointerType _type.ty))]
+
+@[irreducible] noncomputable def mspan.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  mspan.fieldsUnsealed
+
+noncomputable instance equals_unfold_mspan [GooseExts] [GoGlobalContext] :
+    EqualsUnfold mspan.fields mspan.fieldsUnsealed :=
+  ⟨by unfold mspan.fields; rfl⟩
+
+@[reducible] noncomputable def mspan.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType mspan.fields)
 
 abbrev arenaIdx [GooseExts] : Type := w64
 
@@ -14228,15 +14733,41 @@ noncomputable instance equals_unfold_special [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def special.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType special.fields)
 
-axiom specialfinalizer : Type
-axiom specialfinalizer.zero_val : ZeroVal specialfinalizer
-attribute [instance] specialfinalizer.zero_val
+structure specialfinalizer [GooseExts] where
+  mk ::
+  «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
+  special' : special
+  fn' : Loc
+  nret' : w64
+  fint' : Loc
+  ot' : Loc
+
+noncomputable instance specialfinalizer.zero_val [GooseExts] : ZeroVal specialfinalizer :=
+  ⟨specialfinalizer.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def specialfinalizer.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"_#0" _root_.Perennial.internal.runtime.sys.NotInHeap.ty),
+(go.field_decl.FieldDecl go!"special" special.ty),
+(go.field_decl.FieldDecl go!"fn" (go.GoType.PointerType funcval.ty)),
+(go.field_decl.FieldDecl go!"nret" go.uintptr),
+(go.field_decl.FieldDecl go!"fint" (go.GoType.PointerType _type.ty)),
+(go.field_decl.FieldDecl go!"ot" (go.GoType.PointerType ptrtype.ty))]
+
+@[irreducible] noncomputable def specialfinalizer.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  specialfinalizer.fieldsUnsealed
+
+noncomputable instance equals_unfold_specialfinalizer [GooseExts] [GoGlobalContext] :
+    EqualsUnfold specialfinalizer.fields specialfinalizer.fieldsUnsealed :=
+  ⟨by unfold specialfinalizer.fields; rfl⟩
+
+@[reducible] noncomputable def specialfinalizer.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType specialfinalizer.fields)
 
 structure specialCleanup [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  special' : _root_.Perennial.runtime.special
-  cleanup' : _root_.Perennial.runtime.cleanupFn
+  special' : special
+  cleanup' : cleanupFn
   id' : w64
 
 noncomputable instance specialCleanup.zero_val [GooseExts] : ZeroVal specialCleanup :=
@@ -14258,14 +14789,40 @@ noncomputable instance equals_unfold_specialCleanup [GooseExts] [GoGlobalContext
 @[reducible] noncomputable def specialCleanup.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType specialCleanup.fields)
 
-axiom specialCheckFinalizer : Type
-axiom specialCheckFinalizer.zero_val : ZeroVal specialCheckFinalizer
-attribute [instance] specialCheckFinalizer.zero_val
+structure specialCheckFinalizer [GooseExts] where
+  mk ::
+  «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
+  special' : special
+  cleanupID' : w64
+  createPC' : w64
+  funcPC' : w64
+  ptrType' : Loc
+
+noncomputable instance specialCheckFinalizer.zero_val [GooseExts] : ZeroVal specialCheckFinalizer :=
+  ⟨specialCheckFinalizer.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def specialCheckFinalizer.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"_#0" _root_.Perennial.internal.runtime.sys.NotInHeap.ty),
+(go.field_decl.FieldDecl go!"special" special.ty),
+(go.field_decl.FieldDecl go!"cleanupID" go.uint64),
+(go.field_decl.FieldDecl go!"createPC" go.uintptr),
+(go.field_decl.FieldDecl go!"funcPC" go.uintptr),
+(go.field_decl.FieldDecl go!"ptrType" (go.GoType.PointerType _type.ty))]
+
+@[irreducible] noncomputable def specialCheckFinalizer.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  specialCheckFinalizer.fieldsUnsealed
+
+noncomputable instance equals_unfold_specialCheckFinalizer [GooseExts] [GoGlobalContext] :
+    EqualsUnfold specialCheckFinalizer.fields specialCheckFinalizer.fieldsUnsealed :=
+  ⟨by unfold specialCheckFinalizer.fields; rfl⟩
+
+@[reducible] noncomputable def specialCheckFinalizer.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType specialCheckFinalizer.fields)
 
 structure specialTinyBlock [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  special' : _root_.Perennial.runtime.special
+  special' : special
 
 noncomputable instance specialTinyBlock.zero_val [GooseExts] : ZeroVal specialTinyBlock :=
   ⟨specialTinyBlock.mk zeroValDef zeroValDef⟩
@@ -14287,7 +14844,7 @@ noncomputable instance equals_unfold_specialTinyBlock [GooseExts] [GoGlobalConte
 structure specialWeakHandle [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  special' : _root_.Perennial.runtime.special
+  special' : special
   handle' : Loc
 
 noncomputable instance specialWeakHandle.zero_val [GooseExts] : ZeroVal specialWeakHandle :=
@@ -14355,7 +14912,7 @@ noncomputable instance equals_unfold_immortalWeakHandle [GooseExts] [GoGlobalCon
 structure specialprofile [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  special' : _root_.Perennial.runtime.special
+  special' : special
   b' : Loc
 
 noncomputable instance specialprofile.zero_val [GooseExts] : ZeroVal specialprofile :=
@@ -14378,7 +14935,7 @@ noncomputable instance equals_unfold_specialprofile [GooseExts] [GoGlobalContext
 
 structure specialReachable [GooseExts] where
   mk ::
-  special' : _root_.Perennial.runtime.special
+  special' : special
   done' : Bool
   reachable' : Bool
 
@@ -14402,7 +14959,7 @@ noncomputable instance equals_unfold_specialReachable [GooseExts] [GoGlobalConte
 
 structure specialPinCounter [GooseExts] where
   mk ::
-  special' : _root_.Perennial.runtime.special
+  special' : special
   counter' : w64
 
 noncomputable instance specialPinCounter.zero_val [GooseExts] : ZeroVal specialPinCounter :=
@@ -14425,7 +14982,7 @@ noncomputable instance equals_unfold_specialPinCounter [GooseExts] [GoGlobalCont
 structure specialSecret [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  special' : _root_.Perennial.runtime.special
+  special' : special
   size' : w64
 
 noncomputable instance specialSecret.zero_val [GooseExts] : ZeroVal specialSecret :=
@@ -14517,7 +15074,7 @@ structure gcBitsArena [GooseExts] where
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
   free' : w64
   next' : Loc
-  bits' : (GoArray _root_.Perennial.runtime.gcBits 65520)
+  bits' : (GoArray gcBits 65520)
 
 noncomputable instance gcBitsArena.zero_val [GooseExts] : ZeroVal gcBitsArena :=
   ⟨gcBitsArena.mk zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -14574,7 +15131,7 @@ noncomputable instance equals_unfold_addrRanges [GooseExts] [GoGlobalContext] :
 
 structure «struct#3a8454c5» [GooseExts] where
   mk ::
-  index' : _root_.Perennial.runtime.scavengeIndex
+  index' : scavengeIndex
   releasedBg' : _root_.Perennial.internal.runtime.atomic.Uintptr
   releasedEager' : _root_.Perennial.internal.runtime.atomic.Uintptr
 
@@ -14585,10 +15142,10 @@ structure pageAlloc [GooseExts] where
   mk ::
   summary' : (GoArray GoSlice 5)
   chunks' : (GoArray Loc 8192)
-  searchAddr' : _root_.Perennial.runtime.offAddr
-  start' : _root_.Perennial.runtime.chunkIdx
-  end' : _root_.Perennial.runtime.chunkIdx
-  inUse' : _root_.Perennial.runtime.addrRanges
+  searchAddr' : offAddr
+  start' : chunkIdx
+  end' : chunkIdx
+  inUse' : addrRanges
   scav' : «struct#3a8454c5»
   mheapLock' : Loc
   sysStat' : Loc
@@ -14657,15 +15214,15 @@ abbrev pageBits [GooseExts] : Type := (GoArray w64 8)
 @[reducible] noncomputable def pageBits.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.ArrayType 8 go.uint64)
 
-abbrev pallocBits [GooseExts] : Type := _root_.Perennial.runtime.pageBits
+abbrev pallocBits [GooseExts] : Type := pageBits
 
 @[reducible] noncomputable def pallocBits.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   pageBits.ty
 
 structure pallocData [GooseExts] where
   mk ::
-  pallocBits' : _root_.Perennial.runtime.pallocBits
-  scavenged' : _root_.Perennial.runtime.pageBits
+  pallocBits' : pallocBits
+  scavenged' : pageBits
 
 noncomputable instance pallocData.zero_val [GooseExts] : ZeroVal pallocData :=
   ⟨pallocData.mk zeroValDef zeroValDef⟩
@@ -14694,7 +15251,7 @@ structure bucket [GooseExts] where
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
   next' : Loc
   allnext' : Loc
-  typ' : _root_.Perennial.runtime.bucketType
+  typ' : bucketType
   hash' : w64
   size' : w64
   nstk' : w64
@@ -14749,8 +15306,8 @@ noncomputable instance equals_unfold_memRecordCycle [GooseExts] [GoGlobalContext
 
 structure memRecord [GooseExts] where
   mk ::
-  active' : _root_.Perennial.runtime.memRecordCycle
-  future' : (GoArray _root_.Perennial.runtime.memRecordCycle 3)
+  active' : memRecordCycle
+  future' : (GoArray memRecordCycle 3)
 
 noncomputable instance memRecord.zero_val [GooseExts] : ZeroVal memRecord :=
   ⟨memRecord.mk zeroValDef zeroValDef⟩
@@ -14898,7 +15455,7 @@ structure BlockProfileRecord [GooseExts] where
   mk ::
   Count' : w64
   Cycles' : w64
-  StackRecord' : _root_.Perennial.runtime.StackRecord
+  StackRecord' : StackRecord
 
 noncomputable instance BlockProfileRecord.zero_val [GooseExts] : ZeroVal BlockProfileRecord :=
   ⟨BlockProfileRecord.mk zeroValDef zeroValDef zeroValDef⟩
@@ -14928,31 +15485,9 @@ abbrev goroutineProfileStateHolder [GooseExts] : Type := _root_.Perennial.intern
 @[reducible] noncomputable def goroutineProfileStateHolder.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   _root_.Perennial.internal.runtime.atomic.Uint32.ty
 
-structure addrRange [GooseExts] where
-  mk ::
-  base' : _root_.Perennial.runtime.offAddr
-  limit' : _root_.Perennial.runtime.offAddr
-
-noncomputable instance addrRange.zero_val [GooseExts] : ZeroVal addrRange :=
-  ⟨addrRange.mk zeroValDef zeroValDef⟩
-
-@[reducible] noncomputable def addrRange.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
-  [(go.field_decl.FieldDecl go!"base" offAddr.ty),
-(go.field_decl.FieldDecl go!"limit" offAddr.ty)]
-
-@[irreducible] noncomputable def addrRange.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
-  addrRange.fieldsUnsealed
-
-noncomputable instance equals_unfold_addrRange [GooseExts] [GoGlobalContext] :
-    EqualsUnfold addrRange.fields addrRange.fieldsUnsealed :=
-  ⟨by unfold addrRange.fields; rfl⟩
-
-@[reducible] noncomputable def addrRange.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
-  (go.GoType.StructType addrRange.fields)
-
 structure spanSetBlockHeader [GooseExts] where
   mk ::
-  lfnode' : _root_.Perennial.runtime.lfnode
+  lfnode' : lfnode
   popped' : _root_.Perennial.internal.runtime.atomic.Uint32
 
 noncomputable instance spanSetBlockHeader.zero_val [GooseExts] : ZeroVal spanSetBlockHeader :=
@@ -14974,7 +15509,7 @@ noncomputable instance equals_unfold_spanSetBlockHeader [GooseExts] [GoGlobalCon
 
 structure spanSetBlockHeader2 [GooseExts] where
   mk ::
-  spanSetBlockHeader' : _root_.Perennial.runtime.spanSetBlockHeader
+  spanSetBlockHeader' : spanSetBlockHeader
   pad' : (GoArray w8 488)
 
 noncomputable instance spanSetBlockHeader2.zero_val [GooseExts] : ZeroVal spanSetBlockHeader2 :=
@@ -15016,8 +15551,8 @@ noncomputable instance equals_unfold_atomicMSpanPointer [GooseExts] [GoGlobalCon
 
 structure spanSetBlock [GooseExts] where
   mk ::
-  spanSetBlockHeader2' : _root_.Perennial.runtime.spanSetBlockHeader2
-  spans' : (GoArray _root_.Perennial.runtime.atomicMSpanPointer 512)
+  spanSetBlockHeader2' : spanSetBlockHeader2
+  spans' : (GoArray atomicMSpanPointer 512)
 
 noncomputable instance spanSetBlock.zero_val [GooseExts] : ZeroVal spanSetBlock :=
   ⟨spanSetBlock.mk zeroValDef zeroValDef⟩
@@ -15058,7 +15593,7 @@ noncomputable instance equals_unfold_spanSetSpinePointer [GooseExts] [GoGlobalCo
 
 structure spanSetBlockAlloc [GooseExts] where
   mk ::
-  stack' : _root_.Perennial.runtime.lfstack
+  stack' : lfstack
 
 noncomputable instance spanSetBlockAlloc.zero_val [GooseExts] : ZeroVal spanSetBlockAlloc :=
   ⟨spanSetBlockAlloc.mk zeroValDef⟩
@@ -15083,9 +15618,9 @@ abbrev headTailIndex [GooseExts] : Type := w64
 
 structure consistentHeapStats [GooseExts] where
   mk ::
-  stats' : (GoArray _root_.Perennial.runtime.heapStatsDelta 3)
+  stats' : (GoArray heapStatsDelta 3)
   gen' : _root_.Perennial.internal.runtime.atomic.Uint32
-  noPLock' : _root_.Perennial.runtime.mutex
+  noPLock' : mutex
 
 noncomputable instance consistentHeapStats.zero_val [GooseExts] : ZeroVal consistentHeapStats :=
   ⟨consistentHeapStats.mk zeroValDef zeroValDef zeroValDef⟩
@@ -15112,13 +15647,13 @@ abbrev sysMemStat [GooseExts] : Type := w64
 
 structure mstats [GooseExts] where
   mk ::
-  heapStats' : _root_.Perennial.runtime.consistentHeapStats
-  stacks_sys' : _root_.Perennial.runtime.sysMemStat
-  mspan_sys' : _root_.Perennial.runtime.sysMemStat
-  mcache_sys' : _root_.Perennial.runtime.sysMemStat
-  buckhash_sys' : _root_.Perennial.runtime.sysMemStat
-  gcMiscSys' : _root_.Perennial.runtime.sysMemStat
-  other_sys' : _root_.Perennial.runtime.sysMemStat
+  heapStats' : consistentHeapStats
+  stacks_sys' : sysMemStat
+  mspan_sys' : sysMemStat
+  mcache_sys' : sysMemStat
+  buckhash_sys' : sysMemStat
+  gcMiscSys' : sysMemStat
+  other_sys' : sysMemStat
   last_gc_unix' : w64
   pause_total_ns' : w64
   pause_ns' : (GoArray w64 256)
@@ -15128,7 +15663,7 @@ structure mstats [GooseExts] where
   gc_cpu_fraction' : w64
   last_gc_nanotime' : w64
   lastHeapInUse' : w64
-  lastScanStats' : (GoArray _root_.Perennial.runtime.sizeClassScanStats 68)
+  lastScanStats' : (GoArray sizeClassScanStats 68)
   enablegc' : Bool
 
 noncomputable instance mstats.zero_val [GooseExts] : ZeroVal mstats :=
@@ -15281,7 +15816,7 @@ noncomputable instance equals_unfold_wbBuf [GooseExts] [GoGlobalContext] :
 
 structure timer [GooseExts] where
   mk ::
-  mu' : _root_.Perennial.runtime.mutex
+  mu' : mutex
   astate' : _root_.Perennial.internal.runtime.atomic.Uint8
   state' : w8
   isChan' : Bool
@@ -15294,7 +15829,7 @@ structure timer [GooseExts] where
   arg' : GoInterface
   seq' : w64
   ts' : Loc
-  sendLock' : _root_.Perennial.runtime.mutex
+  sendLock' : mutex
   isSending' : _root_.Perennial.internal.runtime.atomic.Int32
 
 noncomputable instance timer.zero_val [GooseExts] : ZeroVal timer :=
@@ -15336,16 +15871,16 @@ structure pollDesc [GooseExts] where
   atomicInfo' : _root_.Perennial.internal.runtime.atomic.Uint32
   rg' : _root_.Perennial.internal.runtime.atomic.Uintptr
   wg' : _root_.Perennial.internal.runtime.atomic.Uintptr
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   closing' : Bool
   rrun' : Bool
   wrun' : Bool
   user' : w32
   rseq' : w64
-  rt' : _root_.Perennial.runtime.timer
+  rt' : timer
   rd' : w64
   wseq' : w64
-  wt' : _root_.Perennial.runtime.timer
+  wt' : timer
   wd' : w64
   self' : Loc
 
@@ -15390,7 +15925,7 @@ abbrev pollInfo [GooseExts] : Type := w32
 
 structure pollCache [GooseExts] where
   mk ::
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   first' : Loc
 
 noncomputable instance pollCache.zero_val [GooseExts] : ZeroVal pollCache :=
@@ -15513,6 +16048,28 @@ noncomputable instance equals_unfold_perThreadSyscallArgs [GooseExts] [GoGlobalC
 @[reducible] noncomputable def perThreadSyscallArgs.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType perThreadSyscallArgs.fields)
 
+structure kernelVersion [GooseExts] where
+  mk ::
+  major' : w64
+  minor' : w64
+
+noncomputable instance kernelVersion.zero_val [GooseExts] : ZeroVal kernelVersion :=
+  ⟨kernelVersion.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def kernelVersion.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"major" go.int),
+(go.field_decl.FieldDecl go!"minor" go.int)]
+
+@[irreducible] noncomputable def kernelVersion.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  kernelVersion.fieldsUnsealed
+
+noncomputable instance equals_unfold_kernelVersion [GooseExts] [GoGlobalContext] :
+    EqualsUnfold kernelVersion.fields kernelVersion.fieldsUnsealed :=
+  ⟨by unfold kernelVersion.fields; rfl⟩
+
+@[reducible] noncomputable def kernelVersion.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType kernelVersion.fields)
+
 abbrev sigset [GooseExts] : Type := (GoArray w32 2)
 
 @[reducible] noncomputable def sigset.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
@@ -15609,13 +16166,15 @@ noncomputable instance equals_unfold_pinState [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def pinState.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType pinState.fields)
 
-abbrev pinnerBits [GooseExts] : Type := _root_.Perennial.runtime.gcBits
+abbrev pinnerBits [GooseExts] : Type := gcBits
 
 @[reducible] noncomputable def pinnerBits.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   gcBits.ty
 
-axiom ptabEntry : Type
-axiom ptabEntry.zero_val : ZeroVal ptabEntry
+opaque ptabEntry.nonempty_type : NonemptyType.{0}
+def ptabEntry : Type := ptabEntry.nonempty_type.type
+instance ptabEntry.nonempty : Nonempty ptabEntry := ptabEntry.nonempty_type.property
+opaque ptabEntry.zero_val : ZeroVal ptabEntry := ⟨Classical.ofNonempty⟩
 attribute [instance] ptabEntry.zero_val
 
 structure suspendGState [GooseExts] where
@@ -15743,7 +16302,7 @@ noncomputable instance equals_unfold_xRegs [GooseExts] [GoGlobalContext] :
 structure xRegState [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  regs' : _root_.Perennial.runtime.xRegs
+  regs' : xRegs
 
 noncomputable instance xRegState.zero_val [GooseExts] : ZeroVal xRegState :=
   ⟨xRegState.mk zeroValDef zeroValDef⟩
@@ -15784,7 +16343,7 @@ noncomputable instance equals_unfold_xRegPerG [GooseExts] [GoGlobalContext] :
 
 structure xRegPerP [GooseExts] where
   mk ::
-  scratch' : _root_.Perennial.runtime.xRegs
+  scratch' : xRegs
   cache' : Loc
 
 noncomputable instance xRegPerP.zero_val [GooseExts] : ZeroVal xRegPerP :=
@@ -15821,7 +16380,7 @@ abbrev stwReason [GooseExts] : Type := w8
 
 structure worldStop [GooseExts] where
   mk ::
-  reason' : _root_.Perennial.runtime.stwReason
+  reason' : stwReason
   startedStopping' : w64
   finishedStopping' : w64
   stoppingCPUTime' : w64
@@ -15847,7 +16406,7 @@ noncomputable instance equals_unfold_worldStop [GooseExts] [GoGlobalContext] :
 
 structure cgothreadstart [GooseExts] where
   mk ::
-  g' : _root_.Perennial.runtime.guintptr
+  g' : guintptr
   tls' : Loc
   fn' : Loc
 
@@ -15923,7 +16482,7 @@ noncomputable instance equals_unfold_syscallingThread [GooseExts] [GoGlobalConte
 
 structure updateMaxProcsGState [GooseExts] where
   mk ::
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   g' : Loc
   idle' : _root_.Perennial.internal.runtime.atomic.Bool'
   procs' : w32
@@ -15954,8 +16513,8 @@ abbrev pMask [GooseExts] : Type := GoSlice
 
 structure gQueue [GooseExts] where
   mk ::
-  head' : _root_.Perennial.runtime.guintptr
-  tail' : _root_.Perennial.runtime.guintptr
+  head' : guintptr
+  tail' : guintptr
   size' : w32
 
 noncomputable instance gQueue.zero_val [GooseExts] : ZeroVal gQueue :=
@@ -16084,17 +16643,17 @@ abbrev profIndex [GooseExts] : Type := w64
 
 structure profBuf [GooseExts] where
   mk ::
-  r' : _root_.Perennial.runtime.profAtomic
-  w' : _root_.Perennial.runtime.profAtomic
+  r' : profAtomic
+  w' : profAtomic
   overflow' : _root_.Perennial.internal.runtime.atomic.Uint64
   overflowTime' : _root_.Perennial.internal.runtime.atomic.Uint64
   eof' : _root_.Perennial.internal.runtime.atomic.Uint32
   hdrsize' : w64
   data' : GoSlice
   tags' : GoSlice
-  rNext' : _root_.Perennial.runtime.profIndex
+  rNext' : profIndex
   overflowBuf' : GoSlice
-  wait' : _root_.Perennial.runtime.note
+  wait' : note
 
 noncomputable instance profBuf.zero_val [GooseExts] : ZeroVal profBuf :=
   ⟨profBuf.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -16129,7 +16688,7 @@ abbrev profBufReadMode [GooseExts] : Type := w64
 
 structure ticksType [GooseExts] where
   mk ::
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   startTicks' : w64
   startTime' : w64
   val' : _root_.Perennial.internal.runtime.atomic.Int64
@@ -16221,13 +16780,49 @@ noncomputable instance equals_unfold_funcval [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def funcval.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType funcval.fields)
 
-axiom iface : Type
-axiom iface.zero_val : ZeroVal iface
-attribute [instance] iface.zero_val
+structure iface [GooseExts] where
+  mk ::
+  tab' : Loc
+  data' : Loc
 
-axiom eface : Type
-axiom eface.zero_val : ZeroVal eface
-attribute [instance] eface.zero_val
+noncomputable instance iface.zero_val [GooseExts] : ZeroVal iface :=
+  ⟨iface.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def iface.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"tab" (go.GoType.PointerType itab.ty)),
+(go.field_decl.FieldDecl go!"data" «unsafe».Pointer)]
+
+@[irreducible] noncomputable def iface.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  iface.fieldsUnsealed
+
+noncomputable instance equals_unfold_iface [GooseExts] [GoGlobalContext] :
+    EqualsUnfold iface.fields iface.fieldsUnsealed :=
+  ⟨by unfold iface.fields; rfl⟩
+
+@[reducible] noncomputable def iface.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType iface.fields)
+
+structure eface [GooseExts] where
+  mk ::
+  _type' : Loc
+  data' : Loc
+
+noncomputable instance eface.zero_val [GooseExts] : ZeroVal eface :=
+  ⟨eface.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def eface.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"_type" (go.GoType.PointerType _type.ty)),
+(go.field_decl.FieldDecl go!"data" «unsafe».Pointer)]
+
+@[irreducible] noncomputable def eface.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  eface.fieldsUnsealed
+
+noncomputable instance equals_unfold_eface [GooseExts] [GoGlobalContext] :
+    EqualsUnfold eface.fields eface.fieldsUnsealed :=
+  ⟨by unfold eface.fields; rfl⟩
+
+@[reducible] noncomputable def eface.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType eface.fields)
 
 abbrev puintptr [GooseExts] : Type := w64
 
@@ -16238,7 +16833,7 @@ structure gobuf [GooseExts] where
   mk ::
   sp' : w64
   pc' : w64
-  g' : _root_.Perennial.runtime.guintptr
+  g' : guintptr
   ctxt' : Loc
   lr' : w64
   bp' : w64
@@ -16288,7 +16883,7 @@ noncomputable instance equals_unfold_maybeTraceablePtr [GooseExts] [GoGlobalCont
 
 structure maybeTraceableChan [GooseExts] where
   mk ::
-  maybeTraceablePtr' : _root_.Perennial.runtime.maybeTraceablePtr
+  maybeTraceablePtr' : maybeTraceablePtr
 
 noncomputable instance maybeTraceableChan.zero_val [GooseExts] : ZeroVal maybeTraceableChan :=
   ⟨maybeTraceableChan.mk zeroValDef⟩
@@ -16311,7 +16906,7 @@ structure sudog [GooseExts] where
   g' : Loc
   next' : Loc
   prev' : Loc
-  elem' : _root_.Perennial.runtime.maybeTraceablePtr
+  elem' : maybeTraceablePtr
   acquiretime' : w64
   releasetime' : w64
   ticket' : w32
@@ -16321,7 +16916,7 @@ structure sudog [GooseExts] where
   parent' : Loc
   waitlink' : Loc
   waittail' : Loc
-  c' : _root_.Perennial.runtime.maybeTraceableChan
+  c' : maybeTraceableChan
 
 noncomputable instance sudog.zero_val [GooseExts] : ZeroVal sudog :=
   ⟨sudog.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -16385,7 +16980,7 @@ noncomputable instance equals_unfold_libcall [GooseExts] [GoGlobalContext] :
 structure heldLockInfo [GooseExts] where
   mk ::
   lockAddr' : w64
-  rank' : _root_.Perennial.runtime.lockRank
+  rank' : lockRank
 
 noncomputable instance heldLockInfo.zero_val [GooseExts] : ZeroVal heldLockInfo :=
   ⟨heldLockInfo.mk zeroValDef zeroValDef⟩
@@ -16433,7 +17028,7 @@ noncomputable instance equals_unfold_traceSchedResourceState [GooseExts] [GoGlob
 
 structure gTraceState [GooseExts] where
   mk ::
-  traceSchedResourceState' : _root_.Perennial.runtime.traceSchedResourceState
+  traceSchedResourceState' : traceSchedResourceState
 
 noncomputable instance gTraceState.zero_val [GooseExts] : ZeroVal gTraceState :=
   ⟨gTraceState.mk zeroValDef⟩
@@ -16453,13 +17048,13 @@ noncomputable instance equals_unfold_gTraceState [GooseExts] [GoGlobalContext] :
 
 structure g [GooseExts] where
   mk ::
-  stack' : _root_.Perennial.runtime.stack
+  stack' : stack
   stackguard0' : w64
   stackguard1' : w64
   _panic' : Loc
   _defer' : Loc
   m' : Loc
-  sched' : _root_.Perennial.runtime.gobuf
+  sched' : gobuf
   syscallsp' : w64
   syscallpc' : w64
   syscallbp' : w64
@@ -16468,9 +17063,9 @@ structure g [GooseExts] where
   atomicstatus' : _root_.Perennial.internal.runtime.atomic.Uint32
   stackLock' : w32
   goid' : w64
-  schedlink' : _root_.Perennial.runtime.guintptr
+  schedlink' : guintptr
   waitsince' : w64
-  waitreason' : _root_.Perennial.runtime.waitReason
+  waitreason' : waitReason
   preempt' : Bool
   preemptStop' : Bool
   preemptShrink' : Bool
@@ -16488,7 +17083,7 @@ structure g [GooseExts] where
   trackingSeq' : w8
   trackingStamp' : w64
   runnableTime' : w64
-  lockedm' : _root_.Perennial.runtime.muintptr
+  lockedm' : muintptr
   fipsIndicator' : w8
   fipsOnlyBypass' : Bool
   ditWanted' : Bool
@@ -16511,11 +17106,11 @@ structure g [GooseExts] where
   timer' : Loc
   sleepWhen' : w64
   selectDone' : _root_.Perennial.internal.runtime.atomic.Uint32
-  goroutineProfiled' : _root_.Perennial.runtime.goroutineProfileStateHolder
+  goroutineProfiled' : goroutineProfileStateHolder
   coroarg' : Loc
   bubble' : Loc
-  xRegs' : _root_.Perennial.runtime.xRegPerG
-  trace' : _root_.Perennial.runtime.gTraceState
+  xRegs' : xRegPerG
+  trace' : gTraceState
   gcAssistBytes' : w64
   valgrindStackID' : w64
 
@@ -16599,13 +17194,15 @@ noncomputable instance equals_unfold_g [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def g.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType g.fields)
 
-axiom m : Type
-axiom m.zero_val : ZeroVal m
+opaque m.nonempty_type : NonemptyType.{0}
+def m : Type := m.nonempty_type.type
+instance m.nonempty : Nonempty m := m.nonempty_type.property
+opaque m.zero_val : ZeroVal m := ⟨Classical.ofNonempty⟩
 attribute [instance] m.zero_val
 
 structure mPadded [GooseExts] where
   mk ::
-  m' : _root_.Perennial.runtime.m
+  m' : m
   «_#1'» : (GoArray w8 216)
 
 noncomputable instance mPadded.zero_val [GooseExts] : ZeroVal mPadded :=
@@ -16647,7 +17244,7 @@ noncomputable instance equals_unfold_mWeakPointer [GooseExts] [GoGlobalContext] 
 
 structure pTraceState [GooseExts] where
   mk ::
-  traceSchedResourceState' : _root_.Perennial.runtime.traceSchedResourceState
+  traceSchedResourceState' : traceSchedResourceState
   mSyscallID' : w64
   maySweep' : Bool
   inSweep' : Bool
@@ -16677,7 +17274,7 @@ noncomputable instance equals_unfold_pTraceState [GooseExts] [GoGlobalContext] :
 
 structure timers [GooseExts] where
   mk ::
-  mu' : _root_.Perennial.runtime.mutex
+  mu' : mutex
   heap' : GoSlice
   len' : _root_.Perennial.internal.runtime.atomic.Uint32
   zombies' : _root_.Perennial.internal.runtime.atomic.Int32
@@ -16719,41 +17316,41 @@ structure p [GooseExts] where
   mk ::
   id' : w32
   status' : w32
-  link' : _root_.Perennial.runtime.puintptr
+  link' : puintptr
   schedtick' : w32
   syscalltick' : w32
-  sysmontick' : _root_.Perennial.runtime.sysmontick
-  m' : _root_.Perennial.runtime.muintptr
+  sysmontick' : sysmontick
+  m' : muintptr
   mcache' : Loc
-  pcache' : _root_.Perennial.runtime.pageCache
+  pcache' : pageCache
   raceprocctx' : w64
-  oldm' : _root_.Perennial.runtime.mWeakPointer
+  oldm' : mWeakPointer
   deferpool' : GoSlice
   deferpoolbuf' : (GoArray Loc 32)
   goidcache' : w64
   goidcacheend' : w64
   runqhead' : w32
   runqtail' : w32
-  runq' : (GoArray _root_.Perennial.runtime.guintptr 256)
-  runnext' : _root_.Perennial.runtime.guintptr
-  gFree' : _root_.Perennial.runtime.gList
+  runq' : (GoArray guintptr 256)
+  runnext' : guintptr
+  gFree' : gList
   sudogcache' : GoSlice
   sudogbuf' : (GoArray Loc 128)
   mspancache' : «struct#8786e874»
   pinnerCache' : Loc
-  trace' : _root_.Perennial.runtime.pTraceState
-  palloc' : _root_.Perennial.runtime.persistentAlloc
+  trace' : pTraceState
+  palloc' : persistentAlloc
   gcAssistTime' : w64
   gcFractionalMarkTime' : _root_.Perennial.internal.runtime.atomic.Int64
-  limiterEvent' : _root_.Perennial.runtime.limiterEvent
-  gcMarkWorkerMode' : _root_.Perennial.runtime.gcMarkWorkerMode
+  limiterEvent' : limiterEvent
+  gcMarkWorkerMode' : gcMarkWorkerMode
   gcMarkWorkerStartTime' : w64
   nextGCMarkWorker' : Loc
-  gcw' : _root_.Perennial.runtime.gcWork
-  wbBuf' : _root_.Perennial.runtime.wbBuf
+  gcw' : gcWork
+  wbBuf' : wbBuf
   runSafePointFn' : w32
   statsSeq' : _root_.Perennial.internal.runtime.atomic.Uint32
-  timers' : _root_.Perennial.runtime.timers
+  timers' : timers
   cleanups' : Loc
   cleanupsQueued' : w64
   maxStackScanDelta' : w64
@@ -16762,7 +17359,7 @@ structure p [GooseExts] where
   preempt' : Bool
   gcStopTime' : w64
   goroutinesCreated' : w64
-  xRegs' : _root_.Perennial.runtime.xRegPerP
+  xRegs' : xRegPerP
 
 noncomputable instance p.zero_val [GooseExts] : ZeroVal p :=
   ⟨p.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -16828,16 +17425,16 @@ noncomputable instance equals_unfold_p [GooseExts] [GoGlobalContext] :
 structure «struct#72a1e364» [GooseExts] where
   mk ::
   user' : Bool
-  runnable' : _root_.Perennial.runtime.gQueue
+  runnable' : gQueue
 
 noncomputable instance «struct#72a1e364».zero_val [GooseExts] : ZeroVal «struct#72a1e364» :=
   ⟨«struct#72a1e364».mk zeroValDef zeroValDef⟩
 
 structure «struct#cf01e664» [GooseExts] where
   mk ::
-  lock' : _root_.Perennial.runtime.mutex
-  stack' : _root_.Perennial.runtime.gList
-  noStack' : _root_.Perennial.runtime.gList
+  lock' : mutex
+  stack' : gList
+  noStack' : gList
 
 noncomputable instance «struct#cf01e664».zero_val [GooseExts] : ZeroVal «struct#cf01e664» :=
   ⟨«struct#cf01e664».mk zeroValDef zeroValDef zeroValDef⟩
@@ -16848,8 +17445,8 @@ structure schedt [GooseExts] where
   lastpoll' : _root_.Perennial.internal.runtime.atomic.Int64
   pollUntil' : _root_.Perennial.internal.runtime.atomic.Int64
   pollingNet' : _root_.Perennial.internal.runtime.atomic.Int32
-  lock' : _root_.Perennial.runtime.mutex
-  midle' : _root_.Perennial.runtime.listHeadManual
+  lock' : mutex
+  midle' : listHeadManual
   nmidle' : w32
   nmidlelocked' : w32
   mnext' : w64
@@ -16858,38 +17455,38 @@ structure schedt [GooseExts] where
   nmfreed' : w64
   ngsys' : _root_.Perennial.internal.runtime.atomic.Int32
   nGsyscallNoP' : _root_.Perennial.internal.runtime.atomic.Int32
-  pidle' : _root_.Perennial.runtime.puintptr
+  pidle' : puintptr
   npidle' : _root_.Perennial.internal.runtime.atomic.Int32
   nmspinning' : _root_.Perennial.internal.runtime.atomic.Int32
   needspinning' : _root_.Perennial.internal.runtime.atomic.Uint32
-  runq' : _root_.Perennial.runtime.gQueue
+  runq' : gQueue
   disable' : «struct#72a1e364»
   gFree' : «struct#cf01e664»
-  sudoglock' : _root_.Perennial.runtime.mutex
+  sudoglock' : mutex
   sudogcache' : Loc
-  deferlock' : _root_.Perennial.runtime.mutex
+  deferlock' : mutex
   deferpool' : Loc
   freem' : Loc
   gcwaiting' : _root_.Perennial.internal.runtime.atomic.Bool'
   stopwait' : w32
-  stopnote' : _root_.Perennial.runtime.note
+  stopnote' : note
   sysmonwait' : _root_.Perennial.internal.runtime.atomic.Bool'
-  sysmonnote' : _root_.Perennial.runtime.note
+  sysmonnote' : note
   safePointFn' : GoFunc
   safePointWait' : w32
-  safePointNote' : _root_.Perennial.runtime.note
+  safePointNote' : note
   profilehz' : w32
   procresizetime' : w64
   totaltime' : w64
   customGOMAXPROCS' : Bool
-  sysmonlock' : _root_.Perennial.runtime.mutex
-  timeToRun' : _root_.Perennial.runtime.timeHistogram
+  sysmonlock' : mutex
+  timeToRun' : timeHistogram
   idleTime' : _root_.Perennial.internal.runtime.atomic.Int64
   totalMutexWaitTime' : _root_.Perennial.internal.runtime.atomic.Int64
-  stwStoppingTimeGC' : _root_.Perennial.runtime.timeHistogram
-  stwStoppingTimeOther' : _root_.Perennial.runtime.timeHistogram
-  stwTotalTimeGC' : _root_.Perennial.runtime.timeHistogram
-  stwTotalTimeOther' : _root_.Perennial.runtime.timeHistogram
+  stwStoppingTimeGC' : timeHistogram
+  stwStoppingTimeOther' : timeHistogram
+  stwTotalTimeGC' : timeHistogram
+  stwTotalTimeOther' : timeHistogram
   totalRuntimeLockWaitTime' : _root_.Perennial.internal.runtime.atomic.Int64
   goroutinesCreated' : _root_.Perennial.internal.runtime.atomic.Uint64
 
@@ -16956,8 +17553,10 @@ noncomputable instance equals_unfold_schedt [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def schedt.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType schedt.fields)
 
-axiom _func : Type
-axiom _func.zero_val : ZeroVal _func
+opaque _func.nonempty_type : NonemptyType.{0}
+def _func : Type := _func.nonempty_type.type
+instance _func.nonempty : Nonempty _func := _func.nonempty_type.property
+opaque _func.zero_val : ZeroVal _func := ⟨Classical.ofNonempty⟩
 attribute [instance] _func.zero_val
 
 structure funcinl [GooseExts] where
@@ -16992,7 +17591,7 @@ noncomputable instance equals_unfold_funcinl [GooseExts] [GoGlobalContext] :
 
 structure forcegcstate [GooseExts] where
   mk ::
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   g' : Loc
   idle' : _root_.Perennial.internal.runtime.atomic.Bool'
 
@@ -17144,14 +17743,14 @@ noncomputable instance equals_unfold_ancestorInfo [GooseExts] [GoGlobalContext] 
 
 structure rwmutex [GooseExts] where
   mk ::
-  rLock' : _root_.Perennial.runtime.mutex
-  readers' : _root_.Perennial.runtime.muintptr
+  rLock' : mutex
+  readers' : muintptr
   readerPass' : w32
-  wLock' : _root_.Perennial.runtime.mutex
-  writer' : _root_.Perennial.runtime.muintptr
+  wLock' : mutex
+  writer' : muintptr
   readerCount' : _root_.Perennial.internal.runtime.atomic.Int32
   readerWait' : _root_.Perennial.internal.runtime.atomic.Int32
-  readRank' : _root_.Perennial.runtime.lockRank
+  readRank' : lockRank
 
 noncomputable instance rwmutex.zero_val [GooseExts] : ZeroVal rwmutex :=
   ⟨rwmutex.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -17205,7 +17804,7 @@ abbrev selectDir [GooseExts] : Type := w64
 
 structure runtimeSelect [GooseExts] where
   mk ::
-  dir' : _root_.Perennial.runtime.selectDir
+  dir' : selectDir
   typ' : Loc
   ch' : Loc
   val' : Loc
@@ -17231,7 +17830,7 @@ noncomputable instance equals_unfold_runtimeSelect [GooseExts] [GoGlobalContext]
 
 structure semaRoot [GooseExts] where
   mk ::
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   treap' : Loc
   nwait' : _root_.Perennial.internal.runtime.atomic.Uint32
 
@@ -17255,7 +17854,7 @@ noncomputable instance equals_unfold_semaRoot [GooseExts] [GoGlobalContext] :
 
 structure «struct#1768b3d4» [GooseExts] where
   mk ::
-  root' : _root_.Perennial.runtime.semaRoot
+  root' : semaRoot
   pad' : (GoArray w8 40)
 
 noncomputable instance «struct#1768b3d4».zero_val [GooseExts] : ZeroVal «struct#1768b3d4» :=
@@ -17275,7 +17874,7 @@ structure notifyList [GooseExts] where
   mk ::
   wait' : _root_.Perennial.internal.runtime.atomic.Uint32
   notify' : w32
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   head' : Loc
   tail' : Loc
 
@@ -17345,7 +17944,7 @@ noncomputable instance equals_unfold_sigTabT [GooseExts] [GoGlobalContext] :
 
 structure gsignalStack [GooseExts] where
   mk ::
-  stack' : _root_.Perennial.runtime.stack
+  stack' : stack
   stackguard0' : w64
   stackguard1' : w64
   stktopsp' : w64
@@ -17420,8 +18019,8 @@ noncomputable instance equals_unfold_notInHeapSlice [GooseExts] [GoGlobalContext
 structure stackpoolItem [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  mu' : _root_.Perennial.runtime.mutex
-  span' : _root_.Perennial.runtime.mSpanList
+  mu' : mutex
+  span' : mSpanList
 
 noncomputable instance stackpoolItem.zero_val [GooseExts] : ZeroVal stackpoolItem :=
   ⟨stackpoolItem.mk zeroValDef zeroValDef zeroValDef⟩
@@ -17443,7 +18042,7 @@ noncomputable instance equals_unfold_stackpoolItem [GooseExts] [GoGlobalContext]
 
 structure adjustinfo [GooseExts] where
   mk ::
-  old' : _root_.Perennial.runtime.stack
+  old' : stack
   delta' : w64
   sghi' : w64
 
@@ -17515,7 +18114,7 @@ noncomputable instance equals_unfold_funcInfo [GooseExts] [GoGlobalContext] :
 
 structure stkframe [GooseExts] where
   mk ::
-  fn' : _root_.Perennial.runtime.funcInfo
+  fn' : funcInfo
   pc' : w64
   continpc' : w64
   lr' : w64
@@ -17648,7 +18247,7 @@ structure Frame [GooseExts] where
   Line' : w64
   startLine' : w64
   Entry' : w64
-  funcInfo' : _root_.Perennial.runtime.funcInfo
+  funcInfo' : funcInfo
 
 noncomputable instance Frame.zero_val [GooseExts] : ZeroVal Frame :=
   ⟨Frame.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -17678,7 +18277,7 @@ structure Frames [GooseExts] where
   callers' : GoSlice
   nextPC' : w64
   frames' : GoSlice
-  frameStore' : (GoArray _root_.Perennial.runtime.Frame 2)
+  frameStore' : (GoArray Frame 2)
 
 noncomputable instance Frames.zero_val [GooseExts] : ZeroVal Frames :=
   ⟨Frames.mk zeroValDef zeroValDef zeroValDef zeroValDef⟩
@@ -17719,13 +18318,121 @@ noncomputable instance equals_unfold_Func [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def Func.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType Func.fields)
 
-axiom pcHeader : Type
-axiom pcHeader.zero_val : ZeroVal pcHeader
+opaque pcHeader.nonempty_type : NonemptyType.{0}
+def pcHeader : Type := pcHeader.nonempty_type.type
+instance pcHeader.nonempty : Nonempty pcHeader := pcHeader.nonempty_type.property
+opaque pcHeader.zero_val : ZeroVal pcHeader := ⟨Classical.ofNonempty⟩
 attribute [instance] pcHeader.zero_val
 
-axiom moduledata : Type
-axiom moduledata.zero_val : ZeroVal moduledata
-attribute [instance] moduledata.zero_val
+structure moduledata [GooseExts] where
+  mk ::
+  NotInHeap' : _root_.Perennial.internal.runtime.sys.NotInHeap
+  pcHeader' : Loc
+  funcnametab' : GoSlice
+  cutab' : GoSlice
+  filetab' : GoSlice
+  pctab' : GoSlice
+  pclntable' : GoSlice
+  ftab' : GoSlice
+  findfunctab' : w64
+  minpc' : w64
+  maxpc' : w64
+  text' : w64
+  etext' : w64
+  noptrdata' : w64
+  enoptrdata' : w64
+  data' : w64
+  edata' : w64
+  bss' : w64
+  ebss' : w64
+  noptrbss' : w64
+  enoptrbss' : w64
+  covctrs' : w64
+  ecovctrs' : w64
+  end' : w64
+  gcdata' : w64
+  gcbss' : w64
+  types' : w64
+  etypes' : w64
+  rodata' : w64
+  gofunc' : w64
+  epclntab' : w64
+  textsectmap' : GoSlice
+  typelinks' : GoSlice
+  itablinks' : GoSlice
+  ptab' : GoSlice
+  pluginpath' : GoString
+  pkghashes' : GoSlice
+  inittasks' : GoSlice
+  modulename' : GoString
+  modulehashes' : GoSlice
+  hasmain' : w8
+  bad' : Bool
+  gcdatamask' : bitvector
+  gcbssmask' : bitvector
+  typemap' : GoMap
+  next' : Loc
+
+noncomputable instance moduledata.zero_val [GooseExts] : ZeroVal moduledata :=
+  ⟨moduledata.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def moduledata.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.EmbeddedField go!"NotInHeap" _root_.Perennial.internal.runtime.sys.NotInHeap.ty),
+(go.field_decl.FieldDecl go!"pcHeader" (go.GoType.PointerType pcHeader.ty)),
+(go.field_decl.FieldDecl go!"funcnametab" (go.GoType.SliceType go.byte)),
+(go.field_decl.FieldDecl go!"cutab" (go.GoType.SliceType go.uint32)),
+(go.field_decl.FieldDecl go!"filetab" (go.GoType.SliceType go.byte)),
+(go.field_decl.FieldDecl go!"pctab" (go.GoType.SliceType go.byte)),
+(go.field_decl.FieldDecl go!"pclntable" (go.GoType.SliceType go.byte)),
+(go.field_decl.FieldDecl go!"ftab" (go.GoType.SliceType functab.ty)),
+(go.field_decl.FieldDecl go!"findfunctab" go.uintptr),
+(go.field_decl.FieldDecl go!"minpc" go.uintptr),
+(go.field_decl.FieldDecl go!"maxpc" go.uintptr),
+(go.field_decl.FieldDecl go!"text" go.uintptr),
+(go.field_decl.FieldDecl go!"etext" go.uintptr),
+(go.field_decl.FieldDecl go!"noptrdata" go.uintptr),
+(go.field_decl.FieldDecl go!"enoptrdata" go.uintptr),
+(go.field_decl.FieldDecl go!"data" go.uintptr),
+(go.field_decl.FieldDecl go!"edata" go.uintptr),
+(go.field_decl.FieldDecl go!"bss" go.uintptr),
+(go.field_decl.FieldDecl go!"ebss" go.uintptr),
+(go.field_decl.FieldDecl go!"noptrbss" go.uintptr),
+(go.field_decl.FieldDecl go!"enoptrbss" go.uintptr),
+(go.field_decl.FieldDecl go!"covctrs" go.uintptr),
+(go.field_decl.FieldDecl go!"ecovctrs" go.uintptr),
+(go.field_decl.FieldDecl go!"end" go.uintptr),
+(go.field_decl.FieldDecl go!"gcdata" go.uintptr),
+(go.field_decl.FieldDecl go!"gcbss" go.uintptr),
+(go.field_decl.FieldDecl go!"types" go.uintptr),
+(go.field_decl.FieldDecl go!"etypes" go.uintptr),
+(go.field_decl.FieldDecl go!"rodata" go.uintptr),
+(go.field_decl.FieldDecl go!"gofunc" go.uintptr),
+(go.field_decl.FieldDecl go!"epclntab" go.uintptr),
+(go.field_decl.FieldDecl go!"textsectmap" (go.GoType.SliceType textsect.ty)),
+(go.field_decl.FieldDecl go!"typelinks" (go.GoType.SliceType go.int32)),
+(go.field_decl.FieldDecl go!"itablinks" (go.GoType.SliceType (go.GoType.PointerType itab.ty))),
+(go.field_decl.FieldDecl go!"ptab" (go.GoType.SliceType ptabEntry.ty)),
+(go.field_decl.FieldDecl go!"pluginpath" go.string),
+(go.field_decl.FieldDecl go!"pkghashes" (go.GoType.SliceType modulehash.ty)),
+(go.field_decl.FieldDecl go!"inittasks" (go.GoType.SliceType (go.GoType.PointerType initTask.ty))),
+(go.field_decl.FieldDecl go!"modulename" go.string),
+(go.field_decl.FieldDecl go!"modulehashes" (go.GoType.SliceType modulehash.ty)),
+(go.field_decl.FieldDecl go!"hasmain" go.uint8),
+(go.field_decl.FieldDecl go!"bad" go.bool),
+(go.field_decl.FieldDecl go!"gcdatamask" bitvector.ty),
+(go.field_decl.FieldDecl go!"gcbssmask" bitvector.ty),
+(go.field_decl.FieldDecl go!"typemap" (go.GoType.MapType typeOff.ty (go.GoType.PointerType _type.ty))),
+(go.field_decl.FieldDecl go!"next" (go.GoType.PointerType moduledata.ty))]
+
+@[irreducible] noncomputable def moduledata.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  moduledata.fieldsUnsealed
+
+noncomputable instance equals_unfold_moduledata [GooseExts] [GoGlobalContext] :
+    EqualsUnfold moduledata.fields moduledata.fieldsUnsealed :=
+  ⟨by unfold moduledata.fields; rfl⟩
+
+@[reducible] noncomputable def moduledata.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType moduledata.fields)
 
 structure modulehash [GooseExts] where
   mk ::
@@ -17819,8 +18526,10 @@ noncomputable instance equals_unfold_findfuncbucket [GooseExts] [GoGlobalContext
 @[reducible] noncomputable def findfuncbucket.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType findfuncbucket.fields)
 
-axiom srcFunc : Type
-axiom srcFunc.zero_val : ZeroVal srcFunc
+opaque srcFunc.nonempty_type : NonemptyType.{0}
+def srcFunc : Type := srcFunc.nonempty_type.type
+instance srcFunc.nonempty : Nonempty srcFunc := srcFunc.nonempty_type.property
+opaque srcFunc.zero_val : ZeroVal srcFunc := ⟨Classical.ofNonempty⟩
 attribute [instance] srcFunc.zero_val
 
 structure pcvalueCacheEnt [GooseExts] where
@@ -17851,7 +18560,7 @@ noncomputable instance equals_unfold_pcvalueCacheEnt [GooseExts] [GoGlobalContex
 
 structure pcvalueCache [GooseExts] where
   mk ::
-  entries' : (GoArray (GoArray _root_.Perennial.runtime.pcvalueCacheEnt 8) 2)
+  entries' : (GoArray (GoArray pcvalueCacheEnt 8) 2)
   inUse' : w64
 
 noncomputable instance pcvalueCache.zero_val [GooseExts] : ZeroVal pcvalueCache :=
@@ -17895,13 +18604,15 @@ noncomputable instance equals_unfold_stackmap [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def stackmap.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType stackmap.fields)
 
-axiom inlinedCall : Type
-axiom inlinedCall.zero_val : ZeroVal inlinedCall
+opaque inlinedCall.nonempty_type : NonemptyType.{0}
+def inlinedCall : Type := inlinedCall.nonempty_type.type
+instance inlinedCall.nonempty : Nonempty inlinedCall := inlinedCall.nonempty_type.property
+opaque inlinedCall.zero_val : ZeroVal inlinedCall := ⟨Classical.ofNonempty⟩
 attribute [instance] inlinedCall.zero_val
 
 structure inlineUnwinder [GooseExts] where
   mk ::
-  f' : _root_.Perennial.runtime.funcInfo
+  f' : funcInfo
   inlTree' : Loc
 
 noncomputable instance inlineUnwinder.zero_val [GooseExts] : ZeroVal inlineUnwinder :=
@@ -17945,8 +18656,8 @@ noncomputable instance equals_unfold_inlineFrame [GooseExts] [GoGlobalContext] :
 
 structure synctestBubble [GooseExts] where
   mk ::
-  mu' : _root_.Perennial.runtime.mutex
-  timers' : _root_.Perennial.runtime.timers
+  mu' : mutex
+  timers' : timers
   id' : w64
   now' : w64
   root' : Loc
@@ -18010,7 +18721,7 @@ noncomputable instance equals_unfold_synctestDeadlockError [GooseExts] [GoGlobal
 structure specialBubble [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  special' : _root_.Perennial.runtime.special
+  special' : special
   bubbleid' : w64
 
 noncomputable instance specialBubble.zero_val [GooseExts] : ZeroVal specialBubble :=
@@ -18062,7 +18773,7 @@ structure timeTimer [GooseExts] where
   mk ::
   c' : Loc
   init' : Bool
-  timer' : _root_.Perennial.runtime.timer
+  timer' : timer
 
 noncomputable instance timeTimer.zero_val [GooseExts] : ZeroVal timeTimer :=
   ⟨timeTimer.mk zeroValDef zeroValDef zeroValDef⟩
@@ -18107,7 +18818,7 @@ noncomputable instance equals_unfold_traceAdvancerState [GooseExts] [GoGlobalCon
 structure wakeableSleep [GooseExts] where
   mk ::
   timer' : Loc
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   wakeup' : GoChan
 
 noncomputable instance wakeableSleep.zero_val [GooseExts] : ZeroVal wakeableSleep :=
@@ -18133,8 +18844,10 @@ abbrev unwindFlags [GooseExts] : Type := w8
 @[reducible] noncomputable def unwindFlags.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   go.uint8
 
-axiom unwinder : Type
-axiom unwinder.zero_val : ZeroVal unwinder
+opaque unwinder.nonempty_type : NonemptyType.{0}
+def unwinder : Type := unwinder.nonempty_type.type
+instance unwinder.nonempty : Nonempty unwinder := unwinder.nonempty_type.property
+opaque unwinder.zero_val : ZeroVal unwinder := ⟨Classical.ofNonempty⟩
 attribute [instance] unwinder.zero_val
 
 structure cgoTracebackArg [GooseExts] where
@@ -18215,8 +18928,10 @@ noncomputable instance equals_unfold_cgoSymbolizerArg [GooseExts] [GoGlobalConte
 @[reducible] noncomputable def cgoSymbolizerArg.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType cgoSymbolizerArg.fields)
 
-axiom traceWriter : Type
-axiom traceWriter.zero_val : ZeroVal traceWriter
+opaque traceWriter.nonempty_type : NonemptyType.{0}
+def traceWriter : Type := traceWriter.nonempty_type.type
+instance traceWriter.nonempty : Nonempty traceWriter := traceWriter.nonempty_type.property
+opaque traceWriter.zero_val : ZeroVal traceWriter := ⟨Classical.ofNonempty⟩
 attribute [instance] traceWriter.zero_val
 
 structure traceBufQueue [GooseExts] where
@@ -18249,7 +18964,7 @@ abbrev traceTime [GooseExts] : Type := w64
 structure traceBufHeader [GooseExts] where
   mk ::
   link' : Loc
-  lastTime' : _root_.Perennial.runtime.traceTime
+  lastTime' : traceTime
   pos' : w64
   lenPos' : w64
 
@@ -18275,7 +18990,7 @@ noncomputable instance equals_unfold_traceBufHeader [GooseExts] [GoGlobalContext
 structure traceBuf [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  traceBufHeader' : _root_.Perennial.runtime.traceBufHeader
+  traceBufHeader' : traceBufHeader
   arr' : (GoArray w8 65504)
 
 noncomputable instance traceBuf.zero_val [GooseExts] : ZeroVal traceBuf :=
@@ -18325,7 +19040,7 @@ noncomputable instance equals_unfold_traceLocker [GooseExts] [GoGlobalContext] :
 
 structure traceEventWriter [GooseExts] where
   mk ::
-  tl' : _root_.Perennial.runtime.traceLocker
+  tl' : traceLocker
 
 noncomputable instance traceEventWriter.zero_val [GooseExts] : ZeroVal traceEventWriter :=
   ⟨traceEventWriter.mk zeroValDef⟩
@@ -18343,8 +19058,10 @@ noncomputable instance equals_unfold_traceEventWriter [GooseExts] [GoGlobalConte
 @[reducible] noncomputable def traceEventWriter.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType traceEventWriter.fields)
 
-axiom traceMap : Type
-axiom traceMap.zero_val : ZeroVal traceMap
+opaque traceMap.nonempty_type : NonemptyType.{0}
+def traceMap : Type := traceMap.nonempty_type.type
+instance traceMap.nonempty : Nonempty traceMap := traceMap.nonempty_type.property
+opaque traceMap.zero_val : ZeroVal traceMap := ⟨Classical.ofNonempty⟩
 attribute [instance] traceMap.zero_val
 
 structure traceMapNode [GooseExts] where
@@ -18377,7 +19094,7 @@ noncomputable instance equals_unfold_traceMapNode [GooseExts] [GoGlobalContext] 
 
 structure traceRegionAlloc [GooseExts] where
   mk ::
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   dropping' : _root_.Perennial.internal.runtime.atomic.Bool'
   current' : _root_.Perennial.internal.runtime.atomic.UnsafePointer
   full' : Loc
@@ -18426,7 +19143,7 @@ noncomputable instance equals_unfold_traceRegionAllocBlockHeader [GooseExts] [Go
 structure traceRegionAllocBlock [GooseExts] where
   mk ::
   «_#0'» : _root_.Perennial.internal.runtime.sys.NotInHeap
-  traceRegionAllocBlockHeader' : _root_.Perennial.runtime.traceRegionAllocBlockHeader
+  traceRegionAllocBlockHeader' : traceRegionAllocBlockHeader
   data' : (GoArray w8 65520)
 
 noncomputable instance traceRegionAllocBlock.zero_val [GooseExts] : ZeroVal traceRegionAllocBlock :=
@@ -18489,7 +19206,7 @@ abbrev traceGoStopReason [GooseExts] : Type := w8
 
 structure traceStackTable [GooseExts] where
   mk ::
-  tab' : _root_.Perennial.runtime.traceMap
+  tab' : traceMap
 
 noncomputable instance traceStackTable.zero_val [GooseExts] : ZeroVal traceStackTable :=
   ⟨traceStackTable.mk zeroValDef⟩
@@ -18535,9 +19252,9 @@ noncomputable instance equals_unfold_traceFrame [GooseExts] [GoGlobalContext] :
 
 structure traceStringTable [GooseExts] where
   mk ::
-  lock' : _root_.Perennial.runtime.mutex
+  lock' : mutex
   buf' : Loc
-  tab' : _root_.Perennial.runtime.traceMap
+  tab' : traceMap
 
 noncomputable instance traceStringTable.zero_val [GooseExts] : ZeroVal traceStringTable :=
   ⟨traceStringTable.mk zeroValDef zeroValDef zeroValDef⟩
@@ -18559,7 +19276,7 @@ noncomputable instance equals_unfold_traceStringTable [GooseExts] [GoGlobalConte
 
 structure traceTypeTable [GooseExts] where
   mk ::
-  tab' : _root_.Perennial.runtime.traceMap
+  tab' : traceMap
 
 noncomputable instance traceTypeTable.zero_val [GooseExts] : ZeroVal traceTypeTable :=
   ⟨traceTypeTable.mk zeroValDef⟩
@@ -18577,8 +19294,10 @@ noncomputable instance equals_unfold_traceTypeTable [GooseExts] [GoGlobalContext
 @[reducible] noncomputable def traceTypeTable.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType traceTypeTable.fields)
 
-axiom rtype : Type
-axiom rtype.zero_val : ZeroVal rtype
+opaque rtype.nonempty_type : NonemptyType.{0}
+def rtype : Type := rtype.nonempty_type.type
+instance rtype.nonempty : Nonempty rtype := rtype.nonempty_type.property
+opaque rtype.zero_val : ZeroVal rtype := ⟨Classical.ofNonempty⟩
 attribute [instance] rtype.zero_val
 
 structure bitCursor [GooseExts] where
@@ -18603,9 +19322,27 @@ noncomputable instance equals_unfold_bitCursor [GooseExts] [GoGlobalContext] :
 @[reducible] noncomputable def bitCursor.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType bitCursor.fields)
 
-axiom _typePair : Type
-axiom _typePair.zero_val : ZeroVal _typePair
-attribute [instance] _typePair.zero_val
+structure _typePair [GooseExts] where
+  mk ::
+  t1' : Loc
+  t2' : Loc
+
+noncomputable instance _typePair.zero_val [GooseExts] : ZeroVal _typePair :=
+  ⟨_typePair.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def _typePair.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"t1" (go.GoType.PointerType _type.ty)),
+(go.field_decl.FieldDecl go!"t2" (go.GoType.PointerType _type.ty))]
+
+@[irreducible] noncomputable def _typePair.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  _typePair.fieldsUnsealed
+
+noncomputable instance equals_unfold__typePair [GooseExts] [GoGlobalContext] :
+    EqualsUnfold _typePair.fields _typePair.fieldsUnsealed :=
+  ⟨by unfold _typePair.fields; rfl⟩
+
+@[reducible] noncomputable def _typePair.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType _typePair.fields)
 
 structure elfSym [GooseExts] where
   mk ::

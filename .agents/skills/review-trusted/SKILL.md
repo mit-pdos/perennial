@@ -1,6 +1,6 @@
 ---
 name: review-trusted
-description: Review a change to Perennial's trusted base (the Go semantics in GooseLang/Golang/Defn, the goose translator, trusted models in TrustedCode, goose .toml trust lists, adequacy theorem statements, assume/axiom/sorry) for soundness and for trust that should not have been added (above all, trusted models of Go that goose translates or could be extended to translate: trust is only for irreducible primitives, shown by a goose run on the real source), and optionally fix it. Use before committing or merging any change that touches those files, when asked to review a commit, range or PR for trust/soundness, or when asked whether a model assumption or trusted model is acceptable.
+description: Review a change to Perennial's trusted base (the Go semantics in GooseLang/Golang/Defn, the goose translator, trusted models in TrustedCode, goose .toml trust lists, adequacy theorem statements, assume/axiom/sorry) for soundness and for trust that should not have been added (above all, trusted models of Go that goose translates or could be extended to translate: trust is only for irreducible primitives, shown by a goose run on the real source), checked against the user's criteria (CRITERIA.md, including that every semantics addition has a witness that existing lemmas do not cover), and optionally fix it; writes the verdict file `etc/land.sh` checks. Use before committing or merging any change that touches those files, when asked to review a commit, range or PR for trust/soundness, or when asked whether a model assumption or trusted model is acceptable.
 argument-hint: "[commit | A..B | (nothing: branch + working tree)] [--fix]"
 ---
 
@@ -15,14 +15,22 @@ changes; read it once before reviewing, and compare the change against them
 lower a grade: a merged change of the same shape means that change also needs
 rework, not that this one is fine (say both).
 
+`CRITERIA.md` (next to this file) is the user's list of criteria for any
+trusted change. Every review reports each of them, `PASS`, `NOTE`, `FAIL` or
+`N/A`, with evidence (step 5), and writes a verdict file that
+`etc/land.sh mark-reviewed` checks (step 7). The review needs no other context
+than this directory, the repository and the target: everything below says
+where to look.
+
 Tiers (what the helper script reports):
 
 | tier | what | files |
 |---|---|---|
-| 0 | **semantics** (the model of Go) | `Perennial/GooseLang/{Lang,BoundedLang,Adequacy,Threads,Receipts,Locations,Ext}.lean`, `GooseLang/Ext/**`, `Perennial/Golang/Defn.lean`, `Perennial/Golang/Defn/**`, `GrovePrelude.lean` |
+| 0 | **semantics** (the model of Go) | `Perennial/GooseLang/{Lang,BoundedLang,Adequacy,AdequacyAlong,Threads,Receipts,Locations,Ext,CrashLang,CrashAdequacy,DistLang,DistAdequacy,InitAdequacy}.lean`, `GooseLang/Ext/**`, `Perennial/Golang/Defn.lean`, `Perennial/Golang/Defn/**`, `GrovePrelude.lean` |
 | 0 | **translator** | `goose/**` (`*.go`), gold files `goose/testdata/**/*.gold.lean`, Go models `goose/model/**` |
 | 0 | **trusted models** | `Perennial/TrustedCode/**` |
-| 0 | **goose configuration** | `Perennial/Code/**/*.toml` (`trusted`, `translate`, `!p`, `trust_proofgen`) |
+| 0 | **goose configuration** | `Perennial/Code/**/*.toml` (`trusted`, `translate`, `!p`, `trust_proofgen`), test configs `goose/testdata/**/*.toml` |
+| 0 | **Go model overlay** (R12) | the non-test `.go` files of a config's `[model].dir` (`goose/model/overlay/**`; etcd-grove `models/**`), and the `[model]` tables (`dir`, `replaces`, `added_methods`) of goose configs |
 | 1 | generated (trusted only through goose) | `Perennial/Code/**/*.lean`, `Perennial/GeneratedProof/**` |
 | 2 | logic and libraries (proved, but can hide trust) | `GooseLang/Lifting.lean`, `Golang/Theory/**`, `Std`, `Algebra`, `Ghost`, `IrisLib`, `Helpers` |
 | 3 | proofs, docs, tooling | `Perennial/Proof/**`, `ProgramLogic/**`, `docs/`, `README.md`, `etc/` |
@@ -30,7 +38,8 @@ Tiers (what the helper script reports):
 Also trusted wherever they appear: `axiom`, `sorry` outside `Perennial/Proof`,
 `opaque`, `partial def`, `native_decide`/`bv_decide`/`ofReduceBool`,
 `implemented_by`/`@[extern]`, the *statements* of `goose_adequacy*` and
-`goose_invariance*` and the hypotheses they put on the client.
+`goose_invariance*` and the hypotheses they put on the client, and every Go
+file in a `[model].dir` (R12), wherever it sits.
 
 ## Procedure
 
@@ -44,17 +53,36 @@ Also trusted wherever they appear: `axiom`, `sorry` outside `Perennial/Proof`,
    `TARGET` is a commit, a range `A..B`, or nothing (the branch's commits plus
    the working tree, against the merge base with `origin/lean`). The report
    lists changed files by tier, flags *signal* lines (assume, axiom, sorry,
-   Panic, step rules, trusted `.impl`s, trust lists, ...), shows the
-   before/after of the goose trust lists, and for each new trusted model prints
-   the Go code its docstring claims to model next to the real Go source
-   (`go doc -src`). Read the tier-0 diffs in full; `--full` prints the other
-   tiers. Also read, outside the report, the specs and proofs that *use* each
-   new trusted item (`grep` for its name under `Perennial/Proof`,
-   `Golang/Theory`): R4 and R7 cannot be applied from the model alone. If
+   Panic, step rules, trusted `.impl`s, trust lists, `[model]` tables,
+   `gomodel.Choose`/`Stuck` calls, ...), shows the before/after of the goose
+   trust lists and `[model]` tables, for each new trusted model prints the Go
+   code its docstring claims to model next to the real Go source
+   (`go doc -src`), and for each new or changed replaced declaration of a Go
+   model overlay prints the model's Go next to the real one, then lists the
+   additions and primitive stubs. Read the tier-0 diffs in full; `--full`
+   prints the other tiers. Also read, outside the report, the specs and
+   proofs that *use* each new trusted item (`grep` for its name under
+   `Perennial/Proof`, `Golang/Theory`): R4 and R7 cannot be applied from the
+   model alone. If
    there is no tier-0 change and no signal in tiers 1-2, say so and stop: this
    review is about trust, `/code-review` is about bugs. `git show TARGET`
    gives the rest of the change (README, docs, proofs) that steps 2 and R8
-   need.
+   need. (With no tier-0 change, still write the verdict file of step 7: every
+   criterion `N/A`, or what applies to the tier 1-3 signals.)
+
+   Also run the witness gate that `etc/land.sh push` applies (criterion 1):
+
+   ```
+   python3 etc/trusted-delta.py --witness-gate <merge-base>..<head>
+   ```
+
+   (`etc/land.sh witness-check` on the current branch, which also lists the
+   witnesses land.sh will exercise). It lists the gated lines (a step rule, a
+   semantics class or instance, a `GoInstruction` constructor, an assume, an
+   angelic exit, an axiom, an extension's semantics, a trusted `.impl`, a Go
+   model overlay's table, replaced names or choice points, on an added tier-0
+   line) and the `Semantics-Witness:`/`Real-use:` trailers of the commits
+   (`git log --format=%B <range>` shows them in full).
 
 2. **Read the commit message / PR description for the *why*.** A trusted
    change must say what it adds to the trusted base and which lower rung of R1
@@ -64,15 +92,20 @@ Also trusted wherever they appear: `axiom`, `sorry` outside `Perennial/Proof`,
 
 3. **Classify every tier-0 item** as one of: new semantics rule; changed
    semantics rule; new/changed trusted model; new model assumption (`assume`,
-   `AngelicExit`, stuck `Panic`); trust-list change; translator change;
-   adequacy-statement change; new axiom/sorry/opaque. Then apply the rules
+   `AngelicExit`, stuck `Panic`); trust-list change; skip entry (R11); translator change;
+   adequacy-statement change; Go model overlay (R12: a replaced declaration,
+   an addition, a primitive stub, an `added_methods` entry); new
+   axiom/sorry/opaque. Then apply the rules
    below to each. Do not skip an item because it looks routine: the two
    calibration failures in `cases.md` both looked routine.
 
 4. **Verify, do not infer.** Each rule says how. At minimum:
    - compare a trusted model with the *real* Go source (the report's
      `go doc -src` output, or the Go module source) line by line; `go doc -u`
-     shows unexported helpers (`genSplit`, ...);
+     shows unexported helpers (`genSplit`, ...). For a `[model]` change, the
+     comparison is the report's side-by-side real and model source of each
+     replaced declaration, line by line (for `init.N`, read the real `init`
+     yourself: go doc cannot name it);
    - for **every** trusted entry the change adds or touches (a `trusted` name,
      a `"!Name"` in `translate`, a hand-written `.impl`, a `Name.underlying`
      in `TrustedCode`), run goose on the **real** Go source with the entry
@@ -130,14 +163,82 @@ Also trusted wherever they appear: `axiom`, `sorry` outside `Perennial/Proof`,
    counterexample to case 1 in `cases.md` is two lines of Go, and the people
    who had accepted the author's framing did not look for it.
 
-5. **Report** in the format below. Then, with `--fix`, apply the playbook.
+5. **Apply the criteria and check the witness.** For each item of
+   `CRITERIA.md`, decide `PASS` (the change meets it: cite the line, file or
+   command output that shows it), `NOTE` (met, with something to record),
+   `FAIL` (not met: a finding, REWORK unless a rule above makes it BLOCK; cite
+   the criterion as `[REWORK C<n>]`) or `N/A` (the change has nothing it
+   applies to: say why in a few words). Do not infer a PASS from the author's
+   message: check the diff.
 
-6. **Record the verdict for landing.** When the final verdict is OK (every
-   BLOCK and REWORK fixed and committed, or no trusted change at all) and the
-   target was the current branch, run `etc/land.sh mark-reviewed`: it records
-   the branch's reviewed changes, and `etc/land.sh push` (the `/land` skill)
-   refuses to move `lean` without it. Never record with an open BLOCK or
-   REWORK, and never for a review of some other commit or range.
+   **The witness (criterion 1), for every semantics addition the gate lists.**
+   The point is to find out whether the addition is needed at all, so do it
+   independently of the author's argument:
+   - Read the witness (`Semantics-Witness:`) and the real use (`Real-use:`):
+     the Go code, and the step of its proof the addition is for. Check that the
+     real function exists in a translated package and has the complication the
+     witness has (if the trailer names a repository outside Perennial, read its
+     source; say so if you cannot). A witness that does not exercise the
+     addition, or a real use without the complication: `FAIL`.
+   - Search for what already covers it, on `origin/lean` (`git grep -n
+     <pattern> origin/lean -- Perennial/Golang/Theory Perennial/GooseLang
+     Perennial/Proof Perennial/Golang/Defn`): lemmas about the same
+     instruction, function or predicate (its name; `_not_null`, `_step`,
+     `_inj`, `_lt` facts on the same functions; the typed points-to and
+     ownership lemmas of the values involved: `typedPointsto_not_null` was the
+     answer in perennial#703). List the patterns searched and the candidates.
+   - Attempt the step with the existing lemmas: in a scratch file, state the
+     goal the addition discharges (the witness's stuck goal, or the law's
+     statement over the objects of the witness) and prove it naming none of
+     the declarations the change adds; check it with `lake env lean <file>` (or
+     the project's build wrapper). If it goes through, also confirm the
+     proof's constants exclude the new ones:
+
+     ```lean
+     open Lean in
+     #eval show MetaM Unit from do
+       let c ← getConstInfo `attempt
+       IO.println (c.value?.map (·.getUsedConstants))
+     ```
+
+     If you cannot build, say so under "Skipped" and grade on the search
+     alone.
+   - Grade: the addition is covered by existing lemmas: `FAIL C1` (REWORK:
+     use the lemma, drop the addition; name the lemma and the proof). Not
+     covered: `PASS C1`, with the goal the attempt stopped at and the search.
+     `Semantics-Witness: none (narrowing: ...)`: check the claim, that the
+     change only deletes rules, laws or models or makes the model stuck in
+     more places (no execution of the old model becomes possible); a false
+     claim is `FAIL C1`.
+   For a goose change with no gated line, criterion 1 still asks for the
+   minimal program (the goose unit test or semantics test it adds) and a real
+   use: say whether the message names one.
+
+6. **Report** in the format below. Then, with `--fix`, apply the playbook.
+
+7. **Write the verdict file and record it for landing.** When the target was
+   the current branch, write the short verdict to the path that
+   `etc/land.sh verdict-path` prints (in the branch's git dir, not in the
+   repository):
+
+   ```
+   Verdict: OK | REWORK | BLOCK (n NOTEs)
+   Witness: needed | not needed | narrowing | N/A — <one line: the goal the attempt stopped at, or the lemma that covers it>
+   C1: PASS|NOTE|FAIL|N/A <one line of evidence>
+   ...
+   C13: PASS|NOTE|FAIL|N/A <one line of evidence>
+   Findings: <one line per BLOCK/REWORK still open; none>
+   ```
+
+   When the final verdict is OK (every BLOCK, REWORK and criterion `FAIL`
+   fixed and committed, or no trusted change at all), rewrite the file for the
+   final state and run `etc/land.sh mark-reviewed`: it checks the file (first
+   line `Verdict: OK`; a `C<n>:` line for every criterion, none `FAIL`; when
+   the witness gate fires, `Witness: needed` or `Witness: narrowing`), stamps
+   it with the changes' patch-id and records them; `etc/land.sh push` (the
+   `/land` skill) refuses to move `lean` without that record, and runs the
+   witness gate itself. Never record with an open BLOCK, REWORK or `FAIL`,
+   and never for a review of some other commit or range.
 
 ## Rules
 
@@ -157,8 +258,9 @@ works:
    (a goose change with a unit test and gold file; a new rule in the right
    `*Semantics` class in `Golang/Defn` with its lifting lemma in
    `Golang/Theory`);
-4. write the model *in Go* under `goose/model/` and translate it, so the
-   trusted artifact is readable Go;
+4. write the model *in Go* and translate it, so the trusted artifact is
+   readable Go: a Go model overlay (R12), or a model package under
+   `goose/model/`;
 5. hand-write GooseLang in `TrustedCode`;
 6. `assume` (R3);
 7. `axiom` (needs prior discussion per `README.md`: BLOCK without it).
@@ -292,6 +394,13 @@ conclusion must still talk about `gooseRealEctxiLang`, not only the bounded
 layer; `README.md` and `docs/PERENNIAL_PROOF_REFERENCE.md` must describe the
 new hypothesis. Missing documentation is REWORK; a hypothesis the client
 cannot establish without trusting the logic is BLOCK.
+A new or changed non-default `ExtSemantics.initLocal`/`initGlobal` is a
+hypothesis of every `_init` theorem: its docstring must say whether it is an
+assumption every real machine start satisfies (then check that it is) or a
+constraint on model-only state, and a checked `example` of `∃ g s,
+initGlobal g ∧ initLocal s g` must sit next to the instance (unsatisfiable
+predicates make every `_init` theorem vacuous). A missing witness is REWORK; a
+predicate real starts can violate is BLOCK.
 
 **R7. Generated code is trusted only through goose.** Any hand edit of
 `Perennial/Code/**/*.lean` or `Perennial/GeneratedProof/**` is REWORK:
@@ -340,10 +449,85 @@ change" does not justify the axioms. Precedent: cf98e5f15 and 432c32f
 (`time`'s `newTimerMade` and six timer/ticker axioms), undone by modelling
 the runtime's timer state (`fix-semantics/examples.md`, Case 34).
 
+**R11. A skipped package variable must be unobservable.** A `[[skip]]` entry
+of a goose config (`names` and a `reason`) makes goose translate nothing of the
+variable: no name, no `X.init`, no allocation, no step in `initialize'`.
+That verified code never touches it is checked by construction (goose refuses
+a reference from translated code, in its package or one that imports it, and
+hand-written Lean cannot name it); what is trusted is the reason: *not running
+the variable's Go initializer is unobservable*. Check each added name against
+its real initializer (`etc/trusted-delta.py` prints `go doc -u -src` for it;
+a blank `var _` is named by its position, `_@file.go:L`, and its declaration
+is in the translation's `skipped'`). A changed `skipped'` entry in a generated
+file (`trusted-delta`'s "skipped package variables" section: a Go upgrade that
+adds, moves or changes a skipped variable) is checked the same way. The
+warnings of `goose/cmd/skiplint` (stores to, or addresses of, package
+variables in a skipped initializer) point at the second item below, but the
+lint is best-effort: its silence proves nothing.
+- it terminates and cannot panic, reading every callee the initializer
+  reaches (a constant table, `errors.New`, an allocating constructor, an
+  interface assertion: yes; anything that can fail, loop or block: BLOCK);
+- it has no effect beyond the variable: no write to another variable of its
+  package or another package (a registration, `var a = register(k)`, a
+  counter, a logger installed in a global cache), no effect on the outside
+  world the model tracks. An effect another variable depends on
+  (`var b = table[k]` after `var a = register(k)`) is exactly this case: BLOCK;
+- the reason says so, in terms a reader can check against the source, and
+  names the variable's untranslated readers when it has any (a reason that
+  only says "unused" for a variable with readers is REWORK: the readers show
+  what translating them later will need).
+A skip is for a variable verified code is never to read; one it will read once
+modelled stays translated or trusted (an explicit no-op `X.init` whose
+docstring says why skipping is sound, perennial#663). A literal
+`GlobalVarAddr go!"pkg.X"` in hand-written code (signal `global-var-addr`)
+reaches a variable without its Lean name: if `X` is skipped, BLOCK (a load or
+store through it would be stuck, as the variable is never allocated, but no
+hand-written code has a reason to name it). A trusted initializer of several
+variables (`var c, d = pair()`) runs `c.init` then `d.init` where Go evaluates
+`pair()` once: the first `init` must carry the whole evaluation (effects, any
+panic) and say so in its docstring, the later ones only what is left for their
+own variable; a model that runs `pair()`'s effects in each: REWORK.
+
+**R12. A Go model overlay is trusted Go: model ⊇ Go, declaration by
+declaration.** A config's `[model]` table names a directory of model files
+(package = the real package's name) and `replaces`, the real declarations they
+redeclare (`f`, `T.m`, `T`, `X`, `init.N`; `["*"]`: the whole package; `[]`:
+additions only). Goose splices them into the real package and translates them as
+real declarations: the ones `translate` excludes are names-only, or, in `trusted`,
+primitive stubs.
+- *Review.* Model Go is TCB: the full R4 review against the real source, which
+  `trusted-delta` prints side by side.
+- *The claim.* For each replaced declaration: every behaviour of the real one
+  (gc, linux/amd64, the pinned Go), under every use by the rest of the program
+  and of the real package, is a behaviour of the model's translation. A stuck
+  point covers every behaviour. Additions (model declarations not in
+  `replaces`) carry no claim of their own. A primitive stub (an addition also
+  in `trusted`) carries the TrustedCode claim of its `.impl`, and R2 applies:
+  the stub must be irreducible. A real behaviour the model lacks is graded
+  by R4.
+- *Documentation.* A replaced declaration's doc comment starts with `MODEL:`
+  and says why the model has at least Go's behaviours (missing: REWORK, R8).
+  Every `gomodel.Choose`/`ChooseUint64`/`Stuck` (or a `primitive`
+  equivalent) has a reason in the doc comment: what Go behaviour the choice
+  covers, why the stuck point is unreachable or allowed (R4); none: REWORK.
+  An `init.N` model carries `//gomodel:replace init.N "<first line of the
+  real body>"`.
+- *API.* Goose refuses a model whose replaced functions, methods or variables
+  change type, whose replaced types change exported fields, kind or
+  comparability, or that changes a real type's method set beyond
+  `added_methods`. That check stands for comparing the model's exported
+  surface with the real package's; do not redo it. Do check `added_methods`: an added method changes a
+  real type's method set (interface satisfaction, type switches, reflection),
+  so its name must be one no real code tests for: a reserved model-only prefix
+  (`PbModel*`, `JSONModel*`). Any other name: REWORK.
+- *R2.* Moving a TrustedCode `.impl` to a model overlay moves it from rung 5
+  to rung 4. What stays a primitive stub still needs the goose run on the
+  real source (step 4).
+
 ## Report format
 
-Lead with the verdict, then the trust delta, then findings, then what was
-checked. Keep it short enough to act on.
+Lead with the verdict, then the trust delta, then findings, then the
+criteria, then what was checked. Keep it short enough to act on.
 
 ```
 Verdict: BLOCK | REWORK | OK (n NOTEs)
@@ -361,6 +545,12 @@ Findings (most severe first):
    Evidence: <the Go program / spec sentence / diff that shows it>.
    Fix: <the concrete change; name the lower rung for R1, the resource for R3a>.
 2. ...
+
+Witness (C1): <needed | not needed | narrowing | N/A>: <the witness and real use; patterns
+  searched; the attempt and the goal it stopped at, or the lemma that covers it>
+Criteria (CRITERIA.md):
+C1: PASS|NOTE|FAIL|N/A <evidence>
+... (one line for each item)
 
 Checked: <commands run: build, #print axioms, go run, go test, go doc, goose>
 Skipped: <steps not done and why (no build on disk, no toolchain, ...)>
@@ -409,6 +599,11 @@ soundness reason (the message is itself reviewed by R8). Playbook:
   under R2, is not); produce
   the fix as a proposal in the report (diff included) rather than applying
   it, unless the fix is a pure documentation update (R8).
+- **A criterion `FAIL`:** fix what the criterion names (C1 not needed: drop
+  the addition and use the covering lemma in the proof that wanted it; C10:
+  trim the docstring, move the history to the commit message or `docs/`);
+  criteria that need the user's decision (C3, C5, C9) go in the report as a
+  proposal.
 - **Docs (R8):** update `README.md` "Model assumptions" / the relevant doc
   section and the docstring.
 
