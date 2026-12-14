@@ -156,11 +156,15 @@ noncomputable def Mutex.Lock.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (Val #()))))
 
-/-- TryLock tries to lock m and reports whether it succeeded.
+/-- MODEL: Go's TryLock, verbatim but for its racy read of m.state (REFERENCE:
+    below), which is racyState: an arbitrary int32 includes every value the read
+    can return (the file comment).
+
+    TryLock tries to lock m and reports whether it succeeded.
 
     See package [sync.Mutex] documentation.
 
-    go: mutex.go:99:17 -/
+    go: mutex.go:103:17 -/
 noncomputable def Mutex.TryLock.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam BAnon
@@ -211,7 +215,13 @@ noncomputable def Mutex.TryLock.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "old") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
-/-- go: mutex.go:118:17 -/
+/-- MODEL: Go's lockSlow, verbatim but for its four racy reads of m.state
+    (REFERENCE: below): three are racyState, an arbitrary int32, which includes
+    every value they can return; the one after runtime_SemacquireMutex is an
+    atomic load, which returns what that read returns on linux/amd64 (the file
+    comment).
+
+    go: mutex.go:127:17 -/
 noncomputable def Mutex.lockSlow.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam BAnon
@@ -426,7 +436,11 @@ noncomputable def Mutex.Unlock.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (Val #()))))
 
-/-- go: mutex.go:207:17 -/
+/-- MODEL: Go's unlockSlow, verbatim but for its racy read of m.state
+    (REFERENCE: below), which is racyState: an arbitrary int32 includes every
+    value the read can return (the file comment).
+
+    go: mutex.go:219:17 -/
 noncomputable def Mutex.unlockSlow.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam "new"

@@ -149,6 +149,11 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   * s390x: the user address space (`TASK_SIZE`) is 2^64.
 
   `docs/KNOWN_LIMITATIONS.md`, "Platform", repeats this.
+  `internal/sync.Mutex`'s reference implementation (`goose/model/overlay/internal/sync/mutex.go`)
+  also rests on the platform: `lockSlow`'s plain read of `state` after `runtime_SemacquireMutex`
+  is an atomic load in the model, which is what that read returns on linux/amd64 (every write to
+  `state` is a LOCK-prefixed instruction, and gc does not move the load across the call or the
+  atomics); on a weaker memory model (arm64, ppc64) a plain load may return an older value.
   The standard library is translated with the build tag `purego`
   (`etc/update-goose-new.py`), which selects the pure-Go code of the crypto
   packages (`crypto/sha1`'s `blockGeneric`, where the default build calls

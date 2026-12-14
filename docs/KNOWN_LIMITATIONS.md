@@ -25,6 +25,12 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 
   There a proof can claim "no panic" for an `unsafe.Slice` that gc rejects. See
   `README.md`, "Platform".
+- **`internal/sync.Mutex`'s read of `state` after its semaphore is an atomic load (linux/amd64
+  only).** Go's `lockSlow` reads `state` with a plain load there; the reference implementation
+  (`goose/model/overlay/internal/sync/mutex.go`) uses `atomic.LoadInt32`, which returns the same
+  value on linux/amd64 (LOCK-prefixed writes, MOVL loads) but not on weaker memory models
+  (arm64, ppc64), where the plain load may return an older value. Its other racy reads of `state`
+  are arbitrary values, which holds on every platform.
 
 ## Blocking and deadlock
 
@@ -32,7 +38,7 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   not modelled (partial correctness, sound).** Go parks a goroutine that waits on a
   `sync.Mutex`, a semaphore (`WaitGroup.Wait`, `RWMutex`), a `sync.Cond` or a
   `primitive.Mutex`; the models spin instead (`goose/model/overlay/internal/sync`'s
-  `Mutex.Lock`, `goose/model/overlay/sync`'s `runtime_Semacquire*` and
+  `runtime_SemacquireMutex`, `goose/model/overlay/sync`'s `runtime_Semacquire*` and
   `runtime_notifyListWait`, the spin lock `lock.lock` of
   `TrustedCode/github_com/goose_lang/primitive.lean`). They return in exactly the
   schedules where Go's return. When every goroutine is blocked, gc's runtime ends the

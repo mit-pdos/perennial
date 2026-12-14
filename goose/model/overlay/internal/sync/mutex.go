@@ -93,6 +93,10 @@ func racyState(m *Mutex) int32 {
 	return atomic.LoadInt32(&m.state)
 }
 
+// MODEL: Go's TryLock, verbatim but for its racy read of m.state (REFERENCE:
+// below), which is racyState: an arbitrary int32 includes every value the read
+// can return (the file comment).
+//
 // TryLock tries to lock m and reports whether it succeeded.
 //
 // See package [sync.Mutex] documentation.
@@ -115,6 +119,11 @@ func (m *Mutex) TryLock() bool {
 	return true
 }
 
+// MODEL: Go's lockSlow, verbatim but for its four racy reads of m.state
+// (REFERENCE: below): three are racyState, an arbitrary int32, which includes
+// every value they can return; the one after runtime_SemacquireMutex is an
+// atomic load, which returns what that read returns on linux/amd64 (the file
+// comment).
 func (m *Mutex) lockSlow() {
 	var waitStartTime int64
 	starving := false
@@ -204,6 +213,9 @@ func (m *Mutex) lockSlow() {
 	}
 }
 
+// MODEL: Go's unlockSlow, verbatim but for its racy read of m.state
+// (REFERENCE: below), which is racyState: an arbitrary int32 includes every
+// value the read can return (the file comment).
 func (m *Mutex) unlockSlow(new int32) {
 	if (new+mutexLocked)&mutexLocked == 0 {
 		fatal("sync: unlock of unlocked mutex")
