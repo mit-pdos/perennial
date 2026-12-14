@@ -2,9 +2,14 @@
 The proof of `internal/sync.(*Mutex).Unlock`.
 -/
 module
+
 public import Perennial.Spec.internal.sync.Mutex__Unlock
+public import Perennial.Spec.internal.sync.Mutex__unlockSlow
+public import Perennial.Proof.internal.sync.StateOps
 
 @[expose] public section
+
+set_option linter.iris.style.nameCheck false
 
 noncomputable section
 
@@ -19,41 +24,47 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : internal.sync.Assumptions]
 
+open internal.sync
+
+/-- `Unlock`'s `AddInt32` of `-mutexLocked`. -/
+theorem unlock_step (γ : LockNames) (R : IProp GF) (v c : w32) (tr : Bool) :
+    ⊢ lockGhost γ R v c tr -∗ iprop(tok γ.lk ∗ R) ==∗
+      ∃ tr', lockGhost γ R (v + W32 (-1)) c tr' ∗
+        iprop(⌜bL (v + W32 (-1)) = false⌝ ∗
+          (if bS (v + W32 (-1)) then ownHandoff γ R else iprop(True))) := by
+  iintro Hg ⟨Hlk, HR⟩
+  imod step_unlock γ R v (v + W32 (-1)) c tr (lo_addm1 v) $$ Hg Hlk HR with ⟨%Hf, Hg, Hh⟩
+  obtain ⟨_, hL', hS'⟩ := Hf
+  rw [hS']
+  imodintro
+  iexists (bS v)
+  iframe
+  ipureintro
+  exact hL'
+
 theorem internal.sync.Mutex.Unlock.wp_proof
-    (wp_CompareAndSwapInt32 : sync.atomic.CompareAndSwapInt32.spec (GF := GF) (hG := hG)) :
+    (wp_AddInt32 : sync.atomic.AddInt32.spec (GF := GF) (hG := hG))
+    (wp_unlockSlow : internal.sync.Mutex.unlockSlow.spec (GF := GF) (hG := hG)) :
     internal.sync.Mutex.Unlock.spec (GF := GF) (hG := hG) := by
-  intro m R
+  intro γ m R
   wp_start as ⟨#His, Hown, HR⟩
   simp only [internal.sync.mutexLocked]
-  rw [isLock_unseal] at *; unfold isLockDef
   rw [ownLock_unseal]; unfold ownLockDef
-  iNamed His
   wp_auto
-  wp_apply_core wp_CompareAndSwapInt32 $$ [] [-]
+  wp_apply_core wp_add_state wp_AddInt32 γ m R (W32 (-1)) iprop(tok γ.lk ∗ R)
+    (fun w => iprop(⌜bL w = false⌝ ∗ (if bS w then ownHandoff γ R else iprop(True))))
+    (unlock_step γ R) $$ [] His [Hown HR]
   · iPkgInit
-  iinv Hinv with Hi Hclose
-  icases Hi with ⟨%v, >Hs, Hrest⟩
-  icombine Hs Hown gives %Heq
-  subst Heq
-  ihave Hfull := (typedPointsto_quarter_three_quarter _ (W32 1)).2 $$ [Hs Hown]
   · iframe
-  iapply fupd_mask_intro Std.LawfulSet.empty_subset
-  iintro Hmask
-  inext
-  iexists (W32 1), (DFrac.own 1)
-  iframe Hfull
-  isplitr
-  · ipureintro; rfl
-  iintro Hs
-  rw [if_pos rfl]
-  icases (typedPointsto_quarter_three_quarter _ (W32 0)).1 $$ Hs with ⟨Hl1, Hl2⟩
-  imod Hmask with _
-  imod Hclose $$ [Hl1 Hl2 HR] with _
-  · inext; iexists (W32 0); simp only [↓reduceIte]; iframe
-  imodintro
+  iintro %w ⟨%hL, Hh⟩
   wp_auto
-  iapply HΦ
-  itrivial
+  wp_if_destruct
+  · iapply HΦ
+    itrivial
+  · wp_apply wp_unlockSlow γ m R w $$ [$His $Hh]
+    · ipureintro; exact hL
+    iapply HΦ
+    itrivial
 
 end proof
 

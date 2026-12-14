@@ -7,6 +7,8 @@ public import Perennial.Proof.internal.sync.Base
 
 @[expose] public section
 
+set_option linter.iris.style.nameCheck false
+
 noncomputable section
 
 namespace Perennial
@@ -21,10 +23,10 @@ variable [sem : go.Semantics]
 variable [package_sem : internal.sync.Assumptions]
 
 abbrev internal.sync.Mutex.TryLock.spec : Prop :=
-  ∀ (m : Loc) (R : IProp GF),
-    {{ isPkgInit (PROP := IProp GF) pkg_id.internal.sync ∗ isLock m R }}
+  ∀ (γ : internal.sync.LockNames) (m : Loc) (R : IProp GF),
+    {{ isPkgInit (PROP := IProp GF) pkg_id.internal.sync ∗ isLock γ m R }}
       (App (Val (m @!! go.GoType.PointerType Mutex.ty @!! go!"TryLock")) (Val #()))
-    {{ (locked : Bool), RET #locked; if locked then ownLock m ∗ R else True }}
+    {{ (locked : Bool), RET #locked; if locked then ownLock γ m ∗ R else True }}
 
 end spec
 
