@@ -148,6 +148,24 @@ run sync -skip '^(TestMutexMisuse|TestPool|TestPoolGC|TestPoolRelease)$'
 # the models' own tests (goose/model/overlaytests: Cond.Wait without a signal blocks, ...)
 run ./model/overlaytests/
 run bytes internal/stringslite internal/bytealg internal/sync
+# internal/sync's reference implementation with lockSlow's read after runtime_SemacquireMutex made
+# arbitrary (a value the test chooses): two goroutines hold the mutex (why that read is an atomic
+# load, goose/model/overlay/internal/sync/mutex.go; goose/model/overlaytests/testdata/row4)
+python3 - "$(go env GOROOT)/src" "$OUT/ov/overlay.json" "$OUT" "$ROOT/goose/model/overlaytests/testdata/row4" <<'PY'
+import json, sys
+src, ov, out, tests = sys.argv[1:]
+m = json.load(open(ov))["Replace"]
+k = src + "/internal/sync/mutex.go"
+line = "old = atomic.LoadInt32(&m.state) // REFERENCE:"
+code = open(m[k]).read()
+assert code.count(line) == 1, k
+open(out + "/mutex_row4.go", "w").write(code.replace(line, "old = row4Read(m) //"))
+m[k] = out + "/mutex_row4.go"
+for f in ["row4_export_test.go", "row4_ext_test.go"]:
+    m[src + "/internal/sync/zz_" + f] = tests + "/" + f
+json.dump({"Replace": m}, open(out + "/ov-row4.json", "w"))
+PY
+go test -vet=off -timeout 120s -overlay "$OUT/ov-row4.json" -tags purego,goose -run '^TestRow4ArbitraryBreaksExclusion$' -v internal/sync
 run time -skip '^(TestAfterStop|TestTimerStopStress|TestChan|TestTicker|TestReset|TestTimerModifiedEarlier|TestAdjustTimers|TestTimerGC)$'
 run math -skip '^(TestExp|TestLog|TestLog10|TestLog2|TestPow|TestCosh|TestSinh|TestTanh|TestAcosh|TestAsinh|TestGamma|TestLgamma|TestErfinv|TestErfcinv|TestY0|TestY1|TestYn|ExampleExp|ExampleLog|ExampleLog10|ExampleCosh)$'
 # the differential tests, without the overlay: the real assembly against the models' bodies

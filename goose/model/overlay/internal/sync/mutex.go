@@ -1,66 +1,228 @@
-// The Go model of internal/sync's Mutex methods and of fatal
-// (Perennial/Code/internal/sync.toml, [model]), spliced into mutex.go and
-// runtime.go in place of the real declarations. The type Mutex is the real
-// one, translated.
+// The Go reference implementation of internal/sync's Mutex
+// (Perennial/Code/internal/sync.toml, [model]), spliced into mutex.go in place
+// of the real TryLock, lockSlow and unlockSlow. Everything else of mutex.go is
+// the real code, translated: the type Mutex, its constants, Lock (the
+// compare-and-swap fast path, then lockSlow) and Unlock (the atomic add, then
+// unlockSlow). The runtime hooks are in runtime.go.
+//
+// The three functions here are go1.26.11's, verbatim, except their plain
+// (non-atomic) reads of m.state, each marked REFERENCE: below. Those reads
+// race with other goroutines' atomic compare-and-swaps and adds on m.state
+// (Lock's and lockSlow's CompareAndSwapInt32, Unlock's and lockSlow's
+// AddInt32, unlockSlow's CompareAndSwapInt32: every write to m.state is one of
+// these, besides the plain stores that make or copy a Mutex before it is
+// shared). The sequentially consistent
+// semantics does not model a racy read, so each one is replaced:
+//
+//   - Five of them (TryLock's, lockSlow's first, after spinning and after a
+//     failed compare-and-swap, and unlockSlow's after a failed
+//     compare-and-swap) by an arbitrary int32, racyState. The Go memory model
+//     (https://go.dev/ref/mem, "Implementation Restrictions for Programs
+//     Containing Data Races") lets a racy read of a word-sized location return
+//     the value of some write to it (no out-of-thin-air values, no tearing);
+//     an arbitrary value includes every such value. So each of Go's runs of
+//     these reads is a run of the reference implementation: it has at least
+//     Go's behaviours. What the code does with the value is safe whatever it
+//     is: a compare-and-swap against it fails unless it is current; TryLock
+//     returns false; unlockSlow returns without waking a waiter (a lost
+//     wakeup: liveness only, which partial correctness does not claim); and
+//     lockSlow's throw("sync: inconsistent mutex state"), which a value
+//     without mutexWoken reaches when the goroutine set it, ends the process
+//     (throw's model, runtime.go), as Go's throw does.
+//
+//   - One (lockSlow's read after runtime_SemacquireMutex) by an atomic load,
+//     atomic.LoadInt32. An arbitrary value is too weak here: the code takes
+//     the starvation handoff (an AddInt32 and return, without a
+//     compare-and-swap) if the value has mutexStarving, so a spurious
+//     mutexStarving lets two goroutines hold the mutex
+//     (goose/model/overlaytests/mutex_test.go,
+//     TestNondetRow4BreaksExclusion). The real read returns what an atomic
+//     load does, on the claimed target only, linux/amd64 (x86-64), the
+//     platform of the model (goose's gcSizes): every write to m.state is a
+//     LOCK-prefixed instruction (LOCK CMPXCHGL, LOCK XADDL: sync/atomic's
+//     CompareAndSwapInt32 and AddInt32 on amd64, internal/runtime/atomic's
+//     Cas and Xadd), which is atomic and totally ordered with every memory
+//     access (Intel SDM vol. 3A, "Memory Ordering in P6 and More Recent
+//     Processor Families": loads are not reordered with locked instructions,
+//     and "Locked Instructions Have a Total Order"), so
+//     an aligned 4-byte MOVL load of state returns the value of the latest
+//     such write in memory order, exactly what sync/atomic.LoadInt32 (a plain
+//     MOVL on amd64) returns. And gc does not move or reuse the load across
+//     the runtime_SemacquireMutex call before it (a call to another package's
+//     function, which may write any memory: gc never caches a heap load
+//     across such a call), nor across sync/atomic operations, which gc
+//     compiles as memory-clobbering intrinsics (cmd/compile's ssagen
+//     intrinsics.go, the atomic ops thread the memory state). Not claimed for
+//     other architectures (arm64, ppc64, ...), where a plain load may return
+//     an older value than an atomic load.
+//
+// The claim: on linux/amd64, every run of Go's mutex.go is a run of this
+// reference implementation, so a property proved of every run of the
+// reference implementation (internal.sync.Mutex.{Lock,TryLock,Unlock}.spec)
+// holds of Go's Mutex.
 
 package sync
 
 import (
 	"internal/gomodel"
+	"internal/race"
 	"sync/atomic"
+	"unsafe"
 )
 
-// MODEL: Go's Lock is a compare-and-swap of state from 0 to mutexLocked, and
-// on failure lockSlow, which spins and parks on the runtime's semaphore
-// (runtime_SemacquireMutex, runtime_canSpin, runtime_doSpin,
-// runtime_nanotime, all without a Go body) and records waiters, wakeups and
-// starvation in state, read with plain loads that race with the
-// compare-and-swaps. Goose translates lockSlow, but the hooks have no body and
-// the racy reads are outside what the sequentially consistent semantics
-// models; and the protocol in state is shared with TryLock and Unlock, so
-// they are replaced together. The model keeps state at 0 (unlocked) or
-// mutexLocked and spins on the fast path's compare-and-swap until it
-// succeeds: Lock returns exactly when it takes the mutex, as in Go; a
-// spinning model goroutine where Go's parks is a schedule with the same
-// results (the model has no fairness and no starvation mode, which only
-// order waiters). A goroutine that never gets the mutex spins forever where
-// Go's parks forever: spinning for parking is partial correctness, and Go's
-// deadlock detector (a global deadlock becomes the fatal throw "all
-// goroutines are asleep") is not modelled (docs/KNOWN_LIMITATIONS.md).
-func (m *Mutex) Lock() {
-	for !atomic.CompareAndSwapInt32(&m.state, 0, mutexLocked) {
+// REFERENCE: racyState is the value of a racy plain read of m.state: an
+// arbitrary int32 (gomodel.ChooseUint64, truncated), which includes every
+// value the Go memory model lets the read return (see the file's comment). In
+// Go (gomodel's body: 0) it is the current value, read atomically, so that the
+// overlay's tests run the real algorithm.
+func racyState(m *Mutex) int32 {
+	if gomodel.Choose() {
+		return int32(gomodel.ChooseUint64())
 	}
+	return atomic.LoadInt32(&m.state)
 }
 
-// MODEL: Go's TryLock returns false if state is locked or starving, or if its
-// compare-and-swap of state to locked loses to a concurrent change, else
-// true. The model's state has no starvation bit and no waiters, so where Go
-// fails on an unlocked mutex (starvation mode, or a waiter changing state),
-// the model fails by an arbitrary choice (gomodel.Choose); otherwise it is the
-// compare-and-swap of 0 to mutexLocked. It thus returns false in every case
-// Go does, and true only when it took the mutex, as in Go.
+// TryLock tries to lock m and reports whether it succeeded.
+//
+// See package [sync.Mutex] documentation.
 func (m *Mutex) TryLock() bool {
-	if gomodel.Choose() {
+	old := racyState(m) // REFERENCE: was old := m.state
+	if old&(mutexLocked|mutexStarving) != 0 {
 		return false
 	}
-	return atomic.CompareAndSwapInt32(&m.state, 0, mutexLocked)
+
+	// There may be a goroutine waiting for the mutex, but we are
+	// running now and can try to grab the mutex before that
+	// goroutine wakes up.
+	if !atomic.CompareAndSwapInt32(&m.state, old, old|mutexLocked) {
+		return false
+	}
+
+	if race.Enabled {
+		race.Acquire(unsafe.Pointer(m))
+	}
+	return true
 }
 
-// MODEL: Go's Unlock subtracts mutexLocked from state and, if waiters remain,
-// wakes one (unlockSlow, through runtime_Semrelease); on an unlocked mutex it
-// calls fatal("sync: unlock of unlocked mutex"). The model's state has no
-// waiters (a spinning Lock sees the 0), so Unlock is the compare-and-swap of
-// mutexLocked to 0, and fatal where it fails, that is where the mutex is not
-// locked.
-func (m *Mutex) Unlock() {
-	if !atomic.CompareAndSwapInt32(&m.state, mutexLocked, 0) {
-		fatal("sync: unlock of unlocked mutex")
+func (m *Mutex) lockSlow() {
+	var waitStartTime int64
+	starving := false
+	awoke := false
+	iter := 0
+	old := racyState(m) // REFERENCE: was old := m.state
+	for {
+		// Don't spin in starvation mode, ownership is handed off to waiters
+		// so we won't be able to acquire the mutex anyway.
+		if old&(mutexLocked|mutexStarving) == mutexLocked && runtime_canSpin(iter) {
+			// Active spinning makes sense.
+			// Try to set mutexWoken flag to inform Unlock
+			// to not wake other blocked goroutines.
+			if !awoke && old&mutexWoken == 0 && old>>mutexWaiterShift != 0 &&
+				atomic.CompareAndSwapInt32(&m.state, old, old|mutexWoken) {
+				awoke = true
+			}
+			runtime_doSpin()
+			iter++
+			old = racyState(m) // REFERENCE: was old = m.state
+			continue
+		}
+		new := old
+		// Don't try to acquire starving mutex, new arriving goroutines must queue.
+		if old&mutexStarving == 0 {
+			new |= mutexLocked
+		}
+		if old&(mutexLocked|mutexStarving) != 0 {
+			new += 1 << mutexWaiterShift
+		}
+		// The current goroutine switches mutex to starvation mode.
+		// But if the mutex is currently unlocked, don't do the switch.
+		// Unlock expects that starving mutex has waiters, which will not
+		// be true in this case.
+		if starving && old&mutexLocked != 0 {
+			new |= mutexStarving
+		}
+		if awoke {
+			// The goroutine has been woken from sleep,
+			// so we need to reset the flag in either case.
+			if new&mutexWoken == 0 {
+				throw("sync: inconsistent mutex state")
+			}
+			new &^= mutexWoken
+		}
+		if atomic.CompareAndSwapInt32(&m.state, old, new) {
+			if old&(mutexLocked|mutexStarving) == 0 {
+				break // locked the mutex with CAS
+			}
+			// If we were already waiting before, queue at the front of the queue.
+			queueLifo := waitStartTime != 0
+			if waitStartTime == 0 {
+				waitStartTime = runtime_nanotime()
+			}
+			runtime_SemacquireMutex(&m.sema, queueLifo, 2)
+			starving = starving || runtime_nanotime()-waitStartTime > starvationThresholdNs
+			old = atomic.LoadInt32(&m.state) // REFERENCE: was old = m.state (an atomic load: see the file's comment)
+			if old&mutexStarving != 0 {
+				// If this goroutine was woken and mutex is in starvation mode,
+				// ownership was handed off to us but mutex is in somewhat
+				// inconsistent state: mutexLocked is not set and we are still
+				// accounted as waiter. Fix that.
+				if old&(mutexLocked|mutexWoken) != 0 || old>>mutexWaiterShift == 0 {
+					throw("sync: inconsistent mutex state")
+				}
+				delta := int32(mutexLocked - 1<<mutexWaiterShift)
+				if !starving || old>>mutexWaiterShift == 1 {
+					// Exit starvation mode.
+					// Critical to do it here and consider wait time.
+					// Starvation mode is so inefficient, that two goroutines
+					// can go lock-step infinitely once they switch mutex
+					// to starvation mode.
+					delta -= mutexStarving
+				}
+				atomic.AddInt32(&m.state, delta)
+				break
+			}
+			awoke = true
+			iter = 0
+		} else {
+			old = racyState(m) // REFERENCE: was old = m.state
+		}
+	}
+
+	if race.Enabled {
+		race.Acquire(unsafe.Pointer(m))
 	}
 }
 
-// MODEL: Go's fatal (a runtime push linkname, no Go body) prints the message
-// and ends the program, and recover cannot catch it. The model has no
-// behaviour there (gomodel.Stuck): a verified program never calls it.
-func fatal(string) {
-	gomodel.Stuck()
+func (m *Mutex) unlockSlow(new int32) {
+	if (new+mutexLocked)&mutexLocked == 0 {
+		fatal("sync: unlock of unlocked mutex")
+	}
+	if new&mutexStarving == 0 {
+		old := new
+		for {
+			// If there are no waiters or a goroutine has already
+			// been woken or grabbed the lock, no need to wake anyone.
+			// In starvation mode ownership is directly handed off from unlocking
+			// goroutine to the next waiter. We are not part of this chain,
+			// since we did not observe mutexStarving when we unlocked the mutex above.
+			// So get off the way.
+			if old>>mutexWaiterShift == 0 || old&(mutexLocked|mutexWoken|mutexStarving) != 0 {
+				return
+			}
+			// Grab the right to wake someone.
+			new = (old - 1<<mutexWaiterShift) | mutexWoken
+			if atomic.CompareAndSwapInt32(&m.state, old, new) {
+				runtime_Semrelease(&m.sema, false, 2)
+				return
+			}
+			old = racyState(m) // REFERENCE: was old = m.state
+		}
+	} else {
+		// Starving mode: handoff mutex ownership to the next waiter, and yield
+		// our time slice so that the next waiter can start to run immediately.
+		// Note: mutexLocked is not set, the waiter will set it after wakeup.
+		// But mutex is still considered locked if mutexStarving is set,
+		// so new coming goroutines won't acquire it.
+		runtime_Semrelease(&m.sema, true, 2)
+	}
 }
