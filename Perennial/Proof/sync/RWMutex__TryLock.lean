@@ -39,7 +39,7 @@ theorem sync.rwmutex.RWMutex.TryLock.wp_proof
   iNamed His
   simp only [internal.race.Enabled, sync.rwmutexMaxReaders]
   wp_auto
-  wp_apply wp_Mutex_TryLock (RWW rw)
+  wp_apply wp_Mutex_TryLock γ.muGn (RWW rw)
     (ghostVar γ.protGn.wlockGn (1 : Qp).half (WlockState.NotLocked (W32 0))) $$ [$Hmu]
     with %locked Hl
   cases locked
@@ -102,7 +102,7 @@ theorem sync.rwmutex.RWMutex.TryLock.wp_proof
       imodintro
       clear hc
       wp_auto
-      wp_apply wp_Mutex_Unlock (RWW rw)
+      wp_apply wp_Mutex_Unlock γ.muGn (RWW rw)
         (ghostVar γ.protGn.wlockGn (1 : Qp).half (WlockState.NotLocked (W32 0)))
         $$ [$Hmu $Hmtx $Hwl]
       icases HΦ with ⟨-, HΦ⟩

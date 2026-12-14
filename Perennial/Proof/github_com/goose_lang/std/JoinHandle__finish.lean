@@ -37,6 +37,7 @@ theorem github_com.goose_lang.std.JoinHandle.finish.wp_proof
   unfold isJoinHandle
   iNamed Hhandle
   wp_auto
+  icases Hlock with ⟨%γm, #Hlock⟩
   wp_apply wp_Mutex_Lock $$ [$Hlock] as ⟨locked, Hinv⟩
   iNamed Hinv
   wp_auto

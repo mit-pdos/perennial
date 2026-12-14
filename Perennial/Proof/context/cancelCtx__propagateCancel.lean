@@ -169,6 +169,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
         ihave #Hp' := Hp
         iunfold isCancelCtxOf at Hp'
         icases Hp' with ⟨%Ap, %Rp, #Hmup, #Hinvp, -⟩
+        icases Hmup with ⟨%γm, #Hmup⟩
         wp_apply wp_Lock $$ [$Hmup] as ⟨Hlocked, Hlk⟩
         iunfold cancelCtxLockInv at Hlk
         icases Hlk with ⟨%children, %cause, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩
@@ -361,6 +362,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
         iunfold isCancelCtxOf at Hp'
         icases Hp' with ⟨%Ap, %Rp, #Hmup, #Hinvp, -⟩
         wp_auto
+        icases Hmup with ⟨%γm, #Hmup⟩
         wp_apply wp_Lock $$ [$Hmup] as ⟨Hlocked, Hlk⟩
         iunfold cancelCtxLockInv at Hlk
         icases Hlk with ⟨%children, %cause, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩

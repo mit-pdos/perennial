@@ -166,6 +166,31 @@ for f in ["row4_export_test.go", "row4_ext_test.go"]:
 json.dump({"Replace": m}, open(out + "/ov-row4.json", "w"))
 PY
 go test -vet=off -timeout 120s -overlay "$OUT/ov-row4.json" -tags purego,goose -run '^TestRow4ArbitraryBreaksExclusion$' -v internal/sync
+# internal/sync's reference implementation under contention, with the models of runtime_canSpin and
+# runtime_nanotime driven at random within what they allow, so that it spins and reaches starvation
+# mode (goose/model/overlaytests/testdata/driven)
+python3 - "$(go env GOROOT)/src" "$OUT/ov/overlay.json" "$OUT" "$ROOT/goose/model/overlaytests/testdata/driven" <<'PY'
+import json, sys
+src, ov, out, tests = sys.argv[1:]
+m = json.load(open(ov))["Replace"]
+k = src + "/internal/sync/runtime.go"
+code = open(m[k]).read()
+subs = [("func runtime_canSpin(i int) bool {\n\treturn gomodel.Choose()\n}",
+         "func runtime_canSpin(i int) bool {\n\treturn drivenCanSpin(i)\n}"),
+        ("func runtime_nanotime() int64 {\n\treturn int64(gomodel.ChooseUint64())\n}",
+         "func runtime_nanotime() int64 {\n\treturn drivenNanotime()\n}"),
+        ("func runtime_Semrelease(s *uint32, handoff bool, skipframes int) {\n",
+         "func runtime_Semrelease(s *uint32, handoff bool, skipframes int) {\n\tif handoff {\n\t\tdrivenHandoffs.Add(1)\n\t}\n")]
+for a, b in subs:
+    assert code.count(a) == 1, (k, a)
+    code = code.replace(a, b)
+open(out + "/runtime_driven.go", "w").write(code)
+m[k] = out + "/runtime_driven.go"
+for f in ["driven_export_test.go", "driven_ext_test.go"]:
+    m[src + "/internal/sync/zz_" + f] = tests + "/" + f
+json.dump({"Replace": m}, open(out + "/ov-driven.json", "w"))
+PY
+go test -vet=off -timeout 300s -overlay "$OUT/ov-driven.json" -tags purego,goose -run '^TestMutexContentionDriven$' -v internal/sync
 run time -skip '^(TestAfterStop|TestTimerStopStress|TestChan|TestTicker|TestReset|TestTimerModifiedEarlier|TestAdjustTimers|TestTimerGC)$'
 run math -skip '^(TestExp|TestLog|TestLog10|TestLog2|TestPow|TestCosh|TestSinh|TestTanh|TestAcosh|TestAsinh|TestGamma|TestLgamma|TestErfinv|TestErfcinv|TestY0|TestY1|TestYn|ExampleExp|ExampleLog|ExampleLog10|ExampleCosh)$'
 # the differential tests, without the overlay: the real assembly against the models' bodies

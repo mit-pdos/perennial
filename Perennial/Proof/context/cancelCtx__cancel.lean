@@ -51,6 +51,7 @@ theorem context.cancelCtx.cancel.wp_proof
   wp_auto
   cases cause <;> wp_auto
   all_goals
+    icases Hmu with ⟨%γm, #Hmu⟩
     wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, Hlk⟩
     unfold cancelCtxLockInv
     icases Hlk with ⟨%children, %cause0, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩

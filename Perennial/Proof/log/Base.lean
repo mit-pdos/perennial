@@ -37,8 +37,8 @@ instance get_isPkgInit_wf_inst : GetIsPkgInitWf (IProp GF) pkg_id.log :=
 (`SetOutput` and `Writer` take it), and the atomics `prefix`, `flag` and `isDiscard` are owned
 outright. What the logger's fields hold is not tracked: no translated code reads them. -/
 def ownLogger (l : Loc) : IProp GF :=
-  iprop(sync.isMutex (GF := GF) (structFieldRef Logger go!"outMu" l)
-      (∃ w : GoInterface, typedPointsto (GF := GF) (structFieldRef Logger go!"out" l) w (DFrac.own 1)) ∗
+  iprop((∃ γm, sync.isMutex (GF := GF) γm (structFieldRef Logger go!"outMu" l)
+      (∃ w : GoInterface, typedPointsto (GF := GF) (structFieldRef Logger go!"out" l) w (DFrac.own 1))) ∗
     (∃ p : Loc, sync.atomic.ownPointer (T' := GoString) (structFieldRef Logger go!"prefix" l)
       (DFrac.own 1) p) ∗
     (∃ f : w32, sync.atomic.ownInt32 (structFieldRef Logger go!"flag" l) (DFrac.own 1) f) ∗

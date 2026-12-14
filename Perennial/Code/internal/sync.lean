@@ -160,7 +160,7 @@ noncomputable def Mutex.Lock.impl [GooseExts] [GoGlobalContext] : val :=
 
     See package [sync.Mutex] documentation.
 
-    go: mutex.go:88:17 -/
+    go: mutex.go:99:17 -/
 noncomputable def Mutex.TryLock.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam BAnon
@@ -211,7 +211,7 @@ noncomputable def Mutex.TryLock.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "old") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
-/-- go: mutex.go:107:17 -/
+/-- go: mutex.go:118:17 -/
 noncomputable def Mutex.lockSlow.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam BAnon
@@ -426,7 +426,7 @@ noncomputable def Mutex.Unlock.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (Val #()))))
 
-/-- go: mutex.go:196:17 -/
+/-- go: mutex.go:207:17 -/
 noncomputable def Mutex.unlockSlow.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam "new"
@@ -651,7 +651,7 @@ noncomputable def fatal.impl [GooseExts] [GoGlobalContext] : val :=
     Go (gomodel's body: 0) it is the current value, read atomically, so that the
     overlay's tests run the real algorithm.
 
-    go: mutex.go:78:6 -/
+    go: mutex.go:89:6 -/
 noncomputable def racyState.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int32))) (App (Val (GoInstruction (GoZeroVal go.int32))) (Val #())))

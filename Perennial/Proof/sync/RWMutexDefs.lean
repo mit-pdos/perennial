@@ -65,6 +65,8 @@ structure RWMutexNames where
   protGn : RWMutexProtocolNames
   readerSemGn : GName
   writerSemGn : GName
+  /-- the ghost names of the writers' `Mutex` `w` -/
+  muGn : internal.sync.LockNames
 
 section protocol
 variable {GF : BundledGFunctors} [AllG GF]
@@ -666,7 +668,7 @@ abbrev RWReaderWait (rw : Loc) : Loc := structFieldRef RWMutex go!"readerWait" r
 
 abbrev rwLockedPart (rw : Loc) (γ : RWMutexNames) (state : rwmutex) : IProp GF :=
   match state with
-  | .Locked => iprop(ownMutex (RWW (GF := GF) rw) ∗
+  | .Locked => iprop(ownMutex γ.muGn (RWW (GF := GF) rw) ∗
       ghostVar γ.protGn.wlockGn (1 : Qp).half WlockState.IsLocked)
   | _ => iprop(True)
 
@@ -688,7 +690,7 @@ instance rwInv_timeless (rw : Loc) (γ : RWMutexNames) : Timeless (rwInv (GF := 
   unfold rwInv named; infer_instance
 
 def isRWMutexDef (rw : Loc) (γ : RWMutexNames) (N : Namespace) : IProp GF :=
-  iprop("#Hmu" ∷ isMutex (RWW (GF := GF) rw)
+  iprop("#Hmu" ∷ isMutex γ.muGn (RWW (GF := GF) rw)
       (ghostVar γ.protGn.wlockGn (1 : Qp).half (WlockState.NotLocked (W32 0))) ∗
     "#His_readerSem" ∷ isSema (RWReaderSem (GF := GF) rw) γ.readerSemGn (N.@"sema") ∗
     "#His_writerSem" ∷ isSema (RWWriterSem (GF := GF) rw) γ.writerSemGn (N.@"sema") ∗
@@ -740,10 +742,10 @@ theorem init_RWMutex {E : CoPset} (N : Namespace) (rw : Loc) :
   imod ghostVar_alloc () with ⟨%γwt, Hwt⟩
   imod init_sema (E := E) (N.@"sema") (RWReaderSem rw) (W32 0) $$ readerSem with ⟨%γrs, #Hrs, Hrs_own⟩
   imod init_sema (E := E) (N.@"sema") (RWWriterSem rw) (W32 0) $$ writerSem with ⟨%γws, #Hws, Hws_own⟩
-  let γ : RWMutexNames := ⟨⟨γread_wait, γrlock, γwl, γwt, γst⟩, γrs, γws⟩
   imod init_Mutex (ghostVar γwl (1 : Qp).half (WlockState.NotLocked (W32 0))) E (RWW rw)
-    $$ w [Hwl] with #Hmu
+    $$ w [Hwl] with ⟨%γmu, #Hmu⟩
   · inext; iexact Hwl
+  let γ : RWMutexNames := ⟨⟨γread_wait, γrlock, γwl, γwt, γst⟩, γrs, γws, γmu⟩
   imod ownToks_0 (GF := GF) γrlock with H0
   ihave Hprot : ownRWMutexInvariant (GF := GF) γ.protGn (W32 0) (W32 0) (W32 0) (W32 0)
       (rwmutex.RLocked 0) $$ [Hread_wait Hwl_inv Hrlock H0 Hwt]

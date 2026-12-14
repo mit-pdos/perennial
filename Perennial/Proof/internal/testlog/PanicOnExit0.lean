@@ -33,6 +33,7 @@ theorem internal.testlog.PanicOnExit0.wp_proof
   icases Hi with ⟨#Hmu, -⟩
   wp_auto
   wp_apply wp_with_defer as %defer Hdefer
+  icases Hmu with ⟨%γm, #Hmu⟩
   wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, Hval⟩
   wp_apply wp_Unlock $$ [$Hmu $Hlocked $Hval]
   iapply HΦ

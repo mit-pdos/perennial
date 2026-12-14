@@ -142,6 +142,7 @@ theorem context.WithDeadlineCause.wp_proof
       · ihave #Hc2 := Hc
         iunfold isCancelCtxOfR at Hc2
         icases Hc2 with ⟨#Hmu, -, -⟩
+        icases Hmu with ⟨%γm, #Hmu⟩
         wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, Hlk⟩
         iunfold cancelCtxLockInv at Hlk
         icases Hlk with ⟨%children, %cause0, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩
@@ -241,6 +242,7 @@ theorem context.WithDeadlineCause.wp_proof
     · ihave #Hc2 := Hc
       iunfold isCancelCtxOfR at Hc2
       icases Hc2 with ⟨#Hmu, -, -⟩
+      icases Hmu with ⟨%γm, #Hmu⟩
       wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, Hlk⟩
       iunfold cancelCtxLockInv at Hlk
       icases Hlk with ⟨%children, %cause0, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩

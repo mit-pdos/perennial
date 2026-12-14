@@ -48,13 +48,13 @@ abbrev muInv : IProp GF :=
     "#Hsessionc_is" ∷ isChan ch γch Unit)
 
 abbrev isInv : IProp GF :=
-  iprop("#Hmu" ∷ sync.isMutex (globalAddr mu) muInv)
+  iprop("#Hmu" ∷ (∃ γm, sync.isMutex γm (globalAddr mu) muInv))
 
 instance isPkgInit_inst : IsPkgInit (IProp GF) pkg := define_is_pkg_init isInv
 instance get_isPkgInit_wf_inst : GetIsPkgInitWf (IProp GF) pkg := build_get_is_pkg_init_wf
 
 theorem isInv_access :
-    isPkgInit (PROP := IProp GF) pkg ⊢ sync.isMutex (globalAddr mu) muInv := by
+    isPkgInit (PROP := IProp GF) pkg ⊢ ∃ γm, sync.isMutex γm (globalAddr mu) muInv := by
   with_unfolding_all exact isPkgInit_access (PROP := IProp GF) pkg
 
 theorem pointsto_halves {V : Type} [TypedPointsto (GF := GF) V] (l : Loc) (v : V) :

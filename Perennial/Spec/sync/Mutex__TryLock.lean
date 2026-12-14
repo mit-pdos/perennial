@@ -23,10 +23,10 @@ variable [sem : go.Semantics]
 variable [package_sem : sync.Assumptions]
 
 abbrev sync.Mutex.TryLock.spec : Prop :=
-  ∀ (m : Loc) (R : IProp GF),
-    {{ isPkgInit (PROP := IProp GF) pkg_id.sync ∗ isMutex m R }}
+  ∀ (γ : internal.sync.LockNames) (m : Loc) (R : IProp GF),
+    {{ isPkgInit (PROP := IProp GF) pkg_id.sync ∗ isMutex γ m R }}
       (App (Val (m @!! go.GoType.PointerType Mutex.ty @!! go!"TryLock")) (Val #()))
-    {{ (locked : Bool), RET #locked; if locked then ownMutex m ∗ R else True }}
+    {{ (locked : Bool), RET #locked; if locked then ownMutex γ m ∗ R else True }}
 
 end spec
 

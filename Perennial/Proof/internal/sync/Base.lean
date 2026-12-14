@@ -397,6 +397,56 @@ theorem init_lock (R : IProp GF) (E : CoPset) (m : Loc) :
   rw [isLock_unseal]; unfold isLockDef
   iframe # ∗
 
+theorem lockWf_locked : lockWf (W32 1) (W32 0) false := by
+  unfold lockWf bL bW bS lo; decide
+
+/-- A locked `Mutex` (`state` at `mutexLocked`, no waiter) its owner holds whole becomes a lock
+with any invariant `R`, held: `R` is first due at the `Unlock`. -/
+theorem init_lock_locked (R : IProp GF) (E : CoPset) (m : Loc) :
+    ⊢ typedPointsto (GF := GF) (structFieldRef internal.sync.Mutex go!"state" m) (W32 1)
+        (DFrac.own 1) -∗
+      typedPointsto (GF := GF) (structFieldRef internal.sync.Mutex go!"sema" m) (W32 0)
+        (DFrac.own 1) ={E}=∗
+      ∃ γ, isLock γ m R ∗ ownLock γ m := by
+  iintro Hs Hsema
+  imod ghostVar_alloc () with ⟨%γlk, Hlk⟩
+  imod ghostVar_alloc () with ⟨%γwk, Hwk⟩
+  imod ghostVar_alloc false with ⟨%γtr, Htr⟩
+  imod ghostVar_alloc (W32 0) with ⟨%γs, Hc⟩
+  icases (ghostVar_split_half (GF := GF) γtr 1 false).1 $$ Htr with ⟨Htr1, Htr2⟩
+  icases (ghostVar_split_half (GF := GF) γs 1 (W32 0)).1 $$ Hc with ⟨Hc1, Hc2⟩
+  imod inv_alloc semaN E (semaInv (structFieldRef internal.sync.Mutex go!"sema" m) γs)
+    $$ [Hsema Hc1] with #Hsinv
+  · inext; iexists (W32 0); iframe
+  imod inv_alloc muN E (lockInv ⟨γlk, γwk, γtr, γs⟩
+    (structFieldRef internal.sync.Mutex go!"state" m) R) $$ [Hs Hc2 Htr1 Htr2 Hwk] with #Hinv
+  · inext
+    iexists (W32 1), (W32 0), false
+    have hW : bW (W32 1) = false := by decide
+    have hL : bL (W32 1) = true := by decide
+    have hS : bS (W32 1) = false := by decide
+    have h01 : ¬ ((W32 0 : w32) = W32 1) := by decide
+    unfold lockGhost
+    simp only [hW, hL, hS, h01, Bool.false_eq_true, ↓reduceIte, _root_.false_and]
+    isplitl [Hs]
+    · iexact Hs
+    isplitl [Hc2]
+    · iexact Hc2
+    isplitl [Htr1]
+    · iexact Htr1
+    isplitr
+    · ipureintro; exact lockWf_locked
+    isplitl [Hwk]
+    · iexact Hwk
+    isplitr
+    · itrivial
+    unfold named
+    iframe
+  imodintro
+  iexists ⟨γlk, γwk, γtr, γs⟩
+  rw [isLock_unseal, ownLock_unseal]; unfold isLockDef ownLockDef
+  iframe # ∗
+
 end lock
 
 end Perennial

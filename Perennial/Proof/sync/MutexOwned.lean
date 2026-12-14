@@ -1,14 +1,15 @@
 /-
 **A `sync.Mutex` no other thread can reach.** `sync.Mutex` is `struct { _ noCopy; mu
-internal/sync.Mutex }`, its methods calling `mu`'s, and `internal/sync.Mutex` (`struct { state int32;
-sema uint32 }`) is a Go model: a spin lock on `state` (`0` unlocked, `1` locked) over `sync/atomic`'s
-compare-and-swap. While the caller owns the whole mutex, `Lock` takes it at once
+internal/sync.Mutex }`, its methods calling `mu`'s, and `internal/sync.Mutex` is `struct { state int32;
+sema uint32 }`, whose `Lock` starts with a compare-and-swap of `state` from `0` to `mutexLocked` and
+whose `Unlock` starts with an atomic add of `-mutexLocked` (Go's code). While the caller owns the whole
+mutex, `Lock` takes it at once
 (`sync.wp_Mutex_Lock_owned`, from the zero `Mutex` to `sync.lockedMutex`) and `Unlock` gives the zero
 `Mutex` back (`sync.wp_Mutex_Unlock_owned`); a locked owned mutex becomes a shared lock, held, with any
 invariant (`sync.init_Mutex_locked`, the locked counterpart of `sync.init_Mutex`). For a mutex that is
 locked before it is shared (a constructor that calls its own locking methods, a restore that rebuilds
-an object before publishing it). The `state` cell's compare-and-swap is stepped through `sync/atomic`'s
-model, so no package need be initialized.
+an object before publishing it). The `state` cell's compare-and-swap and add are stepped through
+`sync/atomic`'s model, so no package need be initialized.
 -/
 module
 
@@ -41,8 +42,8 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : sync.Assumptions]
 
-/-- `Lock` on a `Mutex` whose `state` cell the caller owns and is unlocked (`0`): the model's
-compare-and-swap succeeds (as goose's `testMutexLiteral` proof). -/
+/-- `Lock` on a `Mutex` whose `state` cell the caller owns and is unlocked (`0`): the fast path's
+compare-and-swap succeeds. -/
 theorem sync.wp_Mutex_Lock_state (m : Loc) (v : w32) :
     {{ ⌜v = W32 0⌝ ∗ typedPointsto (GF := GF)
         (structFieldRef internal.sync.Mutex go!"state" (structFieldRef sync.Mutex go!"mu" m)) v
@@ -56,9 +57,8 @@ theorem sync.wp_Mutex_Lock_state (m : Loc) (v : w32) :
   wp_auto
   wp_method_call
   unfold internal.sync.Mutex.Lock.impl
-  simp only [internal.sync.mutexLocked]
+  simp only [internal.sync.mutexLocked, internal.race.Enabled]
   wp_auto
-  wp_for
   wp_func_call
   unfold sync.atomic.CompareAndSwapInt32.impl
   wp_pures
@@ -66,12 +66,10 @@ theorem sync.wp_Mutex_Lock_state (m : Loc) (v : w32) :
   wp_apply_core wp_cmpxchg_bytes_suc_typed _ (W32 0) (W32 0) (W32 1) _ _ rfl $$ Hs
   iintro Hs
   wp_auto
-  cleanup_bool_decide
-  wp_auto
   iapply HΦ $$ Hs
 
-/-- `Unlock` on a `Mutex` whose `state` cell the caller owns and is locked (`1`) (as goose's
-`testMutexLiteral` proof). -/
+/-- `Unlock` on a `Mutex` whose `state` cell the caller owns and is locked (`1`): the fast path's
+add leaves `0`, so no waiter is woken. -/
 theorem sync.wp_Mutex_Unlock_state (m : Loc) :
     {{ typedPointsto (GF := GF)
         (structFieldRef internal.sync.Mutex go!"state" (structFieldRef sync.Mutex go!"mu" m)) (W32 1)
@@ -84,14 +82,14 @@ theorem sync.wp_Mutex_Unlock_state (m : Loc) :
   wp_auto
   wp_method_call
   unfold internal.sync.Mutex.Unlock.impl
-  simp only [internal.sync.mutexLocked]
+  simp only [internal.sync.mutexLocked, internal.race.Enabled]
   wp_auto
   wp_func_call
-  unfold sync.atomic.CompareAndSwapInt32.impl
+  unfold sync.atomic.AddInt32.impl
   wp_pures
-  wp_bind (CmpXchgBytes _ _ _)
-  wp_apply_core wp_cmpxchg_bytes_suc_typed _ (W32 1) (W32 1) (W32 0) _ _ rfl $$ Hs
+  wp_apply_core wp_add_bytes_typed _ _ _ (W32 1) (W32 (-1)) $$ Hs
   iintro Hs
+  rw [show (W32 1 : w32) + W32 (-1) = W32 0 by decide] at *
   wp_auto
   iapply HΦ $$ Hs
 
@@ -146,26 +144,14 @@ theorem sync.wp_Mutex_Unlock_owned (m : Loc) :
 first due at the `Unlock`. -/
 theorem sync.init_Mutex_locked (R : IProp GF) (E : CoPset) (m : Loc) :
     ⊢ typedPointsto (GF := GF) m sync.lockedMutex (DFrac.own 1) ={E}=∗
-      sync.isMutex m R ∗ sync.ownMutex m := by
+      ∃ γ, sync.isMutex γ m R ∗ sync.ownMutex γ m := by
   iintro Hm
   iStructNamed Hm
   iStructNamed mu
   simp only [sync.lockedMutex]
   simp only [sync.isMutex_unseal, sync.isMutexDef, sync.ownMutex_unseal, sync.ownMutexDef]
-  rw [isLock_unseal, ownLock_unseal]; unfold isLockDef ownLockDef
-  icases (typedPointsto_quarter_three_quarter _ (W32 1)).1 $$ state with ⟨Hl1, Hl2⟩
-  imod inv_alloc nroot E
-    (lockInv (structFieldRef internal.sync.Mutex go!"state" (structFieldRef sync.Mutex go!"mu" m)) R)
-    $$ [Hl1] with #Hinv
-  · inext
-    unfold lockInv
-    iexists (W32 1)
-    iframe
-    simp only [show (W32 1 : w32) ≠ W32 0 by decide, ↓reduceIte]
-    itrivial
-  imodintro
-  try simp only [named]
-  iframe Hinv Hl2
+  rw [show (zero_val sync.Mutex).mu'.sema' = W32 0 from rfl]
+  iapply init_lock_locked R E (structFieldRef sync.Mutex go!"mu" m) $$ state sema
 
 end proof
 

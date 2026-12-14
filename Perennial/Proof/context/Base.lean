@@ -507,8 +507,8 @@ resource `R` (`cancelCtxLockInv`) and allowed errors `A` (`cancelCtxInv`); it ca
 `isClosedchanInit` (`"#Hcci"`), which its methods need. -/
 def isCancelCtxOfRA (c : Loc) (γ : ContextNames) (P R : IProp GF) (A : GoInterface → Prop) :
     IProp GF :=
-  iprop("#Hmu" ∷ sync.isMutex (structFieldRef context.cancelCtx go!"mu" c)
-      (cancelCtxLockInv c γ P R) ∗
+  iprop("#Hmu" ∷ (∃ γm, sync.isMutex γm (structFieldRef context.cancelCtx go!"mu" c)
+      (cancelCtxLockInv c γ P R)) ∗
     "#Hinv" ∷ inv cancelCtxN (cancelCtxInv c γ P A) ∗
     "#Hcci" ∷ isClosedchanInit)
 
@@ -519,8 +519,8 @@ instance isCancelCtxOfRA_pers (c : Loc) (γ : ContextNames) (P R : IProp GF)
 /-- `isCancelCtxOfRA` for a `*cancelCtx` that may be cancelled with any context error (`A` is
 `fun _ => True`): a `*timerCtx`'s embedded `cancelCtx` (`R` is its `timer`, `timerR`). -/
 def isCancelCtxOfR (c : Loc) (γ : ContextNames) (P R : IProp GF) : IProp GF :=
-  iprop("#Hmu" ∷ sync.isMutex (structFieldRef context.cancelCtx go!"mu" c)
-      (cancelCtxLockInv c γ P R) ∗
+  iprop("#Hmu" ∷ (∃ γm, sync.isMutex γm (structFieldRef context.cancelCtx go!"mu" c)
+      (cancelCtxLockInv c γ P R)) ∗
     "#Hinv" ∷ inv cancelCtxN (cancelCtxInv c γ P (fun _ => True)) ∗
     "#Hcci" ∷ isClosedchanInit)
 
@@ -535,8 +535,8 @@ allows. -/
 def isCancelCtxOfA (c : Loc) (γ : ContextNames) (P : IProp GF) (A : GoInterface → Prop) :
     IProp GF :=
   iprop(∃ R : IProp GF,
-    "#Hmu" ∷ sync.isMutex (structFieldRef context.cancelCtx go!"mu" c)
-      (cancelCtxLockInv c γ P R) ∗
+    "#Hmu" ∷ (∃ γm, sync.isMutex γm (structFieldRef context.cancelCtx go!"mu" c)
+      (cancelCtxLockInv c γ P R)) ∗
     "#Hinv" ∷ inv cancelCtxN (cancelCtxInv c γ P A) ∗
     "#Hcci" ∷ isClosedchanInit)
 
@@ -550,8 +550,8 @@ need, and what a context's `Value(&cancelCtxKey)` and `parentCancelCtx` find. It
 call `c.cancel`: the cancellations of `c` get theirs (`isCancelCtxOfA`) when `c` is made. -/
 def isCancelCtxOf (c : Loc) (γ : ContextNames) (P : IProp GF) : IProp GF :=
   iprop(∃ (A : GoInterface → Prop) (R : IProp GF),
-    "#Hmu" ∷ sync.isMutex (structFieldRef context.cancelCtx go!"mu" c)
-      (cancelCtxLockInv c γ P R) ∗
+    "#Hmu" ∷ (∃ γm, sync.isMutex γm (structFieldRef context.cancelCtx go!"mu" c)
+      (cancelCtxLockInv c γ P R)) ∗
     "#Hinv" ∷ inv cancelCtxN (cancelCtxInv c γ P A) ∗
     "#Hcci" ∷ isClosedchanInit)
 

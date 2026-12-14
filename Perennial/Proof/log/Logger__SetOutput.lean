@@ -40,6 +40,7 @@ theorem log.Logger.SetOutput.wp_proof
   unfold log.ownLogger
   icases Hl with ⟨#Hmu, Hp, Hf, ⟨%b, Hd⟩⟩
   wp_apply wp_with_defer as %defer Hdefer
+  icases Hmu with ⟨%γm, #Hmu⟩
   wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, ⟨%w0, Hout⟩⟩
   -- `w == io.Discard` (no panic: `discard` is comparable)
   rcases w with ii | _

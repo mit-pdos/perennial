@@ -6,55 +6,66 @@
 // unlockSlow). The runtime hooks are in runtime.go.
 //
 // The three functions here are go1.26.11's, verbatim, except their plain
-// (non-atomic) reads of m.state, each marked REFERENCE: below. Those reads
-// race with other goroutines' atomic compare-and-swaps and adds on m.state
-// (Lock's and lockSlow's CompareAndSwapInt32, Unlock's and lockSlow's
-// AddInt32, unlockSlow's CompareAndSwapInt32: every write to m.state is one of
-// these, besides the plain stores that make or copy a Mutex before it is
-// shared). The sequentially consistent
-// semantics does not model a racy read, so each one is replaced:
+// (non-atomic) reads of m.state, each marked REFERENCE: below. Every write to
+// m.state is atomic: Lock's and TryLock's CompareAndSwapInt32, lockSlow's
+// CompareAndSwapInt32 (spinning, and registering or acquiring) and
+// AddInt32 (the starvation handoff), Unlock's AddInt32 and unlockSlow's
+// CompareAndSwapInt32 (besides the plain stores that make or copy a Mutex
+// before it is shared). So the plain reads race with those writes, and the
+// sequentially consistent semantics does not model a racy read. mutex.go has
+// seven plain reads of m.state:
 //
-//   - Five of them (TryLock's, lockSlow's first, after spinning and after a
-//     failed compare-and-swap, and unlockSlow's after a failed
-//     compare-and-swap) by an arbitrary int32, racyState. The Go memory model
-//     (https://go.dev/ref/mem, "Implementation Restrictions for Programs
-//     Containing Data Races") lets a racy read of a word-sized location return
-//     the value of some write to it (no out-of-thin-air values, no tearing);
-//     an arbitrary value includes every such value. So each of Go's runs of
-//     these reads is a run of the reference implementation: it has at least
-//     Go's behaviours. What the code does with the value is safe whatever it
-//     is: a compare-and-swap against it fails unless it is current; TryLock
-//     returns false; unlockSlow returns without waking a waiter (a lost
-//     wakeup: liveness only, which partial correctness does not claim); and
-//     lockSlow's throw("sync: inconsistent mutex state"), which a value
-//     without mutexWoken reaches when the goroutine set it, ends the process
-//     (throw's model, runtime.go), as Go's throw does.
+//	row  where                                    here
+//	1    TryLock: old := m.state                  racyState(m)
+//	2    lockSlow, on entry: old := m.state       racyState(m)
+//	3    lockSlow, after runtime_doSpin           racyState(m)
+//	4    lockSlow, after runtime_SemacquireMutex  atomic.LoadInt32(&m.state)
+//	5    lockSlow, after a failed CAS             racyState(m)
+//	6    unlockSlow, after a failed CAS           racyState(m)
+//	7    Unlock: _ = m.state under race.Enabled   unchanged (race.Enabled is
+//	                                              the constant false: dead)
 //
-//   - One (lockSlow's read after runtime_SemacquireMutex) by an atomic load,
-//     atomic.LoadInt32. An arbitrary value is too weak here: the code takes
-//     the starvation handoff (an AddInt32 and return, without a
-//     compare-and-swap) if the value has mutexStarving, so a spurious
-//     mutexStarving lets two goroutines hold the mutex
-//     (goose/model/overlaytests/mutex_test.go,
-//     TestNondetRow4BreaksExclusion). The real read returns what an atomic
-//     load does, on the claimed target only, linux/amd64 (x86-64), the
-//     platform of the model (goose's gcSizes): every write to m.state is a
-//     LOCK-prefixed instruction (LOCK CMPXCHGL, LOCK XADDL: sync/atomic's
-//     CompareAndSwapInt32 and AddInt32 on amd64, internal/runtime/atomic's
-//     Cas and Xadd), which is atomic and totally ordered with every memory
-//     access (Intel SDM vol. 3A, "Memory Ordering in P6 and More Recent
-//     Processor Families": loads are not reordered with locked instructions,
-//     and "Locked Instructions Have a Total Order"), so
-//     an aligned 4-byte MOVL load of state returns the value of the latest
-//     such write in memory order, exactly what sync/atomic.LoadInt32 (a plain
-//     MOVL on amd64) returns. And gc does not move or reuse the load across
-//     the runtime_SemacquireMutex call before it (a call to another package's
-//     function, which may write any memory: gc never caches a heap load
-//     across such a call), nor across sync/atomic operations, which gc
-//     compiles as memory-clobbering intrinsics (cmd/compile's ssagen
-//     intrinsics.go, the atomic ops thread the memory state). Not claimed for
-//     other architectures (arm64, ppc64, ...), where a plain load may return
-//     an older value than an atomic load.
+// Rows 1, 2, 3, 5 and 6 are an arbitrary int32 (racyState). The Go memory
+// model (https://go.dev/ref/mem, "Implementation Restrictions for Programs
+// Containing Data Races") lets a racy read of a word-sized location return the
+// value of some write to it (no out-of-thin-air values, no tearing); an
+// arbitrary value includes every such value, so each of Go's runs of these
+// reads is a run of the reference implementation: it has at least Go's
+// behaviours. What the code does with the value is safe whatever it is: a
+// compare-and-swap against it fails unless it is current; TryLock returns
+// false; unlockSlow returns without waking a waiter (a lost wakeup: liveness
+// only, which partial correctness does not claim); and lockSlow's
+// throw("sync: inconsistent mutex state"), which a value without mutexWoken
+// reaches when the goroutine set it, ends the process (throw's model,
+// runtime.go), as Go's throw does.
+//
+// Row 4 is an atomic load. An arbitrary value is too weak there: the code
+// takes the starvation handoff (an AddInt32 and return, without a
+// compare-and-swap) if the value has mutexStarving, so a spurious
+// mutexStarving lets two goroutines hold the mutex
+// (goose/model/overlaytests/testdata/row4, TestRow4ArbitraryBreaksExclusion,
+// run by etc/model-tests.sh). Go's correctness rests on the read seeing the
+// unlocker's writes, which happen before it through the semaphore. The claim
+// for row 4 is that the real read returns what an atomic load does, on the
+// claimed target only, linux/amd64 (x86-64), the platform of the model
+// (goose's gcSizes):
+//   - every write to m.state is a LOCK-prefixed instruction (LOCK CMPXCHGL,
+//     LOCK XADDL: sync/atomic's CompareAndSwapInt32 and AddInt32 on amd64,
+//     internal/runtime/atomic's Cas and Xadd), atomic and totally ordered with
+//     every memory access (Intel SDM vol. 3A, "Memory Ordering in P6 and More
+//     Recent Processor Families": loads are not reordered with locked
+//     instructions, and "Locked Instructions Have a Total Order"), so an
+//     aligned 4-byte MOVL load of m.state returns the value of the latest such
+//     write in memory order, exactly what sync/atomic.LoadInt32 (a plain MOVL
+//     on amd64) returns;
+//   - gc does not move or reuse the load across the runtime_SemacquireMutex
+//     call before it (a call to another package's function, which may write
+//     any memory: gc never caches a heap load across such a call), nor across
+//     sync/atomic operations, which gc compiles as memory-clobbering
+//     intrinsics (cmd/compile's ssagen intrinsics.go: the atomic ops thread the
+//     memory state).
+// It is not claimed for other architectures (arm64, ppc64, ...), where a plain
+// load may return an older value than an atomic load.
 //
 // The claim: on linux/amd64, every run of Go's mutex.go is a run of this
 // reference implementation, so a property proved of every run of the

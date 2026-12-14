@@ -58,6 +58,7 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_sessi
   iclear Hsessionc_is
   wp_for HH
   wp_apply wp_waitForSessionExpiration
+  icases Hmu with ⟨%γm, #Hmu⟩
   wp_apply wp_Mutex_Lock $$ [$Hmu] as ⟨Hlocked, Hown⟩
   icases Hown with ⟨%ch', %γch', sessionc_inv, #Hsessionc_inv, #Hsessionc_is_inv⟩
   icombine sessionc sessionc_inv gives %Heq
