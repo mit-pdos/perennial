@@ -319,6 +319,22 @@ theorem step_release_handoff (γ : LockNames) (R : IProp GF) (v c : w32) (tr : B
   ipureintro
   refine ⟨Or.inr rfl, ?_, ?_, ?_, ?_, ?_⟩ <;> simp_all
 
+/-- `Unlock`'s `AddInt32` of `-mutexLocked`. -/
+theorem step_unlock_add (γ : LockNames) (R : IProp GF) (v c : w32) (tr : Bool) :
+    ⊢ lockGhost γ R v c tr -∗ iprop(tok γ.lk ∗ R) ==∗
+      ∃ tr', lockGhost γ R (v + W32 (-1)) c tr' ∗
+        iprop(⌜bL (v + W32 (-1)) = false⌝ ∗
+          (if bS (v + W32 (-1)) then ownHandoff γ R else iprop(True))) := by
+  iintro Hg ⟨Hlk, HR⟩
+  imod step_unlock γ R v (v + W32 (-1)) c tr (lo_addm1 v) $$ Hg Hlk HR with ⟨%Hf, Hg, Hh⟩
+  obtain ⟨_, hL', hS'⟩ := Hf
+  rw [hS']
+  imodintro
+  iexists (bS v)
+  iframe
+  ipureintro
+  exact hL'
+
 end steps
 
 end internal.sync
