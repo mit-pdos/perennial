@@ -32,7 +32,7 @@ theorem time.Duration.String.wp_proof
   rw [method_unfold]
   wp_auto
   wp_apply wp_format d arr_ptr _ (by decide) $$ Hb as %w ⟨%Hw, %ys, Hb, %hys⟩
-  rw [if_pos ⟨Hw.1, by word, by decide⟩]
+  rw [ite_eq_left ⟨Hw.1, by word, by decide⟩]
   ihave ⟨-, Hsuf⟩ := (ownSlice_split_all (V := w8) w (slice.mk arr_ptr (W64 32) (W64 32)) _ ys
     ⟨Hw.1, by show sint.Z w ≤ sint.Z (W64 32); word⟩).1 $$ Hb
   rw [show slice.mk (arrayIndexRef w8 (sint.Z w) arr_ptr) (W64 32 - w) (W64 32 - w) =

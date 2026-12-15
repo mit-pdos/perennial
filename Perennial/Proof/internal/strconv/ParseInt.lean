@@ -75,7 +75,7 @@ theorem internal.strconv.ParseInt.wp_proof
         iexists (c :: cs), false
         iframe
         ipureintro
-        simp only [internal.strconv.parseInt, if_neg Hif, if_neg h43]
+        simp only [internal.strconv.parseInt, ite_eq_right Hif, ite_eq_right h43]
   wp_apply wp_ParseUint t base bitSize Hb1 Hb2 Hs1 Hs2 as %x %err %Hout
   rcases hres : internal.strconv.parseUint t (sint.nat base) (sint.nat bitSize) with n | _ | _
   · -- a number
@@ -94,7 +94,7 @@ theorem internal.strconv.ParseInt.wp_proof
         "%Hbs" ∷ ⌜sint.nat bs = internal.strconv.effBitSize (sint.nat bitSize) ∧
           1 ≤ sint.Z bs ∧ sint.Z bs ≤ 64⌝) with [bitSize] as ⟨%bs, bitSize, %Hbs⟩
     · iexists _; iframe; ipureintro
-      simp only [internal.strconv.effBitSize, show sint.nat (W64 0) = 0 from rfl, if_pos]
+      simp only [internal.strconv.effBitSize, show sint.nat (W64 0) = 0 from rfl, ite_eq_left]
       refine ⟨?_, by word, by word⟩
       word
     · iexists _; iframe; ipureintro
@@ -135,11 +135,11 @@ theorem internal.strconv.ParseInt.wp_proof
       · -- beyond the maximum
         iapply HΦ
         ipureintro
-        rw [Ht, hpo', if_pos ⟨rfl, by omega⟩]
+        rw [Ht, hpo', ite_eq_left ⟨rfl, by omega⟩]
         exact ⟨by word, rfl⟩
       · iapply HΦ
         ipureintro
-        rw [Ht, hpo', if_neg (by simp; omega), if_neg (by simp), if_neg (by simp)]
+        rw [Ht, hpo', ite_eq_right (by simp; omega), ite_eq_right (by simp), ite_eq_right (by simp)]
         exact ⟨by word, rfl⟩
     · -- `-`
       rw [show (!true) = false from rfl]
@@ -148,11 +148,11 @@ theorem internal.strconv.ParseInt.wp_proof
       · -- below the minimum
         iapply HΦ
         ipureintro
-        rw [Ht, hpo', if_neg (by simp), if_pos ⟨rfl, by omega⟩]
+        rw [Ht, hpo', ite_eq_right (by simp), ite_eq_left ⟨rfl, by omega⟩]
         exact ⟨by word, rfl⟩
       · iapply HΦ
         ipureintro
-        rw [Ht, hpo', if_neg (by simp), if_neg (by simp; omega), if_pos rfl]
+        rw [Ht, hpo', ite_eq_right (by simp), ite_eq_right (by simp; omega), ite_eq_left rfl]
         exact ⟨by word, rfl⟩
   · -- a syntax error
     rw [hres] at Hout
@@ -181,7 +181,7 @@ theorem internal.strconv.ParseInt.wp_proof
         "%Hbs" ∷ ⌜sint.nat bs = internal.strconv.effBitSize (sint.nat bitSize) ∧
           1 ≤ sint.Z bs ∧ sint.Z bs ≤ 64⌝) with [bitSize] as ⟨%bs, bitSize, %Hbs⟩
     · iexists _; iframe; ipureintro
-      simp only [internal.strconv.effBitSize, show sint.nat (W64 0) = 0 from rfl, if_pos]
+      simp only [internal.strconv.effBitSize, show sint.nat (W64 0) = 0 from rfl, ite_eq_left]
       refine ⟨?_, by word, by word⟩
       word
     · iexists _; iframe; ipureintro
@@ -222,11 +222,11 @@ theorem internal.strconv.ParseInt.wp_proof
       · -- beyond the maximum
         iapply HΦ
         ipureintro
-        rw [Ht, hpo', if_pos ⟨rfl, by omega⟩]
+        rw [Ht, hpo', ite_eq_left ⟨rfl, by omega⟩]
         exact ⟨by word, rfl⟩
       · iapply HΦ
         ipureintro
-        rw [Ht, hpo', if_neg (by simp; omega), if_neg (by simp), if_neg (by simp)]
+        rw [Ht, hpo', ite_eq_right (by simp; omega), ite_eq_right (by simp), ite_eq_right (by simp)]
         exact ⟨by word, rfl⟩
     · -- `-`
       rw [show (!true) = false from rfl]
@@ -235,9 +235,9 @@ theorem internal.strconv.ParseInt.wp_proof
       · -- below the minimum
         iapply HΦ
         ipureintro
-        rw [Ht, hpo', if_neg (by simp), if_pos ⟨rfl, by omega⟩]
+        rw [Ht, hpo', ite_eq_right (by simp), ite_eq_left ⟨rfl, by omega⟩]
         exact ⟨by word, rfl⟩
       · iapply HΦ
         ipureintro
-        rw [Ht, hpo', if_neg (by simp), if_neg (by simp; omega), if_pos rfl]
+        rw [Ht, hpo', ite_eq_right (by simp), ite_eq_right (by simp; omega), ite_eq_left rfl]
         exact ⟨by word, rfl⟩

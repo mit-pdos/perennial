@@ -157,7 +157,7 @@ theorem list_insert_commute (h : i ≠ j) :
 
 theorem insert_take_drop {l : List A} {i : Nat} (x : A) (h : i < l.length) :
     <[i := x]> l = l.take i ++ x :: l.drop (i + 1) := by
-  rw [List.set_eq_take_append_cons_drop, if_pos h]
+  rw [List.set_eq_take_append_cons_drop, ite_eq_left h]
 
 theorem insert_app_l {l₁ : List A} (l₂ : List A) {i : Nat} (x : A) (h : i < l₁.length) :
     <[i := x]> (l₁ ++ l₂) = <[i := x]> l₁ ++ l₂ := List.set_append_left _ _ h
@@ -357,7 +357,7 @@ theorem lookup_replicate : (List.replicate n x) !! i = some y ↔ y = x ∧ i < 
   rw [List.getElem?_replicate]; split <;> simp_all [eq_comm]
 
 theorem lookup_replicate_2 {n i : Nat} (x : A) (h : i < n) : (List.replicate n x) !! i = some x := by
-  rw [List.getElem?_replicate, if_pos h]
+  rw [List.getElem?_replicate, ite_eq_left h]
 
 theorem lookup_replicate_None : (List.replicate n x) !! i = none ↔ n ≤ i := by
   rw [List.getElem?_replicate]; split <;> simp_all <;> omega

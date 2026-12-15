@@ -36,7 +36,7 @@ theorem length_cons (x : A) (l : List A) : length (x :: l) = 1 + length l := by
 theorem lookupZ_to_lookup (l : List A) (n : Int) (h : 0 ≤ n ∧ n < length l) :
     l !! n.toNat = some (lookup l n) := by
   simp only [lookup, length] at *
-  rw [if_pos h.1, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]; rfl
+  rw [ite_eq_left h.1, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]; rfl
 
 theorem lookupZ_eq (l : List A) (n : Int) (x : A) (h0 : 0 ≤ n) (h : l !! n.toNat = some x) :
     lookup l n = x := by

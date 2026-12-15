@@ -277,10 +277,10 @@ theorem round_step (blk : List w8) (h : St) (i : Nat) (hi : i < 80) (wl : List w
       · rw [show i + 1 = 16 by omega, winIdx_16_eq j hj]
     · rw [winIdx_succ i j (by omega) hj]
       by_cases hji : j = i % 16
-      · subst hji; rw [if_pos rfl, hwi]
-      · rw [if_neg hji]
+      · subst hji; rw [ite_eq_left rfl, hwi]
+      · rw [ite_eq_right hji]
         unfold winStep
-        rw [if_neg h16, List.getElem!_eq_getElem?_getD, List.getElem?_set_ne (Ne.symm hji),
+        rw [ite_eq_right h16, List.getElem!_eq_getElem?_getD, List.getElem?_set_ne (Ne.symm hji),
           ← List.getElem!_eq_getElem?_getD]
         exact Hw j hj
 

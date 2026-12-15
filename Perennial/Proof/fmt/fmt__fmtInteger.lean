@@ -105,7 +105,7 @@ theorem fmt.digitsIn_ascii (b : Nat) (upper : Bool) (n : Nat) :
     ∀ c ∈ fmt.digitsIn b upper n, uint.Z c < 128 := by
   by_cases hb : b = 16
   · subst hb; rw [fmt.digitsIn_16]; exact fmt.hexNatB_ascii upper n
-  · unfold fmt.digitsIn; rw [if_neg hb]
+  · unfold fmt.digitsIn; rw [ite_eq_right hb]
     intro c hc; have := (fmt.decimalNat_digits n c hc).2; omega
 
 theorem fmt.padZeros_ascii {n : Nat} {s : GoString} (h : ∀ c ∈ s, uint.Z c < 128) :
@@ -130,10 +130,10 @@ theorem fmt.natAbs_eq (u : w64) (isSigned neg : Bool)
   · refine ⟨by simp, ?_⟩
     simp only [Bool.true_and, ↓reduceIte, decide_eq_true_eq]
     by_cases h : sint.Z u < 0
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have : (((-u).toNat : Nat) : Int) = - sint.Z u := by word
       omega
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       have : ((u.toNat : Nat) : Int) = sint.Z u := by word
       omega
 
@@ -183,7 +183,7 @@ theorem fmt.out_eq (base : w64) (u : w64) (upper isSigned neg : Bool)
       rw [← habs, h2]; rfl
     rw [hP, ← habs]
     unfold fmt.precPad
-    rw [if_neg hnz]
+    rw [ite_eq_right hnz]
     cases neg
     · have : ¬ z < 0 := fun h => by simp_all
       simp [this]
@@ -330,7 +330,7 @@ theorem fmt.fmt.fmtInteger.wp_proof (wp_pad : fmt.fmt.pad.spec (GF := GF) (hG :=
         (if isSigned then sint.Z u else uint.Z u) = [] := by
       rw [hz0]; simp [fmt.precPad]
     iapply HΦ
-    rw [if_pos rfl, hpp, List.append_nil]
+    rw [ite_eq_left rfl, hpp, List.append_nil]
     iframe
   wp_join iprop("prec" ∷ prec_ptr ↦
         (if pP then prec else if wP then (if neg then wid - W64 1 else wid) else W64 0) ∗
@@ -390,7 +390,7 @@ theorem fmt.fmt.fmtInteger.wp_proof (wp_pad : fmt.fmt.pad.spec (GF := GF) (hG :=
       have hslz : (sint.nat sl.len : Int) = sint.Z sl.len := by word
       have hk1 : sint.Z (k - W64 1) = sint.Z k - 1 := by word
       have hkn : sint.nat (k - W64 1) = sint.nat k - 1 := by word
-      rw [if_pos ⟨by omega, by omega⟩, fmt.digit10_eq]
+      rw [ite_eq_left ⟨by omega, by omega⟩, fmt.digit10_eq]
       wp_apply wp_store_slice_index sl (sint.Z (k - W64 1)) _ _ $$ [Hsl] as Hsl
       · iframe; ipureintro; simp only [List.length_append, List.length_take]; omega
       wp_auto
@@ -413,7 +413,7 @@ theorem fmt.fmt.fmtInteger.wp_proof (wp_pad : fmt.fmt.pad.spec (GF := GF) (hG :=
       have h10 : uint.nat (W64 10) = 10 := rfl
       rw [h10]
       refine ⟨hlt, ?_, Hd.2.1, Hd.2.2, by omega⟩
-      rw [fmt.digitsIn, if_neg (by decide), Hd.1, fmt.decimalNat_of_lt hlt,
+      rw [fmt.digitsIn, ite_eq_right (by decide), Hd.1, fmt.decimalNat_of_lt hlt,
         fmt.digitByte_eq_hexB upper hlt]
       rfl
   · -- base 16
@@ -448,10 +448,10 @@ theorem fmt.fmt.fmtInteger.wp_proof (wp_pad : fmt.fmt.pad.spec (GF := GF) (hG :=
           rw [this, Nat.and_two_pow_sub_one_eq_mod]
           word
         have hd16 : uc.toNat % 16 < 16 := Nat.mod_lt _ (by omega)
-        rw [hand, if_pos (by word), show sint.nat (W64 (uc.toNat % 16 : Nat)) = uc.toNat % 16 by word,
+        rw [hand, ite_eq_left (by word), show sint.nat (W64 (uc.toNat % 16 : Nat)) = uc.toNat % 16 by word,
           fmt.hexDigits_get upper _ hd16]
         wp_auto
-        rw [if_pos ⟨by omega, by omega⟩]
+        rw [ite_eq_left ⟨by omega, by omega⟩]
         wp_apply wp_store_slice_index sl (sint.Z (k - W64 1)) _ _ $$ [Hsl] as Hsl
         · iframe; ipureintro; simp only [List.length_append, List.length_take]; omega
         wp_for_post
@@ -489,9 +489,9 @@ theorem fmt.fmt.fmtInteger.wp_proof (wp_pad : fmt.fmt.pad.spec (GF := GF) (hG :=
   have huc0 : 0 ≤ sint.Z uc := by word
   have hucn : sint.nat uc = uc.toNat := by word
   have hkb : 0 ≤ sint.Z (k - W64 1) ∧ sint.Z (k - W64 1) < sint.Z sl.len := ⟨by omega, by omega⟩
-  rw [if_pos huc0, hucn, fmt.hexDigits_get upper _ huc]
+  rw [ite_eq_left huc0, hucn, fmt.hexDigits_get upper _ huc]
   wp_auto
-  rw [if_pos hkb]
+  rw [ite_eq_left hkb]
   wp_apply wp_store_slice_index sl (sint.Z (k - W64 1)) _ _ $$ [Hsl] as Hsl
   · iframe; ipureintro; simp only [List.length_append, List.length_take]; omega
   rw [show (sint.Z (k - W64 1)).toNat = sint.nat k - 1 by word,
@@ -533,7 +533,7 @@ theorem fmt.fmt.fmtInteger.wp_proof (wp_pad : fmt.fmt.pad.spec (GF := GF) (hG :=
       have hk1 : sint.Z (k - W64 1) = sint.Z k - 1 := by word
       have hkn : sint.nat (k - W64 1) = sint.nat k - 1 := by word
       have hkb : 0 ≤ sint.Z (k - W64 1) ∧ sint.Z (k - W64 1) < sint.Z sl.len := ⟨by omega, by omega⟩
-      rw [if_pos hkb]
+      rw [ite_eq_left hkb]
       wp_apply wp_store_slice_index sl (sint.Z (k - W64 1)) _ _ $$ [Hsl] as Hsl
       · iframe; ipureintro; simp only [List.length_append, List.length_take, List.length_replicate]; omega
       wp_for_post
@@ -569,7 +569,7 @@ theorem fmt.fmt.fmtInteger.wp_proof (wp_pad : fmt.fmt.pad.spec (GF := GF) (hG :=
         have hkn : sint.nat (k - W64 1) = sint.nat k - 1 := by word
         have hkb : 0 ≤ sint.Z (k - W64 1) ∧ sint.Z (k - W64 1) < sint.Z sl.len :=
           ⟨by omega, by omega⟩
-        rw [if_pos hkb]
+        rw [ite_eq_left hkb]
         wp_apply wp_store_slice_index sl (sint.Z (k - W64 1)) _ _ $$ [Hsl] as Hsl
         · iframe; ipureintro; simp only [List.length_append, List.length_take]; omega
         wp_join_done
@@ -583,7 +583,7 @@ theorem fmt.fmt.fmtInteger.wp_proof (wp_pad : fmt.fmt.pad.spec (GF := GF) (hG :=
       ihave %Hwf := ownSlice_wf _ _ _ $$ Hsl
       have hsb : 0 ≤ sint.Z k' ∧ sint.Z k' ≤ sint.Z sl.len ∧ sint.Z sl.len ≤ sint.Z sl.cap :=
         ⟨HT.2.2, by omega, Hwf.2⟩
-      rw [if_pos hsb]
+      rw [ite_eq_left hsb]
       icases (ownSlice_split_all (V := w8) k' sl _ _ ⟨HT.2.2, by omega⟩).1 $$ Hsl with ⟨Hpre, Hsuf⟩
       have hlenT : (List.take (sint.nat k') xs).length = sint.nat k' := by
         simp only [List.length_take]; have : (sint.nat k' : Int) = sint.Z k' := by word

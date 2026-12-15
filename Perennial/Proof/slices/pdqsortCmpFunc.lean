@@ -311,7 +311,7 @@ theorem slices.pdqsortCmpFunc.wp_proof
           have Hnr : ¬ R xa xr := fun h => Hif (by have := Hc.2 h; word)
           have H4 := Header4
           unfold header at H4
-          rw [if_neg (by word)] at H4
+          rw [ite_eq_right (by word)] at H4
           have Hxa' : xs4[sint.nat a_val - 1]? = some xa := by
             rw [show sint.nat a_val - 1 = sint.nat (a_val - W64 1) by word]; exact Hxa_lookup
           exact notR_trans R xr xa xj (H4 xa j xj Hj Hxa' Hxj) Hnr
@@ -343,7 +343,7 @@ theorem slices.pdqsortCmpFunc.wp_proof
     ipureintro
     refine ⟨by word, HPerm5, ?_, ?_, ?_⟩
     · unfold header OneLeSeg
-      rw [if_neg (by word)]
+      rw [ite_eq_right (by word)]
       intro xi j xj Hj Hxi Hxj
       exact Hpart5 (sint.nat new_a - 1) j xi xj Hxi Hxj ⟨by word, ⟨by word, Hj.2⟩, by word⟩
     · intro i j xi xj Hij Hout Hxi Hxj
@@ -383,7 +383,7 @@ theorem slices.pdqsortCmpFunc.wp_proof
       unfold header at Header6 ⊢
       split
       · trivial
-      · rename_i h; rw [if_neg h] at Header6
+      · rename_i h; rw [ite_eq_right h] at Header6
         intro xi j xj Hj Hxi Hxj
         exact Header6 xi j xj ⟨Hj.1, by word⟩ Hxi Hxj
     have Hl67 := Hperm7.length_eq
@@ -422,7 +422,7 @@ theorem slices.pdqsortCmpFunc.wp_proof
     · unfold header at Header6 ⊢
       split
       · trivial
-      · rename_i h; rw [if_neg h] at Header6
+      · rename_i h; rw [ite_eq_right h] at Header6
         intro xi j xj Hj Hxi Hxj
         rw [← Houtside7 _ (by omega)] at Hxi Hxj
         exact Header6 xi j xj ⟨Hj.1, by word⟩ Hxi Hxj

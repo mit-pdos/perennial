@@ -106,7 +106,7 @@ theorem baseDigits_digitsVal (b : Nat) (hb : 2 ≤ b) :
     rw [digitsVal_append]
     rcases ds with _ | ⟨e, es⟩
     · simp only [List.nil_append, digitsVal, List.foldl_nil, Nat.mul_zero, Nat.zero_add]
-      rw [baseDigits, if_pos hd]
+      rw [baseDigits, ite_eq_left hd]
     · have he : e ≠ 0 := by
         rcases hhead with h | h
         · simp at h
@@ -115,7 +115,7 @@ theorem baseDigits_digitsVal (b : Nat) (hb : 2 ≤ b) :
       have hge : ¬ (b * digitsVal b (e :: es) + d < b) := by
         have : b ≤ b * digitsVal b (e :: es) := Nat.le_mul_of_pos_right b hv
         omega
-      rw [baseDigits, if_neg hge]
+      rw [baseDigits, ite_eq_right hge]
       have h1 : (b * digitsVal b (e :: es) + d) / b = digitsVal b (e :: es) := by
         rw [Nat.mul_comm, Nat.add_comm, Nat.add_mul_div_right _ _ (by omega), Nat.div_eq_of_lt hd]
         omega
@@ -193,7 +193,7 @@ theorem fmtUint_eq_of (n b : w64) (hb : 2 ≤ b.toNat) (ds : List Nat) (hlt : �
     (hne : ds ≠ []) (hhead : ds.length = 1 ∨ ds.head? ≠ some 0) (hv : digitsVal b.toNat ds = n.toNat) :
     fmtUint n b = ds.map digitChar := by
   unfold fmtUint
-  rw [dif_pos hb, ← hv, baseDigits_digitsVal _ hb ds hlt hne hhead]
+  rw [dite_eq_left hb, ← hv, baseDigits_digitsVal _ hb ds hlt hne hhead]
 
 /-- A number below `2 ^ k` has at most `k + 1` digits in a base `b ≥ 2`. -/
 theorem baseDigits_length_le (b : Nat) (hb : 2 ≤ b) :
@@ -269,7 +269,7 @@ theorem baseDigits_length_le_pow (b : Nat) (hb : 2 ≤ b) :
 /-- A 64-bit number has at most 20 decimal digits. -/
 theorem fmtUint10_length_le (n : w64) : (fmtUint n (W64 10)).length ≤ 20 := by
   unfold fmtUint
-  rw [dif_pos (by decide)]
+  rw [dite_eq_left (by decide)]
   simp only [List.length_map]
   exact baseDigits_length_le_pow _ _ 19 n.toNat (by have := n.isLt; simp at this ⊢; omega)
 
@@ -366,12 +366,12 @@ theorem parseUint_fmtUint10 (n : w64) :
     parseUint (fmtUint n (W64 10)) 10 64 = .ok n.toNat := by
   have hb : 2 ≤ (W64 10).toNat := by decide
   unfold fmtUint
-  rw [dif_pos hb]
+  rw [dite_eq_left hb]
   have h10 : (W64 10).toNat = 10 := rfl
   simp only [h10]
   have hne : (baseDigits 10 (by omega) n.toNat).map digitChar ≠ [] := by
     simp [baseDigits_ne_nil]
-  rw [parseUint, if_neg hne]
+  rw [parseUint, ite_eq_right hne]
   have hv := digitsVal_baseDigits 10 (by omega) n.toNat
   unfold digitsVal at hv
   have := parseDigits_map_digitChar 10 (2 ^ effBitSize 64 - 1) (by omega)
@@ -383,14 +383,14 @@ theorem parseUint_fmtUint10 (n : w64) :
 theorem fmtUint10_head (n : w64) : ∃ c cs, fmtUint n (W64 10) = c :: cs ∧ c ≠ W8 43 ∧ c ≠ W8 45 := by
   have hb : 2 ≤ (W64 10).toNat := by decide
   unfold fmtUint
-  rw [dif_pos hb]
+  rw [dite_eq_left hb]
   have hlt := baseDigits_lt (W64 10).toNat hb n.toNat
   rcases h : baseDigits (W64 10).toNat hb n.toNat with _ | ⟨d, ds⟩
   · exact absurd h (baseDigits_ne_nil _ _ _)
   · have hd : d < 10 := hlt d (by rw [h]; simp)
     refine ⟨digitChar d, ds.map digitChar, rfl, ?_, ?_⟩ <;>
     · unfold digitChar
-      rw [if_pos hd]
+      rw [ite_eq_left hd]
       intro he
       have := congrArg BitVec.toNat he
       simp [W8] at this
@@ -408,9 +408,9 @@ theorem parseInt_fmtInt10 (m : w64) : parseInt (fmtInt m (W64 10)) 10 64 = .ok (
     rw [h1]
     unfold parseIntOf
     rw [parseUint_fmtUint10]
-    simp only [effBitSize, if_neg (show ¬ (64 : Nat) = 0 by decide)]
-    rw [if_neg (by simp), if_neg (by rintro ⟨-, h⟩; have : (2 : Nat) ^ (64 - 1) = 2 ^ 63 := rfl; omega),
-      if_pos trivial, hu, Int.neg_neg]
+    simp only [effBitSize, ite_eq_right (show ¬ (64 : Nat) = 0 by decide)]
+    rw [ite_eq_right (by simp), ite_eq_right (by rintro ⟨-, h⟩; have : (2 : Nat) ^ (64 - 1) = 2 ^ 63 := rfl; omega),
+      ite_eq_left trivial, hu, Int.neg_neg]
   · rename_i hpos
     obtain ⟨c, cs, hc, h43, h45⟩ := fmtUint10_head m
     have hz : sint.Z m = (m.toNat : Int) := by word
@@ -418,13 +418,13 @@ theorem parseInt_fmtInt10 (m : w64) : parseInt (fmtInt m (W64 10)) 10 64 = .ok (
       have : 0 ≤ sint.Z m := by omega
       word
     have h1 : parseInt (fmtUint m (W64 10)) 10 64 = parseIntOf false (fmtUint m (W64 10)) 10 64 := by
-      rw [hc]; simp only [parseInt, if_neg h45, if_neg h43]
+      rw [hc]; simp only [parseInt, ite_eq_right h45, ite_eq_right h43]
     rw [h1]
     unfold parseIntOf
     rw [parseUint_fmtUint10]
-    simp only [effBitSize, if_neg (show ¬ (64 : Nat) = 0 by decide)]
-    rw [if_neg (by rintro ⟨-, h⟩; have : (2 : Nat) ^ (64 - 1) = 2 ^ 63 := rfl; omega),
-      if_neg (by simp), if_neg (by simp), hz]
+    simp only [effBitSize, ite_eq_right (show ¬ (64 : Nat) = 0 by decide)]
+    rw [ite_eq_right (by rintro ⟨-, h⟩; have : (2 : Nat) ^ (64 - 1) = 2 ^ 63 := rfl; omega),
+      ite_eq_right (by simp), ite_eq_right (by simp), hz]
 
 end internal.strconv
 

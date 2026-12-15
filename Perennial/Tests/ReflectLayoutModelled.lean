@@ -39,7 +39,7 @@ example (S : go.GoType) [S ↓u go.StructType sFields'] [hS : go.NotLayoutModell
   | zero => rfl
   | succ n =>
     simp only [reflect.zeroSizeN, hS.not_layout_modelled, hu, Bool.false_eq_true, ↓reduceIte]
-    rw [if_pos (by decide)]
+    rw [ite_eq_left (by decide)]
     simp [go.fieldDeclType, reflect.allTrue,
       reflect.zeroSizeN_layoutModelled n (t := modelledTy') (by decide)]
 
@@ -53,7 +53,7 @@ example (S : go.GoType) [S ↓u go.StructType [go.FieldDecl go!"n" go.int,
   | zero => rfl
   | succ n =>
     simp only [reflect.directIfaceN, hS.not_layout_modelled, hu, Bool.false_eq_true, ↓reduceIte]
-    rw [if_pos (by decide)]
+    rw [ite_eq_left (by decide)]
     simp [go.fieldDeclType, reflect.directIfaceN_layoutModelled n (t := modelledTy') (by decide)]
 
 end tests

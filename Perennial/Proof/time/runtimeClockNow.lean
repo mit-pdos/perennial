@@ -72,7 +72,7 @@ theorem time.runtimeClockNow.wp_proof
     imod Hmask with -
     by_cases hc : c' = c
     · subst hc
-      rw [if_pos rfl, decide_eq_true rfl]
+      rw [ite_eq_left rfl, decide_eq_true rfl]
       imod mono_nat_own_update (time.clockEnc (sint.Z x)) (time.clockEnc_mono (by word)) $$ Hauth
         with ⟨Hauth, #Hlbx⟩
       imod Hclose $$ [Hl Hauth] with -
@@ -89,7 +89,7 @@ theorem time.runtimeClockNow.wp_proof
       · ipureintro; exact Hx
       iexists γ
       iframe #
-    · rw [if_neg hc, decide_eq_false hc]
+    · rw [ite_eq_right hc, decide_eq_false hc]
       imod Hclose $$ [Hl Hauth] with -
       · inext; iexists c'; iframe; ipureintro; exact Hc0'
       imodintro

@@ -89,8 +89,8 @@ theorem quotedByte_default (c r1 r2 : w8)
     (h9 : c ≠ W8 9) (h11 : c ≠ W8 11) :
     [W8 92, W8 120, r1, r2] = quotedByte c := by
   unfold quotedByte
-  rw [if_neg (by rintro (h | h) <;> contradiction), if_neg h2, if_neg h7, if_neg h8, if_neg h12, if_neg h10, if_neg h13,
-    if_neg h9, if_neg h11, hr1, hr2,
+  rw [ite_eq_right (by rintro (h | h) <;> contradiction), ite_eq_right h2, ite_eq_right h7, ite_eq_right h8, ite_eq_right h12, ite_eq_right h10, ite_eq_right h13,
+    ite_eq_right h9, ite_eq_right h11, hr1, hr2,
     show uint.nat (c / W8 16) = uint.nat c / 16 by word,
     show uint.nat (c % W8 16) = uint.nat c % 16 by word]
 
@@ -124,7 +124,7 @@ theorem wp_quoteByte (c : w8) :
     | (have hq : ¬(c = W8 34 ∨ c = W8 92) := by rintro (h | h) <;> contradiction
        have hp : 32 ≤ uint.nat c ∧ uint.nat c ≤ 126 := by constructor <;> word
        unfold quotedByte
-       rw [if_neg hq, if_pos hp])
+       rw [ite_eq_right hq, ite_eq_left hp])
 
 set_option maxHeartbeats 2000000 in
 /-- The helper `fmt.quoteBytes`: `quoteASCII bs` and `true` when every byte is ASCII, `false` when one
@@ -306,7 +306,7 @@ theorem wp_decBytes (sl : GoSlice) (bs : GoString) (dq : DFrac) :
       ipureintro
       refine ⟨⟨by word, by word⟩, ?_⟩
       have hs : ([W8 32] : GoString) = if sint.nat i = 0 then [] else [W8 32] := by
-        rw [if_neg (by word)]
+        rw [ite_eq_right (by word)]
       rw [← Hstep [W8 32] hs, Ho]
       have hsv : signedValue false (W64 (uint.Z c)) = uint.Z c := by
         unfold signedValue; simp only [Bool.false_eq_true, ↓reduceIte]; word
@@ -321,7 +321,7 @@ theorem wp_decBytes (sl : GoSlice) (bs : GoString) (dq : DFrac) :
       ipureintro
       refine ⟨⟨by word, by word⟩, ?_⟩
       have hs : ([] : GoString) = if sint.nat i = 0 then [] else [W8 32] := by
-        rw [if_pos (by word)]
+        rw [ite_eq_left (by word)]
       rw [← Hstep [] hs, Ho]
       have hsv : signedValue false (W64 (uint.Z c)) = uint.Z c := by
         unfold signedValue; simp only [Bool.false_eq_true, ↓reduceIte]; word
@@ -386,7 +386,7 @@ theorem wp_joinStrings (sl : GoSlice) (ss : List GoString) (dq : DFrac) :
       ipureintro
       refine ⟨⟨by word, by word⟩, ?_⟩
       have hs : ([W8 32] : GoString) = if sint.nat i = 0 then [] else [W8 32] := by
-        rw [if_neg (by word)]
+        rw [ite_eq_right (by word)]
       rw [← Hstep [W8 32] hs, Ho]
       rfl
     · try wp_auto
@@ -397,7 +397,7 @@ theorem wp_joinStrings (sl : GoSlice) (ss : List GoString) (dq : DFrac) :
       ipureintro
       refine ⟨⟨by word, by word⟩, ?_⟩
       have hs : ([] : GoString) = if sint.nat i = 0 then [] else [W8 32] := by
-        rw [if_pos (by word)]
+        rw [ite_eq_left (by word)]
       rw [← Hstep [] hs, Ho, List.append_nil]
   · rename_i Hif
     have Hnot : ¬ (sint.Z i < sint.Z sl.len) := by simpa using Hif
@@ -447,7 +447,7 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
     ⟨_, List.getElem?_eq_getElem Hlt, List.drop_eq_getElem_cons Hlt⟩
   have Hidx : format[sint.nat (i + W64 1)]? = some c := by
     rw [show sint.nat (i + W64 1) = sint.nat i + 1 by word]; exact Hc
-  rw [if_pos (show 0 ≤ sint.Z (i + W64 1) by word), Hidx]
+  rw [ite_eq_left (show 0 ≤ sint.Z (i + W64 1) by word), Hidx]
   wp_auto
   have Hxc := Hx c (by rw [Hdrop]; rfl)
   have Hdrop2 : sint.nat (i + W64 2) = sint.nat i + 2 := by word

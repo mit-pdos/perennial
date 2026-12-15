@@ -56,7 +56,7 @@ theorem time.fmtFrac.wp_proof : time.fmtFrac.spec (GF := GF) (hG := hG) := by
       | -- written at `w - 1`
         (have hl1 : 0 ≤ sint.Z (w - W64 1) ∧ sint.Z (w - W64 1) < sint.Z a.len := by
           constructor <;> word
-         rw [if_pos hl1]
+         rw [ite_eq_left hl1]
          obtain ⟨v0, hv0⟩ : ∃ v, ys[(sint.Z (w - W64 1)).toNat]? = some v :=
            ⟨_, List.getElem?_eq_getElem (by word)⟩
          icases ownSlice_elem_acc (V := w8) (sint.Z (w - W64 1)) v0 a _ _ hl1.1 hv0 $$ Ha with ⟨H0, Ha⟩
@@ -84,7 +84,7 @@ theorem time.fmtFrac.wp_proof : time.fmtFrac.spec (GF := GF) (hG := hG) := by
     all_goals first
       | (have hl1 : 0 ≤ sint.Z (w - W64 1) ∧ sint.Z (w - W64 1) < sint.Z a.len := by
           constructor <;> word
-         rw [if_pos hl1]
+         rw [ite_eq_left hl1]
          obtain ⟨v0, hv0⟩ : ∃ v, ys[(sint.Z (w - W64 1)).toNat]? = some v :=
            ⟨_, List.getElem?_eq_getElem (by word)⟩
          icases ownSlice_elem_acc (V := w8) (sint.Z (w - W64 1)) v0 a _ _ hl1.1 hv0 $$ Ha with ⟨H0, Ha⟩

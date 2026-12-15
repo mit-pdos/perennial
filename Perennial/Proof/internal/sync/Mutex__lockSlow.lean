@@ -134,7 +134,7 @@ theorem internal.sync.Mutex.lockSlow.wp_proof
     · -- `old` is free: on success, the mutex is ours
       have e4 : lo n4 = (if aw = true then (lo o + 1) - (lo o + 1) / 2 % 2 * 2 else lo o + 1) := by
         have c1 : ¬ (st = true ∧ lo o % 2 = 1) := fun h => by omega
-        rw [Hn4, Hn3, if_neg c1, Hn2, Hn1, ite_cond_eq_true _ _ (eq_true hfree.2)]
+        rw [Hn4, Hn3, ite_eq_right c1, Hn2, Hn1, ite_eq_left_of_eq_true _ _ (eq_true hfree.2)]
         cases aw <;> simp <;> omega
       have Hstep : ∀ c tr, ⊢ lockGhost γ R o c tr -∗ (if aw then tok γ.wk else iprop(True)) ==∗
           lockGhost γ R n4 c tr ∗ iprop(tok γ.lk ∗ R) := by

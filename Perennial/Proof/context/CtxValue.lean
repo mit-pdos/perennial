@@ -298,7 +298,7 @@ theorem wp_value_chain (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
             iframe; iexists p, l'; iframe; iexact Hrest
           | ok kk =>
             by_cases hty : ki.ty = kk.ty
-            · simp only []; rw [if_pos hty]
+            · simp only []; rw [ite_eq_left hty]
               wp_bind gl(CheckComparable ki.ty ;; GoOp GoEquals ki.ty glv((ki.v, kk.v)))
               iapply Heq $$ %ki %kk
               · ipureintro; exact ⟨Or.inl ⟨rfl, rfl⟩, hty⟩
@@ -434,7 +434,7 @@ theorem ctxChain_Value (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
             iapply HΦ; ipureintro; exact hw
           | ok kk =>
             by_cases hty : kk.ty = ki.ty
-            · simp only []; rw [if_pos hty]
+            · simp only []; rw [ite_eq_left hty]
               wp_bind gl(CheckComparable kk.ty ;; GoOp GoEquals kk.ty glv((kk.v, ki.v)))
               iapply Heq $$ %kk %ki
               · ipureintro; exact ⟨Or.inr ⟨rfl, rfl⟩, hty⟩

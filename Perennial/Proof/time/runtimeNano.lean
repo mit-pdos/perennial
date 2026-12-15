@@ -38,7 +38,7 @@ theorem time.runtimeNano.wp_proof
     ipureintro
     refine ⟨Hle, ?_⟩
     unfold time.nanoOf
-    rw [if_pos (by word)]
+    rw [ite_eq_left (by word)]
   · wp_end
     isplitr
     · ipureintro; word
@@ -47,7 +47,7 @@ theorem time.runtimeNano.wp_proof
     ipureintro
     refine ⟨Hle, ?_⟩
     unfold time.nanoOf
-    rw [if_neg (by word)]
+    rw [ite_eq_right (by word)]
 
 end proof
 

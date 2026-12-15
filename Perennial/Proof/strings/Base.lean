@@ -425,7 +425,7 @@ theorem intercalate_take_succ (sep : GoString) (xs : List GoString) (n : Nat) (x
     (hn : n < xs.length) (hx : xs[n] = x) :
     sep.intercalate (xs.take (n + 1)) =
       if n = 0 then x else sep.intercalate (xs.take n) ++ sep ++ x := by
-  rw [List.take_succ, List.getElem?_eq_getElem hn, hx]
+  rw [List.take_add_one, List.getElem?_eq_getElem hn, hx]
   split
   · subst_vars
     cases xs with
@@ -545,7 +545,7 @@ theorem splitAux_skip (sep : GoString) :
   | m + 1, [], field, hm, _ => by simp at hm
   | m + 1, c :: r, field, hm, H => by
     have h0 : ¬ (sep ≠ [] ∧ sep <+: c :: r) := fun h => H 0 (by omega) (by simpa using h.2)
-    rw [splitAux, if_neg h0, splitAux_skip sep m r (field ++ [c]) (by simp at hm; omega)
+    rw [splitAux, ite_eq_right h0, splitAux_skip sep m r (field ++ [c]) (by simp at hm; omega)
       (fun k hk => by simpa using H (k + 1) (by omega))]
     simp
 
@@ -563,7 +563,7 @@ theorem split_found (s sep : GoString) (hsep : sep ≠ []) (m : Nat) (hp : sep <
     cases h : s.drop m with
     | nil => have := List.length_pos_iff.mpr hsep; simp at h; omega
     | cons c r => exact ⟨c, r, rfl⟩
-  rw [hcr, splitAux, if_pos ⟨hsep, hcr ▸ hp⟩, ← hcr, List.drop_drop]
+  rw [hcr, splitAux, ite_eq_left ⟨hsep, hcr ▸ hp⟩, ← hcr, List.drop_drop]
 
 /-- No occurrence of `sep`: one field, all of `s`. -/
 theorem split_not_found (s sep : GoString) (h : ∀ j, ¬ sep <+: s.drop j) :
@@ -579,9 +579,9 @@ theorem split_index (s sep : GoString) (hsep : sep ≠ []) :
         split (s.drop ((internal.bytealg.index s sep).toNat + sep.length)) sep
     else [s] := by
   rcases internal.bytealg.index_cases s sep with ⟨i, hi, hp, hmin⟩ | ⟨hi, hn⟩
-  · rw [hi, if_pos (by omega), Int.toNat_natCast]
+  · rw [hi, ite_eq_left (by omega), Int.toNat_natCast]
     exact split_found s sep hsep i hp hmin
-  · rw [hi, if_neg (by omega)]
+  · rw [hi, ite_eq_right (by omega)]
     exact split_not_found s sep hn
 
 theorem splitAux_length_single (c : w8) (r field : GoString) :

@@ -31,7 +31,9 @@ example : GoStringLe go!"" go!"a" := goStringLe_nil _
 example : GoStringLt go!"ab" (go!"ab" ++ go!"c") := goStringLt_append _ _ (by decide)
 example (a b : GoString) : GoStringLe a b ∨ GoStringLe b a := goStringLe_total a b
 
-/-- info: 'Perennial.GoStringOrderTest.mem_point_iff' depends on axioms: [propext, Quot.sound] -/
+-- `Classical.choice` since Lean v4.37.0, whose `omega` proofs use it (the order's facts are proved by
+-- `omega`); what this checks is that the facts reach no `sorryAx` and no axiom of Perennial.
+/-- info: 'Perennial.GoStringOrderTest.mem_point_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms mem_point_iff
 
 end GoStringOrderTest

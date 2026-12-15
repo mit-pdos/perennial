@@ -365,7 +365,7 @@ theorem fmt.fmtDirectives_noPct (f : GoString) (h : ∀ j : Nat, f[j]? ≠ some 
   | nil => rfl
   | cons c f ih =>
     have hc : c ≠ W8 37 := fun hc => h 0 (by simp [hc])
-    rw [fmt.fmtDirectivesAux, if_neg hc]
+    rw [fmt.fmtDirectivesAux, ite_eq_right hc]
     exact ih (fun j hj => h (j + 1) (by simpa using hj))
 
 /-- A format without `%` gives itself, of no argument, whatever is lent. -/

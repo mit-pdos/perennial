@@ -186,11 +186,11 @@ theorem time.Duration.format.wp_proof
             ipureintro; refine ⟨by simp [hxs], by decide, by decide, by decide, by decide⟩
       -- the fraction and the integer part
       obtain ⟨hys, hw29, hw30, hp0, hp6⟩ := Hj
-      rw [if_pos ⟨by decide, by word, by word⟩]
+      rw [ite_eq_left ⟨by decide, by word, by word⟩]
       wp_auto
       wp_apply time.wp_fmtFrac_buf wp_fmtFrac buf ys w U p hys ⟨by word, by word⟩ hp0 $$ Hb
         as %nw %nv ⟨%Hn, %ys1, Hb, %hys1⟩
-      rw [if_pos ⟨by decide, by word, by word⟩]
+      rw [ite_eq_left ⟨by decide, by word, by word⟩]
       wp_auto
       have hnv : uint.Z nv < 10 ^ 9 := by
         rw [Hn.2.2]
@@ -199,7 +199,7 @@ theorem time.Duration.format.wp_proof
       wp_apply time.wp_fmtInt_buf wp_fmtInt buf ys1 nw nv 9 hys1 (by decide) ⟨by word, by word⟩ hnv $$ Hb
         as %nw2 ⟨%Hn2, %ys2, Hb, %hys2⟩
       wp_if_destruct
-      · rw [if_pos ⟨by word, by word⟩]
+      · rw [ite_eq_left ⟨by word, by word⟩]
         wp_apply time.wp_store_buf buf ys2 _ _ ⟨by word, by word⟩ hys2 $$ Hb as Hb
         iapply HΦ
         isplitr
@@ -218,7 +218,7 @@ theorem time.Duration.format.wp_proof
       have hl1 : (xs.set (sint.Z (W64 32 - W64 1)).toNat (W8 115)).length = 32 := by simp [hxs]
       wp_apply time.wp_fmtFrac_buf wp_fmtFrac buf _ (W64 32 - W64 1) U (W64 9) hl1 ⟨by decide, by decide⟩
           (by decide) $$ Hb as %nw %nv ⟨%Hn, %ys1, Hb, %hys1⟩
-      rw [if_pos ⟨by decide, by word, by word⟩]
+      rw [ite_eq_left ⟨by decide, by word, by word⟩]
       wp_auto
       wp_apply time.wp_fmtInt_buf wp_fmtInt buf ys1 nw (nv % W64 60) 2 hys1 (by decide)
           ⟨by word, by word⟩ (by word) $$ Hb as %nw2 ⟨%Hn2, %ys2, Hb, %hys2⟩
@@ -232,19 +232,19 @@ theorem time.Duration.format.wp_proof
           "%Hj" ∷ ⌜ys.length = 32 ∧ 8 ≤ sint.Z w ∧ sint.Z w ≤ 32⌝)
         with [u buf w Hb] as ⟨%w, %uc, %ys, u, buf, w, Hb, %Hj⟩
       · -- minutes
-        rw [if_pos ⟨by word, by word⟩]
+        rw [ite_eq_left ⟨by word, by word⟩]
         wp_apply time.wp_store_buf buf ys2 _ _ ⟨by word, by word⟩ hys2 $$ Hb as Hb
         have hl3 : (ys2.set (sint.Z (nw2 - W64 1)).toNat (W8 109)).length = 32 := by simp [hys2]
-        rw [if_pos ⟨by decide, by word, by word⟩]
+        rw [ite_eq_left ⟨by decide, by word, by word⟩]
         wp_auto
         wp_apply time.wp_fmtInt_buf wp_fmtInt buf _ (nw2 - W64 1) (nv / W64 60 % W64 60) 2 hl3
             (by decide) ⟨by word, by word⟩ (by word) $$ Hb as %nw3 ⟨%Hn3, %ys3, Hb, %hys3⟩
         wp_if_destruct
         · -- hours
-          rw [if_pos ⟨by word, by word⟩]
+          rw [ite_eq_left ⟨by word, by word⟩]
           wp_apply time.wp_store_buf buf ys3 _ _ ⟨by word, by word⟩ hys3 $$ Hb as Hb
           have hl4 : (ys3.set (sint.Z (nw3 - W64 1)).toNat (W8 104)).length = 32 := by simp [hys3]
-          rw [if_pos ⟨by decide, by word, by word⟩]
+          rw [ite_eq_left ⟨by decide, by word, by word⟩]
           wp_auto
           wp_apply time.wp_fmtInt_buf wp_fmtInt buf _ (nw3 - W64 1) (nv / W64 60 / W64 60) 7 hl4
               (by decide) ⟨by word, by word⟩ (by word) $$ Hb as %nw4 ⟨%Hn4, %ys4, Hb, %hys4⟩
@@ -261,7 +261,7 @@ theorem time.Duration.format.wp_proof
         ipureintro; refine ⟨hys2, by word, by word⟩
       obtain ⟨hys, hw8, hw32⟩ := Hj
       wp_if_destruct
-      · rw [if_pos ⟨by word, by word⟩]
+      · rw [ite_eq_left ⟨by word, by word⟩]
         wp_apply time.wp_store_buf buf ys _ _ ⟨by word, by word⟩ hys $$ Hb as Hb
         iapply HΦ
         isplitr

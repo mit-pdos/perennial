@@ -2098,7 +2098,7 @@ theorem wp_unsafe_slice_data {t : go.GoType} [TypeRepr t V] (sl : GoSlice) :
       simp only [show sint.Z (W64 0) = 0 from rfl, show sint.Z (W64 1) = 1 from rfl]
       omega
     wp_pures
-    rw [if_pos hsl]
+    rw [ite_eq_left hsl]
     simp only [slice.slice, show W64 1 - W64 0 = W64 1 from rfl,
       show sl.cap - W64 0 = sl.cap from by word,
       show sint.Z (W64 0) = 0 from rfl]

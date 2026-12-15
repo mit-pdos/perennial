@@ -201,7 +201,7 @@ theorem step_RLock_readerCount_Add (γ : RWMutexProtocolNames) (ws rs rc rwt : w
   rw_unfold_cases
   · rename_i n r
     iNamed Hreaders; iNamed Hmain
-    rw [if_pos (by subst Hreader_count; simp only [rwmutexMaxReadersZ] at *; word)]
+    rw [ite_eq_left (by subst Hreader_count; simp only [rwmutexMaxReadersZ] at *; word)]
     iexists n
     isplitr
     · ipureintro; rfl
@@ -211,14 +211,14 @@ theorem step_RLock_readerCount_Add (γ : RWMutexProtocolNames) (ws rs rc rwt : w
     rw_pure_finish
   · rename_i n r
     iNamed Hreaders; iNamed Hmain
-    rw [if_neg (by subst Hreader_count; simp only [rwmutexMaxReadersZ] at *; word)]
+    rw [ite_eq_right (by subst Hreader_count; simp only [rwmutexMaxReadersZ] at *; word)]
     iexists (.SignalingReaders r), pos + W32 1, o
     simp only [rwInvReaders, rwInvOutstanding, rwInvWriter, rwInvMain, RwReaderCountRel]
     iframe
     rw_pure_finish
   · rename_i n
     iNamed Hreaders; iNamed Hmain
-    rw [if_neg (by subst Hreader_count; simp only [rwmutexMaxReadersZ] at *; word)]
+    rw [ite_eq_right (by subst Hreader_count; simp only [rwmutexMaxReadersZ] at *; word)]
     iexists .WaitingForReaders, pos + W32 1, o
     simp only [rwInvReaders, rwInvOutstanding, rwInvWriter, rwInvMain, RwReaderCountRel]
     iframe
@@ -230,7 +230,7 @@ theorem step_RLock_readerCount_Add (γ : RWMutexProtocolNames) (ws rs rc rwt : w
   · iexfalso; iexact Hmain
   · iexfalso; iexact Hmain
   · iNamed Hmain
-    rw [if_neg (by subst Hreader_count; simp only [rwmutexMaxReadersZ] at *; word)]
+    rw [ite_eq_right (by subst Hreader_count; simp only [rwmutexMaxReadersZ] at *; word)]
     iexists .IsLocked, pos + W32 1, o
     simp only [rwInvReaders, rwInvOutstanding, rwInvWriter, rwInvMain, RwReaderCountRel]
     iframe
@@ -319,7 +319,7 @@ theorem step_RUnlock_readerCount_Add (γ : RWMutexProtocolNames) (ws rs rc rwt :
   · rename_i r
     simp only [rwInvOutstanding, rwInvWriter, rwInvMain, RwReaderCountRel] at *
     iNamed Hmain
-    rw [if_neg (by subst_vars; simp only [rwmutexMaxReadersZ] at *; word)]
+    rw [ite_eq_right (by subst_vars; simp only [rwmutexMaxReadersZ] at *; word)]
     imodintro
     iframe Hr
     isplitl
@@ -328,7 +328,7 @@ theorem step_RUnlock_readerCount_Add (γ : RWMutexProtocolNames) (ws rs rc rwt :
   · rename_i r
     simp only [rwInvOutstanding, rwInvWriter, rwInvMain, RwReaderCountRel] at *
     iNamed Hmain
-    rw [if_pos (by subst_vars; exact rw_neg_after_sub _ Hpos_reader_count_pos)]
+    rw [ite_eq_left (by subst_vars; exact rw_neg_after_sub _ Hpos_reader_count_pos)]
     imod ownTokAuth_add 1 γ.readWaitGn o $$ Houtstanding with ⟨Houtstanding, Hwt⟩
     imodintro
     iframe Hr
@@ -337,7 +337,7 @@ theorem step_RUnlock_readerCount_Add (γ : RWMutexProtocolNames) (ws rs rc rwt :
     · iframe Hwt; rw_pure_finish
   · simp only [rwInvOutstanding, rwInvWriter, rwInvMain, RwReaderCountRel] at *
     iNamed Hmain
-    rw [if_pos (by subst_vars; exact rw_neg_after_sub _ Hpos_reader_count_pos)]
+    rw [ite_eq_left (by subst_vars; exact rw_neg_after_sub _ Hpos_reader_count_pos)]
     imod ownTokAuth_add 1 γ.readWaitGn o $$ Houtstanding with ⟨Houtstanding, Hwt⟩
     imodintro
     iframe Hr
@@ -364,7 +364,7 @@ theorem step_rUnlockSlow_readerWait_Add (γ : RWMutexProtocolNames) (ws rs rc rw
     iNamed Hreaders; iNamed Hmain
     obtain ⟨o', rfl⟩ : ∃ o', o = o' + 1 := ⟨o - 1, by omega⟩
     imod ownTokAuth_delete_S γ.readWaitGn o' $$ Houtstanding Hwait_tok with Houtstanding
-    rw [if_neg (by simp only [rwmutexMaxReadersZ] at *; word)]
+    rw [ite_eq_right (by simp only [rwmutexMaxReadersZ] at *; word)]
     imodintro
     isplitl
     · rw_reestablish (.SignalingReaders r) pos o'
@@ -375,7 +375,7 @@ theorem step_rUnlockSlow_readerWait_Add (γ : RWMutexProtocolNames) (ws rs rc rw
     imod ownTokAuth_delete_S γ.readWaitGn o' $$ Houtstanding Hwait_tok with Houtstanding
     icases Hwriter with (Hwriter | ⟨_, %Hbad⟩)
     · by_cases hz : rwt + W32 (-1) = W32 0
-      · rw [if_pos hz]
+      · rw [ite_eq_left hz]
         icases (ghostVar_split γ.writerSemTokGn () (1 : Qp).half (1 : Qp).half) $$ [Hwriter]
           with ⟨Hw1, Hw2⟩
         · rw [Qp.half_add_half]; iexact Hwriter
@@ -387,7 +387,7 @@ theorem step_rUnlockSlow_readerWait_Add (γ : RWMutexProtocolNames) (ws rs rc rw
         isplitr [Hw2]
         · rw_reestablish .WaitingForReaders pos o'
         · iframe Hw2
-      · rw [if_neg hz]
+      · rw [ite_eq_right hz]
         imodintro
         isplitl
         · rw_reestablish .WaitingForReaders pos o'
@@ -452,7 +452,7 @@ theorem step_Lock_readerCount_Add (γ : RWMutexProtocolNames) (ws rs rc rwt : w3
       RwReaderCountRel] at *
     iNamed Hreaders; iNamed Houts; iNamed Hwr; iNamed Hmain
     by_cases hz : rc = W32 0
-    · rw [if_pos hz]
+    · rw [ite_eq_left hz]
       imod ghostVar_update_halves WlockState.IsLocked γ.wlockGn _ _ $$ Hwl Hwl_in with ⟨Hwl, Hwl_in⟩
       have hn : n = 0 := by subst_vars; simp only [rwmutexMaxReadersZ] at *; word
       subst hn
@@ -461,7 +461,7 @@ theorem step_Lock_readerCount_Add (γ : RWMutexProtocolNames) (ws rs rc rwt : w3
       · ipureintro; rfl
       iframe Hwl_in
       rw_reestablish WlockState.IsLocked pos o
-    · rw [if_neg hz]
+    · rw [ite_eq_right hz]
       imod ghostVar_update_halves
         (WlockState.SignalingReaders (rc + W32 (-rwmutexMaxReadersZ) + W32 rwmutexMaxReadersZ))
         γ.wlockGn _ _ $$ Hwl Hwl_in with ⟨Hwl, Hwl_in⟩
@@ -494,7 +494,7 @@ theorem step_Lock_readerWait_Add (γ : RWMutexProtocolNames) (r ws rs rc rwt : w
       RwReaderCountRel] at *
     iNamed Hreaders; iNamed Hwr; iNamed Hmain
     by_cases hz : sint.Z (rwt + r) = 0
-    · rw [if_pos hz]
+    · rw [ite_eq_left hz]
       imod ghostVar_update_halves WlockState.IsLocked γ.wlockGn _ _ $$ Hwl Hwl_in with ⟨Hwl, Hwl_in⟩
       have hn : n = 0 ∧ o = 0 := by simp only [rwmutexMaxReadersZ] at *; constructor <;> word
       obtain ⟨rfl, rfl⟩ := hn
@@ -503,7 +503,7 @@ theorem step_Lock_readerWait_Add (γ : RWMutexProtocolNames) (r ws rs rc rwt : w
       · ipureintro; rfl
       iframe Hwl_in
       rw_reestablish WlockState.IsLocked pos 0
-    · rw [if_neg hz]
+    · rw [ite_eq_right hz]
       imod ghostVar_update_halves WlockState.WaitingForReaders γ.wlockGn _ _ $$ Hwl Hwl_in
         with ⟨Hwl, Hwl_in⟩
       imodintro

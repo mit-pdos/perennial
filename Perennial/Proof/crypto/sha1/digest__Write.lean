@@ -61,7 +61,7 @@ theorem crypto.sha1.digest.Write.wp_proof
     have hr0 : 0 < m.length % 64 := by omega
     have hnxZ : sint.Z nx = ((m.length % 64 : Nat) : Int) := Hnx
     have h64 : sint.Z (W64 64) = 64 := rfl
-    rw [if_pos ⟨by omega, by omega, by omega⟩]
+    rw [ite_eq_left ⟨by omega, by omega, by omega⟩]
     -- the buffer's free part `d.x[nx:]`, as a slice
     have hsplit := array_split (V := w8) (GF := GF) nx (d.[crypto.sha1.digest, go!"x"]) (DFrac.own 1)
       64 (array.mk 64 xl) ⟨by omega, by omega⟩
@@ -114,7 +114,7 @@ theorem crypto.sha1.digest.Write.wp_proof
       ihave x := crypto.sha1.array_of_slice _ 64 (by omega) _ _ _ Hnnx $$ [Hxs]
       · rw [h0, go.arrayIndexRef_0, show W64 64 - W64 0 = W64 ((64 : Nat) : Int) by rfl]; iexact Hxs
       have hpZ : sint.Z p.len = (bs.length : Int) := by have := hpc; word
-      rw [if_pos ⟨by omega, by omega, Hpwf.2⟩]
+      rw [ite_eq_left ⟨by omega, by omega, Hpwf.2⟩]
       have hps := ownSlice_split_all (V := w8) (GF := GF) n p dq bs ⟨by omega, by omega⟩
       icases hps.1 $$ Hp with ⟨Hp1, Hp2⟩
       wp_auto
@@ -143,7 +143,7 @@ theorem crypto.sha1.digest.Write.wp_proof
       have hn : n = W64 (bs.length : Int) := by word
       have hnZ : sint.Z n = (bs.length : Int) := by word
       have hpZ : sint.Z p.len = (bs.length : Int) := by have := hpc; word
-      rw [if_pos ⟨by omega, by omega, Hpwf.2⟩]
+      rw [ite_eq_left ⟨by omega, by omega, Hpwf.2⟩]
       have hps := ownSlice_split_all (V := w8) (GF := GF) n p dq bs ⟨by omega, by omega⟩
       icases hps.1 $$ Hp with ⟨Hp1, Hp2⟩
       have htk : bs.take (64 - m.length % 64) = bs := List.take_of_length_le (by omega)
@@ -204,13 +204,13 @@ theorem crypto.sha1.digest.Write.wp_proof
       rw [this, e]
     generalize hN : p1.len &&& ~~~(W64 63) = N at hn2
     have hk : 64 * (rest.length / 64) ≤ rest.length := Nat.mul_div_le _ _
-    rw [if_pos ⟨by decide, by omega, by omega⟩]
+    rw [ite_eq_left ⟨by decide, by omega, by omega⟩]
     have hps := ownSlice_split_all (V := w8) (GF := GF) N p1 dq rest ⟨by omega, by omega⟩
     icases hps.1 $$ Hp with ⟨Hpa, Hpb⟩
     have hNn : sint.nat N = 64 * (rest.length / 64) := by word
     rw [hNn] at hps ⊢
     wp_apply wp_block $$ [$h $Hpa] as ⟨h, Hpa⟩
-    rw [if_pos ⟨by omega, by omega, Hp1wf.2⟩]
+    rw [ite_eq_left ⟨by omega, by omega, Hp1wf.2⟩]
     wp_auto
     isplitl []
     · ipureintro; rfl

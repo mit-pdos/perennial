@@ -392,7 +392,7 @@ theorem wp_parseDirective (format : GoString) (i : w64)
     obtain ⟨c, Hc, Hdrop⟩ : ∃ c, format[sint.nat iv]? = some c ∧
         format.drop (sint.nat iv) = c :: format.drop (sint.nat iv + 1) :=
       ⟨_, List.getElem?_eq_getElem Hlt, List.drop_eq_getElem_cons Hlt⟩
-    rw [if_pos (show 0 ≤ sint.Z iv by word), Hc]
+    rw [ite_eq_left (show 0 ≤ sint.Z iv by word), Hc]
     obtain ⟨hph, hn0, hn7⟩ := Hph
     -- the arithmetic the branches need, once (no `word` in the branches)
     obtain ⟨hA, hB, hC, hD, hG, hG2⟩ := parseDirective_arith format i iv Hi Hlen Hiv Hlt
@@ -902,7 +902,7 @@ theorem wp_visitRest
         format.drop (sint.nat iv) = c :: format.drop (sint.nat iv + 1) :=
       ⟨_, List.getElem?_eq_getElem Hlt, List.drop_eq_getElem_cons Hlt⟩
     have hiv1 : sint.nat (iv + W64 1) = sint.nat iv + 1 := by word
-    rw [if_pos (show 0 ≤ sint.Z iv by word), Hc]
+    rw [ite_eq_left (show 0 ≤ sint.Z iv by word), Hc]
     by_cases hc37 : c ≠ W8 37
     · -- a literal byte
       wp_auto
@@ -974,7 +974,7 @@ theorem wp_visitRest
       have h37 : W8 (sint.Z verb) = W8 37 := (w8_verb_eq verb hvpos hv256 37 (by decide)).2 hv37
       have haux : fmtDirectivesAux none (format.drop (sint.nat iv)) =
           fmtDirectivesAux none (format.drop (sint.nat next)) := by
-        rw [hpct, heq, dirCons, if_pos h37]
+        rw [hpct, heq, dirCons, ite_eq_left h37]
       subst hv37
       simp only [_root_.decide_true]
       wp_auto
@@ -990,7 +990,7 @@ theorem wp_visitRest
     simp only [hv37, decide_false]
     have haux : fmtDirectivesAux none (format.drop (sint.nat iv)) =
         (⟨W8 (sint.Z verb), sharpV⟩ :: ·) <$> fmtDirectivesAux none (format.drop (sint.nat next)) := by
-      rw [hpct, heq, dirCons, if_neg hn37]
+      rw [hpct, heq, dirCons, ite_eq_right hn37]
     have Hpre' : fmtDirectivesAux none (format.drop (sint.nat i)) =
         ((pre ++ [⟨W8 (sint.Z verb), sharpV⟩]) ++ ·) <$>
           fmtDirectivesAux none (format.drop (sint.nat next)) := by

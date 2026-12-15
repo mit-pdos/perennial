@@ -33,11 +33,11 @@ theorem strconv.toError.wp_proof
   · rw [decide_eq_false (show ¬ W64 (if false = true then 2 else 1) = W64 2 by decide)]
     wp_auto
     wp_apply wp_rangeError as %l Hl
-    iapply HΦ; simp only [Bool.false_eq_true, if_false, if_true]; iexact Hl
+    iapply HΦ; simp only [Bool.false_eq_true, ite_false, ite_true]; iexact Hl
   · rw [decide_eq_true (show W64 (if true = true then 2 else 1) = W64 2 by decide)]
     wp_auto
     wp_apply wp_syntaxError as %l Hl
-    iapply HΦ; simp only [Bool.false_eq_true, if_false, if_true]; iexact Hl
+    iapply HΦ; simp only [Bool.false_eq_true, ite_false, ite_true]; iexact Hl
 
 end proof
 

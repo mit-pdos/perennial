@@ -72,7 +72,7 @@ theorem math.bits.TrailingZeros64.wp_proof : math.bits.TrailingZeros64.spec (GF 
   generalize hidx : ((x &&& -x) * y) >>> W64 58 = idx
   have hlt : idx.toNat < 64 := by rw [← hidx]; exact math.bits.shiftRight58_lt _
   have hs : sint.Z idx = idx.toNat := by word
-  rw [hs, if_pos ⟨by omega, by omega⟩]
+  rw [hs, ite_eq_left ⟨by omega, by omega⟩]
   obtain ⟨v, hv⟩ : ∃ v, math.bits.deBruijn64tabVal.arr[idx.toNat]? = some v :=
     ⟨_, List.getElem?_eq_getElem (by simp [math.bits.deBruijn64tabVal]; omega)⟩
   icases array_acc (V := w8) _ (idx.toNat : Int) _ _ _ v (by omega) (by simpa using hv) $$ Htab
