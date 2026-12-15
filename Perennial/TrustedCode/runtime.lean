@@ -91,10 +91,8 @@ it does. It is an uninterpreted constant of the language, the same in every `go.
 takes no `GoLocalContext` and no `GoSemanticsFunctions`), to which the generated `Assumptions` pin the
 function table (`init.«k»_unfold : FuncUnfold init.«k» [] init.«k».impl`). Perennial claims nothing of
 these bodies: a client that runs `runtime`'s initializer states as its own trust-boundary assumption that
-they return (reading each constant as `λ: <>, #()` is a model of that assumption). Before, they were
-names-only, and the assumption could only be about the table entry `@! init.«k»`, which every instance
-was free to bind, including to a body that does not return (vasnesterov/etcd-grove
-`Audit/NoGoSemantics.lean`, mit-pdos/etcd-grove#94). -/
+they return (reading each constant as `λ: <>, #()` is a model of that assumption). Pinned this way, no
+instance can bind `init.«k»` to another body. -/
 
 /-- `runtime`'s `init` of `arena.go` (gc's `init.0`): checks the user-arena chunk size against the
 page and heap-arena sizes (`throw` on a mismatch) and initializes `userArenaState.lock`. Opaque (see

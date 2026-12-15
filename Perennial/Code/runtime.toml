@@ -27,10 +27,7 @@ translate_types = true
 # goroutine): not translated. Trusted, each modelled by an `opaque` body `init.«k».impl`
 # (TrustedCode/runtime.lean) that the generated `Assumptions` pin the function table to
 # (`init.«k»_unfold`). Nothing is claimed of those bodies here: a client that runs `runtime`'s
-# initializer states, as its own trust-boundary assumption, that they return. Until then they were
-# names-only, and such an assumption could only be about the table entry `@! init.«k»`, which every
-# `go.Semantics` instance was free to bind (to a body that does not return, refuting it:
-# vasnesterov/etcd-grove `Audit/NoGoSemantics.lean`; mit-pdos/etcd-grove#94).
+# initializer states, as its own trust-boundary assumption, that they return.
 trusted = ["Gosched", "callers", "buildVersion",
   "init.0", "init.1", "init.2", "init.3", "init.4", "init.5", "init.6", "init.7", "init.8"]
 
