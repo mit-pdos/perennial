@@ -137,8 +137,10 @@ is `l[i]?` and `<[i := v]> l` is `l.set i v`. `go!"abc"` is a `GoString` (a
 Sealed (opaque) definitions are written
 
 ```
-def isMutexDef (m : Loc) (R : IProp GF) : IProp GF := isLock (structFieldRef sync.Mutex go!"mu" m) R
-@[irreducible] def isMutex (m : Loc) (R : IProp GF) : IProp GF := isMutexDef m R
+def isMutexDef (γ : internal.sync.LockNames) (m : Loc) (R : IProp GF) : IProp GF :=
+  isLock γ (structFieldRef sync.Mutex go!"mu" m) R
+@[irreducible] def isMutex (γ : internal.sync.LockNames) (m : Loc) (R : IProp GF) : IProp GF :=
+  isMutexDef γ m R
 theorem isMutex_unseal : @isMutex = @isMutexDef := by funext; with_unfolding_all rfl
 ```
 
@@ -640,8 +642,8 @@ pointers (`safeMapKey_interface_pointer`); a proof with other interface keys giv
 
 | Lemma | |
 |:--|:--|
-| `sync.init_Mutex R E m` | `m ↦ zero_val Mutex -∗ ▷ R ={E}=∗ isMutex m R` |
-| `sync.Mutex.wp_Lock`, `Mutex.wp_Unlock`, `Mutex.wp_TryLock` | `Lock`: `{{ isMutex m R }} {{ ownMutex m ∗ R }}`; `Unlock` takes `ownMutex m ∗ ▷ R` |
+| `sync.init_Mutex R E m` | `m ↦ zero_val Mutex -∗ ▷ R ={E}=∗ ∃ γ, isMutex γ m R` |
+| `sync.Mutex.wp_Lock`, `Mutex.wp_Unlock`, `Mutex.wp_TryLock` | `Lock`: `{{ isMutex γ m R }} {{ ownMutex γ m ∗ R }}`; `Unlock` takes `ownMutex γ m ∗ ▷ R` |
 | `sync.Mutex_is_Locker` | a `*Mutex` implements `Locker` (`Results.lean`) |
 | `sync.wp_NewCond`, `Cond.wp_Wait`, `Cond.wp_Signal`, `Cond.wp_Broadcast` | condition variables (`Cond.wp_Wait_with`: on any `isLockerWith`) |
 | `sync.init_Once`, `Once.wp_Do` | `sync.Once` |
@@ -712,9 +714,10 @@ with `wp_apply Hf $$ [I] with %r ⟨I, %Hf_result⟩`.
 ```lean
 /-- `func DoSomeLocking(l *sync.Mutex) { l.Lock(); l.Unlock() }`, for any lock
 invariant `R`. -/
-theorem wp_DoSomeLocking' [sync.Assumptions] (l : Loc) (R : IProp GF) :
+theorem wp_DoSomeLocking' [sync.Assumptions] (γ : internal.sync.LockNames) (l : Loc)
+    (R : IProp GF) :
     {{ isPkgInit (PROP := IProp GF) pkg ∗ isPkgInit (PROP := IProp GF) pkg_id.sync ∗
-        sync.isMutex l R }}
+        sync.isMutex γ l R }}
       (App (Val (@! DoSomeLocking)) (Val #l))
     {{ RET #(); True }} := by
   wp_start as #Hm

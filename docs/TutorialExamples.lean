@@ -196,9 +196,10 @@ theorem wp_intSliceLoop' (s : slice.t) (vs : List w64) :
 -- ANCHOR: mutex
 /-- `func DoSomeLocking(l *sync.Mutex) { l.Lock(); l.Unlock() }`, for any lock
 invariant `R`. -/
-theorem wp_DoSomeLocking' [sync.Assumptions] (l : Loc) (R : IProp GF) :
+theorem wp_DoSomeLocking' [sync.Assumptions] (γ : internal.sync.LockNames) (l : Loc)
+    (R : IProp GF) :
     {{ isPkgInit (PROP := IProp GF) pkg ∗ isPkgInit (PROP := IProp GF) pkg_id.sync ∗
-        sync.isMutex l R }}
+        sync.isMutex γ l R }}
       (App (Val (@! DoSomeLocking)) (Val #l))
     {{ RET #(); True }} := by
   wp_start as #Hm
