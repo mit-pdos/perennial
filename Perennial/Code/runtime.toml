@@ -21,7 +21,18 @@ translate_types = true
 # overlay replacement: a replacement would also replace it for the runtime's own callers in gc builds
 # (`runtime.GC` yields with `Gosched` while it waits for the sweep), so a model body that does not yield
 # hangs gc's GC; trusted, gc keeps the real one.
-trusted = ["Gosched", "callers", "buildVersion"]
+# The package's nine `func init()`s, `init.0` to `init.8` (gc's names, in file order: arena.go,
+# cpuflags_amd64.go, mgcstack.go, mgcwork.go, mstats.go, preempt.go, proc.go twice, signal_unix.go),
+# are runtime internals (layout checks that `throw`, `memmoveBits`, `exithook`'s hooks, the forcegc
+# goroutine): not translated. Trusted, each modelled by an `opaque` body `init.«k».impl`
+# (TrustedCode/runtime.lean) that the generated `Assumptions` pin the function table to
+# (`init.«k»_unfold`). Nothing is claimed of those bodies here: a client that runs `runtime`'s
+# initializer states, as its own trust-boundary assumption, that they return. Until then they were
+# names-only, and such an assumption could only be about the table entry `@! init.«k»`, which every
+# `go.Semantics` instance was free to bind (to a body that does not return, refuting it:
+# vasnesterov/etcd-grove `Audit/NoGoSemantics.lean`; mit-pdos/etcd-grove#94).
+trusted = ["Gosched", "callers", "buildVersion",
+  "init.0", "init.1", "init.2", "init.3", "init.4", "init.5", "init.6", "init.7", "init.8"]
 
 # --- skipped package variables (`[[skip]]`, README "Skipped package variables"; review-trusted R11).
 # Every runtime variable with an initializer but `buildVersion` (trusted above): the runtime's own
