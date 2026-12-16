@@ -169,7 +169,8 @@ bug, with the user's sign-off. It is not part of this proposal.
 - `Perennial/Proof/context/CtxValue.lean` (not `Value.lean`: a proof file of the Go function `value`
   would be `value.lean`). `ctxValue x k R := ∃ l, ctxChain k R x l`, where `ctxChain` walks a list of
   links (`CtxLink.cancel c`, `.timer c`, `.valCtx q key val`) ending at a root (`Background()`,
-  `TODO()`, or a context of another type with its own `Value` spec). Persistent, not sealed (it is
+  `TODO()`, or a context of another type with its own `Value` spec: `foreignCtxValue`, section 9).
+  Persistent, not sealed (it is
   a description, and clients only build it with the laws).
 - The key premise of L2/L3 is `notIntPtrKey k` (`k` holds no `*int`), not `k ≠ &cancelCtxKey`: an
   interface comparison of two `*int`s compares their values, which the model reduces only for a
@@ -234,3 +235,14 @@ Requested by etcd-grove (`metadata.AppendToOutgoingContext`'s post needs `isCont
 - **Not done: `innerCancelCtx` in the deadline constructors' posts.** `WithDeadlineCause.spec`
   etc. give only `isContext` of their `*timerCtx`; adding `innerCancelCtx` there changes their
   posts (and every client's destructuring pattern). `innerCancelCtx_timer` is the law to use.
+
+## 9. The root of another type is caller-supplied (2026-12-16)
+
+`ctxChain`'s root "a context of another type" (`⌜x.ty ∉ valueSpecialTypes⌝ ∗ □ WP of x.Value(k)`)
+is the named definition `foreignCtxValue x k R`, whose body is `callerSupplied (…)`
+(`Perennial/Proof/CallerSupplied.lean`, the identity): a fact the package's specs only pass on, about
+a context the caller supplied and whose `Value` method the caller specifies. The meaning of
+`ctxChain` is unchanged; the mark lets a reader of statements (etcd-grove's pin gate) tell this
+caller-supplied method from one a spec claims of the package's own values. New:
+`foreignCtxValue_eq`, `foreignCtxValue_intro`, `foreignCtxValue_elim` and the law `ctxValue_foreign`
+(`ctxValue_other` is kept, through it).

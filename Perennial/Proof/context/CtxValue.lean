@@ -7,14 +7,16 @@ a proof file of its own would be).
 satisfying `R`. It is a chain description (`ctxChain`) of the contexts `value` walks through
 from `x`: a `*cancelCtx` or a `*timerCtx` (at a key other than `&cancelCtxKey`), whose parent is
 read from its `Context` field; a `*valueCtx`, whose fields are given; and a root, `Background()`,
-`TODO()`, or a context of another type with its own `Value` spec; at `&cancelCtxKey`, also a
+`TODO()`, or a context of another type with its own `Value` spec, which the caller supplies
+(`foreignCtxValue`, marked `callerSupplied`); at `&cancelCtxKey`, also a
 `*cancelCtx` or a `*timerCtx`, where `value` stops. The laws (`ctxValue_background`,
-`ctxValue_todo`, `ctxValue_cancel`, `ctxValue_timer`, `ctxValue_valueCtx`, `ctxValue_other`,
+`ctxValue_todo`, `ctxValue_cancel`, `ctxValue_timer`, `ctxValue_valueCtx`, `ctxValue_foreign`, `ctxValue_other`,
 `ctxValue_cancel_key`, `ctxValue_timer_key`) build it; `wp_value` and `ctxValue_Value` use it.
 -/
 module
 
 public import Perennial.Proof.context.Base
+public import Perennial.Proof.CallerSupplied
 
 @[expose] public section
 
@@ -69,16 +71,45 @@ inductive CtxLink where
   | timer (c : Loc)
   | valCtx (p : Loc) (key val : GoInterface)
 
+/-- **A context `x` of another type answers `k` with a result satisfying `R`, as its own `Value`
+says**: `x` is none of the types `context.value` handles itself (`valueSpecialTypes`), and its
+`Value` method, called with `k`, returns such a result. A fact about a context the caller
+supplied, whose `Value` method the caller specifies (`callerSupplied`): the specs of the package
+only pass it on. Persistent. -/
+def foreignCtxValue (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop) : IProp GF :=
+  callerSupplied iprop(⌜x.ty ∉ valueSpecialTypes⌝ ∗
+    □ ∀ Φ : val → IProp GF, ▷ (∀ v : GoInterface, ⌜R v⌝ -∗ Φ #v) -∗
+      WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }})
+
+instance foreignCtxValue_persistent (x : GoInterfaceOk) (k : GoInterface)
+    (R : GoInterface → Prop) : Persistent (foreignCtxValue (GF := GF) x k R) := by
+  unfold foreignCtxValue callerSupplied; infer_instance
+
+/-- `foreignCtxValue`, unfolded. -/
+theorem foreignCtxValue_eq (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop) :
+    foreignCtxValue (GF := GF) x k R = iprop(⌜x.ty ∉ valueSpecialTypes⌝ ∗
+      □ ∀ Φ : val → IProp GF, ▷ (∀ v : GoInterface, ⌜R v⌝ -∗ Φ #v) -∗
+        WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }}) := rfl
+
+theorem foreignCtxValue_intro (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop) :
+    iprop(⌜x.ty ∉ valueSpecialTypes⌝ ∗
+      □ ∀ Φ : val → IProp GF, ▷ (∀ v : GoInterface, ⌜R v⌝ -∗ Φ #v) -∗
+        WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }}) ⊢
+      foreignCtxValue (GF := GF) x k R := .rfl
+
+theorem foreignCtxValue_elim (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop) :
+    foreignCtxValue (GF := GF) x k R ⊢ iprop(⌜x.ty ∉ valueSpecialTypes⌝ ∗
+      □ ∀ Φ : val → IProp GF, ▷ (∀ v : GoInterface, ⌜R v⌝ -∗ Φ #v) -∗
+        WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }}) := .rfl
+
 /-- `x` is the head of the chain `l` of contexts `value(x, k)` walks, ending at a root whose
 answer satisfies `R` (persistent). The roots: `Background()` or `TODO()` (`nil`); a context of
-another type, with its own `Value` spec; or, at the key `&cancelCtxKey` only, a `*cancelCtx` `c`
+another type, with its own `Value` spec, supplied by the caller (`foreignCtxValue`); or, at the key `&cancelCtxKey` only, a `*cancelCtx` `c`
 (which answers `c`) or a `*timerCtx` `c` (which answers its embedded `*cancelCtx`, `tcc c`). -/
 def ctxChain (k : GoInterface) (R : GoInterface → Prop) : GoInterfaceOk → List CtxLink → IProp GF
   | x, [] =>
       iprop(⌜(x = backgroundCtxVal ∨ x = todoCtxVal) ∧ R interface.nil⌝ ∨
-        (⌜x.ty ∉ valueSpecialTypes⌝ ∗
-          □ ∀ Φ : val → IProp GF, ▷ (∀ v : GoInterface, ⌜R v⌝ -∗ Φ #v) -∗
-            WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }}) ∨
+        foreignCtxValue x k R ∨
         ⌜k = cancelCtxKeyAny ∧ ∃ c : Loc,
           (x = interface.mk (go.GoType.PointerType cancelCtx.ty) #c ∧
             R (interface.mkOk (go.GoType.PointerType cancelCtx.ty) #c)) ∨
@@ -192,7 +223,7 @@ theorem wp_value_chain (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
   cases l' with
   | nil =>
     iunfold ctxChain at Hch
-    icases Hch with (%hroot | ⟨%hty, #Hspec⟩ | %hcc)
+    icases Hch with (%hroot | #Hfor | %hcc)
     · obtain ⟨hy | hy, hR⟩ := hroot <;> subst hy
       · wp_auto
         wp_for_post
@@ -200,7 +231,8 @@ theorem wp_value_chain (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
       · wp_auto
         wp_for_post
         iapply HΦ; ipureintro; exact hR
-    · simp only [valueSpecialTypes, List.mem_cons, List.not_mem_nil, not_or] at hty
+    · icases foreignCtxValue_elim y k R $$ Hfor with ⟨%hty, #Hspec⟩
+      simp only [valueSpecialTypes, List.mem_cons, List.not_mem_nil, not_or] at hty
       obtain ⟨h1, h2, h3, h4, h5, h6, -⟩ := hty
       repeat (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, decide_false, ↓reduceIte])
       wp_bind (App (Val #(methods y.ty go!"Value" y.v)) (Val #k))
@@ -320,7 +352,7 @@ theorem ctxChain_Value (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
   cases l with
   | nil =>
     iunfold ctxChain at Hch
-    icases Hch with (%hroot | ⟨%hty, #Hspec⟩ | %hcc)
+    icases Hch with (%hroot | #Hfor | %hcc)
     · obtain ⟨hy | hy, hR⟩ := hroot <;> subst hy
       · wp_method_call
         wp_auto
@@ -332,7 +364,8 @@ theorem ctxChain_Value (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
         wp_method_call
         wp_auto
         iapply HΦ; ipureintro; exact hR
-    · iapply Hspec
+    · icases foreignCtxValue_elim x k R $$ Hfor with ⟨%hty, #Hspec⟩
+      iapply Hspec
       inext
       iexact HΦ
     · obtain ⟨hk, c, ⟨hy, hR⟩ | ⟨hy, hR⟩⟩ := hcc <;> subst hk hy
@@ -477,9 +510,12 @@ theorem ctxChain_mono (k : GoInterface) (R R' : GoInterface → Prop) (h : ∀ v
   induction l generalizing x with
   | nil =>
     simp only [ctxChain]
-    iintro (%hr | ⟨%hty, #Hs⟩ | %hcc)
+    iintro (%hr | #Hfor | %hcc)
     · ileft; ipureintro; exact ⟨hr.1, h _ hr.2⟩
-    · iright; ileft; iframe %hty
+    · icases foreignCtxValue_elim x k R $$ Hfor with ⟨%hty, #Hs⟩
+      iright; ileft
+      iapply foreignCtxValue_intro
+      iframe %hty
       imodintro
       iintro %Φ HΦ
       iapply Hs
@@ -635,6 +671,17 @@ theorem ctxValue_valueCtx (q : Loc) (p : GoInterfaceOk) (key val k : GoInterface
     · ipureintro; trivial
     iexists p; iframe #
 
+/-- **L5: a context of another type answers as its own `Value` spec says** (`foreignCtxValue`, the
+caller's). -/
+theorem ctxValue_foreign (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop) :
+    foreignCtxValue (GF := GF) x k R ⊢ ctxValue x k R := by
+  iintro #Hfor
+  unfold ctxValue
+  iexists []
+  simp only [ctxChain]
+  iright; ileft
+  iexact Hfor
+
 /-- **L5: a context of another type answers as its own `Value` spec says.** -/
 theorem ctxValue_other (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop)
     (hty : x.ty ∉ valueSpecialTypes) :
@@ -642,10 +689,8 @@ theorem ctxValue_other (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface �
         WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }}) ⊢
       ctxValue x k R := by
   iintro #Hs
-  unfold ctxValue
-  iexists []
-  simp only [ctxChain]
-  iright; ileft
+  iapply ctxValue_foreign
+  iapply foreignCtxValue_intro
   iframe #
   ipureintro; exact hty
 
