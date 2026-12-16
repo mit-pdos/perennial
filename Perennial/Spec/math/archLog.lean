@@ -20,7 +20,7 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : math.Assumptions]
 
-/-- `math.archLog(x)`: some `float64` (its Go model, `goose/model/overlay/math`: some `float64`). -/
+/-- `math.archLog(x)`: some `float64`. -/
 abbrev math.archLog.spec : Prop :=
   ∀ (x : w64),
     {{ isPkgInit (PROP := IProp GF) pkg_id.math }}

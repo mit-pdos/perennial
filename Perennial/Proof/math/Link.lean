@@ -37,6 +37,7 @@ public import Perennial.Proof.math.frexp_
 public import Perennial.Proof.math.initialize
 public import Perennial.Proof.math.isOddInt
 public import Perennial.Proof.math.ldexp_
+public import Perennial.Proof.math.log_
 public import Perennial.Proof.math.normalize
 public import Perennial.Proof.math.pow_
 public import Perennial.Proof.math.sqrt_
@@ -131,14 +132,17 @@ theorem math.wp_ldexp : math.ldexp.spec (GF := GF) (hG := hG) :=
 theorem math.wp_Ldexp : math.Ldexp.spec (GF := GF) (hG := hG) :=
   math.Ldexp.wp_proof math.wp_ldexp
 
+theorem math.wp_NaN : math.NaN.spec (GF := GF) (hG := hG) :=
+  math.NaN.wp_proof math.wp_Float64frombits
+
+theorem math.wp_log : math.log.spec (GF := GF) (hG := hG) :=
+  math.log.wp_proof math.wp_IsNaN math.wp_IsInf math.wp_NaN math.wp_Inf math.wp_Frexp
+
 theorem math.wp_archLog : math.archLog.spec (GF := GF) (hG := hG) :=
-  math.archLog.wp_proof internal.gomodel.wp_ChooseUint64 math.wp_Float64frombits
+  math.archLog.wp_proof math.wp_Inf math.wp_Frexp math.wp_log internal.gomodel.wp_ChooseUint64 math.wp_Float64frombits
 
 theorem math.wp_Log : math.Log.spec (GF := GF) (hG := hG) :=
   math.Log.wp_proof math.wp_archLog
-
-theorem math.wp_NaN : math.NaN.spec (GF := GF) (hG := hG) :=
-  math.NaN.wp_proof math.wp_Float64frombits
 
 theorem math.wp_Signbit : math.Signbit.spec (GF := GF) (hG := hG) :=
   math.Signbit.wp_proof math.wp_Float64bits
