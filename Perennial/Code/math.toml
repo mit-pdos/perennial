@@ -3,7 +3,7 @@ translate = [
 
   # `Sqrt` (over the trusted `sqrt`, below), the bit casts (`unsafe` views of a float's bytes) and
   # the helpers of the software `sqrt`
-  "Sqrt", "Float64bits", "Float64frombits", "IsNaN", "IsInf", "Abs", "NaN",
+  "Sqrt", "Float64bits", "Float64frombits", "Float32bits", "IsNaN", "IsInf", "Abs", "NaN",
   "uvnan", "mask", "shift", "bias", "MaxFloat64",
 
   # `Ceil` and `Pow` (`pow`, over `Exp`, `Log`, `Modf`, `Frexp`, `Ldexp`) with their pure-Go

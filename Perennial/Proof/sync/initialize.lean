@@ -40,6 +40,9 @@ theorem sync.initialize'.wp_proof
   iframe Hown
   iintro Hown
   wp_auto
+  -- the pool lists `oldPools` and `allPools` (`poolCleanup`'s, never called by the model)
+  wp_apply wp_GlobalAlloc (V := GoSlice) _ _ as Hold
+  wp_apply wp_GlobalAlloc (V := GoSlice) _ _ as Hall
   wp_apply wp_synctest_initialize _ Hinit.2.2.2.2.2.1 $$ Hown as ⟨Hown, #Hsynctest⟩
   wp_apply wp_race_initialize _ Hinit.2.2.2.2.1 $$ Hown as ⟨Hown, #Hrace⟩
   wp_apply wp_isync_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #Hisync⟩

@@ -900,6 +900,26 @@ noncomputable def ContainsAny.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
+/-- ContainsRune reports whether the Unicode code point r is within s.
+
+    go: strings.go:72:6 -/
+noncomputable def ContainsRune.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "r"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.rune))) (Var "r"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (Var "s"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (App (App (App (Val (GoInstruction (FuncResolve IndexRune []))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
 /-- LastIndex returns the index of the last instance of substr in s, or -1 if substr is not present in s.
 
     go: strings.go:82:6 -/
@@ -1975,6 +1995,53 @@ noncomputable def trimLeftASCII.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))
 
+/-- go: strings.go:1029:6 -/
+noncomputable def trimLeftUnicode.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "cutset"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "cutset" (App (Val (GoInstruction (GoAlloc go.string))) (Var "cutset"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (Var "s"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))) (Val #(W64 0)))))) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.unicode.utf8.DecodeRuneInString []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.rune))) (App (Val (GoInstruction (GoZeroVal go.rune))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (Val (GoInstruction (Slice go.string))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))) (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$s")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "cutset"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (App (App (App (Val (GoInstruction (FuncResolve ContainsRune []))) (Val #())) (Var "$a0")) (Var "$a1")))))
+  (App (Val doBreak) (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "r") (Var "$r0"))))))))))))))
+  (Lam BAnon
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))
+
 /-- TrimPrefix returns s without the provided leading prefix string.
     If s doesn't start with prefix, s is returned unchanged.
 
@@ -2295,6 +2362,39 @@ noncomputable def Cut.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0")))))))))))))))
   (Pair (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.string))) (Var "$res1"))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res2"))))))))))))
+
+/-- CutPrefix returns s without the provided leading prefix string
+    and reports whether it found the prefix.
+    If s doesn't start with prefix, CutPrefix returns s, false.
+    If prefix is the empty string, CutPrefix returns s, true.
+
+    go: strings.go:1281:6 -/
+noncomputable def CutPrefix.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "prefix"
+  (Let "after" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Let "$res0" (Var "after")
+  (Let "found" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "found")
+  (Seq (App (Val exceptionDo)
+  (Let "prefix" (App (Val (GoInstruction (GoAlloc go.string))) (Var "prefix"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (Var "s"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.string))) (Var "prefix"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.stringslite.CutPrefix []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0")))))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1"))))))))))
 
 noncomputable instance info' : PkgInfo pkg_id.strings where
   pkgImportedPkgs := [pkg_id.internal.gomodel, pkg_id.internal.bytealg, pkg_id.unicode.utf8, pkg_id.internal.stringslite, pkg_id.unicode, pkg_id.io, pkg_id.sync]
@@ -2885,6 +2985,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Count_unfold : FuncUnfold Count [] Count.impl
   Contains_unfold : FuncUnfold Contains [] Contains.impl
   ContainsAny_unfold : FuncUnfold ContainsAny [] ContainsAny.impl
+  ContainsRune_unfold : FuncUnfold ContainsRune [] ContainsRune.impl
   LastIndex_unfold : FuncUnfold LastIndex [] LastIndex.impl
   IndexByte_unfold : FuncUnfold IndexByte [] IndexByte.impl
   IndexRune_unfold : FuncUnfold IndexRune [] IndexRune.impl
@@ -2901,11 +3002,13 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   TrimLeft_unfold : FuncUnfold TrimLeft [] TrimLeft.impl
   trimLeftByte_unfold : FuncUnfold trimLeftByte [] trimLeftByte.impl
   trimLeftASCII_unfold : FuncUnfold trimLeftASCII [] trimLeftASCII.impl
+  trimLeftUnicode_unfold : FuncUnfold trimLeftUnicode [] trimLeftUnicode.impl
   TrimPrefix_unfold : FuncUnfold TrimPrefix [] TrimPrefix.impl
   TrimSuffix_unfold : FuncUnfold TrimSuffix [] TrimSuffix.impl
   EqualFold_unfold : FuncUnfold EqualFold [] EqualFold.impl
   Index_unfold : FuncUnfold Index' [] Index.impl
   Cut_unfold : FuncUnfold Cut [] Cut.impl
+  CutPrefix_unfold : FuncUnfold CutPrefix [] CutPrefix.impl
   import_gomodel_Assumption : _root_.Perennial.internal.gomodel.Assumptions
   import_bytealg_Assumption : _root_.Perennial.internal.bytealg.Assumptions
   import_utf8_Assumption : _root_.Perennial.unicode.utf8.Assumptions
@@ -2933,6 +3036,7 @@ attribute [instance] Assumptions.Builder_instance
   Assumptions.Count_unfold
   Assumptions.Contains_unfold
   Assumptions.ContainsAny_unfold
+  Assumptions.ContainsRune_unfold
   Assumptions.LastIndex_unfold
   Assumptions.IndexByte_unfold
   Assumptions.IndexRune_unfold
@@ -2949,11 +3053,13 @@ attribute [instance] Assumptions.Builder_instance
   Assumptions.TrimLeft_unfold
   Assumptions.trimLeftByte_unfold
   Assumptions.trimLeftASCII_unfold
+  Assumptions.trimLeftUnicode_unfold
   Assumptions.TrimPrefix_unfold
   Assumptions.TrimSuffix_unfold
   Assumptions.EqualFold_unfold
   Assumptions.Index_unfold
   Assumptions.Cut_unfold
+  Assumptions.CutPrefix_unfold
   Assumptions.import_gomodel_Assumption
   Assumptions.import_bytealg_Assumption
   Assumptions.import_utf8_Assumption

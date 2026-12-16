@@ -6,5 +6,12 @@ translate = ["!*", "LittleEndian", "littleEndian*", "BigEndian", "bigEndian*", "
   "MaxVarintLen64", "ReadUvarint", "ReadVarint", "PutUvarint", "PutVarint"]
 imports = ["*"]
 
+# `dataSize` and `(*encoder).value` (binary.go), `Write`'s reflection path for a value the fast path
+# (`intDataSize`) does not cover: they walk the value by `reflect` (`Kind`, `Type().Elem()`,
+# `NumField`, `Field`, the `structSize` cache, a `sync.Map` keyed by `reflect.Type`), which the reflect
+# model does not provide. `opaque` bodies (TrustedCode/encoding/binary.lean), nothing claimed
+# (etcd-grove#94).
+trusted = ["dataSize", "encoder.value"]
+
 # translate the definitions of all type declarations goose supports
 translate_types = true

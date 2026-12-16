@@ -1,6 +1,6 @@
-# `IndexByte`, `Index`, `Cut`: strings.IndexByte and strings.Cut; they call internal/bytealg's
+# `IndexByte`, `Index`, `Cut`, `CutPrefix`: strings.IndexByte, strings.Cut and strings.CutPrefix; they call internal/bytealg's
 # `IndexByteString` and `IndexString`, translated from their Go models (Code/internal/bytealg.toml)
-translate = ["!*", "Clone", "HasPrefix", "HasSuffix", "TrimPrefix", "TrimSuffix", "IndexByte", "Index", "Cut"]
+translate = ["!*", "Clone", "HasPrefix", "HasSuffix", "TrimPrefix", "TrimSuffix", "IndexByte", "Index", "Cut", "CutPrefix"]
 imports = ["!*", "internal/bytealg"]
 
 # translate the definitions of all type declarations goose supports

@@ -2,6 +2,7 @@
 module
 
 public import Perennial.Proof.ProofPrelude
+public import Perennial.ManualProof.encoding.binary
 public import Perennial.GeneratedProof.errors
 public import Perennial.GeneratedProof.io
 public import Perennial.GeneratedProof.math

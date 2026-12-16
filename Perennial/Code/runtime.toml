@@ -28,7 +28,10 @@ translate_types = true
 # (TrustedCode/runtime.lean) that the generated `Assumptions` pin the function table to
 # (`init.«k»_unfold`). Nothing is claimed of those bodies here: a client that runs `runtime`'s
 # initializer states, as its own trust-boundary assumption, that they return.
-trusted = ["Gosched", "callers", "buildVersion",
+# `Stack` (mprof.go: stops the world and walks goroutine stacks with the runtime's traceback): an
+# `opaque` body (TrustedCode/runtime.lean), nothing claimed; net/http's `conn.serve` calls it on a
+# handler panic (etcd-grove#94).
+trusted = ["Gosched", "callers", "buildVersion", "Stack",
   "init.0", "init.1", "init.2", "init.3", "init.4", "init.5", "init.6", "init.7", "init.8"]
 
 # --- skipped package variables (`[[skip]]`, README "Skipped package variables"; review-trusted R11).
