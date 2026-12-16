@@ -246,3 +246,29 @@ a context the caller supplied and whose `Value` method the caller specifies. The
 caller-supplied method from one a spec claims of the package's own values. New:
 `foreignCtxValue_eq`, `foreignCtxValue_intro`, `foreignCtxValue_elim` and the law `ctxValue_foreign`
 (`ctxValue_other` is kept, through it).
+
+## 10. `isContext` carries its innermost `*cancelCtx` (2026-12-16)
+
+Requested by etcd-grove (#94, option (P), approved by its coordinator): a `*valueCtx` over *any*
+`isContext` context should be a context, without the extra premise `innerCancelCtx` of section 8
+(etcd-grove's exported contracts take `isContext` of contexts they did not build, and `withVersion`'s
+and `WithRequireLeader`'s bodies wrap such a context in a `*valueCtx`). Proofs and definitions only:
+no axiom, no trusted code.
+
+- **`isContextDef` gains a last clause, `"#HInner" ∷ innerCancelCtx c s`**: the chain form
+  (`ctxValue c cancelCtxKeyAny (· = ptr pc)`, with `isCancelCtxOf pc s.Done_gn Pp ∗ □ (□ Pp -∗
+  s.PDone)`) of what `"#HValue"` and `"#HParentCC"` say in WP form. `innerCancelCtx` and the
+  definitions it is written in (`ctxChain`, `ctxValue`, `foreignCtxValue`, `keyEqOk`, `notIntPtrKey`,
+  `CtxLink`, `valueSpecialTypes`, `ctxValueFrom`, `vctxField`; and `backgroundCtxVal`, `todoCtxVal`,
+  `ctxField`, `tcc`) move into `Base.lean`, names and statements unchanged; `innerCancelCtx_weaken`
+  moves with them. `CtxValue.lean` keeps the laws.
+- **`"#HValue"` and `"#HParentCC"` are kept** although they follow from `"#HInner"` and `"#HDone"`
+  (`ctxValue_Value`, `wp_parentCancelCtx_inner_of`): deriving `"#HParentCC"` needs
+  `sync.atomic.Value.Load.spec`, which their users (`propagateCancel`, `removeChild`, ...) do not take.
+- **Producers**: `isContext_cancelCtx_of` (`pc = c`, `ctxValue_cancel_key`), `isContext_timerCtx_of`
+  (`pc = tcc c`, `ctxValue_timer_key`), `isContext_valueCtx_of` (`innerCancelCtx_valueCtx` from the
+  parent's `"#HInner"`), `isContext_weaken` (`innerCancelCtx_weaken`). No new premise.
+- **New statements**: `isContext_valueCtx[_notIntPtr][_of]` and `wp_WithValue_ctx` take `isContext p s`
+  only and give `isContext q s` only. New law `isContext_innerCancelCtx : isContext c s ⊢
+  innerCancelCtx c s`. The `Background()` deadline triples (`wp_WithDeadlineCause_Background`, ...)
+  keep `innerCancelCtx` in their posts (now redundant).

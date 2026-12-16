@@ -12,6 +12,8 @@ read from its `Context` field; a `*valueCtx`, whose fields are given; and a root
 `*cancelCtx` or a `*timerCtx`, where `value` stops. The laws (`ctxValue_background`,
 `ctxValue_todo`, `ctxValue_cancel`, `ctxValue_timer`, `ctxValue_valueCtx`, `ctxValue_foreign`, `ctxValue_other`,
 `ctxValue_cancel_key`, `ctxValue_timer_key`) build it; `wp_value` and `ctxValue_Value` use it.
+The definitions (`ctxChain`, `ctxValue`, `foreignCtxValue`, ...) are in `Base.lean`, since
+`isContext`'s `"#HInner"` (`innerCancelCtx`) is written in them; this file has their laws.
 -/
 module
 
@@ -30,138 +32,6 @@ namespace Perennial
 open Iris Iris.BI Iris.ProgramLogic Iris.Std
 
 namespace context
-
-section defs
-variable [GooseExts] [GooseSemantics] [GooseInterp]
-variable [go_gctx : GoGlobalContext]
-variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
-variable [sem : go.Semantics]
-variable [package_sem : context.Assumptions]
-
-/-- The `Context` field of the `*valueCtx` `p`. -/
-abbrev vctxField [GoSemanticsFunctions] (p : Loc) : Loc :=
-  structFieldRef context.valueCtx go!"Context" p
-
-/-- The types whose fields `context.value` reads directly (or returns `nil` for), instead of
-calling their `Value` method. -/
-def valueSpecialTypes : List go.GoType :=
-  [go.GoType.PointerType valueCtx.ty, go.GoType.PointerType cancelCtx.ty, withoutCancelCtx.ty,
-   go.GoType.PointerType timerCtx.ty, backgroundCtx.ty, todoCtx.ty]
-
-/-- Comparing `k` with `key` (as `any`, either way round) does not panic: when both hold values of
-the same dynamic type, that type's comparison of them is equality of values. -/
-def keyEqOk (k key : GoInterface) : IProp GF :=
-  iprop(□ ∀ (ki kk : GoInterfaceOk) (Φ : val → IProp GF),
-    ⌜(k = GoInterface.ok ki ∧ key = GoInterface.ok kk ∨ k = GoInterface.ok kk ∧
-      key = GoInterface.ok ki) ∧ ki.ty = kk.ty⌝ -∗
-    Φ #(decide (ki.v = kk.v)) -∗
-    WP gl(CheckComparable ki.ty ;; GoOp GoEquals ki.ty glv((ki.v, kk.v))) {{ Φ }})
-
-instance keyEqOk_persistent (k key : GoInterface) : Persistent (keyEqOk (GF := GF) k key) := by
-  unfold keyEqOk; infer_instance
-
-/-- `k` is not a `*int` key, so comparing it with `&cancelCtxKey` (as `any`) is `false` without
-comparing pointers. -/
-def notIntPtrKey (k : GoInterface) : Prop :=
-  ∀ ki : GoInterfaceOk, k = GoInterface.ok ki → ki.ty ≠ go.GoType.PointerType go.int
-
-/-- One link of the chain `context.value` walks. -/
-inductive CtxLink where
-  | cancel (c : Loc)
-  | timer (c : Loc)
-  | valCtx (p : Loc) (key val : GoInterface)
-
-/-- **A context `x` of another type answers `k` with a result satisfying `R`, as its own `Value`
-says**: `x` is none of the types `context.value` handles itself (`valueSpecialTypes`), and its
-`Value` method, called with `k`, returns such a result. A fact about a context the caller
-supplied, whose `Value` method the caller specifies (`callerSupplied`): the specs of the package
-only pass it on. Persistent. -/
-def foreignCtxValue (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop) : IProp GF :=
-  callerSupplied iprop(⌜x.ty ∉ valueSpecialTypes⌝ ∗
-    □ ∀ Φ : val → IProp GF, ▷ (∀ v : GoInterface, ⌜R v⌝ -∗ Φ #v) -∗
-      WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }})
-
-instance foreignCtxValue_persistent (x : GoInterfaceOk) (k : GoInterface)
-    (R : GoInterface → Prop) : Persistent (foreignCtxValue (GF := GF) x k R) := by
-  unfold foreignCtxValue callerSupplied; infer_instance
-
-/-- `foreignCtxValue`, unfolded. -/
-theorem foreignCtxValue_eq (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop) :
-    foreignCtxValue (GF := GF) x k R = iprop(⌜x.ty ∉ valueSpecialTypes⌝ ∗
-      □ ∀ Φ : val → IProp GF, ▷ (∀ v : GoInterface, ⌜R v⌝ -∗ Φ #v) -∗
-        WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }}) := rfl
-
-theorem foreignCtxValue_intro (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop) :
-    iprop(⌜x.ty ∉ valueSpecialTypes⌝ ∗
-      □ ∀ Φ : val → IProp GF, ▷ (∀ v : GoInterface, ⌜R v⌝ -∗ Φ #v) -∗
-        WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }}) ⊢
-      foreignCtxValue (GF := GF) x k R := .rfl
-
-theorem foreignCtxValue_elim (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop) :
-    foreignCtxValue (GF := GF) x k R ⊢ iprop(⌜x.ty ∉ valueSpecialTypes⌝ ∗
-      □ ∀ Φ : val → IProp GF, ▷ (∀ v : GoInterface, ⌜R v⌝ -∗ Φ #v) -∗
-        WP (App (Val #(methods x.ty go!"Value" x.v)) (Val #k)) {{ Φ }}) := .rfl
-
-/-- `x` is the head of the chain `l` of contexts `value(x, k)` walks, ending at a root whose
-answer satisfies `R` (persistent). The roots: `Background()` or `TODO()` (`nil`); a context of
-another type, with its own `Value` spec, supplied by the caller (`foreignCtxValue`); or, at the key `&cancelCtxKey` only, a `*cancelCtx` `c`
-(which answers `c`) or a `*timerCtx` `c` (which answers its embedded `*cancelCtx`, `tcc c`). -/
-def ctxChain (k : GoInterface) (R : GoInterface → Prop) : GoInterfaceOk → List CtxLink → IProp GF
-  | x, [] =>
-      iprop(⌜(x = backgroundCtxVal ∨ x = todoCtxVal) ∧ R interface.nil⌝ ∨
-        foreignCtxValue x k R ∨
-        ⌜k = cancelCtxKeyAny ∧ ∃ c : Loc,
-          (x = interface.mk (go.GoType.PointerType cancelCtx.ty) #c ∧
-            R (interface.mkOk (go.GoType.PointerType cancelCtx.ty) #c)) ∨
-          (x = interface.mk (go.GoType.PointerType timerCtx.ty) #c ∧
-            R (interface.mkOk (go.GoType.PointerType cancelCtx.ty) #(tcc c)))⌝)
-  | x, .cancel c :: l =>
-      iprop(⌜x = interface.mk (go.GoType.PointerType cancelCtx.ty) #c ∧ notIntPtrKey k⌝ ∗
-        ∃ p : GoInterfaceOk, ctxField c ↦□ (interface.ok p : GoInterface) ∗ ctxChain k R p l)
-  | x, .timer c :: l =>
-      iprop(⌜x = interface.mk (go.GoType.PointerType timerCtx.ty) #c ∧ notIntPtrKey k⌝ ∗
-        ∃ p : GoInterfaceOk, ctxField (tcc c) ↦□ (interface.ok p : GoInterface) ∗
-          ctxChain k R p l)
-  | x, .valCtx q key val :: l =>
-      iprop(⌜x = interface.mk (go.GoType.PointerType valueCtx.ty) #q⌝ ∗
-        ∃ p : GoInterfaceOk, vctxField q ↦□ (interface.ok p : GoInterface) ∗
-          structFieldRef context.valueCtx go!"key" q ↦□ key ∗
-          structFieldRef context.valueCtx go!"val" q ↦□ val ∗ keyEqOk k key ∗
-          (if k = key then iprop(⌜R val⌝) else ctxChain k R p l))
-
-instance ctxChain_persistent (k : GoInterface) (R : GoInterface → Prop) (x : GoInterfaceOk)
-    (l : List CtxLink) : Persistent (ctxChain (GF := GF) k R x l) := by
-  induction l generalizing x with
-  | nil => unfold ctxChain; infer_instance
-  | cons a l ih =>
-    cases a with
-    | cancel c => unfold ctxChain; infer_instance
-    | timer c => unfold ctxChain; infer_instance
-    | valCtx q key val =>
-      unfold ctxChain
-      by_cases h : k = key
-      · simp only [h, ite_true]; infer_instance
-      · simp only [h, ite_false]; infer_instance
-
-/-- **`x.Value(k)` and `context.value(x, k)` return a result satisfying `R`** (persistent). -/
-def ctxValue (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop) : IProp GF :=
-  iprop(∃ l : List CtxLink, ctxChain k R x l)
-
-/-- **`child` answers every key that is not a `*int` as `parent` does** (persistent): what
-`WithCancel(parent)` and the deadline constructors give of the new context. -/
-def ctxValueFrom (parent child : GoInterfaceOk) : IProp GF :=
-  iprop(□ ∀ (k : GoInterface) (R : GoInterface → Prop), ⌜notIntPtrKey k⌝ -∗
-    ctxValue parent k R -∗ ctxValue child k R)
-
-instance ctxValueFrom_persistent (parent child : GoInterfaceOk) :
-    Persistent (ctxValueFrom (GF := GF) parent child) := by
-  unfold ctxValueFrom; infer_instance
-
-instance ctxValue_persistent (x : GoInterfaceOk) (k : GoInterface) (R : GoInterface → Prop) :
-    Persistent (ctxValue (GF := GF) x k R) := by
-  unfold ctxValue; infer_instance
-
-end defs
 
 section proofs
 variable [GooseExts] [GooseSemantics] [GooseInterp]

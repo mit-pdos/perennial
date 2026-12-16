@@ -273,7 +273,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
       iunfold isContext at Hctx2
       iunfold isContextDef at Hctx2
       icases Hctx2 with ⟨#HDeadline, #HDone, #HErr, #HValue, #HErrDone, #HDoneFresh, ⟨%hstop, #HPar⟩,
-        #Hcci⟩
+        #Hcci, -⟩
       ihave #Hi := Hcci
       iunfold isClosedchanInit at Hi
       icases Hi with ⟨%cch, %γc, #Hcch, #Hcchan, #Hcinv⟩

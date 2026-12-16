@@ -165,7 +165,7 @@ theorem wp_WithCancel_ctx_of
   ihave #Hctx2 := Hctx
   iunfold isContext at Hctx2
   iunfold isContextDef at Hctx2
-  icases Hctx2 with ⟨-, -, -, -, -, -, -, #Hcci⟩
+  icases Hctx2 with ⟨-, -, -, -, -, -, -, #Hcci, -⟩
   iapply wp_WithCancel_gen parent iprop(s.PDone ∨ PDone') iprop(isContext parent s)
       (fun c γ => by
         iintro %Φ ⟨#Hpkg, #Hc, Hf, #Hctx⟩ HΦ

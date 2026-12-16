@@ -243,7 +243,14 @@ theorem isContext_timerCtx_of
       inext; iintro -
       iapply HΦ $$ Hc
       imodintro; iintro -; rw [hP]; itrivial
+  isplitl []
   · iapply isCancelCtxOf_closedchan $$ Hc
+  unfold innerCancelCtx
+  iexists (tcc c), iprop(True)
+  isplitl []
+  · iapply ctxValue_timer_key
+  iframe #
+  imodintro; iintro -; rw [hP]; itrivial
 
 /-- `(*Timer).Stop()` for a timer made by `AfterFunc` (`isFuncTimer`): some `bool` (the second case
 of `time.Timer.Stop.spec`; `time.Timer.wp_Stop_func` in `time`'s `Results`). -/
