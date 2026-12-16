@@ -127,6 +127,10 @@ func (suite *GoTestSuite) TestMinGeneric() {
 	suite.Equal(true, testMinGeneric())
 }
 
+func (suite *GoTestSuite) TestPrintBuiltins() {
+	suite.Equal(true, testPrintBuiltins())
+}
+
 func (suite *GoTestSuite) TestClosureBasic() {
 	suite.Equal(true, testClosureBasic())
 }
