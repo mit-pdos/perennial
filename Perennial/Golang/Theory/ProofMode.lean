@@ -639,6 +639,18 @@ meta register_option goose.wp.symSimpCheck : Bool := {
     result, and fail where they differ"
 }
 
+meta register_option goose.wp.accessFilter : Bool := {
+  defValue := true
+  descr := "let `wp_load`/`wp_store` skip the hypotheses for which the `Access` search \
+    certainly fails (`accessFilter`; same results, faster in large contexts)"
+}
+
+meta register_option goose.wp.accessFilterCheck : Bool := {
+  defValue := false
+  descr := "check `accessFilter`: run the `Access` search on the hypotheses it skips too, \
+    and fail if one succeeds"
+}
+
 meta register_option goose.wp.unfoldSliceLiterals : Bool := {
   defValue := false
   descr := "let `wp_pures`/`wp_auto` step slice composite literals \
