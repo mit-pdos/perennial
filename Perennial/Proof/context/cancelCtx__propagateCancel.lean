@@ -288,6 +288,8 @@ theorem context.cancelCtx.propagateCancel.wp_proof
       wp_auto
       ihave #Hdg := isContextDone_doneGn _ _ _ $$ Hd
       simp only [childCancelSpec]
+      ihave #Hkc := Hk
+      icases Hkc with ⟨-, #Hkc⟩
       by_cases hcc : ch = cch
       · subst hcc
         imod HDoneFresh $$ Hdg with #Hfr
@@ -312,7 +314,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
           wp_auto
           wp_apply HErrDone $$ Hcl as %e %htyped #Hce #Hpd
           wp_apply wp_Cause parent s $$ [$Hctx] as %cause -
-          wp_apply Hk
+          wp_apply Hkc
           · ipureintro; exact htyped
           · iexact Hce
           · iexact Hpd
@@ -341,7 +343,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
           wp_auto
           wp_apply HErrDone $$ Hcl as %e %htyped #Hce #Hpd
           wp_apply wp_Cause parent s $$ [$Hctx] as %cause -
-          wp_apply Hk
+          wp_apply Hkc
           · ipureintro; exact htyped
           · iexact Hce
           · iexact Hpd
@@ -439,7 +441,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
           wp_auto
           erw [ite_eq_left ht]
           wp_auto
-          wp_apply Hk
+          wp_apply Hkc
           · ipureintro; exact ht
           · iexact Hce
           · imodintro; iapply HPp; imodintro; iapply Hpd; ipureintro; simp

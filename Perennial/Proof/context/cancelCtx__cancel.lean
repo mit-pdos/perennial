@@ -176,6 +176,7 @@ theorem context.cancelCtx.cancel.wp_proof
                  | nil => simp only [childCancelSpec]; iexfalso; iexact Hsp
                  | ok ki =>
                  simp only [childCancelSpec]
+                 icases Hsp with ⟨-, #Hsp⟩
                  wp_auto
                  wp_apply Hsp
                  · ipureintro; exact herr

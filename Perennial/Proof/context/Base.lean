@@ -461,11 +461,18 @@ def cancelCtxInv (c : Loc) (γ : ContextNames) (P : IProp GF) (A : GoInterface �
       else iprop(⌜isTypedErr e⌝ ∗ isCtxErr e ∗ □ P ∗ ContextClosed γ ∗ ⌜A e⌝)))
 
 /-- The spec a parent `*cancelCtx` (with Done proposition `P`) keeps for each child `k` in its
-`children` map: `k.cancel(false, err, cause)` for a typed error `err` that is `Canceled`'s or
-`DeadlineExceeded`'s value (`isCtxErr`), given `□ P`. -/
+`children` map: `k` is a `*cancelCtx`, a `*timerCtx` or an `*afterFuncCtx` (the only `canceler`s
+`propagateCancel` is called with: go1.27.3 `src/context/context.go:279` `withCancel`, `:644`
+`WithDeadlineCause`, `:330` `AfterFunc`; `children[child]` is set only at `:502`), and
+`k.cancel(false, err, cause)` for a typed error `err` that is `Canceled`'s or `DeadlineExceeded`'s
+value (`isCtxErr`), given `□ P`. The type makes the `cancel` method one of the package's own
+(`context.Assumptions` pins it), so a context predicate claims no `cancel` of an unknown type. -/
 def childCancelSpec (P : IProp GF) (k : GoInterface) : IProp GF :=
   match k with
-  | .ok ki => iprop(□ (∀ (err cause : GoInterface) (Φ : val → IProp GF),
+  | .ok ki => iprop(⌜ki.ty = go.GoType.PointerType context.cancelCtx.ty ∨
+      ki.ty = go.GoType.PointerType context.timerCtx.ty ∨
+      ki.ty = go.GoType.PointerType context.afterFuncCtx.ty⌝ ∗
+    □ (∀ (err cause : GoInterface) (Φ : val → IProp GF),
       ⌜isTypedErr err⌝ -∗ isCtxErr err -∗ □ P -∗ ▷ Φ #() -∗
       WP (App (App (App (Val #(methods ki.ty go!"cancel" ki.v)) (Val #false)) (Val #err))
         (Val #cause)) {{ Φ }}))
@@ -1144,7 +1151,9 @@ theorem childCancelSpec_true (Q : IProp GF) (k : GoInterface) :
   | nil => simp only [childCancelSpec]; iintro H; iexact H
   | ok ki =>
     simp only [childCancelSpec]
-    iintro #H
+    iintro ⟨%hty, #H⟩
+    isplitl []
+    · ipureintro; exact hty
     imodintro
     iintro %err %cause %Φ %herr #Hce #- HΦ
     iapply H $$ %err %cause %Φ %herr Hce [] HΦ
@@ -1158,7 +1167,9 @@ theorem childCancelSpec_mono (P Q : IProp GF) (k : GoInterface) :
   | nil => simp only [childCancelSpec]; iintro - H; iexact H
   | ok ki =>
     simp only [childCancelSpec]
-    iintro #HQP #H
+    iintro #HQP ⟨%hty, #H⟩
+    isplitl []
+    · ipureintro; exact hty
     imodintro
     iintro %err %cause %Φ %herr #Hce #Hq HΦ
     iapply H $$ %err %cause %Φ %herr Hce [] HΦ

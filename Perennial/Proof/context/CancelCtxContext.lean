@@ -126,6 +126,8 @@ theorem childCancelSpec_cancelCtx_of
   have wp_cancelCtx_cancel := wp_cancelCtx_cancel_any_of wp_cancelCtx_cancel
   iintro ⟨#Hpkg, #Hc, #HQ⟩
   simp only [childCancelSpec]
+  isplitl []
+  · ipureintro; first | trivial | simp
   imodintro
   iintro %err %cause %Φ %herr #Hce #Hq HΦ
   iapply wp_cancelCtx_cancel c γ P false err cause herr $$ [$Hpkg $Hc $Hce]
