@@ -13,6 +13,7 @@ public import Perennial.Proof.internal.reflectlite.ValueOf
 public import Perennial.Proof.internal.reflectlite.Value__Elem
 public import Perennial.Proof.internal.reflectlite.Value__IsNil
 public import Perennial.Proof.internal.reflectlite.Value__Kind
+public import Perennial.Proof.internal.reflectlite.Value__Len
 public import Perennial.Proof.internal.reflectlite.Value__Set
 public import Perennial.Proof.internal.reflectlite.Value__Type
 public import Perennial.Proof.internal.reflectlite.Value__assignTo
@@ -68,6 +69,9 @@ theorem internal.reflectlite.Value.wp_IsNil [HasExt reflectExt] : internal.refle
 
 theorem internal.reflectlite.Value.wp_Kind : internal.reflectlite.Value.Kind.spec (GF := GF) (hG := hG) :=
   internal.reflectlite.Value.Kind.wp_proof internal.reflectlite.flag.wp_kind
+
+theorem internal.reflectlite.Value.wp_Len [HasExt reflectExt] : internal.reflectlite.Value.Len.spec (GF := GF) (hG := hG) :=
+  internal.reflectlite.Value.Len.wp_proof internal.reflectlite.flag.wp_kind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_SliceLen
 
 theorem internal.reflectlite.wp_isDefined [HasExt reflectExt] : internal.reflectlite.isDefined.spec (GF := GF) (hG := hG) :=
   internal.reflectlite.isDefined.wp_proof internal.reflectcore.wp_TypeIdentByName internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_PtrTok

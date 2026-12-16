@@ -61,6 +61,7 @@ theorem strconv.initialize'.wp_proof
   wp_auto
   wp_apply wp_GlobalAlloc (V := GoInterface) ErrSyntax go.error as HS
   wp_apply wp_GlobalAlloc (V := GoInterface) ErrRange go.error as HR
+  wp_apply wp_GlobalAlloc (V := GoSlice) isGraphic (go.GoType.SliceType go.uint16) as HG
   wp_apply wp_GlobalAlloc (V := GoSlice) isNotPrint32 (go.GoType.SliceType go.uint16) as HNP32
   wp_apply wp_GlobalAlloc (V := GoSlice) isPrint32 (go.GoType.SliceType go.uint32) as HP32
   wp_apply wp_GlobalAlloc (V := GoSlice) isNotPrint16 (go.GoType.SliceType go.uint16) as HNP16
@@ -121,6 +122,13 @@ theorem strconv.initialize'.wp_proof
     iframe HNP32 Hsl
     ipureintro; rfl
   iclear Hsl HNP32
+  -- `isGraphic` (read only by `isInGraphicList`; not part of `isInit`)
+  wp_apply wp_slice_literal_size (V := w16) (t := go.uint16) 16 _ _ (by rfl)
+  isplitr
+  · ipureintro; rfl
+  iintro %sl ⟨Hsl, -⟩
+  wp_auto
+  iclear Hsl HG
   wp_apply errors.wp_New_errorString as %xR #ER
   ipersist HR
   -- the store into `ErrSyntax` ends the initializer: keep an update to make its cell

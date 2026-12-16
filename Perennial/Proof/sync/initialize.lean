@@ -42,8 +42,8 @@ theorem sync.initialize'.wp_proof
   wp_auto
   wp_apply wp_synctest_initialize _ Hinit.2.2.2.2.2.1 $$ Hown as ⟨Hown, #Hsynctest⟩
   wp_apply wp_race_initialize _ Hinit.2.2.2.2.1 $$ Hown as ⟨Hown, #Hrace⟩
-  wp_apply wp_gomodel_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #Hgomodel⟩
-  wp_apply wp_isync_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #Hisync⟩
+  wp_apply wp_isync_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #Hisync⟩
+  wp_apply wp_gomodel_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #Hgomodel⟩
   wp_apply wp_atomic_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #Hatomic⟩
   -- init.0 (`runtime_registerPoolCleanup(poolCleanup)`) and init.1
   -- (`runtime_notifyListCheck(unsafe.Sizeof(n))`): the models' bodies only allocate their parameters

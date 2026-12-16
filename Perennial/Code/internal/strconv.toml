@@ -12,6 +12,21 @@ translate = [
   # the constants the tables use
   "float32MantBits", "float32ExpBits", "float32Bias", "float64MantBits", "float64ExpBits",
   "float64Bias",
+  # AppendFloat (ftoa.go) and what it needs: the `%b`/`%x` formats, the Dragonbox shortest
+  # formatting (ftoadbox.go), the fixed-precision one (ftoafixed.go), the multiprecision decimal
+  # (decimal.go), the 128-bit helpers and the powers of ten (math.go, pow10tab.go), and the bit
+  # casts (deps.go)
+  "AppendFloat", "genericFtoa", "bigFtoa", "formatDigits", "roundShortest", "fmtE", "fmtF",
+  "fmtB", "fmtX", "AppendUint", "AppendInt", "lowerhex", "upperhex", "float32bits", "float64bits",
+  "dboxFtoa", "dboxFtoa64", "dboxFtoa32", "dboxDigits", "uadd128", "umul64", "umul96Upper64",
+  "umul96Lower64", "umul128Upper64", "umul192Upper128", "umul192Lower128", "dboxMulPow64",
+  "dboxMulPow32", "dboxParity64", "dboxParity32", "dboxDelta64", "dboxDelta32",
+  "mulLog10_2MinusLog10_4Over3", "floatMantBits64", "floatMantBits32", "dboxRange64",
+  "dboxRange32", "dboxRoundUp64", "dboxRoundUp32", "dboxPow64", "dboxPow32", "trimZeros",
+  "fixedFtoa", "umul128", "umul192", "pow10", "mulLog10_2", "mulLog2_10", "bool2uint",
+  "divisiblePow5", "pow10Tab", "pow10Min", "pow10Max",
+  "decimal.Assign", "decimal.Shift", "decimal.Round", "decimal.RoundDown", "decimal.RoundUp",
+  "trim", "rightShift", "leftShift", "prefixIsLessThan", "shouldRoundUp", "uintSize", "maxShift",
 ]
 imports = ["!*", "math/bits"]
 trusted = ["lower"]
@@ -20,10 +35,3 @@ trusted = ["lower"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true
-
-[[skip]]
-names = ["pow10Tab"]
-reason = """
-A 696-entry array literal of 128-bit powers of ten (pow10tab.go, generated): stores constants,
-cannot panic and has no effect beyond the variable. Read only by `pow10` (math.go), which only
-the float conversions (`ParseFloat`, `FormatFloat` and their helpers) call; none is translated."""

@@ -7,6 +7,7 @@
 package sync
 
 import (
+	"internal/gomodel"
 	"sync/atomic"
 )
 
@@ -138,4 +139,13 @@ func runtime_notifyListNotifyOne(l *notifyList) {
 // size of notifyList; the type is the real one, so its size is the runtime's,
 // and the check passes.
 func runtime_notifyListCheck(size uintptr) {
+}
+
+// MODEL: Go's fatal (runtime/panic.go, sync_fatal: a push linkname, no Go body)
+// prints the message and ends the program, and recover cannot catch it. The
+// model has no behaviour there (gomodel.Stuck), as internal/sync's: a verified
+// program never calls it (RWMutex.Unlock and rUnlockSlow of an unlocked
+// RWMutex, WaitGroup.Add across synctest bubbles).
+func fatal(string) {
+	gomodel.Stuck()
 }

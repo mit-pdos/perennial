@@ -57,11 +57,21 @@ variable [GooseExts] [GoGlobalContext]
 /-- `Assume c` goes into an endless loop if `c` does not hold, so proofs can assume that it holds.
 Go's `Assume` panics there instead: this model does not have that behaviour (nor a deferred
 `recover` catching the panic). It is intended: `Assume` is the library's explicit verification
-assumption (the program's author asserts `c`), the one declaration of `primitive` whose model has
-fewer behaviours than Go. -/
+assumption (the program's author asserts `c`), one of the two declarations of `primitive` whose model has
+fewer behaviours than Go (`Assert` is the other). -/
 def Assume.impl : val :=
   λ: "cond", if: Var "cond" then #()
              else (rec: "loop" <> := Var "loop" #()) #()
+
+/-- `Assert(c bool)` (`primitive/prims.go:50-54`: `if !c { panic("Assert condition violated") }`)
+returns when `c` holds; where it does not, the model is stuck (`Panic`, the stuck primitive) and
+Go panics with a string a deferred `recover` could catch. Less defined than Go on purpose: Goose's
+own models call `Assert(false)` to stand for a run-time panic of the language (`goose/model/channel`,
+`runtimePanic`: a send on or close of a closed channel), whose Go value is a `runtime.Error` the
+translated `panic` of a string would misrepresent; so no recovered value Go does not have is
+observable. -/
+def Assert.impl : val :=
+  λ: "c", if: Var "c" then #() else Panic "Assert condition violated"
 
 def RandomUint64.impl : val := λ: <>, ArbitraryInt
 

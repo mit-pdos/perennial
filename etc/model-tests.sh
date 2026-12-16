@@ -43,6 +43,15 @@
 #                                     the GC clearing pools: the model of
 #                                     Pool has no GC, its Get may return a
 #                                     value Go's GC would have dropped
+#            TestIssue40999           a deleted key collected: the model of
+#                                     Map keeps every entry, a deletion is a
+#                                     tombstone over the old one, so the
+#                                     key's cleanup never runs (it hangs);
+#                                     memory, not behaviour
+#            TestMapRangeNoAllocations
+#                                     allocation counts: the model's
+#                                     mapGetRoot allocates a root before its
+#                                     compare-and-swap, on every call
 #   math     the tests of the functions over Exp or Log (TestExp, TestLog,
 #            TestLog10, TestLog2, TestPow, TestCosh, TestSinh, TestTanh,
 #            TestAcosh, TestGamma, TestLgamma, TestErfinv, TestErfcinv,
@@ -145,7 +154,7 @@ drop_reflect "$OUT/ovc/overlay.json"
 run() { go test -vet=off -timeout 600s -overlay "$OUT/ov/overlay.json" -tags purego,goose "$@"; }
 run strings -skip '^(TestSplit|ExampleSplit|TestBuilderGrow|TestBuilderAllocs|TestBuilderGrowSizeclasses|TestReplace|TestBuilderCopyPanic)$'
 run errors -skip '^TestIs$'
-run sync -skip '^(TestMutexMisuse|TestPool|TestPoolGC|TestPoolRelease)$'
+run sync -skip '^(TestMutexMisuse|TestPool|TestPoolGC|TestPoolRelease|TestIssue40999|TestMapRangeNoAllocations)$'
 # the models' own tests (goose/model/overlaytests: Cond.Wait without a signal blocks, ...)
 run ./model/overlaytests/
 run bytes internal/stringslite internal/bytealg internal/sync

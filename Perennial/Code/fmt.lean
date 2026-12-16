@@ -8927,6 +8927,7 @@ class pp.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSeman
   ptr_fmt0x64_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"fmt0x64" pp.fmt0x64.impl
   ptr_fmtBool_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"fmtBool" pp.fmtBool.impl
   ptr_fmtBytes_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"fmtBytes" pp.fmtBytes.impl
+  ptr_fmtComplex_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"fmtComplex" pp.fmtComplex.impl
   ptr_fmtFloat_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"fmtFloat" pp.fmtFloat.impl
   ptr_fmtInteger_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"fmtInteger" pp.fmtInteger.impl
   ptr_fmtPointer_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"fmtPointer" pp.fmtPointer.impl
@@ -8935,6 +8936,7 @@ class pp.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSeman
   ptr_handleMethods_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"handleMethods" pp.handleMethods.impl
   ptr_missingArg_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"missingArg" pp.missingArg.impl
   ptr_printArg_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"printArg" pp.printArg.impl
+  ptr_printValue_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"printValue" pp.printValue.impl
   ptr_unknownType_unfold : MethodUnfold (go.GoType.PointerType pp.ty) go!"unknownType" pp.unknownType.impl
 
 attribute [instance] pp.TypeAssumptions.type_repr
@@ -8976,6 +8978,7 @@ attribute [instance] pp.TypeAssumptions.type_repr
   pp.TypeAssumptions.ptr_fmt0x64_unfold
   pp.TypeAssumptions.ptr_fmtBool_unfold
   pp.TypeAssumptions.ptr_fmtBytes_unfold
+  pp.TypeAssumptions.ptr_fmtComplex_unfold
   pp.TypeAssumptions.ptr_fmtFloat_unfold
   pp.TypeAssumptions.ptr_fmtInteger_unfold
   pp.TypeAssumptions.ptr_fmtPointer_unfold
@@ -8984,6 +8987,7 @@ attribute [instance] pp.TypeAssumptions.type_repr
   pp.TypeAssumptions.ptr_handleMethods_unfold
   pp.TypeAssumptions.ptr_missingArg_unfold
   pp.TypeAssumptions.ptr_printArg_unfold
+  pp.TypeAssumptions.ptr_printValue_unfold
   pp.TypeAssumptions.ptr_unknownType_unfold
 
 abbrev ScanState [GooseExts] : Type := GoInterface
