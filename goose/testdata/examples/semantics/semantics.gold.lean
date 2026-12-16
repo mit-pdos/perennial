@@ -758,6 +758,9 @@ noncomputable def minGeneric [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def testMinGeneric [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMinGeneric"
 
+noncomputable def testPrintBuiltins [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testPrintBuiltins"
+
 noncomputable def adder [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.adder"
 
@@ -3032,6 +3035,31 @@ noncomputable def testMinGeneric.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: builtin.go:29:6 -/
+noncomputable def testPrintBuiltins.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (let debug := #false;
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (Val debug))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve go.println []))) (Val #())) (Val #())))))
+  (App (Val doExecute)
+  (Let "$a0" (Val #(go!"value "))
+  (Let "$a1" (Val #(W64 42))
+  (App (App (App (Val (GoInstruction (FuncResolve go.print [go.string, go.uint64]))) (Val #())) (Var "$a0")) (Var "$a1"))))))
+  (App (Val doExecute)
+  (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: closures.go:6:6 -/
@@ -19679,6 +19707,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testMinMaxNamed_unfold : FuncUnfold testMinMaxNamed [] testMinMaxNamed.impl
   minGeneric_unfold : ∀ («T#tp» : go.GoType), FuncUnfold minGeneric [«T#tp»] (minGeneric.impl «T#tp»)
   testMinGeneric_unfold : FuncUnfold testMinGeneric [] testMinGeneric.impl
+  testPrintBuiltins_unfold : FuncUnfold testPrintBuiltins [] testPrintBuiltins.impl
   adder_unfold : FuncUnfold adder [] adder.impl
   testClosureBasic_unfold : FuncUnfold testClosureBasic [] testClosureBasic.impl
   testCompareAll_unfold : FuncUnfold testCompareAll [] testCompareAll.impl
@@ -20205,6 +20234,7 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testMinMaxNamed_unfold
   Assumptions.minGeneric_unfold
   Assumptions.testMinGeneric_unfold
+  Assumptions.testPrintBuiltins_unfold
   Assumptions.adder_unfold
   Assumptions.testClosureBasic_unfold
   Assumptions.testCompareAll_unfold

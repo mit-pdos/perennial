@@ -290,6 +290,18 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   translates but for four `go:linkname` hooks (`setUpdate`, whose model would
   have to hand it the environment, `registerMetric`, `setNewIncNonDefault`,
   `write`) and which needs `sync.Map` and `internal/bisect`, not translated.
+* **Opaque bodies of untranslated functions.** A function goose does not translate is
+  names-only: no `Assumptions` field constrains its table entry, so a client's claim about
+  calling it holds for whatever body an instance chooses. Where a client needs to name such a
+  function, the goose configuration lists it as `trusted` with an `opaque X.impl [GooseExts]
+  [GoGlobalContext] : val` in `TrustedCode/<pkg>.lean`: an uninterpreted constant, the same in
+  every `go.Semantics` instance, to which the generated `X_unfold` field pins the entry.
+  Perennial claims nothing about it; the client states what it relies on as its own
+  assumption about `X.impl` (etcd-grove#94). These are `runtime`'s `init` functions;
+  `strings.SplitN`/`ToLower`, `sort.SliceIsSorted`, `sync.(*Map).Load`/`Store`/`Delete`,
+  `math/rand.Seed`/`Float64`, `log.Default` and `(*Logger).Printf`/`Println`,
+  `fmt.Sscanf`/`Println`, `reflect.Copy`/`DeepEqual`/`Value.Addr`/`rtype.String` and
+  `time.Time.Format`. Each docstring says why the body is not translated.
 * **Environment premises (the build's `runtime.buildVersion`), opt-in.** The string `Version`
   returns is the trusted initializer's `runtime.buildVersionValue` (`TrustedCode/runtime.lean`),
   an opaque string standing for what the linker wrote into the binary, of which nothing is

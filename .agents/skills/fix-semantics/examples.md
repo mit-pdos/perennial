@@ -2048,3 +2048,23 @@ per-iteration translation, so every place goose relies on go1.22 loop semantics 
 **Sign-off.** Accepted by Upamanyu, 2026-12-11 (requested by etcd-grove, issue #734; relayed in
 etcd-grove #91). (A Case 62 for #732 was drafted on branch `goose-typeswitch-default/2026-12-10`, which
 never landed; #732's fix landed as PR #733 without a case, so this case takes the number.)
+
+## Case 63 — ACCEPTED — restrict the portable model of amd64 archLog to matching reductions (branch `archlog-model`)
+
+**Symptom.** The existing overlay allows every float64 result, even when the
+assembly follows the portable algorithm exactly.
+
+**Witness.** `math.Log(0.625)` gives the same bits on both paths. For
+`math.Log(math.SmallestNonzeroFloat64)`, amd64 gives about -709.09 and the
+portable body gives about -744.44 (golang/go#56600).
+
+**Taken.** Guard the call to the translated `log` in the existing overlay.
+Keep the arbitrary result for inputs outside the guard. One differential
+test, no new translator branches or semantics rules.
+
+**Why.** The assembly extracts a normal exponent directly, skipping subnormal
+normalization. Its reduction comparison also includes equality at Sqrt2/2.
+On the guarded domain the constants and arithmetic operations match.
+
+**Sign-off.** The user approved the guarded overlay and requested that the
+model comment explain the restriction.

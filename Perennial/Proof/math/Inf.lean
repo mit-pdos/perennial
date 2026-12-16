@@ -26,12 +26,10 @@ theorem math.Inf.wp_proof
     math.Inf.spec (GF := GF) (hG := hG) := by
   intro sign
   wp_start
-  (try wp_auto)
-  repeat' (first
-    | wp_end
-    | (wp_apply wp_Float64frombits; (try wp_auto))
-    | wp_auto
-    | wp_if_destruct)
+  wp_auto
+  wp_if_destruct <;> wp_apply wp_Float64frombits <;> iapply HΦ <;> ipureintro
+  · rw [ite_eq_right (by word)]
+  · rw [ite_eq_left (by word)]
 
 end proof
 

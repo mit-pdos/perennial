@@ -42,6 +42,12 @@ translate = [
 ]
 imports = ["internal/gomodel", "internal/reflectcore", "iter", "strconv", "unsafe"]
 
+# `Copy`, `DeepEqual`, `Value.Addr` and `rtype.String`: opaque bodies (TrustedCode/reflect.lean,
+# etcd-grove#94; Perennial claims nothing about them). None is in the model; `Copy` and `DeepEqual`
+# walk memory through `unsafe` (`typedslicecopy`, `deepValueEqual`), `Value.Addr` and `rtype.String`
+# read the runtime's type data.
+trusted = ["Copy", "DeepEqual", "Value.Addr", "rtype.String"]
+
 [model]
 dir = "goose/model/overlay/reflect"
 replaces = ["*"]

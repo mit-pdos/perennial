@@ -9276,6 +9276,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Sprint_unfold : FuncUnfold Sprint [] Sprint.impl
   Append_unfold : FuncUnfold Append [] Append.impl
   Fprintln_unfold : FuncUnfold Fprintln [] Fprintln.impl
+  Println_unfold : FuncUnfold Println [] Println.impl
   Sprintln_unfold : FuncUnfold Sprintln [] Sprintln.impl
   Appendln_unfold : FuncUnfold Appendln [] Appendln.impl
   getField_unfold : FuncUnfold getField [] getField.impl
@@ -9283,6 +9284,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   parsenum_unfold : FuncUnfold parsenum [] parsenum.impl
   intFromArg_unfold : FuncUnfold intFromArg [] intFromArg.impl
   parseArgNumber_unfold : FuncUnfold parseArgNumber [] parseArgNumber.impl
+  Sscanf_unfold : FuncUnfold Sscanf [] Sscanf.impl
   printfFormat_unfold : FuncUnfold printfFormat [] printfFormat.impl
   chooseString_unfold : FuncUnfold chooseString [] chooseString.impl
   notModelled_unfold : FuncUnfold notModelled [] notModelled.impl
@@ -9357,6 +9359,7 @@ attribute [instance] Assumptions.wrapError_instance
   Assumptions.Sprint_unfold
   Assumptions.Append_unfold
   Assumptions.Fprintln_unfold
+  Assumptions.Println_unfold
   Assumptions.Sprintln_unfold
   Assumptions.Appendln_unfold
   Assumptions.getField_unfold
@@ -9364,6 +9367,7 @@ attribute [instance] Assumptions.wrapError_instance
   Assumptions.parsenum_unfold
   Assumptions.intFromArg_unfold
   Assumptions.parseArgNumber_unfold
+  Assumptions.Sscanf_unfold
   Assumptions.printfFormat_unfold
   Assumptions.chooseString_unfold
   Assumptions.notModelled_unfold

@@ -6,7 +6,8 @@
 // gc's code for math.Floor, Ceil and Trunc (the ROUNDSD instruction under
 // SSE4.1, makeRoundAMD64 in cmd/compile/internal/ssagen/intrinsics.go) with
 // the models' bodies: Go's portable floor, ceil and trunc (floor.go, also by
-// linkname) on non-NaN inputs, and some NaN on NaN inputs. Run by
+// linkname) on non-NaN inputs, and some NaN on NaN inputs.
+// TestLogModel compares math.Log with math.log on the domain in arch.go. Run by
 // etc/model-tests.sh with -tags difftests -ldflags=-checklinkname=0 (math's
 // internal symbols are not linkname-pushed; the tag keeps go test ./... from
 // linking it without the flag).
@@ -113,4 +114,32 @@ func TestRoundingModels(t *testing.T) {
 		t.Logf("%s: %d inputs, %d mismatches, %d NaN inputs whose bits differ from the portable body's",
 			k.name, len(xs), bad, nanBitsDiffer[k.name])
 	}
+}
+
+//go:linkname portableLog math.log
+func portableLog(x float64) float64
+
+// TestLogModel compares amd64 Log against the portable body only where
+// the overlay promises a particular bit pattern.
+func TestLogModel(t *testing.T) {
+	xs := append(inputs(), 0.625)
+	for e := -1021; e <= 1024; e++ {
+		boundary := math.Ldexp(math.Sqrt2/2, e)
+		xs = append(xs, math.Nextafter(boundary, 0), math.Nextafter(boundary, math.Inf(1)))
+	}
+	checked := 0
+	for _, x := range xs {
+		if !(x >= 0x1p-1022 && x < math.Inf(1)) {
+			continue
+		}
+		if f, _ := math.Frexp(x); f == math.Sqrt2/2 {
+			continue
+		}
+		got, want := math.Log(x), portableLog(x)
+		if math.Float64bits(got) != math.Float64bits(want) {
+			t.Fatalf("Log(%x) = %x, portable log = %x", x, got, want)
+		}
+		checked++
+	}
+	t.Logf("checked %d inputs", checked)
 }

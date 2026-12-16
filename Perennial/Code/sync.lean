@@ -2259,6 +2259,9 @@ class Map.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSema
   set_m : ∀ (x : Map) (y : (_root_.Perennial.internal.sync.HashTrieMap GoInterface GoInterface)), go.IsGoStepPureDetTagged under (StructFieldSet Map.underlying go!"m") (PairV #x #y) (Val #(({ x with m' := y } : Map)))
   method_set : go.MethodSetIs Map.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Map.ty) [(go!"Clear", (some (go.signature.Signature [] false []))), (go!"CompareAndDelete", (some (go.signature.Signature [go.any, go.any] false [go.bool]))), (go!"CompareAndSwap", (some (go.signature.Signature [go.any, go.any, go.any] false [go.bool]))), (go!"Delete", (some (go.signature.Signature [go.any] false []))), (go!"Load", (some (go.signature.Signature [go.any] false [go.any, go.bool]))), (go!"LoadAndDelete", (some (go.signature.Signature [go.any] false [go.any, go.bool]))), (go!"LoadOrStore", (some (go.signature.Signature [go.any, go.any] false [go.any, go.bool]))), (go!"Range", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [go.any, go.any] false [go.bool]))] false []))), (go!"Store", (some (go.signature.Signature [go.any, go.any] false []))), (go!"Swap", (some (go.signature.Signature [go.any, go.any] false [go.any, go.bool])))]
+  ptr_Delete_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"Delete" Map.Delete.impl
+  ptr_Load_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"Load" Map.Load.impl
+  ptr_Store_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"Store" Map.Store.impl
 
 attribute [instance] Map.TypeAssumptions.type_repr
   Map.TypeAssumptions.underlying
@@ -2268,6 +2271,9 @@ attribute [instance] Map.TypeAssumptions.type_repr
   Map.TypeAssumptions.set_m
   Map.TypeAssumptions.method_set
   Map.TypeAssumptions.ptr_method_set
+  Map.TypeAssumptions.ptr_Delete_unfold
+  Map.TypeAssumptions.ptr_Load_unfold
+  Map.TypeAssumptions.ptr_Store_unfold
 
 structure Mutex [GooseExts] where
   mk ::

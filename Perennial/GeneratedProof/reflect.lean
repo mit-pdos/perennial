@@ -2,6 +2,7 @@
 module
 
 public import Perennial.Proof.ProofPrelude
+public import Perennial.ManualProof.reflect
 public import Perennial.GeneratedProof.internal.gomodel
 public import Perennial.GeneratedProof.internal.reflectcore
 public import Perennial.GeneratedProof.iter

@@ -4,6 +4,7 @@ module
 public import Perennial.Code.math.bits
 public import Perennial.Code.slices
 public import Perennial.Golang.Defn
+public import Perennial.TrustedCode.sort
 
 @[expose] public section
 
@@ -2427,6 +2428,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Find_unfold : FuncUnfold Find [] Find.impl
   SearchInts_unfold : FuncUnfold SearchInts [] SearchInts.impl
   SearchStrings_unfold : FuncUnfold SearchStrings [] SearchStrings.impl
+  SliceIsSorted_unfold : FuncUnfold SliceIsSorted [] SliceIsSorted.impl
   Sort_unfold : FuncUnfold «Sort» [] «Sort».impl
   nextPowerOfTwo_unfold : FuncUnfold nextPowerOfTwo [] nextPowerOfTwo.impl
   Reverse_unfold : FuncUnfold Reverse [] Reverse.impl
@@ -2466,6 +2468,7 @@ attribute [instance] Assumptions.Interface_instance
   Assumptions.Find_unfold
   Assumptions.SearchInts_unfold
   Assumptions.SearchStrings_unfold
+  Assumptions.SliceIsSorted_unfold
   Assumptions.Sort_unfold
   Assumptions.nextPowerOfTwo_unfold
   Assumptions.Reverse_unfold

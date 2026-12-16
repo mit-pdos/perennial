@@ -97,40 +97,40 @@ instance can bind `init.«k»` to another body. -/
 /-- `runtime`'s `init` of `arena.go` (gc's `init.0`): checks the user-arena chunk size against the
 page and heap-arena sizes (`throw` on a mismatch) and initializes `userArenaState.lock`. Opaque (see
 above). -/
-opaque init.«0».impl : val
+opaque init.«0».impl [GooseExts] [GoGlobalContext] : val
 
 /-- `runtime`'s `init` of `cpuflags_amd64.go` (gc's `init.1`): sets `memmoveBits` from the CPU's
 features (`cpu.X86.HasAVX`, `HasERMS`, `HasFSRM`). Opaque (see above). -/
-opaque init.«1».impl : val
+opaque init.«1».impl [GooseExts] [GoGlobalContext] : val
 
 /-- `runtime`'s `init` of `mgcstack.go` (gc's `init.2`): checks `stackWorkBuf` and `stackObjectBuf`
 fit in a `workbuf` (`panic` otherwise). Opaque (see above). -/
-opaque init.«2».impl : val
+opaque init.«2».impl [GooseExts] [GoGlobalContext] : val
 
 /-- `runtime`'s `init` of `mgcwork.go` (gc's `init.3`): checks `workbufAlloc` is a multiple of the
 page and workbuf sizes (`throw` otherwise). Opaque (see above). -/
-opaque init.«3».impl : val
+opaque init.«3».impl [GooseExts] [GoGlobalContext] : val
 
 /-- `runtime`'s `init` of `mstats.go` (gc's `init.4`): checks the alignment of `memstats.heapStats`
 and the size of `heapStatsDelta` (`throw` otherwise). Opaque (see above). -/
-opaque init.«4».impl : val
+opaque init.«4».impl [GooseExts] [GoGlobalContext] : val
 
 /-- `runtime`'s `init` of `preempt.go` (gc's `init.5`): computes `asyncPreemptStack` from the stack
 frames of `asyncPreempt`, `asyncPreempt2` and `xRegRestore` (`throw` if above `stackNosplit`).
 Opaque (see above). -/
-opaque init.«5».impl : val
+opaque init.«5».impl [GooseExts] [GoGlobalContext] : val
 
 /-- `runtime`'s `init` of `proc.go` (gc's `init.6`): sets `internal/runtime/exithook`'s `Gosched`,
 `Goid` and `Throw`. Opaque (see above). -/
-opaque init.«6».impl : val
+opaque init.«6».impl [GooseExts] [GoGlobalContext] : val
 
 /-- `runtime`'s `init` of `proc.go` (gc's `init.7`): starts the forcegc helper goroutine (`go
 forcegchelper()`). Opaque (see above). -/
-opaque init.«7».impl : val
+opaque init.«7».impl [GooseExts] [GoGlobalContext] : val
 
 /-- `runtime`'s `init` of `signal_unix.go` (gc's `init.8`): checks `len(sigtable) == _NSIG` (`throw`
 otherwise). Opaque (see above). -/
-opaque init.«8».impl : val
+opaque init.«8».impl [GooseExts] [GoGlobalContext] : val
 
 end code
 end runtime

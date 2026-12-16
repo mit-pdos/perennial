@@ -45,12 +45,13 @@
 #                                     value Go's GC would have dropped
 #   math     the tests of the functions over Exp or Log (TestExp, TestLog,
 #            TestLog10, TestLog2, TestPow, TestCosh, TestSinh, TestTanh,
-#            TestAcosh, TestAsinh, TestGamma, TestLgamma, TestErfinv,
-#            TestErfcinv, TestY0, TestY1, TestYn, ExampleExp, ExampleLog,
-#            ExampleLog10, ExampleCosh)  archExp's and archLog's models are
-#                                     some float64 (gomodel.ChooseUint64,
-#                                     which is 0 in gc); Floor, Ceil, Trunc
-#                                     and Modf run in full; their models are
+#            TestAcosh, TestGamma, TestLgamma, TestErfinv, TestErfcinv,
+#            ExampleExp, ExampleCosh)  archExp always chooses some float64,
+#                                     archLog does so outside the domain
+#                                     documented in arch.go (ChooseUint64
+#                                     returns 0 in gc). Floor, Ceil, Trunc
+#                                     and Modf run in full. The rounding
+#                                     models and archLog's precise branch are
 #                                     also compared with the real assembly
 #                                     and gc's ROUNDSD, without the overlay
 #                                     (goose/model/difftests)
@@ -192,7 +193,7 @@ json.dump({"Replace": m}, open(out + "/ov-driven.json", "w"))
 PY
 go test -vet=off -timeout 300s -overlay "$OUT/ov-driven.json" -tags purego,goose -run '^TestMutexContentionDriven$' -v internal/sync
 run time -skip '^(TestAfterStop|TestTimerStopStress|TestChan|TestTicker|TestReset|TestTimerModifiedEarlier|TestAdjustTimers|TestTimerGC)$'
-run math -skip '^(TestExp|TestLog|TestLog10|TestLog2|TestPow|TestCosh|TestSinh|TestTanh|TestAcosh|TestAsinh|TestGamma|TestLgamma|TestErfinv|TestErfcinv|TestY0|TestY1|TestYn|ExampleExp|ExampleLog|ExampleLog10|ExampleCosh)$'
+run math -skip '^(TestExp|TestLog|TestLog10|TestLog2|TestPow|TestCosh|TestSinh|TestTanh|TestAcosh|TestGamma|TestLgamma|TestErfinv|TestErfcinv|ExampleExp|ExampleCosh)$'
 # the differential tests, without the overlay: the real assembly against the models' bodies
 # (math's internal symbols by linkname, which -checklinkname=0 allows)
 go test -vet=off -tags difftests -ldflags=-checklinkname=0 ./model/difftests/
