@@ -323,12 +323,97 @@ meta def mkTypedPointstoMVars (GF l : Lean.Expr) (V? v? dq? : Option Lean.Expr) 
   return (pt, V, inst, v, dq)
 
 /-- Search for `Access A A' P ?P'` with the proof mode's typeclass search. -/
-meta def synthAccess (A A' P : Lean.Expr) : ProofModeM (Option (Lean.Expr × Lean.Expr)) := do
+meta def synthAccess (A A' P : Lean.Expr) : MetaM (Option (Lean.Expr × Lean.Expr)) := do
   let P' ← mkFreshExprMVar (← inferType P)
   let ty ← mkAppM ``Access #[A, A', P, P']
   match ← ProofMode.trySynthInstance ty with
   | .some (inst, _) => return some (inst, ← instantiateMVars P')
   | _ => return none
+
+/-- Run `x` with the unifier configuration of the proof mode's typeclass search
+(iris-lean's `synthInstanceCore?`), under which it unifies an instance with a goal. -/
+meta def withIPMSynthConfig {α} (x : MetaM α) : MetaM α :=
+  withConfig (fun c => { c with
+    isDefEqStuckEx := false, transparency := .instances,
+    foApprox := true, ctxApprox := true, constApprox := false, univApprox := false }) <|
+  withOptions (·.set `backward.isDefEq.respectTransparency.instanceSearchTypes false) <|
+  withInTypeClassResolution x
+
+/-- A filter on the hypotheses `Ps` that `wp_load`/`wp_store` try one by one with
+`synthAccess A A' P`: entry `i` is `false` only if the search for
+`Access A A' Ps[i] ?P'` certainly fails, so that the caller may skip it; `none`
+if this cannot be decided cheaply (no filtering). `mkA` builds `(A, A')` (with
+fresh metavariables); everything it and the filter do is undone.
+
+Why it is exact. The proof mode's search (iris-lean `synthInstanceMainCore`)
+tries the instances of `Access` one by one, never backtracking into a solved
+subgoal. When those instances are only `access_trivial` and `access_transitive`
+(checked here: no other global or local instance, no tactic instance), the search
+for `Access X X' P ?P'` first unifies `X` with `P` (`access_trivial`, which is
+committed to when it unifies), else solves `AccessStrict X X' ?Y ?Y'`, whose
+`?Y`/`?Y'` are output parameters (so it does not depend on `P`), and continues
+with `Access ?Y ?Y' P ?P'`. So it can only succeed if `P` unifies (in the search's
+configuration) with one of `A = Y₀, Y₁, Y₂, …`, where `Yₖ₊₁` is the solution of
+`AccessStrict Yₖ Yₖ' ?Y ?Y'`, each tried in the metavariable context of the search
+at that point. The chain is computed once here, by the same search, and each `P`
+is unified with its elements: much cheaper than one search per hypothesis, which
+repeats the `AccessStrict` search (thousands of struct field instances) every
+time. -/
+meta def accessFilter (mkA : MetaM (Lean.Expr × Lean.Expr)) (Ps : Array Lean.Expr) :
+    MetaM (Option (Array Bool)) := do
+  unless goose.wp.accessFilter.get (← getOptions) do return none
+  let s0 ← saveState
+  try
+    let (A, A') ← mkA
+    let PROP ← inferType A
+    let goalTy ← mkAppM ``Access #[A, A', ← mkFreshExprMVar PROP, ← mkFreshExprMVar PROP]
+    let insts ← SynthInstance.getInstances goalTy
+    unless insts.all (fun i => i.val.isConstOf ``access_trivial || i.val.isConstOf ``access_transitive) do
+      return none
+    let tacs ← (Iris.ProofMode.synthTacticExt.getState (← getEnv)).getUnify goalTy
+    unless tacs.isEmpty do return none
+    -- the chain `Y₀ = A, Y₁, …`, each with the state in which the search unifies it
+    let mut chain : Array (Lean.Expr × Meta.SavedState) := #[(A, ← saveState)]
+    let mut X := A
+    let mut X' := A'
+    let mut complete := false
+    for _ in [:16] do
+      let Y ← mkFreshExprMVar PROP
+      let Y' ← mkFreshExprMVar PROP
+      match ← ProofMode.trySynthInstance (← mkAppM ``AccessStrict #[X, X', Y, Y']) with
+      | .some _ =>
+        X ← instantiateMVars Y
+        X' ← instantiateMVars Y'
+        chain := chain.push (X, ← saveState)
+      | _ =>
+        complete := true
+        break
+    unless complete do return none
+    let mut res := #[]
+    for P in Ps do
+      let mut ok := false
+      for (Y, s) in chain do
+        s.restore
+        let P ← instantiateMVars P
+        -- (an error, e.g. a deterministic timeout, keeps the hypothesis)
+        let unifies ← try withIPMSynthConfig (isDefEq P Y) catch _ => pure true
+        if unifies then
+          ok := true
+          break
+      res := res.push ok
+    return some res
+  catch _ => return none
+  finally s0.restore
+
+/-- With `goose.wp.accessFilterCheck`: fail if the `Access A A' P ?P'` search for a
+hypothesis `P` that `accessFilter` skipped succeeds. -/
+meta def accessFilterCheck (mkA : MetaM (Lean.Expr × Lean.Expr)) (P : Lean.Expr) : MetaM Unit := do
+  unless goose.wp.accessFilterCheck.get (← getOptions) do return
+  let found ← withoutModifyingState do
+    let (A, A') ← mkA
+    return (← synthAccess A A' P).isSome
+  if found then
+    throwError "accessFilter skipped a hypothesis the Access search accepts:{indentExpr P}"
 
 /-- One `wp_load` step: find `![t] #l` in evaluation position and a hypothesis
 `P` (spatial or intuitionistic) with `Access (l ↦{dq} v) (l ↦{dq} v) P P`;
@@ -342,7 +427,17 @@ meta def iWpLoadStepV {u} {prop : Q(Type u)} {bi : Q(BI $prop)} {ehyps : Q($prop
       return (i.getArg! 1, l))
     | throwIPMError "could not find a load `![t] #l`"
   let GF := (← gooseGSArgs wp.ι)[5]!
-  for (_, ivar, p, P) in ← hypsListFor hyps l do
+  let hs ← hypsListFor hyps l
+  let keep? ← accessFilter (do
+      let (A, _) ← mkTypedPointstoMVars GF l none none none
+      return (A, A)) (hs.toArray.map (·.2.2.2))
+  for ((_, ivar, p, P), i) in hs.zipIdx do
+    if let some keep := keep? then
+      unless keep[i]! do
+        accessFilterCheck (do
+          let (A, _) ← mkTypedPointstoMVars GF l none none none
+          return (A, A)) P
+        continue
     let saved ← saveState
     let (A, V, inst, v, dq) ← mkTypedPointstoMVars GF l none none none
     if let some (hacc, P') ← synthAccess A A P then
@@ -391,8 +486,20 @@ meta def iWpStoreStep {u} {prop : Q(Type u)} {bi : Q(BI $prop)} {ehyps : Q($prop
   -- later `instantiateMVars` of the context traverse it)
   let own1 ← instantiateMVars (← mkAppM ``DFrac.own
     #[← mkAppOptM ``OfNat.ofNat #[some (mkConst ``Iris.Qp), some (mkRawNatLit 1), none]])
-  for (name, ivar, p, P) in ← hypsListFor hyps l do
+  let hs ← hypsListFor hyps l
+  let keep? ← accessFilter (do
+      let (A, _, inst, _, _) ← mkTypedPointstoMVars GF l (some W) none (some own1)
+      let A' ← mkAppOptM ``typedPointsto #[some GF, some W, some inst, some l, some w, some own1]
+      return (A, A')) (hs.toArray.map (·.2.2.2))
+  for ((name, ivar, p, P), i) in hs.zipIdx do
     if isTrue p then continue
+    if let some keep := keep? then
+      unless keep[i]! do
+        accessFilterCheck (do
+          let (A, _, inst, _, _) ← mkTypedPointstoMVars GF l (some W) none (some own1)
+          let A' ← mkAppOptM ``typedPointsto #[some GF, some W, some inst, some l, some w, some own1]
+          return (A, A')) P
+        continue
     let saved ← saveState
     let (A, _, inst, v, _) ← mkTypedPointstoMVars GF l (some W) none (some own1)
     let A' ← mkAppOptM ``typedPointsto #[some GF, some W, some inst, some l, some w, some own1]
