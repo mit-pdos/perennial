@@ -49,6 +49,7 @@ namespace Perennial
 
 open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode ieee754
+open math.LogEval
 
 section link
 variable [GooseExts] [GooseSemantics] [GooseInterp]

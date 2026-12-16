@@ -27,9 +27,9 @@ theorem math.Log.wp_proof
   intro x
   wp_start
   wp_auto
-  wp_apply wp_archLog as %_ -
+  wp_apply wp_archLog as %y %hy
   (try wp_auto)
-  wp_end
+  iapply HΦ; ipureintro; exact hy
 
 end proof
 

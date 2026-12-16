@@ -34,9 +34,23 @@ theorem math.frexp.wp_proof
     math.frexp.spec (GF := GF) (hG := hG) := by
   intro f
   wp_start
+  by_cases normal : math.normal64 f
+  · obtain ⟨zero, inf, ninf, nan, norm⟩ := normal
+    wp_auto
+    rw [zero]; wp_auto
+    wp_apply wp_IsInf as %b %hb
+    rw [show b = false by simp [inf, ninf] at hb; exact hb]
+    wp_auto
+    wp_apply wp_IsNaN
+    rw [nan]; wp_auto
+    wp_apply wp_normalize as %y %e %hy
+    obtain ⟨rfl, rfl⟩ := hy norm
+    wp_apply wp_Float64bits
+    wp_apply wp_Float64frombits
+    iapply HΦ; ipureintro; intro _; refine ⟨rfl, ?_⟩; simp
   (try wp_auto)
   repeat' (first
-    | wp_end
+    | (iapply HΦ; ipureintro; exact fun h => absurd h normal)
     | (wp_apply wp_IsInf as %_ -; (try wp_auto))
     | (wp_apply wp_IsNaN; (try wp_auto))
     | (wp_apply wp_normalize as %_ %_ -; (try wp_auto))
