@@ -27,7 +27,7 @@ theorem crypto.rand.Int.wp_proof
   intro rdr max mz Hmz
   wp_start as Hmax
   unfold math.big.ownInt
-  icases Hmax with ⟨#HR, %x, %ws, Hp, Hws, %Hz, %Hnorm⟩
+  icases Hmax with ⟨#HR, %x, %ws, Hp, Hws, Hcap, %Hz, %Hnorm⟩
   -- `0 < mz < 2^63`: the sign is clear and the magnitude is one word, `mz`
   have Hneg : x.neg' = false := by
     cases h : x.neg'
@@ -38,7 +38,7 @@ theorem crypto.rand.Int.wp_proof
   simp only [Hneg, Bool.false_eq_true, ↓reduceIte] at Hz
   have Hne : ws ≠ [] := by
     rintro rfl; simp only [math.big.natValue] at Hz; omega
-  obtain ⟨m, rfl⟩ := math.big.natValue_one_word ws Hne Hnorm (by omega)
+  obtain ⟨m, rfl⟩ := math.big.natValue_one_word ws Hne Hnorm.1 (by omega)
   have Hm : uint.Z m = mz := by simp only [math.big.natValue] at Hz; omega
   ihave %Hlen := ownSlice_len $$ Hws
   simp only [List.length_singleton] at Hlen
@@ -62,14 +62,14 @@ theorem crypto.rand.Int.wp_proof
   wp_apply wp_NewInt as %v Hv
   ispecialize HΦ $$ %v %(sint.Z (r % m))
   iapply HΦ
-  isplitl [Hp Hws]
+  isplitl [Hp Hws Hcap]
   · iexists x, [m]
     iframe
     ipureintro
     exact ⟨by simp only [Hneg, Bool.false_eq_true, ↓reduceIte, Hz], Hnorm⟩
   isplitl [Hv]
   · unfold math.big.ownInt
-    icases Hv with ⟨%x', %ws', Hv, Hws', %Hv⟩
+    icases Hv with ⟨%x', %ws', Hv, Hws', Hcap', %Hv⟩
     iexists x', ws'
     iframe
     ipureintro

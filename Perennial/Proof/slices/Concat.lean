@@ -111,7 +111,7 @@ theorem slices.Concat.wp_proof
     have Hjl : sint.nat j = xss.length := by word
     rw [Hjl, List.take_of_length_le (Nat.le_refl _)]
     wp_apply wp_Grow (V := V) (S := S) slice.nil [] (W64 ((xss.map List.length).sum)) $$ []
-      as %g ⟨Hg, Hgcap, %Hgc, %Hgnil⟩
+      as %g ⟨Hg, Hgcap, %Hgc, %Hgnil, -⟩
     · isplitl []
       · iapply ownSlice_nil
       isplitl []

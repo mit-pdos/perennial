@@ -7,6 +7,7 @@ module
 
 public import Perennial.Proof.internal.byteorder.BEPutUint32
 public import Perennial.Proof.internal.byteorder.BEPutUint64
+public import Perennial.Proof.internal.byteorder.BEUint64
 public import Perennial.Proof.internal.byteorder.initialize
 
 @[expose] public section
@@ -28,6 +29,9 @@ theorem internal.byteorder.wp_BEPutUint32 : internal.byteorder.BEPutUint32.spec 
 
 theorem internal.byteorder.wp_BEPutUint64 : internal.byteorder.BEPutUint64.spec (GF := GF) (hG := hG) :=
   internal.byteorder.BEPutUint64.wp_proof
+
+theorem internal.byteorder.wp_BEUint64 : internal.byteorder.BEUint64.spec (GF := GF) (hG := hG) :=
+  internal.byteorder.BEUint64.wp_proof
 
 theorem internal.byteorder.wp_initialize' : internal.byteorder.initialize'.spec (GF := GF) (hG := hG) :=
   internal.byteorder.initialize'.wp_proof

@@ -5,6 +5,7 @@ module
 
 public import Perennial.Spec.math.big.Int__Int64
 public import Perennial.Spec.math.big.low64
+public import Perennial.Proof.math.big.Fractional
 
 @[expose] public section
 
@@ -21,13 +22,13 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : math.big.Assumptions]
 
-theorem math.big.Int.Int64.wp_proof
+theorem math.big.Int.Int64.wp_frac (dq : DFrac)
     (wp_low64 : math.big.low64.spec (GF := GF) (hG := hG)) :
-    math.big.Int.Int64.spec (GF := GF) (hG := hG) := by
-  intro p z Hz
+    math.big.Int.Int64.fracSpec (GF := GF) (hG := hG) dq := fun p z Hz => by
   wp_start as H
   unfold ownInt
-  icases H with ⟨%x, %ws, Hp, Hws, %Hz, %Hnorm⟩
+  icases H with ⟨%x, %ws, Hp, Hws, Hcap, %Hz, %Hnorm⟩
+  icases readIntHeader _ _ _ $$ Hp with ⟨Hpn, Hpa, Hpc⟩
   wp_auto
   wp_apply wp_low64 $$ [Hws] with Hws
   · iexact Hws
@@ -39,17 +40,24 @@ theorem math.big.Int.Int64.wp_proof
     simp only [Hneg, Bool.false_eq_true, ↓reduceIte] at Hz ⊢
     wp_auto
   · rw [show w = W64 z by rw [Hz, Hsmall]; word]
+    ihave Hp := Hpc $$ Hpn Hpa
     iapply HΦ
     iexists x, ws
     iframe
     ipureintro
     exact ⟨by simp only [Hneg, Bool.false_eq_true, ↓reduceIte, Hz], Hnorm⟩
   · rw [show -w = W64 z by rw [Hz, Hsmall]; word]
+    ihave Hp := Hpc $$ Hpn Hpa
     iapply HΦ
     iexists x, ws
     iframe
     ipureintro
     exact ⟨by simp only [Hneg, ↓reduceIte, Hz], Hnorm⟩
+
+theorem math.big.Int.Int64.wp_proof
+    (wp_low64 : math.big.low64.spec (GF := GF) (hG := hG)) :
+    math.big.Int.Int64.spec (GF := GF) (hG := hG) :=
+  math.big.Int.Int64.wp_frac (.own 1) wp_low64
 
 end proof
 

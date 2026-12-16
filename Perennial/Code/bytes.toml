@@ -1,6 +1,8 @@
 translate = [
   # `return &Reader{b, 0, -1}` (etcd-grove#94)
   "NewReader",
+  "Reader.ReadByte",
+  "Reader.UnreadByte",
   "Clone",
   "Compare",
   "Equal",

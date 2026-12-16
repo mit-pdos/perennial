@@ -125,7 +125,7 @@ theorem internal.strconv.formatBits.wp_proof
   · -- a power of two
     obtain ⟨sh, hsh, hbsh⟩ := internal.strconv.pow2_of_and base hbn hbn36 Hif
     wp_apply wp_TrailingZeros base as %r %Hr
-    obtain rfl := Hr.2 sh (by omega) hbsh
+    obtain rfl := Hr.2.1 sh (by omega) hbsh
     ihave IH : iprop(∃ (uc : w64) (ds : List Nat) (k : w64), "u" ∷ u_ptr ↦ uc ∗ "i" ∷ i_ptr ↦ k ∗
         "a" ∷ a_ptr ↦ array.mk 65 (List.replicate (sint.nat k) (zero_val w8) ++
           ds.map internal.strconv.digitChar) ∗ "b" ∷ b_ptr ↦ base ∗ "m" ∷ m_ptr ↦ (base - W64 1) ∗

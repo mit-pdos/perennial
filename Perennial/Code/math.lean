@@ -60,7 +60,9 @@ opaque SqrtPi [GooseExts] [GoGlobalContext] : val
 
 opaque SqrtPhi [GooseExts] [GoGlobalContext] : val
 
-opaque Ln2 [GooseExts] [GoGlobalContext] : val
+/-- https://oeis.org/A002162 -/
+@[reducible] noncomputable def Ln2 [GooseExts] [GoGlobalContext] : val :=
+  #(mkRat (693147180559945309417232121458176568075500134360255254120680009 : Int) 1000000000000000000000000000000000000000000000000000000000000000)
 
 opaque Log2E [GooseExts] [GoGlobalContext] : val
 
@@ -383,7 +385,8 @@ opaque haveArchExpm1 [GooseExts] [GoGlobalContext] : val
 
 opaque haveArchLog10 [GooseExts] [GoGlobalContext] : val
 
-opaque haveArchLog2 [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def haveArchLog2 [GooseExts] [GoGlobalContext] : val :=
+  #false
 
 opaque haveArchLog1p [GooseExts] [GoGlobalContext] : val
 
@@ -2037,6 +2040,74 @@ noncomputable def log.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))))))))))))))
   (App (Val (GoInstruction (GoLoad go.float64))) (Var "$res0")))))
 
+/-- Log2 returns the binary logarithm of x.
+    The special cases are the same as for [Log].
+
+    go: log10.go:22:6 -/
+noncomputable def Log2.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.float64))) (App (Val (GoInstruction (GoZeroVal go.float64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.float64))) (Var "x"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.float64))) (Var "x"))
+  (App (App (Val (GoInstruction (FuncResolve log2 []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (Val haveArchLog2))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.float64))) (Var "x"))
+  (App (App (Val (GoInstruction (FuncResolve archLog2 []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.float64))) (Var "$res0")))))
+
+/-- go: log10.go:29:6 -/
+noncomputable def log2.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.float64))) (App (Val (GoInstruction (GoZeroVal go.float64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.float64))) (Var "x"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.float64))) (Var "x"))
+  (App (App (Val (GoInstruction (FuncResolve Frexp []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "frac" (App (Val (GoInstruction (GoAlloc go.float64))) (App (Val (GoInstruction (GoZeroVal go.float64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.float64))) (Pair (App (Val (GoInstruction (GoOp GoMul go.float64))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.float64))) (Var "frac"))
+  (App (App (Val (GoInstruction (FuncResolve Log []))) (Val #())) (Var "$a0"))) (Val #(W64 4609176140021203710)))) (App (Val (GoInstruction (Convert go.int go.float64))) (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.float64))) (Pair (App (Val (GoInstruction (GoLoad go.float64))) (Var "frac")) (Val #(W64 4602678819172646912)))))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.int go.float64))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 1)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "frac") (Var "$r0"))))))))))))))
+  (App (Val (GoInstruction (GoLoad go.float64))) (Var "$res0")))))
+
 /-- MODEL: archLog (log_amd64.s). For positive normal inputs the assembly
     extracts the same fraction and exponent as Frexp. Away from the reduction
     boundary it then uses the same constants and sequence of binary64 operations
@@ -3402,6 +3473,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   ldexp_unfold : FuncUnfold ldexp [] ldexp.impl
   Log_unfold : FuncUnfold Log [] Log.impl
   log_unfold : FuncUnfold log [] log.impl
+  Log2_unfold : FuncUnfold Log2 [] Log2.impl
+  log2_unfold : FuncUnfold log2 [] log2.impl
   archLog_unfold : FuncUnfold archLog [] archLog.impl
   Modf_unfold : FuncUnfold Modf [] Modf.impl
   isOddInt_unfold : FuncUnfold isOddInt [] isOddInt.impl
@@ -3439,6 +3512,8 @@ attribute [instance] Assumptions.Abs_unfold
   Assumptions.ldexp_unfold
   Assumptions.Log_unfold
   Assumptions.log_unfold
+  Assumptions.Log2_unfold
+  Assumptions.log2_unfold
   Assumptions.archLog_unfold
   Assumptions.Modf_unfold
   Assumptions.isOddInt_unfold

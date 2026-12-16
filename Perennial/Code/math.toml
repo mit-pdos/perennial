@@ -13,7 +13,7 @@ translate = [
   "trunc", "Modf", "Copysign",
   "archFloor", "archCeil", "archTrunc", "archExp", "archLog", "chooseNaN",
   "Pow", "pow", "haveArchPow", "isOddInt", "Signbit", "Inf", "uvinf", "uvneginf",
-  "Exp", "haveArchExp", "Log", "haveArchLog", "log",
+  "Exp", "haveArchExp", "Log", "haveArchLog", "log", "Log2", "haveArchLog2", "log2", "Ln2",
   "Frexp", "haveArchFrexp", "frexp", "Ldexp", "haveArchLdexp", "ldexp", "normalize",
 
   # the package variables (tables of constants), all but `useFMA`

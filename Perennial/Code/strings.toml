@@ -10,7 +10,7 @@
 # `EqualFold` (a Go model, below), over utf8's `DecodeRuneInString` and unicode's `SimpleFold`.
 # `Fields` and `FieldsFunc` (its non-ASCII path, `FieldsFunc(s, unicode.IsSpace)`, over a range loop
 # and unicode's `IsSpace`).
-translate = ["Builder", "Builder.*", "asciiSpace", "Compare", "HasPrefix", "HasSuffix", "Join", "maxInt", "TrimPrefix", "TrimSuffix", "NewReplacer",
+translate = ["NewReader", "Reader.ReadByte", "Reader.UnreadByte", "Builder", "Builder.*", "asciiSpace", "Compare", "HasPrefix", "HasSuffix", "Join", "maxInt", "TrimPrefix", "TrimSuffix", "NewReplacer",
   "LastIndex", "IndexByte", "Cut",
   "TrimLeft", "trimLeftByte", "trimLeftASCII", "makeASCIISet", "asciiSet.contains",
   "Index", "IndexAny", "IndexRune", "Count", "Contains", "ContainsAny", "Split",

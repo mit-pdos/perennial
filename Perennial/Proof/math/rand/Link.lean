@@ -17,6 +17,7 @@ public import Perennial.Proof.math.rand.Rand__Int31n
 public import Perennial.Proof.math.rand.Rand__Int63
 public import Perennial.Proof.math.rand.Rand__Int63n
 public import Perennial.Proof.math.rand.Rand__Intn
+public import Perennial.Proof.math.rand.Rand__Uint32
 public import Perennial.Proof.math.rand.globalRand
 public import Perennial.Proof.math.rand.initialize
 public import Perennial.Proof.math.rand.newSource_
@@ -97,14 +98,17 @@ theorem math.rand.wp_newSource : math.rand.newSource.spec (GF := GF) (hG := hG) 
 theorem math.rand.wp_NewSource : math.rand.NewSource.spec (GF := GF) (hG := hG) :=
   math.rand.NewSource.wp_proof math.rand.wp_newSource
 
-theorem math.rand.wp_initialize' : math.rand.initialize'.spec (GF := GF) (hG := hG) :=
-  math.rand.initialize'.wp_proof sync.wp_initialize' sync.atomic.wp_initialize'
-
 theorem math.rand.rngSource.wp_Uint64 : math.rand.rngSource.Uint64.spec (GF := GF) (hG := hG) :=
   math.rand.rngSource.Uint64.wp_proof
 
 theorem math.rand.rngSource.wp_Int63 : math.rand.rngSource.Int63.spec (GF := GF) (hG := hG) :=
   math.rand.rngSource.Int63.wp_proof math.rand.rngSource.wp_Uint64
+
+theorem math.rand.Rand.wp_Uint32 : math.rand.Rand.Uint32.spec (GF := GF) (hG := hG) :=
+  math.rand.Rand.Uint32.wp_proof math.rand.rngSource.wp_Int63
+
+theorem math.rand.wp_initialize' : math.rand.initialize'.spec (GF := GF) (hG := hG) :=
+  math.rand.initialize'.wp_proof sync.wp_initialize' sync.atomic.wp_initialize'
 
 theorem math.rand.runtimeSource.wp_Uint64 : math.rand.runtimeSource.Uint64.spec (GF := GF) (hG := hG) :=
   math.rand.runtimeSource.Uint64.wp_proof math.rand.wp_runtime_rand

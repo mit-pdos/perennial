@@ -19,6 +19,7 @@ public import Perennial.Proof.math.IsInf
 public import Perennial.Proof.math.IsNaN
 public import Perennial.Proof.math.Ldexp
 public import Perennial.Proof.math.Log
+public import Perennial.Proof.math.Log2
 public import Perennial.Proof.math.Modf
 public import Perennial.Proof.math.NaN
 public import Perennial.Proof.math.Pow
@@ -37,6 +38,7 @@ public import Perennial.Proof.math.frexp_
 public import Perennial.Proof.math.initialize
 public import Perennial.Proof.math.isOddInt
 public import Perennial.Proof.math.ldexp_
+public import Perennial.Proof.math.log2_
 public import Perennial.Proof.math.log_
 public import Perennial.Proof.math.normalize
 public import Perennial.Proof.math.pow_
@@ -144,6 +146,12 @@ theorem math.wp_archLog : math.archLog.spec (GF := GF) (hG := hG) :=
 
 theorem math.wp_Log : math.Log.spec (GF := GF) (hG := hG) :=
   math.Log.wp_proof math.wp_archLog
+
+theorem math.wp_log2 : math.log2.spec (GF := GF) (hG := hG) :=
+  math.log2.wp_proof math.wp_Frexp math.wp_Log
+
+theorem math.wp_Log2 : math.Log2.spec (GF := GF) (hG := hG) :=
+  math.Log2.wp_proof math.wp_log2
 
 theorem math.wp_Signbit : math.Signbit.spec (GF := GF) (hG := hG) :=
   math.Signbit.wp_proof math.wp_Float64bits

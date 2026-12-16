@@ -131,6 +131,11 @@ def ownRngSource (p : Loc) : IProp GF :=
 instance ownRngSource_timeless (p : Loc) : Timeless (ownRngSource (GF := GF) p) := by
   unfold ownRngSource; infer_instance
 
+/-- A generator from `New(NewSource(seed))`, with exclusive access to its source. -/
+def ownLocalRand (r : Loc) : IProp GF :=
+  iprop(∃ (v : Rand) (p : Loc), r ↦□ v ∗
+    ⌜v.src' = interface.mkOk (go.PointerType rngSource.ty) #p⌝ ∗ ownRngSource p)
+
 theorem isInit_access :
     isPkgInit (PROP := IProp GF) pkg_id.math.rand ⊢ isInit (GF := GF) :=
   isPkgInit_access (PROP := IProp GF) pkg_id.math.rand

@@ -154,11 +154,11 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   is an atomic load in the model, which is what that read returns on linux/amd64 (every write to
   `state` is a LOCK-prefixed instruction, and gc does not move the load across the call or the
   atomics); on a weaker memory model (arm64, ppc64) a plain load may return an older value.
-  The standard library is translated with the build tag `purego`
-  (`etc/update-goose-new.py`), which selects the pure-Go code of the crypto
-  packages (`crypto/sha1`'s `blockGeneric`, where the default build calls
-  assembly) and changes no other package; build tags are those of a whole
-  build, so the results are about programs built with `-tags purego`. Goose
+  The standard library translation (`etc/update-goose-new.py`) targets
+  `-tags purego,math_big_pure_go`. The first tag selects Go implementations
+  in crypto packages such as `crypto/sha1`. The second selects the Go word
+  arithmetic in `math/big`, so its proofs cover those implementations.
+  The assembly routines in the default build require a separate equivalence proof. Goose
   translates the build without `GOEXPERIMENT=boringcrypto` (`boring.Enabled` is
   the constant `false`), so the results do not cover a BoringCrypto build.
   The Go semantics also assumes a 64-bit platform: the

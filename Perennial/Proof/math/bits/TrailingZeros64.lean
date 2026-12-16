@@ -4,6 +4,7 @@ The proof of `math.bits.TrailingZeros64`.
 module
 
 public import Perennial.Spec.math.bits.TrailingZeros64
+public import Perennial.Proof.math.bits.LowBit
 
 @[expose] public section
 
@@ -54,7 +55,7 @@ theorem math.bits.wp_convert_deBruijn64 (Φ : val → IProp GF) :
   iapply H
   ipureintro; rfl
 
-/-- `x & -x` is `x` itself for a power of two, at which `deBruijn64tab` holds its exponent
+/-- `x & -x` isolates the low bit, at which `deBruijn64tab` holds its exponent
 (`deBruijn64tab_pow2`, checked for each of the 64). -/
 theorem math.bits.TrailingZeros64.wp_proof : math.bits.TrailingZeros64.spec (GF := GF) (hG := hG) := by
   intro x
@@ -80,15 +81,24 @@ theorem math.bits.TrailingZeros64.wp_proof : math.bits.TrailingZeros64.spec (GF 
   wp_auto
   wp_end
   ipureintro
-  refine ⟨fun h0 => absurd h0 Hif, fun k hk hx => ?_⟩
-  subst hx hy
-  have h2 := math.bits.pow2_and_neg ⟨k, hk⟩
-  have h3 := math.bits.deBruijn64tab_pow2 ⟨k, hk⟩
-  simp only at h2 h3
-  rw [h2] at hidx
-  rw [show (W64 0x03f79d71b4ca8b09) = W64 285870213051353865 from rfl, hidx, hv] at h3
-  cases h3
-  word
+  subst hy
+  have lookup : ∀ k : Nat, k < 64 → x &&& -x = W64 (2 ^ k) → v = W8 k := by
+    intro k hk he
+    have h3 := math.bits.deBruijn64tab_pow2 ⟨k, hk⟩
+    simp only at h3
+    rw [he] at hidx
+    rw [show (W64 0x03f79d71b4ca8b09) = W64 285870213051353865 from rfl, hidx, hv] at h3
+    exact Option.some.inj h3
+  refine ⟨fun h0 => absurd h0 Hif, ?_, ?_⟩
+  · intro k hk hx
+    have := lookup k hk (by rw [hx]; exact math.bits.pow2_and_neg ⟨k, hk⟩)
+    word
+  · intro hx
+    have hw : W64 x.toNat = x := by word
+    obtain ⟨he, hk⟩ := math.bits.isolate_low x.toNat (by rw [hw]; exact hx)
+    rw [hw] at he
+    have := lookup _ hk he
+    word
 end proof
 
 end Perennial

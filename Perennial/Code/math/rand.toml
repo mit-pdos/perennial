@@ -7,7 +7,7 @@
 # names only: a call of one is stuck.
 translate = [
   "Int63", "Int31", "Int63n", "Int31n", "Intn",
-  "Rand.Int63", "Rand.Int31", "Rand.Int63n", "Rand.Int31n", "Rand.Intn",
+  "Rand.Uint32", "Rand.Int63", "Rand.Int31", "Rand.Int63n", "Rand.Int31n", "Rand.Intn",
   "runtimeSource.Int63", "runtimeSource.Uint64",
   "rngMax", "rngMask",
   "globalRandGenerator",
