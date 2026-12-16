@@ -17,6 +17,8 @@ translate = [
   # `AppendFloat`, over `internal/strconv`'s
   "AppendQuoteToASCII", "CanBackquote", "AppendQuoteRune", "AppendQuoteRuneToASCII",
   "appendQuotedRuneWith", "isInGraphicList", "isGraphic", "AppendFloat",
+  # `AppendInt` and `AppendUint`, over `internal/strconv`'s (zap's `buffer.Buffer.AppendInt`)
+  "AppendInt", "AppendUint",
 ]
 imports = ["!*", "errors", "internal/strconv", "internal/stringslite", "unicode/utf8"]
 
