@@ -639,6 +639,63 @@ noncomputable instance stringFinder_access_store_goodSuffixSkip (l : Loc) (v : s
 end def_
 end stringFinder
 
+namespace span
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : strings.Assumptions]
+
+noncomputable instance span_typed_pointsto :
+    TypedPointsto (GF := GF) strings.span where
+  typedPointstoDef l v dq := iprop(
+    "start" ∷ typedPointsto (structFieldRef strings.span go!"start" l) v.start' dq ∗
+    "end'" ∷ typedPointsto (structFieldRef strings.span go!"end" l) v.end' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance span_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) strings.span strings.span.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance span_access_load_start (l : Loc) (v : strings.span) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef strings.span go!"start" l) v.start' dq)
+      (typedPointsto (structFieldRef strings.span go!"start" l) v.start' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance span_access_store_start (l : Loc) (v : strings.span) (start' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef strings.span go!"start" l) v.start' (DFrac.own 1))
+      (typedPointsto (structFieldRef strings.span go!"start" l) start' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with start' := start' } : strings.span) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance span_access_load_end (l : Loc) (v : strings.span) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef strings.span go!"end" l) v.end' dq)
+      (typedPointsto (structFieldRef strings.span go!"end" l) v.end' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance span_access_store_end (l : Loc) (v : strings.span) (end' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef strings.span go!"end" l) v.end' (DFrac.own 1))
+      (typedPointsto (structFieldRef strings.span go!"end" l) end' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with end' := end' } : strings.span) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end span
+
 end strings
 end
 end Perennial

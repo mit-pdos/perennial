@@ -26,6 +26,7 @@ public import Perennial.Proof.strings.Count
 public import Perennial.Proof.strings.Cut
 public import Perennial.Proof.strings.EqualFold
 public import Perennial.Proof.strings.Fields
+public import Perennial.Proof.strings.FieldsFunc
 public import Perennial.Proof.strings.HasPrefix
 public import Perennial.Proof.strings.HasSuffix
 public import Perennial.Proof.strings.Index
@@ -127,8 +128,11 @@ theorem strings.wp_Cut : strings.Cut.spec (GF := GF) (hG := hG) :=
 theorem strings.wp_EqualFold : strings.EqualFold.spec (GF := GF) (hG := hG) :=
   strings.EqualFold.wp_proof unicode.utf8.wp_DecodeRuneInString unicode.wp_SimpleFold
 
+theorem strings.wp_FieldsFunc : strings.FieldsFunc.spec (GF := GF) (hG := hG) :=
+  strings.FieldsFunc.wp_proof
+
 theorem strings.wp_Fields : strings.Fields.spec (GF := GF) (hG := hG) :=
-  strings.Fields.wp_proof
+  strings.Fields.wp_proof strings.wp_FieldsFunc unicode.wp_IsSpace
 
 theorem strings.wp_HasPrefix : strings.HasPrefix.spec (GF := GF) (hG := hG) :=
   strings.HasPrefix.wp_proof internal.stringslite.wp_HasPrefix

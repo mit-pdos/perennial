@@ -411,13 +411,13 @@ theorem forRangePostcondition_labeled (P : IProp GF) (Φ : val → IProp GF) (bv
 
 set_option maxRecDepth 20000 in
 open github_com.mit_pdos.perennial.goose.model.strings in
-/-- A range loop over the string `str`: `P i` is the invariant before the `i`-th
-iteration, which runs the body with the rune at byte index `k` and its value `r`,
-`(go.runes str)[i] = (k, r)`. -/
-theorem wp_string_for_range (str : GoString) (body : GoFunc) (P : Nat → IProp GF)
+/-- `wp_string_for_range`, whose body also knows that the string's length is an `int`
+(`len(str)`, which the loop computes, reaches `AngelicExit` otherwise). -/
+theorem wp_string_for_range_len (str : GoString) (body : GoFunc) (P : Nat → IProp GF)
     (Φ : val → IProp GF) :
     P 0 -∗
-    □ (∀ (i k : Nat) (r : w32), ⌜(go.runes str)[i]? = some (k, r)⌝ -∗ P i -∗
+    □ (∀ (i k : Nat) (r : w32), ⌜(go.runes str)[i]? = some (k, r)⌝ -∗
+        ⌜str.length < 2 ^ 63⌝ -∗ P i -∗
         WP (App (App (Val #body) (Val #(W64 k))) (Val #r)) @ s; E
           {{ forRangePostcondition (P (i + 1)) Φ }}) -∗
     (P (go.runes str).length -∗ Φ executeVal) -∗
@@ -454,7 +454,7 @@ theorem wp_string_for_range (str : GoString) (body : GoFunc) (P : Nat → IProp 
       have h := congrArg (·[0]?) Hn.1
       simp only [hcons, List.getElem?_drop] at h
       simpa using h
-    iapply wp_wand $$ (Hiter $$ %j %n %_ %hj HP)
+    iapply wp_wand $$ (Hiter $$ %j %n %_ %hj %Hlen HP)
     iintro %bv Hpost
     have hnext := go.decodeRune_snd str n hn
     have hlt : j < (go.runes str).length := (List.getElem?_eq_some_iff.1 hj).1
@@ -499,6 +499,25 @@ theorem wp_string_for_range (str : GoString) (body : GoFunc) (P : Nat → IProp 
       have := List.drop_eq_nil_iff.1 hend; omega
     subst hjl
     iapply HΦ $$ HP
+
+set_option maxRecDepth 20000 in
+open github_com.mit_pdos.perennial.goose.model.strings in
+/-- A range loop over the string `str`: `P i` is the invariant before the `i`-th
+iteration, which runs the body with the rune at byte index `k` and its value `r`,
+`(go.runes str)[i] = (k, r)`. -/
+theorem wp_string_for_range (str : GoString) (body : GoFunc) (P : Nat → IProp GF)
+    (Φ : val → IProp GF) :
+    P 0 -∗
+    □ (∀ (i k : Nat) (r : w32), ⌜(go.runes str)[i]? = some (k, r)⌝ -∗ P i -∗
+        WP (App (App (Val #body) (Val #(W64 k))) (Val #r)) @ s; E
+          {{ forRangePostcondition (P (i + 1)) Φ }}) -∗
+    (P (go.runes str).length -∗ Φ executeVal) -∗
+    WP (App (App (Val string.forRange) (Val #str)) (Val #body)) @ s; E {{ Φ }} := by
+  iintro HP #Hiter HΦ
+  iapply wp_string_for_range_len str body P Φ $$ HP [] HΦ
+  imodintro
+  iintro %i %k %r %hk %_ HPi
+  iapply Hiter $$ %i %k %r %hk HPi
 
 end proof
 

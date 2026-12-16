@@ -26,8 +26,8 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 
 namespace strings
 
-/-- Model for Go's `unicode.IsSpace` for ASCII-range bytes. Based on
-https://cs.opensource.google/go/go/+/refs/tags/go1.26.1:src/strings/strings.go;l=377 -/
+/-- The ASCII white space of `Fields`' fast path (`asciiSpace`, `strings.go`): `'\t'`, `'\n'`,
+`'\v'`, `'\f'`, `'\r'` and `' '`, the ASCII bytes `unicode.IsSpace` holds of. -/
 def isAsciiSpace (b : w8) : Bool :=
   [9#8,    -- \t  (0x09)
    10#8,   -- \n  (0x0A)
@@ -37,18 +37,259 @@ def isAsciiSpace (b : w8) : Bool :=
    32#8    -- space (0x20)
   ].contains b
 
-def splitFieldsAux : GoString → Option GoString → List GoString
+/-- The table `asciiSpace` (`strings.go`): 1 at the bytes of `isAsciiSpace`, 0 elsewhere. -/
+def asciiSpaceVal : GoArray w8 256 :=
+  array.mk 256 ((List.range 256).map fun (i : Nat) => if isAsciiSpace (W8 (i : Int)) then W8 1 else W8 0)
+
+set_option maxRecDepth 100000 in
+/-- `asciiSpaceVal`'s elements, as `asciiSpace`'s keyed literal sets them. -/
+theorem asciiSpaceVal_sets :
+    ((List.range 256).map fun (i : Nat) => if isAsciiSpace (W8 (i : Int)) then W8 1 else W8 0) =
+      ((((((List.replicate 256 (W8 0)).set 9 (W8 1)).set 10 (W8 1)).set 11 (W8 1)).set 12
+        (W8 1)).set 13 (W8 1)).set 32 (W8 1) := by
+  decide +kernel
+
+theorem asciiSpaceVal_get (b : w8) :
+    asciiSpaceVal.arr.getD (uint.nat b) (W8 0) = if isAsciiSpace b then W8 1 else W8 0 := by
+  have h : ∀ n, n < 256 → asciiSpaceVal.arr.getD n (W8 0) =
+      if isAsciiSpace (W8 (n : Int)) then W8 1 else W8 0 := by decide +kernel
+  rw [h _ (by word), show W8 ((uint.nat b : Nat) : Int) = b by word]
+
+theorem asciiSpaceVal_getElem? (b : w8) :
+    asciiSpaceVal.arr[uint.nat b]? = some (if isAsciiSpace b then W8 1 else W8 0) := by
+  have h : ∀ n : Nat, n < 256 → asciiSpaceVal.arr[n]? =
+      some (if isAsciiSpace (W8 (n : Int)) then W8 1 else W8 0) := by decide +kernel
+  rw [h _ (by word), show W8 ((uint.nat b : Nat) : Int) = b by word]
+
+/-! ### `Fields` and `FieldsFunc` -/
+
+/-- The spans `(start, end)` (byte indices) of the fields of a string of `len` bytes whose runes
+are `rs` (each with its byte index, as a range loop decodes them): the maximal runs of runes not
+satisfying `p`. `st` is the start of the field being read, if any. -/
+def fieldSpans (p : w32 → Bool) (len : Nat) : List (Nat × w32) → Option Nat → List (Nat × Nat)
+  | [], none => []
+  | [], some a => [(a, len)]
+  | (k, r) :: rs, st =>
+    if p r then
+      match st with
+      | none => fieldSpans p len rs none
+      | some a => (a, k) :: fieldSpans p len rs none
+    else fieldSpans p len rs (some (st.getD k))
+
+/-- `FieldsFunc(s, f)` for an `f` computing `p`: the substrings of `s` between the runs of runes
+(as a range loop over `s` decodes them: an invalid byte is `U+FFFD`) satisfying `p`, in order,
+none of them empty. -/
+def fieldsFunc (p : w32 → Bool) (s : GoString) : List GoString :=
+  (fieldSpans p s.length (go.runes s) none).map (fun sp => (s.take sp.2).drop sp.1)
+
+/-- `Fields(s)`: the substrings of `s` between the runs of white space runes
+(`unicode.isSpace`, on the runes a range loop over `s` decodes), in order, none of them empty. -/
+def splitFields (s : GoString) : List GoString := fieldsFunc unicode.isSpace s
+
+/-- `Fields`' ASCII fast path, byte by byte: the substrings between the runs of `isAsciiSpace`
+bytes; `w` is the field being read, if any. -/
+def splitFieldsAsciiAux : GoString → Option GoString → List GoString
   | [], w => match w with | none => [] | some w => [w]
   | x :: s, w =>
     if isAsciiSpace x then
       match w with
-      | none => splitFieldsAux s none
-      | some w => w :: splitFieldsAux s none
-    else splitFieldsAux s (some (w.getD [] ++ [x]))
+      | none => splitFieldsAsciiAux s none
+      | some w => w :: splitFieldsAsciiAux s none
+    else splitFieldsAsciiAux s (some (w.getD [] ++ [x]))
 
-def splitFields (s : GoString) : List GoString := splitFieldsAux s none
+/-- `Fields`' ASCII fast path's result: the fields of an ASCII string (`splitFields_ascii`). -/
+def splitFieldsAscii (s : GoString) : List GoString := splitFieldsAsciiAux s none
 
-/-! Tests of `splitFields`, which is part of the `wp_Fields` axiom. -/
+/-- The number of fields that start in `l` (a non-space byte after a space, or first when
+`wasSpace`): what `Fields`' first loop counts. -/
+def fieldCount : GoString → Bool → Nat
+  | [], _ => 0
+  | x :: l, ws => (if ws && !isAsciiSpace x then 1 else 0) + fieldCount l (isAsciiSpace x)
+
+theorem splitFieldsAsciiAux_length (l : GoString) (w : Option GoString) :
+    (splitFieldsAsciiAux l w).length = fieldCount l w.isNone + (if w.isSome then 1 else 0) := by
+  induction l generalizing w with
+  | nil => cases w <;> simp [splitFieldsAsciiAux, fieldCount]
+  | cons x l ih =>
+    by_cases hx : isAsciiSpace x
+    · cases w <;> simp [splitFieldsAsciiAux, fieldCount, hx, ih]
+    · cases w <;> simp [splitFieldsAsciiAux, fieldCount, hx, ih]; omega
+
+theorem isSpace_ascii_nat : ∀ n : Nat, n < 128 →
+    unicode.isSpace (W32 (n : Int)) = isAsciiSpace (W8 (n : Int)) := by
+  decide +kernel
+
+/-- On an ASCII byte, `unicode.isSpace` is `isAsciiSpace`. -/
+theorem isSpace_ascii (b : w8) (h : uint.Z b < 0x80) :
+    unicode.isSpace (W32 (uint.Z b)) = isAsciiSpace b := by
+  have := isSpace_ascii_nat b.toNat (by simp only [uint.Z] at h; omega)
+  rw [show (W8 ((b.toNat : Nat) : Int)) = b by word] at this
+  rw [show uint.Z b = ((b.toNat : Nat) : Int) by rfl]
+  exact this
+
+/-- The fields of an ASCII string from byte `i` on, as `splitFieldsAsciiAux` computes them. -/
+theorem fieldSpans_ascii (s : GoString) (hs : ∀ b ∈ s, uint.Z b < 0x80) :
+    ∀ n i, s.length - i = n → ∀ st : Option Nat, (∀ a, st = some a → a ≤ i) →
+      (fieldSpans unicode.isSpace s.length (go.runesFrom s (s.length - i) i) st).map
+          (fun sp => (s.take sp.2).drop sp.1) =
+        splitFieldsAsciiAux (s.drop i) (st.map fun a => (s.take i).drop a) := by
+  intro n
+  induction n with
+  | zero =>
+    intro i hn st hst
+    rw [go.runesFrom_end s i (by omega), List.drop_eq_nil_of_le (by omega)]
+    cases st with
+    | none => simp [fieldSpans, splitFieldsAsciiAux]
+    | some a =>
+      simp only [fieldSpans, List.map_cons, List.map_nil, Option.map_some, splitFieldsAsciiAux]
+      rw [List.take_of_length_le (by omega), List.take_of_length_le (by omega)]
+  | succ n ih =>
+    intro i hn st hst
+    have hi : i < s.length := by omega
+    rw [go.runesFrom_cons s i hi]
+    have hb : s[i]? = some s[i] := List.getElem?_eq_getElem hi
+    have hasc : uint.Z s[i] < 0x80 := hs _ (List.getElem_mem hi)
+    rw [go.decodeRune_ascii s i s[i] hb hasc]
+    simp only
+    rw [List.drop_eq_getElem_cons hi]
+    have hsp := isSpace_ascii s[i] hasc
+    have htake : s.take (i + 1) = s.take i ++ [s[i]] := by
+      rw [List.take_add_one, hb]; rfl
+    by_cases hx : isAsciiSpace s[i]
+    · cases st with
+      | none =>
+        simp only [fieldSpans, hsp, hx, ↓reduceIte, splitFieldsAsciiAux, Option.map_none]
+        have := ih (i + 1) (by omega) none (by simp)
+        simpa using this
+      | some a =>
+        simp only [fieldSpans, hsp, hx, ↓reduceIte, splitFieldsAsciiAux, Option.map_some, List.map_cons]
+        have := ih (i + 1) (by omega) none (by simp)
+        simp only [Option.map_none] at this
+        rw [this]
+    · simp only [fieldSpans, hsp, hx, Bool.false_eq_true, ↓reduceIte, splitFieldsAsciiAux]
+      have hst' : ∀ a, some (st.getD i) = some a → a ≤ i + 1 := by
+        intro a ha; cases st with
+        | none => simp at ha; omega
+        | some a' => simp at ha; have := hst a' rfl; omega
+      rw [ih (i + 1) (by omega) (some (st.getD i)) hst']
+      congr 2
+      simp only [Option.map_some, htake]
+      cases st with
+      | none =>
+        simp only [Option.getD_none, Option.map_none]
+        rw [List.drop_append_of_le_length (by simp; omega), List.drop_of_length_le (by simp; omega)]
+      | some a =>
+        have ha := hst a rfl
+        simp only [Option.getD_some, Option.map_some]
+        rw [List.drop_append_of_le_length (by simp; omega)]
+
+/-- On an ASCII string, `Fields` is its ASCII fast path. -/
+theorem splitFields_ascii (s : GoString) (hs : ∀ b ∈ s, uint.Z b < 0x80) :
+    splitFields s = splitFieldsAscii s := by
+  have := fieldSpans_ascii s hs _ 0 rfl none (by simp)
+  simpa [splitFields, fieldsFunc, go.runes, splitFieldsAscii] using this
+
+/-- The start of the field `FieldsFunc` is reading: its `start`, when nonnegative. -/
+def stOpt (stv : w64) : Option Nat := if 0 ≤ sint.Z stv then some (sint.nat stv) else none
+
+/-- The spans of `fieldSpans` are within the string, start before end, given runes at
+increasing indices within it and a current start before all of them. -/
+theorem fieldSpans_bounds (p : w32 → Bool) (len : Nat) :
+    ∀ (rs : List (Nat × w32)) (st : Option Nat),
+      rs.Pairwise (fun a b => a.1 < b.1) → (∀ e ∈ rs, e.1 < len) →
+      (∀ a, st = some a → a ≤ len ∧ ∀ e ∈ rs, a ≤ e.1) →
+      ∀ sp ∈ fieldSpans p len rs st, sp.1 ≤ sp.2 ∧ sp.2 ≤ len
+  | [], none, _, _, _, sp, h => by simp [fieldSpans] at h
+  | [], some a, _, _, hst, sp, h => by
+      simp only [fieldSpans, List.mem_singleton] at h; subst h; exact ⟨(hst a rfl).1, Nat.le_refl _⟩
+  | (k, r) :: rs, st, hpw, hlt, hst, sp, h => by
+      have hpw' := List.pairwise_cons.1 hpw
+      have hlt' : ∀ e ∈ rs, e.1 < len := fun e he => hlt e (List.mem_cons_of_mem _ he)
+      have hk : k < len := hlt (k, r) List.mem_cons_self
+      simp only [fieldSpans] at h
+      split at h
+      · cases st with
+        | none => exact fieldSpans_bounds p len rs none hpw'.2 hlt' (by simp) sp h
+        | some a =>
+          rcases List.mem_cons.1 h with rfl | h
+          · exact ⟨(hst a rfl).2 _ List.mem_cons_self, by simp only; omega⟩
+          · exact fieldSpans_bounds p len rs none hpw'.2 hlt' (by simp) sp h
+      · refine fieldSpans_bounds p len rs _ hpw'.2 hlt' ?_ sp h
+        intro a ha
+        cases st with
+        | none =>
+          simp only [Option.getD_none, Option.some.injEq] at ha; subst ha
+          exact ⟨by omega, fun e he => Nat.le_of_lt (hpw'.1 e he)⟩
+        | some a' =>
+          simp only [Option.getD_some, Option.some.injEq] at ha; subst ha
+          exact ⟨(hst _ rfl).1, fun e he =>
+            Nat.le_trans ((hst _ rfl).2 _ List.mem_cons_self) (Nat.le_of_lt (hpw'.1 e he))⟩
+
+/-- Filling a list's `n`-th slot: what a loop writing `l` into a zeroed slice does. -/
+theorem take_replicate_set {α : Type} (l : List α) (z : α) (n : Nat) (hn : n < l.length) :
+    (l.take n ++ List.replicate (l.length - n) z).set n l[n] =
+      l.take (n + 1) ++ List.replicate (l.length - (n + 1)) z := by
+  have h1 : (l.take n).length = n := List.length_take_of_le (by omega)
+  rw [List.set_append_right _ _ (by omega), h1, Nat.sub_self,
+    show l.length - n = (l.length - (n + 1)) + 1 by omega, List.replicate_succ,
+    List.set_cons_zero, List.take_succ_eq_append_getElem hn, List.append_assoc]
+  rfl
+
+/-- The field `Fields`' ASCII path is reading at byte `i`, from `fieldStart = fs`: `s[fs:i]`,
+if not empty. -/
+def fieldOpt (s : GoString) (fs i : Nat) : Option GoString :=
+  if fs < i then some ((s.drop fs).take (i - fs)) else none
+
+theorem fieldOpt_succ (s : GoString) (fs i : Nat) (hfs : fs ≤ i) (hi : i < s.length) :
+    some ((fieldOpt s fs i).getD [] ++ [s[i]]) = fieldOpt s fs (i + 1) := by
+  unfold fieldOpt
+  rw [ite_eq_left_of_eq_true _ _ (eq_true (show fs < i + 1 by omega))]
+  have ht : (s.drop fs).take (i + 1 - fs) = (s.drop fs).take (i - fs) ++ [s[i]] := by
+    rw [show i + 1 - fs = (i - fs) + 1 by omega,
+      List.take_succ_eq_append_getElem (by simp; omega)]
+    simp only [List.getElem_drop]
+    congr 3; omega
+  by_cases h : fs < i
+  · rw [ite_eq_left_of_eq_true _ _ (eq_true h), ht]; rfl
+  · rw [ite_eq_right_of_eq_false _ _ (eq_false h), ht, show i - fs = 0 by omega, List.take_zero]; rfl
+
+theorem splitFieldsAsciiAux_space_none (x : w8) (l : GoString) (h : isAsciiSpace x) :
+    splitFieldsAsciiAux (x :: l) none = splitFieldsAsciiAux l none := by
+  simp [splitFieldsAsciiAux, h]
+
+theorem splitFieldsAsciiAux_space_some (x : w8) (l w : GoString) (h : isAsciiSpace x) :
+    splitFieldsAsciiAux (x :: l) (some w) = w :: splitFieldsAsciiAux l none := by
+  simp [splitFieldsAsciiAux, h]
+
+theorem splitFieldsAsciiAux_nonspace (x : w8) (l : GoString) (w : Option GoString)
+    (h : isAsciiSpace x = false) :
+    splitFieldsAsciiAux (x :: l) w = splitFieldsAsciiAux l (some (w.getD [] ++ [x])) := by
+  simp [splitFieldsAsciiAux, h]
+
+theorem splitFieldsAsciiAux_drop_space (s : GoString) (k : Nat) (hk : k < s.length)
+    (h : isAsciiSpace s[k]) :
+    splitFieldsAsciiAux (s.drop k) none = splitFieldsAsciiAux (s.drop (k + 1)) none := by
+  rw [List.drop_eq_getElem_cons hk, splitFieldsAsciiAux_space_none _ _ h]
+
+theorem splitFieldsAsciiAux_drop_space_some (s : GoString) (k : Nat) (hk : k < s.length)
+    (h : isAsciiSpace s[k]) (w : GoString) :
+    splitFieldsAsciiAux (s.drop k) (some w) = w :: splitFieldsAsciiAux (s.drop (k + 1)) none := by
+  rw [List.drop_eq_getElem_cons hk, splitFieldsAsciiAux_space_some _ _ _ h]
+
+theorem splitFieldsAsciiAux_drop_nonspace (s : GoString) (k : Nat) (hk : k < s.length)
+    (h : isAsciiSpace s[k] = false) (w : Option GoString) :
+    splitFieldsAsciiAux (s.drop k) w =
+      splitFieldsAsciiAux (s.drop (k + 1)) (some (w.getD [] ++ [s[k]])) := by
+  rw [List.drop_eq_getElem_cons hk, splitFieldsAsciiAux_nonspace _ _ _ h]
+
+theorem sint_add_one (x : w64) (h1 : 0 ≤ sint.Z x) (h2 : sint.Z x + 1 < 2 ^ 63) :
+    sint.Z (x + W64 1) = sint.Z x + 1 ∧ sint.nat (x + W64 1) = sint.nat x + 1 := by
+  have h : sint.Z (x + W64 1) = sint.Z x + 1 := by word
+  refine ⟨h, ?_⟩
+  show (sint.Z (x + W64 1)).toNat = (sint.Z x).toNat + 1
+  rw [h]; omega
+
+/-! Tests of `splitFields`, the result of `Fields`. -/
 
 example : splitFields go!"hello" = [go!"hello"] := by decide
 
@@ -70,6 +311,13 @@ example : splitFields helloWorldWs = [go!"hello", go!"world"] := by decide
 
 example : splitFields go!"  hello\tthere\ngeneral\rkenobi " =
     [go!"hello", go!"there", go!"general", go!"kenobi"] := by decide
+
+/-- A non-breaking space (U+00A0, UTF-8 `C2 A0`) separates fields, as in Go (`unicode.IsSpace`);
+the ASCII model does not split there. -/
+example : splitFields ([W8 0x61, W8 0xC2, W8 0xA0, W8 0x62]) = [[W8 0x61], [W8 0x62]] := by decide
+
+example : splitFieldsAscii ([W8 0x61, W8 0xC2, W8 0xA0, W8 0x62]) =
+    [[W8 0x61, W8 0xC2, W8 0xA0, W8 0x62]] := by decide
 
 /-! ### `LastIndex` -/
 
@@ -404,10 +652,38 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : strings.Assumptions]
 
+/-- The package-initialized state (persistent: the package never writes `asciiSpace` after
+initialization): `asciiSpace` holds `asciiSpaceVal`. -/
+abbrev isInit : IProp GF := iprop(globalAddr asciiSpace ↦□ asciiSpaceVal)
+
 instance isPkgInit_inst : IsPkgInit (IProp GF) pkg_id.strings :=
-  define_is_pkg_init iprop(True)
+  define_is_pkg_init isInit
 instance get_isPkgInit_wf_inst : GetIsPkgInitWf (IProp GF) pkg_id.strings :=
   build_get_is_pkg_init_wf
+
+theorem isInit_access :
+    isPkgInit (PROP := IProp GF) pkg_id.strings ⊢ isInit (GF := GF) := by
+  with_unfolding_all exact isPkgInit_access (PROP := IProp GF) pkg_id.strings
+
+/-- `asciiSpace[b]`, the load of `Fields`' table at a byte (its bounds check included). -/
+theorem wp_load_asciiSpace (b : w8) :
+    {{ (globalAddr asciiSpace ↦□ asciiSpaceVal : IProp GF) }}
+      (App (Val (GoInstruction (GoLoad go.uint8)))
+        (if 0 ≤ sint.Z (W64 (uint.Z b)) ∧ sint.Z (W64 (uint.Z b)) < 256 then
+          Val #(arrayIndexRef w8 (sint.Z (W64 (uint.Z b))) (globalAddr asciiSpace))
+        else Panic "index out of range"))
+    {{ RET #(if isAsciiSpace b then W8 1 else W8 0); True }} := by
+  wp_start as #Hasc
+  have hbi : sint.Z (W64 (uint.Z b)) = uint.Z b := by word
+  have hidx : 0 ≤ sint.Z (W64 (uint.Z b)) ∧ sint.Z (W64 (uint.Z b)) < 256 := by
+    rw [hbi]; constructor <;> word
+  rw [ite_eq_left_of_eq_true _ _ (eq_true hidx)]
+  icases array_acc (V := w8) (globalAddr asciiSpace) (sint.Z (W64 (uint.Z b))) DFrac.discard 256
+    asciiSpaceVal (if isAsciiSpace b then W8 1 else W8 0) hidx.1
+    (by rw [hbi]; exact asciiSpaceVal_getElem? b) $$ Hasc with ⟨#Hel, -⟩
+  wp_apply IntoValTyped.wp_load (t := go.uint8) _ _ _ $$ Hel as -
+  iapply HΦ
+  itrivial
 
 /-- A join with one more element at the end. -/
 theorem intercalate_snoc (sep : GoString) :

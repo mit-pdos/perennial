@@ -109,10 +109,17 @@ opaque pLmask [GooseExts] [GoGlobalContext] : val
 @[reducible] noncomputable def UpperLower [GooseExts] [GoGlobalContext] : val :=
   #(1114112 : Int)
 
-opaque linearMax [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def linearMax [GooseExts] [GoGlobalContext] : val :=
+  #(18 : Int)
 
 @[reducible] noncomputable def Version [GooseExts] [GoGlobalContext] : val :=
   #(go!"15.0.0")
+
+noncomputable def _White_Space [GooseExts] [GoGlobalContext] : GoString :=
+  go!"unicode._White_Space"
+
+noncomputable def White_Space [GooseExts] [GoGlobalContext] : GoString :=
+  go!"unicode.White_Space"
 
 noncomputable def CaseRanges [GooseExts] [GoGlobalContext] : GoString :=
   go!"unicode.CaseRanges"
@@ -206,6 +213,321 @@ noncomputable def ToTitle [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def SimpleFold [GooseExts] [GoGlobalContext] : GoString :=
   go!"unicode.SimpleFold"
+
+/-- IsSpace reports whether the rune is a space character as defined
+    by Unicode's White Space property; in the Latin-1 space
+    this is
+
+    	'\t', '\n', '\v', '\f', '\r', ' ', U+0085 (NEL), U+00A0 (NBSP).
+
+    Other definitions of spacing characters are set by category
+    Z and property [Pattern_White_Space].
+
+    go: graphic.go:128:6 -/
+noncomputable def IsSpace.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "r"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.rune))) (Var "r"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType RangeTable.ty)))) (App (Val (GoInstruction (GlobalVarAddr White_Space))) (Val #())))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (App (App (App (Val (GoInstruction (FuncResolve isExcludingLatin []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.uint32))) (Pair (App (Val (GoInstruction (Convert go.rune go.uint32))) (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))) (App (Val (GoInstruction (Convert go.untypedRune go.uint32))) (Val MaxLatin1)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$sw" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (Var "$sw") (Val #(W32 160)))) (Val #true) (If (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (Var "$sw") (Val #(W32 133)))) (Val #true) (If (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (Var "$sw") (Val #(W32 32)))) (Val #true) (If (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (Var "$sw") (Val #(W32 13)))) (Val #true) (If (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (Var "$sw") (Val #(W32 12)))) (Val #true) (If (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (Var "$sw") (Val #(W32 11)))) (Val #true) (If (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (Var "$sw") (Val #(W32 10)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (Var "$sw") (Val #(W32 9)))))))))))
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- is16 reports whether r is in the sorted slice of 16-bit ranges.
+
+    go: letter.go:91:6 -/
+noncomputable def is16.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "ranges"
+  (Lam "r"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.uint16))) (Var "r"))
+  (Let "ranges" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType Range16.ty)))) (Var "ranges"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (Let "lo" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range16.ty)))) (Var "ranges"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType Range16.ty)]))) (Val #())) (Var "$a0")))
+  (Let "hi" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "lo")) (App (Val (GoInstruction (GoLoad go.int))) (Var "hi")))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "lo")) (App (Val (GoInstruction (GoLoad go.int))) (Var "hi"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))
+  (Let "m" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType Range16.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range16.ty)))) (Var "ranges")) (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))))
+  (Let "range_" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Range16.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Range16.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint16))) (Pair (App (Val (GoInstruction (GoLoad go.uint16))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Lo"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range16.ty)))) (Var "range_")))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "hi") (Var "$r0")))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (Val #(W64 1))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "lo") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLe go.uint16))) (Pair (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Lo"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range16.ty)))) (Var "range_")))) (App (Val (GoInstruction (GoLoad go.uint16))) (Var "r")))) (App (Val (GoInstruction (GoOp GoLe go.uint16))) (Pair (App (Val (GoInstruction (GoLoad go.uint16))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Hi"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range16.ty)))) (Var "range_")))))) (Val #false)))
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.uint16))) (Pair (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Stride"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range16.ty)))) (Var "range_")))) (Val #(W16 1)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.uint16))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint16))) (Pair (App (Val (GoInstruction (GoOp GoSub go.uint16))) (Pair (App (Val (GoInstruction (GoLoad go.uint16))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Lo"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range16.ty)))) (Var "range_")))))) (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Stride"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range16.ty)))) (Var "range_")))))) (Val #(W16 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Range16.ty)))) (Pair (Var "range_") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "m") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "hi") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "lo") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range16.ty)))) (Var "ranges"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType Range16.ty)]))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val linearMax)))) (Val #true) (App (Val (GoInstruction (GoOp GoLe go.uint16))) (Pair (App (Val (GoInstruction (GoLoad go.uint16))) (Var "r")) (App (Val (GoInstruction (Convert go.untypedRune go.uint16))) (Val MaxLatin1))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range16.ty)))) (Var "ranges"))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val (slice.forRange Range16.ty)) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType Range16.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range16.ty)))) (Var "ranges")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "range_" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Range16.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Range16.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.uint16))) (Pair (App (Val (GoInstruction (GoLoad go.uint16))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Hi"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range16.ty)))) (Var "range_")))))))
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.uint16))) (Pair (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Stride"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range16.ty)))) (Var "range_")))) (Val #(W16 1)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.uint16))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint16))) (Pair (App (Val (GoInstruction (GoOp GoSub go.uint16))) (Pair (App (Val (GoInstruction (GoLoad go.uint16))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Lo"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range16.ty)))) (Var "range_")))))) (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Stride"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range16.ty)))) (Var "range_")))))) (Val #(W16 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint16))) (Pair (App (Val (GoInstruction (GoLoad go.uint16))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Lo"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range16.ty)))) (Var "range_")))))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Range16.ty)))) (Pair (Var "range_") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$key")))))))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- is32 reports whether r is in the sorted slice of 32-bit ranges.
+
+    go: letter.go:124:6 -/
+noncomputable def is32.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "ranges"
+  (Lam "r"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.uint32))) (Var "r"))
+  (Let "ranges" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType Range32.ty)))) (Var "ranges"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (Let "lo" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range32.ty)))) (Var "ranges"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType Range32.ty)]))) (Val #())) (Var "$a0")))
+  (Let "hi" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "lo")) (App (Val (GoInstruction (GoLoad go.int))) (Var "hi")))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "lo")) (App (Val (GoInstruction (GoLoad go.int))) (Var "hi"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))
+  (Let "m" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad Range32.ty))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType Range32.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range32.ty)))) (Var "ranges")) (App (Val (GoInstruction (GoLoad go.int))) (Var "m")))))
+  (Let "range_" (App (Val (GoInstruction (GoAlloc Range32.ty))) (App (Val (GoInstruction (GoZeroVal Range32.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Lo"))) (Var "range_"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "hi") (Var "$r0")))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (Val #(W64 1))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "lo") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLe go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Lo"))) (Var "range_"))) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")))) (App (Val (GoInstruction (GoOp GoLe go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Hi"))) (Var "range_"))))) (Val #false)))
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Stride"))) (Var "range_"))) (Val #(W32 1)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Lo"))) (Var "range_"))))) (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Stride"))) (Var "range_"))))) (Val #(W32 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Range32.ty))) (Pair (Var "range_") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "m") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "hi") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "lo") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range32.ty)))) (Var "ranges"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType Range32.ty)]))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val linearMax)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range32.ty)))) (Var "ranges"))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val (slice.forRange Range32.ty)) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType Range32.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range32.ty)))) (Var "ranges")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "range_" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Range32.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Range32.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Hi"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range32.ty)))) (Var "range_")))))))
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Stride"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range32.ty)))) (Var "range_")))) (Val #(W32 1)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Lo"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range32.ty)))) (Var "range_")))))) (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Stride"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range32.ty)))) (Var "range_")))))) (Val #(W32 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Lo"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Range32.ty)))) (Var "range_")))))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Range32.ty)))) (Pair (Var "range_") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$key")))))))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- go: letter.go:170:6 -/
+noncomputable def isExcludingLatin.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "rangeTab"
+  (Lam "r"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.rune))) (Var "r"))
+  (Let "rangeTab" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType RangeTable.ty)))) (Var "rangeTab"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range16.ty)))) (App (Val (GoInstruction (StructFieldRef RangeTable.ty go!"R16"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType RangeTable.ty)))) (Var "rangeTab"))))
+  (Let "r16" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType Range16.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType Range16.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range32.ty)))) (App (Val (GoInstruction (StructFieldRef RangeTable.ty go!"R32"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType RangeTable.ty)))) (Var "rangeTab"))))
+  (Let "r32" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType Range32.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType Range32.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range32.ty)))) (Var "r32"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType Range32.ty)]))) (Val #())) (Var "$a0"))) (Val #(W64 0)))) (App (Val (GoInstruction (GoOp GoGe go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "r")) (App (Val (GoInstruction (Convert go.uint32 go.rune))) (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef Range32.ty go!"Lo"))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType Range32.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range32.ty)))) (Var "r32")) (Val #(W64 0))))))))) (Val #false)))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range32.ty)))) (Var "r32"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.rune go.uint32))) (App (Val (GoInstruction (GoLoad go.rune))) (Var "r")))
+  (App (App (App (Val (GoInstruction (FuncResolve is32 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType Range32.ty)))) (Pair (Var "r32") (Var "$r0")))))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef RangeTable.ty go!"LatinOffset"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType RangeTable.ty)))) (Var "rangeTab"))))
+  (Let "off" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range16.ty)))) (Var "r16"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType Range16.ty)]))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "off")))) (App (Val (GoInstruction (GoOp GoLe go.uint32))) (Pair (App (Val (GoInstruction (Convert go.rune go.uint32))) (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))) (App (Val (GoInstruction (Convert go.uint16 go.uint32))) (App (Val (GoInstruction (GoLoad go.uint16))) (App (Val (GoInstruction (StructFieldRef Range16.ty go!"Hi"))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType Range16.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range16.ty)))) (Var "r16")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range16.ty)))) (Var "r16"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType Range16.ty)]))) (Val #())) (Var "$a0"))) (Val #(W64 1))))))))))) (Val #false)))
+  (Let "$r0" (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Range16.ty)))) (Var "r16"))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType Range16.ty)))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "off"))) (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType Range16.ty)]))) (Val #())) (Var "$s")))))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.rune go.uint16))) (App (Val (GoInstruction (GoLoad go.rune))) (Var "r")))
+  (App (App (App (Val (GoInstruction (FuncResolve is16 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "off") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType Range16.ty)))) (Pair (Var "r16") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
 /-- lookupCaseRange returns the CaseRange mapping for rune r or nil if no
     mapping exists for r.
@@ -2041,10 +2363,6 @@ the category and script predicates, the maps below).
 integer constants (slice literals of `Range16`/`Range32` and `LatinOffset`), so it allocates,
 cannot panic and has no effect beyond the variable. Read only by untranslated code (`Is`, `In`,
 the category and script predicates, the maps below).
-- `_White_Space` (`var _White_Space = &RangeTable{ R16: []Range16{ {0x0009, 0x000d, 1}, {0x0020, 0x0085, 101}, {0x00a0, 0x1680, 5600}, {0x2 … [sha256:4307298162fe0bd9]`): The range tables (tables.go): each initializer is `&RangeTable{...}`, a composite literal of
-integer constants (slice literals of `Range16`/`Range32` and `LatinOffset`), so it allocates,
-cannot panic and has no effect beyond the variable. Read only by untranslated code (`Is`, `In`,
-the category and script predicates, the maps below).
 - `ASCII_Hex_Digit` (`var ASCII_Hex_Digit = _ASCII_Hex_Digit // ASCII_Hex_Digit is the set of Unicode characters with property ASCII_Hex_Digit … [sha256:c265fc6b4e50ad91]`): Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =
 _TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it
 terminates, cannot panic and has no effect beyond the variable. Read only by untranslated code.
@@ -2145,9 +2463,6 @@ terminates, cannot panic and has no effect beyond the variable. Read only by unt
 _TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it
 terminates, cannot panic and has no effect beyond the variable. Read only by untranslated code.
 - `Variation_Selector` (`var Variation_Selector = _Variation_Selector // Variation_Selector is the set of Unicode characters with property Variat … [sha256:86780e90d4392434]`): Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =
-_TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it
-terminates, cannot panic and has no effect beyond the variable. Read only by untranslated code.
-- `White_Space` (`var White_Space = _White_Space // White_Space is the set of Unicode characters with property White_Space.`): Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =
 _TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it
 terminates, cannot panic and has no effect beyond the variable. Read only by untranslated code.
 - `properties` (`var properties = [MaxLatin1 + 1]uint8{ 0x00: pC, 0x01: pC, 0x02: pC, 0x03: pC, 0x04: pC, 0x05: pC, 0x06: pC, 0x07: pC, 0 … [sha256:01021ff470f645b3]`): Slice and array literals (graphic.go `[]*RangeTable{L, M, ...}` of skipped package variables;
@@ -2653,7 +2968,6 @@ noncomputable def skipped' : List go.SkippedVar := [
   ⟨"unicode._Terminal_Punctuation", "The range tables (tables.go): each initializer is `&RangeTable{...}`, a composite literal of\ninteger constants (slice literals of `Range16`/`Range32` and `LatinOffset`), so it allocates,\ncannot panic and has no effect beyond the variable. Read only by untranslated code (`Is`, `In`,\nthe category and script predicates, the maps below).", "var _Terminal_Punctuation = &RangeTable{ R16: []Range16{ {0x0021, 0x002c, 11}, {0x002e, 0x003a, 12}, {0x003b, 0x003f, 4} … [sha256:7957a5442ade818f]"⟩,
   ⟨"unicode._Unified_Ideograph", "The range tables (tables.go): each initializer is `&RangeTable{...}`, a composite literal of\ninteger constants (slice literals of `Range16`/`Range32` and `LatinOffset`), so it allocates,\ncannot panic and has no effect beyond the variable. Read only by untranslated code (`Is`, `In`,\nthe category and script predicates, the maps below).", "var _Unified_Ideograph = &RangeTable{ R16: []Range16{ {0x3400, 0x4dbf, 1}, {0x4e00, 0x9fff, 1}, {0xfa0e, 0xfa0f, 1}, {0x … [sha256:3edd9df4870a7273]"⟩,
   ⟨"unicode._Variation_Selector", "The range tables (tables.go): each initializer is `&RangeTable{...}`, a composite literal of\ninteger constants (slice literals of `Range16`/`Range32` and `LatinOffset`), so it allocates,\ncannot panic and has no effect beyond the variable. Read only by untranslated code (`Is`, `In`,\nthe category and script predicates, the maps below).", "var _Variation_Selector = &RangeTable{ R16: []Range16{ {0x180b, 0x180d, 1}, {0x180f, 0xfe00, 58865}, {0xfe01, 0xfe0f, 1} … [sha256:7fb7c0213d217795]"⟩,
-  ⟨"unicode._White_Space", "The range tables (tables.go): each initializer is `&RangeTable{...}`, a composite literal of\ninteger constants (slice literals of `Range16`/`Range32` and `LatinOffset`), so it allocates,\ncannot panic and has no effect beyond the variable. Read only by untranslated code (`Is`, `In`,\nthe category and script predicates, the maps below).", "var _White_Space = &RangeTable{ R16: []Range16{ {0x0009, 0x000d, 1}, {0x0020, 0x0085, 101}, {0x00a0, 0x1680, 5600}, {0x2 … [sha256:4307298162fe0bd9]"⟩,
   ⟨"unicode.ASCII_Hex_Digit", "Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =\n_TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it\nterminates, cannot panic and has no effect beyond the variable. Read only by untranslated code.", "var ASCII_Hex_Digit = _ASCII_Hex_Digit // ASCII_Hex_Digit is the set of Unicode characters with property ASCII_Hex_Digit … [sha256:c265fc6b4e50ad91]"⟩,
   ⟨"unicode.Bidi_Control", "Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =\n_TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it\nterminates, cannot panic and has no effect beyond the variable. Read only by untranslated code.", "var Bidi_Control = _Bidi_Control // Bidi_Control is the set of Unicode characters with property Bidi_Control."⟩,
   ⟨"unicode.Dash", "Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =\n_TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it\nterminates, cannot panic and has no effect beyond the variable. Read only by untranslated code.", "var Dash = _Dash // Dash is the set of Unicode characters with property Dash."⟩,
@@ -2688,7 +3002,6 @@ noncomputable def skipped' : List go.SkippedVar := [
   ⟨"unicode.Terminal_Punctuation", "Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =\n_TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it\nterminates, cannot panic and has no effect beyond the variable. Read only by untranslated code.", "var Terminal_Punctuation = _Terminal_Punctuation // Terminal_Punctuation is the set of Unicode characters with property  … [sha256:6b9a7353cc07bfe5]"⟩,
   ⟨"unicode.Unified_Ideograph", "Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =\n_TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it\nterminates, cannot panic and has no effect beyond the variable. Read only by untranslated code.", "var Unified_Ideograph = _Unified_Ideograph // Unified_Ideograph is the set of Unicode characters with property Unified_I … [sha256:5a0677d144387826]"⟩,
   ⟨"unicode.Variation_Selector", "Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =\n_TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it\nterminates, cannot panic and has no effect beyond the variable. Read only by untranslated code.", "var Variation_Selector = _Variation_Selector // Variation_Selector is the set of Unicode characters with property Variat … [sha256:86780e90d4392434]"⟩,
-  ⟨"unicode.White_Space", "Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =\n_TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it\nterminates, cannot panic and has no effect beyond the variable. Read only by untranslated code.", "var White_Space = _White_Space // White_Space is the set of Unicode characters with property White_Space."⟩,
   ⟨"unicode.properties", "Slice and array literals (graphic.go `[]*RangeTable{L, M, ...}` of skipped package variables;\ncasetables.go `SpecialCase{CaseRange{...}, ...}` and tables.go `[MaxLatin1 + 1]uint8{...}` of\nconstants), so each terminates, cannot panic and has no effect beyond the variable. Read only by\nuntranslated code (`IsGraphic`, `IsPrint`, `SpecialCase.ToUpper`, the Latin-1 predicates).", "var properties = [MaxLatin1 + 1]uint8{ 0x00: pC, 0x01: pC, 0x02: pC, 0x03: pC, 0x04: pC, 0x05: pC, 0x06: pC, 0x07: pC, 0 … [sha256:01021ff470f645b3]"⟩,
   ⟨"unicode.FoldCategory", "The tables' indexes (tables.go): map literals from distinct string constants to skipped package\nvariables (`map[string]*RangeTable`, `map[string]string`), so each allocates a map, cannot panic\nand has no effect beyond the variable. Read only by untranslated code.", "var FoldCategory = map[string]*RangeTable{ \"L\": foldL, \"Ll\": foldLl, \"Lt\": foldLt, \"Lu\": foldLu, \"M\": foldM, \"Mn\": foldM … [sha256:85b5ef56cb2ae48f]"⟩,
   ⟨"unicode.foldL", "The range tables (tables.go): each initializer is `&RangeTable{...}`, a composite literal of\ninteger constants (slice literals of `Range16`/`Range32` and `LatinOffset`), so it allocates,\ncannot panic and has no effect beyond the variable. Read only by untranslated code (`Is`, `In`,\nthe category and script predicates, the maps below).", "var foldL = &RangeTable{ R16: []Range16{ {0x0345, 0x0345, 1}, }, }"⟩,
@@ -2714,6 +3027,35 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc RangeTable.ty))) (Let "$v0" (Let "$v0" (Val #(W16 9))
+  (Let "$v1" (Val #(W16 13))
+  (Let "$v2" (Val #(W16 1))
+  (Let "$v3" (Val #(W16 32))
+  (Let "$v4" (Val #(W16 133))
+  (Let "$v5" (Val #(W16 101))
+  (Let "$v6" (Val #(W16 160))
+  (Let "$v7" (Val #(W16 5760))
+  (Let "$v8" (Val #(W16 5600))
+  (Let "$v9" (Val #(W16 8192))
+  (Let "$v10" (Val #(W16 8202))
+  (Let "$v11" (Val #(W16 1))
+  (Let "$v12" (Val #(W16 8232))
+  (Let "$v13" (Val #(W16 8233))
+  (Let "$v14" (Val #(W16 1))
+  (Let "$v15" (Val #(W16 8239))
+  (Let "$v16" (Val #(W16 8287))
+  (Let "$v17" (Val #(W16 48))
+  (Let "$v18" (Val #(W16 12288))
+  (Let "$v19" (Val #(W16 12288))
+  (Let "$v20" (Val #(W16 1))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType Range16.ty)))) (LiteralValue [(KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint16 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v1"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v2")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint16 (Var "$v3"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v4"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v5")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint16 (Var "$v6"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v7"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v8")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint16 (Var "$v9"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v10"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v11")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint16 (Var "$v12"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v13"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v14")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint16 (Var "$v15"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v16"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v17")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint16 (Var "$v18"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v19"))), (KeyedElement none (ElementExpression go.uint16 (Var "$v20")))]))])))))))))))))))))))))))
+  (Let "$v1" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral RangeTable.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"R16")) (ElementExpression (go.GoType.SliceType Range16.ty) (Var "$v0"))), (KeyedElement (some (KeyField go!"LatinOffset")) (ElementExpression go.int (Var "$v1")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType RangeTable.ty)))) (App (Val (GoInstruction (GlobalVarAddr _White_Space))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$v0" (Val #(W32 65))
   (Let "$v1" (Val #(W32 90))
@@ -5003,6 +5345,14 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType CaseRange.ty)))) (Pair (App (Val (GoInstruction (GlobalVarAddr _CaseRanges))) (Val #())) (Var "$r0"))))))))
   (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType RangeTable.ty)))) (Pair (App (Val (GoInstruction (GlobalVarAddr White_Space))) (Val #())) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType RangeTable.ty)))) (Pair (App (Val (GoInstruction (GlobalVarAddr _White_Space))) (Val #())) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (go.GlobalAlloc _White_Space (go.GoType.PointerType RangeTable.ty))) (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (go.GlobalAlloc White_Space (go.GoType.PointerType RangeTable.ty))) (Val #()))))))
+  (App (Val doExecute)
   (App (Val (go.GlobalAlloc CaseRanges (go.GoType.SliceType CaseRange.ty))) (Val #()))))))
   (App (Val doExecute)
   (App (Val (go.GlobalAlloc _CaseRanges (go.GoType.SliceType CaseRange.ty))) (Val #()))))))
@@ -5276,6 +5626,10 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   SpecialCase_instance : SpecialCase.TypeAssumptions
   d_instance : d.TypeAssumptions
   foldPair_instance : foldPair.TypeAssumptions
+  IsSpace_unfold : FuncUnfold IsSpace [] IsSpace.impl
+  is16_unfold : FuncUnfold is16 [] is16.impl
+  is32_unfold : FuncUnfold is32 [] is32.impl
+  isExcludingLatin_unfold : FuncUnfold isExcludingLatin [] isExcludingLatin.impl
   lookupCaseRange_unfold : FuncUnfold lookupCaseRange [] lookupCaseRange.impl
   convertCase_unfold : FuncUnfold convertCase [] convertCase.impl
   SimpleFold_unfold : FuncUnfold SimpleFold [] SimpleFold.impl
@@ -5287,6 +5641,10 @@ attribute [instance] Assumptions.RangeTable_instance
   Assumptions.SpecialCase_instance
   Assumptions.d_instance
   Assumptions.foldPair_instance
+  Assumptions.IsSpace_unfold
+  Assumptions.is16_unfold
+  Assumptions.is32_unfold
+  Assumptions.isExcludingLatin_unfold
   Assumptions.lookupCaseRange_unfold
   Assumptions.convertCase_unfold
   Assumptions.SimpleFold_unfold

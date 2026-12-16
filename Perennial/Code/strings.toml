@@ -8,11 +8,13 @@
 # `Index` (stringslite's), `IndexAny` (over `IndexRune` and the ASCII set), `IndexRune` (a Go model,
 # below) and `Count` (over `Index`, bytealg's `CountString` and utf8's `RuneCountInString`).
 # `EqualFold` (a Go model, below), over utf8's `DecodeRuneInString` and unicode's `SimpleFold`.
+# `Fields` and `FieldsFunc` (its non-ASCII path, `FieldsFunc(s, unicode.IsSpace)`, over a range loop
+# and unicode's `IsSpace`).
 translate = ["Builder", "Builder.*", "asciiSpace", "Compare", "HasPrefix", "HasSuffix", "Join", "maxInt", "TrimPrefix", "TrimSuffix", "NewReplacer",
   "LastIndex", "IndexByte", "Cut",
   "TrimLeft", "trimLeftByte", "trimLeftASCII", "makeASCIISet", "asciiSet.contains",
   "Index", "IndexAny", "IndexRune", "Count", "Contains", "ContainsAny", "Split",
-  "EqualFold"]
+  "EqualFold", "Fields", "FieldsFunc"]
 imports = ["!*", "internal/stringslite", "sync", "io", "internal/bytealg", "unicode/utf8", "unicode", "internal/gomodel"]
 
 # Opaque bodies (TrustedCode/strings.lean, etcd-grove#94): Perennial claims nothing about them; the pin
