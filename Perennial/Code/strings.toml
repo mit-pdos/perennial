@@ -18,8 +18,9 @@ imports = ["!*", "internal/stringslite", "sync", "io", "internal/bytealg", "unic
 # Opaque bodies (TrustedCode/strings.lean, etcd-grove#94): Perennial claims nothing about them; the pin
 # makes an axiom about the function name one fixed body. `SplitN`: the real `genSplit` has the
 # `len(s)+1` overflow that made `Split` a model (below), so an axiom that it does not panic would be
-# false of the translation at `len(s) = 2^63-1`. `ToLower`: its non-ASCII path, `Map(unicode.ToLower, s)`,
-# is not translated (utf8 decoding and `unicode`'s case tables).
+# false of the translation at `len(s) = 2^63-1`. `ToLower`: goose translates it with `Map` and
+# `unicode.ToLower`/`To`/`to`, but its non-ASCII path, `Map`, calls `b.Grow(len(s)+utf8.UTFMax)`, which
+# overflows for `len(s) > 2^63-5`: the same objection.
 trusted = ["SplitN", "ToLower"]
 
 # translate the definitions of all type declarations goose supports

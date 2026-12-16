@@ -3,8 +3,8 @@ imports = ["!*", "errors", "sync/atomic", "internal/gomodel"]
 # runtime defines (gc links them to the runtime's clock and sleep); `newRuntimeTimer`,
 # `newRuntimeTicker` and `runtimeTimerFire` are additions of the model (goose/model/overlay/time),
 # the runtime's state of a timer.
-# `Time.Format`: an opaque body (etcd-grove#94; Perennial claims nothing about it): the layout parser
-# and its tables (`appendFormat`, `nextStdChunk`), not translated.
+# `Time.Format`: an opaque body (etcd-grove#94; Perennial claims nothing about it): `appendFormat`'s
+# zone lookup initializes `Local` from `TZ` and `/etc/localtime` (`initLocal`: file reads).
 trusted = ["now", "Sleep", "newRuntimeTimer", "newRuntimeTicker", "runtimeTimerFire", "Time.Format"]
 
 translate = [
