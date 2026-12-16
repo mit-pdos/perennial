@@ -309,6 +309,8 @@ class Logger.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoS
   set_isDiscard : ∀ (x : Logger) (y : _root_.Perennial.sync.atomic.Bool'), go.IsGoStepPureDetTagged under (StructFieldSet Logger.underlying go!"isDiscard") (PairV #x #y) (Val #(({ x with isDiscard' := y } : Logger)))
   method_set : go.MethodSetIs Logger.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Logger.ty) [(go!"Fatal", (some (go.signature.Signature [(go.GoType.SliceType go.any)] true []))), (go!"Fatalf", (some (go.signature.Signature [go.string, (go.GoType.SliceType go.any)] true []))), (go!"Fatalln", (some (go.signature.Signature [(go.GoType.SliceType go.any)] true []))), (go!"Flags", (some (go.signature.Signature [] false [go.int]))), (go!"Output", (some (go.signature.Signature [go.int, go.string] false [go.error]))), (go!"Panic", (some (go.signature.Signature [(go.GoType.SliceType go.any)] true []))), (go!"Panicf", (some (go.signature.Signature [go.string, (go.GoType.SliceType go.any)] true []))), (go!"Panicln", (some (go.signature.Signature [(go.GoType.SliceType go.any)] true []))), (go!"Prefix", (some (go.signature.Signature [] false [go.string]))), (go!"Print", (some (go.signature.Signature [(go.GoType.SliceType go.any)] true []))), (go!"Printf", (some (go.signature.Signature [go.string, (go.GoType.SliceType go.any)] true []))), (go!"Println", (some (go.signature.Signature [(go.GoType.SliceType go.any)] true []))), (go!"SetFlags", (some (go.signature.Signature [go.int] false []))), (go!"SetOutput", (some (go.signature.Signature [_root_.Perennial.io.Writer.ty] false []))), (go!"SetPrefix", (some (go.signature.Signature [go.string] false []))), (go!"Writer", (some (go.signature.Signature [] false [_root_.Perennial.io.Writer.ty]))), (go!"log.output", (some (go.signature.Signature [go.uintptr, go.int, (go.GoType.FunctionType (go.signature.Signature [(go.GoType.SliceType go.byte)] false [(go.GoType.SliceType go.byte)]))] false [go.error])))]
+  ptr_Printf_unfold : MethodUnfold (go.GoType.PointerType Logger.ty) go!"Printf" Logger.Printf.impl
+  ptr_Println_unfold : MethodUnfold (go.GoType.PointerType Logger.ty) go!"Println" Logger.Println.impl
   ptr_SetFlags_unfold : MethodUnfold (go.GoType.PointerType Logger.ty) go!"SetFlags" Logger.SetFlags.impl
   ptr_SetOutput_unfold : MethodUnfold (go.GoType.PointerType Logger.ty) go!"SetOutput" Logger.SetOutput.impl
   ptr_SetPrefix_unfold : MethodUnfold (go.GoType.PointerType Logger.ty) go!"SetPrefix" Logger.SetPrefix.impl
@@ -327,6 +329,8 @@ attribute [instance] Logger.TypeAssumptions.type_repr
   Logger.TypeAssumptions.set_isDiscard
   Logger.TypeAssumptions.method_set
   Logger.TypeAssumptions.ptr_method_set
+  Logger.TypeAssumptions.ptr_Printf_unfold
+  Logger.TypeAssumptions.ptr_Println_unfold
   Logger.TypeAssumptions.ptr_SetFlags_unfold
   Logger.TypeAssumptions.ptr_SetOutput_unfold
   Logger.TypeAssumptions.ptr_SetPrefix_unfold
@@ -334,6 +338,7 @@ attribute [instance] Logger.TypeAssumptions.type_repr
 class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   Logger_instance : Logger.TypeAssumptions
   New_unfold : FuncUnfold New [] New.impl
+  Default_unfold : FuncUnfold Default [] Default.impl
   «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
   Printf_unfold : FuncUnfold Printf [] Printf.impl
   Println_unfold : FuncUnfold Println [] Println.impl
@@ -343,6 +348,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
 
 attribute [instance] Assumptions.Logger_instance
   Assumptions.New_unfold
+  Assumptions.Default_unfold
   Assumptions.«init.0_unfold»
   Assumptions.Printf_unfold
   Assumptions.Println_unfold

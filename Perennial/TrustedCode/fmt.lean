@@ -109,6 +109,12 @@ noncomputable def Printf.impl : val :=
   (App (App (App (Val (GoInstruction (FuncResolve go!"fmt.printfFormat" []))) (Val #())) (Var "$a0")) (Var "$a1")))))))))
   (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))
 
+/-- `Sscanf(str string, format string, a ...any) (n int, err error)` (go1.26.11 `fmt/scan.go`): `Fscanf` over a `stringReader`, the scanner of `scan.go` (reflection on the operands' pointer types); not translated. **An `opaque` body, not a model**: nothing here says what it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it takes only `[GooseExts] [GoGlobalContext]`), to which the generated `Assumptions` pin the function table (its `_unfold` field), so that no instance can bind the function to another body (etcd-grove#94). Perennial claims nothing about it: a client that calls it states what it relies on as its own trust-boundary assumption. -/
+opaque Sscanf.impl [GooseExts] [GoGlobalContext] : val
+
+/-- `Println(a ...any) (n int, err error)` (`fmt/print.go`): `Fprintln(os.Stdout, a...)`; `os` is not translated in Perennial, so neither is the write. **An `opaque` body, not a model**: nothing here says what it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it takes only `[GooseExts] [GoGlobalContext]`), to which the generated `Assumptions` pin the function table (its `_unfold` field), so that no instance can bind the function to another body (etcd-grove#94). Perennial claims nothing about it: a client that calls it states what it relies on as its own trust-boundary assumption. -/
+opaque Println.impl [GooseExts] [GoGlobalContext] : val
+
 end code
 end fmt
 

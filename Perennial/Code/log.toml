@@ -14,7 +14,10 @@ translate = [
 
 # `std` needs `os.Stderr` and `init.0` writes `log/internal`'s variable
 # (TrustedCode/log.lean)
-trusted = ["Printf", "Println", "std", "init.0"]
+# `Default` and `Logger`'s `Printf` and `Println`: opaque bodies (etcd-grove#94; Perennial claims
+# nothing about them). `Default` is `return std`, and `std` is trusted with no allocation, so a
+# translated `Default` would be stuck; `Logger.output` needs `runtime.Caller`, `time` and `fmt.Appendf`.
+trusted = ["Printf", "Println", "std", "init.0", "Default", "Logger.Printf", "Logger.Println"]
 
 imports = ["!*", "sync", "sync/atomic", "io"]
 

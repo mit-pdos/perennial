@@ -113,6 +113,12 @@ def globalRand.impl : val :=
       then "r"
       else (MethodResolve (go.PointerType globalRandGeneratorTy) go!"Load") "g" #()
 
+/-- `Seed(seed int64)` (go1.26.11 `math/rand/rand.go`): a no-op unless the `randseednop` GODEBUG setting is `0` (read through `internal/godebug`, not translated: the variable is skipped); otherwise it re-seeds or replaces the global source. Not translated. **An `opaque` body, not a model**: nothing here says what it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it takes only `[GooseExts] [GoGlobalContext]`), to which the generated `Assumptions` pin the function table (its `_unfold` field), so that no instance can bind the function to another body (etcd-grove#94). Perennial claims nothing about it: a client that calls it states what it relies on as its own trust-boundary assumption. -/
+opaque Seed.impl [GooseExts] [GoGlobalContext] : val
+
+/-- `Float64() float64` (`math/rand/rand.go`): `globalRand().Float64()`, and `(*Rand).Float64` resamples `float64(r.Int63()) / (1 << 63)` with a `goto` while the result is 1, which goose does not translate. **An `opaque` body, not a model**: nothing here says what it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it takes only `[GooseExts] [GoGlobalContext]`), to which the generated `Assumptions` pin the function table (its `_unfold` field), so that no instance can bind the function to another body (etcd-grove#94). Perennial claims nothing about it: a client that calls it states what it relies on as its own trust-boundary assumption. -/
+opaque Float64.impl [GooseExts] [GoGlobalContext] : val
+
 end code
 end math.rand
 

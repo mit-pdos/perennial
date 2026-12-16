@@ -96,6 +96,9 @@ timer). -/
 def runtimeTimerFire.impl : val :=
   λ: "p", ![runtimeTimerType] (runtimeTimerRef "p")
 
+/-- `(Time).Format(layout string) string` (go1.26.11 `time/format.go`): `t.AppendFormat` into a 64-byte buffer, over `appendFormat`'s layout parser (`nextStdChunk`) and its tables, and the location's zone lookup; not translated. **An `opaque` body, not a model**: nothing here says what it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it takes only `[GooseExts] [GoGlobalContext]`), to which the generated `Assumptions` pin the function table (its `_unfold` field), so that no instance can bind the function to another body (etcd-grove#94). Perennial claims nothing about it: a client that calls it states what it relies on as its own trust-boundary assumption. -/
+opaque Time.Format.impl [GooseExts] [GoGlobalContext] : val
+
 end code
 end time
 

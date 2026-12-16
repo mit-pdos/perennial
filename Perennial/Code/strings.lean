@@ -9,6 +9,7 @@ public import Perennial.Code.unicode
 public import Perennial.Code.io
 public import Perennial.Code.sync
 public import Perennial.Golang.Defn
+public import Perennial.TrustedCode.strings
 
 @[expose] public section
 
@@ -2579,10 +2580,12 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   IndexByte_unfold : FuncUnfold IndexByte [] IndexByte.impl
   IndexRune_unfold : FuncUnfold IndexRune [] IndexRune.impl
   IndexAny_unfold : FuncUnfold IndexAny [] IndexAny.impl
+  SplitN_unfold : FuncUnfold SplitN [] SplitN.impl
   Split_unfold : FuncUnfold Split [] Split.impl
   Join_unfold : FuncUnfold Join [] Join.impl
   HasPrefix_unfold : FuncUnfold HasPrefix [] HasPrefix.impl
   HasSuffix_unfold : FuncUnfold HasSuffix [] HasSuffix.impl
+  ToLower_unfold : FuncUnfold ToLower [] ToLower.impl
   makeASCIISet_unfold : FuncUnfold makeASCIISet [] makeASCIISet.impl
   TrimLeft_unfold : FuncUnfold TrimLeft [] TrimLeft.impl
   trimLeftByte_unfold : FuncUnfold trimLeftByte [] trimLeftByte.impl
@@ -2622,10 +2625,12 @@ attribute [instance] Assumptions.Builder_instance
   Assumptions.IndexByte_unfold
   Assumptions.IndexRune_unfold
   Assumptions.IndexAny_unfold
+  Assumptions.SplitN_unfold
   Assumptions.Split_unfold
   Assumptions.Join_unfold
   Assumptions.HasPrefix_unfold
   Assumptions.HasSuffix_unfold
+  Assumptions.ToLower_unfold
   Assumptions.makeASCIISet_unfold
   Assumptions.TrimLeft_unfold
   Assumptions.trimLeftByte_unfold

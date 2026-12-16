@@ -1241,6 +1241,554 @@ noncomputable def MultiReader.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType Reader.ty)))) (Pair (Var "r") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad Reader.ty))) (Var "$res0")))))
 
+/-- go: pipe.go:21:21 -/
+noncomputable def onceError.Store.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "a"
+  (Lam "err"
+  (Seq (App (Val wrapDefer)
+  (Lam "$defer"
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType onceError.ty)))) (Var "a"))
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (Var "err"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.error))) (Var "err"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (App (Val (GoInstruction (StructFieldRef onceError.ty go!"err"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a"))) (Var "$r0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.error))) (Pair (App (Val (GoInstruction (GoLoad go.error))) (App (Val (GoInstruction (StructFieldRef onceError.ty go!"err"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a")))) (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (Let "$f" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Unlock"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a")))
+  (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
+  (Lam BAnon
+  (Seq (App (Var "$f") (Val #()))
+  (App (Var "$oldf") (Val #()))))))))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Lock"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a"))) (Val #()))))))))
+  (Val #()))))
+
+/-- go: pipe.go:29:21 -/
+noncomputable def onceError.Load.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "a"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val wrapDefer)
+  (Lam "$defer"
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType onceError.ty)))) (Var "a"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.error))) (App (Val (GoInstruction (StructFieldRef onceError.ty go!"err"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$f" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Unlock"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a")))
+  (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
+  (Lam BAnon
+  (Seq (App (Var "$f") (Val #()))
+  (App (Var "$oldf") (Val #()))))))))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Lock"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a"))) (Val #())))))))
+  (App (Val (GoInstruction (GoLoad go.error))) (Var "$res0"))))))
+
+/-- go: pipe.go:50:16 -/
+noncomputable def pipe.read.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Lam "b"
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res0" (Var "n")
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Let "$res1" (Var "err")
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType pipe.ty)))) (Var "p"))
+  (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$ch0" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.SliceType go.byte))))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"wrCh"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))))
+  (Let "$ch1" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"done"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))))
+  (App (Val (GoInstruction SelectStmt)) (SelectStmtClauses none [(CommClause (RecvCase (go.GoType.SliceType go.byte) (Var "$ch0")) (Lam "$recvVal"
+  (Let "$r0" (Fst (Var "$recvVal"))
+  (Let "bw" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "bw"))
+  (App (App (App (Val (GoInstruction (FuncResolve go.copy [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "nr" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "nr"))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Let "$chan" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv go.int)))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"rdCh"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))))
+  (Let "$v" (App (Val (GoInstruction (GoLoad go.int))) (Var "nr"))
+  (App (App (Val (chan.send go.int)) (Var "$chan")) (Var "$v"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "nr") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "bw") (Var "$r0"))))))))),
+  (CommClause (RecvCase (go.GoType.StructType []) (Var "$ch1")) (Lam "$recvVal"
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"readCloseError"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))]))))))
+  (Let "$ch0" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"done"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))))
+  (App (Val (GoInstruction SelectStmt)) (SelectStmtClauses (some (App (Val doExecute)
+  (Val #()))) [(CommClause (RecvCase (go.GoType.StructType []) (Var "$ch0")) (Lam "$recvVal"
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"readCloseError"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))])))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))))
+
+/-- go: pipe.go:67:16 -/
+noncomputable def pipe.closeRead.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Lam "err"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType pipe.ty)))) (Var "p"))
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (Var "err"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (Lam BAnon
+  (Seq (App (Val exceptionDo)
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"done"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))))
+  (App (App (Val (GoInstruction (FuncResolve go.close [(go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))]))) (Val #())) (Var "$a0")))))
+  (Val #())))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Once.ty) go!"Do"))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"once"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p")))) (Var "$a0")))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.error))) (Var "err"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Store"))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"rerr"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p")))) (Var "$a0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.error))) (Pair (App (Val (GoInstruction (GoLoad go.error))) (Var "err")) (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.error))) (App (Val (GoInstruction (GlobalVarAddr ErrClosedPipe))) (Val #())))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "err") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad go.error))) (Var "$res0"))))))
+
+/-- go: pipe.go:76:16 -/
+noncomputable def pipe.write.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Lam "b"
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res0" (Var "n")
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Let "$res1" (Var "err")
+  (Seq (App (Val wrapDefer)
+  (Lam "$defer"
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType pipe.ty)))) (Var "p"))
+  (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (Let "$r0" (Val #true)
+  (Let "once" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "once")) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0"))) (Val #(W64 0))))))) (Lam BAnon
+  (Let "$ch0" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.SliceType go.byte))))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"wrCh"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))))
+  (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
+  (Let "$ch1" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"done"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))))
+  (App (Val (GoInstruction SelectStmt)) (SelectStmtClauses none [(CommClause (SendCase (go.GoType.SliceType go.byte) (Var "$ch0") (Var "$v0")) (Let "$r0" (Fst (App (Val (chan.receive go.int)) (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv go.int)))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"rdCh"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))))))
+  (Let "nw" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.byte)))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "nw"))) (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$s")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (App (Val (GoInstruction (GoLoad go.int))) (Var "nw")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "b") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "nw") (Var "$r0")))))))),
+  (CommClause (RecvCase (go.GoType.StructType []) (Var "$ch1")) (Lam "$recvVal"
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))
+  (Let "$r1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"writeCloseError"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))])))))))
+  (Lam BAnon
+  (Let "$r0" (Val #false)
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "once") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "once") (Var "$r0"))))))))))
+  (Let "$ch0" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"done"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))))
+  (App (Val (GoInstruction SelectStmt)) (SelectStmtClauses (some (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$f" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Mutex.ty) go!"Unlock"))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"wrMu"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))))
+  (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
+  (Lam BAnon
+  (Seq (App (Var "$f") (Val #()))
+  (App (Var "$oldf") (Val #())))))))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Mutex.ty) go!"Lock"))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"wrMu"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p")))) (Val #()))))) [(CommClause (RecvCase (go.GoType.StructType []) (Var "$ch0")) (Lam "$recvVal"
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"writeCloseError"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))]))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))))
+
+/-- go: pipe.go:98:16 -/
+noncomputable def pipe.closeWrite.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Lam "err"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType pipe.ty)))) (Var "p"))
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (Var "err"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (Lam BAnon
+  (Seq (App (Val exceptionDo)
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"done"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p"))))
+  (App (App (Val (GoInstruction (FuncResolve go.close [(go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))]))) (Val #())) (Var "$a0")))))
+  (Val #())))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Once.ty) go!"Do"))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"once"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p")))) (Var "$a0")))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.error))) (Var "err"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Store"))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"werr"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p")))) (Var "$a0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.error))) (Pair (App (Val (GoInstruction (GoLoad go.error))) (Var "err")) (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.error))) (App (Val (GoInstruction (GlobalVarAddr EOF))) (Val #())))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "err") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad go.error))) (Var "$res0"))))))
+
+/-- readCloseError is considered internal to the pipe type.
+
+    go: pipe.go:108:16 -/
+noncomputable def pipe.readCloseError.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType pipe.ty)))) (Var "p"))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Load"))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"rerr"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p")))) (Val #()))
+  (Let "rerr" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.error))) (App (Val (GoInstruction (GlobalVarAddr ErrClosedPipe))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Load"))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"werr"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p")))) (Val #()))
+  (Let "werr" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.error))) (Pair (App (Val (GoInstruction (GoLoad go.error))) (Var "rerr")) (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.error))) (Pair (App (Val (GoInstruction (GoLoad go.error))) (Var "werr")) (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))))) (Val #false)))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.error))) (Var "werr"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "werr") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "rerr") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.error))) (Var "$res0"))))))
+
+/-- writeCloseError is considered internal to the pipe type.
+
+    go: pipe.go:117:16 -/
+noncomputable def pipe.writeCloseError.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType pipe.ty)))) (Var "p"))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Load"))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"werr"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p")))) (Val #()))
+  (Let "werr" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.error))) (App (Val (GoInstruction (GlobalVarAddr ErrClosedPipe))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Load"))) (App (Val (GoInstruction (StructFieldRef pipe.ty go!"rerr"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType pipe.ty)))) (Var "p")))) (Val #()))
+  (Let "rerr" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.error))) (Pair (App (Val (GoInstruction (GoLoad go.error))) (Var "werr")) (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.error))) (Pair (App (Val (GoInstruction (GoLoad go.error))) (Var "rerr")) (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))))) (Val #false)))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.error))) (Var "rerr"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "rerr") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "werr") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.error))) (Var "$res0"))))))
+
+/-- Read implements the standard Read interface:
+    it reads data from the pipe, blocking until a writer
+    arrives or the write end is closed.
+    If the write end is closed with an error, that error is
+    returned as err; otherwise err is EOF.
+
+    go: pipe.go:133:22 -/
+noncomputable def PipeReader.Read.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "r"
+  (Lam "data"
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res0" (Var "n")
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Let "$res1" (Var "err")
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType PipeReader.ty)))) (Var "r"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "data"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"read"))) (App (Val (GoInstruction (StructFieldRef PipeReader.ty go!"pipe"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType PipeReader.ty)))) (Var "r")))) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))))
+
+/-- Close closes the reader; subsequent writes to the
+    write half of the pipe will return the error [ErrClosedPipe].
+
+    go: pipe.go:139:22 -/
+noncomputable def PipeReader.Close.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "r"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType PipeReader.ty)))) (Var "r"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType PipeReader.ty) go!"CloseWithError"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType PipeReader.ty)))) (Var "r"))) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.error))) (Var "$res0"))))))
+
+/-- CloseWithError closes the reader; subsequent writes
+    to the write half of the pipe will return the error err.
+
+    CloseWithError never overwrites the previous error if it exists
+    and always returns nil.
+
+    go: pipe.go:148:22 -/
+noncomputable def PipeReader.CloseWithError.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "r"
+  (Lam "err"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType PipeReader.ty)))) (Var "r"))
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (Var "err"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.error))) (Var "err"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"closeRead"))) (App (Val (GoInstruction (StructFieldRef PipeReader.ty go!"pipe"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType PipeReader.ty)))) (Var "r")))) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.error))) (Var "$res0"))))))
+
+/-- Write implements the standard Write interface:
+    it writes data to the pipe, blocking until one or more readers
+    have consumed all the data or the read end is closed.
+    If the read end is closed with an error, that err is
+    returned as err; otherwise err is [ErrClosedPipe].
+
+    go: pipe.go:160:22 -/
+noncomputable def PipeWriter.Write.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "w"
+  (Lam "data"
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res0" (Var "n")
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Let "$res1" (Var "err")
+  (Seq (App (Val exceptionDo)
+  (Let "w" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType PipeWriter.ty)))) (Var "w"))
+  (Let "data" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "data"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "data"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"write"))) (App (Val (GoInstruction (StructFieldRef PipeReader.ty go!"pipe"))) (App (Val (GoInstruction (StructFieldRef PipeWriter.ty go!"r"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType PipeWriter.ty)))) (Var "w"))))) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))))
+
+/-- Close closes the writer; subsequent reads from the
+    read half of the pipe will return no bytes and EOF.
+
+    go: pipe.go:166:22 -/
+noncomputable def PipeWriter.Close.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "w"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "w" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType PipeWriter.ty)))) (Var "w"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType PipeWriter.ty) go!"CloseWithError"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType PipeWriter.ty)))) (Var "w"))) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.error))) (Var "$res0"))))))
+
+/-- CloseWithError closes the writer; subsequent reads from the
+    read half of the pipe will return no bytes and the error err,
+    or EOF if err is nil.
+
+    CloseWithError never overwrites the previous error if it exists
+    and always returns nil.
+
+    go: pipe.go:176:22 -/
+noncomputable def PipeWriter.CloseWithError.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "w"
+  (Lam "err"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "w" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType PipeWriter.ty)))) (Var "w"))
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (Var "err"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.error))) (Var "err"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"closeWrite"))) (App (Val (GoInstruction (StructFieldRef PipeReader.ty go!"pipe"))) (App (Val (GoInstruction (StructFieldRef PipeWriter.ty go!"r"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType PipeWriter.ty)))) (Var "w"))))) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.error))) (Var "$res0"))))))
+
+/-- Pipe creates a synchronous in-memory pipe.
+    It can be used to connect code expecting an [io.Reader]
+    with code expecting an [io.Writer].
+
+    Reads and Writes on the pipe are matched one to one
+    except when multiple Reads are needed to consume a single Write.
+    That is, each Write to the [PipeWriter] blocks until it has satisfied
+    one or more Reads from the [PipeReader] that fully consume
+    the written data.
+    The data is copied directly from the Write to the corresponding
+    Read (or Reads); there is no internal buffering.
+
+    It is safe to call Read and Write in parallel with each other or with Close.
+    Parallel calls to Read and parallel calls to Write are also safe:
+    the individual calls will be gated sequentially.
+
+    go: pipe.go:195:6 -/
+noncomputable def Pipe.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType PipeReader.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType PipeReader.ty)))) (Val #())))
+  (Let "$res1" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType PipeWriter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType PipeWriter.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc PipeWriter.ty))) (Let "$v0" (Let "$v0" (Let "$v0" (App (App (Val (GoInstruction (FuncResolve go.make1 [(go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.SliceType go.byte))]))) (Val #())) (Val #()))
+  (Let "$v1" (App (App (Val (GoInstruction (FuncResolve go.make1 [(go.GoType.ChannelType go.ChanDir.sendrecv go.int)]))) (Val #())) (Val #()))
+  (Let "$v2" (App (App (Val (GoInstruction (FuncResolve go.make1 [(go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType []))]))) (Val #())) (Val #()))
+  (App (Val (GoInstruction (CompositeLiteral pipe.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"wrCh")) (ElementExpression (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.SliceType go.byte)) (Var "$v0"))), (KeyedElement (some (KeyField go!"rdCh")) (ElementExpression (go.GoType.ChannelType go.ChanDir.sendrecv go.int) (Var "$v1"))), (KeyedElement (some (KeyField go!"done")) (ElementExpression (go.GoType.ChannelType go.ChanDir.sendrecv (go.GoType.StructType [])) (Var "$v2")))])))))
+  (App (Val (GoInstruction (CompositeLiteral PipeReader.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"pipe")) (ElementExpression pipe.ty (Var "$v0")))])))
+  (App (Val (GoInstruction (CompositeLiteral PipeWriter.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"r")) (ElementExpression PipeReader.ty (Var "$v0")))]))))
+  (Let "pw" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType PipeWriter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType PipeWriter.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (StructFieldRef PipeWriter.ty go!"r"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType PipeWriter.ty)))) (Var "pw")))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType PipeWriter.ty)))) (Var "pw"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType PipeWriter.ty)))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType PipeReader.ty)))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType PipeWriter.ty)))) (Pair (Var "pw") (Var "$r0"))))))))
+  (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType PipeReader.ty)))) (Var "$res0")) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType PipeWriter.ty)))) (Var "$res1")))))))
+
 noncomputable instance info' : PkgInfo pkg_id.io where
   pkgImportedPkgs := [pkg_id.errors, pkg_id.sync]
 
@@ -2101,6 +2649,14 @@ class onceError.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [
   set_err : ∀ (x : onceError) (y : GoError), go.IsGoStepPureDetTagged under (StructFieldSet onceError.underlying go!"err") (PairV #x #y) (Val #(({ x with err' := y } : onceError)))
   method_set : go.MethodSetIs onceError.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType onceError.ty) [(go!"Load", (some (go.signature.Signature [] false [go.error]))), (go!"Lock", (some (go.signature.Signature [] false []))), (go!"Store", (some (go.signature.Signature [go.error] false []))), (go!"TryLock", (some (go.signature.Signature [] false [go.bool]))), (go!"Unlock", (some (go.signature.Signature [] false [])))]
+  ptr_Load_unfold : MethodUnfold (go.GoType.PointerType onceError.ty) go!"Load" onceError.Load.impl
+  ptr_Lock_unfold : MethodUnfold (go.GoType.PointerType onceError.ty) go!"Lock" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Mutex.ty) go!"Lock"))) (App (Val (GoInstruction (StructFieldRef onceError.ty go!"Mutex"))) (Var "$r"))))
+  ptr_Store_unfold : MethodUnfold (go.GoType.PointerType onceError.ty) go!"Store" onceError.Store.impl
+  ptr_TryLock_unfold : MethodUnfold (go.GoType.PointerType onceError.ty) go!"TryLock" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Mutex.ty) go!"TryLock"))) (App (Val (GoInstruction (StructFieldRef onceError.ty go!"Mutex"))) (Var "$r"))))
+  ptr_Unlock_unfold : MethodUnfold (go.GoType.PointerType onceError.ty) go!"Unlock" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Mutex.ty) go!"Unlock"))) (App (Val (GoInstruction (StructFieldRef onceError.ty go!"Mutex"))) (Var "$r"))))
 
 attribute [instance] onceError.TypeAssumptions.type_repr
   onceError.TypeAssumptions.underlying
@@ -2110,6 +2666,11 @@ attribute [instance] onceError.TypeAssumptions.type_repr
   onceError.TypeAssumptions.set_err
   onceError.TypeAssumptions.method_set
   onceError.TypeAssumptions.ptr_method_set
+  onceError.TypeAssumptions.ptr_Load_unfold
+  onceError.TypeAssumptions.ptr_Lock_unfold
+  onceError.TypeAssumptions.ptr_Store_unfold
+  onceError.TypeAssumptions.ptr_TryLock_unfold
+  onceError.TypeAssumptions.ptr_Unlock_unfold
 
 structure pipe [GooseExts] where
   mk ::
@@ -2162,6 +2723,12 @@ class pipe.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSem
   set_werr : ∀ (x : pipe) (y : onceError), go.IsGoStepPureDetTagged under (StructFieldSet pipe.underlying go!"werr") (PairV #x #y) (Val #(({ x with werr' := y } : pipe)))
   method_set : go.MethodSetIs pipe.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType pipe.ty) [(go!"io.closeRead", (some (go.signature.Signature [go.error] false [go.error]))), (go!"io.closeWrite", (some (go.signature.Signature [go.error] false [go.error]))), (go!"io.read", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false [go.int, go.error]))), (go!"io.readCloseError", (some (go.signature.Signature [] false [go.error]))), (go!"io.write", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false [go.int, go.error]))), (go!"io.writeCloseError", (some (go.signature.Signature [] false [go.error])))]
+  ptr_closeRead_unfold : MethodUnfold (go.GoType.PointerType pipe.ty) go!"closeRead" pipe.closeRead.impl
+  ptr_closeWrite_unfold : MethodUnfold (go.GoType.PointerType pipe.ty) go!"closeWrite" pipe.closeWrite.impl
+  ptr_read_unfold : MethodUnfold (go.GoType.PointerType pipe.ty) go!"read" pipe.read.impl
+  ptr_readCloseError_unfold : MethodUnfold (go.GoType.PointerType pipe.ty) go!"readCloseError" pipe.readCloseError.impl
+  ptr_write_unfold : MethodUnfold (go.GoType.PointerType pipe.ty) go!"write" pipe.write.impl
+  ptr_writeCloseError_unfold : MethodUnfold (go.GoType.PointerType pipe.ty) go!"writeCloseError" pipe.writeCloseError.impl
 
 attribute [instance] pipe.TypeAssumptions.type_repr
   pipe.TypeAssumptions.underlying
@@ -2181,6 +2748,12 @@ attribute [instance] pipe.TypeAssumptions.type_repr
   pipe.TypeAssumptions.set_werr
   pipe.TypeAssumptions.method_set
   pipe.TypeAssumptions.ptr_method_set
+  pipe.TypeAssumptions.ptr_closeRead_unfold
+  pipe.TypeAssumptions.ptr_closeWrite_unfold
+  pipe.TypeAssumptions.ptr_read_unfold
+  pipe.TypeAssumptions.ptr_readCloseError_unfold
+  pipe.TypeAssumptions.ptr_write_unfold
+  pipe.TypeAssumptions.ptr_writeCloseError_unfold
 
 structure PipeReader [GooseExts] where
   mk ::
@@ -2209,6 +2782,21 @@ class PipeReader.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] 
   set_pipe : ∀ (x : PipeReader) (y : pipe), go.IsGoStepPureDetTagged under (StructFieldSet PipeReader.underlying go!"pipe") (PairV #x #y) (Val #(({ x with pipe' := y } : PipeReader)))
   method_set : go.MethodSetIs PipeReader.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType PipeReader.ty) [(go!"Close", (some (go.signature.Signature [] false [go.error]))), (go!"CloseWithError", (some (go.signature.Signature [go.error] false [go.error]))), (go!"Read", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false [go.int, go.error]))), (go!"io.closeRead", (some (go.signature.Signature [go.error] false [go.error]))), (go!"io.closeWrite", (some (go.signature.Signature [go.error] false [go.error]))), (go!"io.read", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false [go.int, go.error]))), (go!"io.readCloseError", (some (go.signature.Signature [] false [go.error]))), (go!"io.write", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false [go.int, go.error]))), (go!"io.writeCloseError", (some (go.signature.Signature [] false [go.error])))]
+  ptr_Close_unfold : MethodUnfold (go.GoType.PointerType PipeReader.ty) go!"Close" PipeReader.Close.impl
+  ptr_CloseWithError_unfold : MethodUnfold (go.GoType.PointerType PipeReader.ty) go!"CloseWithError" PipeReader.CloseWithError.impl
+  ptr_Read_unfold : MethodUnfold (go.GoType.PointerType PipeReader.ty) go!"Read" PipeReader.Read.impl
+  ptr_closeRead_unfold : MethodUnfold (go.GoType.PointerType PipeReader.ty) go!"closeRead" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"closeRead"))) (App (Val (GoInstruction (StructFieldRef PipeReader.ty go!"pipe"))) (Var "$r"))))
+  ptr_closeWrite_unfold : MethodUnfold (go.GoType.PointerType PipeReader.ty) go!"closeWrite" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"closeWrite"))) (App (Val (GoInstruction (StructFieldRef PipeReader.ty go!"pipe"))) (Var "$r"))))
+  ptr_read_unfold : MethodUnfold (go.GoType.PointerType PipeReader.ty) go!"read" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"read"))) (App (Val (GoInstruction (StructFieldRef PipeReader.ty go!"pipe"))) (Var "$r"))))
+  ptr_readCloseError_unfold : MethodUnfold (go.GoType.PointerType PipeReader.ty) go!"readCloseError" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"readCloseError"))) (App (Val (GoInstruction (StructFieldRef PipeReader.ty go!"pipe"))) (Var "$r"))))
+  ptr_write_unfold : MethodUnfold (go.GoType.PointerType PipeReader.ty) go!"write" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"write"))) (App (Val (GoInstruction (StructFieldRef PipeReader.ty go!"pipe"))) (Var "$r"))))
+  ptr_writeCloseError_unfold : MethodUnfold (go.GoType.PointerType PipeReader.ty) go!"writeCloseError" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType pipe.ty) go!"writeCloseError"))) (App (Val (GoInstruction (StructFieldRef PipeReader.ty go!"pipe"))) (Var "$r"))))
 
 attribute [instance] PipeReader.TypeAssumptions.type_repr
   PipeReader.TypeAssumptions.underlying
@@ -2216,6 +2804,15 @@ attribute [instance] PipeReader.TypeAssumptions.type_repr
   PipeReader.TypeAssumptions.set_pipe
   PipeReader.TypeAssumptions.method_set
   PipeReader.TypeAssumptions.ptr_method_set
+  PipeReader.TypeAssumptions.ptr_Close_unfold
+  PipeReader.TypeAssumptions.ptr_CloseWithError_unfold
+  PipeReader.TypeAssumptions.ptr_Read_unfold
+  PipeReader.TypeAssumptions.ptr_closeRead_unfold
+  PipeReader.TypeAssumptions.ptr_closeWrite_unfold
+  PipeReader.TypeAssumptions.ptr_read_unfold
+  PipeReader.TypeAssumptions.ptr_readCloseError_unfold
+  PipeReader.TypeAssumptions.ptr_write_unfold
+  PipeReader.TypeAssumptions.ptr_writeCloseError_unfold
 
 structure PipeWriter [GooseExts] where
   mk ::
@@ -2244,6 +2841,9 @@ class PipeWriter.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] 
   set_r : ∀ (x : PipeWriter) (y : PipeReader), go.IsGoStepPureDetTagged under (StructFieldSet PipeWriter.underlying go!"r") (PairV #x #y) (Val #(({ x with r' := y } : PipeWriter)))
   method_set : go.MethodSetIs PipeWriter.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType PipeWriter.ty) [(go!"Close", (some (go.signature.Signature [] false [go.error]))), (go!"CloseWithError", (some (go.signature.Signature [go.error] false [go.error]))), (go!"Write", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false [go.int, go.error])))]
+  ptr_Close_unfold : MethodUnfold (go.GoType.PointerType PipeWriter.ty) go!"Close" PipeWriter.Close.impl
+  ptr_CloseWithError_unfold : MethodUnfold (go.GoType.PointerType PipeWriter.ty) go!"CloseWithError" PipeWriter.CloseWithError.impl
+  ptr_Write_unfold : MethodUnfold (go.GoType.PointerType PipeWriter.ty) go!"Write" PipeWriter.Write.impl
 
 attribute [instance] PipeWriter.TypeAssumptions.type_repr
   PipeWriter.TypeAssumptions.underlying
@@ -2251,6 +2851,9 @@ attribute [instance] PipeWriter.TypeAssumptions.type_repr
   PipeWriter.TypeAssumptions.set_r
   PipeWriter.TypeAssumptions.method_set
   PipeWriter.TypeAssumptions.ptr_method_set
+  PipeWriter.TypeAssumptions.ptr_Close_unfold
+  PipeWriter.TypeAssumptions.ptr_CloseWithError_unfold
+  PipeWriter.TypeAssumptions.ptr_Write_unfold
 
 class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   Reader_instance : Reader.TypeAssumptions
@@ -2298,6 +2901,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   NewSectionReader_unfold : FuncUnfold NewSectionReader [] NewSectionReader.impl
   ReadAll_unfold : FuncUnfold ReadAll [] ReadAll.impl
   MultiReader_unfold : FuncUnfold MultiReader [] MultiReader.impl
+  Pipe_unfold : FuncUnfold Pipe [] Pipe.impl
   import_errors_Assumption : _root_.Perennial.errors.Assumptions
   import_sync_Assumption : _root_.Perennial.sync.Assumptions
 
@@ -2346,6 +2950,7 @@ attribute [instance] Assumptions.Reader_instance
   Assumptions.NewSectionReader_unfold
   Assumptions.ReadAll_unfold
   Assumptions.MultiReader_unfold
+  Assumptions.Pipe_unfold
   Assumptions.import_errors_Assumption
   Assumptions.import_sync_Assumption
 

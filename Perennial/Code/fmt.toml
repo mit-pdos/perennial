@@ -24,7 +24,10 @@ imports = ["!*", "io", "errors", "sync", "unicode/utf8", "reflect", "strconv", "
   "internal/gomodel"]
 # the model's primitive stubs `underlyingAs` (goose/model/overlay/fmt/print.go) and `kindIs`
 # (printmodel.go), and `Printf`, modelled in TrustedCode/fmt.lean
-trusted = ["underlyingAs", "kindIs", "Printf"]
+# `Sscanf` and `Println`: opaque bodies (etcd-grove#94; Perennial claims nothing about them):
+# `Sscanf` is `scan.go`'s scanner, not translated; `Println` is `Fprintln(os.Stdout, a...)`, and `os`
+# is not translated.
+trusted = ["underlyingAs", "kindIs", "Printf", "Sscanf", "Println"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true

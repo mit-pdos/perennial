@@ -46,6 +46,9 @@ trusted = [
   # kind, which the overlay's API check refuses (follow-up).
   "copyChecker",
   "copyChecker.*",
+  # `Map`'s `Load`, `Store` and `Delete`: opaque bodies (etcd-grove#94; Perennial claims nothing about
+  # them). Go's are `internal/sync.HashTrieMap`'s, over unsafe pointers and the runtime's hash.
+  "Map.Load", "Map.Store", "Map.Delete",
 ]
 
 # translate the definitions of all type declarations goose supports

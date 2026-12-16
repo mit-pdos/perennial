@@ -1,4 +1,6 @@
 translate = [
+  # `return &Reader{b, 0, -1}` (etcd-grove#94)
+  "NewReader",
   "Clone",
   "Compare",
   "Equal",

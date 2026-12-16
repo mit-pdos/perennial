@@ -2,6 +2,7 @@
 module
 
 public import Perennial.Proof.ProofPrelude
+public import Perennial.ManualProof.sort
 public import Perennial.GeneratedProof.math.bits
 public import Perennial.GeneratedProof.slices
 public import Perennial.Golang.Theory

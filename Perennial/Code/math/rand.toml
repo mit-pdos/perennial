@@ -24,7 +24,10 @@ translate_types = true
 # `runtime_rand` (`go:linkname runtime_rand runtime.rand`, no Go body); `globalRand`, whose
 # `randautoseed.Value()` reads `internal/godebug`, which is not translated
 # (TrustedCode/math/rand.lean)
-trusted = ["runtime_rand", "globalRand"]
+# `Seed` and `Float64`: opaque bodies (etcd-grove#94; Perennial claims nothing about them). `Seed` reads
+# `randseednop` (skipped below: `internal/godebug`); `Float64` is `globalRand().Float64()`, and
+# `Rand.Float64` resamples with a `goto`, which goose does not translate.
+trusted = ["runtime_rand", "globalRand", "Seed", "Float64"]
 
 [[skip]]
 names = ["randautoseed"]
