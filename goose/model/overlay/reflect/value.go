@@ -163,7 +163,7 @@ func (e *ValueError) Error() string {
 
 // valueMethodName returns the name of the exported calling method on Value.
 //
-// MODEL: names-only. Real's body walks the stack with runtime.Callers, which
+// MODEL: stuck. Real's body walks the stack with runtime.Callers, which
 // the model has, but importing runtime makes reflect's initializer run
 // runtime's, which is not modelled.
 func valueMethodName() string {

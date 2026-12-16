@@ -5431,7 +5431,7 @@ noncomputable def envGet [GooseExts] [GoGlobalContext] : GoString :=
     whether the key has an entry ("K=" or no entry), so it is chosen (both of
     Go's answers). Neither Go's body nor the model can panic.
 
-    go: env.go:47:6 -/
+    go: env.go:48:6 -/
 noncomputable def Getenv.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "key"
   (Let "value" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))

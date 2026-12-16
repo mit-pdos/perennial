@@ -1,2 +1,6 @@
-translate = ["Enabled"]
-imports = ["!*"]
+# norace.go (the `!race` build, the one every model of Go here is of): `Enabled` is false and the
+# hooks below are no-ops; translated as such (their bodies are empty). The *abi.Type ones
+# (`ReadObjectPC`, `WriteObjectPC`) are left out: nothing translated calls them.
+translate = ["Enabled", "Acquire", "Release", "ReleaseMerge", "Disable", "Enable", "Read", "ReadPC",
+  "Write", "WritePC", "ReadRange", "WriteRange", "Errors"]
+imports = ["!*", "unsafe"]

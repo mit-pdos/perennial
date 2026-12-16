@@ -244,6 +244,137 @@ noncomputable instance Cond_access_store_checker (l : Loc) (v : sync.Cond) (chec
 end def_
 end Cond
 
+namespace mapEntry
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : sync.Assumptions]
+
+noncomputable instance mapEntry_typed_pointsto :
+    TypedPointsto (GF := GF) sync.mapEntry where
+  typedPointstoDef l v dq := iprop(
+    "key" ∷ typedPointsto (structFieldRef sync.mapEntry go!"key" l) v.key' dq ∗
+    "value" ∷ typedPointsto (structFieldRef sync.mapEntry go!"value" l) v.value' dq ∗
+    "deleted" ∷ typedPointsto (structFieldRef sync.mapEntry go!"deleted" l) v.deleted' dq ∗
+    "next" ∷ typedPointsto (structFieldRef sync.mapEntry go!"next" l) v.next' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance mapEntry_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) sync.mapEntry sync.mapEntry.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance mapEntry_access_load_key (l : Loc) (v : sync.mapEntry) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.mapEntry go!"key" l) v.key' dq)
+      (typedPointsto (structFieldRef sync.mapEntry go!"key" l) v.key' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapEntry_access_store_key (l : Loc) (v : sync.mapEntry) (key' : GoInterface) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.mapEntry go!"key" l) v.key' (DFrac.own 1))
+      (typedPointsto (structFieldRef sync.mapEntry go!"key" l) key' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with key' := key' } : sync.mapEntry) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapEntry_access_load_value (l : Loc) (v : sync.mapEntry) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.mapEntry go!"value" l) v.value' dq)
+      (typedPointsto (structFieldRef sync.mapEntry go!"value" l) v.value' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapEntry_access_store_value (l : Loc) (v : sync.mapEntry) (value' : GoInterface) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.mapEntry go!"value" l) v.value' (DFrac.own 1))
+      (typedPointsto (structFieldRef sync.mapEntry go!"value" l) value' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with value' := value' } : sync.mapEntry) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapEntry_access_load_deleted (l : Loc) (v : sync.mapEntry) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.mapEntry go!"deleted" l) v.deleted' dq)
+      (typedPointsto (structFieldRef sync.mapEntry go!"deleted" l) v.deleted' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapEntry_access_store_deleted (l : Loc) (v : sync.mapEntry) (deleted' : Bool) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.mapEntry go!"deleted" l) v.deleted' (DFrac.own 1))
+      (typedPointsto (structFieldRef sync.mapEntry go!"deleted" l) deleted' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with deleted' := deleted' } : sync.mapEntry) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapEntry_access_load_next (l : Loc) (v : sync.mapEntry) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.mapEntry go!"next" l) v.next' dq)
+      (typedPointsto (structFieldRef sync.mapEntry go!"next" l) v.next' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapEntry_access_store_next (l : Loc) (v : sync.mapEntry) (next' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.mapEntry go!"next" l) v.next' (DFrac.own 1))
+      (typedPointsto (structFieldRef sync.mapEntry go!"next" l) next' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with next' := next' } : sync.mapEntry) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end mapEntry
+
+namespace mapRoot
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : sync.Assumptions]
+
+noncomputable instance mapRoot_typed_pointsto :
+    TypedPointsto (GF := GF) sync.mapRoot where
+  typedPointstoDef l v dq := iprop(
+    "head" ∷ typedPointsto (structFieldRef sync.mapRoot go!"head" l) v.head' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance mapRoot_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) sync.mapRoot sync.mapRoot.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance mapRoot_access_load_head (l : Loc) (v : sync.mapRoot) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.mapRoot go!"head" l) v.head' dq)
+      (typedPointsto (structFieldRef sync.mapRoot go!"head" l) v.head' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapRoot_access_store_head (l : Loc) (v : sync.mapRoot) (head' : (_root_.Perennial.sync.atomic.Pointer sync.mapEntry)) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.mapRoot go!"head" l) v.head' (DFrac.own 1))
+      (typedPointsto (structFieldRef sync.mapRoot go!"head" l) head' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with head' := head' } : sync.mapRoot) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end mapRoot
+
 namespace Map
 section def_
 
@@ -256,7 +387,8 @@ noncomputable instance Map_typed_pointsto :
     TypedPointsto (GF := GF) sync.Map where
   typedPointstoDef l v dq := iprop(
     "«_#0»" ∷ typedPointsto (structFieldRef sync.Map go!"_#0" l) v.«_#0'» dq ∗
-    "m" ∷ typedPointsto (structFieldRef sync.Map go!"m" l) v.m' dq ∗
+    "«_#1»" ∷ typedPointsto (structFieldRef sync.Map go!"_#1" l) v.«_#1'» dq ∗
+    "root" ∷ typedPointsto (structFieldRef sync.Map go!"root" l) v.root' dq ∗
     "_" ∷ True)
   typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
   typedPointstoDef_timeless := by solve_typed_pointsto_timeless
@@ -282,19 +414,35 @@ noncomputable instance «Map_access_store__#0» (l : Loc) (v : sync.Map) («_#0'
  by
   solve_pointsto_access_struct
 
-noncomputable instance Map_access_load_m (l : Loc) (v : sync.Map) (dq : DFrac) :
+noncomputable instance «Map_access_load__#1» (l : Loc) (v : sync.Map) (dq : DFrac) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef sync.Map go!"m" l) v.m' dq)
-      (typedPointsto (structFieldRef sync.Map go!"m" l) v.m' dq)
+      (typedPointsto (structFieldRef sync.Map go!"_#1" l) v.«_#1'» dq)
+      (typedPointsto (structFieldRef sync.Map go!"_#1" l) v.«_#1'» dq)
       (typedPointsto l v dq) (typedPointsto l v dq) :=
  by
   solve_pointsto_access_struct
 
-noncomputable instance Map_access_store_m (l : Loc) (v : sync.Map) (m' : (_root_.Perennial.internal.sync.HashTrieMap GoInterface GoInterface)) :
+noncomputable instance «Map_access_store__#1» (l : Loc) (v : sync.Map) («_#1'» : (GoArray GoFunc 0)) :
     AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef sync.Map go!"m" l) v.m' (DFrac.own 1))
-      (typedPointsto (structFieldRef sync.Map go!"m" l) m' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with m' := m' } : sync.Map) (DFrac.own 1)) :=
+      (typedPointsto (structFieldRef sync.Map go!"_#1" l) v.«_#1'» (DFrac.own 1))
+      (typedPointsto (structFieldRef sync.Map go!"_#1" l) «_#1'» (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with «_#1'» := «_#1'» } : sync.Map) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance Map_access_load_root (l : Loc) (v : sync.Map) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.Map go!"root" l) v.root' dq)
+      (typedPointsto (structFieldRef sync.Map go!"root" l) v.root' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance Map_access_store_root (l : Loc) (v : sync.Map) (root' : (_root_.Perennial.sync.atomic.Pointer sync.mapRoot)) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef sync.Map go!"root" l) v.root' (DFrac.own 1))
+      (typedPointsto (structFieldRef sync.Map go!"root" l) root' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with root' := root' } : sync.Map) (DFrac.own 1)) :=
  by
   solve_pointsto_access_struct
 

@@ -22,7 +22,7 @@ variable [sem : go.Semantics]
 variable [package_sem : internal.strconv.Assumptions]
 
 set_option maxRecDepth 20000 in
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 12000000 in
 theorem internal.strconv.initialize'.wp_proof
     (wp_bits_initialize : math.bits.initialize'.spec (GF := GF) (hG := hG)) :
     internal.strconv.initialize'.spec (GF := GF) (hG := hG) := by
@@ -38,7 +38,9 @@ theorem internal.strconv.initialize'.wp_proof
     | wp_apply wp_GlobalAlloc (V := internal.strconv.floatInfo) _ internal.strconv.floatInfo.ty as _
     | wp_apply wp_GlobalAlloc (V := GoArray w64 _) _ (go.ArrayType _ go.uint64) as _
     | wp_apply wp_GlobalAlloc (V := GoArray (GoArray w64 _) _) _
-        (go.ArrayType _ (go.ArrayType _ go.uint64)) as _)
+        (go.ArrayType _ (go.ArrayType _ go.uint64)) as _
+    | wp_apply wp_GlobalAlloc (V := GoArray internal.strconv.uint128 _) _
+        (go.ArrayType _ internal.strconv.uint128.ty) as _)
   wp_apply wp_bits_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #Hbits⟩
   -- the variables' initializers: `optimize`, then the constant tables
   repeat (first

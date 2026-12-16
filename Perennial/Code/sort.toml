@@ -11,13 +11,10 @@ translate = [
   "Ints",
   # StringSlice's sort.Interface and its Sort method
   "StringSlice.Len", "StringSlice.Less", "StringSlice.Swap", "StringSlice.Sort",
+  # SliceIsSorted over the reflectlite model's ValueOf and Value.Len
+  "SliceIsSorted",
 ]
-imports = ["!*", "math/bits", "slices"]
-
-# `SliceIsSorted`: an opaque body (TrustedCode/sort.lean, etcd-grove#94; Perennial claims nothing
-# about it). Its Go body calls `reflectlite.Value.Len`, which the reflectlite model leaves untranslated
-# (`!Value.Len`), so a translation would still depend on an unconstrained entry.
-trusted = ["SliceIsSorted"]
+imports = ["!*", "math/bits", "slices", "internal/reflectlite"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true

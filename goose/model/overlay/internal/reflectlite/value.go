@@ -155,7 +155,7 @@ func (e *ValueError) Error() string {
 // methodName returns the name of the calling method,
 // assumed to be two stack frames above.
 //
-// MODEL: names-only. Real's body walks the stack with runtime.Caller.
+// MODEL: stuck. Real's body walks the stack with runtime.Caller.
 func methodName() string {
 	gomodel.Stuck()
 	panic("unreachable")
@@ -288,6 +288,34 @@ func (v Value) IsValid() bool {
 // If v is the zero Value (IsValid returns false), Kind returns Invalid.
 func (v Value) Kind() Kind {
 	return v.kind()
+}
+
+// Len returns v's length.
+// It panics if v's Kind is not Array, Chan, Map, Slice, or String.
+//
+// MODEL: real (internal/reflectlite/value.go, go1.26.11 :337-355) reads an
+// array type's Len, and the Len of v.ptr as an *unsafeheader.Slice or
+// *unsafeheader.String. The model: an array's length is TypeLen of its type;
+// a slice's is SliceLen of v.ptr converted to *[]E for the slice type's
+// underlying []E (the same variable, as reflect's slicePtr); a string's is
+// len of the loaded string converted to its underlying string type. The
+// length of a channel or a map is not modelled (stuck).
+func (v Value) Len() int {
+	k := v.kind()
+	switch k {
+	case abi.Array:
+		return reflectcore.TypeLen(v.typ())
+	case abi.Chan, abi.Map:
+		gomodel.Stuck()
+	case abi.Slice:
+		// Slice is bigger than a word; assume flagIndir.
+		s := reflectcore.ConvertAt(v.ptr, reflectcore.PtrTok(reflectcore.TypeUnderlying(v.typ())))
+		return reflectcore.SliceLen(reflectcore.TypeElem(v.typ()), s)
+	case abi.String:
+		// String is bigger than a word; assume flagIndir.
+		return len(reflectcore.ConvertAt(reflectcore.Load(v.ptr), reflectcore.TypeUnderlying(v.typ())).(string))
+	}
+	panic(&ValueError{"reflect.Value.Len", v.kind()})
 }
 
 // Set assigns x to the value v.

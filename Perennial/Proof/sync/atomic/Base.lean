@@ -167,6 +167,21 @@ instance ownPointer_timeless (u : Loc) (dq : DFrac) (v : Loc) :
 instance ownPointer_persistent (u : Loc) (v : Loc) :
     Persistent (ownPointer (GF := GF) (T' := T') u DFrac.discard v) := by
   rw [ownPointer_unseal]; unfold ownPointerDef; infer_instance
+instance ownPointer_dfractional (u : Loc) (v : Loc) :
+    DFractional (fun dq => ownPointer (GF := GF) (T' := T') u dq v) := by
+  rw [ownPointer_unseal]; unfold ownPointerDef; infer_instance
+instance ownPointer_as_dfractional (u : Loc) (v : Loc) (dq : DFrac) :
+    AsDFractional (ownPointer (GF := GF) (T' := T') u dq v) (fun dq => ownPointer (T' := T') u dq v) dq :=
+  ⟨.rfl, ownPointer_dfractional u v⟩
+instance ownPointer_combines_gives (u : Loc) (v v' : Loc) (dq dq' : DFrac) :
+    CombineSepGives (ownPointer (GF := GF) (T' := T') u dq v) (ownPointer (T' := T') u dq' v')
+      iprop(⌜v = v'⌝) where
+  combine_sep_gives := by
+    rw [ownPointer_unseal]; unfold ownPointerDef
+    iintro ⟨H1, H2⟩
+    icombine H1 H2 gives %Heq
+    imodintro; ipureintro
+    cases Heq; rfl
 
 end pointer
 

@@ -461,16 +461,6 @@ func (v Value) Float() float64 {
 	panic("unreachable")
 }
 
-func (v Value) CanInt() bool {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) Int() int64 {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func TypeAssert[T any](v Value) (T, bool) {
 	gomodel.Stuck()
 	panic("unreachable")
@@ -605,22 +595,7 @@ func (v Value) TrySend(x Value) bool {
 	panic("unreachable")
 }
 
-func (v Value) CanUint() bool {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) Uint() uint64 {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (v Value) UnsafeAddr() uintptr {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) UnsafePointer() unsafe.Pointer {
 	gomodel.Stuck()
 	panic("unreachable")
 }
@@ -651,11 +626,6 @@ func (v Value) Clear() {
 }
 
 func AppendSlice(s, t Value) Value {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func Copy(dst, src Value) int {
 	gomodel.Stuck()
 	panic("unreachable")
 }
