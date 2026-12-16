@@ -7,9 +7,11 @@ translate = ["!*", "LittleEndian", "littleEndian*", "BigEndian", "bigEndian*", "
 imports = ["*"]
 
 # `dataSize` and `(*encoder).value` (binary.go), `Write`'s reflection path for a value the fast path
-# (`intDataSize`) does not cover: they walk the value by `reflect` (`Kind`, `Type().Elem()`,
-# `NumField`, `Field`, the `structSize` cache, a `sync.Map` keyed by `reflect.Type`), which the reflect
-# model does not provide. `opaque` bodies (TrustedCode/encoding/binary.lean), nothing claimed
+# (`intDataSize`) does not cover. Goose translates `dataSize` (over the modelled `Value.Kind`/`Len`/
+# `Type`, `Type.Elem` and `sync.Map`) and its helper `sizeof`, which reaches `rtype.NumField`/`Field`/
+# `Len`/`Size`, unmodelled in the reflect model. Goose rejects `(*encoder).value`: the `real` and `imag`
+# built-ins on `complex` (binary.go:967), and it reads `Value.Bool`/`Float`/`Complex`/`Field`/
+# `NumField`, unmodelled. `opaque` bodies (TrustedCode/encoding/binary.lean), nothing claimed
 # (etcd-grove#94).
 trusted = ["dataSize", "encoder.value"]
 
