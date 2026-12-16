@@ -2961,7 +2961,7 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 		fd.Name = deferredName
 		fd.RecoverArg = true
 	}
-	ctx.out.funcImplDecls = append(ctx.out.funcImplDecls, fd)
+	ctx.out.funcImplDecls = append(ctx.out.funcImplDecls, funcImplDecl{fd})
 }
 
 // this should only be used for untyped constant literals

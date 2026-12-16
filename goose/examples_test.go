@@ -21,6 +21,7 @@ import (
 	"os"
 	"path"
 	"regexp"
+	"sort"
 	"strings"
 	"testing"
 
@@ -167,6 +168,19 @@ func (t positiveTest) checkGold(testingT *testing.T, f glang.File) {
 	assert := assert.New(testingT)
 	var b bytes.Buffer
 	f.Write(&b)
+	// a package split into chunks (leanChunks): its chunk modules follow, in
+	// order, so that the gold file still covers every declaration
+	var names []string
+	for name := range f.Chunks {
+		names = append(names, name)
+	}
+	sort.Slice(names, func(i, j int) bool {
+		return len(names[i]) < len(names[j]) || len(names[i]) == len(names[j]) && names[i] < names[j]
+	})
+	for _, name := range names {
+		fmt.Fprintf(&b, "\n-- module %s\n", name)
+		f.Chunks[name].Write(&b)
+	}
 	actual := b.String()
 
 	expected := t.Gold()
