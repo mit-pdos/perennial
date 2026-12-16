@@ -69,8 +69,8 @@ def CompareAndSwapUint64.impl : val :=
 
 /-- `OrUint64(addr *uint64, mask uint64) (old uint64)` (go1.26.11 `sync/atomic/doc_64.go:79`, no Go
 body; `asm.s:114`: a jump to `internal/runtime/atomic.Or64`, an atomic fetch-or): `Uint64.Or` calls it
-(`type.go:203`). Not modelled: the semantics has no fetch-or primitive, and no program verified with
-Perennial is known to call it. **An `opaque` body, not a model**: nothing here says what it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it takes only `[GooseExts] [GoGlobalContext]`), to which the generated `Assumptions` pin the function table (its `_unfold` field), so that no instance can bind the function to another body (etcd-grove#94). Perennial claims nothing about it: a client that calls it states what it relies on as its own trust-boundary assumption. -/
+(`type.go:203`). Not modelled: the semantics has no fetch-or primitive (`sync.WaitGroup.Add` reaches it
+through `wg.state.Or(waitGroupBubbleFlag)`, go1.26.11 `sync/waitgroup.go:97`, on its synctest-bubble path). **An `opaque` body, not a model**: nothing here says what it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it takes only `[GooseExts] [GoGlobalContext]`), to which the generated `Assumptions` pin the function table (its `_unfold` field), so that no instance can bind the function to another body (etcd-grove#94). Perennial claims nothing about it: a client that calls it states what it relies on as its own trust-boundary assumption. -/
 opaque OrUint64.impl [GooseExts] [GoGlobalContext] : val
 
 def LoadInt64.impl : val :=
