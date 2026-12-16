@@ -26,6 +26,9 @@ translate = [
 
   "init.0",
   "init.1",
+  # `poolCleanup`, which `init.0` passes to the (modelled) `runtime_registerPoolCleanup`, and the pool
+  # lists it moves (pool.go), etcd-grove#94: its real body, never called in the model
+  "poolCleanup", "allPools", "oldPools",
   # the declarations the model replaces (its Go, translated)
   "Pool.Get", "Pool.Put", "runtime_Semacquire", "runtime_SemacquireRWMutex", "runtime_SemacquireRWMutexR", "runtime_SemacquireWaitGroup", "runtime_Semrelease", "runtime_notifyListAdd", "runtime_notifyListCheck", "runtime_notifyListNotifyAll", "runtime_notifyListNotifyOne", "runtime_notifyListWait", "runtime_registerPoolCleanup", "fatal",
   # the model's own helpers

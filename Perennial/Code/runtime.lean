@@ -413,6 +413,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Version_unfold : FuncUnfold Version [] Version.impl
   «init.2_unfold» : FuncUnfold init.«2» [] init.«2».impl
   «init.3_unfold» : FuncUnfold init.«3» [] init.«3».impl
+  Stack_unfold : FuncUnfold Stack [] Stack.impl
   «init.4_unfold» : FuncUnfold init.«4» [] init.«4».impl
   «init.5_unfold» : FuncUnfold init.«5» [] init.«5».impl
   «init.6_unfold» : FuncUnfold init.«6» [] init.«6».impl
@@ -813,6 +814,7 @@ attribute [instance] Assumptions.userArena_instance
   Assumptions.Version_unfold
   Assumptions.«init.2_unfold»
   Assumptions.«init.3_unfold»
+  Assumptions.Stack_unfold
   Assumptions.«init.4_unfold»
   Assumptions.«init.5_unfold»
   Assumptions.«init.6_unfold»

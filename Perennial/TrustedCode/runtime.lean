@@ -132,6 +132,15 @@ opaque init.«7».impl [GooseExts] [GoGlobalContext] : val
 otherwise). Opaque (see above). -/
 opaque init.«8».impl [GooseExts] [GoGlobalContext] : val
 
+/-- `Stack(buf []byte, all bool) int` (go1.26.11 `runtime/mprof.go:1701`): formats the calling
+goroutine's stack trace (with `all`, every goroutine's, after `stopTheWorld`) into `buf` with the
+runtime's `traceback`, and returns the number of bytes written. Goose translates its body, but the body
+calls `getg` and `sys.GetCallerPC`/`GetCallerSP` (compiler intrinsics, no Go body), `systemstack`
+(assembly), `stopTheWorld` and the traceback walk over the binary's tables: runtime internals the
+semantics does not have. net/http's `(*conn).serve` calls it
+when a handler panics (go1.26.11 `net/http/server.go:1900`). **An `opaque` body, not a model**: nothing here says what it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it takes only `[GooseExts] [GoGlobalContext]`), to which the generated `Assumptions` pin the function table (its `_unfold` field), so that no instance can bind the function to another body (etcd-grove#94). Perennial claims nothing about it: a client that calls it states what it relies on as its own trust-boundary assumption. -/
+opaque Stack.impl [GooseExts] [GoGlobalContext] : val
+
 end code
 end runtime
 

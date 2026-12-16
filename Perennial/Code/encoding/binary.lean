@@ -8,6 +8,7 @@ public import Perennial.Code.reflect
 public import Perennial.Code.slices
 public import Perennial.Code.sync
 public import Perennial.Golang.Defn
+public import Perennial.TrustedCode.encoding.binary
 
 @[expose] public section
 
@@ -2591,10 +2592,12 @@ class encoder.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [Go
   underlying : go.UnderlyingDirectedEq encoder.ty encoder.underlying
   method_set : go.MethodSetIs encoder.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType encoder.ty) [(go!"encoding/binary.bool", (some (go.signature.Signature [go.bool] false []))), (go!"encoding/binary.int16", (some (go.signature.Signature [go.int16] false []))), (go!"encoding/binary.int32", (some (go.signature.Signature [go.int32] false []))), (go!"encoding/binary.int64", (some (go.signature.Signature [go.int64] false []))), (go!"encoding/binary.int8", (some (go.signature.Signature [go.int8] false []))), (go!"encoding/binary.skip", (some (go.signature.Signature [_root_.Perennial.reflect.Value.ty] false []))), (go!"encoding/binary.uint16", (some (go.signature.Signature [go.uint16] false []))), (go!"encoding/binary.uint32", (some (go.signature.Signature [go.uint32] false []))), (go!"encoding/binary.uint64", (some (go.signature.Signature [go.uint64] false []))), (go!"encoding/binary.uint8", (some (go.signature.Signature [go.uint8] false []))), (go!"encoding/binary.value", (some (go.signature.Signature [_root_.Perennial.reflect.Value.ty] false [])))]
+  ptr_value_unfold : MethodUnfold (go.GoType.PointerType encoder.ty) go!"value" encoder.value.impl
 
 attribute [instance] encoder.TypeAssumptions.underlying
   encoder.TypeAssumptions.method_set
   encoder.TypeAssumptions.ptr_method_set
+  encoder.TypeAssumptions.ptr_value_unfold
 
 structure nativeEndian [GooseExts] where
   mk ::
@@ -2698,6 +2701,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   decodeFast_unfold : FuncUnfold decodeFast [] decodeFast.impl
   Write_unfold : FuncUnfold Write [] Write.impl
   encodeFast_unfold : FuncUnfold encodeFast [] encodeFast.impl
+  dataSize_unfold : FuncUnfold dataSize [] dataSize.impl
   intDataSize_unfold : FuncUnfold intDataSize [] intDataSize.impl
   PutUvarint_unfold : FuncUnfold PutUvarint [] PutUvarint.impl
   PutVarint_unfold : FuncUnfold PutVarint [] PutVarint.impl
@@ -2722,6 +2726,7 @@ attribute [instance] Assumptions.ByteOrder_instance
   Assumptions.decodeFast_unfold
   Assumptions.Write_unfold
   Assumptions.encodeFast_unfold
+  Assumptions.dataSize_unfold
   Assumptions.intDataSize_unfold
   Assumptions.PutUvarint_unfold
   Assumptions.PutVarint_unfold

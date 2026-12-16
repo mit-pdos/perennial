@@ -1753,6 +1753,74 @@ noncomputable def Pool.Get.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore (go.GoType.PointerType poolModel.ty)))) (Pair (Var "s") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))
 
+/-- poolCleanup should be an internal detail,
+    but widely used packages access it using linkname.
+    Notable members of the hall of shame include:
+      - github.com/bytedance/gopkg
+      - github.com/songzhibin97/gkit
+
+    Do not remove or change the type signature.
+    See go.dev/issue/67401.
+
+    go: pool.go:257:6 -/
+noncomputable def poolCleanup.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Seq (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (App (Val (GoInstruction (GlobalVarAddr allPools))) (Val #())))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (Pair (App (Val (GoInstruction (GlobalVarAddr allPools))) (Val #())) (Var "$r1"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (Pair (App (Val (GoInstruction (GlobalVarAddr oldPools))) (Val #())) (Var "$r0")))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (App (Val (GoInstruction (GlobalVarAddr allPools))) (Val #())))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Pool.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Pool.ty)))) (Val #())))
+  (App (App (Val (slice.forRange (go.GoType.PointerType Pool.ty))) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «unsafe».Pointer))) (App (Val (GoInstruction (StructFieldRef Pool.ty go!"local"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uintptr))) (App (Val (GoInstruction (StructFieldRef Pool.ty go!"localSize"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil «unsafe».Pointer))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uintptr))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"localSize"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «unsafe».Pointer))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"local"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uintptr))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"victimSize"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «unsafe».Pointer))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"victim"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Var "$key")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Pool.ty)))) (Pair (Var "p") (Var "$value")))))))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (App (Val (GoInstruction (GlobalVarAddr oldPools))) (Val #())))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Pool.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Pool.ty)))) (Val #())))
+  (App (App (Val (slice.forRange (go.GoType.PointerType Pool.ty))) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil «unsafe».Pointer))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uintptr))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"victimSize"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «unsafe».Pointer))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"victim"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Var "$key")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Pool.ty)))) (Pair (Var "p") (Var "$value"))))))))))))
+  (Val #())))
+
 /-- go: pool.go:296:6 -/
 noncomputable def init.«0».impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
@@ -3062,6 +3130,8 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
   (App (App (Val (GoInstruction (FuncResolve init.«1» []))) (Val #())) (Val #())))))
   (App (Val doExecute)
@@ -3075,7 +3145,11 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val _root_.Perennial.internal.race.initialize') (Val #()))))))
   (App (Val doExecute)
-  (App (Val _root_.Perennial.internal.synctest.initialize') (Val #()))))))))
+  (App (Val _root_.Perennial.internal.synctest.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (go.GlobalAlloc allPools (go.GoType.SliceType (go.GoType.PointerType Pool.ty)))) (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (go.GlobalAlloc oldPools (go.GoType.SliceType (go.GoType.PointerType Pool.ty)))) (Val #()))))))))
 
 structure noCopy [GooseExts] where
   mk ::
@@ -4137,6 +4211,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   OnceFunc_unfold : FuncUnfold OnceFunc [] OnceFunc.impl
   OnceValue_unfold : ∀ («T#tp» : go.GoType), FuncUnfold OnceValue [«T#tp»] (OnceValue.impl «T#tp»)
   OnceValues_unfold : ∀ («T1#tp» «T2#tp» : go.GoType), FuncUnfold OnceValues [«T1#tp», «T2#tp»] (OnceValues.impl «T1#tp» «T2#tp»)
+  poolCleanup_unfold : FuncUnfold poolCleanup [] poolCleanup.impl
   «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
   runtime_registerPoolCleanup_unfold : FuncUnfold runtime_registerPoolCleanup [] runtime_registerPoolCleanup.impl
   runtime_Semacquire_unfold : FuncUnfold runtime_Semacquire [] runtime_Semacquire.impl
@@ -4191,6 +4266,7 @@ attribute [instance] Assumptions.Cond_instance
   Assumptions.OnceFunc_unfold
   Assumptions.OnceValue_unfold
   Assumptions.OnceValues_unfold
+  Assumptions.poolCleanup_unfold
   Assumptions.«init.0_unfold»
   Assumptions.runtime_registerPoolCleanup_unfold
   Assumptions.runtime_Semacquire_unfold
