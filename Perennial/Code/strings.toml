@@ -2,19 +2,20 @@
 # (over `bytealg.CompareString`, modelled in its package), HasPrefix and TrimPrefix (over
 # internal/stringslite's), and the rest of `translate`. `grow`'s `bytealg.MakeNoZero` is a Go
 # model in its package. `TrimLeft` with its ASCII helpers (`trimLeftByte`, `makeASCIISet`,
-# `asciiSet.contains`, `trimLeftASCII`); its non-ASCII path, `trimLeftUnicode`, is not translated
-# (it reaches `IndexRune` and utf8 decoding): a call of `TrimLeft` with a cutset that is not all ASCII
-# has no proof. `LastIndex`, `IndexByte` and `Cut` (over internal/stringslite and internal/bytealg).
+# `asciiSet.contains`, `trimLeftASCII`) and its non-ASCII path, `trimLeftUnicode` (below). `LastIndex`, `IndexByte` and `Cut` (over internal/stringslite and internal/bytealg).
 # `Index` (stringslite's), `IndexAny` (over `IndexRune` and the ASCII set), `IndexRune` (a Go model,
 # below) and `Count` (over `Index`, bytealg's `CountString` and utf8's `RuneCountInString`).
 # `EqualFold` (a Go model, below), over utf8's `DecodeRuneInString` and unicode's `SimpleFold`.
+# `CutPrefix` (internal/stringslite's), `trimLeftUnicode` (`TrimLeft`'s non-ASCII path, over utf8's
+# `DecodeRuneInString` and `ContainsRune`) and `ContainsRune` (over `IndexRune`), etcd-grove#94.
 # `Fields` and `FieldsFunc` (its non-ASCII path, `FieldsFunc(s, unicode.IsSpace)`, over a range loop
 # and unicode's `IsSpace`).
 translate = ["NewReader", "Reader.ReadByte", "Reader.UnreadByte", "Builder", "Builder.*", "asciiSpace", "Compare", "HasPrefix", "HasSuffix", "Join", "maxInt", "TrimPrefix", "TrimSuffix", "NewReplacer",
   "LastIndex", "IndexByte", "Cut",
   "TrimLeft", "trimLeftByte", "trimLeftASCII", "makeASCIISet", "asciiSet.contains",
   "Index", "IndexAny", "IndexRune", "Count", "Contains", "ContainsAny", "Split",
-  "EqualFold", "Fields", "FieldsFunc"]
+  "EqualFold", "Fields", "FieldsFunc",
+  "CutPrefix", "trimLeftUnicode", "ContainsRune"]
 imports = ["!*", "internal/stringslite", "sync", "io", "internal/bytealg", "unicode/utf8", "unicode", "internal/gomodel"]
 
 # Opaque bodies (TrustedCode/strings.lean, etcd-grove#94): Perennial claims nothing about them; the pin

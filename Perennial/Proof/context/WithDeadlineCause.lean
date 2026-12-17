@@ -68,7 +68,7 @@ theorem context.WithDeadlineCause.wp_proof
   ihave #Hctx2 := Hctx
   iunfold isContext at Hctx2
   iunfold isContextDef at Hctx2
-  icases Hctx2 with ⟨#HDeadline, -, -, -, -, -, -, #Hcci⟩
+  icases Hctx2 with ⟨#HDeadline, -, -, -, -, -, -, #Hcci, -⟩
   ihave #Hi := isInit_access $$ Hpkg
   icases Hi with ⟨_, _, ⟨%canceled, #Hcanceled, %hcanceled⟩, ⟨%dexc, #Hdexc, %hdexc⟩, _⟩
   ihave #HceC := isCtxErr_of_Canceled _ $$ Hpkg Hcanceled

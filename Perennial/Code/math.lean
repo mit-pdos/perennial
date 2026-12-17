@@ -2641,6 +2641,24 @@ noncomputable def Sqrt.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.float64))) (Var "$res0")))))
 
+/-- Float32bits returns the IEEE 754 binary representation of f,
+    with the sign bit of f and the result in the same bit position.
+    Float32bits(Float32frombits(x)) == x.
+
+    go: unsafe.go:24:6 -/
+noncomputable def Float32bits.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "f"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "f" (App (Val (GoInstruction (GoAlloc go.float32))) (Var "f"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (Convert «unsafe».Pointer (go.GoType.PointerType go.uint32)))) (App (Val (GoInstruction (Convert (go.GoType.PointerType go.float32) «unsafe».Pointer))) (Var "f"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.uint32))) (Var "$res0")))))
+
 /-- Float64bits returns the IEEE 754 binary representation of f,
     with the sign bit of f and the result in the same bit position,
     and Float64bits(Float64frombits(x)) == x.
@@ -3483,6 +3501,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Signbit_unfold : FuncUnfold Signbit [] Signbit.impl
   Sqrt_unfold : FuncUnfold Sqrt [] Sqrt.impl
   sqrt_unfold : FuncUnfold sqrt [] sqrt.impl
+  Float32bits_unfold : FuncUnfold Float32bits [] Float32bits.impl
   Float64bits_unfold : FuncUnfold Float64bits [] Float64bits.impl
   Float64frombits_unfold : FuncUnfold Float64frombits [] Float64frombits.impl
   chooseNaN_unfold : FuncUnfold chooseNaN [] chooseNaN.impl
@@ -3522,6 +3541,7 @@ attribute [instance] Assumptions.Abs_unfold
   Assumptions.Signbit_unfold
   Assumptions.Sqrt_unfold
   Assumptions.sqrt_unfold
+  Assumptions.Float32bits_unfold
   Assumptions.Float64bits_unfold
   Assumptions.Float64frombits_unfold
   Assumptions.chooseNaN_unfold

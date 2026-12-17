@@ -363,6 +363,43 @@ noncomputable def Sorted.impl [GooseExts] [GoGlobalContext] («E#tp» : go.GoTyp
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType «E#tp»)))) (Pair (Var "s") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad (go.GoType.SliceType «E#tp»)))) (Var "$res0")))))
 
+/-- Index returns the index of the first occurrence of v in s,
+    or -1 if not present.
+
+    go: slices.go:96:6 -/
+noncomputable def Index.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
+  (LamV "s"
+  (Lam "v"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc «E#tp»))) (Var "v"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(1 : Int))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val (slice.forRange «E#tp»)) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals «E#tp»))) (Pair (App (Val (GoInstruction (GoLoad «E#tp»))) (Var "v")) (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$key"))))))))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
 /-- IndexFunc returns the first index i satisfying f(s[i]),
     or -1 if none do.
 
@@ -400,6 +437,26 @@ noncomputable def IndexFunc.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp�
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$key"))))))))))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
+/-- Contains reports whether v is present in s.
+
+    go: slices.go:117:6 -/
+noncomputable def Contains.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
+  (LamV "s"
+  (Lam "v"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc «E#tp»))) (Var "v"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad «E#tp»))) (Var "v"))
+  (App (App (App (Val (GoInstruction (FuncResolve Index' [«S#tp», «E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
 /-- ContainsFunc reports whether at least one
     element e of s satisfies f(e).
@@ -3934,7 +3991,9 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   AppendSeq_unfold : ∀ («Slice#tp» «E#tp» : go.GoType), FuncUnfold AppendSeq [«Slice#tp», «E#tp»] (AppendSeq.impl «Slice#tp» «E#tp»)
   Collect_unfold : ∀ («E#tp» : go.GoType), FuncUnfold Collect [«E#tp»] (Collect.impl «E#tp»)
   Sorted_unfold : ∀ («E#tp» : go.GoType), FuncUnfold Sorted [«E#tp»] (Sorted.impl «E#tp»)
+  Index_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold Index' [«S#tp», «E#tp»] (Index.impl «S#tp» «E#tp»)
   IndexFunc_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold IndexFunc [«S#tp», «E#tp»] (IndexFunc.impl «S#tp» «E#tp»)
+  Contains_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold Contains [«S#tp», «E#tp»] (Contains.impl «S#tp» «E#tp»)
   ContainsFunc_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold ContainsFunc [«S#tp», «E#tp»] (ContainsFunc.impl «S#tp» «E#tp»)
   Clone_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold Clone [«S#tp», «E#tp»] (Clone.impl «S#tp» «E#tp»)
   Grow_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold Grow [«S#tp», «E#tp»] (Grow.impl «S#tp» «E#tp»)
@@ -3986,7 +4045,9 @@ attribute [instance] Assumptions.sortedHint_instance
   Assumptions.AppendSeq_unfold
   Assumptions.Collect_unfold
   Assumptions.Sorted_unfold
+  Assumptions.Index_unfold
   Assumptions.IndexFunc_unfold
+  Assumptions.Contains_unfold
   Assumptions.ContainsFunc_unfold
   Assumptions.Clone_unfold
   Assumptions.Grow_unfold

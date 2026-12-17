@@ -27,6 +27,9 @@ trusted = [
   "SwapUint64",
   "AddUint64",
   "CompareAndSwapUint64",
+  # `OrUint64` (assembly, asm.s: a jump to internal/runtime/atomic.Or64): an `opaque` body
+  # (TrustedCode/sync/atomic.lean), nothing claimed; `Uint64.Or` calls it (etcd-grove#94)
+  "OrUint64",
 
   "LoadInt64",
   "StoreInt64",

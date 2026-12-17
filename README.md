@@ -298,10 +298,10 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   every `go.Semantics` instance, to which the generated `X_unfold` field pins the entry.
   Perennial claims nothing about it; the client states what it relies on as its own
   assumption about `X.impl` (etcd-grove#94). These are `runtime`'s `init` functions;
-  `strings.SplitN`/`ToLower`, `sort.SliceIsSorted`, `sync.(*Map).Load`/`Store`/`Delete`,
-  `math/rand.Seed`/`Float64`, `log.Default` and `(*Logger).Printf`/`Println`,
-  `fmt.Sscanf`/`Println`, `reflect.Copy`/`DeepEqual`/`Value.Addr`/`rtype.String` and
-  `time.Time.Format`. Each docstring says why the body is not translated.
+  `runtime.Stack`, `strings.SplitN`/`ToLower`, `math/rand.Seed`/`Float64`, `log.Default` and
+  `(*Logger).Printf`/`Println`, `fmt.Sscanf`/`Println`, `reflect.DeepEqual`/`Value.Addr`/
+  `rtype.String`, `time.Time.Format`, `sync/atomic.OrUint64` and `encoding/binary`'s `dataSize` and
+  `(*encoder).value`. Each docstring says why the body is not translated.
 * **Environment premises (the build's `runtime.buildVersion`), opt-in.** The string `Version`
   returns is the trusted initializer's `runtime.buildVersionValue` (`TrustedCode/runtime.lean`),
   an opaque string standing for what the linker wrote into the binary, of which nothing is

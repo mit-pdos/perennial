@@ -9,6 +9,7 @@ public import Perennial.Proof.ProofPrelude
 public import Perennial.Code.errors
 public import Perennial.GeneratedProof.errors
 public import Perennial.Proof.internal.reflectlite.Base
+public import Perennial.Proof.CallerSupplied
 
 @[expose] public section
 
@@ -557,6 +558,94 @@ theorem errorIsTree_leaf (ii : GoInterfaceOk) (M : GoInterfaceOk → Prop) (targ
   isplitr
   · ipureintro; intro h; cases h
   · ipureintro; intro _ h; cases h
+
+/-! ### The dynamic types of a tree
+
+`TreeTypes S Ts`: every non-nil error of the tree `S` has its dynamic type in the list `Ts`. A pure
+fact a producer of a tree proves (its errors are the ones its code makes), stated next to an
+`errorIsTree S M t`/`errorWalkTree S I U t` whose `S` is otherwise opaque (an existential): it says
+which types' `Is` and `Unwrap` methods the tree's `errorWalkNode`s are about. The lemmas below build
+it along the trees' shapes: a one-error tree, `nil`, a union (a `Join`'s children, a wrap's), and
+weakenings in `S` and `Ts`. -/
+
+/-- **Every non-nil error of `S` has its dynamic type in `Ts`.** -/
+def TreeTypes [GooseExts] (S : GoError → Prop) (Ts : List go.GoType) : Prop :=
+  ∀ ii : GoInterfaceOk, S (interface.ok ii) → ii.ty ∈ Ts
+
+omit [GooseSemantics] [GooseInterp] go_gctx hG sem package_sem in
+/-- A one-error tree (`errorIsTree_leaf`'s) has its error's type. -/
+theorem treeTypes_leaf (ii : GoInterfaceOk) {Ts : List go.GoType} (h : ii.ty ∈ Ts) :
+    TreeTypes (· = interface.ok ii) Ts := by
+  intro ii' h'
+  cases h'
+  exact h
+
+omit [GooseSemantics] [GooseInterp] go_gctx hG sem package_sem in
+/-- The tree of the `nil` error has no type. -/
+theorem treeTypes_nil (Ts : List go.GoType) : TreeTypes (· = interface.nil) Ts := by
+  intro ii h
+  cases h
+
+omit [GooseSemantics] [GooseInterp] go_gctx hG sem package_sem in
+/-- The empty tree has no type. -/
+theorem treeTypes_false (Ts : List go.GoType) : TreeTypes (fun _ => False) Ts :=
+  fun _ h => h.elim
+
+omit [GooseSemantics] [GooseInterp] go_gctx hG sem package_sem in
+/-- A smaller tree. -/
+theorem treeTypes_of_imp {S S' : GoError → Prop} {Ts : List go.GoType}
+    (hS : ∀ e, S' e → S e) (h : TreeTypes S Ts) : TreeTypes S' Ts :=
+  fun ii hii => h ii (hS _ hii)
+
+omit [GooseSemantics] [GooseInterp] go_gctx hG sem package_sem in
+/-- More types (`Ts ⊆ Ts'`). -/
+theorem treeTypes_mono {S : GoError → Prop} {Ts Ts' : List go.GoType} (hTs : Ts ⊆ Ts')
+    (h : TreeTypes S Ts) : TreeTypes S Ts' :=
+  fun ii hii => hTs (h ii hii)
+
+omit [GooseSemantics] [GooseInterp] go_gctx hG sem package_sem in
+/-- More types (`Ts` a sublist of `Ts'`). -/
+theorem treeTypes_sublist {S : GoError → Prop} {Ts Ts' : List go.GoType} (hTs : Ts.Sublist Ts')
+    (h : TreeTypes S Ts) : TreeTypes S Ts' :=
+  treeTypes_mono hTs.subset h
+
+omit [GooseSemantics] [GooseInterp] go_gctx hG sem package_sem in
+/-- The union of two trees. -/
+theorem treeTypes_or {S1 S2 : GoError → Prop} {Ts : List go.GoType} (h1 : TreeTypes S1 Ts)
+    (h2 : TreeTypes S2 Ts) : TreeTypes (fun e => S1 e ∨ S2 e) Ts := by
+  intro ii hii
+  rcases hii with hii | hii
+  · exact h1 ii hii
+  · exact h2 ii hii
+
+omit [GooseSemantics] [GooseInterp] go_gctx hG sem package_sem in
+/-- The union of two trees, each with its own types. -/
+theorem treeTypes_or_append {S1 S2 : GoError → Prop} {Ts1 Ts2 : List go.GoType}
+    (h1 : TreeTypes S1 Ts1) (h2 : TreeTypes S2 Ts2) :
+    TreeTypes (fun e => S1 e ∨ S2 e) (Ts1 ++ Ts2) :=
+  treeTypes_or (treeTypes_mono (List.subset_append_left _ _) h1)
+    (treeTypes_mono (List.subset_append_right _ _) h2)
+
+omit [GooseSemantics] [GooseInterp] go_gctx hG sem package_sem in
+/-- A wrap: the wrapping error `ii` and the tree `S` of what it wraps. -/
+theorem treeTypes_wrap (ii : GoInterfaceOk) {S : GoError → Prop} {Ts : List go.GoType}
+    (h : ii.ty ∈ Ts) (hS : TreeTypes S Ts) :
+    TreeTypes (fun e => e = interface.ok ii ∨ S e) Ts :=
+  treeTypes_or (treeTypes_leaf ii h) hS
+
+omit [GooseSemantics] [GooseInterp] go_gctx hG sem package_sem in
+/-- The union of a family of trees (a `Join`'s children, indexed). -/
+theorem treeTypes_exists {ι : Sort _} {F : ι → GoError → Prop} {Ts : List go.GoType}
+    (h : ∀ i, TreeTypes (F i) Ts) : TreeTypes (fun e => ∃ i, F i e) Ts := by
+  intro ii ⟨i, hi⟩
+  exact h i ii hi
+
+omit [GooseSemantics] [GooseInterp] go_gctx hG sem package_sem in
+/-- The union of a list of trees. -/
+theorem treeTypes_list {Ss : List (GoError → Prop)} {Ts : List go.GoType}
+    (h : ∀ S ∈ Ss, TreeTypes S Ts) : TreeTypes (fun e => ∃ S ∈ Ss, S e) Ts := by
+  intro ii ⟨S, hS, hii⟩
+  exact h S hS ii hii
 
 /-- A tree is an over-approximating one, an `Is` method's `true` meaning `I ii true`. -/
 theorem errorIsTree_of_walk (S : GoError → Prop) (I : GoInterfaceOk → Bool → Prop)

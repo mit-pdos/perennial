@@ -1488,6 +1488,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   CompareAndSwapUint64_unfold : FuncUnfold CompareAndSwapUint64 [] CompareAndSwapUint64.impl
   AddInt64_unfold : FuncUnfold AddInt64 [] AddInt64.impl
   AddUint64_unfold : FuncUnfold AddUint64 [] AddUint64.impl
+  OrUint64_unfold : FuncUnfold OrUint64 [] OrUint64.impl
   LoadInt64_unfold : FuncUnfold LoadInt64 [] LoadInt64.impl
   LoadUint64_unfold : FuncUnfold LoadUint64 [] LoadUint64.impl
   StoreInt64_unfold : FuncUnfold StoreInt64 [] StoreInt64.impl
@@ -1525,6 +1526,7 @@ attribute [instance] Assumptions.Bool_instance
   Assumptions.CompareAndSwapUint64_unfold
   Assumptions.AddInt64_unfold
   Assumptions.AddUint64_unfold
+  Assumptions.OrUint64_unfold
   Assumptions.LoadInt64_unfold
   Assumptions.LoadUint64_unfold
   Assumptions.StoreInt64_unfold
