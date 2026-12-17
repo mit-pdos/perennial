@@ -31,6 +31,19 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   value on linux/amd64 (LOCK-prefixed writes, MOVL loads) but not on weaker memory models
   (arm64, ppc64), where the plain load may return an older value. Its other racy reads of `state`
   are arbitrary values, which holds on every platform.
+- **Applying `math/big` proofs to default linux/amd64 builds requires trusting six assembly
+  routines.** For example, adding two positive integers with `(*Int).Add` can call `addVV`.
+  With `math_big_pure_go`, the build translated by `etc/update-goose-new.py` uses
+  [Go wrappers](https://github.com/golang/go/blob/go1.26.11/src/math/big/arith_decl_pure.go)
+  that call the corresponding `_g` functions. Without this tag, the
+  [amd64 assembly](https://github.com/golang/go/blob/go1.26.11/src/math/big/arith_amd64.s)
+  for `addVV`, `subVV`, `lshVU`, `rshVU`, `mulAddVWW` and `addMulVVWW` must have the
+  same return values and memory effects on the inputs and aliasing patterns used by the proofs.
+  Go 1.26.11's [arithmetic tests](https://github.com/golang/go/blob/go1.26.11/src/math/big/arith_test.go#L29-L36)
+  compare all six against their Go counterparts.
+  [TestAddMulVVWWNoADX](https://github.com/golang/go/blob/go1.26.11/src/math/big/arith_amd64_test.go)
+  also forces the non-ADX path. These tests provide evidence for equivalence.
+  The Lean proofs cover only the portable implementations.
 
 ## Blocking and deadlock
 
