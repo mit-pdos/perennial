@@ -306,11 +306,13 @@ theorem fmt.pp.doPrintf.wp_proof
         wp_apply (wp_printArg p xa a (bs ++ (od ++ (fmt.leadLits rest).1)) (.width none) v hdok) $$ [Hpr Hxa]
           as ⟨%o, %ho, Hp, Hxa⟩
         · iframe
+        iunfold isPrinter at Hp
+        icases Hp with ⟨%x', Hp⟩
         ihave Hxs : ([∗list] x;a ∈ xs;args, isArg (GF := GF) x a) $$ [Hxs Hxa]
         · iapply Hxs; iexact Hxa
         wp_for_post
         wp_for_post
-        ihave Hp : isPrinterA p xa (bs ++ (od ++ (fmt.leadLits rest).1 ++ o)) (dirFlags none) (dirWid none)
+        ihave Hp : isPrinterA p x' (bs ++ (od ++ (fmt.leadLits rest).1 ++ o)) (dirFlags none) (dirWid none)
             (W64 0) $$ [Hp]
         · iExactEq Hp; simp [Mod.flags, Mod.wid, Mod.precW]
         iframe
@@ -474,10 +476,12 @@ theorem fmt.pp.doPrintf.wp_proof
             wp_apply (wp_printArg p xa a (bs ++ (od ++ (fmt.leadLits rest).1)) (.width (some N)) v hdok) $$ [Hpr Hxa]
               as ⟨%o, %ho, Hp, Hxa⟩
             · iframe
+            iunfold isPrinter at Hp
+            icases Hp with ⟨%x', Hp⟩
             ihave Hxs : ([∗list] x;a ∈ xs;args, isArg (GF := GF) x a) $$ [Hxs Hxa]
             · iapply Hxs; iexact Hxa
             wp_for_post
-            ihave Hp : isPrinterA p xa (bs ++ (od ++ (fmt.leadLits rest).1 ++ o)) (dirFlags (some N))
+            ihave Hp : isPrinterA p x' (bs ++ (od ++ (fmt.leadLits rest).1 ++ o)) (dirFlags (some N))
                 (dirWid (some N)) (W64 0) $$ [Hp]
             · iExactEq Hp; simp [Mod.flags, Mod.wid, Mod.precW]
             iframe
@@ -510,10 +514,12 @@ theorem fmt.pp.doPrintf.wp_proof
             wp_apply (wp_printArg p xa a (bs ++ (od ++ (fmt.leadLits rest).1)) (.width (some N)) v hdok) $$ [Hpr Hxa]
               as ⟨%o, %ho, Hp, Hxa⟩
             · iframe
+            iunfold isPrinter at Hp
+            icases Hp with ⟨%x', Hp⟩
             ihave Hxs : ([∗list] x;a ∈ xs;args, isArg (GF := GF) x a) $$ [Hxs Hxa]
             · iapply Hxs; iexact Hxa
             wp_for_post
-            ihave Hp : isPrinterA p xa (bs ++ (od ++ (fmt.leadLits rest).1 ++ o)) (dirFlags (some N))
+            ihave Hp : isPrinterA p x' (bs ++ (od ++ (fmt.leadLits rest).1 ++ o)) (dirFlags (some N))
                 (dirWid (some N)) (W64 0) $$ [Hp]
             · iExactEq Hp; simp [Mod.flags, Mod.wid, Mod.precW]
             iframe
@@ -668,10 +674,12 @@ theorem fmt.pp.doPrintf.wp_proof
         wp_apply (wp_printArg p xa a (bs ++ (od ++ (fmt.leadLits rest).1)) (.prec q) v hpok) $$ [Hpr Hxa]
           as ⟨%o, %ho, Hp, Hxa⟩
         · iframe
+        iunfold isPrinter at Hp
+        icases Hp with ⟨%x', Hp⟩
         ihave Hxs : ([∗list] x;a ∈ xs;args, isArg (GF := GF) x a) $$ [Hxs Hxa]
         · iapply Hxs; iexact Hxa
         wp_for_post
-        ihave Hp : isPrinterA p xa (bs ++ (od ++ (fmt.leadLits rest).1 ++ o)) (Mod.prec q).flags
+        ihave Hp : isPrinterA p x' (bs ++ (od ++ (fmt.leadLits rest).1 ++ o)) (Mod.prec q).flags
             (Mod.prec q).wid (Mod.prec q).precW $$ [Hp]
         · iExactEq Hp; simp
         iframe

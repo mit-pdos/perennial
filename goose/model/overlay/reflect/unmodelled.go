@@ -330,16 +330,6 @@ func TypeFor[T any]() Type {
 	panic("unreachable")
 }
 
-func PtrTo(t Type) Type {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func PointerTo(t Type) Type {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (t rtype) Implements(u Type) bool {
 	gomodel.Stuck()
 	panic("unreachable")
@@ -386,16 +376,6 @@ func ArrayOf(length int, elem Type) Type {
 }
 
 // value.go
-
-func (v Value) Addr() Value {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) Bool() bool {
-	gomodel.Stuck()
-	panic("unreachable")
-}
 
 func (v Value) Bytes() []byte {
 	gomodel.Stuck()
@@ -576,11 +556,6 @@ func (v Value) Slice(i, j int) Value {
 }
 
 func (v Value) Slice3(i, j, k int) Value {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) String() string {
 	gomodel.Stuck()
 	panic("unreachable")
 }

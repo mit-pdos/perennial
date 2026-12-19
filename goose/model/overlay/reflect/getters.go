@@ -2,10 +2,10 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// The integer and pointer getters of Value (real: reflect/value.go, go1.26.11
-// lines 1444-1472 for CanInt and Int, 2530-2563 for CanUint and Uint,
-// 2597-2637 for UnsafePointer): UnsafePointer over the primitives of
-// internal/reflectcore, the integer getters stuck.
+// The scalar and pointer getters of Value (real: reflect/value.go, go1.26.11
+// lines 281-291 for Bool, 1444-1472 for CanInt and Int, 2441-2456 for String,
+// 2530-2560 for CanUint and Uint, 2597-2637 for UnsafePointer) over the
+// primitives of internal/reflectcore.
 
 package reflect
 
@@ -15,32 +15,99 @@ import (
 	"unsafe"
 )
 
-// CanInt, Int, CanUint and Uint (real: value.go lines 1444-1472, 2530-2563).
+// Bool returns v's underlying value.
+// It panics if v's kind is not [Bool].
 //
-// MODEL: stuck (narrowing: Go returns or panics). They are reached in fmt only
-// through fmt.intFromArg (a '*' width or precision whose argument is not an
-// int), which no real user of the translated code is known to reach; a model
-// would be faithful over reflectcore (Load, then ConvertAt to the underlying
-// type), but is not kept without a use. Translated, so that a caller reaching
-// them is stuck rather than names-only.
+// MODEL: a Bool type is not direct (flagIndir is set), so v.ptr holds *T;
+// Load reads it and ConvertAt converts it to bool (identical underlying type).
+func (v Value) Bool() bool {
+	// panicNotBool is split out to keep Bool inlineable.
+	if v.kind() != Bool {
+		v.panicNotBool()
+	}
+	return reflectcore.ConvertAt(reflectcore.Load(v.ptr), (*bool)(nil)).(bool)
+}
+
+func (v Value) panicNotBool() {
+	v.mustBe(Bool)
+}
+
+// CanInt reports whether Int can be used without panicking.
 func (v Value) CanInt() bool {
-	gomodel.Stuck()
-	panic("unreachable")
+	switch v.kind() {
+	case Int, Int8, Int16, Int32, Int64:
+		return true
+	default:
+		return false
+	}
 }
 
+// Int returns v's underlying value, as an int64.
+// It panics if v's Kind is not [Int], [Int8], [Int16], [Int32], or [Int64].
+//
+// MODEL: signed integer types are not direct (flagIndir is set), so v.ptr
+// holds *T; Load reads it and ConvertAt converts it to int64 (integer
+// conversion, sign-extending narrower widths as real's int64(*(*intN)(p))
+// does).
 func (v Value) Int() int64 {
-	gomodel.Stuck()
-	panic("unreachable")
+	switch v.kind() {
+	case Int, Int8, Int16, Int32, Int64:
+		return reflectcore.ConvertAt(reflectcore.Load(v.ptr), (*int64)(nil)).(int64)
+	}
+	panic(&ValueError{"reflect.Value.Int", v.kind()})
 }
 
+// String returns the string v's underlying value, as a string.
+// String is a special case because of Go's String method convention.
+// Unlike the other getters, it does not panic if v's Kind is not [String].
+// Instead, it returns a string of the form "<T value>" where T is v's type.
+// The fmt package treats Values specially. It does not call their String
+// method implicitly but instead prints the concrete values they hold.
+//
+// MODEL: a String type is not direct (flagIndir is set), so v.ptr holds *T;
+// Load reads it and ConvertAt converts it to string (identical underlying
+// type). For other valid kinds, stringNonString calls v.Type().String()
+// (unmodelled rtype.String).
+func (v Value) String() string {
+	// stringNonString is split out to keep String inlineable for string kinds.
+	if v.kind() == String {
+		return reflectcore.ConvertAt(reflectcore.Load(v.ptr), (*string)(nil)).(string)
+	}
+	return v.stringNonString()
+}
+
+func (v Value) stringNonString() string {
+	if v.kind() == Invalid {
+		return "<invalid Value>"
+	}
+	// If you call String on a reflect.Value of other type, it's better to
+	// print something than to panic. Useful in debugging.
+	return "<" + v.Type().String() + " Value>"
+}
+
+// CanUint reports whether [Value.Uint] can be used without panicking.
 func (v Value) CanUint() bool {
-	gomodel.Stuck()
-	panic("unreachable")
+	switch v.kind() {
+	case Uint, Uint8, Uint16, Uint32, Uint64, Uintptr:
+		return true
+	default:
+		return false
+	}
 }
 
+// Uint returns v's underlying value, as a uint64.
+// It panics if v's Kind is not [Uint], [Uintptr], [Uint8], [Uint16], [Uint32], or [Uint64].
+//
+// MODEL: unsigned integer types are not direct (flagIndir is set), so v.ptr
+// holds *T; Load reads it and ConvertAt converts it to uint64 (integer
+// conversion, zero-extending narrower widths as real's uint64(*(*uintN)(p))
+// does).
 func (v Value) Uint() uint64 {
-	gomodel.Stuck()
-	panic("unreachable")
+	switch v.kind() {
+	case Uint, Uint8, Uint16, Uint32, Uint64, Uintptr:
+		return reflectcore.ConvertAt(reflectcore.Load(v.ptr), (*uint64)(nil)).(uint64)
+	}
+	panic(&ValueError{"reflect.Value.Uint", v.kind()})
 }
 
 // UnsafePointer returns v's value as a [unsafe.Pointer].

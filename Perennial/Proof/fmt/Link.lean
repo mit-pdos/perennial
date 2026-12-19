@@ -43,7 +43,9 @@ public import Perennial.Proof.fmt.pp__fmtString
 public import Perennial.Proof.fmt.pp__free
 public import Perennial.Proof.fmt.pp__handleMethods
 public import Perennial.Proof.fmt.pp__printArg
+public import Perennial.Proof.fmt.pp__printValue
 public import Perennial.Proof.fmt.tooLarge
+public import Perennial.Proof.internal.fmtsort.Link
 public import Perennial.Proof.internal.gomodel.Link
 public import Perennial.Proof.internal.stringslite.Link
 public import Perennial.Proof.io.Link
@@ -167,17 +169,20 @@ theorem fmt.pp.wp_catchPanic'deferred : fmt.pp.catchPanic'deferred.spec (GF := G
 theorem fmt.pp.wp_handleMethods : fmt.pp.handleMethods.spec (GF := GF) (hG := hG) :=
   fmt.pp.handleMethods.wp_proof fmt.pp.wp_fmtString fmt.pp.wp_catchPanic'deferred
 
-theorem fmt.pp.wp_printArg : fmt.pp.printArg.spec (GF := GF) (hG := hG) :=
-  fmt.pp.printArg.wp_proof fmt.pp.wp_fmtBool fmt.pp.wp_fmtInteger fmt.pp.wp_fmtString fmt.pp.wp_fmtBytes fmt.pp.wp_handleMethods fmt.fmt.wp_padString
+theorem fmt.pp.wp_printValue [HasExt reflectExt] : fmt.pp.printValue.spec (GF := GF) (hG := hG) :=
+  fmt.pp.printValue.wp_proof fmt.pp.wp_fmtBool fmt.pp.wp_fmtInteger fmt.pp.wp_fmtString reflect.Value.wp_Kind reflect.Value.wp_Bool reflect.Value.wp_Int reflect.Value.wp_Uint reflect.Value.wp_String
 
-theorem fmt.pp.wp_doPrintf : fmt.pp.doPrintf.spec (GF := GF) (hG := hG) :=
+theorem fmt.pp.wp_printArg [HasExt reflectExt] : fmt.pp.printArg.spec (GF := GF) (hG := hG) :=
+  fmt.pp.printArg.wp_proof fmt.pp.wp_fmtBool fmt.pp.wp_fmtInteger fmt.pp.wp_fmtString fmt.pp.wp_fmtBytes fmt.pp.wp_handleMethods fmt.pp.wp_printValue fmt.fmt.wp_padString reflect.wp_ValueOf
+
+theorem fmt.pp.wp_doPrintf [HasExt reflectExt] : fmt.pp.doPrintf.spec (GF := GF) (hG := hG) :=
   fmt.pp.doPrintf.wp_proof fmt.buffer.wp_writeString fmt.buffer.wp_writeByte fmt.fmt.wp_clearflags fmt.pp.wp_argNumber fmt.wp_parsenum unicode.utf8.wp_DecodeRuneInString fmt.pp.wp_printArg
 
-theorem fmt.wp_Sprintf : fmt.Sprintf.spec (GF := GF) (hG := hG) :=
+theorem fmt.wp_Sprintf [HasExt reflectExt] : fmt.Sprintf.spec (GF := GF) (hG := hG) :=
   fmt.Sprintf.wp_proof fmt.wp_newPrinter fmt.pp.wp_doPrintf fmt.pp.wp_free
 
 theorem fmt.wp_initialize' [HasExt reflectExt] : fmt.initialize'.spec (GF := GF) (hG := hG) :=
-  fmt.initialize'.wp_proof sync.wp_initialize' io.wp_initialize' errors.wp_initialize' unicode.utf8.wp_initialize' reflect.wp_initialize' strconv.wp_initialize' errors.wp_New internal.gomodel.wp_initialize' internal.stringslite.wp_initialize'
+  fmt.initialize'.wp_proof sync.wp_initialize' io.wp_initialize' errors.wp_initialize' unicode.utf8.wp_initialize' reflect.wp_initialize' strconv.wp_initialize' errors.wp_New internal.gomodel.wp_initialize' internal.fmtsort.wp_initialize' internal.stringslite.wp_initialize'
 
 end link
 

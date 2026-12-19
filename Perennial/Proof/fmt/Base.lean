@@ -12,6 +12,7 @@ public import Perennial.Proof.errors.Base
 public import Perennial.Proof.reflect.Base
 public import Perennial.Proof.strconv.Base
 public import Perennial.Proof.unicode.utf8.Base
+public import Perennial.Proof.internal.fmtsort.Base
 public import Perennial.Proof.internal.stringslite.Base
 public import Perennial.Proof.internal.gomodel.Base
 public import Perennial.Code.fmt
