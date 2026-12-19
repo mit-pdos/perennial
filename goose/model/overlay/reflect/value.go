@@ -223,6 +223,25 @@ func (f flag) mustBeAssignableSlow() {
 	}
 }
 
+// Addr returns a pointer value representing the address of v.
+// It panics if [Value.CanAddr] returns false.
+// Addr is typically used to obtain a pointer to a struct field
+// or slice element in order to call a method that requires a
+// pointer receiver.
+//
+// MODEL: ptrTo is PtrTok. No type of the model is not-in-heap, so the pointer
+// type is direct and v.ptr (already *T since flagAddr implies flagIndir) is
+// the pointer Value's data.
+func (v Value) Addr() Value {
+	if v.flag&flagAddr == 0 {
+		panic("reflect.Value.Addr of unaddressable value")
+	}
+	// Preserve flagRO instead of using v.flag.ro() so that
+	// v.Addr().Elem() is equivalent to v (#32772)
+	fl := v.flag & flagRO
+	return Value{reflectcore.PtrTok(v.typ()), v.ptr, fl | flag(Pointer)}
+}
+
 // CanAddr reports whether the value's address can be obtained with [Value.Addr].
 // Such values are called addressable. A value is addressable if it is
 // an element of a slice, an element of an addressable array,

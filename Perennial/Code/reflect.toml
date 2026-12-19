@@ -20,18 +20,18 @@ translate = [
   "!rtype.OverflowComplex", "!rtype.OverflowFloat", "!rtype.OverflowInt",
   "!rtype.OverflowUint", "!rtype.CanSeq", "!rtype.CanSeq2", "!rtype.Fields",
   "!rtype.Methods", "!rtype.Ins", "!rtype.Outs", "!StructField", "!StructField.IsExported",
-  "!StructTag", "!StructTag.Get", "!StructTag.Lookup", "!TypeFor", "!PtrTo", "!PointerTo",
-  "!rtype.Implements", "!rtype.AssignableTo", "!rtype.ConvertibleTo", "!rtype.Comparable",
-  "!ChanOf", "!FuncOf", "!SliceOf", "!StructOf", "!ArrayOf", "!Value.Addr", "!Value.Bool",
-  "!Value.Bytes", "!Value.Call", "!Value.CallSlice", "!Value.Close", "!Value.CanComplex",
-  "!Value.Complex", "!Value.Field", "!Value.FieldByIndex", "!Value.FieldByIndexErr",
-  "!Value.FieldByName", "!Value.FieldByNameFunc", "!Value.CanFloat", "!Value.Float",
-  "!TypeAssert", "!Value.InterfaceData", "!Value.IsZero", "!Value.SetZero", "!Value.Method",
+  "!StructTag", "!StructTag.Get", "!StructTag.Lookup", "!TypeFor", "!rtype.Implements",
+  "!rtype.AssignableTo", "!rtype.ConvertibleTo", "!rtype.Comparable", "!ChanOf", "!FuncOf",
+  "!SliceOf", "!StructOf", "!ArrayOf", "!Value.Bytes", "!Value.Call", "!Value.CallSlice",
+  "!Value.Close", "!Value.CanComplex", "!Value.Complex", "!Value.Field",
+  "!Value.FieldByIndex", "!Value.FieldByIndexErr", "!Value.FieldByName",
+  "!Value.FieldByNameFunc", "!Value.CanFloat", "!Value.Float", "!TypeAssert",
+  "!Value.InterfaceData", "!Value.IsZero", "!Value.SetZero", "!Value.Method",
   "!Value.NumMethod", "!Value.MethodByName", "!Value.NumField", "!Value.OverflowComplex",
   "!Value.OverflowFloat", "!Value.OverflowInt", "!Value.OverflowUint", "!Value.Pointer",
   "!Value.Recv", "!Value.Send", "!Value.SetBool", "!Value.SetBytes", "!Value.SetComplex",
   "!Value.SetFloat", "!Value.SetInt", "!Value.SetCap", "!Value.SetUint",
-  "!Value.SetPointer", "!Value.SetString", "!Value.Slice", "!Value.Slice3", "!Value.String",
+  "!Value.SetPointer", "!Value.SetString", "!Value.Slice", "!Value.Slice3",
   "!Value.TryRecv", "!Value.TrySend", "!Value.UnsafeAddr", "!Value.Fields",
   "!Value.Methods", "!StringHeader", "!SliceHeader", "!Value.Clear", "!AppendSlice",
   "!SelectDir", "!SelectCase", "!Select", "!SliceAt", "!MakeChan", "!MakeMap",
@@ -40,12 +40,11 @@ translate = [
 ]
 imports = ["internal/gomodel", "internal/reflectcore", "iter", "strconv", "unsafe"]
 
-# `DeepEqual`, `Value.Addr` and `rtype.String`: opaque bodies (TrustedCode/reflect.lean,
-# etcd-grove#94; Perennial claims nothing about them). None is in the model; `DeepEqual` walks
-# memory through `unsafe` (`deepValueEqual`: map iteration and struct fields, which reflectcore
-# has no primitive for), `Value.Addr` and `rtype.String` read the runtime's type data. `Copy` is
-# modelled (copy.go) on slices.
-trusted = ["DeepEqual", "Value.Addr", "rtype.String"]
+# `DeepEqual` and `rtype.String`: opaque bodies (TrustedCode/reflect.lean, etcd-grove#94; Perennial
+# claims nothing about them). Neither is in the model; `DeepEqual` walks memory through `unsafe`
+# (`deepValueEqual`: map iteration and struct fields, which reflectcore has no primitive for), and
+# `rtype.String` reads the runtime's type data. `Copy` is modelled (copy.go) on slices.
+trusted = ["DeepEqual", "rtype.String"]
 
 [model]
 dir = "goose/model/overlay/reflect"

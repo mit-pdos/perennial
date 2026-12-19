@@ -525,6 +525,45 @@ theorem Type.wp_Kind [HasExt reflectExt] (rt : Type') (T : go.GoType) {u : go.Go
   iapply HΦ
   itrivial
 
+/-- `PointerTo(rt)` of the `Type` of `T`: the `Type` of `*T`. -/
+theorem wp_PointerTo_reflType [HasExt reflectExt] (rt : Type') (T : go.GoType) (h : reflType rt T) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.reflect }}
+      (App (Val (@! PointerTo)) (Val #rt))
+    {{ (pt : Type'), RET #pt; ⌜reflType pt (go.PointerType T)⌝ }} := by
+  subst h
+  iintro %Φ #Hinit HΦ
+  wp_apply reflect.wp_PointerTo T $$ [$Hinit]
+  iapply HΦ
+  ipureintro
+  rfl
+
+/-- `PtrTo(rt)` of the `Type` of `T`: the `Type` of `*T`. -/
+theorem wp_PtrTo_reflType [HasExt reflectExt] (rt : Type') (T : go.GoType) (h : reflType rt T) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.reflect }}
+      (App (Val (@! PtrTo)) (Val #rt))
+    {{ (pt : Type'), RET #pt; ⌜reflType pt (go.PointerType T)⌝ }} := by
+  subst h
+  iintro %Φ #Hinit HΦ
+  wp_apply reflect.wp_PtrTo T $$ [$Hinit]
+  iapply HΦ
+  ipureintro
+  rfl
+
+/-- `v.Addr()` of a `reflElem` of `T` at `p`: the `reflPtr` of `T` at `p`. -/
+theorem Value.wp_Addr_reflElem [HasExt reflectExt] (v : Value) (T : go.GoType) (p : Loc)
+    (h : reflElem v T p) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.reflect }}
+      (App (Val (v @!! Value.ty @!! go!"Addr")) (Val #()))
+    {{ (w : Value), RET #w; ⌜reflPtr w T p⌝ }} := by
+  obtain ⟨k, hk, rfl⟩ := h
+  have hbits := elemFlag_bits k (kindOf_lt hk)
+  iintro %Φ #Hinit HΦ
+  wp_apply reflect.Value.wp_Addr (T := T) _ rfl hbits.2.2.1 $$ [$Hinit]
+  iapply HΦ
+  ipureintro
+  simp only [reflPtr, hbits.2.2.2.2.1]
+  rw [show W64 0 ||| W64 22 = W64 22 by decide]
+
 /-! ## `Kind.String` -/
 
 /-- `Pointer.String()`: `"ptr"`. -/
